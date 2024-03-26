@@ -1,0 +1,9 @@
+select.ng-invalid
+{
+  border: 1px rgb(255 185 185) solid;
+}
+
+.red
+  {
+    color:#f54141 !important;
+  }

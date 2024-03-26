@@ -1,0 +1,73 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { MasterRoutingModule } from './master-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { TypeMasterMenuComponent } from './type-master-menu/type-master-menu.component';
+import { JobTypeComponent } from './job-type/job-type.component';
+import { TableModule } from 'primeng/table';
+import { AttachmentTypeComponent } from './attachment-type/attachment-type.component';
+import { DirectivesModule } from 'src/app/directives.module';
+import { InventoryTypeMasterComponent } from './inventory-type-master/inventory-type-master.component';
+import { DialogModule } from 'primeng/dialog';
+import { PaginatorModule } from 'primeng/paginator';
+import { ComponentTypeComponent } from './component-type/component-type.component';
+import { ComponentConditionComponent } from './component-condition/component-condition.component';
+import { CategoryMasterComponent } from './category-master/category-master.component';
+import { JobGroupComponent } from './job-group/job-group.component';
+import { MaintenanceCauseComponent } from './maintenance-cause/maintenance-cause.component';
+import { UnitmasterComponent } from './unitmaster/unitmaster.component';
+import { ReasonMasterComponent } from './reason-master/reason-master.component';
+import { TooltipModule } from 'primeng/tooltip';
+import { PriorityMasterComponent } from './priority-master/priority-master.component';
+import { ClassificationSocietyComponent } from './classification-society/classification-society.component';
+import { MaintenanceReferenceComponent } from './Maintenance_Reference/maintenance-reference/maintenance-reference.component';
+import { AddMaintenanceReferenceComponent } from './Maintenance_Reference/add-maintenance-reference/add-maintenance-reference.component';
+import { MaintenanceProcedureComponent } from './Maintenance_Procedure/maintenance-procedure/maintenance-procedure.component';
+import { AddMaintenanceProcedureComponent } from './Maintenance_Procedure/add-maintenance-procedure/add-maintenance-procedure.component';
+import { MakerMasterComponent } from './maker-master/maker-master.component';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { PagesComponent } from './pages/pages.component';
+import { EditorModule } from 'primeng/editor';
+import { PageCategoryComponent } from './page-category/page-category.component';
+import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-based-access-rights.component';
+import { AccordionModule } from 'primeng/accordion';
+import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
+@NgModule({
+  declarations: [
+    JobTypeComponent,
+    AttachmentTypeComponent,
+    InventoryTypeMasterComponent,
+    TypeMasterMenuComponent,
+    ComponentTypeComponent,
+    ComponentConditionComponent,
+    CategoryMasterComponent,
+    JobGroupComponent,
+    MaintenanceCauseComponent,
+    UnitmasterComponent,
+    ReasonMasterComponent,
+    PriorityMasterComponent,
+    ClassificationSocietyComponent,
+    MaintenanceReferenceComponent,
+    AddMaintenanceReferenceComponent,
+    MaintenanceProcedureComponent,
+    AddMaintenanceProcedureComponent,
+    MakerMasterComponent,
+    PagesComponent,
+    PageCategoryComponent,
+    RoleBasedAccessRightsComponent,
+    UserBasedAccessRightsComponent,
+  ],
+  imports: [
+    CommonModule,
+    TableModule,PaginatorModule,
+    MasterRoutingModule,EditorModule ,AccordionModule,
+    DialogModule,TooltipModule,AutoCompleteModule,
+      FormsModule,HttpClientModule,
+    ReactiveFormsModule,DirectivesModule,
+    MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
+  ]
+})
+export class MasterModule { }

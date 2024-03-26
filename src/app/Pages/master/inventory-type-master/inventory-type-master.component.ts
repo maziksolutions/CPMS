@@ -1,0 +1,300 @@
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Keys } from '../../Shared/localKeys';
+import { RightsModel } from '../../Models/page-rights';
+import { DialogModule } from 'primeng/dialog';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { Router } from '@angular/router';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+declare let Swal, $, PerfectScrollbar: any;
+@Component({
+  selector: 'app-inventory-type-master',
+  templateUrl: './inventory-type-master.component.html',
+  styleUrls: ['./inventory-type-master.component.css']
+})
+export class InventoryTypeMasterComponent implements OnInit{
+  InventoryTypefrm: FormGroup; flag; pkey: number = 0;
+  dataSource:any[];  selectedIndex: any;
+  selection:any[]; pageNumber: number = 0;
+  rows: number = 20; PageTotal: any;
+  rights: RightsModel; searchForm: FormGroup; currentPage = 0; page: number = 1;
+  deletetooltip: any;   hierarchyComp: boolean = false;
+  @ViewChild('searchInput') searchInput: ElementRef;
+  constructor(private fb: FormBuilder, public dialog: DialogModule, private exportExcelService: ExportExcelService,
+    private unitmasterService: UnitmasterService, private swal: SwalToastService
+    , private router: Router, private userManagementService: UserManagementService) { }
+  ngOnDestroy() {
+    $('#jobType').removeClass('active');
+  }
+  ngOnInit(): void {
+
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined)
+    {
+     this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    }
+
+    $('#jobType').addClass('active');
+    this.InventoryTypefrm = this.fb.group({
+      inventoryTypeId: [0],
+      inventoryTypeCode: ['', [Validators.required]],
+      inventoryType: ['', [Validators.required]],
+      description: [''],
+      consumables: ['', [Validators.required]],
+      isHierarchyComponent:['']
+    });
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+    this.loadRights();
+    this.loaddata(0);
+  }
+  get fm() { return this.InventoryTypefrm.controls };
+  get sfm() { return this.searchForm.controls };
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.inventorytype).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loaddata(this.flag);
+    }
+}
+  loaddata(status: number) {
+    this.selection=[];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.unitmasterService.getinventorydatas(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
+  onSubmit(form: any) {
+    this.unitmasterService.addinventorytype(form.value)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.clear();
+          this.loaddata(0);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clear();
+          this.loaddata(0);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loaddata(0);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loaddata(0);
+        }
+        else {
+
+        }
+
+      });
+  }
+  resetform() {
+    this.InventoryTypefrm.reset();
+    this.fm.inventoryTypeId.setValue(0);
+  }
+  // openModal() {
+  //   const dialogRef = this.dialog.open(ImportDataComponent, {
+  //     width: '500px',
+  //     data: { modalTitle: "Import Inventory Type Master Data", tablename: "tblInventoryType", columname: "InventoryTypeCode", columname1: "InventoryType" },
+  //   });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     if (result === 'success') {
+  //       this.loaddata(this.flag);
+  //     }
+  //   });
+  // }
+  Updatedata(id) {
+    this.selectedIndex=id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.unitmasterService.getinventoryid(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.InventoryTypefrm.patchValue(response.data);
+          this.pkey = response.data.inventoryTypeId;
+        }
+      },
+        (error) => {
+
+        });
+  }
+  UnArchiveData(){
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+      message = "Un-archived successfully.";
+      title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.unitmasterService.Unarchiveinventortype(numSelected).subscribe(result => {
+            this.selection=[];
+            this.swal.success(message);
+            this.loaddata(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+  DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+      message = "Archived successfully.";
+      title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.unitmasterService.deleteinventortype(numSelected).subscribe(result => {
+            this.selection=[];
+            this.swal.success(message);
+            this.loaddata(this.flag);
+          })
+        }
+      })
+
+
+    } else {
+      this.swal.info('Select at least one row');
+    }
+  }
+  applyFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.loaddata(this.flag);
+    // this.pageChanged(this.pageEvent);
+  }
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
+  // showMessage(msg: string, type: string = '') {
+  //   this.snackBar.open(msg, '', {
+  //     duration: 1500,
+  //     panelClass: type == 'danger' ? ['red-snackbar'] : ['blue-snackbar']
+  //   });
+  // }
+  clear() {
+    this.InventoryTypefrm.reset();
+    this.InventoryTypefrm.controls.consumables.setValue('');
+    this.InventoryTypefrm.controls.inventoryTypeId.setValue(0);
+    (document.getElementById('abc') as HTMLElement).focus();
+  }
+
+  close() {
+    this.InventoryTypefrm.reset();
+    this.InventoryTypefrm.controls.consumables.setValue('');
+    this.InventoryTypefrm.controls.inventoryTypeId.setValue(0);
+    (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+  }
+
+  generateExcel() {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('True');
+    this.unitmasterService.getinventorydatas(this.searchForm.value)
+    .subscribe((response) => {
+      if (response.data.length == 0)
+      this.swal.info('No data to Export');
+    else
+    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+    });
+  }
+  exportAsXLSX(data: any[]): void {
+    data.forEach((item) => {
+      delete item.inventoryTypeId,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Inventory', 'Inventory Master');
+  }
+
+  exportLoadSheet() {
+    var data;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      data = numSelected;
+      data.forEach((item) => {
+        delete item.inventoryTypeId,
+          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      })
+    }
+    else
+      data = [{ InventoryTypeCode: '', InventoryType: '', Consumables: '',hierarchyComponent:'',Description: '' }];
+    this.exportExcelService.LoadSheet(data, 'InventoryLoadSheet', 'Inventory Load Sheet', 3);
+  }
+}

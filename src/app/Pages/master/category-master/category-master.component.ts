@@ -1,0 +1,329 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { RightsModel } from '../../Models/page-rights';
+import { TypemasterService } from 'src/app/services/typemaster.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { Router } from '@angular/router';
+import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
+import { Keys } from '../../Shared/localKeys';
+import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+declare let Swal, $, PerfectScrollbar: any;
+@Component({
+  selector: 'app-category-master',
+  templateUrl: './category-master.component.html',
+  styleUrls: ['./category-master.component.css']
+})
+export class CategoryMasterComponent implements OnInit {
+  dataSource:any[];  errorMsg;
+  indLoading = false; page: number = 1;
+  status: number = 0;deletetooltip:any;
+  math: Math = Math;
+  size: number = 20;editAddModal: boolean;
+  categoryId: any; rows: number = 20;
+  total: number;flag: number;
+  selectedIndex: any;
+  PageTotal: any;pageNumber: number = 0;
+  exceldata: any;pkey: number = 0; 
+  selection:any[]; Swal: any;
+  LocalStorgaecategoryId: string = '0';
+  keyword: string = '';
+  searchForm: FormGroup;
+  categories: any[];
+  neworderarray: any[];
+  typefrm: FormGroup;
+  rights:RightsModel;
+  constructor(private fb: FormBuilder,
+    private typemasterService: TypemasterService,
+    private swal: SwalToastService,
+    private exportExcelService: ExportExcelService,
+    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService
+  ) { }
+  ngOnDestroy()
+  {
+    $('#category').removeClass('active');  
+  }
+  ngOnInit(): void {
+
+    const userSession = localStorage.getItem(Keys.token);
+      if (userSession == null || userSession == '' || userSession == undefined)
+      {
+       this.swal.infoPopUp("Your session has expired. please log in again to continue")
+        this.router.navigateByUrl('/login');
+      }
+    $('#category').addClass('active');  
+      //var userId = this.authStatusService.userId();
+      this.typefrm = this.fb.group({
+        categoryId: ['0'],
+        categoryName: ['', [Validators.required]],
+        categoryCode: ['', [Validators.required]],
+        categoryType: ['', [Validators.required]],
+        description: ['']
+  
+  
+      });
+  
+      this.searchForm = this.fb.group({
+        categoryId: [''],
+        pageSize: [this.rows],
+        pageNumber: [''],
+        status: ['0'],
+        keyword: [''],
+        excel: ['']
+      });
+      this.loadRights();
+      this.loadData(0);
+      //this.loadCategoryMaster();
+    }
+    get tfm() { return this.typefrm.controls };
+    get sfm() { return this.searchForm.controls };
+    
+    loadRights(){
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.category).subscribe((response)=>{
+  if(response.status){
+  this.rights=response.data;
+  }else{
+    this.rights = new RightsModel();
+    this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+  }
+  if(!this.rights.viewRight){
+    alert('you have no view right')
+    this.router.navigate(['welcome']);
+  }
+      },(error)=>{
+  console.log(error);
+      })
+    }
+    applyFilter() {
+      this.page = 1; this.pageNumber = 0;
+      this.loadData(this.flag);
+      // this.pageChanged(this.pageEvent);
+    }
+    clearSearchInput(){
+      this.sfm.keyword.setValue('');
+      this.applyFilter()
+   }
+   loadData(status: number) {
+    this.selection=[];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.typemasterService.getCategoriess(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        // this.dataSource.paginator = this.paginator;
+        this.clear();
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
+  resetform() {
+    this.typefrm.reset();
+    this.tfm.categoryId.setValue(0);
+    this.typefrm.controls.categoryType.setValue('');
+  }
+  loadCategoryMaster() {
+    this.typemasterService.getCategoryMasterPaginate(this.page, this.sfm.pageSize.value, this.status)
+      .subscribe((response) => {
+        if (response.status) {
+          this.total = response.total;
+          this.categories = response.data;
+        } else {
+          this.categories = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  onSubmit(form: any) {
+    this.typemasterService.addCategory(form.value)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.clear();
+          this.loadData(0);
+          this.clear();
+        }
+
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clear();
+          this.loadData(0);
+          this.clear();
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist.');
+          this.loadData(0);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data does not exist');
+          this.loadData(0);
+          this.clear();
+        }
+        else {
+
+        }
+        
+      });
+  }
+  clear() {
+    this.typefrm.reset();
+    this.typefrm.controls.categoryId.setValue(0);
+    this.typefrm.controls.categoryType.setValue('');
+    (document.getElementById('abc') as HTMLElement).focus();
+    
+    // classList.remove("collapse");
+  }
+  DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+      message = "Archived successfully.";
+      title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.typemasterService.archiveCategory(numSelected).subscribe(result => {
+            this.selection=[];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+  }
+  UnArchiveData(){
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+      message = "Un-archived successfully.";
+      title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.typemasterService.UnArchiveCategory(numSelected).subscribe(result => {
+            this.selection=[];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+  generateExcel() {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('True');
+    this.typemasterService.getCategoriess(this.searchForm.value)
+    .subscribe((response) => {
+      if (response.data.length == 0)
+      this.swal.info('No data to Export');
+    else
+    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+    });
+  }
+
+  exportAsXLSX(data: any[]): void {
+
+    this.neworderarray = data.sort((a, b) => a[1] - (b[1]));
+    this.neworderarray.forEach(function (item) {
+      delete item.categoryId, delete item.isDeleted, delete item.recDate, delete item.modifiedDate, delete item.modifiedBy, delete item.createdBy
+    });
+    this.exportExcelService.exportAsExcelFile(data, 'CategoryType', 'CategoryType');
+  }
+  exportLoadSheet() {
+    var data;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      data = numSelected;
+      data.forEach((item) => {
+        delete item.categoryId, delete item.isDeleted, delete item.recDate, delete item.modifiedDate, delete item.modifiedBy, delete item.createdBy
+      });
+    }
+    else
+    data = [{ categoryCode: '', categoryName: '', categoryType: '', description: '' }];
+    this.exportExcelService.LoadSheet(data, 'CategoryTypeLoadSheet', 'CategoryType Load Sheet',3);
+  }
+  // openModal() {
+  //   const dialogRef = this.dialog.open(ImportDataComponent, {
+  //     width: '500px',
+  //     data:{modalTitle: "Import Category Master Data",tablename:"tblCategory",columname:"CategoryName",columname1:"CategoryCode"},
+  //   });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     if (result === 'success') {
+  //       this.loadData(this.flag);
+  //     }
+  //   });
+  // }
+  Updatedata(id) {
+    this.selectedIndex=id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.typemasterService.getCategorybyid(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.typefrm.patchValue(response.data);
+          this.pkey = response.data.jobTypeId;
+
+        }
+      
+      },
+        (error) => {
+
+        });
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loadData(this.flag);
+    }
+}
+}

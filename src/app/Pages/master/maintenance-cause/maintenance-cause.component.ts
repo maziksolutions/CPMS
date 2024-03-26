@@ -1,0 +1,318 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { RightsModel } from '../../Models/page-rights';
+import { PmsgroupService } from 'src/app/services/pmsgroup.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { Router } from '@angular/router';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
+import { Keys } from '../../Shared/localKeys';
+import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
+declare let Swal, $, PerfectScrollbar: any;
+@Component({
+  selector: 'app-maintenance-cause',
+  templateUrl: './maintenance-cause.component.html',
+  styleUrls: ['./maintenance-cause.component.css']
+})
+export class MaintenanceCauseComponent implements OnInit{
+  dataSource:any[];selection:any[]; deletetooltip:any;  Swal: any;
+  keyword: string = '';
+  searchForm: FormGroup;
+  Causes: any[];flag: number;
+  pageTotal: number;
+  selectedIndex: any;
+  neworderarray: any[];
+  causeForm: FormGroup;
+  rights:RightsModel;
+  pageNumber: number = 0;
+   rows: number = 20;   page: number = 1;
+    PageTotal: any;
+  constructor(private fb: FormBuilder,
+    private pmsGroupService: PmsgroupService,
+    // private excelservice: ExcelExportService,
+    private swal: SwalToastService,
+    private exportExcelService: ExportExcelService,
+    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService
+  ) { }
+  ngOnDestroy()
+  {
+    $('#category').removeClass('active');  
+  }
+  ngOnInit(): void {
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined)
+    {
+     this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    }
+  
+  
+    $('#category').addClass('active');  
+      //var userId = this.authStatusService.userId();
+      this.causeForm = this.fb.group({
+        maintenanceCauseId: ['0'],
+        maintenanceCause: ['', [Validators.required]],
+        type: ['', [Validators.required]]
+  
+  
+      });
+  
+      this.searchForm = this.fb.group({
+        pageNumber: [''],
+        pageSize: [this.rows],
+        status: ['0'],
+        keyword: [''],
+        excel: [''],
+      });
+  
+      this.loadRights();
+      this.loadData(0);
+      //this.loadCategoryMaster();
+    }
+    get tfm() { return this.causeForm.controls };
+    get sfm() { return this.searchForm.controls };
+  
+    loadRights(){
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsMasterNavEnum.cause).subscribe((response)=>{
+  if(response.status){
+  this.rights=response.data;
+  }else{
+    this.rights=new RightsModel(); 
+    this.rights.addRight=this.rights.ammendRight=this.rights.deleteRight=this.rights.importRight=this.rights.viewRight=false;
+  }
+  if(!this.rights.viewRight){
+    alert('you have no view right')
+    //this.router.navigate(['welcome']);
+  }
+      },(error)=>{
+  console.log(error);
+      })
+    } 
+    loadData(status: number) {
+      this.selection=[];
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('False');
+      this.pmsGroupService.Filtercauses(this.searchForm.value)
+        .subscribe(response => {
+          this.flag = status;
+          this.dataSource = response.data;
+          // this.dataSource.paginator = this.paginator;
+          this.PageTotal=response.total;
+          this.clear();
+            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        });
+    }
+    filteredData() {
+      this.page = 1; this.pageNumber = 0;
+      this.loadData(this.flag);
+      //this.pageChanged(this.pageEvent);
+    }
+    clearSearchInput(){
+      this.sfm.keyword.setValue('');
+      this.filteredData()
+    }
+    resetform() {
+      this.causeForm.reset();
+      this.tfm.maintenanceCauseId.setValue(0);
+      this.causeForm.controls.categoryType.setValue('');
+    }
+    // loadCategoryMaster() {
+    //   this.pmsGroupService.getMaintenanceCausesPaginate(this.page, this.sfm.pageSize.value, this.status)
+    //     .subscribe((response) => {
+    //       if (response.status) {
+    //         this.Causes = response.data;
+    //       } else {
+    //         this.Causes = [];
+    //       }
+    //     },
+    //       (error) => {
+    //         console.log(error);
+    //       })
+    // }
+    onSubmit(form: any) {
+      this.pmsGroupService.addMaintenanceCause(form.value)
+        .subscribe(data => {
+          if (data.message == "data added") {
+            this.swal.success('Added successfully.');
+            this.clear();
+            this.loadData(0);
+            this.clear();
+          }
+  
+          else if (data.message == "updated") {
+            this.swal.success('Data has been updated successfully.');
+            this.clear();
+            this.loadData(0);
+            this.clear();
+          }
+          else if (data.message == "duplicate") {
+            this.swal.info('Data already exist.');
+            this.loadData(0);
+          }
+          else if (data.message == "not found") {
+            this.swal.info('Data does not exist');
+            this.loadData(0);
+            this.clear();
+          }
+          else {
+  
+          }
+          
+        });
+    }
+    clear() {
+      this.causeForm.reset();
+      this.causeForm.controls.maintenanceCauseId.setValue(0);
+      this.causeForm.controls.type.setValue('');
+      (document.getElementById('abc') as HTMLElement).focus();
+    }
+    DeleteData() {
+      var message = ""
+      var title = "";
+  
+      // if (this.flag == 1) {
+      //   message = "Un-archived successfully.";
+      //   title = "you want to un-archive data."
+      // }
+      // else {
+        message = "Archived successfully.";
+        title = "you want to archive data."
+  
+      // }
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.pmsGroupService.archiveMaintenanceCause(numSelected).subscribe(result => {
+              this.selection=[];
+              this.swal.success(message);
+              this.loadData(this.flag);
+            })
+          }
+        })
+  
+      } else {
+        this.swal.info('Select at least one row')
+      }
+  
+    }
+    UnArchiveData(){
+      var message = ""
+      var title = "";
+      // if (this.flag == 1) {
+        message = "Un-archived successfully.";
+        title = "you want to un-archive data."
+      // }
+      // else {
+      //   message = "Archived successfully.";
+      //   title = "you want to archive data."
+  
+      // }
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+  
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.pmsGroupService.UnArchiveMaintenanceCause(numSelected).subscribe(result => {
+              this.selection=[];
+              this.swal.success(message);
+              this.loadData(this.flag);
+            })
+  
+          }
+        })
+  
+      } else {
+        this.swal.info('Select at least one row')
+      }
+  
+  
+    }
+    generateExcel() {
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('True');
+      this.pmsGroupService.Filtercauses(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+        this.swal.info('No data to Export');
+      else
+      this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+  
+      });
+    }
+  
+    exportAsXLSX(data: any[]): void {
+  
+      this.neworderarray = data.sort((a, b) => a[1] - (b[1]));
+      this.neworderarray.forEach(function (item) {
+        delete item.maintenanceCauseId, delete item.isDeleted, delete item.recDate, delete item.modifiedDate, delete item.modifiedBy, delete item.createdBy
+      });
+      this.exportExcelService.exportAsExcelFile(data, 'MaintenanceCause', 'Maintenance Cause');
+    }
+    exportLoadSheet() {
+      var data;
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+        data = numSelected;
+        data.forEach((item) => {
+          delete item.categoryId, delete item.isDeleted, delete item.recDate, delete item.modifiedDate, delete item.modifiedBy, delete item.createdBy
+        });
+      }
+      else
+      data = [{ maintenanceCause: '', type: '' }];
+      this.exportExcelService.LoadSheet(data, 'MaintenanceCauseLoadSheet', 'Maintenance Cause Load Sheet',2);
+    }
+    // openModal() {
+    //   const dialogRef = this.dialog.open(ImportDataComponent, {
+    //     width: '500px',
+    //     data:{modalTitle: "Import Maintenance Cause Data",tablename:"tblMaintenanceCause",columname:"maintenanceCause"},
+    //   });
+    //   dialogRef.afterClosed().subscribe(result => {
+    //     if (result === 'success') {
+    //       this.loadData(this.flag);
+    //     }
+    //   });
+    // }
+    Updatedata(id) {
+      this.selectedIndex=id;
+      (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+      (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+      this.pmsGroupService.getMaintenanceCausesById(id)
+        .subscribe((response) => {
+          if (response.status) {
+            this.causeForm.patchValue(response.data);
+          }
+        
+        },
+          (error) => {
+  
+          });
+    }
+    onPageChange(event: any) {
+      if (event == undefined) {
+  
+      }
+      else {
+      this.rows =  event.rows;
+      this.pageNumber =  event.page;
+      this.loadData(this.flag);
+      }
+  }
+}

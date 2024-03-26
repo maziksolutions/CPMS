@@ -1,0 +1,435 @@
+<div class="card mb-3">
+    <div class="card-body">
+      <div class="tab-content">
+        <div class="tab-pane preview-tab-pane active" role="tabpanel"
+          aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+          <div class="tab-content border-top py-3" id="myTabContent">
+            <form (ngSubmit)="onSubmit(spareAssemblyForm)" [formGroup]="spareAssemblyForm">
+                <div class="row">
+                  <div class="col-xl-6 col-lg-12">
+                    <h4 class="card-title proper-case">Spare Assembly Details</h4>
+                  </div>
+                  <div class="col-xl-6 col-lg-12">
+                    <div class="float-end">
+    
+                      <button  *ngIf="rights?.ammendRight && SpareAssemblyId >0"type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+                        (click)="editComponent()" data-bs-placement="top" title="" pTooltip="Edit" tooltipPosition="bottom"
+                        aria-label=""><i class="fas fa-edit"></i></button>
+    
+                      <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                        id="btnSubmit" data-bs-placement="top" title="" pTooltip="Save" tooltipPosition="bottom" aria-label=""
+                        [disabled]="spareAssemblyForm.invalid || !spareAssemblyForm.dirty"><i class="fas fa-save"></i></button>
+    
+                          <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                  [routerLink]="['/PMSmaster/spareAssembly',0]" data-bs-placement="top" pTooltip="Go to Spare Assembly page" tooltipPosition="bottom"
+                  aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
+                    class="fas fa-arrow-left"></i></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="row" id="tab1">
+                  <div class="col-sm" >
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Name</label>
+                      <input type="text" formControlName="spareAssembly" class="form-control form-small" id="abc"
+                        placeholder="spare Assembly" appUppercase maxlength="100" noWhiteSpace required>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Description</label>
+                      <textarea type="text" formControlName="description" class="form-control form-small" placeholder="spare Assembly" appUppercase maxlength="500" required noWhiteSpace></textarea>
+                    </fieldset>
+                  </div>
+                </div>
+              </form>
+              <hr class="mb-0">
+          <br>
+          <div *ngIf="this.SpareAssemblyId>0">
+            <div class="row">
+              <div class="col-xl-6 col-lg-12">
+                <h5 class="card-title proper-case">Attachments</h5>
+              </div>
+              <div class="col-xl-6 col-lg-12">
+                <div class="form-inline float-end">
+                  <select class="form-control form-small form-select" #docStatus 
+                    (change)="loadattachment($any($event.target).value)">
+                    <option selected="" value="0">Active Data</option>
+                    <option value="1">Archive Data</option>
+                    <option value="2">All Data</option>
+                  </select>
+                  <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                  <!-- <button class="btn btn-primary form-small accordion-btn collapsed px-2 float-end m-r-5" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false"
+                    aria-controls="collapse1"><i class="fas fa-plus"></i></button> -->
+                     <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false"
+                     aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>
+                     <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
+                          data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                              class="fas fa-trash text-danger"></i></a>
+                              <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                              data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                                  class="fas fa-trash-restore text-primary"></i></a>
+                              <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                              data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                  class="fas fa-trash-restore text-primary"></i></a>
+                  <!-- <button class="btn btn-danger form-small" (click)="Deleteattachment()" type="button"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Delete"
+                    aria-label=""><i class="fas fa-trash text-danger"></i></button> -->
+                </div>
+              </div>
+            </div>
+            <hr class="mb-3">
+            <div class="accordion-collapse collapse mb-3" id="collapse1" aria-labelledby="heading1" data-bs-parent="#accordionExample">
+            <form (ngSubmit)="submitattachmentfrm()" [formGroup]="attachmentfrm">       
+                <div class="row mb-3">
+                  <div class="col">
+                    <fieldset class="form-group mb-0">
+                      <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId" required>
+                        <option value="" disabled>Select Attachment Type</option>
+                        <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
+                          {{item.attachmentTypeName | titlecase}}
+                        </option>
+                      </select>
+                    </fieldset>
+                  </div>
+  
+                  <div class="col">
+                    <fieldset class="form-group mb-0">
+                        <textarea class="form-control form-small" id="" rows="2" placeholder="Description" maxlength="200" formControlName="description"></textarea>
+                    </fieldset>
+                  </div>
+  
+                  <div class="col-xl-6 col-lg-12">
+                    <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
+                    <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                      Select File</a>
+                    <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput
+                      multiple="true" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <button  *ngIf="rights?.ammendRight"  type="submit" [disabled]="attachmentfrm.invalid" class="btn btn-primary form-small m-r-5"
+                      data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"
+                      aria-label=""><i class="fas fa-save"></i></button>
+                    <button type="button" (click)="clearattachmentfrm()" class="btn btn-danger form-small"
+                      data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom"
+                      aria-label=""><i class="fas fa-ban"></i></button>
+                  </div>
+                </div>           
+            </form>
+            <hr class="mb-3">
+              <div id="" class="table-responsive scrollbar">
+                <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
+                  <thead class="bg-primary text-white">
+                    <tr>
+                      <th>File</th>
+                      <th>File Size (KB)</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let selected of listOfFiles; let index = index">
+                      <td>{{ selected.name }}</td>
+                      <td>{{ selected.size/1024 | number:'1.0-0' }}</td>
+                      <td>
+                        <a class="px-2 m-r-1" type="button" (click)="removeSelectedFile(index)" data-bs-toggle="tooltip"
+                          data-bs-placement="top" title="" aria-label=""><i
+                            class="fas fa-trash text-danger"></i></a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <br>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xl-12 col-lg-12">
+                <div id="" class="table-responsive scrollbar">
+                <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                   [(selection)]="selectionattachment" 
+                  >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                    </th>
+          
+                      <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Attachment Type
+                          <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filename" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            File Name
+                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filename"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="description" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Description
+                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-sortIcon field="description"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filesize" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Size
+                          <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filesize"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th  pSortableColumn="uploadeddatetime" pResizableColumn >
+                        <div *ngIf="docStatus.value=='0' || docStatus.value=='2'" class="p-d-flex p-jc-between p-ai-center">
+                            Upload Date
+                          <p-columnFilter type="text" field="uploadeddatetime" display="menu"></p-columnFilter>
+                          <p-sortIcon field="uploadeddatetime"></p-sortIcon>
+                        </div>    
+                        <div *ngIf="docStatus.value=='1'" class="p-d-flex p-jc-between p-ai-center">
+                            Removed on
+                          <p-columnFilter type="text" field="uploadeddatetime" display="menu"></p-columnFilter>
+                          <p-sortIcon field="uploadeddatetime"></p-sortIcon>
+                        </div>   
+                      </th>
+                      <th  pSortableColumn="Uploadedby" pResizableColumn >
+                        <div *ngIf="docStatus.value=='0' || docStatus.value=='2'" class="p-d-flex p-jc-between p-ai-center">
+                            Uploaded by 
+                          <p-columnFilter type="text" field="Uploadedby" display="menu"></p-columnFilter>
+                          <p-sortIcon field="Uploadedby"></p-sortIcon>
+                        </div>    
+                        <div *ngIf="docStatus.value=='1'" class="p-d-flex p-jc-between p-ai-center">
+                            Removed by
+                          <p-columnFilter type="text" field="Uploadedby" display="menu"></p-columnFilter>
+                          <p-sortIcon field="Uploadedby"></p-sortIcon>
+                        </div>   
+                      </th>
+                      <th pSortableColumn="filess" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                        </div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <a (click)="Updatesttachment(data.attachmentId)" [ngClass]="{'reds':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
+                          data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
+                          aria-controls="collapse1">
+                          {{data.attachmentTypeName}}</a>    
+                    </td>
+                    <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
+          
+                    </td>
+                    <td>
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
+                    </td>
+                    <td >
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.fileSize}} KB</span>
+                    </td>
+                    <td>
+                        <span *ngIf="docStatus.value=='0' || docStatus.value=='2'" [ngClass]="{'red':data.isDeleted==true}"> {{data.recDate |date:'dd-MMM-yyyy'}}
+                        </span>
+                        <span *ngIf="docStatus.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{data.modifiedDate |date:'dd-MMM-yyyy'}}
+                        </span>
+                    </td>
+                    <td>
+                        <span *ngIf="docStatus.value=='0' || docStatus.value=='2'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.createdBy)}}</span>
+                          <span *ngIf="docStatus.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.modifiedBy)}}</span>
+                    </td>
+                    <td>
+                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+                    </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+                <div class="card flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAttach}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotalAttach" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                </div>
+
+                </div>
+              </div>
+  
+            </div>
+          </div>
+          <hr class="mb-5">
+          <div *ngIf="this.SpareAssemblyId>0">
+            <div class="row">
+              <div class="col-xl-6 col-lg-12">
+                <h5 class="card-title proper-case">Linked Spares</h5>
+              </div>
+              <div class="col-xl-6 col-lg-12">
+                <form [formGroup]="searchForm" >
+                <div class="form-inline float-end">
+                  <input type="text" class="form-control form-small p-t-3 p-b-3" formControlName="keyword" placeholder="Search" (keydown.enter)="applyFilter()"
+                    style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+                  <button class="btn btn-primary form-small p-t-3 p-b-3 m-r-5"  (click)="applyFilter()"
+                    style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                    aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                    <button class="btn btn-primary form-small m-r-5"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                          data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                </div>
+              </form>
+              </div>
+            </div>
+            <hr class="mb-0">
+            <div id="" class="table-responsive scrollbar">
+              <!-- <mat-table #table [dataSource]="dataSourceSpare" matSort #linkedsparesort="matSort"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
+                <ng-container matColumnDef="inventoryName">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{row.inventoryName}}
+                  </mat-cell>
+                </ng-container>
+  
+  
+                <ng-container matColumnDef="inventoryCode">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Code</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{row.inventoryCode}}
+                  </mat-cell>
+                </ng-container>
+  
+                <ng-container matColumnDef="spareAssembly">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Spare Assembly</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{row.spareAssembly?.spareAssembly}}
+                  </mat-cell>
+                </ng-container>
+  
+                <ng-container matColumnDef="makerReference">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Maker Reference</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{row.makerReference}}
+                  </mat-cell>
+                </ng-container>
+  
+                <ng-container matColumnDef="criticality">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Criticality</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{row.critical==true?'Yes':'No'}}
+                  </mat-cell>
+                </ng-container>
+  
+                <ng-container matColumnDef="reOrderQty">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>Reorder Qty</mat-header-cell>
+                  <mat-cell *matCellDef="let row">
+                    {{row.reOrderQty}}
+                  </mat-cell>
+                </ng-container>
+  
+  
+                <mat-header-row *matHeaderRowDef="displayedColumnsSpare; sticky:true"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumnsSpare;"></mat-row>
+              </mat-table>
+  
+              <mat-paginator #paginator [length]="pageTotal" [pageIndex]="currentPage" [pageSizeOptions]="pageSizeOptions"
+                (page)="pageChanged($event)" showFirstLastButtons></mat-paginator> -->
+                <p-table #dt1 [value]="dataSourceSpare"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="20"
+                responsiveLayout="stack"
+                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                 
+                >
+                <ng-template pTemplate="header">
+                  <tr>
+        
+                    <th pSortableColumn="inventoryName" pResizableColumn >
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Name
+                        <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="inventoryName"></p-sortIcon>
+                      </div>      
+                    </th>
+                    <th pSortableColumn="inventoryCode" pResizableColumn >
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Code
+                        <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                        <p-sortIcon field="inventoryCode"></p-sortIcon>
+                      </div>      
+                    </th>
+                    <th pSortableColumn="spareAssembly" pResizableColumn >
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Spare Assembly
+                        <p-columnFilter type="text" field="spareAssembly" display="menu"></p-columnFilter>
+                        <p-sortIcon field="spareAssembly"></p-sortIcon>
+                      </div>      
+                    </th>
+                    <th pSortableColumn="makerReference" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Maker Reference
+                          <p-columnFilter type="text" field="makerReference" display="menu"></p-columnFilter>
+                          <p-sortIcon field="makerReference"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="criticality" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Criticality
+                          <p-columnFilter type="text" field="criticality" display="menu"></p-columnFilter>
+                          <p-sortIcon field="criticality"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="reOrderQty" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Reorder Qty
+                          <p-columnFilter type="text" field="reOrderQty" display="menu"></p-columnFilter>
+                          <p-sortIcon field="reOrderQty"></p-sortIcon>
+                        </div>      
+                      </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                  <td>
+                    {{data.inventoryName}}    
+                  </td>
+                  <td>
+                    {{data.inventoryCode}}
+                  </td>
+                  <td>
+                    {{data.spareAssembly?.spareAssembly}}
+                  </td>
+                  <td>
+                    {{data.makerReference}}
+                  </td>
+                  <td>
+                    {{data.critical==true?'Yes':'No'}}
+                  </td>
+                  <td>
+                    {{data.reOrderQty}}
+                  </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+              <div class="card flex justify-content-center">
+                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChangeSpare($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            </div>
+            </div>
+  </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

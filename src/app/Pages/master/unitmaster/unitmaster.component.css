@@ -1,0 +1,16 @@
+
+.leftAlign
+{
+  width: 45%;
+  float: left;
+  margin-right: 5px;
+}
+
+.border-missing {
+  empty-cells: show;
+  border-right: 1px solid #ccc;
+}
+.red
+  {
+    color:#f54141 !important;
+  }

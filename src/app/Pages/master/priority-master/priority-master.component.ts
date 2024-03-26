@@ -1,0 +1,289 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { RightsModel } from '../../Models/page-rights';
+import { Router } from '@angular/router';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { TypemasterService } from 'src/app/services/typemaster.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { Keys } from '../../Shared/localKeys';
+declare let Swal;
+@Component({
+  selector: 'app-priority-master',
+  templateUrl: './priority-master.component.html',
+  styleUrls: ['./priority-master.component.css']
+})
+export class PriorityMasterComponent implements OnInit{
+  priorityfrm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
+  dataSource:any[];selection:any[];rights:RightsModel;
+  selectedIndex: any; page: number = 1;
+  PageTotal: any; pageNumber: number = 0;
+  rows: number = 20;
+  constructor(private fb: FormBuilder , private router:Router,private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
+    private swal: SwalToastService) { }
+
+    ngOnInit(): void {
+    
+      const userSession = localStorage.getItem(Keys.token);
+      if (userSession == null || userSession == '' || userSession == undefined)
+      {
+       this.swal.infoPopUp("Your session has expired. please log in again to continue")
+        this.router.navigateByUrl('/login');
+      }
+         
+         this.priorityfrm = this.fb.group({
+           priorityId: [0],
+           priorityName: ['', [Validators.required]],
+           priorityCode: ['', [Validators.required]],
+           priorityType: ['', [Validators.required]],
+           description: [''],
+           dangerousGood:[''],
+           // isPostpone:['']
+         });
+         this.searchForm = this.fb.group({
+           pageNumber: [''],
+           pageSize: [this.rows],
+           status: ['0'],
+           keyword: [''],
+           excel: ['']
+         });
+         this.loadRights();
+         this.loaddata(0);
+       }
+       get fm() { return this.priorityfrm.controls };
+       get sfm() { return this.searchForm.controls };
+
+       loadRights(){
+        this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.priority).subscribe((response)=>{
+    if(response.status){
+    this.rights=response.data;
+    }else{
+      this.rights=new RightsModel(); 
+      this.rights.addRight=this.rights.ammendRight=this.rights.deleteRight=this.rights.importRight=this.rights.viewRight=false;
+    }
+    if(!this.rights.viewRight){
+      alert('you have no view right')
+      this.router.navigate(['welcome']);
+    }
+        },(error)=>{
+    console.log(error);
+        })
+      }  
+      loaddata(status: number) {
+        this.selection=[];
+        this.sfm.pageNumber.setValue(this.pageNumber);
+        this.sfm.pageSize.setValue(this.rows);
+        this.sfm.excel.setValue('False');
+        this.typemasterService.getPriorityLists(this.searchForm.value)
+          .subscribe(response => {
+            this.flag = status;
+            this.dataSource = response.data;
+            // this.dataSource.paginator = this.paginator;
+            this.PageTotal = response.total;
+            this.clear();
+              (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+          });
+      }
+
+      DeleteData() {
+        var message = ""
+        var title = "";
+    
+        // if (this.flag == 1) {
+        //   message = "Un-archived successfully.";
+        //   title = "you want to un-archive data."
+        // }
+        // else {
+          message = "Archived successfully.";
+          title = "you want to archive data."
+    
+        // }
+        const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+        if (numSelected.length > 0) {
+          Swal.fire({
+            title: 'Are you sure?',
+            text: title,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+          }).then((result) => {
+            if (result.value) {
+              this.typemasterService.deletePriority(numSelected).subscribe(result => {
+                this.selection=[];
+                this.swal.success(message);
+                this.loaddata(this.flag);
+              })
+            }
+          })
+        } else {
+          this.swal.info('Select at least one row')
+        }
+      }
+      UnArchiveData(){
+        var message = ""
+        var title = "";
+        // if (this.flag == 1) {
+          message = "Un-archived successfully.";
+          title = "you want to un-archive data."
+        // }
+        // else {
+        //   message = "Archived successfully.";
+        //   title = "you want to archive data."
+    
+        // }
+        const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+        if (numSelected.length > 0) {
+    
+          Swal.fire({
+            title: 'Are you sure?',
+            text: title,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+          }).then((result) => {
+            if (result.value) {
+              this.typemasterService.UnDeletePriority(numSelected).subscribe(result => {
+                this.selection=[];
+                this.swal.success(message);
+                this.loaddata(this.flag);
+              })
+    
+            }
+          })
+    
+        } else {
+          this.swal.info('Select at least one row')
+        }
+    
+    
+      }
+      onSubmit(form: any) {
+        this.typemasterService.addPriority(form.value)
+          .subscribe(data => {
+            if (data.message == "data added") {
+              this.swal.success('Added successfully.');
+              this.clear();
+              this.loaddata(0);
+            }
+    
+            else if (data.message == "updated") {
+              this.swal.success('Data has been updated successfully.');
+              this.clear();
+              this.loaddata(0);
+            }
+            else if (data.message == "duplicate") {
+              this.swal.info('Data already exist. Please enter new data');
+              this.loaddata(0);
+            }
+            else if (data.message == "not found") {
+              this.swal.info('Data exist not exist');
+              this.loaddata(0);
+            }
+            else {
+    
+            }
+          });
+      }
+      resetform() {
+        this.priorityfrm.reset();
+        this.fm.priorityId.setValue(0);
+        this.priorityfrm.controls.priorityType.setValue('');
+      }
+      Updatedata(id) {
+        this.selectedIndex=id;
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+        (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+        this.typemasterService.getPrioritybyid(id)
+          .subscribe((response) => {
+            if (response.status) {
+              this.priorityfrm.patchValue(response.data);
+              this.pkey = response.data.priorityId;
+            }
+          },
+            (error) => {
+    
+            });
+      }
+      applyFilter() {
+        this.page = 1; this.pageNumber = 0;
+        this.loaddata(this.flag);
+        // this.pageChanged(this.pageEvent);
+      }
+      clearSearchInput(){
+        this.sfm.keyword.setValue('');
+        this.applyFilter()
+     }
+    //  openModal() {
+    //   const dialogRef = this.dialog.open(ImportDataComponent, {
+    //     width: '500px',
+    //     data:{modalTitle: "Import Priority Master Data",tablename:"tblPriority",columname:"PriorityCode",columname1:"PriorityName"},
+    //   });
+    //   dialogRef.afterClosed().subscribe(result => {
+    //     if (result === 'success') {
+    //       this.loaddata(this.flag);
+    //     }
+    //   });
+    // }
+  
+    clear() {
+      this.priorityfrm.reset();
+      this.priorityfrm.controls.priorityId.setValue(0);
+      this.priorityfrm.controls.priorityType.setValue('');
+      (document.getElementById('abc') as HTMLElement).focus();
+    }
+    close() {
+      this.priorityfrm.reset();
+      this.priorityfrm.controls.priorityId.setValue(0);
+      this.priorityfrm.controls.priorityType.setValue('');
+      (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
+      (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+    }
+    generateExcel() {
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('True');
+      this.typemasterService.getPriorityLists(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+        this.swal.info('No data to Export');
+      else
+      this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+  
+      });
+    }
+    exportAsXLSX(data: any[]): void {
+      data.forEach((item) => {
+        delete item.priorityId, delete item.isPostpone,
+          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      })
+      this.exportExcelService.exportAsExcelFile(data, 'Priority', 'Priority Master');
+    }
+  
+    exportLoadSheet() {
+      var data;
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+        data = numSelected;
+        data.forEach((item) => {
+          delete item.priorityId,
+            delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+        })
+      }
+      else
+        data = [{ priorityCode: '', priorityName: '', priorityType: '',dangerousGood: '', description: '' }];
+      this.exportExcelService.LoadSheet(data, 'PriorityLoadSheet', 'Priority Load Sheet',3);
+    }
+    onPageChange(event: any) {
+      if (event == undefined) {
+  
+      }
+      else {
+      this.rows =  event.rows;
+      this.pageNumber =  event.page;
+      this.loaddata(this.flag);
+      }
+  }
+}

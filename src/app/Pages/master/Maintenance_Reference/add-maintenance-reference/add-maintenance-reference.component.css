@@ -1,0 +1,15 @@
+.red{
+    border-color: red !important;
+  }  
+  /*SWAL style*/
+.swal2-icon .swal2-icon-content {
+    font-size: 2.4rem !important;
+  }
+  .swal2-title
+  {
+    font-size: 1.1rem;
+  }
+  .swal2-icon{
+    height: 3rem !important;
+    width: 3rem !important;
+  }
