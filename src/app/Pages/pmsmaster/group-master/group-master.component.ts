@@ -1,0 +1,482 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { RightsModel } from '../../Models/page-rights';
+import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { Router } from '@angular/router';
+import { PmsgroupService } from 'src/app/services/pmsgroup.service';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { Keys } from '../../Shared/localKeys';
+import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
+import { ShipmasterService } from 'src/app/services/shipmaster.service';
+declare let $,Swal: any;
+@Component({
+  selector: 'app-group-master',
+  templateUrl: './group-master.component.html',
+  styleUrls: ['./group-master.component.css']
+})
+export class GroupMasterComponent implements OnInit{
+  vessels: any;
+  storeItemsfrm: FormGroup;
+  pmsgroupfrm: FormGroup; flag; modalTitle: string; tablename: string;
+  Inventorytypelist: any; PMSGlist: any; pkey: number = 0; selected: boolean = false;
+  searchForm: FormGroup; mainPageTotal: number; storePageTotal: number=0; storeItemPageTotal: number=0;
+  parentpmsgroupid: number = 0;page: number = 1;
+  dataSource: any[];storeItemsdataSource: any[];storeLinkedDataSource: any[];
+  selection: any[];rights: RightsModel;
+  GroupName: string = ""; GroupCode: string = ""; ParentGroup: string = ""; InventoryType: string = ""; Consumables: string = ""; AccountCode: string = "";
+  selectionStoreItems: any[];selectionLinkedStore: any[];pmsgroupid: any;
+  parentGroupName: any[];
+  ShipId: any;pageNumber: number = 0;storePageNumber: number = 0;
+  storeRows: number = 20;
+  rows: number = 20;
+  constructor(private fb: FormBuilder, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,
+    private router: Router, private pmsgroupService: PmsgroupService, private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
+
+
+    ngOnInit(): void {
+      const userSession = localStorage.getItem(Keys.token);
+      if (userSession == null || userSession == '' || userSession == undefined)
+      {
+       this.swal.infoPopUp("Your session has expired. please log in again to continue")
+        this.router.navigateByUrl('/login');
+      }
+  
+      this.searchForm = this.fb.group({
+        pageNumber: [''],
+        pageSize: [this.rows],
+        status: ['0'],
+        keyword: [''],
+        excel: [''],
+        shipId: ['']
+      });
+      this.pmsgroupfrm = this.fb.group({
+        pmsGroupId: [0],
+        groupName: ['', [Validators.required]],
+        groupCode: ['', [Validators.required]],
+        parentGroupId: [''],
+        inventoryTypeId: [''],
+        consumables: [''],
+        accountCode: [''],
+      });
+      this.storeItemsfrm = this.fb.group({
+        storeId: [0],
+        vesselId: [''],
+        groupId: [''],
+        groupIds: ['']
+      });
+      this.loaddata(0);
+      this.loadRights();
+       
+      this.FillPMSGroups();
+      this.fillInventorytype();
+      this.loadVessels();
+      //this.loaddataForStoreItems();
+      // this.selectInventory = 0; this.selectedgroup = 0; this.selectstores = 0;
+    }
+    get sfm() { return this.searchForm.controls };
+    get fm() { return this.pmsgroupfrm.controls };
+    get sifm() { return this.storeItemsfrm.controls };
+
+    clear() {
+      this.pmsgroupfrm.reset();
+      this.pmsgroupfrm.controls.pmsGroupId.setValue(0);
+      this.pmsgroupfrm.controls.parentGroupId.setValue('');
+      this.pmsgroupfrm.controls.inventoryTypeId.setValue('');
+      (document.getElementById('abc') as HTMLElement).focus();
+    }
+  
+    loadRights() {
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsMasterNavEnum.groupMaster).subscribe((response) => {
+        if (response.status) {
+          this.rights = response.data;
+        } else {
+          this.rights = new RightsModel();
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+        }
+        if (!this.rights.viewRight) {
+          alert('you have no view right')
+          this.router.navigate(['welcome']);
+        }
+      }, (error) => {
+        console.log(error);
+      })
+    }
+    loadVessels() {
+      this.vesselManagementService.getVessels(0)
+        .subscribe((response) => {
+          if (response.status) {
+            this.vessels = response.data;
+          } else {
+            this.vessels = [];
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
+    fillInventorytype() {
+      this.unitservice.getinventorydata(0)
+        .subscribe((response) => {
+          if (response.status) {
+            this.Inventorytypelist = response.data;
+          } else {
+            this.Inventorytypelist = [];
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
+    FillPMSGroups() {
+      this.pmsgroupService.GetPMSGroupdata(0)
+        .subscribe((response) => {
+          if (response.status) {
+            this.PMSGlist = response.data.filter(x => x.pmsGroupId != this.parentpmsgroupid);
+          } else {
+            this.PMSGlist = [];
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
+
+    DeleteData() {
+      var message = ""
+      var title = "";
+  
+      // if (this.flag == 1) {
+      //   message = "Un-archived successfully.";
+      //   title = "you want to un-archive data."
+      // }
+      // else {
+        message = "Archived successfully.";
+        title = "you want to archive data."
+  
+      // }
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.pmsgroupService.archivePMGGroup(numSelected).subscribe(result => {
+              this.selection=[];
+              this.swal.success(message);
+              this.loaddata(this.flag);
+            })
+          }
+        })
+      } else {
+        this.swal.info('Select at least one row');
+      }
+    }
+  
+    UnArchiveData(){
+      var message = ""
+      var title = "";
+      // if (this.flag == 1) {
+        message = "Un-archived successfully.";
+        title = "you want to un-archive data."
+      // }
+      // else {
+      //   message = "Archived successfully.";
+      //   title = "you want to archive data."
+  
+      // }
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+  
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.pmsgroupService.UnArchivePMGGroup(numSelected).subscribe(result => {
+              this.selection=[];
+              this.swal.success(message);
+              this.loaddata(this.flag);
+            })
+  
+          }
+        })
+  
+      } else {
+        this.swal.info('Select at least one row')
+      }
+  
+  
+    }
+    loaddataForStoreItems(shipId) {
+  
+      this.ShipId = shipId;
+      this.sfm.pageNumber.setValue(this.storePageNumber);
+      this.sfm.pageSize.setValue(this.storeRows);
+      this.sfm.shipId.setValue(shipId);
+      this.pmsgroupService.GetGroupdataforStoreItems(this.searchForm.value)
+        .subscribe(response => {
+          this.storeItemsdataSource = response.data;
+          this.storeItemPageTotal = response.total;
+        })
+       
+      this.pmsgroupService.GetStoreLinkedGroups(this.searchForm.value)
+        .subscribe(response => {
+          this.storeLinkedDataSource = response.data;
+          this.storePageTotal = response.total;
+        })
+  
+    }
+    loaddata(status: number) {
+      this.selection=[];
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('False');
+      this.pmsgroupService.GetPMSGrouplist(this.searchForm.value)
+        .subscribe(response => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.mainPageTotal = response.total;
+        
+          this.clear();
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        });
+    }
+    filteredData() {
+      this.page = 1; this.pageNumber = 0;
+      this.loaddata(this.flag);
+      // this.pageChanged(this.pageEvent);
+    }
+    
+    clearSearchInput() {
+      this.sfm.keyword.setValue('');
+      this.filteredData()
+    }
+    onSubmit(form: any) {
+      const fmdata = new FormData();
+      fmdata.append('data', JSON.stringify(form.value));
+      this.pmsgroupService.addPMS(form.value)
+        .subscribe(data => {
+          if (data.message == "data added") {
+            this.swal.success('Added successfully.');
+            this.loaddata(0); this.close();
+          }
+          else if (data.message == "updated") {
+            this.swal.success('Data has been updated successfully.');
+            this.loaddata(0); this.close();
+          }
+          else if (data.message == "duplicate") {
+            this.swal.info('Data already exist. Please enter new data');
+            this.loaddata(0);
+          }
+          else if (data.message == "not found") {
+            this.swal.info('Data exist not exist');
+            this.loaddata(0);
+          }
+          else {
+  
+          }
+        });
+    }
+    resetform() {
+      this.pmsgroupfrm.reset();
+      this.fm.unitMasterId.setValue(0);
+    }
+    Updatedata(id) {
+      this.parentpmsgroupid = id;
+         (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+         (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+         this.pmsgroupService.getPMSbyid(id)
+           .subscribe((response) => {
+             if (response.status) {
+               this.pmsgroupfrm.patchValue(response.data);
+               if (response.data.parentGroupId <= 0)
+                 this.pmsgroupfrm.controls.parentGroupId.setValue(this.parentpmsgroupid);
+               this.pkey = response.data.pmsGroupId;
+             }
+           },
+             (error) => {
+     
+             });
+       }
+     
+       close() {
+         this.pmsgroupfrm.reset();
+         this.pmsgroupfrm.controls.pmsGroupId.setValue(0);
+         this.pmsgroupfrm.controls.parentGroupId.setValue('');
+         this.pmsgroupfrm.controls.inventoryTypeId.setValue('');
+         this.pmsgroupfrm.controls.consumables.setValue('');
+         (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
+         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+       }
+     
+       filterdataoncolumnbased() {
+         this.sfm.pageNumber.setValue(this.pageNumber);
+         this.sfm.pageSize.setValue(this.rows);
+         this.sfm.GroupName.setValue(this.GroupName)
+         this.sfm.GroupCode.setValue(this.GroupCode);
+         this.sfm.ParentGroup.setValue(this.ParentGroup);
+         this.sfm.InventoryType.setValue(this.InventoryType)
+         this.sfm.Consumables.setValue(this.Consumables);
+         this.sfm.AccountCode.setValue(this.AccountCode);
+         this.pmsgroupService.GetPMSGrouplist(this.searchForm.value)
+           .subscribe(response => {
+             this.dataSource = response.data;
+             this.mainPageTotal = response.total;
+           });
+       }
+       //#region "Export data to excel"
+  generateExcel() {    
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('True');
+    this.pmsgroupService.GetPMSGrouplist(this.searchForm.value)
+    .subscribe((response) => {
+      if (response.data.length == 0)
+      this.swal.info('No data to Export');
+    else
+    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+    });
+  }
+  exportAsXLSX(data: any[]): void {
+    data.forEach((item) => {
+      if (item.inventoryTypeId)
+      {item.inventoryType = item.inventoryTypeMaster.inventoryType;}
+      if(item.parentGroupId>0)
+      {
+        item.parentGroup = item.pmsGroups?.groupName;
+      }
+      else
+      {
+        item.parentGroup = '';
+      }
+      delete item.pmsGroupId, delete item.inventoryTypeId, delete item.parentGroupId, 
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy,
+        delete item.inventoryTypeMaster, delete item.pmsGroups
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Group Master', 'Group Master');
+  }
+  //#endregion
+
+  exportLoadSheet() {
+    var data;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      data = numSelected;
+      data.forEach((item) => {
+        delete item.engineTypeId,
+          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      })
+    }
+    else
+      data = [{ groupCode: '', groupName: '', parentGroup: '', inventoryType: '', consumables: '', accountCode: '', }];
+    this.exportExcelService.LoadSheet(data, 'PMSGroupLoadSheet', 'PMS Group Load Sheet', 3);
+  }
+
+  // openModal() {
+  //   const dialogRef = this.dialog.open(ImportDataComponent, {
+  //     width: '500px',
+  //     data: { modalTitle: "Import Group Master", tablename: "tblPMSGroup", columname: "GroupName", columname1: "GroupCode" },
+  //   });
+  //   dialogRef.afterClosed().subscribe(result => {
+  //     if (result === 'success') {
+  //       this.loaddata(this.flag);
+  //     }
+  //   });
+  // }
+  closeModal() {
+    this.sifm.vesselId.setValue('');
+    this.storeItemsdataSource = [];
+    this.storeLinkedDataSource = [];
+    $("#addStoreitemsModal").modal('hide');
+    this.selectionStoreItems=[];
+    this.selectionLinkedStore=[];
+  }
+  submitStoreitems(VesselId) {
+    if (VesselId == null || VesselId == '') {
+      this.swal.info('Please select vessel');
+      return;
+    }
+    const formData = new FormData();
+    const numSelected = this.storeItemsdataSource.filter((val) => this.selectionStoreItems?.includes(val));
+    if(numSelected.length>0)
+    {
+    this.storeItemsfrm.controls.vesselId.setValue(VesselId);
+    this.storeItemsfrm.controls.groupIds.setValue(numSelected.map(x => x.pmsGroupId).join(','));
+    formData.append('data', JSON.stringify(this.storeItemsfrm.value));
+    this.shipmasterService.AddStoreitems(formData)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Data has been updated successfully.');
+          this.clearSelection();
+          this.loaddataForStoreItems(VesselId);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clearSelection();
+          this.loaddataForStoreItems(VesselId);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+        }
+        else {
+
+        }
+      });
+    }
+    else
+    this.swal.info('Please select group to proceed further.');
+  }
+  clearSelection() {
+    this.storeItemsdataSource = [];
+    this.storeLinkedDataSource = [];
+    this.selectionStoreItems=[];
+    this.selectionLinkedStore=[];
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loaddata(this.flag);
+    }
+}
+onPageChangeStore(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+  this.storeRows =  event.rows;
+  this.storePageNumber =  event.page;
+  this.loaddataForStoreItems(this.ShipId);
+  }
+}
+storePageTotalGroup(event: any){
+  if (event == undefined) {
+
+  }
+  else {
+  this.storeRows =  event.rows;
+  this.storePageNumber =  event.page;
+  this.loaddataForStoreItems(this.ShipId);
+  }
+
+}
+}

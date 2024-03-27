@@ -397,7 +397,6 @@ getmcomponentlinks(status,maintenanceid): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}getmcomponentlinks/${status}/${maintenanceid}`, httpOptions);
 }
 getmcomponentlinkss(formData): Observable<any> {  
-  console.log(formData)
   return this.httpClient.get<any[]>(`${this.linkurl}getmcomponentlinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&MaintenanceId=${formData.maintenanceId}`, httpOptions);
 }
 //Get PMS by id

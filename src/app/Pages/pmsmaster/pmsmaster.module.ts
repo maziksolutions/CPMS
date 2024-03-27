@@ -14,16 +14,23 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { DirectivesModule } from 'src/app/directives.module';
 import { AddSpareAssemblyComponent } from './spare-assembly/add-spare-assembly/add-spare-assembly.component';
 import { ClassificationSurveyComponent } from './classification-survey/classification-survey.component';
+import { GroupMasterComponent } from './group-master/group-master.component';
+import { ListMaintenanceComponent } from './maintenance-master/list-maintenance/list-maintenance.component';
+import { AddMaintenanceComponent } from './maintenance-master/add-maintenance/add-maintenance.component';
+import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
   declarations: [
     SpareAssemblyComponent,
     AddSpareAssemblyComponent,
-    ClassificationSurveyComponent
+    ClassificationSurveyComponent,
+    GroupMasterComponent,
+    ListMaintenanceComponent,
+    AddMaintenanceComponent
   ],
   imports: [
-    CommonModule,FormsModule,TableModule,PaginatorModule,
+    CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,
     PmsmasterRoutingModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]

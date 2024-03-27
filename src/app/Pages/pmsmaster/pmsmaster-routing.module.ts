@@ -5,6 +5,9 @@ import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.se
 import { SpareAssemblyComponent } from './spare-assembly/spare-assembly/spare-assembly.component';
 import { AddSpareAssemblyComponent } from './spare-assembly/add-spare-assembly/add-spare-assembly.component';
 import { ClassificationSurveyComponent } from './classification-survey/classification-survey.component';
+import { GroupMasterComponent } from './group-master/group-master.component';
+import { ListMaintenanceComponent } from './maintenance-master/list-maintenance/list-maintenance.component';
+import { AddMaintenanceComponent } from './maintenance-master/add-maintenance/add-maintenance.component';
 
 
 const routes: Routes = [{
@@ -13,6 +16,9 @@ const routes: Routes = [{
     {path: 'spareAssembly/:id',component: SpareAssemblyComponent ,canActivate:[Guard]},
     {path: 'addSpareAssembly/:id',component: AddSpareAssemblyComponent ,canActivate:[Guard]},
     { path: "classificationSurvey", component: ClassificationSurveyComponent ,canActivate:[Guard]},
+    { path: 'groupMaster', component: GroupMasterComponent ,canActivate:[Guard]},
+    { path: 'listmaintenance/:id', component: ListMaintenanceComponent ,canActivate:[Guard]},
+    { path: 'addmaintenance/:id', component: AddMaintenanceComponent ,canActivate:[Guard]},
   ]}
 ];
 
