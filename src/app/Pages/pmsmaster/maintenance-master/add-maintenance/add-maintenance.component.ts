@@ -80,7 +80,8 @@ export class AddMaintenanceComponent implements OnInit{
         }
     
         $('#listmaintenance').addClass('active');
-        this.MaintenanceId = this.route.snapshot.paramMap.get('id');
+        var mid:any=this.route.snapshot.paramMap.get('id');
+        this.MaintenanceId = mid;
         this.maintenancefrm = this.fb.group({
           maintenanceId: [0],
           //jobCode: ['', [Validators.required]],
@@ -177,6 +178,8 @@ export class AddMaintenanceComponent implements OnInit{
           tooltipField:'description',
           disabled:true
         };
+
+       
         this.loadReference();
         this.fillJobCategory();
         this.fillJobtype();
@@ -195,10 +198,8 @@ export class AddMaintenanceComponent implements OnInit{
         this.loadmaintenanceJobLink(0);
         this.loadCSMJobs();
         this.loadRights();
-        if (parseInt(this.MaintenanceId) > 0) {    
-          this.cancelEditComponent();  
-            this.Updatedata(this.MaintenanceId);
-            
+        if (parseInt(mid) > 0) {  
+          this.Updatedata(this.MaintenanceId);          
         }
         else {
           this.editComponent();
@@ -211,6 +212,7 @@ export class AddMaintenanceComponent implements OnInit{
       get cfm() { return this.classificationfrm.controls };
       get spfm(){ return this.sparefrm.controls };
       get chfm(){return this.checksfrm.controls};
+
       getdatabymaintenance(id) {
         this.pmsgroupService.getmaintenancebyid(id)
           .subscribe((response) => {
@@ -260,6 +262,7 @@ export class AddMaintenanceComponent implements OnInit{
                 $("#windowEnd").attr("readonly", false);
               }
               this.maintenancefrm.patchValue(response.data);  
+              this.cancelEditComponent();    
             }
           },
             (error) => {
@@ -795,7 +798,7 @@ clearsparesfrm() {
 }
 loadsparesdata(status: number) {
   this.selectionspares=[];
-  this.pmsgroupService.getmaintenancesparesLink(status, this.MaintenanceId)
+  this.pmsgroupService.getmaintenancesparesLinkByDTO(status, this.MaintenanceId)
     .subscribe(response => {
       this.flags = status;
       this.sparesdataSource = response.data;
@@ -953,10 +956,10 @@ loadUser(){
     this.userData = response.data;
   });
 }
-// getUserName(userId){
-// var UserName =  this.userData.filter(x=>x.userId==userId);
-// return UserName[0]?.firstName+' '+UserName[0]?.lastName;
-// }
+getUserName(userId){
+var UserName =  this.userData.filter(x=>x.userId==userId);
+return UserName[0]?.firstName+' '+UserName[0]?.lastName;
+}
 
 submitattachmentfrm(form: any) {
   if (this.MaintenanceId == 0) {
@@ -1233,36 +1236,8 @@ editComponent() {
 }
 cancelEditComponent() {  
   this.isMultiSelectDisable=true;
-  // this.maintenancefrm.controls.jobName.disable();
-  // this.maintenancefrm.controls.jobCategoryId.disable();
-  // this.maintenancefrm.controls.jobTypeId.disable();
-  // this.maintenancefrm.controls.jobGroupId.disable();
-  // this.maintenancefrm.controls.nonRoutine.disable();
-  // this.maintenancefrm.controls.isInactive.disable();
-  // this.maintenancefrm.controls.isCritical.disable();
-  // this.maintenancefrm.controls.jobDescription.disable();
-  // this.maintenancefrm.controls.responsibilityId.disable();
-  // this.maintenancefrm.controls.frequencyType.disable();
-  // this.maintenancefrm.controls.alternateFrequencyType.disable();
-  // this.maintenancefrm.controls.alternateFrequency.disable();
-  // this.maintenancefrm.controls.manualWindow.disable();
-  // this.maintenancefrm.controls.frequency.disable();
-  // this.maintenancefrm.controls.asRequired.disable();
-  // this.maintenancefrm.controls.isConditionBased.disable();
-  // this.maintenancefrm.controls.isUnitBased.disable();
-
-  
-  // this.checksfrm.controls.riskAssesment.disable();
-  // this.checksfrm.controls.safetyChecklist.disable();
-  // this.checksfrm.controls.companyApproval.disable();
-  // this.checksfrm.controls.techForm.disable();
-  // this.checksfrm.controls.moc.disable();
-  // this.checksfrm.controls.isPhotoMandatory.disable();
-  // this.checksfrm.controls.task.disable();
-
-  // $("#tab1 :input").prop("disabled", true);
   $("#tab1 :input").attr("disabled", true);
-  $("#tab3 :input").attr("disabled", true);
+  $("#tab3 :input").attr("disabled", true); 
 
   $("#btnSubmit").attr("disabled", false);
   $("#btnEdit").attr("disabled", false);
@@ -1412,6 +1387,16 @@ onPageChangeAttachment(event: any) {
   this.rows =  event.rows;
   this.pageNumber =  event.page;
   this.loadattachment(this.flag);
+  }
+}
+onPageChangeJob(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+  this.rows =  event.rows;
+  this.pageNumber =  event.page;
+  this.loadmaintenanceJobLink(this.flagm);
   }
 }
 }

@@ -1,0 +1,177 @@
+<div class="card px-3 py-2 mb-1">
+    <!--/.bg-holder-->
+  
+    <div class="position-relative">
+      <div class="row">
+        <div class="col-lg-3">
+          <h5 class="mb-0">Ship Spare Master</h5>
+          <span class="btn-sm ps-0 text-primary fw-bold">Ship Master<span
+              class="fas fa-chevron-right ms-1 fs--2"></span></span>
+          <span class="btn-sm p-0">Ship Spare Master</span>
+        </div>
+        <div class="col-lg-9">
+          <form [formGroup]="searchForm">
+            <div class="form-inline float-end m-t-10">
+  
+              <select class="form-control form-small form-select mb-d3" formControlName="vesselId"
+                (change)="filteredData()">
+                <option selected="" value="0" disabled>Select Ship</option>
+                <option *ngFor="let item of vessels" value="{{item.vesselId}}">
+                  {{item.vesselName | titlecase}}
+                </option>
+              </select>
+              <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>
+              <select class="form-control form-small form-select mb-d3" #docStatus formControlName="status"
+                (change)="loaddata($any($event.target).value)">
+                <option selected="" value="0">Active Data</option>
+                <option value="1">Archive Data</option>
+                <option value="2">All Data</option>
+              </select>
+              &nbsp;
+              <input type="text" class="form-control form-small mb-d3 d-input" 
+                formControlName="keyword" placeholder="Search" (keydown.enter)="filteredData()"
+                style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+              <button class="btn btn-primary form-small m-r-5 m-r-d0 mb-d3" pTooltip="Search" tooltipPosition="bottom"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" (click)="filteredData()" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                  aria-hidden="true"></i></button>
+              <button class="btn btn-primary form-small m-r-5"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"
+                aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+  
+              <a *ngIf="rights?.addRight"  (click)="routerLinkAdd()" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
+                title="" pTooltip="Add" tooltipPosition="bottom" aria-label=""><i class="fas fa-plus text-primary"></i></a>
+                <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                    class="fas fa-trash text-danger"></i></a>
+                    <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                    data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                        class="fas fa-trash-restore text-primary"></i></a>
+                    <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                    data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                        class="fas fa-trash-restore text-primary"></i></a>
+  
+              <a *ngIf="rights?.importRight"class="px-1" type="button" (click)="generateExcel()" data-bs-toggle="tooltip" data-bs-placement="top"
+              pTooltip="Excel" tooltipPosition="bottom" aria-label=""><i
+                  class="fas fa-file-excel text-success"></i></a>
+              <a *ngIf="rights?.importRight" class="px-1" (click)="exportLoadSheet()" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
+              pTooltip="Export load data sheet" tooltipPosition="bottom" aria-label=""><i
+                  class="fas fa-file-export text-primary"></i></a>
+              <a *ngIf="rights?.addRight" class="" type="button" data-bs-toggle="tooltip" (click)="openModal()" data-bs-placement="top"
+                pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i
+                  class="fas fa-file-download text-primary"></i></a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+
+  <div class="card mb-3">
+
+    <div class="card-body">
+          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipSpareId" [resizableColumns]="true" [rows]="20"
+          responsiveLayout="stack"
+          styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+           [(selection)]="selection" 
+          >
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="critical" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    
+                  <p-sortIcon field="critical"></p-sortIcon>
+                </div>      
+              </th>
+              <th style="width:50px !important;">
+                <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+            </th>
+  
+              <th pSortableColumn="inventoryName" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Name
+                  <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="inventoryName"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="inventoryCode" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Code
+                  <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                  <p-sortIcon field="inventoryCode"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="shipSpareAssembly" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Spare Assembly
+                  <p-columnFilter type="text" field="shipSpareAssembly" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipSpareAssembly"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="makerReference" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Maker Reference
+                  <p-columnFilter type="text" field="makerReference" display="menu"></p-columnFilter>
+                  <p-sortIcon field="makerReference"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="position" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Location
+                  <p-columnFilter type="text" field="position" display="menu"></p-columnFilter>
+                  <p-sortIcon field="position"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="reOrderQty" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Reorder Quantity
+                  <p-columnFilter type="text" field="reOrderQty" display="menu"></p-columnFilter>
+                  <p-sortIcon field="reOrderQty"></p-sortIcon>
+                </div>      
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-data>
+            <tr>
+              <td>
+                <a pTooltip="Hazardous Spare" tooltipPosition="bottom"> <i *ngIf="data.hazardous==true" class="fas fa-radiation text-danger"></i></a>&nbsp;
+           <a  pTooltip="Critical Spare" tooltipPosition="bottom"><i *ngIf="data.critical==true" class="fas fa-exclamation-triangle text-danger"></i></a>
+            </td>
+              <td>
+                <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            </td>
+            <td pTooltip="{{data.inventoryName | titlecase}}" tooltipPosition="bottom">
+                <a [routerLink]="['/shipmaster/addShipSpareParts',data.shipSpareId,data.vesselId]" [ngClass]="{'red':data.isDeleted==true}"> {{data.inventoryName | titlecase}}</a>   
+            </td>
+            <td pTooltip="{{data.inventoryCode | titlecase}}" tooltipPosition="bottom">
+                <span [ngClass]="{'red':data.isDeleted==true}">{{data.inventoryCode | titlecase}}</span>
+  
+            </td>
+            <td pTooltip="{{data.shipSpareAssembly | titlecase}}" tooltipPosition="bottom">
+                <span [ngClass]="{'red':data.isDeleted==true}">{{data.shipSpareAssembly | titlecase}}</span>
+            </td>
+            <td pTooltip="{{data.makerReference | titlecase}}" tooltipPosition="bottom">
+                <span [ngClass]="{'red':data.isDeleted==true}"> {{data.makerReference | titlecase}}</span> 
+            </td>
+            <td pTooltip="{{data.position | titlecase}}" tooltipPosition="bottom">
+                <span [ngClass]="{'red':data.isDeleted==true}"> {{data.position | titlecase}}  </span>
+            </td>
+            <td>
+                <span [ngClass]="{'red':data.isDeleted==true}">  {{data.reOrderQty }}  </span> 
+            </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7" style="text-align: center;">No Data found.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <div class="card flex justify-content-center">
+            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+        </div>
+
+    </div>
+  </div>

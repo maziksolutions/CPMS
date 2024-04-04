@@ -424,7 +424,9 @@ GetCounterName(status,componentId): Observable<any> {
 GetCounterJobLink(counterId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}jobCounterLinks/${counterId}`, httpOptions);
 }
-
+GetCounterJobLinks(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}jobCounterLinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
+}
 
 //Get PMS by id
 GetComponentCounterById(id):Observable<any>{  
@@ -459,6 +461,11 @@ GetJobList(vesselId, componentId):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'shipJobList/'+vesselId+'/'+componentId,httpOptions)
   .pipe(catchError(this.handleError));
 }
+GetJobListss(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}shipJobListss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipComponentId=${formData.shipComponentId}&VesselId=${formData.vesselId}`, httpOptions);
+}
+
+
 GetComponentJobLink(status,componentId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}shipComponentJobLinks/${status}/${componentId}`, httpOptions);
 }
@@ -561,7 +568,9 @@ GetmaintenanceForecastById(id): Observable<any> {
 GetShipChildComponent(id): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getShipChildComponent/${id}`, httpOptions);
 }
-
+GetShipChildComponentss(formData): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}getShipChildComponentss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
+ }
 
 //#region  Work Order
 
@@ -829,5 +838,7 @@ private handleError(error: HttpErrorResponse) {
   }
   return throwError("Some thing went wrong.Please check with administrator.");
 }
-
+loadautodata(query:string,VesselId) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC/${query}/${VesselId}`, httpOptions);
+}
 }

@@ -11,11 +11,14 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
 declare let $,Swal: any;
 @Component({
   selector: 'app-group-master',
   templateUrl: './group-master.component.html',
-  styleUrls: ['./group-master.component.css']
+  styleUrls: ['./group-master.component.css'],
+  providers: [DialogService]
 })
 export class GroupMasterComponent implements OnInit{
   vessels: any;
@@ -32,7 +35,7 @@ export class GroupMasterComponent implements OnInit{
   ShipId: any;pageNumber: number = 0;storePageNumber: number = 0;
   storeRows: number = 20;
   rows: number = 20;
-  constructor(private fb: FormBuilder, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,
+  constructor(private fb: FormBuilder,public dialog: DialogService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,
     private router: Router, private pmsgroupService: PmsgroupService, private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
 
 
@@ -300,6 +303,7 @@ export class GroupMasterComponent implements OnInit{
          this.pmsgroupService.getPMSbyid(id)
            .subscribe((response) => {
              if (response.status) {
+              $("html, body").animate({ scrollTop: 0  }, "fast");
                this.pmsgroupfrm.patchValue(response.data);
                if (response.data.parentGroupId <= 0)
                  this.pmsgroupfrm.controls.parentGroupId.setValue(this.parentpmsgroupid);
@@ -385,17 +389,17 @@ export class GroupMasterComponent implements OnInit{
     this.exportExcelService.LoadSheet(data, 'PMSGroupLoadSheet', 'PMS Group Load Sheet', 3);
   }
 
-  // openModal() {
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data: { modalTitle: "Import Group Master", tablename: "tblPMSGroup", columname: "GroupName", columname1: "GroupCode" },
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loaddata(this.flag);
-  //     }
-  //   });
-  // }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data: { modalTitle: "Import Group Master", tablename: "tblPMSGroup", columname: "GroupName", columname1: "GroupCode" },
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loaddata(this.flag);
+      }
+    });
+  }
   closeModal() {
     this.sifm.vesselId.setValue('');
     this.storeItemsdataSource = [];

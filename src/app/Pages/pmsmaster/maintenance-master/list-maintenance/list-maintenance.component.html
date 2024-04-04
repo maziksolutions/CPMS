@@ -35,9 +35,9 @@
                       class="fas fa-trash-restore text-primary"></i></a> 
               
               <a *ngIf="rights?.importRight" class="px-2" type="button" (click)="generateExcel()" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-excel text-success"></i></a>
-              <a *ngIf="rights?.importRight" class="px-2" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom"  (click)="exportLoadSheet()"
-               aria-label=""><i  class="fas fa-file-export text-primary"></i></a>  
-              <!-- <a *ngIf="rights?.addRight" class="" type="button" data-bs-toggle="tooltip" (click)="openModal()" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-download text-primary"></i></a>               -->
+              <a *ngIf="rights?.importRight" class="px-2" type="button" pTooltip="Export load data sheet" tooltipPosition="bottom" (click)="exportLoadSheet()"
+              ><i  class="fas fa-file-export text-primary"></i></a>
+              <a *ngIf="rights?.addRight" class="" type="button" data-bs-toggle="tooltip" (click)="openModal()" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-download text-primary"></i></a>              
 </div>
 </form>
         </div>
@@ -47,77 +47,8 @@
   </div>
 
   <div class="card mb-3">
-    
     <div class="card-body">
-        <div class="table-responsive scrollbar">
-          <!-- <mat-table #table [dataSource]="dataSource" matSort #mainSort="matSort"
-          class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
-          <ng-container matColumnDef="checkbox">
-              <mat-header-cell *matHeaderCellDef mat-sort-header>
-                <mat-checkbox (change)="$event ? masterToggle() : null"
-                [checked]="selection.hasValue() && isAllSelected()" *ngIf="docStatus.value!='2'"
-                [indeterminate]="selection.hasValue() && !isAllSelected()">
-            </mat-checkbox>
-              </mat-header-cell>
-              <mat-cell *matCellDef="let row">
-                  <mat-checkbox (click)="$event.stopPropagation()"
-                      (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
-                      [aria-label]="checkboxLabel(row)"></mat-checkbox>
-              </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="jobName">
-              <mat-header-cell *matHeaderCellDef mat-sort-header>Name
-              </mat-header-cell>
-              <mat-cell *matCellDef="let row" matTooltip="{{row.jobName}}">        
-                  <a [routerLink]="['/PMSmaster/addmaintenance',row.maintenanceId]" [ngClass]="{'red':row.isDeleted==true}" ><span>{{row.jobName | titlecase}}</span></a>
-              </mat-cell>
-          </ng-container> 
-          <ng-container matColumnDef="jobCategory">
-              <mat-header-cell *matHeaderCellDef mat-sort-header>Category</mat-header-cell>
-              <mat-cell *matCellDef="let row" matTooltip={{row.jobCategory}}>                       
-              <span [ngClass]="{'red':row.isDeleted==true}" >  {{row.jobCategory}}</span>
-              </mat-cell>
-          </ng-container>  
-        <ng-container matColumnDef="jobGroupType">
-          <mat-header-cell *matHeaderCellDef mat-sort-header>Group
-          </mat-header-cell>
-          <mat-cell *matCellDef="let row" matTooltip="{{row.jobGroupType}}">                       
-            <span [ngClass]="{'red':row.isDeleted==true}" >{{row.jobGroupType}}  </span>             
-          </mat-cell>
-      </ng-container> 
-      <ng-container matColumnDef="jobType">
-        <mat-header-cell *matHeaderCellDef mat-sort-header>Type
-        </mat-header-cell>
-        <mat-cell *matCellDef="let row" title={{row.jobType}}>                       
-        <span [ngClass]="{'red':row.isDeleted==true}" >  {{row.jobType}}</span>             
-        </mat-cell>
-    </ng-container> 
-  <ng-container matColumnDef="positionName">
-    <mat-header-cell *matHeaderCellDef mat-sort-header>	Responsibility
-    </mat-header-cell>
-    <mat-cell *matCellDef="let row" title={{row.positionName}}>                       
-     <span [ngClass]="{'red':row.isDeleted==true}">{{row.positionName}}</span>             
-    </mat-cell>
-</ng-container> 
-<ng-container matColumnDef="frequencyType">
-  <mat-header-cell *matHeaderCellDef mat-sort-header>Calendar Freq.
-  </mat-header-cell>
-  <mat-cell *matCellDef="let row" title={{row.frequencyType}}>                       
-   <span [ngClass]="{'red':row.isDeleted==true}">{{row.frequencyType}}</span>       
-  </mat-cell>
-</ng-container> 
-<ng-container matColumnDef="frequency">
-  <mat-header-cell *matHeaderCellDef mat-sort-header>	Interval
-  </mat-header-cell>
-  <mat-cell *matCellDef="let row" title={{row.frequency}}>                       
-    <span [ngClass]="{'red':row.isDeleted==true}">{{row.frequency}}</span>           
-  </mat-cell>
-</ng-container> 
-          <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
-          <mat-row *matRowDef="let row; columns: displayedColumns;"  [ngClass]="{'highlight': MaintenanceId == row.maintenanceId}"></mat-row>
-      </mat-table>           
-<mat-paginator [length]="pageTotal" [pageIndex]="currentPage" [pageSizeOptions]="pageSizeOptions" (page)="pageChanged($event)" showFirstLastButtons></mat-paginator> -->
-<p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobName" [resizableColumns]="true" [rows]="20"
+        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobName" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
@@ -128,14 +59,14 @@
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                     </th>
           
-                      <th pSortableColumn="jobName" pResizableColumn >
+                      <th pSortableColumn="jobName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Name
                           <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
                           <p-sortIcon field="jobName"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="jobCategory" pResizableColumn >
+                      <th pSortableColumn="jobCategory" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Category
                           <p-columnFilter type="text" field="jobCategory" display="menu"></p-columnFilter>
@@ -149,7 +80,7 @@
                           <p-sortIcon field="jobGroupType"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="jobType" pResizableColumn >
+                      <th pSortableColumn="jobType" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Type
                           <p-columnFilter type="text" field="jobType" display="menu"></p-columnFilter>
@@ -216,7 +147,6 @@
                 </p-table>
                 <div class="card flex justify-content-center">
                     <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-                </div>
-            </div>
+        </div>
     </div>
   </div>

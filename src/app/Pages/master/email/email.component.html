@@ -1,0 +1,109 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+          <div class="col-lg-4">
+            <h5 class="mb-0">Email & Data Configure limit</h5>
+              <span class="btn-sm ps-0 text-primary fw-bold">Master<span class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Register<span class="fas fa-chevron-right ms-1 fs--2"></span></span> &nbsp;
+              <span class="btn-sm p-0">Email & Data Configure limit</span>
+          </div>
+            <div class="col-lg-8">
+             
+          </div>
+        </div>
+      </div>        
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+          <div class="tab-content">
+            <div class="tab-pane preview-tab-pane active" role="tabpanel"
+              aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+              <div class="tab-content border-top py-3" id="myTabContent">
+                <form (ngSubmit)="onSubmit(emailForm)" [formGroup]="emailForm">
+                  <div class="row">
+                    <div class="col-xl-6 col-lg-12">
+                    
+                    </div>
+                    <div class="col-xl-6 col-lg-12">
+                      <div class="float-end">
+                        <button class="btn btn-primary form-small m-r-5" type="submit" [disabled]="emailForm.invalid  || !emailForm.dirty" id="btnSubmit"
+                            data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Save"
+                            aria-label=""><i class="fas fa-save"></i></button>  
+                          <button type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit" 
+                            data-bs-placement="top" title="" data-bs-original-title="Edit" aria-label=""><i class="fas fa-edit"></i></button>
+                     </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm">
+                        <fieldset class="form-group mb-0">
+                          <label for="" class="m-b-5">Email </label>
+                          <input type="email" formControlName="email" class="form-control form-small" placeholder="Email" appUppercase maxlength="500" required noWhiteSpace>
+                        </fieldset>
+                      </div>
+                      <div class="col-sm">
+                        <fieldset class="form-group mb-0">
+                          <label for="" class="m-b-5">Password </label>
+                          <input type="password" formControlName="password" class="form-control form-small" placeholder="Password" required noWhiteSpace>
+                        </fieldset>
+                      </div>
+                    <div class="col-sm" >
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Backup Send To Email</label>
+                        <input type="email" formControlName="backupSendTo" class="form-control form-small" id="abc"
+                          placeholder="Backup Send To Email" appUppercase maxlength="100" required>
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">SMTP</label>
+                        <input type="text" formControlName="smtp" class="form-control form-small" placeholder="SMTP" appUppercase maxlength="500" required>
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                        <fieldset class="form-group mb-0">
+                          <label for="" class="m-b-5">SMTP PORT</label>
+                          <input type="number" formControlName="smtpport" class="form-control form-small" placeholder="SMTP PORT" appUppercase maxlength="500" required>
+                        </fieldset>
+                      </div>                
+                  </div>
+                  <div class="row">
+                    <div class="col-sm" >
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">POP3</label>
+     <input type="text" formControlName="poP3" class="form-control form-small" placeholder="POP3" maxlength="100" required>
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">POP3 PORT</label>
+                        <input type="number" formControlName="poP3PORT" class="form-control form-small" placeholder="POP3 PORT">
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                        <fieldset class="form-group mb-0">
+                          <label for="" class="m-b-5">Record Limit  </label>
+                          <input type="number" formControlName="recordLimit" class="form-control form-small" placeholder="Record Limit" required>
+                        </fieldset>
+                      </div>               
+                      <div class="col-sm">
+                        <fieldset class="form-group mb-0">
+                          <label for="" class="m-b-5">Data Limit   </label>
+                          <input type="number" formControlName="dataLimit" class="form-control form-small" placeholder="Data Limit" required noWhiteSpace>
+                        </fieldset>
+                      </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm" >
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Status</label>
+                        <input type="text" readonly formControlName="status" class="form-control form-small" placeholder="Status" maxlength="100">
+                      </fieldset>
+                    </div>
+                  </div>
+                </form>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>

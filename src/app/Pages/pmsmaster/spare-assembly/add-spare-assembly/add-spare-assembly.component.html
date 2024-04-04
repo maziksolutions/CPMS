@@ -146,7 +146,6 @@
             </div>
             <div class="row">
               <div class="col-xl-12 col-lg-12">
-                <div id="" class="table-responsive scrollbar">
                 <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -262,7 +261,6 @@
                     <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAttach}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotalAttach" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                 </div>
 
-                </div>
               </div>
   
             </div>
@@ -290,59 +288,6 @@
               </div>
             </div>
             <hr class="mb-0">
-            <div id="" class="table-responsive scrollbar">
-              <!-- <mat-table #table [dataSource]="dataSourceSpare" matSort #linkedsparesort="matSort"
-                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
-                <ng-container matColumnDef="inventoryName">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
-                  <mat-cell *matCellDef="let row">
-                    {{row.inventoryName}}
-                  </mat-cell>
-                </ng-container>
-  
-  
-                <ng-container matColumnDef="inventoryCode">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>Code</mat-header-cell>
-                  <mat-cell *matCellDef="let row">
-                    {{row.inventoryCode}}
-                  </mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="spareAssembly">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>Spare Assembly</mat-header-cell>
-                  <mat-cell *matCellDef="let row">
-                    {{row.spareAssembly?.spareAssembly}}
-                  </mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="makerReference">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>Maker Reference</mat-header-cell>
-                  <mat-cell *matCellDef="let row">
-                    {{row.makerReference}}
-                  </mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="criticality">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>Criticality</mat-header-cell>
-                  <mat-cell *matCellDef="let row">
-                    {{row.critical==true?'Yes':'No'}}
-                  </mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="reOrderQty">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header>Reorder Qty</mat-header-cell>
-                  <mat-cell *matCellDef="let row">
-                    {{row.reOrderQty}}
-                  </mat-cell>
-                </ng-container>
-  
-  
-                <mat-header-row *matHeaderRowDef="displayedColumnsSpare; sticky:true"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedColumnsSpare;"></mat-row>
-              </mat-table>
-  
-              <mat-paginator #paginator [length]="pageTotal" [pageIndex]="currentPage" [pageSizeOptions]="pageSizeOptions"
-                (page)="pageChanged($event)" showFirstLastButtons></mat-paginator> -->
                 <p-table #dt1 [value]="dataSourceSpare"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="20"
                 responsiveLayout="stack"
                 styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -404,7 +349,7 @@
                     {{data.inventoryCode}}
                   </td>
                   <td>
-                    {{data.spareAssembly?.spareAssembly}}
+                    {{data.spareAssembly}}
                   </td>
                   <td>
                     {{data.makerReference}}
@@ -425,7 +370,6 @@
               </p-table>
               <div class="card flex justify-content-center">
                 <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChangeSpare($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-            </div>
             </div>
   </div>
           </div>

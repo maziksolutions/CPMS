@@ -68,6 +68,7 @@
 }
 
 :root, :root.light, :root .light {
+  --pms-table-bg:#fff;
   --pms-facebook: #3c5a99;
   /* ------------------------------ Colored Link ------------------------------ */
   --pms-colored-link-facebook-hover-color: #30487a;
@@ -334,7 +335,7 @@
   --pms-input-bg: #fff;
   --pms-input-color: #344050;
   --pms-input-border-color: #d8e2ef;
-  --pms-input-focus-border-color: #7597c7;
+  --pms-input-focus-border-color:#7597c7;
   --pms-input-focus-color: var(--pms-input-color);
   --pms-input-placeholder-color: #b6c1d2;
   --pms-input-plaintext-color: #5e6e82;
@@ -658,6 +659,7 @@
 }
 
 .dark {
+  --pms-table-bg:#0b1727;
   --pms-body: #232e3c;
   --pms-body-bg: #0b1727;
   --pms-body-color: #9da9bb;

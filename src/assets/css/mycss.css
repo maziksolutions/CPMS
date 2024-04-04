@@ -215,7 +215,8 @@
  tr,
  td,
  th {
-   border: 1px solid #e2e2e2 !important;
+   /* border: 1px solid #e2e2e2 !important; */
+   border: 1px solid var(--pms-input-border-color) !important;
  }
 
  .nowrap-off {
@@ -295,6 +296,7 @@
 
 .p-tooltip>.p-tooltip-text {
   font-size: small;
+  background-color: #154876;
 }
 ::-webkit-scrollbar {
   width: 5px;
@@ -339,3 +341,35 @@ tr {
 th {
   border-top:0px !important;
 }
+.p-checkbox .p-checkbox-box{
+  width: 17px !important;
+  height: 17px !important;
+  border: 1px solid #ced4da !important;
+}
+.p-datatable.p-datatable-sm .p-datatable-tbody>tr>td
+{
+  border: 1px solid var(--pms-input-border-color) !important;
+  border-bottom: none !important;
+  border-right: none !important;
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+}
+.p-datatable.p-datatable-sm .p-datatable-thead>tr>th
+{
+  border: 1px solid var(--pms-input-border-color) !important;
+  border-bottom: none !important;
+  border-right: none !important;
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+}
+
+.p-paginator
+{  
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+}
+/* .p-checkbox .p-checkbox-box
+{
+  width: 17px !important;
+  height: 17px !important;
+} */

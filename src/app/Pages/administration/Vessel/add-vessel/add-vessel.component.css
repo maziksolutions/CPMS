@@ -1,0 +1,40 @@
+.form-control {
+    padding: 0.2rem !important;
+}
+select.form-control:not([size]):not([multiple])
+{
+height: 25px;
+}
+
+.container-fluid
+{
+padding: 0 3px !important;
+}
+
+:host ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-infix
+{
+padding: 0px !important;
+}
+
+:host ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-underline
+{
+height: 0px !important;
+top:30px !important;
+background-color: #fff !important;
+bottom: 0 !important;
+visibility: hidden;
+}
+
+:host ::ng-deep  .mat-form-field-appearance-legacy .mat-form-field-label
+{
+    visibility: hidden;
+  margin-left: 10px;
+  margin-top: 5px;
+}
+.table th, .table td {
+    padding: 5px !important;
+    font-size: 13px;
+}
+.astrik {
+color: rgb(201, 31, 31) !important;
+}

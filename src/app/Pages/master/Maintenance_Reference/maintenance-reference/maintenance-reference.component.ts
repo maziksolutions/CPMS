@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { DialogService } from 'primeng/dynamicdialog';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, registerNavEnum } from 'src/app/Pages/Shared/rights-enum';
+import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
@@ -13,7 +15,8 @@ declare let $: any;
 @Component({
   selector: 'app-maintenance-reference',
   templateUrl: './maintenance-reference.component.html',
-  styleUrls: ['./maintenance-reference.component.css']
+  styleUrls: ['./maintenance-reference.component.css'],
+  providers: [DialogService]
 })
 export class MaintenanceReferenceComponent implements OnInit{
   maintenanceReferenceForm: FormGroup; flag; pkey: number = 0;
@@ -21,7 +24,7 @@ export class MaintenanceReferenceComponent implements OnInit{
   referenceId:any;Id: any; selection:any[];  PageTotal: any;
   pageNumber: number = 0;
   rows: number = 20;page: number = 1;
-  constructor(private fb: FormBuilder,private router:Router,private userManagementService: UserManagementService,
+  constructor(private fb: FormBuilder,public dialog: DialogService,private router:Router,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,private route: ActivatedRoute) { }
     ngOnDestroy() {
@@ -218,17 +221,17 @@ export class MaintenanceReferenceComponent implements OnInit{
   }];
     this.exportExcelService.LoadSheet(data, 'MaintenanceReferenceLoadSheet', 'Maintenance Reference Load Sheet',3);
   }
-  // openModal() {
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data: { modalTitle: "Import Maintenance Reference Master Data",tablename:"tblMaintenanceReference",columname:"reference"},
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loadData(0);
-  //     }
-  //   });
-  // }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data: { modalTitle: "Import Maintenance Reference Master Data",tablename:"tblMaintenanceReference",columname:"reference"},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
+  }
   onPageChange(event: any) {
     if (event == undefined) {
 

@@ -1,0 +1,195 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+            <div class="col-lg-4">
+                <h5 class="mb-0">JSA Master</h5>
+                <span class="btn-sm ps-0 text-primary fw-bold">PMS Setup<span
+                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">JSA Master</span>
+            </div>
+            <div class="col-lg-8">
+                <form [formGroup]="searchForm" >
+                <div class="form-inline float-end mt-2">
+                    <select class="form-control form-small form-select" #docStatus formControlName="status" (change)="loadData($any($event.target).value)">
+                        <option selected="" value="0">Active Data</option>
+                        <option value="1">Archive Data</option>
+                        <option value="2">All Data</option>
+                      </select>
+                      <span class="p-l-10 p-r-10 mm-t-3">|</span>
+            <input type="text" class="form-control form-small" formControlName="keyword"  (keydown.enter)="applyFilter()"
+              placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+              <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+              data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                aria-hidden="true"></i></button>
+                <button class="btn btn-primary form-small m-r-5"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                <span class="p-l-10 p-r-10 mm-t-3">|</span>
+  
+            <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1"  pTooltip="Add" tooltipPosition="bottom" type="button" data-bs-toggle="collapse"
+              data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" (click)="clear()"><i
+                class="fas fa-plus text-primary"></i></a>
+                <a *ngIf="rights?.deleteRight" class="px-2 m-r-1" type="button" (click)="DeleteData()" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" 
+              title="" aria-label=""><i class="fas fa-trash text-danger"></i></a>
+              <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+              <a *ngIf="rights?.importRight"class="px-2 m-r-1" style="color: green;" pTooltip="Excel" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""  (click)="generateExcel()" 
+              aria-label=""><i
+                  class="fas fa-file-excel"></i></a>            
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-2 bg-light">
+    <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1"
+        data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <form (ngSubmit)="onSubmit(jsaForm)" [formGroup]="jsaForm">
+                <div class="row mt-2">
+                    <div class="col-sm">
+                        <fieldset class="form-group mt-1">
+                            <label for="" class="m-b-5">Question</label>
+                            <textarea class="form-control" id="" rows="3" formControlName="question" required noWhiteSpace></textarea>                           
+                          </fieldset>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-2">
+                        <fieldset class="form-group mt-1">
+                            <label for="" class="m-b-5">S No.</label>
+                            <input type="number"  min="0" formControlName="serialNumber" class="form-control form-small"
+                                appUppercase maxlength="30" required>
+                            <!-- <input class="form-control" id="" rows="3" formControlName="serialNumber" required noWhiteSpace>
+                           <span formControlName="serialNumber" value="1">S No.1</span> -->
+                          </fieldset>
+                    </div>
+                  
+                    <div class="col-sm">
+
+                        <fieldset class="form-group mb-0">
+                            <label for="" class="m-b-5">Options</label>
+                            <select class="form-control form-small form-select" 
+                              formControlName="options">
+                              <option value="" disabled>Options</option>
+                              <option  value="Yes/No">Yes/No</option>
+                              <option  value="True/False">True/False</option>
+                            </select>
+                          </fieldset>
+                    </div>
+                    <div class="col-sm">
+                        <fieldset *ngIf="this.fm.options.value=='Yes/No'" class="form-group mb-0">
+                            <label for="" class="m-b-5">Answer</label>
+                            <select class="form-control form-small form-select" 
+                              formControlName="answer" required>
+                              <option value="" disabled>Answer</option>
+                              <option  value="Yes">Yes</option>
+                              <option  value="No">No</option>
+                            </select>
+                          </fieldset>
+                          <fieldset *ngIf="this.fm.options.value=='True/False'" class="form-group mb-0" required>
+                            <label for="" class="m-b-5">Answer</label>
+                            <select class="form-control form-small form-select" 
+                              formControlName="answer">
+                              <option value="" disabled>Answer</option>
+                              <option  value="True">True</option>
+                              <option  value="False">False</option>
+                            </select>
+                          </fieldset>
+                    </div>
+                </div>             
+                      <div class="row mt-2">
+                        <div class="col-md-2">
+                            <button *ngIf="rights?.ammendRight || this.fm.jsaId.value=='0'"  type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="jsaForm.invalid || !jsaForm.dirty"><i
+                                    class="fas fa-save"></i></button>
+                            <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" (click)="close()" 
+                                data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i
+                                    class="fas fa-ban"></i></button>
+                        </div>
+                      </div>     
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="card mb-3">
+    <div class="card-body">
+              <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jsaId" [resizableColumns]="true" [rows]="20"
+              responsiveLayout="stack"
+              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+               [(selection)]="selection" 
+              >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th style="width:50px !important;">
+                    <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                </th>
+      
+                  <th pSortableColumn="serialNumber" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        S No.
+                      <p-columnFilter type="text" field="serialNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="serialNumber"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="question" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Question
+                      <p-columnFilter type="text" field="question" display="menu"></p-columnFilter>
+                      <p-sortIcon field="question"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="options" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Options
+                      <p-columnFilter type="text" field="options" display="menu"></p-columnFilter>
+                      <p-sortIcon field="options"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="answer" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Answer
+                      <p-columnFilter type="text" field="answer" display="menu"></p-columnFilter>
+                      <p-sortIcon field="answer"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                </td>
+                <td>
+                    <span  [ngClass]="{'red':data.isDeleted==true}">{{data.serialNumber}}</span>
+                </td>
+                <td>
+                    <a (click)="Updatedata(data.jsaId)" class="show px-2 m-r-5" type="button" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"
+                        data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><span>{{data.question}}</span></a>
+                </td>
+                <td>
+                    <span  [ngClass]="{'red':data.isDeleted==true}">{{data.options}}</span>
+                </td>
+                <td>
+                    <span  [ngClass]="{'red':data.isDeleted==true}">{{data.answer}}</span>
+                </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            <div class="card flex justify-content-center">
+                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            </div>
+    </div>
+</div>

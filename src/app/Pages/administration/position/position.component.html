@@ -1,0 +1,181 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+            <div class="col-lg-4">
+                <h5 class="mb-0">Position Master</h5>
+                <span class="btn-sm ps-0 text-primary fw-bold">Administration
+                    <span
+                        class="fas fa-chevron-right ms-1 fs--2"></span></span>
+                        <!-- <span class="btn-sm p-0">Register
+                            <span
+                        class="fas fa-chevron-right ms-1 fs--2"></span></span> -->
+                        <span class="btn-sm p-0">Position Master</span>
+            </div>
+            <div class="col-lg-8">
+                <form [formGroup]="searchForm" >
+                <div class="form-inline float-end mt-2">
+                    <select class="form-control form-small form-select" formControlName="status"#docStatus (change)="loadData($any($event.target).value)">
+                        <option selected="" value="0">Active Data</option>
+                        <option value="1">Archive Data</option>
+                        <option value="2">All Data</option>
+                    </select>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                    <input type="text" class="form-control form-small" formControlName="keyword"  (keydown.enter)="applyFilter()"
+                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                    <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title=""
+                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
+                    <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse" (click)="clear()"
+                        data-bs-target="#collapse1" aria-expanded="true" pTooltip="Add" tooltipPosition="bottom"aria-controls="collapse1"><i
+                            class="fas fa-plus text-primary"></i></a>
+
+                            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                            data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-trash text-danger"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+
+                            <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()" 
+                            aria-label=""><i
+                                class="fas fa-file-excel"></i></a>
+
+                   
+                                <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom" (click)="exportLoadSheet()"  
+                                aria-label=""><i
+                                    class="fas fa-file-export text-primary"></i></a>
+
+                                    <a *ngIf="rights?.addRight" class="" (click)="openModal()" type="button"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-download text-primary"></i></a>
+
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="card mb-2 bg-light">
+    <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1"
+        data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <form (ngSubmit)="onSubmit(positionForm)" [formGroup]="positionForm">
+                <div class="row">
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <input type="text" formControlName="positionName" class="form-control form-small" placeholder="Position Name" appUppercase maxlength="100" required noWhiteSpace>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <select class="form-control form-small form-select" id="basicSelect" formControlName="managementLevel" required>
+                                <option value="0" disabled>Select Management Level</option>
+                                <option value="TopManagement">Top Management</option>
+                                <option value="MiddelManagement">Middel Management</option>
+                                <option value="LowManagement">Low Management</option>
+                              </select>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <select class="form-control form-small form-select" id="basicSelect" formControlName="siteRole" required>
+                                <option value="" disabled>Select Site</option>
+                                <option value="Vessel">Vessel</option>
+                                <option value="Shore">Shore</option>
+                              </select>
+                        </fieldset>
+                    </div>
+
+
+                    <div class="col-md-2">
+                        <button *ngIf="rights?.ammendRight || this.fm.userPositionId.value=='0'" type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="positionForm.invalid"><i
+                                class="fas fa-save"></i></button>
+                        <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" (click)="close()" 
+                            data-bs-placement="top"pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-ban"></i></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="card mb-3">
+
+    <div class="card-body">
+          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="userPositionId" [resizableColumns]="true" [rows]="20"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                   [(selection)]="selection" 
+                  >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                    </th>
+          
+                      <th pSortableColumn="positionName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Position Name
+                          <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="positionName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="managementLevel" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Management Level
+                          <p-columnFilter type="text" field="managementLevel" display="menu"></p-columnFilter>
+                          <p-sortIcon field="managementLevel"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="siteRole" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Site
+                          <p-columnFilter type="text" field="siteRole" display="menu"></p-columnFilter>
+                          <p-sortIcon field="siteRole"></p-sortIcon>
+                        </div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <a (click)="Updatedata(data.userPositionId)"   class="show px-2 m-r-5" type="button" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"
+                        data-bs-target="#collapse1" type="button"  aria-expanded="true" aria-controls="collapse1"> {{data.positionName}}</a>    
+                    </td>
+                    <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}"> {{data.managementLevel}} </span>
+                    </td>
+                    <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}">  {{data.siteRole}} </span>
+                    </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+
+                <div class="card flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                </div>
+    </div>
+</div>

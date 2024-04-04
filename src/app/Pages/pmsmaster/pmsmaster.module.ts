@@ -18,6 +18,13 @@ import { GroupMasterComponent } from './group-master/group-master.component';
 import { ListMaintenanceComponent } from './maintenance-master/list-maintenance/list-maintenance.component';
 import { AddMaintenanceComponent } from './maintenance-master/add-maintenance/add-maintenance.component';
 import { HttpClientModule } from '@angular/common/http';
+import { ComponentMasterComponent } from './component-master/component-master/component-master.component';
+import { AddComponentComponent } from './component-master/add-component/add-component.component';
+import { SpareMasterComponent } from './Spare-Parts/spare-master/spare-master.component';
+import { AddSpareComponent } from './Spare-Parts/add-spare/add-spare.component';
+import { StoreMasterComponent } from './Stores/store-master/store-master.component';
+import { AddStoreComponent } from './Stores/add-store/add-store.component';
+import { DynamicDialogModule } from 'primeng/dynamicdialog';
 
 
 @NgModule({
@@ -27,10 +34,16 @@ import { HttpClientModule } from '@angular/common/http';
     ClassificationSurveyComponent,
     GroupMasterComponent,
     ListMaintenanceComponent,
-    AddMaintenanceComponent
+    AddMaintenanceComponent,
+    ComponentMasterComponent,
+    AddComponentComponent,
+    SpareMasterComponent,
+    AddSpareComponent,
+    StoreMasterComponent,
+    AddStoreComponent
   ],
   imports: [
-    CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,
+    CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,DynamicDialogModule,
     PmsmasterRoutingModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]

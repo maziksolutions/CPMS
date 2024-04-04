@@ -8,11 +8,14 @@ import { Router } from '@angular/router';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
 declare let Swal, PerfectScrollbar: any;declare let $: any;
 @Component({
   selector: 'app-component-type',
   templateUrl: './component-type.component.html',
-  styleUrls: ['./component-type.component.css']
+  styleUrls: ['./component-type.component.css'],
+  providers: [DialogService]
 })
 export class ComponentTypeComponent implements OnInit{
   componentTypeForm: FormGroup; flag; pkey: number = 0; pageNumber: number = 0;
@@ -22,8 +25,8 @@ export class ComponentTypeComponent implements OnInit{
   PageTotal: any; 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService, private swal: SwalToastService
-    ,private router:Router,private userManagementService: UserManagementService) { }
+    private unitmasterService: UnitmasterService, private swal: SwalToastService,public dialog: DialogService,
+    private router:Router,private userManagementService: UserManagementService) { }
 
     ngOnDestroy()
     {
@@ -133,6 +136,7 @@ export class ComponentTypeComponent implements OnInit{
       this.unitmasterService.getComponentTypeById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.componentTypeForm.patchValue(response.data);
             this.pkey = response.data.componentTypeId;
   
@@ -281,4 +285,15 @@ export class ComponentTypeComponent implements OnInit{
   //     }
   //   });
   // }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data:{modalTitle: "Import Component Type Master",tablename:"tblComponentType",columname:"ComponentType"},
+    });
+    dialogRef.onClose.subscribe(result => {
+          if (result === 'success') {
+            this.loadData(this.flag);
+          }
+        });
+  }
 }

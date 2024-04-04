@@ -1,0 +1,12 @@
+.paginate{
+    position:relative;
+}
+.paginate > li:last-child
+ {
+ right:0;
+ position:absolute
+}
+.red
+  {
+    color:#f54141 !important;
+  }

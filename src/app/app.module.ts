@@ -21,6 +21,10 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { AuthInterceptorService } from './services/guards/auth-interceptor.service';
 import { SiteLayoutComponent } from './_layout/site-layout/site-layout.component';
 import { HeaderComponent } from './_layout/header/header.component';
+import { ImportDataComponent } from './Pages/common/import-data/import-data.component';
+import { DialogModule } from 'primeng/dialog';
+import { AdministrationLayoutComponent } from './_layout/administration-layout/administration-layout.component';
+import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.component';
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
@@ -66,6 +70,9 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     WelcomeComponent,
     SiteLayoutComponent,
     HeaderComponent,
+    ImportDataComponent,
+    AdministrationLayoutComponent,
+    PageNotFoundComponent,
   ],
   imports: [
     AutoCompleteModule,
@@ -81,7 +88,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     BrowserAnimationsModule,
     BrowserModule,
     AppRoutingModule,
-    CommonModule,
+    CommonModule,DialogModule ,
     ReactiveFormsModule,
     FormsModule,
     HttpClientModule,

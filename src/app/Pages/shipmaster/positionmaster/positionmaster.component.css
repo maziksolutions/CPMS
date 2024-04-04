@@ -1,0 +1,8 @@
+.div {   
+    resize: both;
+    overflow: auto;
+  }
+  .red
+  {
+    color:#f54141 !important;
+  }

@@ -24,6 +24,7 @@ import { PagesComponent } from './pages/pages.component';
 import { PageCategoryComponent } from './page-category/page-category.component';
 import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-based-access-rights.component';
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
+import { EmailComponent } from './email/email.component';
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -49,6 +50,7 @@ const routes: Routes = [
       {path: 'pagecategory',component: PageCategoryComponent,canActivate:[Guard]},
       {path: 'roleBasedAccessRights',component: RoleBasedAccessRightsComponent,canActivate:[Guard]},
       {path: 'userBasedAccessRights',component: UserBasedAccessRightsComponent,canActivate:[Guard]},
+      { path: "configureemail", component: EmailComponent,canActivate:[Guard]},
 ]}
 ];
 

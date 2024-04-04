@@ -1,0 +1,45 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { PMSOverviewRoutingModule } from './pmsoverview-routing.module';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { AccordionModule } from 'primeng/accordion';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { DialogModule } from 'primeng/dialog';
+import { DynamicDialogModule } from 'primeng/dynamicdialog';
+import { EditorModule } from 'primeng/editor';
+import { PaginatorModule } from 'primeng/paginator';
+import { TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
+import { DirectivesModule } from 'src/app/directives.module';
+import { MasterRoutingModule } from '../master/master-routing.module';
+import { CounterUpdateComponent } from './Counter_Update/counter-update/counter-update.component';
+import { AddCounterUpdateComponent } from './Counter_Update/add-counter-update/add-counter-update.component';
+import { CompletedMaintenancesComponent } from './completed-maintenances/completed-maintenances.component';
+import { MaintenanceForecastComponent } from './maintenance-forecast/maintenance-forecast.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { RadioButtonModule } from 'primeng/radiobutton';
+import { MenuModule } from 'primeng/menu';
+@NgModule({
+  declarations: [
+    CounterUpdateComponent,
+    AddCounterUpdateComponent,
+    CompletedMaintenancesComponent,
+    MaintenanceForecastComponent
+  ],
+  imports: [
+    CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
+    TooltipModule,AutoCompleteModule,DynamicDialogModule ,
+      FormsModule,HttpClientModule,DialogModule,MenuModule,
+    ReactiveFormsModule,DirectivesModule,RadioButtonModule ,
+    MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory,
+    }),
+  ]
+})
+export class PMSOverviewModule { }

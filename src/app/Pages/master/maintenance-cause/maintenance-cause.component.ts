@@ -9,11 +9,14 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-maintenance-cause',
   templateUrl: './maintenance-cause.component.html',
-  styleUrls: ['./maintenance-cause.component.css']
+  styleUrls: ['./maintenance-cause.component.css'],
+  providers: [DialogService]
 })
 export class MaintenanceCauseComponent implements OnInit{
   dataSource:any[];selection:any[]; deletetooltip:any;  Swal: any;
@@ -32,7 +35,7 @@ export class MaintenanceCauseComponent implements OnInit{
     private pmsGroupService: PmsgroupService,
     // private excelservice: ExcelExportService,
     private swal: SwalToastService,
-    private exportExcelService: ExportExcelService,
+    public dialog: DialogService,private exportExcelService: ExportExcelService,
     private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService
   ) { }
   ngOnDestroy()
@@ -279,17 +282,17 @@ export class MaintenanceCauseComponent implements OnInit{
       data = [{ maintenanceCause: '', type: '' }];
       this.exportExcelService.LoadSheet(data, 'MaintenanceCauseLoadSheet', 'Maintenance Cause Load Sheet',2);
     }
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data:{modalTitle: "Import Maintenance Cause Data",tablename:"tblMaintenanceCause",columname:"maintenanceCause"},
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loadData(this.flag);
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data:{modalTitle: "Import Maintenance Cause Data",tablename:"tblMaintenanceCause",columname:"maintenanceCause"},
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loadData(this.flag);
+        }
+      });
+    }
     Updatedata(id) {
       this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
@@ -297,6 +300,7 @@ export class MaintenanceCauseComponent implements OnInit{
       this.pmsGroupService.getMaintenanceCausesById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.causeForm.patchValue(response.data);
           }
         

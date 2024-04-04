@@ -8,6 +8,12 @@ import { ClassificationSurveyComponent } from './classification-survey/classific
 import { GroupMasterComponent } from './group-master/group-master.component';
 import { ListMaintenanceComponent } from './maintenance-master/list-maintenance/list-maintenance.component';
 import { AddMaintenanceComponent } from './maintenance-master/add-maintenance/add-maintenance.component';
+import { ComponentMasterComponent } from './component-master/component-master/component-master.component';
+import { AddComponentComponent } from './component-master/add-component/add-component.component';
+import { SpareMasterComponent } from './Spare-Parts/spare-master/spare-master.component';
+import { AddSpareComponent } from './Spare-Parts/add-spare/add-spare.component';
+import { StoreMasterComponent } from './Stores/store-master/store-master.component';
+import { AddStoreComponent } from './Stores/add-store/add-store.component';
 
 
 const routes: Routes = [{
@@ -19,6 +25,12 @@ const routes: Routes = [{
     { path: 'groupMaster', component: GroupMasterComponent ,canActivate:[Guard]},
     { path: 'listmaintenance/:id', component: ListMaintenanceComponent ,canActivate:[Guard]},
     { path: 'addmaintenance/:id', component: AddMaintenanceComponent ,canActivate:[Guard]},
+    { path: 'component/:id', component: ComponentMasterComponent ,canActivate:[Guard]},
+    { path: "addComponent/:id", component: AddComponentComponent ,canActivate:[Guard]},
+    { path: 'spareparts/:id', component: SpareMasterComponent ,canActivate:[Guard]},
+    { path: "addspare/:id", component: AddSpareComponent ,canActivate:[Guard]},
+    { path: 'stores/:id', component: StoreMasterComponent ,canActivate:[Guard]},
+    { path: "addstore/:id", component: AddStoreComponent ,canActivate:[Guard]},
   ]}
 ];
 

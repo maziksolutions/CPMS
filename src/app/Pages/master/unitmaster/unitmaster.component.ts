@@ -8,11 +8,14 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
-declare let Swal, PerfectScrollbar: any;
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal, $: any;
 @Component({
   selector: 'app-unitmaster',
   templateUrl: './unitmaster.component.html',
-  styleUrls: ['./unitmaster.component.css']
+  styleUrls: ['./unitmaster.component.css'],
+  providers: [DialogService]
 })
 export class UnitmasterComponent implements OnInit{
   unitfrm: FormGroup; flag; pkey: number = 0; modalTitle: string; tablename: string;
@@ -22,7 +25,7 @@ export class UnitmasterComponent implements OnInit{
   pageNumber: number = 0;
    rows: number = 20;   page: number = 1;
   constructor(private fb: FormBuilder,
-    private unitmasterService: UnitmasterService, private router:Router,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService) { }
+    private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService) { }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -135,18 +138,17 @@ export class UnitmasterComponent implements OnInit{
           this.unitfrm.reset();
           this.fm.unitMasterId.setValue(0);
         }
-        // openModal() {
-        //   const dialogRef = this.dialog.open(ImportDataComponent, {
-        //     width: '500px',
-        //     data:{modalTitle: "Import Unit Master Data",tablename:"tblUnitMaster",columname:"UnitName",columname1:"ShortCode"},
-        //   });
-        //   dialogRef.afterClosed().subscribe(result => {
-        //     if (result === 'success') {
-        //       this.loaddata(this.flag);
-        //       this.fillBasicUnit();
-        //     }
-        //   });
-        // }
+        openModal() {
+          const dialogRef = this.dialog.open(ImportDataComponent, {
+            width: '500px',
+            data:{modalTitle: "Import Unit Master Data",tablename:"tblUnitMaster",columname:"UnitName",columname1:"ShortCode"},
+          });
+          dialogRef.onClose.subscribe(result => {
+            if (result === 'success') {
+              this.loaddata(this.flag);
+            }
+          });
+        }
         OnDelete(id) {
           if (confirm('Are you sure to change status of this record ?') === true) {
             this.unitmasterService.Deleteunit(id).subscribe(x => {
@@ -163,6 +165,7 @@ export class UnitmasterComponent implements OnInit{
           this.unitmasterService.getunitbyid(id)
             .subscribe((response) => {
               if (response.status) {
+                $("html, body").animate({ scrollTop: 0  }, "fast");
                 this.unitfrm.patchValue(response.data);
                 this.pkey = response.data.unitMasterId;
               }

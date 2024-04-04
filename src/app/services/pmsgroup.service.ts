@@ -130,6 +130,9 @@ UnArchivemaintenanceClassification(pmsgroup: any[]): Observable < string > {
 getmaintenancesparesLink(status, mid): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getmaintenancesparesLink/${status}/${mid}`, httpOptions);
 }
+getmaintenancesparesLinkByDTO(status, mid): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getmaintenancesparesLinkByDTO/${status}/${mid}`, httpOptions);
+}
 //Add Spares
 addmaintenancespares(formData): Observable<any> {
   return this.httpClient.post(this.linkurl + 'addmaintenancespares', formData).pipe(catchError(this.handleError));
@@ -210,7 +213,9 @@ importPMSData(formData): Observable<any> {
 GetComponents(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}filterComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
-
+GetComponentsByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}filterComponentByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
 ExcelComponents(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}excelComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}`, httpOptions);
 }
@@ -273,7 +278,9 @@ ExcelSpares(formData): Observable<any> {
 GetAssemblySpares(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}assemblySpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&spareAssemblyId=${formData.spareAssemblyId}`, httpOptions);
 }
-
+GetAssemblySparesByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}assemblySpareByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&spareAssemblyId=${formData.spareAssemblyId}`, httpOptions);
+}
 //Get PMS Group data
 GetSpareList(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getSpareList/${status}`, httpOptions);
@@ -289,6 +296,9 @@ GetJobSpareList(maintenanceId): Observable<any> {
 
 GetComponentSpareList(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getComponentSpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&spareId=${formData.spareId}`, httpOptions);
+}
+GetComponentSpareListByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getComponentSpareByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&spareId=${formData.spareId}`, httpOptions);
 }
 //Get PMS by id
 GetSpareById(id):Observable<any>{  
@@ -312,6 +322,9 @@ AddSpareMaster(formData): Observable<any> {
 GetLinkedJobs(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getLinkedJobs?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&spareId=${formData.spareId}`, httpOptions);
 }
+GetLinkedJobsByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getLinkedJobsByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&spareId=${formData.spareId}`, httpOptions);
+}
 
 
 //#endregion
@@ -326,6 +339,9 @@ GetComponentSpares(status,componentId): Observable<any> {
 }
 GetComponentSparess(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentSparess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
+}
+GetComponentSparessByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}componentSparessByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
 }
 //Get PMS by id
 GetComponentSpareById(id):Observable<any>{  
@@ -355,6 +371,9 @@ GetComponentLink(status,componentId): Observable<any> {
 }
 GetComponentLinks(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentLinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
+}
+GetComponentLinksByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}componentLinkssByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
 }
 //Get PMS by id
 GetComponentLinkById(id):Observable<any>{  
@@ -392,6 +411,9 @@ GetComponentJobLink(status,componentId): Observable<any> {
 
 GetComponentJobLinks(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentJobLinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
+}
+GetComponentJobLinksByDTO(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}componentJobLinkssByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
 }
 getmcomponentlinks(status,maintenanceid): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getmcomponentlinks/${status}/${maintenanceid}`, httpOptions);

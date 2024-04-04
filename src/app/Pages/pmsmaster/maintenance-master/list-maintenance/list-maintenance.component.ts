@@ -10,11 +10,14 @@ import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import * as fs from 'file-saver';
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 declare let Swal: any;
 @Component({
   selector: 'app-list-maintenance',
   templateUrl: './list-maintenance.component.html',
-  styleUrls: ['./list-maintenance.component.css']
+  styleUrls: ['./list-maintenance.component.css'],
+  providers: [DialogService]
 })
 export class ListMaintenanceComponent implements OnInit {
   flag; modalTitle: string; tablename: string;
@@ -27,7 +30,7 @@ export class ListMaintenanceComponent implements OnInit {
 
   rows: number = 20;
   constructor(private router: Router, private fb: FormBuilder,
-    private pmsgroupService: PmsgroupService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private userManagementService: UserManagementService) { }
+    private pmsgroupService: PmsgroupService, public dialog: DialogService,private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private userManagementService: UserManagementService) { }
 
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
@@ -238,17 +241,17 @@ export class ListMaintenanceComponent implements OnInit {
           this.PageTotal = response.total;
         });
     }
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data: { modalTitle: "Maintenance Master", tablename: "tblMaintenanceMaster", columname: "jobName", columname1: "jobType" },
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loaddata(this.flag);
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data: { modalTitle: "Maintenance Master", tablename: "tblMaintenanceMaster", columname: "jobName", columname1: "jobType" },
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loaddata(this.flag);
+        }
+      });
+    }
     //
     exportLoadSheet() {
       let workbook = new Workbook();

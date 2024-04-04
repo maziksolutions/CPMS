@@ -9,11 +9,14 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { DialogModule } from 'primeng/dialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-attachment-type',
   templateUrl: './attachment-type.component.html',
-  styleUrls: ['./attachment-type.component.css']
+  styleUrls: ['./attachment-type.component.css'],
+  providers: [DialogService]
 })
 export class AttachmentTypeComponent implements OnInit{
   readonly NoWhitespaceRegExp: RegExp = new RegExp("\\S");
@@ -26,7 +29,7 @@ export class AttachmentTypeComponent implements OnInit{
   selectedIndex: any;
   PageTotal: number;
   constructor(private fb: FormBuilder,
-    private typemasterService: TypemasterService, private swal: SwalToastService,public dialog: DialogModule,
+    private typemasterService: TypemasterService, private swal: SwalToastService,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService) { }
     ngOnDestroy() {
       $('#jobType').removeClass('active');
@@ -132,17 +135,17 @@ export class AttachmentTypeComponent implements OnInit{
       this.attachmentTypeForm.controls.attachmentTypeId.setValue(0);
       (document.getElementById('abc') as HTMLElement).focus();
     }
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data: { modalTitle: "Import Attachment Type Master", tablename: "tblAttachmentType", columname: "AttachmentTypeName" },
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loadData(this.flag);
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data: { modalTitle: "Import Attachment Type Master", tablename: "tblAttachmentType", columname: "AttachmentTypeName" },
+      });
+      dialogRef.onClose.subscribe(result => {
+            if (result === 'success') {
+              this.loadData(this.flag);
+            }
+          });
+    }
     close() {
       this.attachmentTypeForm.reset();
       this.attachmentTypeForm.controls.attachmentTypeId.setValue(0);
@@ -157,6 +160,7 @@ export class AttachmentTypeComponent implements OnInit{
       this.typemasterService.getAttachmentTypeById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.attachmentTypeForm.patchValue(response.data);
             this.pkey = response.data.attachmentTypeId;
   

@@ -9,11 +9,14 @@ import { Router } from '@angular/router';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-category-master',
   templateUrl: './category-master.component.html',
-  styleUrls: ['./category-master.component.css']
+  styleUrls: ['./category-master.component.css'],
+  providers: [DialogService]
 })
 export class CategoryMasterComponent implements OnInit {
   dataSource:any[];  errorMsg;
@@ -38,7 +41,7 @@ export class CategoryMasterComponent implements OnInit {
     private typemasterService: TypemasterService,
     private swal: SwalToastService,
     private exportExcelService: ExportExcelService,
-    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService
+    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService,public dialog: DialogService
   ) { }
   ngOnDestroy()
   {
@@ -288,17 +291,17 @@ export class CategoryMasterComponent implements OnInit {
     data = [{ categoryCode: '', categoryName: '', categoryType: '', description: '' }];
     this.exportExcelService.LoadSheet(data, 'CategoryTypeLoadSheet', 'CategoryType Load Sheet',3);
   }
-  // openModal() {
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data:{modalTitle: "Import Category Master Data",tablename:"tblCategory",columname:"CategoryName",columname1:"CategoryCode"},
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loadData(this.flag);
-  //     }
-  //   });
-  // }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data:{modalTitle: "Import Category Master Data",tablename:"tblCategory",columname:"CategoryName",columname1:"CategoryCode"},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
+  }
   Updatedata(id) {
     this.selectedIndex=id;
     (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
@@ -306,6 +309,7 @@ export class CategoryMasterComponent implements OnInit {
     this.typemasterService.getCategorybyid(id)
       .subscribe((response) => {
         if (response.status) {
+          $("html, body").animate({ scrollTop: 0  }, "fast");
           this.typefrm.patchValue(response.data);
           this.pkey = response.data.jobTypeId;
 

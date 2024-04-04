@@ -411,10 +411,10 @@ getUserName(userId){
     }
 
     loadLinkedSpare() {  
-      this.Searchfm.pageNumber.setValue(this.pageNumber );
-      this.Searchfm.pageSize.setValue(this.rows)
+      this.Searchfm.pageNumber.setValue(this.pageNumber);
+      this.Searchfm.pageSize.setValue(this.rows);
       this.Searchfm.spareAssemblyId.setValue(this.SpareAssemblyId)
-      this.pmsService.GetAssemblySpares(this.searchForm.value)
+      this.pmsService.GetAssemblySparesByDTO(this.searchForm.value)
         .subscribe(response => {                
           this.dataSourceSpare = response.data;
           this.PageTotal = response.total;         

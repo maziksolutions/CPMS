@@ -9,11 +9,14 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Router } from '@angular/router';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-inventory-type-master',
   templateUrl: './inventory-type-master.component.html',
-  styleUrls: ['./inventory-type-master.component.css']
+  styleUrls: ['./inventory-type-master.component.css'],
+  providers: [DialogService]
 })
 export class InventoryTypeMasterComponent implements OnInit{
   InventoryTypefrm: FormGroup; flag; pkey: number = 0;
@@ -23,7 +26,7 @@ export class InventoryTypeMasterComponent implements OnInit{
   rights: RightsModel; searchForm: FormGroup; currentPage = 0; page: number = 1;
   deletetooltip: any;   hierarchyComp: boolean = false;
   @ViewChild('searchInput') searchInput: ElementRef;
-  constructor(private fb: FormBuilder, public dialog: DialogModule, private exportExcelService: ExportExcelService,
+  constructor(private fb: FormBuilder, public dialog: DialogService, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService
     , private router: Router, private userManagementService: UserManagementService) { }
   ngOnDestroy() {
@@ -130,17 +133,17 @@ export class InventoryTypeMasterComponent implements OnInit{
     this.InventoryTypefrm.reset();
     this.fm.inventoryTypeId.setValue(0);
   }
-  // openModal() {
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data: { modalTitle: "Import Inventory Type Master Data", tablename: "tblInventoryType", columname: "InventoryTypeCode", columname1: "InventoryType" },
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loaddata(this.flag);
-  //     }
-  //   });
-  // }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data: { modalTitle: "Import Inventory Type Master Data", tablename: "tblInventoryType", columname: "InventoryTypeCode", columname1: "InventoryType" },
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loaddata(this.flag);
+      }
+    });
+  }
   Updatedata(id) {
     this.selectedIndex=id;
     (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
@@ -148,6 +151,7 @@ export class InventoryTypeMasterComponent implements OnInit{
     this.unitmasterService.getinventoryid(id)
       .subscribe((response) => {
         if (response.status) {
+          $("html, body").animate({ scrollTop: 0  }, "fast");
           this.InventoryTypefrm.patchValue(response.data);
           this.pkey = response.data.inventoryTypeId;
         }

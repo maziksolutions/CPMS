@@ -1,0 +1,106 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { RightsModel } from '../../Models/page-rights';
+import { Router } from '@angular/router';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
+
+@Component({
+  selector: 'app-data-sync-log',
+  templateUrl: './data-sync-log.component.html',
+  styleUrls: ['./data-sync-log.component.css']
+})
+export class DataSyncLogComponent implements OnInit{
+  DataImportForm: FormGroup; flag; flag2;pkey: number = 0;
+  importDataSource:any[];selection:any[];
+  exportDataSource:any[];rights:RightsModel;
+  PageTotal: any;PageTotal2: any; pageNumber: number = 0;
+  rows: number = 20;
+  constructor(
+    private exportExcelService: ExportExcelService,
+     private userManagementService: UserManagementService, 
+    private swal: SwalToastService,private router: Router
+  ) { }
+
+  ngOnInit(): void {
+    // this.DataImportForm = this.fb.group({
+    //   RID: [0],
+    //   DataFilename: ['', [Validators.required]],
+    // });
+this.loadImportData(0);
+this.loadExportData(0);
+  }
+  loadImportData(status: number) {
+
+    this.userManagementService.getImportdataDetails(status)
+      .subscribe(response => {
+        this.flag = status;
+        this.importDataSource = response.data;
+        this.PageTotal = response.total;
+      });
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loadImportData(this.flag);
+    }
+}
+  loadExportData(status: number) {
+
+    this.userManagementService.getExportdataDetails(status)
+      .subscribe(response => {
+        this.flag2 = status;
+        this.exportDataSource = response.data;
+        this.PageTotal2 = response.total;
+      });
+  }
+  onPageChange2(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loadExportData(this.flag2);
+    }
+}
+  generateExcelImport() {
+    if (this.importDataSource.length == 0)
+      this.swal.info('No data to Export');
+    else
+      this.exportAsXLSX(JSON.parse(JSON.stringify(this.importDataSource)));
+  }
+  exportAsXLSX(data: any[]): void {
+    data.forEach((item) => {
+      delete item.id
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
+  }
+
+  generateExcelExport() {
+    if (this.exportDataSource.length == 0)
+      this.swal.info('No data to Export');
+    else
+      this.exportAsXLSXExpo(JSON.parse(JSON.stringify(this.exportDataSource)));
+  }
+  exportAsXLSXExpo(data: any[]): void {
+    data.forEach((item) => {
+      delete item.rID
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Export Data', 'Export Data');
+  }
+
+  extrectFileClick(status){
+    this.userManagementService.extrectFileClick(status)
+    .subscribe(response => {
+      if(response.status==1){
+        this.swal.success('Extract the zip file successfully.');
+      }
+    });
+  }
+}

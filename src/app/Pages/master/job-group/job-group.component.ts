@@ -8,11 +8,14 @@ import { Router } from '@angular/router';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
-declare let Swal, PerfectScrollbar: any;
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal, $: any;
 @Component({
   selector: 'app-job-group',
   templateUrl: './job-group.component.html',
-  styleUrls: ['./job-group.component.css']
+  styleUrls: ['./job-group.component.css'],
+  providers: [DialogService]
 })
 export class JobGroupComponent implements OnInit{
   jobGroupForm: FormGroup; flag; pkey: number = 0;
@@ -22,7 +25,7 @@ export class JobGroupComponent implements OnInit{
   rows: number = 20;   page: number = 1;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,
-    private router:Router,private userManagementService: UserManagementService) { }
+    private router:Router,public dialog: DialogService,private userManagementService: UserManagementService) { }
     ngOnInit(): void {    
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
@@ -114,6 +117,7 @@ export class JobGroupComponent implements OnInit{
       this.unitmasterService.getJobGroupById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.jobGroupForm.patchValue(response.data);
             this.pkey = response.data.jobGroupId;
   
@@ -256,17 +260,17 @@ export class JobGroupComponent implements OnInit{
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
   }
-  // openModal() {   
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data:{modalTitle: "Import Maintenance Group Master",tablename:"tblJobGroup",columname:"JobGroup"},
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loadData(this.flag);
-  //     }
-  //   });
-  // }  
+  openModal() {   
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data:{modalTitle: "Import Maintenance Group Master",tablename:"tblJobGroup",columname:"JobGroup"},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
+  }  
   onPageChange(event: any) {
     if (event == undefined) {
 

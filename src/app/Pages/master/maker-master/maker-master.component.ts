@@ -11,11 +11,14 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { debounceTime, finalize, switchMap, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
-declare let Swal;
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal,$;
 @Component({
   selector: 'app-maker-master',
   templateUrl: './maker-master.component.html',
-  styleUrls: ['./maker-master.component.css']
+  styleUrls: ['./maker-master.component.css'],
+  providers: [DialogService]
 })
 export class MakerMasterComponent implements OnInit{
   makerForm: FormGroup; flag; pkey: number = 0;
@@ -28,7 +31,7 @@ export class MakerMasterComponent implements OnInit{
   PageTotal: any;pageNumber: number = 0;
   rows: number = 20;selected: any[];
   constructor(private fb: FormBuilder,
-    private exportExcelService: ExportExcelService, private http: HttpClient,
+    private exportExcelService: ExportExcelService,public dialog: DialogService, private http: HttpClient,
     private swal: SwalToastService, private router: Router, private typemasterService: TypemasterService, private userManagementService: UserManagementService) { }
     ngOnInit(): void {
 
@@ -139,6 +142,7 @@ export class MakerMasterComponent implements OnInit{
       this.typemasterService.getMakerById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.makerForm.patchValue(response.data);
             this.pkey = response.data.makerId;
             if (response.data.locationCode != null) {
@@ -251,17 +255,17 @@ export class MakerMasterComponent implements OnInit{
       (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
     }
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data: { modalTitle: "Import Maker Master Data", tablename: "tblMakerMaster", columname: "MakerCode", columname1: "MakerName" },
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loadData(this.flag)
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data: { modalTitle: "Import Maker Master Data", tablename: "tblMakerMaster", columname: "MakerCode", columname1: "MakerName" },
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loadData(this.flag);
+        }
+      });
+    }
     generateExcel() {
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);

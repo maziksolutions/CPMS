@@ -9,11 +9,14 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
-declare let Swal: any;
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
+declare let Swal,$: any;
 @Component({
   selector: 'app-classification-survey',
   templateUrl: './classification-survey.component.html',
-  styleUrls: ['./classification-survey.component.css']
+  styleUrls: ['./classification-survey.component.css'],
+  providers: [DialogService]
 })
 export class ClassificationSurveyComponent implements OnInit {
   classificationSurveyfrm: FormGroup; flag; pkey: number = 0;
@@ -23,7 +26,7 @@ export class ClassificationSurveyComponent implements OnInit {
   rights:RightsModel;
   searchForm: FormGroup;
   rows: number = 20;
-  constructor(private fb: FormBuilder , private router:Router,private exportExcelService: ExportExcelService,
+  constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private pmsgroupService: PmsgroupService,private unitservice : UnitmasterService,
     private userManagementService: UserManagementService) { }
     ngOnInit(): void {
@@ -209,6 +212,7 @@ export class ClassificationSurveyComponent implements OnInit {
       this.pmsgroupService.getClassificationSurveybyid(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.classificationSurveyfrm.patchValue(response.data);
             this.pkey = response.data.surveyId;
           }
@@ -236,17 +240,17 @@ export class ClassificationSurveyComponent implements OnInit {
       this.filteredData()
     }
 
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data:{modalTitle: "Import Classification Survey Data",tablename:"tblClassificationSurvey",columname:"slassificationId"},
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loaddata(this.flag);
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data:{modalTitle: "Import Classification Survey Data",tablename:"tblClassificationSurvey",columname:"slassificationId"},
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loaddata(this.flag);
+        }
+      });
+    }
     close() {
       this.classificationSurveyfrm.reset();
       this.classificationSurveyfrm.controls.surveyId.setValue(0);

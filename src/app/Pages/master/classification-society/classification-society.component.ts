@@ -8,11 +8,14 @@ import { Router } from '@angular/router';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
-declare let Swal;
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal,$;
 @Component({
   selector: 'app-classification-society',
   templateUrl: './classification-society.component.html',
-  styleUrls: ['./classification-society.component.css']
+  styleUrls: ['./classification-society.component.css'],
+  providers: [DialogService]
 })
 export class ClassificationSocietyComponent implements OnInit{
   societyfrm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
@@ -21,7 +24,7 @@ export class ClassificationSocietyComponent implements OnInit{
   PageTotal: any; pageNumber: number = 0;
   rows: number = 20;
   constructor(private fb: FormBuilder,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService, private router:Router, private swal: SwalToastService) { }
+    private unitmasterService: UnitmasterService, private router:Router,public dialog: DialogService, private swal: SwalToastService) { }
 
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
@@ -191,6 +194,7 @@ export class ClassificationSocietyComponent implements OnInit{
       this.unitmasterService.getclassificationbyid(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.societyfrm.patchValue(response.data);
             this.pkey = response.data.classificationId;
           }
@@ -207,17 +211,17 @@ export class ClassificationSocietyComponent implements OnInit{
       this.sfm.keyword.setValue('');
       this.applyFilter();
    }
-  //  openModal() {
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data:{modalTitle: "Import Classification Society",tablename:"tblClassification",columname:"ClassificationName",columname1:"ClassificationCode"},
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loaddata(this.flag);
-  //     }
-  //   });
-  // }  
+   openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data:{modalTitle: "Import Classification Society",tablename:"tblClassification",columname:"ClassificationName",columname1:"ClassificationCode"},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loaddata(this.flag);
+      }
+    });
+  }  
   clear() {
     this.societyfrm.reset();
     this.societyfrm.controls.classificationId.setValue(0);

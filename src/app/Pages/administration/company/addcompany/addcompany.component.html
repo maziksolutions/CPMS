@@ -1,0 +1,328 @@
+<div class="card mb-3">
+    <div class="card-body">
+    <div class="tab-content">
+        <div class="tab-pane preview-tab-pane active" role="tabpanel"
+aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"
+id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+    aria-selected="true">Company</a></li>
+    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+    aria-selected="false">Department HOD</a></li>
+    <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+        [routerLink]="['/administration/company',0]" pTooltip="Go to Company Master page" tooltipPosition="bottom"
+        aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
+          class="fas fa-arrow-left"></i></button></li>
+    </ul>
+    <div class="tab-content border-top py-3" id="myTabContent">
+        <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+            <form (ngSubmit)="onCompanySubmit()" [formGroup]="companyForm">
+            
+            <div class="row">
+                <div class="col-xl-6 col-lg-12">
+                    <h4 class="card-title proper-case">Details</h4>
+                </div>
+                <div class="col-xl-6 col-lg-12">
+                    <div class="float-end">
+                        <button *ngIf="rights?.ammendRight && CompanyId >0 || rights?.addRight && CompanyId==0" type="submit" class="btn btn-primary form-small m-r-5"
+                            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
+                            [disabled]="companyForm.invalid || !companyForm.dirty"><i class="fas fa-save"></i></button> 
+                        <button type="button" class="btn btn-danger form-small m-r-5"
+                            data-bs-toggle="tooltip" (click)="close()" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-ban"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="mb-3">
+            <div class="row">
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Company Name</label>
+                        <input type="text" formControlName="companyName" class="form-control form-small" id="abc"
+                            placeholder="Company Name" appUppercase maxlength="100" required noWhiteSpace>
+                    </fieldset>
+                </div>
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Company Type</label>
+                        <select class="form-control form-small form-select"
+                            formControlName="companyTypeId" required>
+                            <option value="" disabled>Select Company Type</option>
+                            <option *ngFor="let item of companyType" value="{{item.companyTypeId}}">
+                                {{item.companyTypeName | titlecase}}
+                            </option>
+                        </select>
+                    </fieldset>
+                </div>   
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5" for="imageFile">Company Logo</label>
+                        <input type="file" class="custom-file-input form-control-sm" accept="image/*"
+                            (change)="onLogoFileSelect($event)" [innerHtml]="uploadlogo">
+                    </fieldset>
+                </div>    
+            </div>
+            <div class="row">
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Company HOD </label>
+                        <select class="form-control form-small form-select"
+                            formControlName="companyHODID" required>
+                            <option value="" disabled>Select Company HOD</option>
+                            <option *ngFor="let item of designationRoles" value="{{item.roleId}}">
+                                {{item.roleName | titlecase}}
+                            </option>
+                        </select>
+                    </fieldset>
+                </div>
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Email</label>
+                        <input type="email" formControlName="email" class="form-control form-small"
+                            placeholder="Email" required noWhiteSpace>
+                    </fieldset>
+                </div>
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Postcode</label>
+                        <input type="text" formControlName="postcode" class="form-control form-small"
+                            placeholder="Postcode" maxlength="10" required noWhiteSpace>
+                    </fieldset>
+                </div>
+            </div>
+             <div class="row  g-3 mb-5">
+                <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Based Currency</label>
+                        <input type="text" formControlName="basedCurrency" class="form-control form-small"
+                            placeholder="Based Currency" maxlength="10" required noWhiteSpace>
+                    </fieldset>
+                </div>
+                <div class="col">
+                    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Address</label>
+                        <textarea type="text" formControlName="address" class="form-control form-small" placeholder="Address" maxlength="500"></textarea>
+                    </fieldset>
+                </div>
+                <div class="col"></div>
+            </div>
+            
+            <div class="row g-3 mb-1">
+                <div class="col-xl-6 col-lg-12">
+                    <h6 class="card-title proper-case">Module Access</h6>
+                </div>
+                <div class="col-xl-6 col-lg-12">
+            
+                </div>
+            </div>
+            <hr class="mb-3">
+            <div class="row mb-4">
+                <div class="col">
+                  <span *ngFor="let item of selectedAccess">
+                    <input type="checkbox" (change)="updateModuleAccessCheckbox($event)"  [value]="item" [checked]="getModuleAccessChecked(item)" class="custom-control-input m-r-5">&nbsp;
+                    <label>{{item}}</label>
+                    &nbsp;&nbsp; </span>
+                </div>
+              </div>
+            
+            
+            <div class="row">
+                <div class="col-xl-6 col-lg-12">
+                    <h6 class="card-title proper-case">Departments</h6>
+                </div>
+                <div class="col-xl-6 col-lg-12">
+            
+                </div>
+            </div>
+            <hr>
+            
+            <span *ngFor="let item of  departments">
+                <input type="checkbox" class="custom-control-input m-r-5" [id]="item.departmentId"
+                    (change)="updateCheckbox($event)" [value]="item.departmentId"
+                    [checked]="getChecked(item.departmentId)">
+                <label class="custom-control-label"
+                    [for]="item.departmentId">{{item.departmentName}}</label>
+                &nbsp;&nbsp; </span>
+            </form>
+            </div>
+            <div class="tab-pane fade" id="tab2" role="tabpanel">
+                <div class="row">
+                <div class="col-xl-4 col-lg-12">
+                    <h4 class="card-title proper-case">{{companyName}}: Department HOD Details</h4>
+                </div>
+                <div class="col-xl-8 col-lg-12">
+                    <form [formGroup]="searchForm" >
+                    <div class="form-inline float-end mt-2">
+                        <select class="form-control form-small form-select" formControlName="status" #docStatus
+                            (change)="loadData($any($event.target).value)">
+                            <option selected="" value="0">Active Data</option>
+                            <option value="1">Archive Data</option>
+                            <option value="2">All Data</option>
+                        </select>
+                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                        <input type="text" class="form-control form-small" formControlName="keyword"  (keydown.enter)="applyFilter()" 
+                             placeholder="Search"
+                            style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+                        <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
+                            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                            data-bs-toggle="tooltip" data-bs-placement="top" title=""
+                             aria-label=""><i class="fa fa-search"
+                                aria-hidden="true"></i></button>
+                
+                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                
+                        <a  *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
+                            data-bs-toggle="collapse" (click)="clear()" data-bs-target="#collapse1"
+                            aria-expanded="true" aria-controls="collapse1" pTooltip="Add" tooltipPosition="bottom" ><i
+                                class="fas fa-plus text-primary"></i></a>
+                
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                                data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                                    class="fas fa-trash text-danger"></i></a>
+                                    <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                    data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                                        class="fas fa-trash-restore text-primary"></i></a>
+                                    <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                    data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                        class="fas fa-trash-restore text-primary"></i></a>
+                
+                        <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()"
+                            aria-label=""><i
+                                class="fas fa-file-excel"></i></a>
+                
+                
+                        <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
+                         pTooltip="Export load data sheet" tooltipPosition="bottom" (click)="exportLoadSheet()"
+                            aria-label=""><i class="fas fa-file-export text-primary"></i></a>
+                
+                        <a *ngIf="rights?.addRight"  class="" (click)="openModal()" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom"
+                            aria-label=""><i class="fas fa-file-download text-primary"></i></a>
+                
+                    </div>
+                </form>
+                </div>
+                </div>
+                <hr>
+                <div class="card mb-2 bg-light">
+                <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1"
+                    data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <form (ngSubmit)="onSubmit()" [formGroup]="companyDepartmentMapForm">
+                            <div class="row  mb-3">
+                                <div class="col">
+                                    <fieldset class="form-group mb-0">
+                                        <select class="form-control form-small form-select" id="basicSelect"
+                                            formControlName="departmentId">
+                                            <option value="0" disabled>Select Department</option>
+                                            <option *ngFor="let item of departments"
+                                                value="{{item.departmentId}}">{{item.departmentName |
+                                                titlecase}}</option>
+                                        </select>
+                                    </fieldset>
+                                </div>
+                
+                                <div class="col">
+                                    <fieldset class="form-group mb-0">
+                                        <select class="form-control form-small form-select" id="basicSelect"
+                                            formControlName="hodRoleId" required>
+                                            <option value="" disabled>Select Designation Role</option>
+                                            <option *ngFor="let item of designationRoles"
+                                                value="{{item.roleId}}">{{item.roleName | titlecase}}
+                                            </option>
+                                        </select>
+                                    </fieldset>
+                                </div>
+                            </div>
+                
+                
+                            <div class="col-md-2">
+                                <button *ngIf="rights?.addRight" type="submit" class="btn btn-primary form-small m-r-5"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
+                                    [disabled]="companyDepartmentMapForm.invalid"><i
+                                        class="fas fa-save"></i></button>
+                                <button type="button" class="btn btn-danger form-small m-r-5"
+                                    data-bs-toggle="tooltip" (click)="close1()" data-bs-placement="top"
+                                    pTooltip="Cancel" tooltipPosition="bottom"aria-label=""><i
+                                        class="fas fa-ban"></i></button>
+                            </div>
+                
+                        </form>
+                    </div>
+                </div>
+                </div>
+                
+                <div class="card mb-3">
+                    <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="companyDepartmentId" [resizableColumns]="true" [rows]="20"
+                    responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                     [(selection)]="selection" 
+                    >
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th style="width:50px !important;">
+                          <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                      </th>
+            
+                        <th pSortableColumn="departmentName" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Department Name
+                            <p-columnFilter type="text" field="departmentName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="departmentName"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="hod" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                              HOD
+                            <p-columnFilter type="text" field="hod" display="menu"></p-columnFilter>
+                            <p-sortIcon field="hod"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="site" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Site
+                            <p-columnFilter type="text" field="site" display="menu"></p-columnFilter>
+                            <p-sortIcon field="site"></p-sortIcon>
+                          </div>      
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <td>
+                          <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                      </td>
+                      <td>
+                        <a (click)="Updatedata(data.companyDepartmentId)"
+                        class="show px-2 m-r-5" type="button" [ngClass]="{'red':data.isDeleted==true}"
+                        data-bs-toggle="collapse" data-bs-target="#collapse1"
+                        aria-expanded="true" aria-controls="collapse1">
+                        {{data.departmentName}}</a>    
+                      </td>
+                      <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}"> {{data.hod}}</span>
+                      </td>
+                      <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.site}}</span>
+                      </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+
+                  <div class="card flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                </div>
+                </div>
+                </div>
+    </div>
+</div>
+    </div>
+    </div>
+</div>

@@ -8,11 +8,14 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
-declare let Swal;
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal,$;
 @Component({
   selector: 'app-priority-master',
   templateUrl: './priority-master.component.html',
-  styleUrls: ['./priority-master.component.css']
+  styleUrls: ['./priority-master.component.css'],
+  providers: [DialogService]
 })
 export class PriorityMasterComponent implements OnInit{
   priorityfrm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
@@ -20,7 +23,7 @@ export class PriorityMasterComponent implements OnInit{
   selectedIndex: any; page: number = 1;
   PageTotal: any; pageNumber: number = 0;
   rows: number = 20;
-  constructor(private fb: FormBuilder , private router:Router,private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
+  constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
     private swal: SwalToastService) { }
 
     ngOnInit(): void {
@@ -199,6 +202,7 @@ export class PriorityMasterComponent implements OnInit{
         this.typemasterService.getPrioritybyid(id)
           .subscribe((response) => {
             if (response.status) {
+              $("html, body").animate({ scrollTop: 0  }, "fast");
               this.priorityfrm.patchValue(response.data);
               this.pkey = response.data.priorityId;
             }
@@ -216,17 +220,17 @@ export class PriorityMasterComponent implements OnInit{
         this.sfm.keyword.setValue('');
         this.applyFilter()
      }
-    //  openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data:{modalTitle: "Import Priority Master Data",tablename:"tblPriority",columname:"PriorityCode",columname1:"PriorityName"},
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loaddata(this.flag);
-    //     }
-    //   });
-    // }
+     openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data:{modalTitle: "Import Priority Master Data",tablename:"tblPriority",columname:"PriorityCode",columname1:"PriorityName"},
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loaddata(this.flag);
+        }
+      });
+    }
   
     clear() {
       this.priorityfrm.reset();

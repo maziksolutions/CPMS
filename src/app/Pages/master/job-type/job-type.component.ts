@@ -8,12 +8,14 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
-import { DialogModule } from 'primeng/dialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal,$, PerfectScrollbar: any;
 @Component({
   selector: 'app-job-type',
   templateUrl: './job-type.component.html',
-  styleUrls: ['./job-type.component.css']
+    styleUrls: ['./job-type.component.css'],
+    providers: [DialogService]
 })
 
 export class JobTypeComponent  implements OnInit{
@@ -25,14 +27,13 @@ export class JobTypeComponent  implements OnInit{
   postPoneToggle: boolean = true;
   selectedIndex: number; 
   PageTotal: any; pageNumber: number = 0;
-
   rows: number = 20;
   // selection = new SelectionModel<any>(true, []);
   selection:any[];
   
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService,public dialog: DialogModule, private swal: SwalToastService,
+    private unitmasterService: UnitmasterService,public dialog: DialogService, private swal: SwalToastService,
     private router: Router, private userManagementService: UserManagementService) { }
 
     ngOnDestroy()
@@ -150,6 +151,7 @@ export class JobTypeComponent  implements OnInit{
       this.unitmasterService.getJobTypeById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.jobtypeForm.patchValue(response.data);
             this.pkey = response.data.jobTypeId;
   
@@ -307,15 +309,15 @@ export class JobTypeComponent  implements OnInit{
       (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
     }
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data: { modalTitle: "Import Maintenance Type Master", tablename: "tblJobType", columname: "JobType" },
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loadData(this.flag);
-    //     }
-    //   });
-    // }   
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data: { modalTitle: "Import Maintenance Type Master", tablename: "tblJobType", columname: "JobType" },
+      });
+      dialogRef.onClose.subscribe(result => {
+            if (result === 'success') {
+              this.loadData(this.flag);
+            }
+          });
+    } 
 }

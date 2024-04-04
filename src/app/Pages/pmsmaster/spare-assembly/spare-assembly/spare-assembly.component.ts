@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { DialogService } from 'primeng/dynamicdialog';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from 'src/app/Pages/Shared/rights-enum';
+import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
@@ -12,7 +14,8 @@ declare let Swal: any;
 @Component({
   selector: 'app-spare-assembly',
   templateUrl: './spare-assembly.component.html',
-  styleUrls: ['./spare-assembly.component.css']
+  styleUrls: ['./spare-assembly.component.css'],
+  providers: [DialogService]
 })
 export class SpareAssemblyComponent implements OnInit{
   spareAssemblyForm: FormGroup; flag; pkey: number = 0;
@@ -20,7 +23,7 @@ export class SpareAssemblyComponent implements OnInit{
   PageTotal: number;selection:any[];SpareAssemblyId: any; Id: any;
   pageNumber: number = 0;page: number = 1;
   rows: number = 20;
-  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
+  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private route: ActivatedRoute,
     private router:Router,private userManagementService: UserManagementService) { }
 
@@ -237,17 +240,17 @@ export class SpareAssemblyComponent implements OnInit{
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
   }
-  // openModal() {   
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data:{modalTitle: "Import Spare Assembly Master",tablename:"tblSpareAssemblys",columname:"spareAssembly",columname1:"description"},
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loadData(this.flag);
-  //     }
-  //   });
-  // }    
+  openModal() {   
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data:{modalTitle: "Import Spare Assembly Master",tablename:"tblSpareAssemblys",columname:"spareAssembly",columname1:"description"},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
+  }    
 
   onPageChange(event: any) {
     if (event == undefined) {

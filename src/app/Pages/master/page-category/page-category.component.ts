@@ -1,13 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { DialogService } from 'primeng/dynamicdialog';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
-declare let Swal;
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal,$;
 @Component({
   selector: 'app-page-category',
   templateUrl: './page-category.component.html',
-  styleUrls: ['./page-category.component.css']
+  styleUrls: ['./page-category.component.css'],
+  providers: [DialogService]
 })
 export class PageCategoryComponent implements OnInit {
   searchForm: FormGroup;pageCategoryForm: FormGroup;flag; pkey: number = 0;
@@ -15,7 +18,7 @@ export class PageCategoryComponent implements OnInit {
   pageNumber: number = 0;
   rows: number = 20;page: number = 1;
   constructor(private fb: FormBuilder,
-    private exportExcelService: ExportExcelService,
+    private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService) { }
 
     ngOnInit(): void {
@@ -86,6 +89,7 @@ export class PageCategoryComponent implements OnInit {
         this.unitmasterService.getPageCategoryById(id)
           .subscribe((response) => {
             if (response.status) {
+              $("html, body").animate({ scrollTop: 0  }, "fast");
               this.pageCategoryForm.patchValue(response.data);
               this.pkey = response.data.pageCategoryId;
     
@@ -229,17 +233,17 @@ export class PageCategoryComponent implements OnInit {
   
   
     //Open Modal Pop-up to Importdata
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data:{modalTitle: "Import Page Category",tablename:"tblPageCategory",columname:"PageCategory"},
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loadData(this.flag);
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data:{modalTitle: "Import Page Category",tablename:"tblPageCategory",columname:"PageCategory"},
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loadData(this.flag);
+        }
+      });
+    }
     onPageChange(event: any) {
       if (event == undefined) {
   

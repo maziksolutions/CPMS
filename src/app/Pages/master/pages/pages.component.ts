@@ -8,11 +8,14 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { Router } from '@angular/router';
 import { Keys } from '../../Shared/localKeys';
 import { configurationEnum, moduleEnum } from '../../Shared/rights-enum';
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
 declare let Swal, $: any;
 @Component({
   selector: 'app-pages',
   templateUrl: './pages.component.html',
-  styleUrls: ['./pages.component.css']
+  styleUrls: ['./pages.component.css'],
+  providers: [DialogService]
 })
 export class PagesComponent implements OnInit{
   pageCategory: any;html: ''; page: number = 1;
@@ -41,7 +44,7 @@ export class PagesComponent implements OnInit{
   rowsAlarmNotif: number = 20;
   rowsAlarm: number = 20;
   constructor(private fb: FormBuilder,
-    private exportExcelService: ExportExcelService,
+    private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private userManagementService: UserManagementService
     , private router: Router) { }
     ngOnInit(): void {
@@ -181,6 +184,7 @@ Updatedata(id) {
   this.unitmasterService.getPageById(id)
     .subscribe((response) => {
       if (response.status) {
+        $("html, body").animate({ scrollTop: 0  }, "fast");
         this.pageForm.patchValue(response.data);
         this.pkey = response.data.pageId;
 
@@ -314,7 +318,7 @@ exportLoadSheet() {
     })
   }
   else {
-    data = [{ page: '' }];
+    data = [{ page: '' ,url: ''}];
   }
   this.exportExcelService.LoadSheet(data, 'PageLoadSheet', 'Page Load Sheet', 1);
 }
@@ -327,17 +331,17 @@ close() {
   (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
 }
 
-// openModal() {
-//   const dialogRef = this.dialog.open(ImportDataComponent, {
-//     width: '500px',
-//     data: { modalTitle: "Import Page Master", tablename: "tblPage", columname: "Page" },
-//   });
-//   dialogRef.afterClosed().subscribe(result => {
-//     if (result === 'success') {
-//       this.loadData(this.flag);
-//     }
-//   });
-// }
+openModal() {
+  const dialogRef = this.dialog.open(ImportDataComponent, {
+    width: '500px',
+    data: { modalTitle: "Import Page Master", tablename: "tblPage", columname: "Page" },
+  });
+  dialogRef.onClose.subscribe(result => {
+    if (result === 'success') {
+      this.loadData(this.flag);
+    }
+  });
+}
 
 
   //#region  Notification/Alerts

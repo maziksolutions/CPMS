@@ -11,7 +11,6 @@ import { TableModule } from 'primeng/table';
 import { AttachmentTypeComponent } from './attachment-type/attachment-type.component';
 import { DirectivesModule } from 'src/app/directives.module';
 import { InventoryTypeMasterComponent } from './inventory-type-master/inventory-type-master.component';
-import { DialogModule } from 'primeng/dialog';
 import { PaginatorModule } from 'primeng/paginator';
 import { ComponentTypeComponent } from './component-type/component-type.component';
 import { ComponentConditionComponent } from './component-condition/component-condition.component';
@@ -35,6 +34,9 @@ import { PageCategoryComponent } from './page-category/page-category.component';
 import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-based-access-rights.component';
 import { AccordionModule } from 'primeng/accordion';
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
+import { EmailComponent } from './email/email.component';
+import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
+import { DialogModule } from 'primeng/dialog';
 @NgModule({
   declarations: [
     JobTypeComponent,
@@ -59,13 +61,14 @@ import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-
     PageCategoryComponent,
     RoleBasedAccessRightsComponent,
     UserBasedAccessRightsComponent,
+    EmailComponent,
   ],
   imports: [
     CommonModule,
     TableModule,PaginatorModule,
     MasterRoutingModule,EditorModule ,AccordionModule,
-    DialogModule,TooltipModule,AutoCompleteModule,
-      FormsModule,HttpClientModule,
+    TooltipModule,AutoCompleteModule,DynamicDialogModule ,
+      FormsModule,HttpClientModule,DialogModule,
     ReactiveFormsModule,DirectivesModule,
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
   ]

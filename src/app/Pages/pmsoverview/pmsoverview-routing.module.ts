@@ -1,0 +1,26 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { SiteLayoutComponent } from 'src/app/_layout/site-layout/site-layout.component';
+import { CounterUpdateComponent } from './Counter_Update/counter-update/counter-update.component';
+import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.service';
+import { AddCounterUpdateComponent } from './Counter_Update/add-counter-update/add-counter-update.component';
+import { CompletedMaintenancesComponent } from './completed-maintenances/completed-maintenances.component';
+import { MaintenanceForecastComponent } from './maintenance-forecast/maintenance-forecast.component';
+
+const routes: Routes = [
+  {
+    path: '', component: SiteLayoutComponent,
+children:[
+  {path: 'counterUpdate/:id/:vesselId/:vesselGroupId',component: CounterUpdateComponent ,canActivate:[Guard]},
+  { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent,canActivate:[Guard]},
+  { path: 'completedMaintenances', component: CompletedMaintenancesComponent,canActivate:[Guard]},
+  { path: 'maintenanceForecast', component: MaintenanceForecastComponent,canActivate:[Guard]},
+]
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class PMSOverviewRoutingModule { }

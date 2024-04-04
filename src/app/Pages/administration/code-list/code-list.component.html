@@ -1,0 +1,243 @@
+<div class="card px-3 py-2 mb-1">
+    <!--/.bg-holder-->
+    <div class="position-relative">
+      <div class="row">
+        <div class="col-lg-4">
+          <!-- <h5 class="mb-0">
+              <select class="form-control form-small mb-d3 form-select bg-primary text-white" aria-readonly="true" onchange="location = this.value;">
+                  <option value="/administration/codeList"  selected="">Location Master</option>
+                  <option value="/administration/countryMaster">Country Master</option>
+                  <option value="/administration/functionClassifier">Function Classifier</option>          
+    </select>
+  </h5> -->
+  
+          <ul class="navbar-nav" data-top-nav-dropdowns="data-top-nav-dropdowns">
+            <li class="nav-item dropdown"><a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false" id="typeMaster">Location Master</a>
+              <div class="dropdown-menu dropdown-menu-card border-0 mt-0" aria-labelledby="typeMaster">
+                <div class="bg-white dark__bg-1000 rounded-3 py-2">
+                  <a class="dropdown-item link-600 fw-medium" href="/administration/codeList">Location Master</a>
+                  <a class="dropdown-item link-600 fw-medium" href="/administration/countryMaster">Country Master</a>
+                  <a class="dropdown-item link-600 fw-medium" href="/administration/functionClassifier">Function
+                    Classifier</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+  
+  
+          <span class="btn-sm ps-0 text-primary fw-bold">Administration<span
+              class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Location Master<span
+              class="fas fa-chevron-right ms-1 fs--2"></span></span> &nbsp;<span class="btn-sm p-0">Location Master</span>
+  
+        </div>
+        <div class="col-lg-8">
+          <form [formGroup]="searchForm">
+            <div class="form-inline float-end mt-2">
+              <select class="form-control form-small form-select" #docStatus formControlName="status" (change)="loaddata($any($event.target).value)">
+                <option selected="" value="0">Active Data</option>
+                <option value="1">Archive Data</option>
+                <option value="2">All Data</option>
+              </select>
+              <span class="p-l-10 p-r-10 mm-t-3">|</span>
+              <input type="text" formControlName="keyword"  class="form-control form-small" (keydown.enter)="filteredData()"
+                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+              <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="filteredData()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" title=""  aria-label=""><i class="fa fa-search"
+                  aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-5"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                  data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+              <span class="p-l-10 p-r-10 mm-t-3">|</span>
+              <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse"
+              pTooltip="Add" tooltipPosition="bottom" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" (click)="clear()"><i
+                  class="fas fa-plus text-primary"></i></a>
+                  <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                  data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                      class="fas fa-trash text-danger"></i></a>
+                      <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                      data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                          class="fas fa-trash-restore text-primary"></i></a>
+                      <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                      data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                          class="fas fa-trash-restore text-primary"></i></a>
+              <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
+              pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()" aria-label=""><i
+                  class="fas fa-file-excel"></i></a>
+  
+              <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom"
+                (click)="exportLoadSheet()" aria-label=""><i
+                  class="fas fa-file-export text-primary"></i></a>
+  
+              <a *ngIf="rights?.addRight" class="" type="button" (click)="openModal()" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom"
+                aria-label=""><i class="fas fa-file-download text-primary"></i></a>
+            </div>
+          </form>
+        </div>
+      </div>        
+    </div>
+  </div>
+
+  <div class="card mb-2 bg-light">
+    <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <form (ngSubmit)="onSubmit(codeListfrm)" [formGroup]="codeListfrm">
+          <div class="row">
+            <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <select class="form-control form-small form-select" id="basicSelect" formControlName="countryId" required>
+                    <option value="0" disabled>Select Country</option>
+                    <option *ngFor="let item of countries" value="{{item.countryId}}">
+                      {{item.countryName | titlecase}}
+                    </option>
+                  </select>
+                </fieldset>
+            </div>
+            <div class="col-md-2">
+              <fieldset class="form-group mb-0">
+                 
+                <input type="hidden" formControlName="locationId" value="0">
+                <input type="text" class="form-control form-small" formControlName="location" id="abc"
+                  placeholder="Location" appUppercase noWhiteSpace required>
+              </fieldset>
+            </div>
+            <div class="col-md-3">
+              <fieldset class="form-group mb-0">
+                <input type="text" class="form-control form-small" required formControlName="locationName"
+                  placeholder="Location Name" appUppercase noWhiteSpace>
+              </fieldset>
+            </div>
+  
+            <div class="col-md-2">
+              <fieldset class="form-group mb-0">
+                <!-- <input name="firstName" ngModel pattern="[a-zA-Z ]*"> -->
+                <input type="text" class="form-control form-small" StringOnly maxlength="2" required formControlName="state"
+                  placeholder="State/Country">
+                  <!-- StringOnly -->
+              </fieldset>
+             
+            </div>
+            <div class="col-md-2">
+              <fieldset class="form-group mb-0">
+                <input type="text" class="form-control form-small" required formControlName="coordinates"
+                  placeholder="Coordinates" appUppercase noWhiteSpace>
+              </fieldset>
+            </div>
+          </div>
+          <div class="row mb-2">
+            <div class="col">
+              <label>Functions</label><br>
+              <!-- <mat-checkbox (change)="$event ? masterToggle() : null"
+          [checked]="selection.hasValue() && isAllSelected()"
+          [indeterminate]="selection.hasValue() && !isAllSelected()">
+      </mat-checkbox> -->
+              <span *ngFor="let item of  functions">
+                <!-- <mat-checkbox formControlName="function" class="custom-control-input" [id]="item.functionClassifierId"  (change)="updateCheckbox($event)"  [value]="item.functionClassifierId"  [checked]="selection.hasValue()" ></mat-checkbox> -->
+                <input type="checkbox" class="custom-control-input m-r-5" [id]="item.functionCode"
+                  (change)="updateCheckbox($event)" [value]="item.functionCode" [checked]="getChecked(item.functionCode)">
+                <label style="font-size: 12px; font-weight: 400 !important;"
+                  [for]="item.functionCode">{{item.functionDescription}}</label>
+                &nbsp;&nbsp; </span>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <button *ngIf="rights?.ammendRight || this.fm.locationId.value=='0'"   type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+              data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
+              [disabled]="codeListfrm.invalid  || !codeListfrm.dirty"><i class="fas fa-save"></i></button>
+            <button type="button" (click)="close()" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip"
+              data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i
+                class="fas fa-ban"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="locationId" [resizableColumns]="true" [rows]="20"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                   [(selection)]="selection" 
+                  >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                    </th>
+          
+                      <th pSortableColumn="countryName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Country
+                          <p-columnFilter type="text" field="countryName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="countryName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="location" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Location
+                          <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
+                          <p-sortIcon field="location"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="locationName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Location Name
+                          <p-columnFilter type="text" field="locationName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="locationName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="state" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            State/Country
+                          <p-columnFilter type="text" field="state" display="menu"></p-columnFilter>
+                          <p-sortIcon field="state"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="coordinates" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Coordinates
+                          <p-columnFilter type="text" field="coordinates" display="menu"></p-columnFilter>
+                          <p-sortIcon field="coordinates"></p-sortIcon>
+                        </div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}"> {{data.countryName}}</span>    
+                    </td>
+                    <td>
+                        <a (click)="Updatedata(data.locationId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" type="button"
+                data-bs-toggle="collapse" data-bs-target="#collapse1" type="button" aria-expanded="true"
+                aria-controls="collapse1"> {{data.location}}</a>
+          
+                    </td>
+                    <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.locationName}}</span>
+                    </td>
+                    <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.state}}</span>
+                    </td>
+                    <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}"> {{data.coordinates}}</span>
+                    </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+                <div class="card flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                </div>
+
+    </div>
+  </div>

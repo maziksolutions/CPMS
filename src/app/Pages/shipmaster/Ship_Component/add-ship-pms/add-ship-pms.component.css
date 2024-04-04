@@ -1,0 +1,50 @@
+.astrik {
+    color: rgb(201, 31, 31) !important;
+    }
+
+    ::ng-deep .ng-multiselect-dropdown span{
+        font-size: 12px !important;
+      }
+      ::ng-deep .dropdown-btn
+      {
+        padding: 3px 15px !important;
+        border: 1px solid var(--pms-input-border-color)  !important;
+      }
+      
+      ::ng-deep span{
+        font-size: 12px !important;
+      }
+      ::ng-deep multiselect-item-checkbox
+      {
+      width: 11px !important;
+      height: 11px !important;
+      }
+      ::ng-deep li{
+        font-size: 12px !important;
+      }
+      ::ng-deep li h5{
+        font-size: 12px !important;
+      }
+      
+      ::ng-deep .selected-item
+      {
+      max-width: 100% !important;
+      }
+      
+  ::ng-deep .dropdown-multiselect__caret
+      {
+        line-height: 12px !important;
+      }
+  
+      .mat-autocomplete-panel
+      {
+        z-index: 999999 !important;
+      }
+  
+      ::ng-deep .cdk-overlay-container {
+        z-index: 9999 !important;
+    }
+    .red
+    {
+      color:#f54141 !important;
+    }

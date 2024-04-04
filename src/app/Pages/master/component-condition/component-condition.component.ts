@@ -8,11 +8,14 @@ import { Router } from '@angular/router';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
-declare let Swal, PerfectScrollbar: any;
+import { DialogService } from 'primeng/dynamicdialog';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal,$: any;
 @Component({
   selector: 'app-component-condition',
   templateUrl: './component-condition.component.html',
-  styleUrls: ['./component-condition.component.css']
+  styleUrls: ['./component-condition.component.css'],
+  providers: [DialogService]
 })
 export class ComponentConditionComponent implements OnInit{
   @ViewChild('searchInput') searchInput: ElementRef;
@@ -24,7 +27,7 @@ export class ComponentConditionComponent implements OnInit{
 
    constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService, private swal: SwalToastService
+    private unitmasterService: UnitmasterService,public dialog: DialogService, private swal: SwalToastService
     ,private router:Router,private userManagementService: UserManagementService) { }
     ngOnInit(): void {
 
@@ -115,6 +118,7 @@ export class ComponentConditionComponent implements OnInit{
       this.unitmasterService.getComponentConditionById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.componentConditionForm.patchValue(response.data);
             this.pkey = response.data.componentConditionId;
   
@@ -252,18 +256,18 @@ export class ComponentConditionComponent implements OnInit{
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
   }
-  //Open Modal Pop-up to Importdata
-  // openModal() {
-  //   const dialogRef = this.dialog.open(ImportDataComponent, {
-  //     width: '500px',
-  //     data: { modalTitle: "Import Component condition Master Data",tablename:"tblComponentCondition",columname:"ComponentCondition"},
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result === 'success') {
-  //       this.loadData(0);
-  //     }
-  //   });
-  // }
+  // Open Modal Pop-up to Importdata
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data: { modalTitle: "Import Component condition Master Data",tablename:"tblComponentCondition",columname:"ComponentCondition"},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
+  }
   onPageChange(event: any) {
     if (event == undefined) {
 

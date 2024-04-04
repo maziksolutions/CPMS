@@ -8,11 +8,14 @@ import { Router } from '@angular/router';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-reason-master',
   templateUrl: './reason-master.component.html',
-  styleUrls: ['./reason-master.component.css']
+  styleUrls: ['./reason-master.component.css'],
+  providers: [DialogService]
 })
 export class ReasonMasterComponent implements OnInit {
   reasonMasterForm: FormGroup; flag; pkey: number = 0;
@@ -21,7 +24,7 @@ export class ReasonMasterComponent implements OnInit {
   pageNumber: number = 0;
   rows: number = 20;   page: number = 1;
   constructor(private fb: FormBuilder,
-    private typemasterService: TypemasterService, private swal: SwalToastService,
+    private typemasterService: TypemasterService,public dialog: DialogService, private swal: SwalToastService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService) { }
     ngOnInit(): void {
 
@@ -107,17 +110,17 @@ export class ReasonMasterComponent implements OnInit {
           }
         });
     }
-    // openModal() {
-    //   const dialogRef = this.dialog.open(ImportDataComponent, {
-    //     width: '500px',
-    //     data: { modalTitle: "Import Reason Master", tablename: "tblReasonMaster", columname: "reasonName" },
-    //   });
-    //   dialogRef.afterClosed().subscribe(result => {
-    //     if (result === 'success') {
-    //       this.loadData(this.flag);
-    //     }
-    //   });
-    // }
+    openModal() {
+      const dialogRef = this.dialog.open(ImportDataComponent, {
+        width: '500px',
+        data: { modalTitle: "Import Reason Master", tablename: "tblReasonMaster", columname: "reasonName" },
+      });
+      dialogRef.onClose.subscribe(result => {
+        if (result === 'success') {
+          this.loadData(this.flag);
+        }
+      });
+    }
     close() {
       this.reasonMasterForm.reset();
       this.reasonMasterForm.controls.reasonId.setValue(0);
@@ -132,6 +135,7 @@ export class ReasonMasterComponent implements OnInit {
       this.typemasterService.getReasonById(id)
         .subscribe((response) => {
           if (response.status) {
+            $("html, body").animate({ scrollTop: 0  }, "fast");
             this.reasonMasterForm.patchValue(response.data);
             this.pkey = response.data.reasonId;
   
