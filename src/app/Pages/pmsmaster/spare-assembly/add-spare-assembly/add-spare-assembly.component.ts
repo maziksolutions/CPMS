@@ -45,9 +45,8 @@ ngOnInit(): void {
    this.swal.infoPopUp("Your session has expired. please log in again to continue")
     this.router.navigateByUrl('/login');
   }
-
-  $('#spareAssembly').addClass('active');  
   this.SpareAssemblyId = this.route.snapshot.paramMap.get('id');
+  $('#spareAssembly').addClass('active');
   this.spareAssemblyForm = this.fb.group({
     spareAssemblyId: [0],
     spareAssembly: ['', [Validators.required]],

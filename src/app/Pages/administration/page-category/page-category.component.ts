@@ -16,12 +16,13 @@ export class PageCategoryComponent implements OnInit{
   pageCategoryForm: FormGroup; flag; pkey: number = 0;
   dataSource:any[];page: number = 1;selection:any[];searchForm: FormGroup;PageTotal: number;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 20;selectedIndex: number;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService) { }
 
     ngOnInit(): void {
+      this.selectedIndex=0;
       this.pageCategoryForm = this.fb.group({
         pageCategoryId: [0],
         pageCategory: ['', [Validators.required]],
@@ -85,6 +86,7 @@ export class PageCategoryComponent implements OnInit{
     }
   
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.unitmasterService.getAdministrationPageCategoryById(id)

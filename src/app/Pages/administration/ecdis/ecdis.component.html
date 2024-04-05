@@ -142,63 +142,6 @@
 <div class="card mb-3">
 
     <div class="card-body">
-            <!-- <mat-table #table [dataSource]="dataSource" matSort #mainSort="matSort"
-                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
-                <ng-container matColumnDef="checkbox">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-checkbox (change)="$event ? masterToggle() : null"
-                        [checked]="selection.hasValue() && isAllSelected()" *ngIf="docStatus.value!='2'"
-                        [indeterminate]="selection.hasValue() && !isAllSelected()">
-                    </mat-checkbox>
-                    </mat-header-cell>
-                    <mat-cell *matCellDef="let row">
-                        <mat-checkbox (click)="$event.stopPropagation()"
-                            (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
-                            [aria-label]="checkboxLabel(row)"></mat-checkbox>
-                    </mat-cell>
-                </ng-container>
-                <ng-container matColumnDef="model">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>ECDIS Model</mat-header-cell>
-                    <mat-cell *matCellDef="let row">                       
-                        <a (click)="Updatedata(row.ecdisId)"   class="accordion-btn show px-2 m-r-5" type="button" data-bs-toggle="collapse" [ngClass]="{'red':row.isDeleted==true}"
-                        data-bs-target="#collapse1" type="button"  aria-expanded="true" aria-controls="collapse1"> {{row.model}}</a>
-                    
-                    </mat-cell>
-                </ng-container>             
-                <ng-container matColumnDef="maker">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>ECDIS Maker</mat-header-cell>
-                    <mat-cell *matCellDef="let row">                       
-                       <span [ngClass]="{'red':row.isDeleted==true}">{{row.maker}}</span>
-                    
-                    </mat-cell>
-                </ng-container> 
-                <ng-container matColumnDef="mobileNo">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>Mobile No.</mat-header-cell>
-                    <mat-cell *matCellDef="let row">                       
-                        <span [ngClass]="{'red':row.isDeleted==true}">{{row.mobileNo}}</span>
-                    
-                    </mat-cell>
-                </ng-container> 
-                <ng-container matColumnDef="postCode">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>Post Code</mat-header-cell>
-                    <mat-cell *matCellDef="let row">                       
-                        <span [ngClass]="{'red':row.isDeleted==true}"> {{row.postCode}}</span>
-                    
-                    </mat-cell>
-                </ng-container> 
-                <ng-container matColumnDef="street">
-                    <mat-header-cell *matHeaderCellDef mat-sort-header>Address</mat-header-cell>
-                    <mat-cell *matCellDef="let row">                       
-                        <span [ngClass]="{'red':row.isDeleted==true}"> {{row.street}}</span>
-                    
-                    </mat-cell>
-                </ng-container> 
-               
-                <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-            </mat-table>
-            <mat-paginator #paginator [length]="PageTotal" [pageIndex]="currentPage" [pageSizeOptions]="pageOptions" (page)="pageChanged($event)"></mat-paginator> -->
-
             <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="ecdisId" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -248,7 +191,7 @@
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
-                    <tr>
+                    <tr [ngClass]="{'highlight': (data.ecdisId==selectedIndex)}">
                       <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>

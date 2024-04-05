@@ -18,7 +18,7 @@ declare let Swal, $: any;
 export class DesignationRolesComponent implements OnInit{
   designationRoleForm: FormGroup; flag; pkey: number = 0;
   dataSource:any[];rights:RightsModel;searchForm: FormGroup;page: number = 1;
-  positions: any;
+  positions: any;selectedIndex: number; 
   PageTotal: any;pageNumber: number = 0;
   rows: number = 20;selection:any[];
 
@@ -28,6 +28,7 @@ export class DesignationRolesComponent implements OnInit{
     private swal: SwalToastService,private router: Router,) { }
 
     ngOnInit(): void {
+      this.selectedIndex=0;
       this.designationRoleForm = this.fb.group({
         roleId: [0],
         roleName: ['', [Validators.required]],
@@ -109,6 +110,7 @@ export class DesignationRolesComponent implements OnInit{
         });
     }
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.userManagementService.getDesignationRoleById(id)

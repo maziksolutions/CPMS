@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { RightsModel } from '../../../Models/page-rights';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
@@ -22,16 +22,16 @@ export class VesselRegisterComponent implements OnInit{
   shipTypes:any;@ViewChild('searchInput') searchInput: ElementRef;
   classifications:any;page: number = 1;engineTypes:any; searchForm: FormGroup; 
   engineModels:any;  PageTotal: number;
-  ecdis:any;
+  ecdis:any;VesselId: any;
   rights:RightsModel;
   deletetooltip:any;
   vesselForm: FormGroup; flag; pkey: number = 0;
   dataSource:any[];
-  selection:any[];
+  selection:any[];Id: any;
   pageNumber: number = 0;
   rows: number = 20;
   constructor(private fb: FormBuilder,
-    private exportExcelService: ExportExcelService,public dialog: DialogService, private swal: SwalToastService,private vesselManagementService:VesselManagementService,
+    private exportExcelService: ExportExcelService, private route: ActivatedRoute,public dialog: DialogService, private swal: SwalToastService,private vesselManagementService:VesselManagementService,
     private router:Router, private userManagementService: UserManagementService, private unitMasterService:UnitmasterService) {  
     //     this.dataSource.filterPredicate = (data, filter: string) => {
     //   const accumulator = (currentTerm, key) => {
@@ -57,6 +57,8 @@ export class VesselRegisterComponent implements OnInit{
     return search;
   }
   ngOnInit(): void {  
+    this.VesselId =this.route.snapshot.paramMap.get('id');
+      this.route.params.subscribe(params => {this.Id = params['id']; });
     this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],

@@ -18,7 +18,7 @@ declare let Swal, $: any;
 })
 export class ECDISComponent implements OnInit{
   ECDISForm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
-  page: number = 1;dataSource:any[];
+  page: number = 1;dataSource:any[];selectedIndex: number;
   rights:RightsModel; PageTotal: number;selection:any[];
   pageNumber: number = 0;
   rows: number = 20;
@@ -30,6 +30,7 @@ export class ECDISComponent implements OnInit{
     }
     ngOnInit(): void {
       $('#vesselRegister').addClass('active');
+      this.selectedIndex=0;
       this.ECDISForm = this.fb.group({
         ecdisId:[0],
         model: ['', [Validators.required]],
@@ -110,6 +111,7 @@ export class ECDISComponent implements OnInit{
     }
   
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.vesselManagementService.getECDISById(id)

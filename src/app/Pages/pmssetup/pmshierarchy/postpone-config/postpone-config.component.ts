@@ -22,7 +22,7 @@ declare let Swal,$: any;
 })
 export class PostponeConfigComponent implements OnInit{
   postponeConfigForm: FormGroup; flag; pkey: number = 0;
-  dataSource:any[];
+  dataSource:any[];selectedIndex: number;
   @ViewChild('searchInput') searchInput: ElementRef;
   selection:any[];searchForm: FormGroup; page: number = 1;
   maintenanceTypes:any;componentTypes:any; maintenancePriorities:any;PageTotal: number;
@@ -46,6 +46,7 @@ export class PostponeConfigComponent implements OnInit{
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
+      this.selectedIndex=0;
       this.postponeConfigForm = this.fb.group({
         postponeConfigId: [0],
         postponeFirstInterval: ['', [Validators.required]],
@@ -341,6 +342,7 @@ export class PostponeConfigComponent implements OnInit{
     
   
     Updatedata(id) {
+      this.selectedIndex=id;
           (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
           (document.getElementById('collapse1') as HTMLElement).classList.add("show");
           this.hierarchyService.getPostponeConfigById(id)

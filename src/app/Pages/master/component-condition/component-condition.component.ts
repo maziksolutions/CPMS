@@ -24,7 +24,7 @@ export class ComponentConditionComponent implements OnInit{
   deletetooltip:any; pageNumber: number = 0;
    rows: number = 20;   page: number = 1;
    selection:any[]; PageTotal: any;
-
+   selectedIndex: number;
    constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService,public dialog: DialogService, private swal: SwalToastService
@@ -37,7 +37,7 @@ export class ComponentConditionComponent implements OnInit{
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       };
-  
+      this.selectedIndex=0;
       this.componentConditionForm = this.fb.group({
         componentConditionId: [0],
         componentCondition: ['', [Validators.required]]
@@ -113,6 +113,7 @@ export class ComponentConditionComponent implements OnInit{
         });
     }
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.unitmasterService.getComponentConditionById(id)

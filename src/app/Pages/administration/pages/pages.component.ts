@@ -18,7 +18,7 @@ declare let Swal, $: any;
 })
 export class PagesComponent implements OnInit{
   pageCategory:any;pageForm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
-  dataSource:any[];page: number = 1;
+  dataSource:any[];page: number = 1;selectedIndex: number;
   notificationDataSource:any[];pageTotalNoti:any=0;
   alertDataSource:any[];@ViewChild('searchInputNoti') searchInputNoti: ElementRef;
   selection:any[];@ViewChild('searchInputAlert') searchInputAlert: ElementRef;
@@ -56,6 +56,7 @@ export class PagesComponent implements OnInit{
     ngOnInit(): void {
       this.userName= localStorage.getItem(Keys.userName);   
       // this.editor = new Editor();
+      this.selectedIndex=0;
       this.pageForm = this.fb.group({
         pageId:[0],
         pageCategoryId: ['', [Validators.required]],
@@ -176,6 +177,7 @@ export class PagesComponent implements OnInit{
         });
     }
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.unitmasterService.getAdministrationPageById(id)

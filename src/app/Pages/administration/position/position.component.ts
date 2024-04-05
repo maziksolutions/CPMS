@@ -19,12 +19,13 @@ export class PositionComponent implements OnInit{
   positionForm: FormGroup; flag; pkey: number = 0;searchForm: FormGroup;
   dataSource:any[];page: number = 1; rights:RightsModel;  PageTotal: number;
   selection:any[];pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 20;selectedIndex: number;
   constructor( private fb: FormBuilder,public dialog: DialogService,
     private exportExcelService: ExportExcelService,
      private userManagementService: UserManagementService, 
     private swal: SwalToastService,private router: Router,) { }
     ngOnInit(): void {
+      this.selectedIndex=0;
       this.positionForm = this.fb.group({
         userPositionId: [0],
         positionName: ['', [Validators.required]],
@@ -103,6 +104,7 @@ export class PositionComponent implements OnInit{
   
   
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.userManagementService.getUserPostionId(id)

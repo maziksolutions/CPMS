@@ -19,7 +19,7 @@ declare let  Swal, $: any;
 export class CountryMasterComponent implements OnInit{
   countryfrm: FormGroup; flag;pkey : number=0;  modalTitle: string; tablename: string;
   dataSource:any[]; searchForm: FormGroup;rights:RightsModel;page: number = 1;PageTotal: number;
-  selection:any[];pageNumber: number = 0;
+  selection:any[];pageNumber: number = 0;selectedIndex: number;
   rows: number = 20;
   constructor(private fb: FormBuilder,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private exportExcelService: ExportExcelService,private swal: SwalToastService,
@@ -28,6 +28,7 @@ export class CountryMasterComponent implements OnInit{
       $('#location').removeClass('active');
     }
     ngOnInit(): void {
+      this.selectedIndex=0;
       $('#location').addClass('active');
       this.countryfrm = this.fb.group({
         countryId :[0],
@@ -134,6 +135,7 @@ export class CountryMasterComponent implements OnInit{
     }
     Updatedata(id)
     {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse"); 
       (document.getElementById('collapse1') as HTMLElement).classList.add("show"); 
       this.unitmasterService.getCountrybyid(id)

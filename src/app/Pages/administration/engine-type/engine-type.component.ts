@@ -20,7 +20,7 @@ export class EngineTypeComponent implements OnInit{
   engineTypeForm: FormGroup; flag; pkey: number = 0;
   searchForm: FormGroup;dataSource:any[];page: number = 1;
   rights:RightsModel; PageTotal: number;selection:any[];
-  pageNumber: number = 0;
+  pageNumber: number = 0;selectedIndex: number; 
   rows: number = 20;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,private router:Router, private swal: SwalToastService,
@@ -30,6 +30,7 @@ export class EngineTypeComponent implements OnInit{
     }
     ngOnInit(): void {
       $('#vesselRegister').addClass('active');
+      this.selectedIndex=0;
       this.engineTypeForm = this.fb.group({
         engineTypeId: [0],
         engineTypeName: ['', [Validators.required]]
@@ -107,6 +108,7 @@ export class EngineTypeComponent implements OnInit{
     }
   
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.vesselManagementService.getEngineTypeById(id)

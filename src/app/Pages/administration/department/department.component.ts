@@ -19,7 +19,7 @@ export class DepartmentComponent implements OnInit{
   departmentForm: FormGroup; flag;pkey:any=0; searchForm: FormGroup;
   dataSource:any[];page: number = 1;selection:any[];
   departments:any; PageTotal: number;status: number = 0;
-  rights:RightsModel;pageNumber: number = 0;
+  rights:RightsModel;pageNumber: number = 0; selectedIndex: number; 
   rows: number = 20;
 
   constructor( private fb: FormBuilder,public dialog: DialogService,
@@ -28,6 +28,7 @@ export class DepartmentComponent implements OnInit{
      private router: Router,private swal: SwalToastService) { }
 
      ngOnInit(): void {
+      this.selectedIndex=0;
       this.departmentForm = this.fb.group({
         departmentId: [0],
         departmentName: ['', [Validators.required]],
@@ -123,6 +124,7 @@ export class DepartmentComponent implements OnInit{
     }
   
     Updatedata(id) {
+      this.selectedIndex=id;
       this.clear();
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");

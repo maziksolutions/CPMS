@@ -122,7 +122,7 @@
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-data>
-            <tr>
+            <tr [ngClass]="{'highlight': StoreId == data.storeId}">
               <td>
                 <a pTooltip="Hazardous Store" tooltipPosition="bottom"> <i *ngIf="data.hazardous==true" class="fas fa-radiation text-danger"></i></a> 
             </td>

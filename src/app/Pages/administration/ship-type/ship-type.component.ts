@@ -18,7 +18,7 @@ declare let Swal,$: any;
 })
 export class ShipTypeComponent implements OnInit{
   shipTypeForm: FormGroup; flag; pkey: number = 0;
-  dataSource:any[];page: number = 1;
+  dataSource:any[];page: number = 1;selectedIndex: number;
   rights:RightsModel; searchForm: FormGroup;
   selection:any[]; PageTotal: number;
   pageNumber: number = 0;
@@ -31,6 +31,7 @@ export class ShipTypeComponent implements OnInit{
     }
     ngOnInit(): void {
       $('#vesselRegister').addClass('active');
+      this.selectedIndex=0;
       this.shipTypeForm = this.fb.group({
         shipId: [0],
         type: ['', [Validators.required]],
@@ -108,6 +109,7 @@ export class ShipTypeComponent implements OnInit{
     }
 
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.vesselManagementService.getShipTypeById(id)

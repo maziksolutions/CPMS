@@ -24,7 +24,7 @@ export class ClassificationSurveyComponent implements OnInit {
   selection:any[];pageNumber: number = 0;
   PageTotal: number;
   rights:RightsModel;
-  searchForm: FormGroup;
+  searchForm: FormGroup;selectedIndex: number; 
   rows: number = 20;
   constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private pmsgroupService: PmsgroupService,private unitservice : UnitmasterService,
@@ -36,6 +36,7 @@ export class ClassificationSurveyComponent implements OnInit {
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
+      this.selectedIndex=0;
       this.classificationSurveyfrm = this.fb.group({
         surveyId: [0],
         classificationId: ['', [Validators.required]],
@@ -207,6 +208,7 @@ export class ClassificationSurveyComponent implements OnInit {
     }
 
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.pmsgroupService.getClassificationSurveybyid(id)

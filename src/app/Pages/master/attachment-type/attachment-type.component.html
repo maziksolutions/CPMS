@@ -92,7 +92,7 @@
              [(selection)]="selection" 
             >
               <ng-template pTemplate="header">
-                <tr>
+                <tr >
                   <th style="width:50px !important;">
                     <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                 </th>
@@ -107,13 +107,13 @@
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
-                <tr>
+                <tr [ngClass]="{'highlight': (data.attachmentTypeId==selectedIndex)}">
                   <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
                 </td>
       
                 <td>
-                    <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.attachmentTypeId)">{{data.attachmentTypeName}}</a>     
+                    <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.attachmentTypeId)">{{data.attachmentTypeName}} </a>     
                 </td>
                 </tr>
               </ng-template>

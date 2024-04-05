@@ -240,7 +240,7 @@
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
-                    <tr>
+                    <tr [ngClass]="{'highlight': (data.makerId==selectedIndex)}">
                       <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>

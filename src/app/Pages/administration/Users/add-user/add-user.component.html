@@ -22,9 +22,9 @@
                     <div class="col-xl-6 col-lg-12">
                       <div class="float-end">
                         <button *ngIf="rights?.ammendRight && UserId >0 || rights?.addRight && UserId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-                          matTooltip="Save" aria-label=""  [disabled]="userForm.invalid || !userForm.dirty"><i
+                          pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="userForm.invalid || !userForm.dirty"><i
                             class="fas fa-save"></i></button>
-                        <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" matTooltip="Cancel" (click)="close()" aria-label=""><i
+                        <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
                             class="fas fa-ban"></i></button>
                       </div>
                     </div>
@@ -217,37 +217,37 @@
                       <span class="p-l-10 p-r-10 mm-t-3">|</span>
                       <input type="text" class="form-control form-small" (keyup)="applyFilter($any($event.target).value)"
                         placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                      <button class="btn btn-primary form-small m-r-5" matTooltip="Search"
+                      <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
                         style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                         data-bs-toggle="tooltip" data-bs-placement="top" title="" 
                         aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
     
-                      <a *ngIf="rights?.ammendRight"  class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse" matTooltip="Add"
+                      <a *ngIf="rights?.ammendRight"  class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse" pTooltip="Add" tooltipPosition="bottom"
                         (click)="clear()" data-bs-target="#collapse2" aria-expanded="true" aria-controls="collapse2"><i
                           class="fas fa-plus text-primary"></i></a>
     
                           <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
-                          data-bs-placement="top" matTooltip="Archive" aria-label=""><i
+                          data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                               class="fas fa-trash text-danger"></i></a>
                               <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
-                              data-bs-placement="top" matTooltip="UnArchive"  aria-label=""><i
+                              data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                                   class="fas fa-trash-restore text-primary"></i></a>
                               <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
-                              data-bs-placement="top" matTooltip="UnArchive"  aria-label=""><i
+                              data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                   class="fas fa-trash-restore text-primary"></i></a>
     
                       <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip"
-                        data-bs-placement="top" matTooltip="Excel" (click)="generateExcel()" 
+                        data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()" 
                         aria-label=""><i class="fas fa-file-excel"></i></a>
     
     
-                      <a  *ngIf="rights?.importRight"class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" matTooltip="Export load data sheet"
+                      <a  *ngIf="rights?.importRight"class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom"
                         (click)="exportLoadSheet()" aria-label=""><i
                           class="fas fa-file-export text-primary"></i></a>
     
                       <a *ngIf="rights?.addRight" class="" (click)="openModal()" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
-                      matTooltip="Import data" aria-label=""><i
+                      pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i
                           class="fas fa-file-download text-primary"></i></a>
                     </div>
                   </div>
@@ -280,10 +280,10 @@
     
                       <div class="col-md-2">
                         <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
-                          data-bs-placement="top" matTooltip="Save" aria-label=""
+                          data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
                          ><i class="fas fa-save"></i></button>
                         
-                          <button type="button" class="btn btn-danger form-small" data-bs-toggle="tooltip" (click)="closeUserRole()" data-bs-placement="top" matTooltip="Cancel" aria-label=""><i
+                          <button type="button" class="btn btn-danger form-small" data-bs-toggle="tooltip" (click)="closeUserRole()" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-ban"></i></button>
                       </div>
     

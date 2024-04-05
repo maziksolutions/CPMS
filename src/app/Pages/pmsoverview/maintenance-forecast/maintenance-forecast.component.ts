@@ -3211,14 +3211,6 @@ onPageChangeWorkOrder(event: any) {
       this.exportExcelService.exportAsExcelFile(data, 'Maintenance Forecast Postpone Job', 'Maintenance Forecast Postpone Job');
     }
   
-    openMenu() {
-      const menu = document.querySelector('.menu-trigger');
-      menu?.dispatchEvent(new Event('click'));
-    }
-    openXMenu() {
-      const menu = document.querySelector('.menu-x');
-      menu?.dispatchEvent(new Event('click'));
-    }
   
     //#endregion
   

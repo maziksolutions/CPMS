@@ -20,7 +20,7 @@ export class JSAComponent implements OnInit{
   displayedColumns: string[] = ['checkbox','sNo','question','options','answer'];
   dataSource:any[];PageTotal: number;rights:RightsModel; searchForm: FormGroup;
   selection:any[];page: number = 1;
-  pageNumber: number = 0;
+  pageNumber: number = 0;selectedIndex: number; 
   rows: number = 20;
   constructor(private fb: FormBuilder,
     private swal: SwalToastService,private exportExcelService: ExportExcelService,private router:Router, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService,) { }
@@ -32,7 +32,7 @@ export class JSAComponent implements OnInit{
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
-  
+      this.selectedIndex=0;
   
       this.jsaForm = this.fb.group({
         jsaId: [0],
@@ -84,6 +84,7 @@ export class JSAComponent implements OnInit{
         });
     }
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.hierarchyService.getJSAById(id)

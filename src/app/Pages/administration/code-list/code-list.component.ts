@@ -22,7 +22,7 @@ export class CodeListComponent implements OnInit{
   functions: any;searchForm: FormGroup; PageTotal: number;
   codeListfrm: FormGroup; flag; pkey: number = 0;
   countries: any;status: number = 0;rights:RightsModel;
-  dataSource: any[];
+  dataSource: any[];selectedIndex: number;
   selection: any[]; 
   pageNumber: number = 0;
   rows: number = 20;
@@ -32,6 +32,7 @@ export class CodeListComponent implements OnInit{
     private userManagementService: UserManagementService) { }
 
     ngOnInit(): void {
+      this.selectedIndex=0;
       this.searchForm = this.fb.group({
         pageNumber:[''],
         pageSize:[this.rows],
@@ -256,6 +257,7 @@ export class CodeListComponent implements OnInit{
   }
 
   Updatedata(id) {
+    this.selectedIndex=id;
     (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.unitmasterService.getCodeListbyid(id)

@@ -21,7 +21,7 @@ declare let $,Swal: any;
   providers: [DialogService]
 })
 export class GroupMasterComponent implements OnInit{
-  vessels: any;
+  vessels: any;selectedIndex: number; 
   storeItemsfrm: FormGroup;
   pmsgroupfrm: FormGroup; flag; modalTitle: string; tablename: string;
   Inventorytypelist: any; PMSGlist: any; pkey: number = 0; selected: boolean = false;
@@ -46,7 +46,7 @@ export class GroupMasterComponent implements OnInit{
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
-  
+      this.selectedIndex=0;
       this.searchForm = this.fb.group({
         pageNumber: [''],
         pageSize: [this.rows],
@@ -297,6 +297,7 @@ export class GroupMasterComponent implements OnInit{
       this.fm.unitMasterId.setValue(0);
     }
     Updatedata(id) {
+      this.selectedIndex=id;
       this.parentpmsgroupid = id;
          (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
          (document.getElementById('collapse1') as HTMLElement).classList.add("show");

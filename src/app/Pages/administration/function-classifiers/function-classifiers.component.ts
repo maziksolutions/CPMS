@@ -20,7 +20,7 @@ export class FunctionClassifiersComponent implements OnInit {
   functionClassifrm: FormGroup; flag;pkey : number=0;  modalTitle: string; tablename: string;
   dataSource:any[]; searchForm: FormGroup;rights:RightsModel;PageTotal: number;page: number = 1;
   selection:any[];pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 20;selectedIndex: number; 
  
   constructor(private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private exportExcelService: ExportExcelService,private swal: SwalToastService,public dialog: DialogService,
@@ -29,6 +29,7 @@ export class FunctionClassifiersComponent implements OnInit {
       $('#location').removeClass('active');
     }
     ngOnInit(): void {
+      this.selectedIndex=0;
       $('#location').addClass('active');
       this.functionClassifrm = this.fb.group({
         functionClassifierId :[0],
@@ -136,6 +137,7 @@ export class FunctionClassifiersComponent implements OnInit {
   
     Updatedata(id)
     {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse"); 
       (document.getElementById('collapse1') as HTMLElement).classList.add("show"); 
       this.unitmasterService.getFunctionClassifierbyid(id)

@@ -36,8 +36,6 @@ export class SpareAssemblyComponent implements OnInit{
       }
       this.SpareAssemblyId =this.route.snapshot.paramMap.get('id');
       this.route.params.subscribe(params => {this.Id = params['id']; });
-  
-  
       this.spareAssemblyForm = this.fb.group({
         spareAssemblyId: [0],
         spareAssembly: ['', [Validators.required]],

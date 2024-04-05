@@ -29,7 +29,7 @@ const routes: Routes = [
   {path: '', component: AdministrationLayoutComponent,
   children:[
   { path: '', component: UsersComponent ,canActivate:[Guard]},
-  { path: 'vesselRegister', component:  VesselRegisterComponent,canActivate:[Guard]},
+  { path: 'vesselRegister/:id', component:  VesselRegisterComponent,canActivate:[Guard]},
   { path: "addvessel/:id", component: AddVesselComponent ,canActivate:[Guard]},
   { path: 'engineType', component:  EngineTypeComponent,canActivate:[Guard]},
   { path: 'engineSubType', component:  EngineSubTypeComponent,canActivate:[Guard]},

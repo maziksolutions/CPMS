@@ -103,7 +103,7 @@
               </tr>
             </ng-template>
             <ng-template pTemplate="body" let-data>
-              <tr>
+              <tr [ngClass]="{'highlight': referenceId == data.referenceId}">
                 <td>
                   <p-tableCheckbox [value]="data"></p-tableCheckbox>
               </td>

@@ -163,7 +163,7 @@
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
-                <tr>
+                <tr  [ngClass]="{'highlight': (data.unitMasterId==selectedIndex)}">
                   <td>
                     <p-tableCheckbox [value]="data"></p-tableCheckbox>
                 </td>
@@ -175,6 +175,9 @@
                 </td>
                 <td>
                     <span [ngClass]="{'red':data.isDeleted==true}"> {{data.shortCode}}</span>
+                </td>
+                <td>
+                  <input type="checkbox" disabled class="checkbox" *ngIf="data.isBasic" checked="{{data.isBasic}}">
                 </td>
                 <td>
                     <span *ngIf="data.quantity>0" [ngClass]="{'red':data.isDeleted==true}">{{data.quantity}} {{data.basicUnitName}}</span>

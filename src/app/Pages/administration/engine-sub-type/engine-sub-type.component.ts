@@ -18,7 +18,7 @@ declare let Swal, $: any;
 })
 export class EngineSubTypeComponent implements OnInit{
   status: number = 0;
-  engineTypes:any;
+  engineTypes:any;selectedIndex: number;
   engineSubTypeForm: FormGroup; flag; pkey: number = 0;
   dataSource:any[];
   rights:RightsModel;page: number = 1;
@@ -32,6 +32,7 @@ export class EngineSubTypeComponent implements OnInit{
     }
     ngOnInit(): void {
       $('#vesselRegister').addClass('active');
+      this.selectedIndex=0;
       this.engineSubTypeForm = this.fb.group({
         engineSubTypeId:[0],
         subType: ['', [Validators.required]],
@@ -138,6 +139,7 @@ export class EngineSubTypeComponent implements OnInit{
     }
   
     Updatedata(id) {
+      this.selectedIndex=id;
       (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.add("show");
       this.vesselManagementService.getEngineSubTypeById(id)

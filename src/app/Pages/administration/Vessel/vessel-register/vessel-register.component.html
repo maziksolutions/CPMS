@@ -78,76 +78,6 @@
 
   <div class="card mb-3">
     <div class="card-body">
-        <!-- <mat-table #table [dataSource]="dataSource" matSort #mainSort="matSort"
-          class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
-          <ng-container matColumnDef="checkbox">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>
-              <mat-checkbox (change)="$event ? masterToggle() : null" [checked]="selection.hasValue() && isAllSelected()" *ngIf="docStatus.value!='2'"
-                [indeterminate]="selection.hasValue() && !isAllSelected()">
-              </mat-checkbox>
-            </mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
-                [checked]="selection.isSelected(row)" [aria-label]="checkboxLabel(row)"></mat-checkbox>
-            </mat-cell>
-          </ng-container>
-  
-          <ng-container matColumnDef="vesselNane">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Vessel</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <a  [routerLink]="['/administration/addvessel',row.vesselId]" [ngClass]="{'red':row.isDeleted==true}">{{row.vesselName}}</a>
-  
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="vesselCode">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Code</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <span [ngClass]="{'red':row.isDeleted==true}">  {{row.vesselCode}}</span>
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="owners">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Owners</mat-header-cell>
-            <mat-cell *matCellDef="let row"  matTooltip={{row.company.companyName}}>
-              <span [ngClass]="{'red':row.isDeleted==true}"> {{row.company?.companyName}}</span> 
-            </mat-cell>
-          </ng-container>
-  
-          <ng-container matColumnDef="shipId">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Ship Type</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <span [ngClass]="{'red':row.isDeleted==true}">  {{row.shipType.type}}</span>
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="flagId">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Flag</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <span [ngClass]="{'red':row.isDeleted==true}">  {{row.countryMaster.countryName}}</span>
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="callSign">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Call Sign</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <span [ngClass]="{'red':row.isDeleted==true}">  {{row.callSign}}</span>
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="imo">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>IMO</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <span [ngClass]="{'red':row.isDeleted==true}">  {{row.imo}}</span>
-            </mat-cell>
-          </ng-container>
-          <ng-container matColumnDef="isActive">
-            <mat-header-cell *matHeaderCellDef mat-sort-header>Status</mat-header-cell>
-            <mat-cell *matCellDef="let row">
-              <span [ngClass]="{'red':row.isDeleted==true}">  {{row.isActive?'Active':'InActive'}}</span>
-            </mat-cell>
-          </ng-container>
-          <mat-header-row *matHeaderRowDef="displayedColumns; sticky:true"></mat-header-row>
-          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-  
-        </mat-table>
-        <mat-paginator #paginator [length]="PageTotal" [pageIndex]="currentPage" [pageSizeOptions]="pageOptions" (page)="pageChanged($event)"></mat-paginator> -->
-
         <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="vesselId" [resizableColumns]="true" [rows]="20"
         responsiveLayout="stack"
         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -218,7 +148,7 @@
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data>
-          <tr>
+          <tr [ngClass]="{'highlight': VesselId == data.vesselId}">
             <td>
               <p-tableCheckbox [value]="data"></p-tableCheckbox>
           </td>

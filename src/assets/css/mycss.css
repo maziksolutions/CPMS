@@ -351,7 +351,7 @@ th {
   border: 1px solid var(--pms-input-border-color) !important;
   border-bottom: none !important;
   border-right: none !important;
-  background-color: var(--pms-table-bg) !important;     
+  background-color: var(--pms-table-bg);     
   color: var(--pms-headings-color)  !important;
 }
 .p-datatable.p-datatable-sm .p-datatable-thead>tr>th
@@ -373,3 +373,9 @@ th {
   width: 17px !important;
   height: 17px !important;
 } */
+
+
+.highlight > td{
+  background-color: var(--pms-gray-300)  !important;
+  outline: none;
+}

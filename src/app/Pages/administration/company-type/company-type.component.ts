@@ -19,7 +19,7 @@ export class CompanyTypeComponent implements OnInit{
   companyTypeForm: FormGroup; flag; pkey: number = 0;
   dataSource:any[]; searchForm: FormGroup;page: number = 1;
   rights:RightsModel; PageTotal: number;selection:any[];
-  pageNumber: number = 0;
+  pageNumber: number = 0;selectedIndex: number;
   rows: number = 20;
   constructor(
     private fb: FormBuilder,public dialog: DialogService,
@@ -29,6 +29,7 @@ export class CompanyTypeComponent implements OnInit{
   ) { }
 
   ngOnInit(): void {
+    this.selectedIndex=0;
     this.companyTypeForm = this.fb.group({
       companyTypeId: [0],
       companyTypeName: ['', [Validators.required]]
@@ -103,6 +104,7 @@ console.log(error);
       });
   }
   Updatedata(id) {
+    this.selectedIndex=id;
     (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.userManagementService.getCompanyTypeById(id)

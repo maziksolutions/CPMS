@@ -119,9 +119,57 @@
                           pTooltip="Direct Completion" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                           aria-expanded="false"><i class="fas fa-check-square"></i></a>
                           
-                          <div pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn"><i class="fa fa-info" aria-hidden="true"></i></div>
-                          <!-- <p-menu #menu [popup]="true"></p-menu> -->
-                          <!-- <span [matMenuTriggerFor]="menu" class="menu-trigger"></span>   -->
+                          <!-- <div pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn"><i class="fa fa-info" aria-hidden="true"></i></div> -->
+                          <div class="dropdown font-sans-serif btn-reveal-trigger">
+                            <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
+                            <div class="dropdown-menu">
+                                  <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                  <p style="margin-bottom: 5px !important;">
+                                    <span class="red">Component Name In Red</span>: Critical Component
+                                  </p>
+                                  </a>
+                                  <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                  <p style="margin-bottom: 5px !important;">
+                                <p style="margin-bottom: 5px !important;" >
+                                  <span class="red">Maintenance Name In Red</span>: Critical Maintenance
+                                </p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom:5px !important;">
+                                <span title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i>: Maintenance Not Due </span></p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom:5px !important;">
+                                <p style="margin-bottom: 5px !important;" >
+                                <span title="Due"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i>: Maintenance Due </span></p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom: 5px !important;">
+                                <span  title="Overdue"><i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> : Maintenance over Due</span>
+                                </p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom: 5px !important;" >
+                                  <span  title="Planned">  <i class="fas fa-calendar-check  m-r-5 font-medium-1 "></i> : Maintenance Planned</span>
+                                  </p>
+                                </a>
+                                <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                  <p style="margin-bottom: 5px !important;" >
+                                    <span  title="Postponed">  <i class="fa fa-calendar-times due  m-r-5 font-medium-1 "></i> : Maintenance Postponed</span>
+                                  </p>
+                                </a>
+
+
+
+                                </div>
+                          </div>
                         </div>
                       </form>
                       </div>
@@ -480,8 +528,53 @@
                           <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostpone()" *ngIf="rights?.postponeRequest" 
                           pTooltip="Postpone Maintenance" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                           aria-expanded="false"><i class="fa fa-calendar-times"></i></a>                 
-                          <div (click)="openXMenu()" class="btn btn-secondary"><i class="fa fa-info" aria-hidden="true"></i></div>
-                          <!-- <span [matMenuTriggerFor]="menu" class="menu-x"></span>                 -->
+                          <div class="dropdown font-sans-serif btn-reveal-trigger">
+                            <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
+                            <div class="dropdown-menu">
+                                  <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                  <p style="margin-bottom: 5px !important;">
+                                    <span class="red">Component Name In Red</span>: Critical Component
+                                  </p>
+                                  </a>
+                                  <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                  <p style="margin-bottom: 5px !important;">
+                                <p style="margin-bottom: 5px !important;" >
+                                  <span class="red">Maintenance Name In Red</span>: Critical Maintenance
+                                </p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom:5px !important;">
+                                <span title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i>: Maintenance Not Due </span></p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom:5px !important;">
+                                <p style="margin-bottom: 5px !important;" >
+                                <span title="Due"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i>: Maintenance Due </span></p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom: 5px !important;">
+                                <span  title="Overdue"><i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> : Maintenance over Due</span>
+                                </p>
+                              </a>
+                              <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                <p style="margin-bottom: 5px !important;" >
+                                  <span  title="Planned">  <i class="fas fa-calendar-check  m-r-5 font-medium-1 "></i> : Maintenance Planned</span>
+                                  </p>
+                                </a>
+                                <a class="dropdown-item" 
+                                  type="button" data-bs-toggle="modal" aria-label="">
+                                  <p style="margin-bottom: 5px !important;" >
+                                    <span  title="Postponed">  <i class="fa fa-calendar-times due  m-r-5 font-medium-1 "></i> : Maintenance Postponed</span>
+                                  </p>
+                                </a>
+                                </div>
+                          </div>
                         </div>
                       </form>
                       </div>
@@ -2187,75 +2280,6 @@
           </div>
           <div class="row">
             <div class="col-xl-12 col-lg-12">
-                <!-- <mat-table #table [dataSource]="attachmentdataSource" matSort #attachSort="matSort"
-                    class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
-                    <ng-container matColumnDef="checkbox">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <mat-checkbox (change)="$event ? attachmentToggle() : null" *ngIf="docStatus3.value!='2'"
-                          [checked]="selectionattachment.hasValue() && isattachmentAllSelected()"
-                          [indeterminate]="selectionattachment.hasValue() && !isattachmentAllSelected()">
-                        </mat-checkbox>
-                      </mat-header-cell>
-                      <mat-cell *matCellDef="let row">
-                        <mat-checkbox (click)="$event.stopPropagation()"
-                          (change)="$event ? selectionattachment.toggle(row) : null"
-                          [checked]="selectionattachment.isSelected(row)"
-                          [aria-label]="attachmentcheckboxLabel(row)"></mat-checkbox>
-                      </mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="attachmenttype">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>Attachment Type</mat-header-cell>
-                      <mat-cell *matCellDef="let row">
-                        <a (click)="Updatesttachment(row.shipAttachmentId)" class="accordion-btn show px-2 m-r-5"
-                          type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
-                          aria-controls="collapse3" [ngClass]="{'red':row.isDeleted==true}">
-                          {{row.attachmentTypeName}}</a>
-                      </mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="filename">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>File Name</mat-header-cell>
-                      <mat-cell *matCellDef="let row"><span [ngClass]="{'red':row.isDeleted==true}"> {{row.filename}} </span></mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="description">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>Description</mat-header-cell>
-                      <mat-cell *matCellDef="let row"> <span [ngClass]="{'red':row.isDeleted==true}">{{row.description}}</span></mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="filesize">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>Size</mat-header-cell>
-                      <mat-cell *matCellDef="let row"> <span [ngClass]="{'red':row.isDeleted==true}">{{row.fileSize}} KB</span></mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="uploadeddatetime">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <span *ngIf="docStatus3.value=='0' || docStatus3.value=='2'"> Upload Date </span>
-                        <span *ngIf="docStatus3.value=='1'"> Removed on </span>
-                      </mat-header-cell>
-                      <mat-cell *matCellDef="let row">
-                        <span *ngIf="docStatus3.value=='0' || docStatus3.value=='2'" [ngClass]="{'red':row.isDeleted==true}">{{row.recDate |date:'dd-MMM-yyyy'}}
-                        </span>
-                        <span *ngIf="docStatus3.value=='1'" [ngClass]="{'red':row.isDeleted==true}"> {{row.modifiedDate |date:'dd-MMM-yyyy'}}
-                        </span>
-                      </mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="Uploadedby">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>
-                        <span *ngIf="docStatus3.value=='0' || docStatus3.value=='2'"> Uploaded by </span>
-                        <span *ngIf="docStatus3.value=='1'">Removed by </span>
-                      </mat-header-cell>
-                      <mat-cell *matCellDef="let row">
-                        <span *ngIf="docStatus3.value=='0' || docStatus3.value=='2'" [ngClass]="{'red':row.isDeleted==true}"> {{row.createdBy}}</span>
-                        <span *ngIf="docStatus3.value=='1'"> {{row.modifiedBy}}</span>
-                      </mat-cell>
-                    </ng-container>
-                    <ng-container matColumnDef="file">
-                      <mat-header-cell *matHeaderCellDef mat-sort-header>
-                      </mat-header-cell>
-                      <mat-cell *matCellDef="let row">
-                        <a href="javascript:void(0)" (click)="showAttachment(row.filePath)"> <i class="fas fa-paperclip"></i></a>
-                      </mat-cell>
-                    </ng-container>
-                    <mat-header-row *matHeaderRowDef="attachmentColumns; sticky:true"></mat-header-row>
-                    <mat-row *matRowDef="let row; columns: attachmentColumns;"></mat-row>
-                  </mat-table> -->
                   <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -3110,26 +3134,3 @@
     </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"(click)="SideNavLoad()" >Search</small>
   </div>
 </a>
-
-<p-menu #menu [model]="items" [popup]="true" class="myMenu">
-  <p style="margin-bottom: 5px !important;">
-    <span class="red">Component Name In Red</span>: Critical Component
-  </p>
-<p style="margin-bottom: 5px !important;" >
-  <span class="red">Maintenance Name In Red</span>: Critical Maintenance
-</p>
-<p style="margin-bottom:5px !important;">
-<span title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i>: Maintenance Not Due </span></p>
-<p style="margin-bottom: 5px !important;" >
-<span title="Due"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i>: Maintenance Due </span></p>
-<p style="margin-bottom: 5px !important;">
-<span  title="Overdue"><i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> : Maintenance over Due</span>
-</p>
-<p style="margin-bottom: 5px !important;" >
-  <span  title="Planned">  <i class="fas fa-calendar-check  m-r-5 font-medium-1 "></i> : Maintenance Planned</span>
-  </p>
-  <p style="margin-bottom: 5px !important;" >
-    <span  title="Postponed">  <i class="fa fa-calendar-times due  m-r-5 font-medium-1 "></i> : Maintenance Postponed</span>
-  </p>
-</p-menu>
-
