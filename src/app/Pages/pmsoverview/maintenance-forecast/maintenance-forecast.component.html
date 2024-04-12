@@ -982,8 +982,8 @@
                           <p-sortIcon field="positionName"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="action" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
+                      <th style="width:170px !important;" pSortableColumn="action" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">View Detail
                         </div>      
                       </th>
                     </tr>
@@ -1015,8 +1015,8 @@
                     <td>
 
 
-                      <div class="dropdown font-sans-serif btn-reveal-trigger">
-                        <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><span class="fas fa-ellipsis-v fs--2"></span></button>
+                      <!-- <div class="dropdown font-sans-serif btn-reveal-trigger">
+                        <button pTooltip="Icons" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><span class="fas fa-ellipsis-v fs--2"></span></button>
                         <div class="dropdown-menu">
                               <a class="dropdown-item" 
                               type="button" data-bs-toggle="modal" aria-label="">
@@ -1061,29 +1061,29 @@
                               </p>
                             </a>
                             </div>
-                      </div>
+                      </div> -->
 
 
 
 
-                      <!-- <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
+                      <a class="px-2 font-medium-1 m-r-3" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
                                   type="button" (click)="openModal(data.shipComponentJobLinkId)" data-bs-toggle="modal"
                                   aria-expanded="false"><i class="fas fa-eye"></i></a>
         
                                 <a href="javascript:void(0)" pTooltip="Cancel Work Order" tooltipPosition="bottom" type="button"
-                                  (click)="openCancelModal(data.workOrderId)" class="px-2 red font-medium-1 m-r-5" *ngIf="rights?.ammendRight"
+                                  (click)="openCancelModal(data.workOrderId)" class="px-2 red font-medium-1 m-r-3" *ngIf="rights?.ammendRight"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-window-close" aria-hidden="true"></i>
                                 </a>
-                                <a  href="javascript:void(0)" *ngIf="rights?.ammendRight" (click)="completeJob(data.shipComponentJobLinkId,data.workOrderId,data.jsa,data.jsaFilled)" class="px-2 green font-medium-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Complete Job" aria-label="" pTooltip="Complete Work Order" tooltipPosition="bottom">
+                                <a  href="javascript:void(0)" *ngIf="rights?.ammendRight" (click)="completeJob(data.shipComponentJobLinkId,data.workOrderId,data.jsa,data.jsaFilled)" class="px-2 green font-medium-1 m-r-3" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Complete Job" aria-label="" pTooltip="Complete Work Order" tooltipPosition="bottom">
                                   <i class="far fa-check-square" aria-hidden="true"></i></a>
         
         
                                   <a href="javascript:void(0)" pTooltip="Complete JSA" tooltipPosition="bottom" type="button" *ngIf="rights?.ammendRight"
-                                  (click)="openJSA(data.workOrderId,data.workOrderNo)" class="px-2 font-medium-1 m-r-5"
+                                  (click)="openJSA(data.workOrderId,data.workOrderNo)" class="px-2 font-medium-1 m-r-3"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-list" aria-hidden="true"></i>
-                                </a>    -->
+                                </a>   
                     </td>
 
                     </tr>
