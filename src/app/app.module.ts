@@ -5,7 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CommonModule, DatePipe } from '@angular/common';
 import { LoginComponent } from './Pages/login/login/login.component';
-import { NgxUiLoaderConfig, NgxUiLoaderModule, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
+import { NgxUiLoaderConfig, NgxUiLoaderModule, NgxUiLoaderRouterModule, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { JwtModule } from '@auth0/angular-jwt';
@@ -100,6 +100,9 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
         disallowedRoutes: []
       }
     }),
+    // NgxUiLoaderModule,
+    // NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
+    // NgxUiLoaderRouterModule,
   ],
   providers: [DatePipe,{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },],
   bootstrap: [AppComponent],

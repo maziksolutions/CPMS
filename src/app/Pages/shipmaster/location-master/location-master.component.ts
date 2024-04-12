@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ExampleGroupFlatNode, LocationTree } from '../../Models/response-model';
+import { ExampleGroupFlatNode, ExampleLocationFlatNode, LocationTree } from '../../Models/response-model';
 import { RightsModel } from '../../Models/page-rights';
 import { Router } from '@angular/router';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
@@ -12,6 +12,7 @@ import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { environment } from 'src/environments/environment';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from '../../Shared/rights-enum';
+import { TreeNode } from 'primeng/api';
 declare let Swal, $: any;
 @Component({
   selector: 'app-location-master',
@@ -29,7 +30,7 @@ export class LocationMasterComponent implements OnInit{
   dataSource:any[];
   dataSourcePos:any[];vessels: any;
   page: number = 1; PageTotal: number=0;groupFrm: FormGroup;
-  departments: any;
+  departments: any;PageTotalComp: number=0;PageTotalSpares: number=0;
   type: any;dataSourceChild:any[];
   dataSpareSource:any[];
   public dataSourceTree: any; shipId: any; ComponentId: any; footPrint: any; activeNode: any;
@@ -283,31 +284,34 @@ LoadParentGroup() {
       this.location = location;
       this.shipmasterService.getLocationTree(shipId, Site, location, departmentId)
         .subscribe((data: LocationTree[]) => {
-         // this.bindData(data);
+          this.dataSourceTree=this.transformData(data);
         });
     }
   }
-  // bindData(data: any) {
-  //   this.dataSourceTree = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
-  //   this.dataSourceTree.data = data;
-  // }
-  // private transformerx = (node: LocationTree, level: number) => {
-  //   return {
-  //     expandable: !!node.subGroup && node.subGroup.length > 0,
-  //     group: node.group,
-  //     locationGroupId: node.locationGroupId,
-  //     site: node.site,
-  //     department: node.department,
-  //     level,
-  //   };
-  // }
-  // treeControl = new FlatTreeControl<ExampleLocationFlatNode>(
-  //   node => node.level, node => node.expandable
-  // );
-  // treeFlattener = new MatTreeFlattener(
-  //   this.transformerx, node => node.level, node => node.expandable, node => node.subGroup
-  // );
 
+  transformData(data: LocationTree[]): TreeNode[] {
+    // Your transformation logic here
+    return data.map(node => {
+      const treeNode: TreeNode = {
+        label: node.group,
+        data: {
+          locationGroupId: node.locationGroupId,
+          department: node.department,
+          site: node.site,
+          group: node.group,
+          subGroup: node.subGroup
+        },
+      };
+      if (node.subGroup) { // Handle both object and array cases for subGroup
+        if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
+          treeNode.children = this.transformData(Object.values(node.subGroup));
+        } else {
+          treeNode.children = this.transformData(node.subGroup);
+        }
+      }
+      return treeNode;
+    });
+  }
   GetPositionLinking(id, name, type) {
     this.selectedIndex = -1;
     this.locationGroupId = id;
@@ -320,7 +324,7 @@ LoadParentGroup() {
       this.shipmasterService.getLocationPositions(id)
         .subscribe(response => {
           this.dataSource = response.data;
-          this.PageTotal = response.length;
+          this.PageTotal = response.total;
           // this.dataSource = response.total;
         });
     }
@@ -381,7 +385,7 @@ LoadParentGroup() {
   }
   onPositionLinkSubmit(shipId) {
 
-    const numSelected = this.dataSource.filter((val) => this.selectionPositions?.includes(val));
+    const numSelected = this.dataSourcePos.filter((val) => this.selectionPositions?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no position selected');
       return;
@@ -428,6 +432,7 @@ LoadParentGroup() {
     this.shipmasterService.ComponentsPosition(positionId, vesselId)
       .subscribe((response) => {
         this.dataSourceChild = response.data;
+        this.PageTotalComp = response.total;
       },
         (error) => {
           console.log(error);
@@ -436,6 +441,8 @@ LoadParentGroup() {
     this.shipmasterService.SparesByPosition(positionId, vesselId)
       .subscribe((response) => {
         this.dataSpareSource = response.data;
+        this.PageTotalSpares = response.total;
+
       },
         (error) => {
           console.log(error);
@@ -567,5 +574,25 @@ onPageChange(event: any) {
   this.pageNumber =  event.page;
   this.GetPositionLinking(this.locationGroupId,this.locationName,this.type);
   }
+}
+onPageChangeComponent(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+  this.rows =  event.rows;
+  this.pageNumber =  event.page;
+  this.GetComponentData(this.positionId,this.VesseId,this.selectedIndex);
+  }
+}
+  onPageChangeSpare(event: any) {
+    if (event == undefined) {
+  
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.GetComponentData(this.positionId,this.VesseId,this.selectedIndex);
+    }
 }
 }

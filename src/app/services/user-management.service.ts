@@ -290,7 +290,9 @@ return this.httpClient.get<any[]>(`${this.linkurl}UserLineManager/${status}`, ht
 getUserRole(status,UserId:any): Observable<any> {  
 return this.httpClient.get<any[]>(`${this.linkurl}UserRole/${status}/${UserId}`, httpOptions);
 }
-
+getUserRoles(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}UserRoles?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&UserId=${formData.userId}`, httpOptions);
+}
 addUserRole(formData): Observable<any> {
 return this.httpClient.post<any>(this.linkurl + 'addUserRole', formData, httpOptions)
 .pipe(catchError(this.handleError));

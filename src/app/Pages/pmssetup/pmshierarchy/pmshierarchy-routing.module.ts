@@ -1,14 +1,22 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { SiteLayoutComponent } from 'src/app/_layout/site-layout/site-layout.component';
-import { PostponeConfigComponent } from './postpone-config/postpone-config.component';
+import { PostponeConfigComponent } from '../postpone-config/postpone-config.component';
 import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.service';
-import { JSAComponent } from './jsa/jsa.component';
+import { JSAComponent } from '../jsa/jsa.component';
+import { PmsTemplateComponent } from './pms-template/pms-template.component';
+import { ShipPMSSetUpComponent } from '../ship-pmsset-up/ship-pmsset-up.component';
+import { AddpmsTemplateComponent } from './addpms-template/addpms-template.component';
+import { ComponentSetUpComponent } from './component-set-up/component-set-up.component';
 const routes: Routes = [
   {path: '',component:SiteLayoutComponent,
 children:[
   { path: 'postponeConfigComponent', component: PostponeConfigComponent ,canActivate:[Guard]},
   { path: 'jSAmaster', component: JSAComponent ,canActivate:[Guard]},
+  { path: 'pmsTemplate', component: PmsTemplateComponent ,canActivate:[Guard]},
+  { path: 'addpmsTemplate/:id', component: AddpmsTemplateComponent },
+  { path: 'pmssetup', component: ShipPMSSetUpComponent,canActivate:[Guard]},
+  { path: 'componentSetUp/:id', component: ComponentSetUpComponent,canActivate:[Guard]},
 ]
 
 

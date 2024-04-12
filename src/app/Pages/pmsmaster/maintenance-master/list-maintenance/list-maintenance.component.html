@@ -122,10 +122,10 @@
                         <span [ngClass]="{'red':data.isDeleted==true}" >  {{data.jobCategory}}</span>
           
                     </td>
-                    <td>
+                    <td pTooltip="{{data.jobGroupType}}" tooltipPosition="bottom">
                         <span [ngClass]="{'red':data.isDeleted==true}" >  {{data.jobGroupType}}</span>
                     </td>
-                    <td>
+                    <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
                         <span [ngClass]="{'red':data.isDeleted==true}" >  {{data.jobType}}</span>
                     </td>
                     <td>

@@ -6,6 +6,8 @@ import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.se
 import { AddCounterUpdateComponent } from './Counter_Update/add-counter-update/add-counter-update.component';
 import { CompletedMaintenancesComponent } from './completed-maintenances/completed-maintenances.component';
 import { MaintenanceForecastComponent } from './maintenance-forecast/maintenance-forecast.component';
+import { FileExplorerComponent } from './file-explorer/file-explorer.component';
+import { InventoryExplorerComponent } from './inventory-explorer/inventory-explorer.component';
 
 const routes: Routes = [
   {
@@ -15,6 +17,8 @@ children:[
   { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent,canActivate:[Guard]},
   { path: 'completedMaintenances', component: CompletedMaintenancesComponent,canActivate:[Guard]},
   { path: 'maintenanceForecast', component: MaintenanceForecastComponent,canActivate:[Guard]},
+  { path: 'FileExplorer', component: FileExplorerComponent,canActivate:[Guard]},
+  { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent},
 ]
   }
 ];

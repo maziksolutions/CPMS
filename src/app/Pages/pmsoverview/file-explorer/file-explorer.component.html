@@ -1,0 +1,193 @@
+<div class="mb-1">
+    <!--/.bg-holder-->
+    <div class="card px-3 py-2 mb-3">
+      <div class="row flex-between-center">
+        <div class="col-auto align-self-center">
+          <h4 class="mb-0">File Explorer</h4>
+          <span class="btn-sm ps-0 text-primary fw-bold">PMS <span
+              class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">File Explorer</span>
+        </div>
+        <div class="col-auto ms-auto">
+          <form>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-0">
+    <div class="col-lg-3 pe-lg-1 mb-3" id="div1">
+      <div class="card">
+        <div class="card-header bg-light">
+            <div class="row flex-between-end">
+              <div class="col-md-8 align-self-center">
+                <label class="text-bold-600 mb-0">Folder/Sub-Folder</label>
+              </div>
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body" style="height: 68vh !important;">
+            <p-treeTable [value]="dataSourceTree" class="w-full md:w-30rem" selectionMode="multiple">
+                <ng-template pTemplate="body" let-node let-rowData="rowData">
+                    <tr [ttRow]="node">
+                        <td style="margin: 2px; padding: 2px;">
+                            <ng-container>
+                                <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                            </ng-container>
+                          <a (click)="GetFolderLinking(rowData.folderId,'Parent')" (click)="navigateBack()">  {{ rowData.folderName}}</a>
+                          <a *ngIf="rowData.hasChild" (click)="GetFolderLinking(rowData.folderId,'Child')" (click)="navigateBack()">  {{ rowData.folderName }}</a>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+
+          </div>
+      </div>
+    </div>
+
+
+
+    <div *ngIf="selectedFolderFileid==0"  class="col-lg-3 pe-lg-1 mb-3" id="div2">
+        <div class="card ">
+          <div class="card-header bg-light" style="text-align: right;" style="width: 100%;">
+            <div class="row flex-between-end" >
+              <div class="col-md-8 align-self-center">
+                <label class="text-bold-600 mb-0">Attachment Types/Files</label>
+              </div>      
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body scrollbar" style="height: 68vh !important; padding: 20px !important;">
+           <div class="row g-1" >        
+          <div class="col-md-4 position-relative" *ngFor="let item of dataSourcefile"> 
+              <div class="bg-light">
+              <a href="javascript:void(0);" class="btn btn-white" (click)="GetFileConfiguration(item.folderFileId,item.attachmentType?.attachmentTypeName,item.attachmentTypeId)">
+              <i class="fa fa-folder mb-0 me-2" aria-hidden="true" style="font-size: 22px;"></i>            
+              <span >{{item.attachmentType?.attachmentTypeName}}</span>
+              </a> 
+              <a class="position-absolute" style="top:5px; right: 20px;" href="javascript:void(0)"
+              (click)="DownloadFile(item.attachmentTypeId)"><i class="fas fa-solid  fa-download"style="color: #cc0001"></i></a>  
+            </div>
+          </div>
+  
+          </div> 
+          </div>
+  
+        </div>
+      </div>
+
+
+
+    <div  *ngIf="selectedFolderFileid==0" class="col-lg-6 pe-lg-1 mb-3" id="div3">
+        <div class="card">
+          <div class="card-header bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="col-md-8">
+                <label class="text-bold-600 mb-0" style="font-size: 16px;">{{Selectedfoldername}}</label>
+              </div>
+              <div class="col-md-4 d-flex justify-content-end">
+                <button type="button" class="btn btn-secondary" (click)="navigateBack()">
+                  <i class="fas fa-arrow-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+      
+          <hr class="m-0">
+          <div class="card-body scrollbar" style="height: 68vh !important; padding: 20px !important;">
+            <div class="row">
+<br>
+              <div class="col-xl-12 col-lg-12">
+                  <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack" [paginator]="true" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+             
+            >
+              <ng-template pTemplate="header">
+                <tr >
+                    <th pSortableColumn="pageName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Page Name
+                          <p-columnFilter type="text" field="pageName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="pageName"></p-sortIcon>
+                        </div>      
+                      </th>
+      
+                  <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Attachment Type
+                      <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="filename" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        File Name
+                      <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                      <p-sortIcon field="filename"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="description" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Description
+                      <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                      <p-sortIcon field="description"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="filesize" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        File Size
+                      <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                      <p-sortIcon field="filesize"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="recDate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Upload Date
+                      <p-columnFilter type="text" field="recDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="recDate"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td pTooltip="{{data.pageName}}" tooltipPosition="bottom">
+                    <a  class="show px-2 m-r-5"
+                          type="button" data-bs-toggle="collapse" data-bs-target="collapse4" aria-expanded="true"
+                          aria-controls="collapse4">
+                          {{data.pageName}}</a>                   
+                </td>
+      
+                <td pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
+                    <span> {{data.attachmentTypeName}}</span>
+                </td>
+                <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
+                    <span>{{data.filename}}</span>
+                </td>
+                <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                    <span>{{data.description}}</span>
+                </td>
+                <td>
+                    {{ data.fileSize != null ? data.fileSize + ' KB' : '--' }}
+                </td>
+                <td>
+                    <span > {{data.recDate |date:'dd-MMM-yyyy'}}
+                    </span>
+                </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>

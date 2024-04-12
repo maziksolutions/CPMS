@@ -29,7 +29,12 @@
                 aria-selected="false">Spares</a></li>
             <li class="nav-item"  *ngIf="this.MaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab6" role="tab"
                 aria-selected="false">Attachments</a></li>
-            <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+            <li class="nav-item"> 
+              <!-- <button *ngIf="rights?.addRight && this.MaintenanceId>0" class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapse1" aria-expanded="true" pTooltip="Add New Spare Assembly" tooltipPosition="bottom" aria-controls="collapse1" (click)="addButton()" href=""><i
+                  class="fas fa-plus text-primary"></i></button>
+                  &nbsp; -->
+              <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
                 [routerLink]="['/PMSmaster/listmaintenance',MaintenanceId]" pTooltip="Go to Maintenance Master page" tooltipPosition="bottom"
                 aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                   class="fas fa-arrow-left"></i></button></li>
@@ -344,7 +349,7 @@
                     </div>
                   </form>
             </div>
-            <div class="tab-pane fade" id="tab2" role="tabpanel">
+            <div *ngIf="this.MaintenanceId>0" class="tab-pane fade" id="tab2" role="tabpanel">
                 <div class="row">
                     <div class="col-xl-6 col-lg-12">
                       <h5 class="card-title proper-case">Components:  (Maintenance: {{jobName}})
@@ -450,7 +455,7 @@
                     </div>
             </div>
             </div>
-            <div class="tab-pane fade" id="tab3" role="tabpanel">
+            <div *ngIf="this.MaintenanceId>0" class="tab-pane fade" id="tab3" role="tabpanel">
                 <form (ngSubmit)="Submitcheck(checksfrm)" [formGroup]="checksfrm">
                   <div class="row">
                     <div class="col-xl-6 col-lg-12">

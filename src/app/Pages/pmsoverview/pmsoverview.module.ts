@@ -23,17 +23,24 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { MenuModule } from 'primeng/menu';
+import { FileExplorerComponent } from './file-explorer/file-explorer.component';
+import { TreeModule } from 'primeng/tree';
+import { TreeSelectModule } from 'primeng/treeselect';
+import { TreeTableModule } from 'primeng/treetable';
+import { InventoryExplorerComponent } from './inventory-explorer/inventory-explorer.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
     AddCounterUpdateComponent,
     CompletedMaintenancesComponent,
-    MaintenanceForecastComponent
+    MaintenanceForecastComponent,
+    FileExplorerComponent,
+    InventoryExplorerComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
-    TooltipModule,AutoCompleteModule,DynamicDialogModule ,
-      FormsModule,HttpClientModule,DialogModule,MenuModule,
+    TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
+      FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,
     ReactiveFormsModule,DirectivesModule,RadioButtonModule ,
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
     CalendarModule.forRoot({

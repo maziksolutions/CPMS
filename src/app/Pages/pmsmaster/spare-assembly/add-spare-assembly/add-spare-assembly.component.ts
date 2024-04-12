@@ -37,6 +37,7 @@ export class AddSpareAssemblyComponent implements OnInit {
   {
     $('#spareAssembly').removeClass('active');  
   }
+  
 ngOnInit(): void {
 
   const userSession = localStorage.getItem(Keys.token);
@@ -117,7 +118,12 @@ this.router.navigate(['welcome']);
 console.log(error);
   })
 } 
-
+// addButton(){
+//   this.SpareAssemblyId=0;
+//   this.spareAssemblyForm.reset();
+//   this.router.navigate(['PMSmaster/addSpareAssembly/'+  this.SpareAssemblyId])
+//   // /PMSmaster/addSpareAssembly',0
+// }
 onSubmit(form: any) {
   if (this.SpareAssemblyId > 0)
   this.spareAssemblyForm.controls.spareAssemblyId.setValue(this.SpareAssemblyId);
@@ -401,7 +407,7 @@ getUserName(userId){
           if (response.status) {
             this.spareAssemblyForm.patchValue(response.data);
             this.pkey = response.data.spareAssemblyId;
-  
+            this.cancelEditComponent();
           }
         },
           (error) => {

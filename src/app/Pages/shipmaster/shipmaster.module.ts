@@ -30,7 +30,9 @@ import { ShipMaintenanceReferenceComponent } from './ShipMaintenanceReference/sh
 import { AddShipMaintenanceReferenceComponent } from './ShipMaintenanceReference/add-ship-maintenance-reference/add-ship-maintenance-reference.component';
 import { SplitterModule } from 'primeng/splitter';
 import { TreeTableModule } from 'primeng/treetable';
+import { TreeModule } from 'primeng/tree';
 import { DynamicDialogModule } from 'primeng/dynamicdialog';
+import { TreeSelectModule } from 'primeng/treeselect';
 @NgModule({
   declarations: [
     PositionmasterComponent,
@@ -51,8 +53,8 @@ import { DynamicDialogModule } from 'primeng/dynamicdialog';
     AddShipMaintenanceReferenceComponent
   ],
   imports: [
-    CommonModule,
-    ShipmasterRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,
+    CommonModule,TreeModule,
+    ShipmasterRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]
 })

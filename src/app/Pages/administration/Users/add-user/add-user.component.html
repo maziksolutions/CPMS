@@ -35,19 +35,19 @@
                       <fieldset class="form-group mb-0">
                         
                         <label for="" class="m-b-5">First Name</label>
-                        <input  type="text" formControlName="firstName" class="form-control form-small" noWhiteSpace appUppercase aria-invalid="false" maxlength="100" required [ngClass]="{ 'is-invalid': submitted && fm.firstName.errors }" id="abc" />
+                        <input  type="text" formControlName="firstName" class="form-control form-small" noWhiteSpace  aria-invalid="false" maxlength="100" [ngClass]="{ 'is-invalid': submitted && fm.firstName.errors }" id="abc" />
                       </fieldset>
                     </div>
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Last Name</label>
-                        <input type="text" formControlName="lastName" class="form-control form-small" noWhiteSpace required appUppercase maxlength="100" [ngClass]="{ 'is-invalid': submitted && fm.lastName.errors }">
+                        <input type="text" formControlName="lastName" class="form-control form-small" noWhiteSpace  maxlength="100" [ngClass]="{ 'is-invalid': submitted && fm.lastName.errors }">
                       </fieldset>
                     </div>
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">User Name</label>
-                        <input  type="text" formControlName="userName" class="form-control form-small" required noWhiteSpace maxlength="10" [ngClass]="{ 'is-invalid': submitted && fm.userName.errors }">
+                        <input  type="text" formControlName="userName" class="form-control form-small"  noWhiteSpace maxlength="10" [ngClass]="{ 'is-invalid': submitted && fm.userName.errors }">
                       </fieldset>
                     </div>
     
@@ -55,7 +55,7 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">User Code</label>
-                        <input  type="text" formControlName="userCode" class="form-control form-small" required noWhiteSpace maxlength="3" appUppercase [ngClass]="{ 'is-invalid': submitted && fm.userCode.errors }">
+                        <input  type="text" formControlName="userCode" class="form-control form-small"  noWhiteSpace maxlength="3" [ngClass]="{ 'is-invalid': submitted && fm.userCode.errors }">
                       </fieldset>
                     </div>
                   </div>
@@ -63,7 +63,7 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Company</label>
-                        <select class="form-control form-small form-select" id="basicSelect" formControlName="companyId"(click)="onChangeCompany()" [ngClass]="{ 'is-invalid': submitted && fm.companyId.errors }" required>
+                        <select class="form-control form-small form-select" id="basicSelect" formControlName="companyId"(click)="onChangeCompany()" [ngClass]="{ 'is-invalid': submitted && fm.companyId.errors }">
                           <option value="" disabled>Select Company</option>
                           <option *ngFor="let item of companies" value="{{item.companyId}}">{{item.companyName | titlecase}}
                           </option>
@@ -73,7 +73,7 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Site</label>
-                        <select class="form-control form-small form-select" id="" formControlName="site" [ngClass]="{ 'is-invalid': submitted && fm.site.errors }" required>
+                        <select class="form-control form-small form-select" id="" formControlName="site" [ngClass]="{ 'is-invalid': submitted && fm.site.errors }">
                           <option value="" disabled>Select Site</option>
                           <option value="Office">Office</option>
                           <option value="Vessel">Vessel</option>
@@ -85,7 +85,7 @@
                         <fieldset class="form-group mb-0">
                           <label class="m-b-5">Date of birth</label>
                           <input class="form-control datetimepicker form-small" id="dateOfBirth" formControlName="dob" (change)="checkDateOfBirth()"
-                          type="date" placeholder="dd/mm/yyyy" data-options='{"disableMobile":true}' [ngClass]="{ 'is-invalid': submitted && fm.dob.errors }" required>
+                          type="date" placeholder="dd/mm/yyyy" data-options='{"disableMobile":true}' [ngClass]="{ 'is-invalid': submitted && fm.dob.errors }">
                         <!-- <mat-form-field style="width: 100%;">
                         <label class="m-b-5">Date of birth</label>
                           
@@ -101,8 +101,8 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label class="m-b-5">Joining Date</label>
-                        <input class="form-control datetimepicker form-small" id="joinDate" formControlName="joiningDate" required
-                        type="date" placeholder="dd/mm/yyyy" data-options='{"disableMobile":true}' [ngClass]="{ 'is-invalid': submitted && fm.joiningDate.errors }">
+                        <input class="form-control datetimepicker form-small" id="joinDate" formControlName="joiningDate"
+                        type="date" placeholder="dd/mmm/yyyy" data-options='{"disableMobile":true}' [ngClass]="{ 'is-invalid': submitted && fm.joiningDate.errors }">
                         <!-- <mat-form-field style="width: 100%;">
                           <label class="m-b-5">Joining Date</label>
                             <mat-hint>MM/DD/YYYY</mat-hint>
@@ -120,13 +120,13 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Email</label>
-                        <input type="text" formControlName="email" class="form-control form-small" required noWhiteSpace appUppercase [ngClass]="{ 'is-invalid': submitted && fm.email.errors }">
+                        <input type="text" formControlName="email" class="form-control form-small" noWhiteSpace  [ngClass]="{ 'is-invalid': submitted && fm.email.errors }">
                       </fieldset>
                     </div>
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Mobile Number</label>
-                        <input type="number"  min="0" formControlName="mobileNumber" class="form-control form-small" required noWhiteSpace appUppercase maxlength="15" [ngClass]="{ 'is-invalid': submitted && fm.mobileNumber.errors }">
+                        <input type="number"  min="0" formControlName="mobileNumber" class="form-control form-small" noWhiteSpace  maxlength="15" [ngClass]="{ 'is-invalid': submitted && fm.mobileNumber.errors }">
                       </fieldset>
                     </div>
     
@@ -156,6 +156,7 @@
                   </div>
     
                   <div class="row g-3 mb-5">
+                    
                     <div class="col-sm-3">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Access Rights</label>
@@ -168,7 +169,7 @@
                       <div class="col-sm-3">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Designation</label>
-                          <input type="text" formControlName="designation" class="form-control form-small" maxlength="100" appUppercase>
+                          <input type="text" formControlName="designation" class="form-control form-small" maxlength="100" >
                         </fieldset>
                     </div>
                     <div class="col-md-3">
@@ -207,17 +208,18 @@
     
     
                   <div class="col-xl-8 col-lg-12">
+                    <form [formGroup]="searchForm" >
                     <div class="form-inline float-end m-t-13">
-                      <select class="form-control form-small form-select" #docStatus
+                      <select class="form-control form-small form-select" #docStatus formControlName="status"
                         (change)="loadData($any($event.target).value)">
                         <option selected="" value="0">Active Data</option>
                         <option value="1">Archive Data</option>
                         <option value="2">All Data</option>
                       </select>
                       <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                      <input type="text" class="form-control form-small" (keyup)="applyFilter($any($event.target).value)"
+                      <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
                         placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                      <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
+                      <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
                         style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                         data-bs-toggle="tooltip" data-bs-placement="top" title="" 
                         aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
@@ -250,8 +252,8 @@
                       pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i
                           class="fas fa-file-download text-primary"></i></a>
                     </div>
+                  </form>
                   </div>
-    
                 </div>
                 <hr class="mb-3">
                 <div class="accordion-collapse collapse mb-3" id="collapse2" aria-labelledby="heading1"
@@ -360,6 +362,60 @@
     
     
               </div>
+
+              <div class="tab-pane fade active" id="tab3" role="tabpanel">
+                <div class="row">
+                  <div class="col-xl-4 col-lg-12">
+                    <h4 class="card-title proper-case">Operating Vessels</h4>
+                  </div>
+                  <div class="col-xl-8 col-lg-12" style="text-align: right;">
+                    <button class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" matTooltip="Save" aria-label=""  (click)="saveVesselMap()"><i
+                      class="fas fa-save"></i></button>
+                  </div>           
+                
+                
+                </div>  
+                  <div class="row">
+                  <div class="col-xl-12 col-lg-12">
+                    <!-- <mat-tree [dataSource]="dataSourceTree" [treeControl]="treeControl">
+                      <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding style="display: block;"> 
+                                       
+                        <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'toggle ' + node.principal">
+                          <mat-icon class="mat-icon-rtl-mirror">
+                            {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                          </mat-icon>
+                          {{node.principal}}
+                        </button>                   
+                      </mat-tree-node>
+         
+                      <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="expand-tree" style="display: inline-flex;">
+                        <a style="cursor: pointer">
+                          <input type="checkbox" id="{{node.vesselId}}" (change)="updateOperatingVessels($event, node.vesselId)" [checked]="getVesselsChecked(node.vesselId)">
+                          {{node.vesselName}}
+                        </a>
+                      </mat-tree-node>
+                    </mat-tree> -->
+
+                    <p-treeTable [value]="dataSourceTree" class="w-full md:w-30rem" selectionMode="checkbox" [(selection)]="dataSourceTree">
+                      <ng-template pTemplate="body" let-node let-rowData="rowData">
+                          <div [ttRow]="node">                             
+                                  <ng-container>                                   
+                                      <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                                      {{rowData.principal}}
+                                  </ng-container>
+                                 
+                                  <ng-container>     
+                                  <input *ngIf="rowData.vesselName" type="checkbox" class="ms-4" [checked]="getVesselsChecked(rowData.vesselId)"
+                        (change)="updateOperatingVessels($event, rowData.vesselId)" />
+                        {{rowData.vesselName}}                                                         
+                      </ng-container>                  
+                            </div>
+                      </ng-template>
+                  </p-treeTable>
+
+                  </div>
+                </div>
+            </div>
           </div>
         </div>
       </div>

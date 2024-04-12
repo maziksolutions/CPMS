@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { PMSHierarchyRoutingModule } from './pmshierarchy-routing.module';
-import { PostponeConfigComponent } from './postpone-config/postpone-config.component';
+import { PostponeConfigComponent } from '../postpone-config/postpone-config.component';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
@@ -15,17 +15,25 @@ import { TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 import { TreeTableModule } from 'primeng/treetable';
 import { DirectivesModule } from 'src/app/directives.module';
-import { JSAComponent } from './jsa/jsa.component';
+import { JSAComponent } from '../jsa/jsa.component';
 import { DynamicDialogModule } from 'primeng/dynamicdialog';
-
+import { PmsTemplateComponent } from './pms-template/pms-template.component';
+import { ShipPMSSetUpComponent } from '../ship-pmsset-up/ship-pmsset-up.component';
+import { AddpmsTemplateComponent } from './addpms-template/addpms-template.component';
+import { CheckboxModule } from 'primeng/checkbox';
+import { ComponentSetUpComponent } from './component-set-up/component-set-up.component';
 
 @NgModule({
   declarations: [
     PostponeConfigComponent,
-    JSAComponent
+    JSAComponent,
+    PmsTemplateComponent,
+    ShipPMSSetUpComponent,
+    AddpmsTemplateComponent,
+    ComponentSetUpComponent
   ],
   imports: [
-    PMSHierarchyRoutingModule,
+    PMSHierarchyRoutingModule,CheckboxModule,
     CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,DynamicDialogModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]

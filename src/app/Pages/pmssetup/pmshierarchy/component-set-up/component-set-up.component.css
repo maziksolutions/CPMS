@@ -1,0 +1,44 @@
+.treeview .treeview-list-item .treeview-text
+{
+    font-weight: 400 !important;
+    margin-left: 0.8rem;
+}
+.viewArea
+{
+    max-height: 60vh !important;
+    overflow-y: scroll;
+}
+.treeview [data-bs-toggle=collapse]:after
+{
+    display: none;
+}
+.treeview.treeview-slect .toggle-container input
+{
+    left: 0;
+}
+.material-icons
+{
+    font-size: 15px !important;
+    color: #333 !important;
+}
+.viewArea2
+{
+    max-height: 60vh !important;
+    overflow-y: scroll;
+}
+.active-node a{  
+    font-size: 13px;
+   font-weight: 800;
+   color: #c56d00 !important
+}
+.activeRow td
+{
+    color: #fff !important;
+    background: #1c4978 !important; 
+    --pms-table-accent-bg: #1c4978 !important; 
+}
+
+.activeRow .text-primary
+{
+    color: #fff !important;
+}

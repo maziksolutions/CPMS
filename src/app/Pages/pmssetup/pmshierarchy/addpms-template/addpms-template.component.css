@@ -1,0 +1,46 @@
+.treeview .treeview-list-item .treeview-text
+{
+    font-weight: 400 !important;
+    margin-left: 0.8rem;
+}
+.viewArea
+{
+    max-height: 60vh !important;
+    overflow-y: scroll;
+}
+.treeview [data-bs-toggle=collapse]:after
+{
+    display: none;
+}
+.treeview.treeview-slect .toggle-container input
+{
+    left: 0;
+}
+.material-icons
+{
+    font-size: 14px !important;
+}
+.viewArea2
+{
+    max-height: 70vh !important;
+    overflow-y: scroll;
+}
+::ng-deep .active-node a{
+    background-color: #ffc80f;
+    color: #000 !important;
+    font-weight: 500;
+    padding: 2px 5px;
+}
+
+.paddingLeft
+{
+padding-left: 25px !important;
+}
+
+/* .redColor{
+color: red !important;
+}
+
+.blueColor{
+    color: green !important;
+    } */

@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+import { TreeNode } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
-import { ExampleFlatNode } from 'src/app/Pages/Models/response-model';
+import { ExampleFlatNode, PrincipalListTree, response } from 'src/app/Pages/Models/response-model';
 import { administrationNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { CompressImageService } from 'src/app/services/compress-image.service';
@@ -18,12 +19,12 @@ declare let $,Swal: any;
   providers: [DialogService]
 })
 export class AddUserComponent implements OnInit{
-  userForm: FormGroup;  flag;
+  userForm: FormGroup;  flag;searchForm: FormGroup;
   userMapForm: FormGroup;
   userVesselForm: FormGroup;submitted = false;
   submittedForUserMAp = false;selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE',];PageTotal:any=0;
   dataSource:any[]; operatingVessels: any[] = [];
-  selection:any[]; companies: any;
+  selection:any[]; companies: any;page: number = 1;
   moduleAccessByComp: any[] = [];
   companyModuleAccess: any;
   status: number = 0;
@@ -91,6 +92,14 @@ export class AddUserComponent implements OnInit{
       userId: ['0'],
       vessels: ['']
     });
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: [''],
+      userId:[this.UserId]
+    });
     this.loadCompany();   
     this.loadDepartment();
     this.loadDesignationRoles();   
@@ -102,12 +111,12 @@ export class AddUserComponent implements OnInit{
       this.Updatedata(this.UserId);
       this.loadData(0);
     }
-    // this.loadPrincipalListTree();
+    this.loadPrincipalListTree();
     this.GetUserVessels();
   }
   get fm() { return this.userForm.controls };
   get umfm() { return this.userMapForm.controls };
-
+  get sfm() { return this.searchForm.controls };
   loadRights(){
     this.userManagementService.checkAccessRight(moduleEnum.ADMINISTRATION,administrationNavEnum.users).subscribe((response)=>{
 if(response.status){
@@ -127,7 +136,10 @@ console.log(error);
 
 
   loadData(status: number) {
-    this.userManagementService.getUserRole(status, this.UserId)
+    this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('False');
+    this.userManagementService.getUserRoles(this.searchForm.value)
       .subscribe(response => {
         this.flag = status;
         this.dataSource = response.data;
@@ -374,9 +386,10 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     }
 
   }
-  applyFilter(filterValue: string) {
-    filterValue = filterValue.trim();
-    filterValue = filterValue.toLowerCase();
+  applyFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.sfm.keyword.setValue(this.sfm.keyword.value)
+    this.loadData(this.flag);
   }
   UpdateUserRoledata(id) {
     (document.getElementById('collapse2') as HTMLElement).classList.remove("collapse");
@@ -404,11 +417,11 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
           }
           else
             this.selectedAccessModules = [];
-          // this.fm.dob.setValue(response.data.dob.split('T')[0], 'dd-MM-yyyy');
-          // this.fm.joiningDate.setValue(response.data.joiningDate.split('T')[0], 'dd-MM-yyyy');
+          
         this.oldAccessRight=response.data['accessRights'];
           this.userForm.patchValue(response.data);
-
+          this.fm.dob.setValue(response.data.dob.split('T')[0], 'dd-MMM-yyyy');
+          this.fm.joiningDate.setValue(response.data.joiningDate.split('T')[0], 'dd-MMM-yyyy');
           this.filterDepartment(response.data.companyId);
           this.onChangeCompany();
         }
@@ -420,7 +433,7 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
   close() {
     this.userForm.reset();
     this.userForm.controls.userId.setValue(0);
-    this.userForm.controls.companyId.setValue(0);
+    this.userForm.controls.companyId.setValue('');
     this.userForm.controls.lineManagerId.setValue(0);
     this.userForm.controls.backUpPersonId.setValue(0);
     this.selectedAccessModules = [];
@@ -677,4 +690,54 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     this.loadData(this.flag);
     }
 }
+
+loadPrincipalListTree() {
+  this.userManagementService.getPrincipalTree()
+    .subscribe((data: PrincipalListTree[]) => {
+      this.dataSourceTree=this.transformData(data);
+      console.log(this.dataSourceTree)
+    });
+}
+
+public dataSourceTree: any;
+
+transformData(data: PrincipalListTree[]): TreeNode[] {
+  // Your transformation logic here
+  return data.map(node => {
+    const treeNode: TreeNode = {
+      data: {
+        expandable: !!node.vesselTree && node.vesselTree.length > 0,
+      principal: node.principal,
+      vesselName: node.vesselName,
+      vesselId: node.vesselId,
+      // level: level
+      },
+    };
+    if (node.principal) { // Handle both object and array cases for subGroup
+      if (typeof node.principal === 'object' && !Array.isArray(node.principal)) {
+        treeNode.children = this.transformData(Object.values(node.principal));
+      } else {
+        treeNode.children = this.transformData(node.vesselTree);
+      }
+    }
+    return treeNode;
+  });
+}
+
+updateOperatingVessels(event, vesselId: number) {
+  let isChecked = event.target.checked;
+  if (isChecked) {
+    this.operatingVessels.push(vesselId);
+  } else {
+    let rindex = this.operatingVessels.findIndex(x => x.includes(vesselId));
+    if (rindex != -1) {
+      this.operatingVessels.splice(rindex, 1)
+    }
+  }
+  this.operatingVessels = Array.from(new Set(this.operatingVessels)); //remove duplicate array 
+}
+// bindData(data: any) {
+//   this.dataSourceTree = new MatTreeFlatDataSource(this.treeControl, this.treeFlattener);
+//   this.dataSourceTree.data = data;
+// }
 }

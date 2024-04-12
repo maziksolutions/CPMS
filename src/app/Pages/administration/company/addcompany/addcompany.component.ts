@@ -50,6 +50,7 @@ export class AddcompanyComponent {
         postcode:['', [Validators.required]],
         moduleAccess:[''],
         basedCurrency:['', [Validators.required]],
+        manageAccount: [''],
       });
       this.companyDepartmentMapForm = this.fb.group({
         companyDepartmentId: [0],

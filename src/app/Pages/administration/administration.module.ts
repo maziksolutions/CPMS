@@ -38,6 +38,9 @@ import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
 import { DataSyncLogComponent } from './data-sync-log/data-sync-log.component';
+import { TreeModule } from 'primeng/tree';
+import { TreeTableModule } from 'primeng/treetable';
+import { TreeSelectModule } from 'primeng/treeselect';
 
 
 @NgModule({
@@ -69,9 +72,9 @@ import { DataSyncLogComponent } from './data-sync-log/data-sync-log.component';
   imports: [
     CommonModule,
     AdministrationRoutingModule,
-    TableModule,PaginatorModule,
-    MasterRoutingModule,EditorModule ,AccordionModule,
-    TooltipModule,AutoCompleteModule,DynamicDialogModule ,
+    TableModule,PaginatorModule,TreeModule,TreeTableModule,
+    MasterRoutingModule,EditorModule ,AccordionModule,TreeSelectModule,
+    TooltipModule,AutoCompleteModule,DynamicDialogModule,
       FormsModule,HttpClientModule,DialogModule,
     ReactiveFormsModule,DirectivesModule,NgMultiSelectDropDownModule.forRoot(),
   ]

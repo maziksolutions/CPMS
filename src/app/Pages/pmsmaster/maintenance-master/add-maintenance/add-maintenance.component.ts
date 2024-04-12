@@ -269,6 +269,19 @@ export class AddMaintenanceComponent implements OnInit{
     
             });
       }
+      // addButton(){
+      //   this.MaintenanceId=0;
+      //   // this.mfm.jobCategoryId.setValue('');
+      //   // this.mfm.jobGroupId.setValue('');
+      //   // this.mfm.safetyProcedure.setValue('');
+      //   // this.mfm.documentReference.setValue('');
+      //   // this.mfm.responsibilityId.setValue('');
+      //   // this.mfm.frequencyType.setValue('');
+      //   // active show
+      //   this.maintenancefrm.reset();
+      //   this.router.navigate(['/PMSmaster/addmaintenance',this.MaintenanceId]);
+      //   this.editComponent();
+      // }
       fillJobCategory() {
         this.typemasterservice.getCategories(0)
           .subscribe(response => {
