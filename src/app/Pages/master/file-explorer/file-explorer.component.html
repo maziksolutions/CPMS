@@ -1,0 +1,443 @@
+<div class="mb-1">
+    <!--/.bg-holder-->
+    <div class="card px-3 py-2 mb-3">
+      <div class="row flex-between-center">
+        <div class="col-auto align-self-center">
+          <h4 class="mb-0">File Configuration</h4>
+          <span class="btn-sm ps-0 text-primary fw-bold">Configuration<span
+              class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">File Configuration</span>
+        </div>
+        <div class="col-auto ms-auto">
+          <form>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-0">
+    <div class="col-lg-3 pe-lg-1 mb-3" id="div1">
+      <div class="card">
+        <div class="card-header bg-light">
+            <div class="row flex-between-end">
+              <div class="col-md-8 align-self-center">
+                <label class="text-bold-600 mb-0">Folder/Sub-Folder</label>
+              </div>
+              <div class="col-auto ms-auto">
+                <a class="px-1" type="button" data-bs-toggle="modal" (click)="openFolderModal()" aria-expanded="false"
+                  title="" pTooltip="Add file Group" tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
+                <a class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Delete Folder" tooltipPosition="bottom"
+                  (click)="removeFolder()" aria-label=""><i
+                    class="fas fa-trash text-danger"></i></a>
+              </div>
+    
+    
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body" style="height: 68vh !important;">
+            <p-treeTable [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple">
+                <ng-template *ngIf="hasChild" pTemplate="body" let-node let-rowData="rowData">
+                    <tr [ttRow]="node">
+                        <td style="margin: 2px; padding: 2px;" (click)="activeNode = node" [ngClass]="{ 'active-node': activeNode === node}">
+                            <ng-container>
+                                <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                            </ng-container>
+
+                            <a *ngIf="hasChild" style="cursor: pointer;" (click)="GetFolderLinking(rowData.folderId,rowData.folderName,'Parent')"
+                            pTooltip="{{rowData.folderName?.length>40?rowData.folderName:''}}" tooltipPosition="bottom">
+                  <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
+                  {{rowData.folderName?.length>40?(rowData.folderName |
+                  slice:0:40)+'...':rowData.folderName}}</a>
+
+                  <a *ngIf="!hasChild" style="cursor: pointer; padding-left: 25px;" (click)="GetFolderLinking(rowData.folderId,rowData.folderName,'Child')" pTooltip="{{rowData.folderName?.length>40?rowData.folderName:''}}" tooltipPosition="bottom">
+                  <i class="fa fa-folder" aria-hidden="true"></i>
+                  {{rowData.folderName?.length>40?(rowData.folderName | slice:0:40)+'...':rowData.folderName}}
+                </a>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-treeTable>
+          </div>
+      </div>
+    </div>
+    <div class="col-lg-3 pe-lg-1 mb-3" id="div2">
+        <div class="card">
+          <div class="card-header bg-light" style="text-align: right;" style="width: 100%;">
+            <div class="row flex-between-end">
+              <div class="col-md-8 align-self-center">
+                <label class="text-bold-600 mb-0">Attachment Types/Files</label>
+              </div>
+              <div class="col-auto ms-auto">
+                <a class="px-1" type="button" (click)="openModalPos()" data-bs-toggle="modal" aria-expanded="false" title="" pTooltip="Add Attachment Group" tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
+              </div>
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body" style="height: 68vh !important;">
+            <p-table #table [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+              
+            >
+              <ng-template pTemplate="header">
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr [ngClass]="{'highlight':(data.folderFileId==selectedIndex)}">
+                  <td>
+                    <a (click)="GetFileConfiguration(data.folderFileId,data.attachmentType?.attachmentTypeName, data.attachmentTypeId)"
+                    class="show px-2 m-r-5" type="button" type="button">
+                    {{data.attachmentType?.attachmentTypeName}} </a>                 
+                </td>
+      
+                <td pSortableColumn="action" style="width:50px !important;">
+                    <a (click)="archiveAttachmentLink(data.folderFileId)" class=" show px-2 m-r-5" type="button"
+                    type="button"> <i class="fas fa-trash text-danger"></i> </a>
+                </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 mb-3" id="div3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="row flex-between-end">
+                    <div class="col-md-8 align-self-center">
+                        <div class="tab-pane preview-tab-pane active" role="tabpanel"
+              aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"
+              id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+              <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
+                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+                    aria-selected="true">File Configuration</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                    aria-selected="true">Linked Items</a></li>
+              </ul>
+
+              <div class="col-auto ms-auto">
+
+              </div>
+            </div>
+                    </div>
+                    <hr class="m-0">
+                    <div class="tab-content border-top py-3" id="myTabContent">
+                        <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+                            <div class="card-body" style="height: 62.5vh !important;">
+
+                                <form (ngSubmit)="onSubmitfileConfigure(fileConfigureform)" [formGroup]="fileConfigureform">
+                                  <div class="row mb-3">
+                                    <div class="col-sm">
+                                      <fieldset class="form-group mb-0">
+                                        <label for="" class="m-b-5">Form Name</label>
+                                        <input type="text" class="form-control form-small" required formControlName="formName"
+                                          placeholder="Form Name" maxlength="10" id="abc">
+                                      </fieldset>
+                                    </div>
+                                    <div class="col-sm">
+                                      <label for="" class="m-b-5">Description</label>
+                                      <fieldset class="form-group mb-0">
+                                        <input type="text" class="form-control form-small" required formControlName="description"
+                                          placeholder="Description" maxlength="100">
+                                      </fieldset>
+                                    </div>
+                                    <div class="col-sm">
+                                      <label for="" class="m-b-5">Frequency</label><small> (Days)</small>
+                                      <fieldset class="form-group mb-0">
+                                        <input type="number" min="0" class="form-control form-small" [(ngModel)]="frequency"
+                                          placeholder="0.0" formControlName="frequency">
+                                      </fieldset>
+                                    </div>
+                                  </div>
+                                  <div class="row mb-3">
+                                    <div class="col-sm">
+                                      <label for="" class="m-b-5">Active from</label>
+                                      <fieldset class="form-group mb-0">
+                                        <!-- <input type="date" class="form-control form-small" required formControlName="activeform"> -->
+                                        <input class="form-control datetimepicker form-small" id="datepicker"
+                                          formControlName="activeform" type="date" placeholder="dd/mm/yyyy"
+                                          data-options='{"disableMobile":true}'>
+                                      </fieldset>
+                                    </div>
+                                    <div class="col-sm">
+                                      <fieldset class="form-group mb-0">
+                                        <label for="" class="m-b-5">Version</label>
+                                        <input type="number" min="0" class="form-control form-small" [(ngModel)]="version" placeholder="0.0" formControlName="version">
+                                      </fieldset>
+                                    </div>
+                                    <div class="col-sm">
+                                      <fieldset class="form-group mb-0">
+                                        <label for="" class="m-b-5">Responsibility</label>
+                                        <select class="form-control form-small form-select" id="" formControlName="responsibility"  required>
+                                          <option value="" disabled>Select Responsibility</option>
+                                          <option *ngFor="let item of designationlist" value="{{item.userPositionId}}">
+                                            {{item.positionName | titlecase}}
+                                          </option>
+                                        </select>
+                                      </fieldset>
+                                    </div>
+                                  </div>
+                                  <div class="row mb-3">
+                                    <div class="col-sm">
+                                      <label for="" class="m-b-5">Vessel</label>
+                                      <fieldset class="form-group mb-0">
+                                        <ng-multiselect-dropdown [placeholder]="'Select Vessel'" class="multiselect-dropdown"
+                                          [settings]="dropdownServiceSetting" [data]="vesselData" [(ngModel)]="selectItems"
+                                          (onSelect)="onItemSelect($event)" (onSelectAll)="onSelectAll($event)"
+                                          formControlName="vessels" (onDeSelect)="onOrderTypeDeSelect($event)"
+                                          (onDeSelectAll)="onOrderTypeDeSelectAll($event)">
+                                        </ng-multiselect-dropdown>
+                
+                                      </fieldset>
+                                    </div>
+                
+                                    <div class="col-sm">
+                                      <label for="" class="m-b-5">Attachment</label>
+                                      <div class="custom-file">
+                                        <input type="file" style="font-size: 13px;" (change)="handleFileInput($event.target)">
+                                      </div>
+                                    </div>
+                                  </div>
+                
+                                  <div class="row mb-3">
+                                    <div class="col-sm">
+                                      <div id="previous">
+                                        Previous Uploaded File: <a href="javascript:void(0)"
+                                          (click)="downloadFile(fConfigureId)"><i class="fas fa-solid fa-download"></i></a>
+                                      </div>
+                                    </div>
+                                    <div class="col-sm ">
+                                      <div class="float-end">
+                                        <label for="" class="m-b-5"></label>
+                                        <fieldset class="form-group mb-0">
+                                          <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" title="" aria-label="">Save</button>
+                                        </fieldset>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="table-responsive scrollbar">
+                                          <table
+                                          class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden table-striped">
+                                          <thead>
+                                            <tr style="background-color: #1C3451; color: #fff;">
+                                              <th>Form Name</th>
+                                              <th>Frequency (Days)</th>
+                                              <th>Active from</th>
+                                              <th>Version</th>
+                                              <th>Responsibility</th>
+                                              <th>File</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            <tr *ngFor="let item of dataFileConfig">
+                                              <td>
+                                                <label class="m-l-5">{{item.formName}}</label>
+                                              </td>
+                                              <td>
+                                                <label class="m-l-5">{{item.frequency}}</label>
+                                              </td>
+                                               <td><label class="m-l-5">{{item.activeform | date:'dd-MM-yyyy'}}</label></td>
+                                               <td><label class="m-l-5">{{item.version}}</label></td>
+                                               <td><label class="m-l-5">{{item.userPosition.positionName}}</label></td>
+                                               <td><label class="m-l-5"><a href="javascript:void(0)"
+                                                (click)="downloadFile(item.fileConfigureId)"><i class="fas fa-solid fa-download"></i></a></label></td>
+                                                 
+                                            </tr>
+                                          </tbody>
+                                          </table> 
+                                        </div>
+                                    </div>
+                                  </div>
+                                </form>
+                              </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab2" role="tabpanel">
+                            <div class="card-body" style="height: 62.5vh !important;">
+                              <div class="table-responsive scrollbar">
+
+                                    <p-table #dt1 [value]="LinkedItemsDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="itemName" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+             
+            >
+              <ng-template pTemplate="header">
+                <tr >
+                    <th pSortableColumn="itemName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Item Name
+                          <p-columnFilter type="text" field="itemName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="itemName"></p-sortIcon>
+                        </div>      
+                      </th>
+      
+                  <th pSortableColumn="itemType" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Item Type
+                      <p-columnFilter type="text" field="itemType" display="menu"></p-columnFilter>
+                      <p-sortIcon field="itemType"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    <a (click)="CreateURL(data.pageUrl,data.tableKeyId)" href="javascript:void(0)">{{data.itemName}}</a>               
+                </td>
+      
+                <td>
+                    {{data.pageName}}
+                </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+                              </div>
+                            </div>
+                          </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+
+
+
+
+  <div class="modal fade" id="addModalPos" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+      aria-hidden="true">
+      <div class="modal-dialog modal-lg mt-6" role="document" style="width: 800px;">
+        <div class="modal-content border-0">
+          <form [formGroup]="attachmentForm" (ngSubmit)="onFolderLinking()">
+            <div class="modal-header">
+
+              <div class="col-xl-6 col-lg-12" >
+                <h5 class="modal-title" id="changePassLabel" style="width: 100%;">Link Folder
+                </h5>
+                </div>
+                <div class="col-xl-6 col-lg-12">
+                  <div class="float-end">
+                    <div class="form-inline float-end" style="float: right;">
+                      <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+                      data-bs-original-title="Save" aria-label=""><i class="fas fa-save"></i></button>                               
+                      
+                      <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModalPos()" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+            </div>
+            <div class="modal-body" style="font-weight: 400;">
+              <div class="form">
+                <div class="row mb-2">
+                  <div class="col">
+                    <p-table #dt1 [value]="dataSourcePos"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+             [(selection)]="selectedAttachments" 
+            >
+              <ng-template pTemplate="header">
+                <tr >
+                  <th style="width:50px !important;">
+                    <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+                </th>
+      
+                  <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Attachment Type
+                      <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
+                </td>
+                <td>
+                    {{data.attachmentTypeName}}  
+                </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl mt-6" role="document">
+      <div class="modal-content border-0">
+        <form [formGroup]="folderfm" (ngSubmit)="submitGroup()">
+          <div class="modal-header">
+            <div class="col-xl-6 col-lg-12" >
+            <h5 class="modal-title" id="changePassLabel">Manage Folder Groups/SubGroups
+            </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+              data-bs-original-title="Save" aria-label="" ><i class="fas fa-save"></i></button>                               
+              
+              <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModal()" data-mdb-dismiss="modal" >
+                <i class="fas fa-ban"></i>
+              </button>
+            </div>
+          </div>
+          </div>
+          <div class="modal-body" style="font-weight: 400;">
+            <div class="form">
+              <div class="row mb-3">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label>Folder name</label><br>
+                    <input type="text" formControlName="folderName" maxlength="200" class="form-control form-small"
+                      id="abc" placeholder="Folder" maxlength="100" required>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <label>Selected Parent Node</label><br>{{folderName}}
+               </div>
+               <div class="col-sm">
+                <label>Add as peer</label><br>
+               <input class="form-check-input" id="parentCheck" type="checkbox" (change)="SetParent($event)">  
+                <label class="text-bold-600 mb-0" for=""></label> 
+                </div>
+                <div class="col-sm">
+                </div>
+                </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

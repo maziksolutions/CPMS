@@ -244,21 +244,22 @@ styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                                 <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                             </ng-container>
 
-                            <a style="cursor: pointer;" (click)="LinkComponents(rowData.groupId)" *ngIf="rowData.type=='Group' &&  hasChild">
+                            <a style="cursor: pointer;" (click)="LinkComponents(rowData.groupId)" *ngIf="rowData.type=='Group' &&  node.node.children.length > 0">
                                 <i class="fa fa-folder m-r-5" aria-hidden="true"></i> 
                                 {{rowData.groupName}}</a>
-                                <a  style="cursor: pointer; " *ngIf="rowData.type=='Component' && hasChild
+
+                                <a  style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0
                                 ">
                                     <i class="fa fa-bars m-r-5" aria-hidden="true"></i> 
                                     {{rowData.groupName}}</a>
 
-                                    <a style="cursor: pointer; padding-left: 25px;" (click)="LinkComponents(rowData.groupId)" *ngIf="rowData.type=='Group'&& !hasChild
+                                    <a style="cursor: pointer; padding-left: 25px;" (click)="LinkComponents(rowData.groupId)" *ngIf="rowData.type=='Group'&& node.node.children.length <= 0
                                     ">
                                       <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                       {{rowData.groupName}}
                                     </a>
 
-                                    <a style="cursor: pointer; padding-left: 25px;"  *ngIf="rowData.type=='Component'&& !hasChild">
+                                    <a style="cursor: pointer; padding-left: 25px;"  *ngIf="rowData.type=='Component'&& node.node.children.length <= 0">
                                       <i class="fa fa-cog m-r-5"></i>
                                       {{rowData.groupName}}
                                     </a>

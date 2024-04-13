@@ -2,7 +2,6 @@ import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
@@ -23,7 +22,7 @@ export class AddCounterUpdateComponent {
   pageNumber: number = 0;
   rows: number = 20; rowss: number = 20; rowsss: number = 20;
   constructor(private swal: SwalToastService,private datePipe: DatePipe,private vesselManagementService:VesselManagementService,
-    private fb: FormBuilder,private ngxUiLoaderService: NgxUiLoaderService,private route: ActivatedRoute,private shipmasterService: ShipmasterService,) { }
+    private fb: FormBuilder,private route: ActivatedRoute,private shipmasterService: ShipmasterService,) { }
     ngOnDestroy() {
       $('#counterUpdate').removeClass('active');
     }
@@ -179,7 +178,7 @@ export class AddCounterUpdateComponent {
             this.dataSource=[];
             this.topRow=null;
           }
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
         },
           (error) => {
     
@@ -295,7 +294,7 @@ export class AddCounterUpdateComponent {
       cancelButtonText: 'No'
     }).then((result) => {
       if (result.value) {
-        this.ngxUiLoaderService.start();
+        // this.ngxUiLoaderService.start();
     this.shipmasterService.reverseCounter(counterUpdateId)
         .subscribe((response) => {
           this.loadCounters(this.CounterId);

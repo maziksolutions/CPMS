@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RightsModel } from '../../../Models/page-rights';
 import { DatePipe } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
-import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
@@ -49,7 +48,7 @@ export class CounterUpdateComponent implements OnInit{
   pageNumber: number = 0;
   rows: number = 20;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
-    private pmsOverviewService: PmsOverviewService, private ngxUiLoaderService: NgxUiLoaderService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,) { }
+    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,) { }
 
 
     ngOnDestroy() {
@@ -316,32 +315,32 @@ export class CounterUpdateComponent implements OnInit{
 
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
     // this.counterMasterForm.controls.entriestoCalculateRunningAverage.setValue(this.fm.entriestoCalculateRunningAverage.value);
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     this.shipmasterService.AddCounterUpdate(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.loaddata(0);
           this.swal.success('Added successfully.');
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
           this.closeModal();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
           this.closeModal();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
         }
         else {
           this.swal.error('Error in data. Check dates & other data.');
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
         }
       });
   }

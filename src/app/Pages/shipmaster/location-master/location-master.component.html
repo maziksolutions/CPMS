@@ -179,13 +179,15 @@
                     </div>
                     <div class="col-lg-8">
                       <div class="form-inline float-end"> 
-                        <input type="text" class="form-control form-small"
-                          placeholder="Search" (keyup)="applyComponentLinksFilter($any($event.target).value)" 
+                        <form [formGroup]="componentSearchForm">
+                        <input type="text" class="form-control form-small" formControlName="keyword"
+                          placeholder="Search" (keydown.enter)="applyComponentLinksFilter()" 
                           style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInputComp>            
                                               
                           <button class="btn btn-primary form-small m-r-5" (click)="clearComponentSearchInput()" 
                           style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" #searchInput2
                           data-bs-placement="top" matTooltip="Clear Search Input" data-bs-original-title="Search" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>  
+                        </form>
                       </div>
                     </div>
                   </div>
@@ -285,14 +287,14 @@
                     </div>
                     <div class="col-xl-8 col-lg-12">
                       <div class="form-inline float-end">
-                      
-                        <input type="text" class="form-control form-small" (keyup)="applySpareFilter($any($event.target).value)"
+                        <form [formGroup]="spareSearchForm">
+                        <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applySpareFilter()"
                           placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>       
                      
                           <button class="btn btn-primary form-small m-r-5"
                           style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                           data-bs-placement="top" matTooltip="Clear Search Input" (click)="clearSearchInput()" data-bs-original-title="Search" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              
+                        </form>
                       </div>
                     </div>
                   </div> 

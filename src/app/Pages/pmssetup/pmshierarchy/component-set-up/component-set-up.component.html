@@ -34,36 +34,29 @@
                                         <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                                     </ng-container>
         
-                                    <a style="cursor: pointer;" *ngIf="rowData.type=='Group'">
+                                    <a style="cursor: pointer;" *ngIf="rowData.type=='Group' && node.node.children.length > 0">
                                         <i class="fa fa-folder m-r-5" aria-hidden="true"></i> 
                                         {{rowData.groupName.length>40?(rowData.groupName |
                                             slice:0:40)+'...':rowData.groupName}}</a>
-                                        <a style="cursor: pointer; " *ngIf="rowData.type=='Component'" (click)="GetComponentData(rowData.groupId)" >
+
+                                        <a style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0" (click)="GetComponentData(rowData.groupId)" >
                                             <i class="fa fa-bars m-r-5" aria-hidden="true"></i> 
                                             {{rowData.groupName.length>40?(rowData.groupName | slice:0:40)+'...':rowData.groupName}}</a>
         
                                             
                                    <!-- {{ rowData.groupName }} -->
-                                </td>
-                            </tr>
-                            <ng-template pTemplate="body" let-node let-rowData="rowData">
-                            <tr [ttRow]="node">
-                                <td style="margin: 2px; padding: 2px;">
-                                    <ng-container>
-                                        <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
-                                    </ng-container>
-                            <a style="cursor: pointer; padding-left: 25px;"  *ngIf="rowData.type=='Group'">
+                            <a style="cursor: pointer; padding-left: 25px;"  *ngIf="rowData.type=='Group' && node.node.children.length <= 0">
                                 <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                 {{rowData.groupName.length>40?(rowData.groupName |
                                     slice:0:40)+'...':rowData.groupName}}
                               </a>
-                              <a style="cursor: pointer; padding-left: 25px;" (click)="GetComponentData(rowData.groupId)" *ngIf="rowData.type=='Component'">
+
+                              <a style="cursor: pointer; padding-left: 25px;" (click)="GetComponentData(rowData.groupId)" *ngIf="rowData.type=='Component' && node.node.children.length <= 0">
                                 <i class="fa fa-cog m-r-5"></i>
                                 {{rowData.groupName}}
                               </a>
                             </td>
                         </tr>
-                    </ng-template>
                         </ng-template>
                     </p-treeTable>
                 </div>
@@ -210,6 +203,7 @@
                 </form>
                 <hr>
                 <h4 class="card-title proper-case">Ship Components Detail</h4>
+                <div class="table-responsive scrollbar">
                 <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
                     <thead>
                         <tr>
@@ -239,7 +233,8 @@
                         </tr>
                     </tbody>
                     </table>
-            </div>
+                  </div>
+            
             <hr>
             <div class="tab-content">
                 <div class="tab-pane preview-tab-pane active" role="tabpanel"
@@ -379,7 +374,7 @@
             </div>
         </div>
     </div>
-
+  </div>
 
     <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
 aria-hidden="true">

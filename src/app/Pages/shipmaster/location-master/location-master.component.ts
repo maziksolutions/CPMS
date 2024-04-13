@@ -23,9 +23,9 @@ export class LocationMasterComponent implements OnInit{
   @ViewChild('searchInput') searchInput: ElementRef;
   @ViewChild('searchInputComp') searchInput2: ElementRef;
   selectionPositions:any[];
-  searchForm: FormGroup;
+  searchForm: FormGroup; componentSearchForm: FormGroup;spareSearchForm: FormGroup;
   positionForm: FormGroup;
-  selectedIndex: number;
+  selectedIndex: number;PositionId:any;
   parentSource: any;
   dataSource:any[];
   dataSourcePos:any[];vessels: any;
@@ -49,8 +49,8 @@ export class LocationMasterComponent implements OnInit{
   VesseId: any;
   VesselId: any;
   SelectedShipId: any;
-  pageNumber: number = 0;
-  rows: number = 20;
+  pageNumber: number = 0; pageNumberComp: number = 0; pageNumberSpare: number = 0;
+  rows: number = 20; rowsComp: number = 20; rowsSpare: number = 20;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private router:Router,
     private pmsHierarchyService: PMSHierarchyService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,
     private userManagementService: UserManagementService,private fb: FormBuilder,
@@ -87,7 +87,22 @@ export class LocationMasterComponent implements OnInit{
       location: [''],
       departmentId: ['']
     });
-
+    this.componentSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rowsComp],
+      status: ['0'],
+      vesselId: ['0'],
+      positionId: ['0'],
+      keyword: [''],
+    });
+    this.spareSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rowsSpare],
+      status: ['0'],
+      vesselId: ['0'],
+      positionId: ['0'],
+      keyword: [''],
+    });
     this.positionForm = this.fb.group({
       locationPositionId: [0],
       locationGroupId: ['0'],
@@ -134,6 +149,8 @@ this.loadRights();
   get pofm() { return this.positionForm.controls };
   get fm() { return this.groupFrm.controls };
   get sfm() { return this.searchForm.controls };
+  get csfm() { return this.componentSearchForm.controls };
+  get ssfm() { return this.spareSearchForm.controls };
   loadVessels() {
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
@@ -428,8 +445,14 @@ LoadParentGroup() {
   }
   GetComponentData(positionId, vesselId, locationPositionId) {
     this.selectedIndex = locationPositionId;
+this.PositionId = positionId;
+this.VesseId = vesselId;
     //Get Componets by Position
-    this.shipmasterService.ComponentsPosition(positionId, vesselId)
+    this.csfm.positionId.setValue(positionId);
+    this.csfm.vesselId.setValue(vesselId);
+    this.csfm.pageNumber.setValue(this.pageNumberComp);
+    this.csfm.pageSize.setValue(this.rowsComp);
+    this.shipmasterService.ComponentsPositions(this.componentSearchForm.value)
       .subscribe((response) => {
         this.dataSourceChild = response.data;
         this.PageTotalComp = response.total;
@@ -438,7 +461,11 @@ LoadParentGroup() {
           console.log(error);
         })
     //Get Spares by position
-    this.shipmasterService.SparesByPosition(positionId, vesselId)
+    this.ssfm.positionId.setValue(positionId);
+    this.ssfm.vesselId.setValue(vesselId);
+    this.ssfm.pageNumber.setValue(this.pageNumberSpare);
+    this.ssfm.pageSize.setValue(this.rowsSpare);
+    this.shipmasterService.SparesByPositions(this.spareSearchForm.value)
       .subscribe((response) => {
         this.dataSpareSource = response.data;
         this.PageTotalSpares = response.total;
@@ -509,27 +536,27 @@ removeLocationGroup() {
 
 }
 
-applyComponentLinksFilter(filterValue: string) {
-  filterValue = filterValue.trim();
-  filterValue = filterValue.toLowerCase();
+applyComponentLinksFilter() {
+  this.page = 1; this.pageNumberComp = 0;
   // this.dataSourceChild.filter = filterValue;
+  this.GetComponentData(this.PositionId,this.VesseId,this.selectedIndex)
 }
 
-applySpareFilter(filterValue: string) {
-  filterValue = filterValue.trim();
-  filterValue = filterValue.toLowerCase();
+applySpareFilter() {
+  this.page = 1; this.pageNumberSpare = 0;
   // this.dataSpareSource.filter = filterValue;
+  this.GetComponentData(this.PositionId,this.VesseId,this.selectedIndex)
 }
 
 
 clearComponentSearchInput() {
-  this.searchInput2.nativeElement.value = '';
-  this.applyComponentLinksFilter(this.searchInput2.nativeElement.value)
+this.csfm.keyword.setValue('');
+  this.applyComponentLinksFilter()
 }
 
 clearSearchInput() {
-  this.searchInput.nativeElement.value = '';
-  this.applyFilter(this.searchInput.nativeElement.value);
+  this.ssfm.keyword.setValue('');
+  this.applySpareFilter();
 }
 
 LoadPositions() {

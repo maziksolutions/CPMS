@@ -109,30 +109,30 @@
                             <hr class="mt-0">
 
                             <p-treeTable [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" (onNodeExpand)="nodeExpand($event)">
-                                <ng-template *ngIf="hasChild" pTemplate="body" let-node let-rowData="rowData">
+                                <ng-template  pTemplate="body" let-node let-rowData="rowData">
                                     <tr [ttRow]="node">
                                         <td style="margin: 2px; padding: 2px;" (click)="activeNode = node" [ngClass]="{ 'active-node': activeNode === node}">
                                             <ng-container>
                                               <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                                             </ng-container>
                 
-                                            <span *ngIf="rowData.type=='Group' &&  hasChild" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
+                                            <span *ngIf="rowData.type=='Group' && node.node.children.length > 0" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} </span>
 
-                                                <a style="cursor: pointer; " *ngIf="rowData.type=='Component' && hasChild"
+                                                <a style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0"
                                                 (click)="loadComponenthierarchy(rowData.groupId,'group')"
                                                 pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="fa fa-bars m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} </a>
 
-                                                <span style="padding-left: 25px;" *ngIf="rowData.type=='Group' && !hasChild"
+                                                <span style="padding-left: 25px;" *ngIf="rowData.type=='Group'&& node.node.children.length <= 0"
                                                 pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} 
                                               </span>
                                             <a style="cursor: pointer; padding-left: 25px;" (click)="loadComponenthierarchy(rowData.groupId,'group')"
-                                              *ngIf="rowData.type=='Component' && !hasChild" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
+                                              *ngIf="rowData.type=='Component' && node.node.children.length <= 0" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                               <i class="fa fa-cog" aria-hidden="true"></i>
                                               {{rowData.groupName}} 
                                             </a>
@@ -171,11 +171,11 @@
                             <ng-container>
                                 <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                             </ng-container>
-                           <a style="cursor: pointer; padding-left: 25px;"
+                           <span style="cursor: pointer; padding-left: 25px;"
                             (click)="GetPositionLinking(location.value,ship.value,rowData.locationGroupId,'Child')" pTooltip="{{rowData.group.length>40?rowData.group:''}}" tooltipPosition="bottom">
                             <i class="fa fa-folder" aria-hidden="true"></i>
                             {{rowData.group}} ({{rowData.department}})
-                          </a>
+                          </span>
                         </td>
                     </tr>
                 </ng-template>
@@ -201,11 +201,16 @@
                                             <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                                         </ng-container>
             
+                                        <span *ngIf="node.node.children.length > 0" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
+                                              <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
+                                              {{rowData.groupName}} </span>
+
+
                                         <!-- <span *ngIf="hasChild" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                             <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
                                             {{rowData.groupName}} </span> -->
 
-                                            <a style="cursor: pointer; padding-left: 25px;" (click)="loadStores(ship.value,rowData.groupId)" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
+                                            <a *ngIf="node.node.children.length <= 0" style="cursor: pointer; padding-left: 25px;" (click)="loadStores(ship.value,rowData.groupId)" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} 
                                               </a>
@@ -328,10 +333,12 @@
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
                         >
-                        <ng-template pTemplate="header">
+                        <ng-template pTemplate="header" >
                           <tr>
                             <th style="width:70px !important;" pResizableColumn>
                               <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+                              <!-- <a pTooltip="View Linked Components" tooltipPosition="bottom"><i class="fas fa-cog text-primary mx-1" ></i></a> -->
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           </th>
                 
                             <th pSortableColumn="itemsNumber" pResizableColumn >
@@ -430,12 +437,12 @@
                         <ng-template pTemplate="body" let-data>
                           <tr  [ngClass]="{'highlight': data.shipSpareId==selectedIndex}">
                             <td>
-                              <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                             
+                              <p-tableCheckbox [value]="data"></p-tableCheckbox>&nbsp;
+                              <a href="javascript:void(0)" (click)="getCompnentsLinkSpare(data.shipSpareId)" pTooltip="View Linked Components" tooltipPosition="bottom"> <i class="fas fa-cog text-primary mx-1"></i></a>
+                              
                           </td>
                           <td>
-                            <a href="javascript:void(0)" (click)="getCompnentsLinkSpare(data.shipSpareId)" pTooltip="View Linked Components" tooltipPosition="bottom"> <i class="fas fa-cog text-primary mx-1"></i></a>
-                            &nbsp;
+                            
                             <a class="show px-2 m-r-5" type="button" data-bs-toggle="collapse"
                             (click)="ViewDivsStock('stock',data.shipSpareId)" data-bs-target="#collapse1" aria-expanded="true"
                             aria-controls="collapse1" pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
@@ -491,7 +498,7 @@
                     </div>
 
                     <div *ngIf="type.value=='Component'" class="card flex justify-content-center">
-                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{ComponentPageTotal}} entries" (onPageChange)="pageChanged($event,type.value,ship.value)" [rows]="currentCompPage"  [totalRecords]="this.ComponentPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{ComponentPageTotal}} entries" (onPageChange)="pageChanged($event,type.value,ship.value)" [rows]="pageSizeComp"  [totalRecords]="this.ComponentPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div>
 
                     <div *ngIf="type.value=='Location'" class="card flex justify-content-center">

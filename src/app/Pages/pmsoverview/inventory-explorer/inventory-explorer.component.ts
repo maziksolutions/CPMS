@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { RightsModel } from '../../Models/page-rights';
 import { ExampleGroupFlatNode, ExampleGroupInvFlatNode, LocationTree, TemplateTree } from '../../Models/response-model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
@@ -70,7 +69,7 @@ export class InventoryExplorerComponent {
   rowsSpare: number = 20;pageNumberStore: number = 0;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,
-    private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService,   private ngxUiLoaderService: NgxUiLoaderService) { }
+    private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService) { }
 
     ngOnInit(): void {
       this.userId = localStorage.getItem(Keys.userId);;
@@ -229,11 +228,12 @@ export class InventoryExplorerComponent {
     }
     loadTemplateTree() {
       this.ComponentPageTotal = 0;
-      this.ngxUiLoaderService.start();
+      // this.ngxUiLoaderService.start();
       this.pmsHierarchyService.getTemplateTree()
         .subscribe((data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   
           this.dataSourceTree=this.transformData(data);
+          console.log(this.dataSourceTree)
         });
     }
 
@@ -280,7 +280,7 @@ export class InventoryExplorerComponent {
     
     loadGroupTree() {
       this.ComponentPageTotal = 0;
-      this.ngxUiLoaderService.start();
+      // this.ngxUiLoaderService.start();
       this.pmsHierarchyService.getGroupTree()
         .subscribe((data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   
