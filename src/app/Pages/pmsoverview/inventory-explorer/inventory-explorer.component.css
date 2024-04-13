@@ -144,5 +144,21 @@
 .active-aseembly a{color:#333 !important;
 }
 
+::ng-deep .p-paginator
+{
+  margin-top: 0 !important;
+  padding: 0.2rem 0.5rem !important;
+}
+::ng-deep .card-body
+{
+  padding: 0.7rem !important ;
+}
+::ng-deep .p-paginator .p-dropdown
+{
+  height: 1.7rem !important;
+}
 
-
+::ng-deep .p-inputtext
+{
+  padding: 0.2rem  0.5rem !important;
+}

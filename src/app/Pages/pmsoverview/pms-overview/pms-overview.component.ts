@@ -267,6 +267,7 @@ export class PmsOverviewComponent implements OnInit {
         .subscribe((data: TemplateTree[]) => {
           this.loadShipComponentList(data[0]["groupId"], 'group');
           this.dataSourceTree=this.transformData(data);
+          
         });     
       }
       else

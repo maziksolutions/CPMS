@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as moment from 'moment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -28,7 +29,7 @@ export class AddCounterMasterComponent implements OnInit{
   pageNumber: number = 0;
   rows: number = 20;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,private userManagementService: UserManagementService,
-    private swal: SwalToastService, private shipmasterService: ShipmasterService, private router: Router, private vesselManagementService: VesselManagementService) {
+    private swal: SwalToastService, private shipmasterService: ShipmasterService, private router: Router, private vesselManagementService: VesselManagementService,private ngxUiLoaderService:NgxUiLoaderService) {
   //     this.dataSource.filterPredicate = (data, filter: string) => {
   //       const accumulator = (currentTerm, key) => {
   //         return this.nestedFilterCheck(currentTerm, data, key);
@@ -221,7 +222,7 @@ OpenModal(){
  //#region Component Linking 
 
  loadComponentList(vesselId) {
-  // this.ngxUiLoaderService.start();
+   this.ngxUiLoaderService.start();
   this.cfm.vesselId.setValue(vesselId);
   this.cfm.counterId.setValue(this.CounterId);
   this.cfm.pageNumber.setValue(this.pageNumber);
@@ -235,7 +236,7 @@ OpenModal(){
         this.components = [];
         this.dataSourceComp = [];
       }
-      // this.ngxUiLoaderService.stop();
+       this.ngxUiLoaderService.stop();
     },
       (error) => {
 
@@ -417,11 +418,11 @@ applyComponentFilter() {
   this.page = 1; this.pageNumber = 0;
   this.loadComponentList(this.VesselId);
   // this.pageChanged(this.pageEvent);
-  // this.ngxUiLoaderService.start();
+   this.ngxUiLoaderService.start();
   // filterValue = filterValue.trim();
   // filterValue = filterValue.toLowerCase();
   // this.dataSourceComp.filter = filterValue;
-  // this.ngxUiLoaderService.stop();
+   this.ngxUiLoaderService.stop();
   // this.AddCpageChanged(this.pageEvent);
 }
 AddCclearSearchInput(){

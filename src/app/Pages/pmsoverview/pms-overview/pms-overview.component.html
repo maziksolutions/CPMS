@@ -223,7 +223,7 @@
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
-                    <tr>
+                    <tr [ngClass]="{'highlight': ShiPmsId == data.shipComponentId}">
                         <td>
                             {{data.vesselName}}
                         </td>

@@ -14,6 +14,7 @@ import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
 import { Keys } from '../../../Shared/localKeys';
 import { moduleEnum, pmsOverviewEnum } from '../../../Shared/rights-enum';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let $: any;
 @Component({
   selector: 'app-counter-update',
@@ -48,7 +49,7 @@ export class CounterUpdateComponent implements OnInit {
   pageNumber: number = 0;
   rows: number = 20;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
-    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,) { }
+    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,private ngxUiLoaderService:NgxUiLoaderService) { }
 
   ngOnDestroy() {
     $('#counterUpdate').removeClass('active');
@@ -324,32 +325,32 @@ export class CounterUpdateComponent implements OnInit {
 
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
     // this.counterMasterForm.controls.entriestoCalculateRunningAverage.setValue(this.fm.entriestoCalculateRunningAverage.value);
-    // this.ngxUiLoaderService.start();
+     this.ngxUiLoaderService.start();
     this.shipmasterService.AddCounterUpdate(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.loaddata(0);
           this.swal.success('Added successfully.');
-          // this.ngxUiLoaderService.stop();
+           this.ngxUiLoaderService.stop();
           this.closeModal();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          // this.ngxUiLoaderService.stop();
+           this.ngxUiLoaderService.stop();
           this.closeModal();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
-          // this.ngxUiLoaderService.stop();
+           this.ngxUiLoaderService.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
-          // this.ngxUiLoaderService.stop();
+           this.ngxUiLoaderService.stop();
         }
         else {
           this.swal.error('Error in data. Check dates & other data.');
-          // this.ngxUiLoaderService.stop();
+           this.ngxUiLoaderService.stop();
         }
       });
   }

@@ -14,6 +14,7 @@ import { environment } from 'src/environments/environment';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { TreeNode } from 'primeng/api';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare var $: any;
 @Component({
   selector: 'app-inventory-explorer',
@@ -69,7 +70,7 @@ export class InventoryExplorerComponent {
   rowsSpare: number = 20;pageNumberStore: number = 0;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,
-    private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService) { }
+    private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService,private ngxUiLoaderService:NgxUiLoaderService) { }
 
     ngOnInit(): void {
       this.userId = localStorage.getItem(Keys.userId);;
@@ -228,7 +229,7 @@ export class InventoryExplorerComponent {
     }
     loadTemplateTree() {
       this.ComponentPageTotal = 0;
-      // this.ngxUiLoaderService.start();
+       this.ngxUiLoaderService.start();
       this.pmsHierarchyService.getTemplateTree()
         .subscribe((data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   
@@ -279,7 +280,7 @@ export class InventoryExplorerComponent {
     
     loadGroupTree() {
       this.ComponentPageTotal = 0;
-      // this.ngxUiLoaderService.start();
+       this.ngxUiLoaderService.start();
       this.pmsHierarchyService.getGroupTree()
         .subscribe((data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   
