@@ -54,7 +54,11 @@
   </div>
 
   <div class="row g-0">
-    <div class="col-lg-3 pe-lg-2 mb-3" id="Div1">
+
+    <p-splitter [panelSizes]="[25,70]" styleClass="mb-5">
+      <ng-template pTemplate>
+        <div class="col flex align-items-center justify-content-center overflow-auto border">
+    <div  id="Div1">
         <div class="card overflow-hidden">
             <div class="card-body">
                 <form [formGroup]="searchForm">
@@ -139,7 +143,11 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-9 ps-lg-2 mb-3" id="Div2">
+  </div>
+  </ng-template>
+  <ng-template pTemplate>
+    <div class="col flex align-items-center justify-content-center overflow-auto border">
+    <div  id="Div2">
         <div class="card mb-3">
             <div  class="card-body viewArea3 scrollbar">
                 <div class="row">
@@ -1003,6 +1011,9 @@
             </div>
         </div>
     </div>
+  </div>
+  </ng-template>
+  </p-splitter>
   </div>
 
 

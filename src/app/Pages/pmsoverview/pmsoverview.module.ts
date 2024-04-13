@@ -30,6 +30,7 @@ import { TreeTableModule } from 'primeng/treetable';
 import { InventoryExplorerComponent } from './inventory-explorer/inventory-explorer.component';
 import { JobCompletionComponent } from './job-completion/job-completion.component';
 import { PmsOverviewComponent } from './pms-overview/pms-overview.component';
+import { SplitterModule } from 'primeng/splitter';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -44,7 +45,7 @@ import { PmsOverviewComponent } from './pms-overview/pms-overview.component';
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
     TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
-      FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,
+      FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
     ReactiveFormsModule,DirectivesModule,RadioButtonModule ,
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
     CalendarModule.forRoot({
