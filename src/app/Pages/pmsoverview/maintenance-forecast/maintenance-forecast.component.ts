@@ -221,7 +221,7 @@ export class MaintenanceForecastComponent implements OnInit {
   DueCounts: any;
   ClickDate: any;
   JobForecastId: any;
-  pageNumber: number = 0;
+  pageNumber: number = 0;pageNumberMtoP: number = 0; pageNumberWO: number = 0;pageNumberPostpone: number = 0;
   rowsMtoPlan: number = 20;
   rowsDirect: number = 20;
   rowsPostpone: number = 20;
@@ -1439,8 +1439,8 @@ export class MaintenanceForecastComponent implements OnInit {
     this.date = new Date();
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
     //this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
+    // this.sfm.pageNumber.setValue(this.pageNumber);
+    // this.sfm.pageSize.setValue(this.rows);
 
     if (this.targetLoc == 'Vessel') {
       this.sfm.vesselId.setValue(environment.vesselId);
@@ -1450,7 +1450,7 @@ export class MaintenanceForecastComponent implements OnInit {
     }
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
-    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageNumber.setValue(this.pageNumberMtoP);
     this.sfm.pageSize.setValue(this.rowsMtoPlan);
     this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
       .subscribe((response) => {
@@ -1882,7 +1882,7 @@ export class MaintenanceForecastComponent implements OnInit {
   loadWorkOrder(status: number) {
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageNumber.setValue(this.pageNumberWO);
     this.sfm.pageSize.setValue(this.rowsWorkOrder);
     this.shipmasterService.GetWorkOrderList(this.searchForm.value)
       .subscribe((response) => {
@@ -2612,7 +2612,7 @@ export class MaintenanceForecastComponent implements OnInit {
   //#region  Job Postpone Tab
 
   loadJobPostpone(status: number) {
-    this.sfm.pageNumber.setValue(this.currentPage);
+    this.sfm.pageNumber.setValue(this.pageNumberPostpone);
     this.sfm.pageSize.setValue(this.rowsPostpone);
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
@@ -3066,7 +3066,7 @@ export class MaintenanceForecastComponent implements OnInit {
     }
     else {
       this.rowsPostpone = event.rows;
-      this.pageNumber = event.page;
+      this.pageNumberPostpone = event.page;
       this.loadJobPostpone(this.flagPostpone);
     }
   }
@@ -3076,7 +3076,7 @@ export class MaintenanceForecastComponent implements OnInit {
     }
     else {
       this.rowsMtoPlan = event.rows;
-      this.pageNumber = event.page;
+      this.pageNumberMtoP = event.page;
       this.loadComponentJobLink(this.flagMtoPlan);
     }
   }
@@ -3086,7 +3086,7 @@ export class MaintenanceForecastComponent implements OnInit {
     }
     else {
       this.rowsWorkOrder = event.rows;
-      this.pageNumber = event.page;
+      this.pageNumberWO = event.page;
       this.loadWorkOrder(this.flagWorkOrder);
     }
   }
