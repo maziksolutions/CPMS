@@ -233,7 +233,6 @@ export class InventoryExplorerComponent {
         .subscribe((data: TemplateTree[]) => {
           // this.loadComponenthierarchy(data[0]["groupId"],'group');   
           this.dataSourceTree=this.transformData(data);
-          console.log(this.dataSourceTree)
         });
     }
 
