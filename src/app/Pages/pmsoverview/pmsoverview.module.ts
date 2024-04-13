@@ -28,6 +28,7 @@ import { TreeModule } from 'primeng/tree';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { TreeTableModule } from 'primeng/treetable';
 import { InventoryExplorerComponent } from './inventory-explorer/inventory-explorer.component';
+import { JobCompletionComponent } from './job-completion/job-completion.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -35,7 +36,8 @@ import { InventoryExplorerComponent } from './inventory-explorer/inventory-explo
     CompletedMaintenancesComponent,
     MaintenanceForecastComponent,
     FileExplorerComponent,
-    InventoryExplorerComponent
+    InventoryExplorerComponent,
+    JobCompletionComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,

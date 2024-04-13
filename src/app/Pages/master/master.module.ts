@@ -37,6 +37,8 @@ import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-
 import { EmailComponent } from './email/email.component';
 import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { DialogModule } from 'primeng/dialog';
+import { FileExplorerComponent } from './file-explorer/file-explorer.component';
+import { TreeTableModule } from 'primeng/treetable';
 @NgModule({
   declarations: [
     JobTypeComponent,
@@ -62,6 +64,7 @@ import { DialogModule } from 'primeng/dialog';
     RoleBasedAccessRightsComponent,
     UserBasedAccessRightsComponent,
     EmailComponent,
+    FileExplorerComponent,
   ],
   imports: [
     CommonModule,
@@ -69,7 +72,7 @@ import { DialogModule } from 'primeng/dialog';
     MasterRoutingModule,EditorModule ,AccordionModule,
     TooltipModule,AutoCompleteModule,DynamicDialogModule ,
       FormsModule,HttpClientModule,DialogModule,
-    ReactiveFormsModule,DirectivesModule,
+    ReactiveFormsModule,DirectivesModule,TreeTableModule,
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
   ]
 })

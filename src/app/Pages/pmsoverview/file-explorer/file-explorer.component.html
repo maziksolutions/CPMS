@@ -28,14 +28,16 @@
           <hr class="m-0">
           <div class="card-body" style="height: 68vh !important;">
             <p-treeTable [value]="dataSourceTree" class="w-full md:w-30rem" selectionMode="multiple">
-                <ng-template pTemplate="body" let-node let-rowData="rowData">
+                <ng-template pTemplate="body" let-node let-rowData="rowData" >
                     <tr [ttRow]="node">
-                        <td style="margin: 2px; padding: 2px;">
+                        <td style="margin: 2px; padding: 2px;" [ngClass]="{ 'active-node': activeNode === node }">
                             <ng-container>
                                 <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                             </ng-container>
-                          <a (click)="GetFolderLinking(rowData.folderId,'Parent')" (click)="navigateBack()">  {{ rowData.folderName}}</a>
-                          <a *ngIf="rowData.hasChild" (click)="GetFolderLinking(rowData.folderId,'Child')" (click)="navigateBack()">  {{ rowData.folderName }}</a>
+                          <a *ngIf="node.node.children.length > 0" style="cursor: pointer;" (click)="GetFolderLinking(rowData.folderId,'Parent')" (click)="navigateBack()"><i class="fa fa-folder m-r-5" aria-hidden="true"></i>{{rowData.folderName.length>40?(rowData.folderName |
+                            slice:0:40)+'...':rowData.folderName}}</a>
+
+                          <a style="cursor: pointer; padding-left: 25px;" *ngIf="node.node.children.length <= 0" (click)="GetFolderLinking(rowData.folderId,'Child')" (click)="navigateBack()">  <i class="fa fa-folder" aria-hidden="true"></i>{{rowData.folderName?.length>40?(rowData.folderName | slice:0:40)+'...':rowData.folderName}}</a>
                         </td>
                     </tr>
                 </ng-template>

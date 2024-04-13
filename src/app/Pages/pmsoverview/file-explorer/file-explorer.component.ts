@@ -154,7 +154,6 @@ export class FileExplorerComponent implements OnInit{
 
 
   loadattachment() {
-    alert(this.selectedAttachmenttypeId)
     this.shipService.getattachmenttype( this.selectedAttachmenttypeId)
       .subscribe(response => {
         this.attachmentdataSource = response.data;

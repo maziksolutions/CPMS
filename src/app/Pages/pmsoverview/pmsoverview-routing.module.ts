@@ -8,6 +8,7 @@ import { CompletedMaintenancesComponent } from './completed-maintenances/complet
 import { MaintenanceForecastComponent } from './maintenance-forecast/maintenance-forecast.component';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { InventoryExplorerComponent } from './inventory-explorer/inventory-explorer.component';
+import { JobCompletionComponent } from './job-completion/job-completion.component';
 
 const routes: Routes = [
   {
@@ -18,7 +19,8 @@ children:[
   { path: 'completedMaintenances', component: CompletedMaintenancesComponent,canActivate:[Guard]},
   { path: 'maintenanceForecast', component: MaintenanceForecastComponent,canActivate:[Guard]},
   { path: 'FileExplorer', component: FileExplorerComponent,canActivate:[Guard]},
-  { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent},
+  { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent,canActivate:[Guard]},
+  { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent,canActivate:[Guard]},
 ]
   }
 ];

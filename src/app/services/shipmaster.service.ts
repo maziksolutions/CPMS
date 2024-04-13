@@ -730,9 +730,14 @@ AddLocationPosition(formData): Observable<any> {
 ComponentsPosition(PositionId,VesselId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentsPosition/${PositionId}/${VesselId}`, httpOptions);
 }
-
+ComponentsPositions(formData): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}componentsPositions?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&PositionId=${formData.positionId}&Keyword=${formData.keyword}`, httpOptions);
+}
 SparesByPosition(PositionId,VesselId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}sparesByPosition/${PositionId}/${VesselId}`, httpOptions);
+}
+SparesByPositions(formData): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}sparesByPositions?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&PositionId=${formData.positionId}&Keyword=${formData.keyword}`, httpOptions);
 }
 ComponentsLocation(locationGroupId,VesselId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentsLocation/${locationGroupId}/${VesselId}`, httpOptions);

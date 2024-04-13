@@ -5,7 +5,6 @@ import { RightsModel } from '../../Models/page-rights';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { Router } from '@angular/router';
-import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
@@ -227,7 +226,7 @@ export class MaintenanceForecastComponent implements OnInit{
   rowsPostpone: number = 20;
   rows: number = 20;
   rowsWorkOrder: number = 20;
-  constructor(private router: Router, private ngxUiLoaderService: NgxUiLoaderService, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
+  constructor(private router: Router, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService) {
   }
   nestedFilterCheck(search, data, key) {
@@ -565,9 +564,10 @@ export class MaintenanceForecastComponent implements OnInit{
       
     }
 
-     localStorage.setItem('JC', 'False');
+     
       
     }
+    localStorage.setItem('JC', 'False');
   }
   get sfm() { return this.searchForm.controls };
   get jpfm() { return this.JobPlanForm.controls };
@@ -648,7 +648,6 @@ export class MaintenanceForecastComponent implements OnInit{
   // }
 
   setView(view: CalendarView) {
-    alert(view)
     this.view = view;
   }
   //#endregion
@@ -3018,7 +3017,7 @@ loadProcedure() {
         this.swal.info("Please select vessel to get maintenance details.")
       }
       else {
-        this.ngxUiLoaderService.start();
+        // this.ngxUiLoaderService.start();
         this.isDirectSearch = false;
         this.nowDate = new Date();
         this.date = new Date();
@@ -3060,14 +3059,14 @@ loadProcedure() {
           , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
       })
       this.exportExcelService.exportAsExcelFile(data, 'Maintenance Direct Completion', 'Maintenance Direct Completion');
-      this.ngxUiLoaderService.stop();
+      // this.ngxUiLoaderService.stop();
     }
     generateExcelMtoPlan() {
       if (this.VesselId <= 0) {
         this.swal.info("Please select vessel to get maintenance details.")
       }
       else {
-        this.ngxUiLoaderService.start();
+        // this.ngxUiLoaderService.start();
         this.nowDate = new Date();
         this.date = new Date();
         this.nowDate.setMonth(this.nowDate.getMonth() + 1);
@@ -3144,7 +3143,7 @@ onPageChangeWorkOrder(event: any) {
           , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
       })
       this.exportExcelService.exportAsExcelFile(data, 'Maintenance To Plan', 'Maintenance To Plan');
-      this.ngxUiLoaderService.stop();
+      // this.ngxUiLoaderService.stop();
     }
   
     generateExcelWorkOrder() {
