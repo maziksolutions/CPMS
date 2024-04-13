@@ -11,7 +11,13 @@
         <div class="col-lg-8">
           <form [formGroup]="searchForm">
             <div class="form-inline float-end m-t-13">
-            
+              <select class="form-control form-small form-select" #type formControlName="types"
+              >
+              <option selected="Hierarchy" value="Hierarchy" disabled>View By</option>
+              <option value="Hierarchy">Hierarchy</option>
+              <option value="Maker">Maker</option>
+            </select>
+            <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span>  
               <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
                 <option selected="" value="" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
@@ -32,8 +38,8 @@
                                aria-label=""><i
                                   class="fas fa-file-excel"></i></a>
                                   <span class="m-r-5">|</span>
-              <a class="float-end" style="font-size: 12px;" type="button" (click)="sizePlus()" class="m-r-5"> <i class="fa fa-plus"></i></a> Size  <a class="float-end" style="font-size: 12px;" type="button" (click)="sizeMinus()" class="m-l-5 m-r-5"> <i class="fa fa-minus"></i></a>
-  <span class="m-r-5">|</span>
+              <!-- <a class="float-end" style="font-size: 12px;" type="button" (click)="sizePlus()" class="m-r-5"> <i class="fa fa-plus"></i></a> Size  <a class="float-end" style="font-size: 12px;" type="button" (click)="sizeMinus()" class="m-l-5 m-r-5"> <i class="fa fa-minus"></i></a>
+  <span class="m-r-5">|</span> -->
               <a class="float-end" id="btnHide" style="font-size: 12px;" type="button" (click)="loadTemplateTree('NoCode')"> Hide Code</a>
   
               <a class="float-end" id="btnShow" style="font-size: 12px;" type="button" (click)="loadTemplateTree('Default')"> Show Code</a>
@@ -60,15 +66,7 @@
         <div class="col flex align-items-center justify-content-center overflow-auto border">
     <div  id="Div1">
         <div class="card overflow-hidden">
-            <div class="card-body">
-                <form [formGroup]="searchForm">
-                    <select class="form-control form-small form-select" #type formControlName="types"
-                    >
-                    <option selected="Hierarchy" value="Hierarchy" disabled>View By</option>
-                    <option value="Hierarchy">Hierarchy</option>
-                    <option value="Maker">Maker</option>
-                  </select>
-                </form>
+            <div class="card-body">                
                 <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small">
                 <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
                       <p-treeTable [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple">
@@ -90,12 +88,12 @@
                                         <i class="fa fa-bars m-r-5 " style="color: #6279a5;"  aria-hidden="true"></i>
                                         {{rowData.groupName}}</a>
 
-                                        <span> <a style="cursor: pointer; padding-left: 25px;" (click)="loadShipComponentList(rowData.groupId,'group')"
+                                        <span> <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId,'group')"
                                             *ngIf="rowData.type=='Group'&& node.node.children.length <= 0" pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
                                             <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                             {{rowData.groupName}}
                                           </a></span>
-                                          <a style="cursor: pointer; padding-left: 25px;" (click)="loadShipComponentList(rowData.groupId,'component')"
+                                          <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId,'component')"
                             *ngIf="rowData.type=='Component' && node.node.children.length <= 0" pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
                             <i class="fa fa-cog" style="color: #6279a5;" aria-hidden="true"></i>
                             {{rowData.groupName}}
@@ -111,7 +109,7 @@
                     <input *ngIf="this.sfm.types.value=='Maker'" type="text" class="form-control form-small"
       formControlName="keyword" placeholder="Search Makers (press enter)" (keydown.enter)="searchMaker()">
       <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1 scrollbar viewArea2">
-        <p-table #dt1 [value]="makers"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="makerId" [resizableColumns]="true" [rows]="20"
+        <p-table #dt1 [value]="makers"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="makerId" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             >
@@ -272,7 +270,7 @@
                           </div>
                     </div>
                   </div>
-                  <hr class="mb-3">
+                  <hr class="mb-1">
                   <div class="tab-content">
                     <div class="tab-pane preview-tab-pane active" role="tabpanel"
             aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"

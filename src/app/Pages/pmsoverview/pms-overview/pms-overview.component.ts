@@ -13,6 +13,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
 import { TreeNode } from 'primeng/api';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let $: any;
 @Component({
   selector: 'app-pms-overview',
@@ -97,7 +98,7 @@ export class PmsOverviewComponent implements OnInit {
     vesselName: string;
 
     constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
-      private unitmasterService: UnitmasterService,private pmsHierarchyService: PMSHierarchyService,private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,private authStatusService: AuthStatusService
+      private unitmasterService: UnitmasterService,private pmsHierarchyService: PMSHierarchyService,private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private ngxUiLoaderService:NgxUiLoaderService
     ) { }
 
     ngOnInit(): void {
@@ -257,7 +258,7 @@ export class PmsOverviewComponent implements OnInit {
     }
 
     loadTemplateTree(type) {
-      // this.ngxUiLoaderService.start();
+       this.ngxUiLoaderService.start();
       if(type=='NoCode')
       {
         $('#btnHide').hide();
@@ -279,10 +280,11 @@ export class PmsOverviewComponent implements OnInit {
           this.firstGroupId=data[0]["groupId"]; 
           this.loadShipComponentList(data[0]["groupId"], 'group');
           this.dataSourceTree=this.transformData(data);
+          this.ngxUiLoaderService.stop();
           }
           else
           {
-            // this.ngxUiLoaderService.stop();
+             this.ngxUiLoaderService.stop();
           }
         });    
       }

@@ -172,3 +172,32 @@ font-weight: 600;
       background: #e2e2e2;
       padding: 5px;
   }
+
+ ::ng-deep .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler
+  {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  ::ng-deep .p-icon
+  {
+    width: 0.7rem !important;
+    height: 0.7rem !important;
+  }
+  ::ng-deep .card-body
+  {
+   padding: 0.5rem !important;
+  }
+  ::ng-deep .p-paginator
+  {
+    margin-top: 0 !important;
+    padding: 0.2rem 0.5rem !important;
+  }
+  ::ng-deep .p-paginator .p-dropdown
+  {
+    height: 1.7rem !important;
+  }
+
+  ::ng-deep .p-inputtext
+  {
+    padding: 0.2rem  0.5rem !important;
+  }
