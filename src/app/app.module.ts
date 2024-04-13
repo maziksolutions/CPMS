@@ -6,7 +6,7 @@ import { AppComponent } from './app.component';
 import { CommonModule, DatePipe } from '@angular/common';
 import { LoginComponent } from './Pages/login/login/login.component';
 
-// import { NgxUiLoaderConfig, NgxUiLoaderModule, NgxUiLoaderRouterModule, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
+import { NgxUiLoaderConfig, NgxUiLoaderModule, NgxUiLoaderRouterModule, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { JwtModule } from '@auth0/angular-jwt';
@@ -29,41 +29,41 @@ import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.com
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
-// const ngxUiLoaderConfig: NgxUiLoaderConfig = {
-//   // "bgsColor": "white",
-//   // "bgsOpacity": 0.5,
-//   // "bgsPosition": "bottom-right",
-//   // "bgsSize": 70,
-//   // "bgsType": "square-loader",
-//   // "blur": 5,
-//   // "fgsColor": "#1c2a48",
-//   // "fgsPosition": "center-center",
-//   // "fgsSize": 30,
-//   // "fgsType": "square-loader",
-//   // "gap": 20,
-//   // "logoPosition": "center-center",
-//   // //"logoSize": 140,
-//   // // "logoUrl": "assets/images/crewlink-loader.png",
-//   // "masterLoaderId": "master",
-//   // "overlayBorderRadius": "0",
-//   // "overlayColor": "rgba(62, 69, 81, .7)",
-//   // "pbColor": "white",
-//   // "pbDirection": "ltr",
-//   // "pbThickness": 3,
-//   // "hasProgressBar": true,
-//   // "text": "",
-//   // "textColor": "#FFFFFF"
+const ngxUiLoaderConfig: NgxUiLoaderConfig = {
+  // "bgsColor": "white",
+  // "bgsOpacity": 0.5,
+  // "bgsPosition": "bottom-right",
+  // "bgsSize": 70,
+  // "bgsType": "square-loader",
+  // "blur": 5,
+  // "fgsColor": "#1c2a48",
+  // "fgsPosition": "center-center",
+  // "fgsSize": 30,
+  // "fgsType": "square-loader",
+  // "gap": 20,
+  // "logoPosition": "center-center",
+  // //"logoSize": 140,
+  // // "logoUrl": "assets/images/crewlink-loader.png",
+  // "masterLoaderId": "master",
+  // "overlayBorderRadius": "0",
+  // "overlayColor": "rgba(62, 69, 81, .7)",
+  // "pbColor": "white",
+  // "pbDirection": "ltr",
+  // "pbThickness": 3,
+  // "hasProgressBar": true,
+  // "text": "",
+  // "textColor": "#FFFFFF"
 
-//   fgsColor: 'Info',
-//   fgsPosition: POSITION.centerCenter,
-//   fgsSize: 50,
-//   // fgsType: SPINNER.rectangleBounce, // background spinner type
-//   fgsType: SPINNER.rectangleBounce, // foreground spinner type
-//   pbDirection: PB_DIRECTION.leftToRight, // progress bar direction
-//   pbThickness: 5 // progress bar thickness
+  fgsColor: 'Info',
+  fgsPosition: POSITION.centerCenter,
+  fgsSize: 50,
+  // fgsType: SPINNER.rectangleBounce, // background spinner type
+  fgsType: SPINNER.rectangleBounce, // foreground spinner type
+  pbDirection: PB_DIRECTION.leftToRight, // progress bar direction
+  pbThickness: 5 // progress bar thickness
 
 
-// }
+}
 @NgModule({
   declarations: [
     AppComponent,
@@ -101,9 +101,9 @@ export function tokenGetter() {
         disallowedRoutes: []
       }
     }),
-    // NgxUiLoaderModule,
-    // NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
-    // NgxUiLoaderRouterModule,
+    NgxUiLoaderModule,
+    NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
+    NgxUiLoaderRouterModule,
   ],
   providers: [DatePipe,{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },],
   bootstrap: [AppComponent],

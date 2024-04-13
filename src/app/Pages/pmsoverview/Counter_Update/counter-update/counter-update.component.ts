@@ -20,15 +20,15 @@ declare let $: any;
   templateUrl: './counter-update.component.html',
   styleUrls: ['./counter-update.component.css']
 })
-export class CounterUpdateComponent implements OnInit{
+export class CounterUpdateComponent implements OnInit {
   VesselId: any; status: number = 0; CounterId: any; countersss: any;
   vessels: any; counters: any; currentPage = 0; page: number = 1;
-  Id: any;VesselGroupId: any;
+  Id: any; VesselGroupId: any;
   searchForm: FormGroup;
   fullVesselList: any;
   counterUpdateForm: FormGroup;
   pageSizeOptions: number[] = [20, 40, 60, 100]; pageTotal: number;
-  dataSource:any[];
+  dataSource: any[];
   manualHours: any;
   myFleet: any;
   counterName: any;
@@ -50,218 +50,227 @@ export class CounterUpdateComponent implements OnInit{
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,) { }
 
+  ngOnDestroy() {
+    $('#counterUpdate').removeClass('active');
+  }
+  ngOnInit(): void {
+    $('#counterUpdate').addClass('active');
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    };
 
-    ngOnDestroy() {
-      $('#counterUpdate').removeClass('active');
+
+    this.targetLoc = environment.location;
+    if (environment.location == 'Vessel')
+      this.SiteVesselName = environment.vesselname;
+    this.currentDate = moment(new Date()).format('YYYY-MM-DD');
+    this.CounterId = this.route.snapshot.paramMap.get('id');
+    this.route.params.subscribe(params => { this.Id = params['id']; });
+    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
+    this.route.params.subscribe(params => { this.Id = params['vesselId']; });
+    this.VesselGroupId = this.route.snapshot.paramMap.get('vesselGroupId');
+    // this.VesselId = this.route.snapshot.paramMap.get('vesselId');
+    // this.route.params.subscribe(params => { this.Id = params['vesselId']; });
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      status: ['0'],
+      pageSize: [this.pageSize],
+      counterId: [this.CounterId],
+      keyword: [''],
+      vesselId: ['0'],
+      fleetId: [''],
+      excel: ['']
+    });
+    this.counterUpdateForm = this.fb.group({
+      counterUpdateId: [0],
+      vesselId: [''],
+      counterId: [this.CounterId],
+      counterUpdateDate: ['', [Validators.required]],
+      currentCounter: ['', [Validators.required]],
+      runningHours: [''],
+      runningAverage: [''],
+      cumulativeAverage: [''],
+      hour: [''],
+      minute: ['']
+    });
+
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
     }
-    ngOnInit(): void {
-      $('#counterUpdate').addClass('active');
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined) {
-        this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
-      };
-  
-      
-      this.targetLoc = environment.location;
-      if (environment.location == 'Vessel')
-        this.SiteVesselName = environment.vesselname;
-      this.currentDate = moment(new Date()).format('YYYY-MM-DD');
-      this.CounterId = this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => { this.Id = params['id']; });
-      this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-      this.route.params.subscribe(params => { this.Id = params['vesselId']; });
-      this.VesselGroupId = this.route.snapshot.paramMap.get('vesselGroupId');
-      // this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-      // this.route.params.subscribe(params => { this.Id = params['vesselId']; });
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        status: ['0'],
-        pageSize: [this.pageSize],
-        counterId: [this.CounterId],
-        keyword: [''],
-        vesselId: ['0'],
-        fleetId: [''],
-        excel: ['']
-      });
-      this.counterUpdateForm = this.fb.group({
-        counterUpdateId: [0],
-        vesselId: [''],
-        counterId: [this.CounterId],
-        counterUpdateDate: ['', [Validators.required]],
-        currentCounter: ['', [Validators.required]],
-        runningHours: [''],
-        runningAverage: [''],
-        cumulativeAverage: [''],
-        hour: [''],
-        minute: ['']
-      });
-  
-      if (this.targetLoc == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.searchForm.controls.vesselId.setValue(environment.vesselId);
-      }
-      this.loadFleetVessels();
-      this.loadUserFleetData();
-      this.loadRights();
-      
-      //this.loadVessels();
-      //this.loaddata(0);
-      this.counterUpdateForm.controls.hour.setValue(0);
-      this.counterUpdateForm.controls.minute.setValue(0);
-      this.counterUpdateForm.controls.counterUpdateDate.setValue(this.currentDate);
-      // this.searchForm.controls.fleetId.setValue('0');
-      // this.searchForm.controls.vesselId.setValue('0');
+    this.loadFleetVessels();
+    this.loadUserFleetData();
+    this.loadRights();
+
+    //this.loadVessels();
+    //this.loaddata(0);
+    this.counterUpdateForm.controls.hour.setValue(0);
+    this.counterUpdateForm.controls.minute.setValue(0);
+    this.counterUpdateForm.controls.counterUpdateDate.setValue(this.currentDate);
+    // this.searchForm.controls.fleetId.setValue('0');
+    // this.searchForm.controls.vesselId.setValue('0');
+  }
+
+  get sfm() { return this.searchForm.controls };
+  get cufm() { return this.counterUpdateForm.controls };
+
+
+  ngAfterViewInit() {
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      this.searchForm.controls.vesselId.disable();
+      this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
+      this.loaddata(0);
     }
-  
-    get sfm() { return this.searchForm.controls };
-    get cufm() { return this.counterUpdateForm.controls };
-
-
-    ngAfterViewInit() {
-      if (this.targetLoc == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.searchForm.controls.vesselId.setValue(environment.vesselId);
-        this.searchForm.controls.vesselId.disable();
-        this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
+    else {
+      if (localStorage.getItem('searchVessels')) {
+        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessels') as string));
+        this.VesselId = localStorage.getItem('searchVessels');
         this.loaddata(0);
       }
       else {
-        if (localStorage.getItem('searchVessels')) {
-          this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessels') as string));
-          this.VesselId = localStorage.getItem('searchVessels');
-          this.loaddata(0);
+        this.loaddata(0);
+      }
+    }
+  }
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.counterUpdate).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+
+  loadVessels() {
+    this.vesselManagementService.getVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data;
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.filteredData()
+  }
+
+  loaddata(status: number) {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.sfm.fleetId.value);
+    this.sfm.excel.setValue('False');
+    this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
+      .subscribe(response => {
+        if (response.status) {
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+          this.counters = response.data;
+
+        } else {
+          this.dataSource = [];
+          this.counters = [];
+        }
+      });
+  }
+  loadFleetVessels() {
+    this.vesselManagementService.getVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.fleetVessel = response.data;
+          this.fullVesselList = response.data;
+        } else {
+          this.fleetVessel = []
+          this.fullVesselList = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  openModal(id, manualHours, counterName, vesselName, vesselId) {
+    this.VesselId = vesselId;
+    this.counterName = counterName;
+    this.vesselName = vesselName;
+    this.CounterId = id;
+    this.cufm.runningHours.setValue('');
+    this.cufm.currentCounter.setValue('');
+    if (manualHours == true)
+      this.manualHours = true;
+    else
+      this.manualHours = false;
+
+    if (this.CounterId > 0) {
+      $(".abcd").val('');
+      $("#openModal").modal('show');
+      this.UpdateCounterData(this.CounterId);
+    }
+  }
+
+  loadUserFleetData() {
+    this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
+      .subscribe(response => {
+        this.myFleet = response.data;
+        if (this.VesselGroupId > 0) {
+          this.sfm.fleetId.setValue(this.VesselGroupId);
+          this.VesselId = null;
+          var vesselList = this.myFleet.filter(x => x.userFleetId == this.VesselGroupId)[0]["vessels"];
+          if (vesselList != null || vesselList != undefined) {
+            this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+            this.searchForm.controls.vesselId.setValue('');
+          }
         }
         else {
-          this.loaddata(0);
-        }
-      }
-    }
-    loadRights() {
-      this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.counterUpdate).subscribe((response) => {
-        if (response.status) {
-          this.rights = response.data;
-        } else {
-          this.rights = new RightsModel();
-          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
-        }
-        if (!this.rights.viewRight) {
-          alert('you have no view right')
-          this.router.navigate(['welcome']);
-        }
-      }, (error) => {
-        console.log(error);
-      })
-    }
-  
-    loadVessels() {
-      this.vesselManagementService.getVessels(0)
-        .subscribe((response) => {
-          if (response.status) {
-            this.vessels = response.data;
-          } else {
-            this.vessels = [];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-    clearSearchInput() {
-      this.sfm.keyword.setValue('');
-      this.filteredData()
-    }
+          var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
 
-    loaddata(status: number) {
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.sfm.fleetId.value);
-      this.sfm.excel.setValue('False');
-      this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
-        .subscribe(response => {
-          if (response.status) {
-            this.dataSource = response.data;
-            this.pageTotal = response.total;
-            this.counters = response.data;
-  
-          } else {
-            this.dataSource = [];
-            this.counters = [];
+          this.VesselGroupId = defaultFleetId;
+          this.sfm.fleetId.setValue(defaultFleetId);
+          this.VesselId = null;
+          var vesselList = this.myFleet.filter(x => x.userFleetId == defaultFleetId)[0]["vessels"];
+          if (vesselList != null || vesselList != undefined) {
+            this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+            this.searchForm.controls.vesselId.setValue('');
           }
-        });
-    }
-    loadFleetVessels() {
-      this.vesselManagementService.getVessels(0)
-        .subscribe((response) => {
-          if (response.status) {
-            this.fleetVessel = response.data;
-            this.fullVesselList = response.data;
-          } else {
-            this.fleetVessel = []
-            this.fullVesselList = [];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-    openModal(id, manualHours, counterName, vesselName, vesselId) {
-      this.VesselId = vesselId;
-      this.counterName = counterName;
-      this.vesselName = vesselName;
-      this.CounterId = id;
-      this.cufm.runningHours.setValue('');
-      this.cufm.currentCounter.setValue('');
-      if (manualHours == true)
-        this.manualHours = true;
-      else
-        this.manualHours = false;
-  
-      if (this.CounterId > 0) {
-        $(".abcd").val('');
-        $("#openModal").modal('show');
-        this.UpdateCounterData(this.CounterId);
-      }
-    }
-    loadUserFleetData() {
-      this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-        .subscribe(response => {
-          this.myFleet = response.data;
-          // if(response.data.filter(x => x.fleetName == 'Default Vessels').length > 0){
-          //   var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
-          //   this.filteredVessels(defaultFleetId);
-          // }
-  if(this.VesselGroupId>0){
-    this.sfm.fleetId.setValue(this.VesselGroupId);
-          this.filteredVessels(this.VesselGroupId);
-  }
-  else{
-    var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
-    this.filteredVessels(defaultFleetId);
-  }
-  
-           
+        }
+
+
         //   else{
         //   this.sfm.fleetId.setValue(this.VesselGroupId);
         //   this.filteredVessels(this.VesselGroupId);
         // }
-        });
+      });
+  }
+
+  filteredVessels(id) {
+    this.VesselGroupId = id;
+    this.sfm.fleetId.setValue(id);
+    this.VesselId = null;
+    var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
+    if (vesselList != null || vesselList != undefined) {
+      this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+      this.searchForm.controls.vesselId.setValue('');
     }
-  
-    filteredVessels(id) {
-      this.VesselGroupId = id;
-      this.sfm.fleetId.setValue(id);
-       this.VesselId = null;
-      var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-      if (vesselList != null || vesselList != undefined) {
-        this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-        this.searchForm.controls.vesselId.setValue('');
-      }
-      this.page = 1; this.pageNumber = 0;
-      this.loaddata(0);
-      //  this.pageChanged(this.pageEvent);
-    
+    this.page = 1; this.pageNumber = 0;
+    this.loaddata(0);
+    //  this.pageChanged(this.pageEvent);
+
   }
 
   UpdateCounterData(id) {
@@ -345,44 +354,44 @@ export class CounterUpdateComponent implements OnInit{
       });
   }
 
-    //#region Excel
+  //#region Excel
 
-    generateExcel() {
-      this.sfm.pageNumber.setValue(this.currentPage);
-      this.sfm.pageSize.setValue(this.pageSize);
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      //this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.sfm.excel.setValue('True');
-      this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
-        .subscribe(response => {
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-        });
+  generateExcel() {
+    this.sfm.pageNumber.setValue(this.currentPage);
+    this.sfm.pageSize.setValue(this.pageSize);
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    //this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('True');
+    this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
+      .subscribe(response => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      });
+  }
+
+  exportAsXLSX(data: any[]): void {
+    data.forEach((item) => {
+
+      item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY");
+
+      delete item.counterUpdateId, delete item.counterId, delete item.vesselId, delete item.cumulativeAverage, delete item.startupAverage,
+        delete item.entriestoCalculateRunningAverage, delete item.runHours,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Counter Update', 'Counter Update');
+  }
+  //#endregion
+
+  onPageChange(event: any) {
+    if (event == undefined) {
+
     }
-  
-    exportAsXLSX(data: any[]): void {
-      data.forEach((item) => {
-  
-        item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY");
-  
-        delete item.counterUpdateId, delete item.counterId, delete item.vesselId, delete item.cumulativeAverage, delete item.startupAverage,
-          delete item.entriestoCalculateRunningAverage, delete item.runHours,
-          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-      })
-      this.exportExcelService.exportAsExcelFile(data, 'Counter Update', 'Counter Update');
-    }
-    //#endregion
-  
-    onPageChange(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
       this.loaddata(0);
-      }
+    }
   }
 }

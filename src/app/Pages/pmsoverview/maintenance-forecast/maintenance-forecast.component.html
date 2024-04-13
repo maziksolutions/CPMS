@@ -179,7 +179,7 @@
                     <div class="tab-content">
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">
                         &nbsp;       
-                        <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selectionDir" 
@@ -326,7 +326,7 @@
                           </tr>
                         </ng-template>
                       </p-table>
-                      <div class="card flex justify-content-center">
+                      <div class="flex justify-content-center">
                         <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rows"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div>
                       </div>
@@ -730,7 +730,7 @@
                           </tr>
                         </ng-template>
                       </p-table>
-                      <div class="card flex justify-content-center">
+                      <div class="flex justify-content-center">
                         <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rows"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div>
                       </div>
@@ -1094,7 +1094,7 @@
                     </tr>
                   </ng-template>
                 </p-table>
-                <div class="card flex justify-content-center">
+                <div class="flex justify-content-center">
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rows"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
               </div>
                       </div>
@@ -1422,7 +1422,7 @@
                     </tr>
                   </ng-template>
                 </p-table>
-                <div class="card flex justify-content-center">
+                <div class="flex justify-content-center">
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostpone($event)" [rows]="rows"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
               </div>
                       </div>

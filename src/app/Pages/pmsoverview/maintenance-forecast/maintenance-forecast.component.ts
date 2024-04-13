@@ -21,6 +21,7 @@ import { endOfDay, isSameMonth, startOfDay } from 'date-fns';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { MenuItem } from 'primeng/api';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 
 const colors: Record<string, EventColor> = {
@@ -55,7 +56,7 @@ const colors: Record<string, EventColor> = {
   ],
   styleUrls: ['./maintenance-forecast.component.css']
 })
-export class MaintenanceForecastComponent implements OnInit{
+export class MaintenanceForecastComponent implements OnInit {
 
   @ViewChild('modalContent', { static: true }) modalContent: TemplateRef<any>;
   view: CalendarView = CalendarView.Month;
@@ -63,7 +64,7 @@ export class MaintenanceForecastComponent implements OnInit{
   CalendarView = CalendarView;
   items: MenuItem[] | undefined;
   viewDate: Date = new Date();
-  
+
   modalData: {
     action: string;
     event: CalendarEvent;
@@ -71,27 +72,27 @@ export class MaintenanceForecastComponent implements OnInit{
   refresh = new Subject<void>();
   activeDayIsOpen: boolean;
   @ViewChild('attachments') fileInput: ElementRef;
-  VesselId: any = 0; searchForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup;  pageDirectSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; jobCancellationForm: FormGroup;
-  flagMtoPlan; flagDirect; dataJobSource:any[];
+  VesselId: any = 0; searchForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; jobCancellationForm: FormGroup;
+  flagMtoPlan; flagDirect; dataJobSource: any[];
   MaintenanceDirectSearchForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0;
   PostponeJobSearchForm: FormGroup;
-  postponeDataSource:any[];
-  dataDirectJobSource:any[];
-  dataDirectJobSourceCalender:any[];
-  dataWorkOrder:any[];
-  dataMtoPCalender:any[];
-  dataWOrderCalender:any[];
+  postponeDataSource: any[];
+  dataDirectJobSource: any[];
+  dataDirectJobSourceCalender: any[];
+  dataWorkOrder: any[];
+  dataMtoPCalender: any[];
+  dataWOrderCalender: any[];
   pageDirectOptions: number[] = [20, 40, 60, 100];
   pagePlanOptions: number[] = [20, 40, 60, 100];
   pageWorkOptions: number[] = [20, 40, 60, 100];
   pagePostOptions: number[] = [20, 40, 60, 100];
-  flagWorkOrder;flagAttac;
-  selection:any[];
-  selectionPostpone:any[];
-  selectionDir:any[];
-  selectionPost:any[];
+  flagWorkOrder; flagAttac;
+  selection: any[];
+  selectionPostpone: any[];
+  selectionDir: any[];
+  selectionPost: any[];
   safetyProcedureData: any; operationalProcData: any;
   jobForCastId: any; MaintenanceForecast: any; ReferenceData: any;
   JobCritical: any;
@@ -164,7 +165,7 @@ export class MaintenanceForecastComponent implements OnInit{
   OverDue: boolean = false;
   DateRange: boolean = false;
   InNext: boolean = false;
-  Due: boolean = false;userData:any[];
+  Due: boolean = false; userData: any[];
   WorkOrderComponentCritical: boolean = false;
   PostponeComponentCritical: boolean = false;
   MaintenanceCritical: boolean = false;
@@ -191,9 +192,9 @@ export class MaintenanceForecastComponent implements OnInit{
   WorkOrderNo: any;
   dateRange: number;
   MtoPlanVessels: any;
-  selectionattachment:any[];
+  selectionattachment: any[];
   deletetooltip: any;
-  attachmentdataSource:any[];
+  attachmentdataSource: any[];
   JobPostponeId: any;
   myFiles: string[] = [];
   listOfFiles: any[] = [];
@@ -227,7 +228,7 @@ export class MaintenanceForecastComponent implements OnInit{
   rows: number = 20;
   rowsWorkOrder: number = 20;
   constructor(private router: Router, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
-    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService) {
+    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService:NgxUiLoaderService) {
   }
   nestedFilterCheck(search, data, key) {
     if (typeof data[key] === 'object') {
@@ -247,43 +248,8 @@ export class MaintenanceForecastComponent implements OnInit{
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
-    };   
-    this.items = [
-      {
-          label: 'Options',
-          items: [
-              {
-                  label: 'Update',
-                  icon: 'pi pi-refresh',
-                  // command: () => {
-                  //     this.update();
-                  // }
-              },
-              {
-                  label: 'Delete',
-                  icon: 'pi pi-times',
-                  // command: () => {
-                  //     this.delete();
-                  // }
-              }
-          ]
-      },
-      {
-          label: 'Navigate',
-          items: [
-              {
-                  label: 'Angular',
-                  icon: 'pi pi-external-link',
-                  url: 'http://angular.io'
-              },
-              {
-                  label: 'Router',
-                  icon: 'pi pi-upload',
-                  routerLink: '/fileupload'
-              }
-          ]
-      }
-  ];
+    };
+
     // if (localStorage.getItem('JC') == 'True')
     // {
     //   $('#tab3').addClass('active show'); 
@@ -298,7 +264,7 @@ export class MaintenanceForecastComponent implements OnInit{
     //   this.activeTab = 'tab1';
     // }
 
-     // localStorage.setItem('JC', 'False');
+    // localStorage.setItem('JC', 'False');
 
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     this.dueDate = moment(new Date()).add(30, 'd').format('YYYY-MM-DD');
@@ -407,7 +373,7 @@ export class MaintenanceForecastComponent implements OnInit{
       vesselIds: [''],
       componentPs: [''],
       responsibilityIds: [''],
-      dryDock:['']
+      dryDock: ['']
     });
 
     this.JobPlanForm = this.fb.group({
@@ -515,7 +481,7 @@ export class MaintenanceForecastComponent implements OnInit{
 
     //this.loadReasonMaster();
     //this.loadUsers();
-   // this.loadResponsibility();
+    // this.loadResponsibility();
 
     // this.loadJobPostpone(0);
     // this.loadJobType();
@@ -527,9 +493,7 @@ export class MaintenanceForecastComponent implements OnInit{
 
     // this.loadWorkOrder(0);
     this.loadCause();
-
-    this.loadPriority();    
-    
+    this.loadPriority();
     //this.loadDirectDataCalender();
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
@@ -540,32 +504,26 @@ export class MaintenanceForecastComponent implements OnInit{
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
       $('.nav-tabs a[href="#tab1"]').tab('show');
-      $('#tablink1').addClass('active');    
+      $('#tablink1').addClass('active');
       this.activeTab = 'tab1';
       this.loadDirectComponentJobLink(0);
     }
-    else
-    {
-   if (localStorage.getItem('JC') == 'True')
-    {
-      $('.nav-tabs a[href="#tab3"]').tab('show');
-      $('#tablink3').addClass('active');      
-      this.activeTab = 'tab3';
-      this.loadUserFleetData();
-    }
-    else
-    {
-      // $('#tab1').tab('show');
-     
-      $('.nav-tabs a[href="#tab1"]').tab('show');
-      $('#tablink1').addClass('active');    
-      this.activeTab = 'tab1';
-      this.loadUserFleetData();
-      
-    }
+    else {
+      if (localStorage.getItem('JC') == 'True') {
+        $('.nav-tabs a[href="#tab3"]').tab('show');
+        $('#tablink3').addClass('active');
+        this.activeTab = 'tab3';
+        this.loadUserFleetData();
+      }
+      else {
+        // $('#tab1').tab('show');
 
-     
-      
+        $('.nav-tabs a[href="#tab1"]').tab('show');
+        $('#tablink1').addClass('active');
+        this.activeTab = 'tab1';
+        this.loadUserFleetData();
+      }
+
     }
     localStorage.setItem('JC', 'False');
   }
@@ -651,396 +609,396 @@ export class MaintenanceForecastComponent implements OnInit{
     this.view = view;
   }
   //#endregion
- //#region  Search Direct Maintenance
+  //#region  Search Direct Maintenance
 
- OnSubmitDirectPlanSearch(form: any) {
-  this.isDirectSearch = true;
-  if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
-    this.sdpfm.dateType.setValue(0);
-  }
-  if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
-    this.sdpfm.dateType.setValue('OverDue');
-  }
-  else if (this.OverDue == true && this.InNext == true) {
-    this.sdpfm.dateType.setValue('OverMonth');
-    this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
-  }
-  else if (this.OverDue == true && this.ShowDate == true) {
-    this.sdpfm.dateType.setValue('OverDate');
-    this.sdpfm.dateTypeInput.setValue(0);
-  }
-  else if (this.OverDue == false) {
-    if (this.ShowDate == true) {
-      this.sdpfm.dateType.setValue('Date');
+  OnSubmitDirectPlanSearch(form: any) {
+    this.isDirectSearch = true;
+    if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
+      this.sdpfm.dateType.setValue(0);
+    }
+    if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
+      this.sdpfm.dateType.setValue('OverDue');
+    }
+    else if (this.OverDue == true && this.InNext == true) {
+      this.sdpfm.dateType.setValue('OverMonth');
+      this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
+    }
+    else if (this.OverDue == true && this.ShowDate == true) {
+      this.sdpfm.dateType.setValue('OverDate');
       this.sdpfm.dateTypeInput.setValue(0);
     }
-    else if (this.InNext == true) {
-      {
-        this.sdpfm.dateType.setValue('Month');
-        this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
+    else if (this.OverDue == false) {
+      if (this.ShowDate == true) {
+        this.sdpfm.dateType.setValue('Date');
+        this.sdpfm.dateTypeInput.setValue(0);
       }
+      else if (this.InNext == true) {
+        {
+          this.sdpfm.dateType.setValue('Month');
+          this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
+        }
+      }
+    }
+
+    this.sdpfm.pageNumber.setValue(this.currentPage);
+    this.sdpfm.pageSize.setValue(this.pageDirectSize);
+    this.sdpfm.vesselDirect.setValue(this.selectDirectVessel.join(','));
+    this.sdpfm.componentIds.setValue(this.selectDirectComponent.join(','));
+    this.sdpfm.responsibilityDirect.setValue(this.selectResponsibilityDirect.join(','));
+    this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
+    this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
+      .subscribe((response) => {
+        this.dataDirectJobSource = response.data;
+        this.directPageTotal = response.total;
+      })
+  }
+
+  ResetDirectSearch() {
+    this.MaintenanceDirectSearchForm.reset();
+    this.selectDirectVessel = [];
+    this.ShowDate = false;
+    this.ShowDropDown = false;
+    this.InNext = false;
+    this.Due = false;
+    this.OverDue = false;
+    $("#DueJobs").attr("checked", false);
+    $("#OverDues").attr("checked", false);
+    this.selectDirectVessel.length = 0;
+    this.selectDirectComponent.length = 0;
+    this.selectResponsibilityDirect = [];
+    this.selectResponsibilityDirect.length = 0;
+    this.selectGroupDirect = [];
+    this.selectGroupDirect.length = 0;
+    this.sdpfm.dateType.setValue(0);
+    this.sdpfm.dateTypeInput.setValue(0);
+    this.sdpfm.vesselIds.setValue([]);
+    this.sdpfm.responsibilityIds.setValue([]);
+    this.sdpfm.components.setValue([]);
+    this.sdpfm.jobTypeId.setValue('');
+    this.sdpfm.jobGroupId.setValue('');
+    this.sdpfm.jobStatus.setValue('');
+    this.sdpfm.frequencyType.setValue('');
+    this.sdpfm.priorityId.setValue('');
+    this.sdpfm.fromDate.setValue('');
+    this.sdpfm.toDate.setValue('');
+    this.sdpfm.filterType.setValue(9);
+    this.DirectComponentCritical = false;
+    this.DirectMaintenanceCritical = false;
+    this.sdpfm.componentCritical.setValue(false);
+    this.sdpfm.maintenanceCritical.setValue(false);
+    this.sdpfm.priorityId.setValue('');
+    this.DirectDueinMonth = null;
+    this.loadDirectComponentJobLink(0);
+  }
+  //#endregion
+  //#region  Side Nav 2
+  SideNavLoad() {
+    this.loadVessels();
+    this.loadResponsibility();
+    this.loadJobGroup();
+    this.loadComponents();
+    this.loadJobType();
+  }
+  tabSelect(tab) {
+    this.isDirectSearch = false;
+    this.activeTab = tab;
+    this.currentPage = 0;
+    if (tab == 'tab1') {
+      $('#tab1c').tab('show');
+      this.selectionDir = [];
+      this.selection = [];
+      this.selectionPostpone = [];
+
+      this.loadDirectComponentJobLink(0);
+      this.ResetDirectSearch();
+    }
+    else if (tab == 'tab2') {
+      $('#tab2c').tab('show');
+      this.selectionDir = [];
+      this.selection = [];
+      this.selectionPostpone = [];
+      this.loadReasonMaster();
+      this.loadUsers();
+      this.loadResponsibility();
+      // this.loadVessels();
+      // this.loadResponsibility();
+      // this.loadJobGroup();
+      // this.loadComponents();
+      // this.loadComponentJobLink(0);
+      this.ResetSearch();
+    }
+    else if (tab == 'tab3') {
+      $('#tab3c').tab('show');
+      this.selectionDir = [];
+      this.selection = [];
+      this.selectionPostpone = [];
+      this.getJobJSAData();
+      // this.loadVessels();
+      // this.loadResponsibility();
+      // this.loadJobGroup();
+      // this.loadComponents();
+      //this.loadWorkOrder(0);
+      this.ResetWorkorderSearch();
+    }
+    else {
+      this.selectionDir = [];
+      this.selection = [];
+      this.selectionPostpone = [];
+      this.fillattachmenttype();
+      // this.loadVessels();
+      // this.loadResponsibility();
+      // this.loadJobGroup();
+      // this.loadComponents();
+      //this.loadJobPostpone(0);
+      this.ResetPostponeSearch();
+
     }
   }
 
-  this.sdpfm.pageNumber.setValue(this.currentPage);
-  this.sdpfm.pageSize.setValue(this.pageDirectSize);
-  this.sdpfm.vesselDirect.setValue(this.selectDirectVessel.join(','));
-  this.sdpfm.componentIds.setValue(this.selectDirectComponent.join(','));
-  this.sdpfm.responsibilityDirect.setValue(this.selectResponsibilityDirect.join(','));
-  this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
-  this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
-    .subscribe((response) => {
-      this.dataDirectJobSource = response.data;
-      this.directPageTotal = response.total;
-    })
-}
+  RemoveDateInput() {
+    if ($('#OverDues').is(':checked')) {
+      this.OverDue = true;
+    }
+    else {
+      this.OverDue = false;
+    }
+    // if($('#InNext').is(':checked')){
+    //   $("#InNext").attr("checked", false);
+    //   this.InNext = false;
+    // }
+    // this.ShowDate = false;
+    // this.InNext = false;
 
-ResetDirectSearch() {
-  this.MaintenanceDirectSearchForm.reset();
-  this.selectDirectVessel = [];
-  this.ShowDate = false;
-  this.ShowDropDown = false;
-  this.InNext = false;
-  this.Due = false;
-  this.OverDue = false;
-  $("#DueJobs").attr("checked", false);
-  $("#OverDues").attr("checked", false);
-  this.selectDirectVessel.length = 0;
-  this.selectDirectComponent.length = 0;
-  this.selectResponsibilityDirect = [];
-  this.selectResponsibilityDirect.length = 0;
-  this.selectGroupDirect = [];
-  this.selectGroupDirect.length = 0;
-  this.sdpfm.dateType.setValue(0);
-  this.sdpfm.dateTypeInput.setValue(0);
-  this.sdpfm.vesselIds.setValue([]);
-  this.sdpfm.responsibilityIds.setValue([]);
-  this.sdpfm.components.setValue([]);
-  this.sdpfm.jobTypeId.setValue('');
-  this.sdpfm.jobGroupId.setValue('');
-  this.sdpfm.jobStatus.setValue('');
-  this.sdpfm.frequencyType.setValue('');
-  this.sdpfm.priorityId.setValue('');
-  this.sdpfm.fromDate.setValue('');
-  this.sdpfm.toDate.setValue('');
-  this.sdpfm.filterType.setValue(9);
-  this.DirectComponentCritical = false;
-  this.DirectMaintenanceCritical = false;
-  this.sdpfm.componentCritical.setValue(false);
-  this.sdpfm.maintenanceCritical.setValue(false);
-  this.sdpfm.priorityId.setValue('');
-  this.DirectDueinMonth = null;
-  this.loadDirectComponentJobLink(0);
-}
-//#endregion
-//#region  Side Nav 2
-SideNavLoad(){
-  this.loadVessels();
-  this.loadResponsibility();
-  this.loadJobGroup();
-  this.loadComponents();
-  this.loadJobType();
-}
-tabSelect(tab) {
-  this.isDirectSearch = false;
-  this.activeTab = tab;
-  this.currentPage = 0;
-  if (tab == 'tab1') {
-    $('#tab1c').tab('show');
-    this.selectionDir=[];
-    this.selection=[];
-    this.selectionPostpone=[];
-   
-    this.loadDirectComponentJobLink(0);
-    this.ResetDirectSearch();
   }
-  else if (tab == 'tab2') {
-    $('#tab2c').tab('show');
-    this.selectionDir=[];
-    this.selection=[];
-    this.selectionPostpone=[];
-this.loadReasonMaster();
-  this.loadUsers();
- this.loadResponsibility();
-    // this.loadVessels();
-    // this.loadResponsibility();
-    // this.loadJobGroup();
-    // this.loadComponents();
-    // this.loadComponentJobLink(0);
-    this.ResetSearch();
+  ShowDateInput() {
+    if ($('#DateRange').is(':checked')) {
+      this.ShowDate = true;
+      this.sdpfm.dateTypeInput.setValue(0);
+    }
+    else {
+      this.ShowDate = false;
+    }
+    this.InNext = false;
+    this.InNext = false;
+    // this.OverDue = false;
+    $("#InNext").attr("checked", false);
+    // $("#OverDues").attr("checked", false);
   }
-  else if (tab == 'tab3') {
-    $('#tab3c').tab('show');
-    this.selectionDir=[];
-    this.selection=[];
-    this.selectionPostpone=[];
-    this.getJobJSAData();
-    // this.loadVessels();
-    // this.loadResponsibility();
-    // this.loadJobGroup();
-    // this.loadComponents();
-    //this.loadWorkOrder(0);
-    this.ResetWorkorderSearch();
-  }
-  else {
-    this.selectionDir=[];
-    this.selection=[];
-    this.selectionPostpone=[];
-    this.fillattachmenttype();
-    // this.loadVessels();
-    // this.loadResponsibility();
-    // this.loadJobGroup();
-    // this.loadComponents();
-    //this.loadJobPostpone(0);
-    this.ResetPostponeSearch();
-    
-  }
-}
-
-RemoveDateInput() {
-  if ($('#OverDues').is(':checked')) {
-    this.OverDue = true;
-  }
-  else {
-    this.OverDue = false;
-  }
-  // if($('#InNext').is(':checked')){
-  //   $("#InNext").attr("checked", false);
-  //   this.InNext = false;
-  // }
-  // this.ShowDate = false;
-  // this.InNext = false;
-
-}
-ShowDateInput() {
-  if ($('#DateRange').is(':checked')) {
-    this.ShowDate = true;
-    this.sdpfm.dateTypeInput.setValue(0);
-  }
-  else {
+  ShowDropdown() {
+    if ($('#DueJobs').is(':checked')) {
+      this.Due = true;
+    }
+    else {
+      this.Due = false;
+    }
     this.ShowDate = false;
-  }
-  this.InNext = false;
-  this.InNext = false;
-  // this.OverDue = false;
-  $("#InNext").attr("checked", false);
-  // $("#OverDues").attr("checked", false);
-}
-ShowDropdown() {
-  if ($('#DueJobs').is(':checked')) {
-    this.Due = true;
-  }
-  else {
-    this.Due = false;
-  }
-  this.ShowDate = false;
-  this.InNext = false;
-}
-ShowInput() {
-  if ($('#InNext').is(':checked')) {
-    this.InNext = true;
-  }
-  else {
     this.InNext = false;
   }
-  this.ShowDate = false;
-  $("#DateRange").attr("checked", false);
-}
-
-ResetSearch() {
-  this.MaintenanceToPlanSearchForm.reset();
-  this.FilterToggle = '9';
-  this.selectVessel = [];
-  this.selectVessel.length = 0;
-  this.selectComponent = [];
-  this.ShowDate = false;
-  this.ShowDropDown = false;
-  this.InNext = false;
-  this.Due = false;
-  this.OverDue = false;
-  $("#DueJobs").attr("checked", false);
-  $("#OverDues").attr("checked", false);
-  this.ssfm.filterType.setValue(9);
-  this.ssfm.jobTypeId.setValue('');
-  this.ssfm.jobGroupId.setValue('');
-  this.ssfm.jobStatus.setValue('');
-  this.ssfm.dateTypeInput.setValue(0);
-  this.ssfm.dateType.setValue(0);
-  this.ssfm.frequencyType.setValue('');
-  this.ssfm.priorityId.setValue('');
-  this.ssfm.vesselIds.setValue([]);
-  this.ssfm.responsibilityIds.setValue([]);
-  this.ssfm.componentMTIds.setValue([]);
-  this.ssfm.fromDate.setValue('');
-  this.ssfm.toDate.setValue('');
-  this.ComponentCritical = false;
-  this.MaintenanceCritical = false;
-  this.ssfm.componentCritical.setValue(false);
-  this.ssfm.maintenanceCritical.setValue(false);
-  this.DueinMonth = null;
-  this.loadComponentJobLink(0);
-
-}
-
-
-loadRights() {
-  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.maintenanceForecast).subscribe((response) => {
-    if (response.status) {
-      this.rights = response.data;
-    } else {
-      this.rights = new RightsModel();
-      this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+  ShowInput() {
+    if ($('#InNext').is(':checked')) {
+      this.InNext = true;
     }
-    if (!this.rights.viewRight) {
-      alert('you have no view right')
-      this.router.navigate(['welcome']);
+    else {
+      this.InNext = false;
     }
-  }, (error) => {
-    console.log(error);
-  })
-}
+    this.ShowDate = false;
+    $("#DateRange").attr("checked", false);
+  }
 
-
-OnSubmitSearch(form: any) {
-  this.isDirectSearch = true;
-  let formValues = form.value;
-  if (this.ssfm.dateType.value == undefined || this.ssfm.dateType.value == false) {
-    this.ssfm.dateType.setValue(0);
-  }
-  if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
-    this.ssfm.dateType.setValue('OverDue');
-  }
-  else if (this.OverDue == true && this.InNext == true) {
-    this.ssfm.dateType.setValue('OverMonth');
-    this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
-  }
-  else if (this.OverDue == true && this.ShowDate == true) {
-    this.ssfm.dateType.setValue('OverDate');
+  ResetSearch() {
+    this.MaintenanceToPlanSearchForm.reset();
+    this.FilterToggle = '9';
+    this.selectVessel = [];
+    this.selectVessel.length = 0;
+    this.selectComponent = [];
+    this.ShowDate = false;
+    this.ShowDropDown = false;
+    this.InNext = false;
+    this.Due = false;
+    this.OverDue = false;
+    $("#DueJobs").attr("checked", false);
+    $("#OverDues").attr("checked", false);
+    this.ssfm.filterType.setValue(9);
+    this.ssfm.jobTypeId.setValue('');
+    this.ssfm.jobGroupId.setValue('');
+    this.ssfm.jobStatus.setValue('');
     this.ssfm.dateTypeInput.setValue(0);
+    this.ssfm.dateType.setValue(0);
+    this.ssfm.frequencyType.setValue('');
+    this.ssfm.priorityId.setValue('');
+    this.ssfm.vesselIds.setValue([]);
+    this.ssfm.responsibilityIds.setValue([]);
+    this.ssfm.componentMTIds.setValue([]);
+    this.ssfm.fromDate.setValue('');
+    this.ssfm.toDate.setValue('');
+    this.ComponentCritical = false;
+    this.MaintenanceCritical = false;
+    this.ssfm.componentCritical.setValue(false);
+    this.ssfm.maintenanceCritical.setValue(false);
+    this.DueinMonth = null;
+    this.loadComponentJobLink(0);
+
   }
-  else if (this.OverDue == false) {
-    if (this.ShowDate == true) {
-      this.ssfm.dateType.setValue('Date');
+
+
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.maintenanceForecast).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+
+
+  OnSubmitSearch(form: any) {
+    this.isDirectSearch = true;
+    let formValues = form.value;
+    if (this.ssfm.dateType.value == undefined || this.ssfm.dateType.value == false) {
+      this.ssfm.dateType.setValue(0);
+    }
+    if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
+      this.ssfm.dateType.setValue('OverDue');
+    }
+    else if (this.OverDue == true && this.InNext == true) {
+      this.ssfm.dateType.setValue('OverMonth');
+      this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
+    }
+    else if (this.OverDue == true && this.ShowDate == true) {
+      this.ssfm.dateType.setValue('OverDate');
       this.ssfm.dateTypeInput.setValue(0);
     }
-    else if (this.InNext == true) {
-      {
-        this.ssfm.dateType.setValue('Month');
-        this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
+    else if (this.OverDue == false) {
+      if (this.ShowDate == true) {
+        this.ssfm.dateType.setValue('Date');
+        this.ssfm.dateTypeInput.setValue(0);
+      }
+      else if (this.InNext == true) {
+        {
+          this.ssfm.dateType.setValue('Month');
+          this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
+        }
       }
     }
+    var selCom = this.selectComponent;
+    this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));
+    this.ssfm.componentMTIds.setValue(selCom.join(','));
+    this.ssfm.pageNumber.setValue(this.pageNumber);
+    this.ssfm.pageSize.setValue(this.rows);
+    this.ssfm.responsibilityPlan.setValue(this.selectResponsibilityPlan.join(','));
+    this.ssfm.groupPlan.setValue(this.selectGroupPlan.join(','));
+    const fmdata = new FormData();
+    fmdata.append('data', JSON.stringify(formValues));
+    // if(this.ssfm.filterType.value=="8"){
+    this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
+      .subscribe((response) => {
+        this.dataJobSource = response.data;
+        this.mToPlanPageTotal = response.total;
+      })
   }
- var selCom=this.selectComponent;
-  this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));   
-  this.ssfm.componentMTIds.setValue(selCom.join(','));
-  this.ssfm.pageNumber.setValue(this.pageNumber);
-  this.ssfm.pageSize.setValue(this.rows);
-  this.ssfm.responsibilityPlan.setValue(this.selectResponsibilityPlan.join(','));
-  this.ssfm.groupPlan.setValue(this.selectGroupPlan.join(','));
-  const fmdata = new FormData();
-  fmdata.append('data', JSON.stringify(formValues));
-  // if(this.ssfm.filterType.value=="8"){
-  this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
-    .subscribe((response) => {
-      this.dataJobSource = response.data;
-      this.mToPlanPageTotal = response.total;
-    })
-}
-//#endregion
+  //#endregion
 
- //#region  WorkorderSearch
- OnSubmitWorkOrderSearch(form: any) {
-  this.isDirectSearch = true;
-  if (this.swofm.dateType.value == undefined || this.swofm.dateType.value == false) {
-    this.swofm.dateType.setValue(0);
-  }
-  if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
-    this.swofm.dateType.setValue('OverDue');
-  }
-  else if (this.OverDue == true && this.InNext == true) {
-    this.swofm.dateType.setValue('OverMonth');
-    this.swofm.dateTypeInput.setValue(this.swofm.dateTypeInput.value);
-  }
-  else if (this.OverDue == true && this.ShowDate == true) {
-    this.swofm.dateType.setValue('OverDate');
-    this.swofm.dateTypeInput.setValue(0);
-  }
-  else if (this.OverDue == false) {
-    if (this.ShowDate == true) {
-      this.swofm.dateType.setValue('Date');
+  //#region  WorkorderSearch
+  OnSubmitWorkOrderSearch(form: any) {
+    this.isDirectSearch = true;
+    if (this.swofm.dateType.value == undefined || this.swofm.dateType.value == false) {
+      this.swofm.dateType.setValue(0);
+    }
+    if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
+      this.swofm.dateType.setValue('OverDue');
+    }
+    else if (this.OverDue == true && this.InNext == true) {
+      this.swofm.dateType.setValue('OverMonth');
+      this.swofm.dateTypeInput.setValue(this.swofm.dateTypeInput.value);
+    }
+    else if (this.OverDue == true && this.ShowDate == true) {
+      this.swofm.dateType.setValue('OverDate');
       this.swofm.dateTypeInput.setValue(0);
     }
-    else if (this.InNext == true) {
-      {
-        this.swofm.dateType.setValue('Month');
-        this.swofm.dateTypeInput.setValue(this.swofm.dateTypeInput.value);
+    else if (this.OverDue == false) {
+      if (this.ShowDate == true) {
+        this.swofm.dateType.setValue('Date');
+        this.swofm.dateTypeInput.setValue(0);
+      }
+      else if (this.InNext == true) {
+        {
+          this.swofm.dateType.setValue('Month');
+          this.swofm.dateTypeInput.setValue(this.swofm.dateTypeInput.value);
+        }
       }
     }
+    this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
+    this.swofm.woComponentIds.setValue(this.selectWorkOrderComponent.join(','));
+    this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
+    this.swofm.groupWorkOrder.setValue(this.selectGroupWorkOrder.join(','));
+
+    this.swofm.pageNumber.setValue(this.currentPage);
+    this.swofm.pageSize.setValue(this.pageWorkSize);
+
+    this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
+      .subscribe((response) => {
+        this.dataWorkOrder = response.data;
+        this.workOrderPageTotal = response.total;
+      })
   }
-  this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
-  this.swofm.woComponentIds.setValue(this.selectWorkOrderComponent.join(','));
-  this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
-  this.swofm.groupWorkOrder.setValue(this.selectGroupWorkOrder.join(','));
 
-  this.swofm.pageNumber.setValue(this.currentPage);
-  this.swofm.pageSize.setValue(this.pageWorkSize);
+  ResetWorkorderSearch() {
+    this.WorkOrderSearchForm.reset();
+    this.WorkOrderFilterToggle = '9';
+    this.ShowDate = false;
+    this.ShowDropDown = false;
+    this.InNext = false;
+    this.Due = false;
+    this.OverDue = false;
+    $("#DueJobs").attr("checked", false);
+    $("#OverDues").attr("checked", false);
+    this.swofm.filterType.setValue(9);
+    this.selectWorkOrderVessel = [];
+    this.selectWorkOrderVessel.length = 0;
+    this.selectWorkOrderComponent = [];
+    this.swofm.jobTypeId.setValue('');
+    this.swofm.dateTypeInput.setValue(0);
+    this.swofm.jobGroupId.setValue('');
+    // this.swofm.jobStatus.setValue('');
+    this.swofm.dateType.setValue(0);
+    this.swofm.frequencyType.setValue('');
+    this.swofm.fromDate.setValue('');
+    this.swofm.toDate.setValue('');
+    this.swofm.vesselIds.setValue([]);
+    this.swofm.responsibilityIds.setValue([]);
+    this.swofm.componentWs.setValue([]);
+    this.swofm.priorityId.setValue('');
+    this.WorkOrderComponentCritical = false;
+    this.WorkOrderMaintenanceCritical = false;
+    this.swofm.componentCritical.setValue(false);
+    this.swofm.maintenanceCritical.setValue(false);
+    this.DirectDueinMonth = null;
+    this.loadWorkOrder(0);
 
-  this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
-    .subscribe((response) => {
-      this.dataWorkOrder = response.data;
-      this.workOrderPageTotal = response.total;
-    })
-}
-
-ResetWorkorderSearch() {
-  this.WorkOrderSearchForm.reset();
-  this.WorkOrderFilterToggle = '9';
-  this.ShowDate = false;
-  this.ShowDropDown = false;
-  this.InNext = false;
-  this.Due = false;
-  this.OverDue = false;
-  $("#DueJobs").attr("checked", false);
-  $("#OverDues").attr("checked", false);
-  this.swofm.filterType.setValue(9);
-  this.selectWorkOrderVessel = [];
-  this.selectWorkOrderVessel.length = 0;
-  this.selectWorkOrderComponent = [];
-  this.swofm.jobTypeId.setValue('');
-  this.swofm.dateTypeInput.setValue(0);
-  this.swofm.jobGroupId.setValue('');
-  // this.swofm.jobStatus.setValue('');
-  this.swofm.dateType.setValue(0);
-  this.swofm.frequencyType.setValue('');
-  this.swofm.fromDate.setValue('');
-  this.swofm.toDate.setValue('');
-  this.swofm.vesselIds.setValue([]);
-  this.swofm.responsibilityIds.setValue([]);
-  this.swofm.componentWs.setValue([]);
-  this.swofm.priorityId.setValue('');
-  this.WorkOrderComponentCritical = false;
-  this.WorkOrderMaintenanceCritical = false;
-  this.swofm.componentCritical.setValue(false);
-  this.swofm.maintenanceCritical.setValue(false);
-  this.DirectDueinMonth = null;
-  this.loadWorkOrder(0);
-
-}
+  }
 
 
-//#endregion
+  //#endregion
 
   //#region  Postpone Search
-  
+
   OnSubmitPostponeSearch(form: any) {
     this.isDirectSearch = true;
-    if(this.DryDockToggle==true){
+    if (this.DryDockToggle == true) {
       this.spofm.dryDock.setValue('Dry Dock');
-// alert('Un Checked')
+      // alert('Un Checked')
     }
-    if(this.DryDockToggle==false){
+    if (this.DryDockToggle == false) {
       this.spofm.dryDock.setValue('');
-// alert('Un Checked')
+      // alert('Un Checked')
     }
     if (this.spofm.dateType.value == undefined || this.spofm.dateType.value == false) {
       this.spofm.dateType.setValue(0);
@@ -1367,7 +1325,7 @@ ResetWorkorderSearch() {
     this.jpfm.shipComponentJobLinkId.setValue(0);
     this.jpfm.shipMaintenanceId.setValue(0);
     $("#openModalPostpone").modal('hide');
-    this.selection=[];
+    this.selection = [];
   }
 
   closeModalDirect() {
@@ -1417,11 +1375,11 @@ ResetWorkorderSearch() {
     this.jpfm.shipComponentJobLinkId.setValue(0);
     this.jpfm.shipMaintenanceId.setValue(0);
     $("#openModalPlan").modal('hide');
-    this.selection=[];
+    this.selection = [];
   }
 
   openModal(id) {
-    $("#openModal").modal('show');  
+    $("#openModal").modal('show');
     this.jobForCastId = id;
     this.loadComponentJobLinkById(id);
   }
@@ -1447,9 +1405,9 @@ ResetWorkorderSearch() {
 
           // if (response.data.operationalProcedure != null && response.data.operationalProcedure != '') {
           //   var OpProcedure = response.data.operationalProcedure.split(',');
-            // this.OperationalProcedureData = this.ProcedureData.filter(x => OpProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
+          // this.OperationalProcedureData = this.ProcedureData.filter(x => OpProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
 
-            this.OperationalProcedureData = response.data?.operationalProcedure.replace(/\//g, ' ').split('*');
+          this.OperationalProcedureData = response.data?.operationalProcedure.replace(/\//g, ' ').split('*');
 
           // }
 
@@ -1462,7 +1420,7 @@ ResetWorkorderSearch() {
           //   var ProReference = response.data.procedureReference.split(',');
           //   this.DocumentReferenceData = this.ReferenceData.filter(x => ProReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
           this.DocumentReferenceData = response.data?.scheduleReference.replace(/\//g, ' ').split('*');
-          
+
 
           // }
 
@@ -1541,384 +1499,384 @@ ResetWorkorderSearch() {
       this.loadJobPostpone(0);
     }
   }
- //  maintenance.isCritical
- loadDirectComponentJobLink(status: number) {
-  this.isDirectSearch = false;
-  this.nowDate = new Date();
-  this.date = new Date();
-  this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-  // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
-  // this.sfm.pageNumber.setValue(this.currentPage);
-  // this.sfm.pageSize.setValue(this.pageDirectSize);
-  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-  this.sfm.excel.setValue('False');
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rowsDirect);    
+  //  maintenance.isCritical
+  loadDirectComponentJobLink(status: number) {
+    this.isDirectSearch = false;
+    this.nowDate = new Date();
+    this.date = new Date();
+    this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+    // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
+    // this.sfm.pageNumber.setValue(this.currentPage);
+    // this.sfm.pageSize.setValue(this.pageDirectSize);
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('False');
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rowsDirect);
 
-  this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
-    .subscribe((response) => {  
-      if (response.status==true) {
-        this.flagDirect = status;
-        this.dataDirectJobSource = response.data;
-        this.directPageTotal = response.total;
+    this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.status == true) {
+          this.flagDirect = status;
+          this.dataDirectJobSource = response.data;
+          this.directPageTotal = response.total;
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+
+  LoadDueCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
+    if (isSameMonth(date, this.viewDate)) {
+      if (this.targetLoc == 'Vessel') {
+        this.sfm.vesselId.setValue(environment.vesselId);
       }
-    },
-      (error) => {
-        console.log(error);
-      })
-}
+      else {
+        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      }
+      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.sfm.excel.setValue('False');
+      this.sfm.pageNumber.setValue(this.currentPage);
+      this.sfm.pageSize.setValue(this.pageDirectSize);
+      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfm.selectDueDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.shipmasterService.GetmaintenanceDirectCalender(this.searchForm.value)
+        .subscribe((response) => {
+          this.dataDirectJobSourceCalender = response.data;
+        });
+    }
+  }
+  LoadMtoPCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
+    if (isSameMonth(date, this.viewDate)) {
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
 
+      if (this.targetLoc == 'Vessel') {
+        this.sfm.vesselId.setValue(environment.vesselId);
+      }
+      else {
+        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      }
+      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.sfm.excel.setValue('False');
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.selectDueDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
+        .subscribe((response) => {
+          this.dataMtoPCalender = response.data;
+        });
+    }
+  }
 
-LoadDueCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
-  if (isSameMonth(date, this.viewDate)) {
+  LoadWorkOrderCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
+    if (isSameMonth(date, this.viewDate)) {
+      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.sfm.excel.setValue('False');
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.selectDueDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.shipmasterService.GetWorkOrderListCalender(this.searchForm.value)
+        .subscribe((response) => {
+          this.dataWOrderCalender = response.data;
+        });
+    }
+  }
+
+  loadMtoPlanDataCalender() {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+
     if (this.targetLoc == 'Vessel') {
       this.sfm.vesselId.setValue(environment.vesselId);
     }
     else {
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     }
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('False');
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
+      .subscribe((response) => {
+        this.events = [];
+        if (response.data) {
+          response.data.forEach(element => {
+            this.events.push(
+              {
+                start: startOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
+                title: 'Due Job',
+                color: colors.yellow,
+                id: element.jobForcastId,
+                end: endOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
+              }
+            );
+            this.JobForecastId = response.data.jobForcastId;
+          });
+        }
+        this.refresh.next();
+      })
+  }
+
+  loadWorkOrderCalender() {
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.shipmasterService.GetWorkOrderList(this.searchForm.value)
+      .subscribe((response) => {
+        this.events = [];
+        if (response.data) {
+          response.data.forEach(element => {
+            this.events.push(
+              {
+                start: startOfDay(new Date(element.targetDate)),
+                title: 'Target Date',
+                color: colors.yellow,
+                id: element.jobForcastId,
+                end: endOfDay(new Date(element.targetDate)),
+              }
+            );
+            this.JobForecastId = response.data.jobForcastId;
+          });
+        }
+        this.refresh.next();
+      })
+  }
+
+  loadDirectDataCalender() {
+    this.events = [];
+    this.nowDate = new Date();
+    this.date = new Date();
+    this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.currentPage);
     this.sfm.pageSize.setValue(this.pageDirectSize);
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.selectDueDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.shipmasterService.GetmaintenanceDirectCalender(this.searchForm.value)
+    this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
-        this.dataDirectJobSourceCalender = response.data;
-      });
+        this.events = [];
+        if (response.data) {
+          response.data.forEach(element => {
+            this.events.push(
+              {
+                start: startOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
+                title: 'Due Job',
+                color: colors.yellow,
+                id: element.jobForcastId,
+                end: endOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency)))
+              }
+            );
+            // this.JobForecastId = response.data.jobForcastId;        
+          });
+        }
+        this.refresh.next();
+      })
   }
-}
-LoadMtoPCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
-  if (isSameMonth(date, this.viewDate)) {
+
+
+  applyFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadDirectComponentJobLink(this.flagDirect);
+  }
+  applyFilterMtoPlan() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadComponentJobLink(0);
+  }
+  applyFilterWorkOrder() {
+    this.page = 1; this.pageNumber = 0;
+    this.KeyWord = this.sfm.keyword.value;
+    this.loadWorkOrder(0);
+  }
+  applyFilterPostpone() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadJobPostpone(0);
+  }
+
+  onSubmit(form: any) {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
 
-    if (this.targetLoc == 'Vessel') {
-      this.sfm.vesselId.setValue(environment.vesselId);
+    this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
+      .subscribe((response) => {
+        this.flagMtoPlan = status;
+        this.dataJobSource = response.data;
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  JobPlanSubmit() {
+    var flag;
+    let jobPlanJson: any[] = [];
+    $("#tblJobPlan tr").each(function () {
+      var shipComponentJobLinkId = $(this).find("label:first").attr('id');
+      var jobForcastId = $(this).find("b:first").html();
+      var maintenanceId = $(this).find("span:first").html();
+
+
+      if (shipComponentJobLinkId > 0) {
+        var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
+
+        if ($('#responsibilities' + shipComponentJobLinkId).val() == null || $('#responsibilities' + shipComponentJobLinkId).val() == undefined || $('#responsibilities' + shipComponentJobLinkId).val() == '') {
+          flag = 'Responsibility';
+          return;
+        }
+        else if ($('#nextScheduleDate' + shipComponentJobLinkId).val() == null || $('#nextScheduleDate' + shipComponentJobLinkId).val() == undefined || $('#nextScheduleDate' + shipComponentJobLinkId).val() == '') {
+          flag = 'Date';
+          return;
+        }
+        else if (lastDoneDate > ($('#nextScheduleDate' + shipComponentJobLinkId).val())) {
+          flag = 'WrongDate';
+          return;
+        }
+
+        else {
+          jobPlanJson.push({
+            shipMaintenanceId: maintenanceId,
+            jobForecastId: jobForcastId,
+            shipComponentJobLinkId: shipComponentJobLinkId,
+            responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
+            targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
+            completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
+            maintenancePlanningId: 0,
+            workOrderStatus: 'Planned'
+          })
+        }
+      }
+    })
+
+    if (flag == 'Responsibility') {
+      this.swal.error('Work order responsibility is missing. Please select responsibility.');
+      flag = '';
+    }
+    else if (flag == 'Date') {
+      this.swal.error('Target Date is missing. Please select date.');
+      flag = '';
+    }
+    else if (flag == 'WrongDate') {
+      this.swal.error('Target Date cannot be less than last done date. Please check dates.');
+      flag = '';
     }
     else {
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    }
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.sfm.excel.setValue('False');
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
-    this.sfm.selectDueDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
-      .subscribe((response) => {
-        this.dataMtoPCalender = response.data;
-      });
-  }
-}
 
-LoadWorkOrderCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
-  if (isSameMonth(date, this.viewDate)) {
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.sfm.excel.setValue('False');
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
-    this.sfm.selectDueDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.shipmasterService.GetWorkOrderListCalender(this.searchForm.value)
-      .subscribe((response) => {
-        this.dataWOrderCalender = response.data;
-      });
-  }
-}
-
-loadMtoPlanDataCalender() {
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rows);
-
-  if (this.targetLoc == 'Vessel') {
-    this.sfm.vesselId.setValue(environment.vesselId);
-  }
-  else {
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  }
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-  this.sfm.excel.setValue('False');
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rows);
-  this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
-    .subscribe((response) => {
-      this.events = [];
-      if (response.data) {
-        response.data.forEach(element => {
-          this.events.push(
-            {
-              start: startOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
-              title: 'Due Job',
-              color: colors.yellow,
-              id: element.jobForcastId,
-              end: endOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
-            }
-          );
-          this.JobForecastId = response.data.jobForcastId;
-        });
-      }
-      this.refresh.next();
-    })
-}
-
-loadWorkOrderCalender() {
-  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rows);
-  this.shipmasterService.GetWorkOrderList(this.searchForm.value)
-    .subscribe((response) => {
-      this.events = [];
-      if (response.data) {
-        response.data.forEach(element => {
-          this.events.push(
-            {
-              start: startOfDay(new Date(element.targetDate)),
-              title: 'Target Date',
-              color: colors.yellow,
-              id: element.jobForcastId,
-              end: endOfDay(new Date(element.targetDate)),
-            }
-          );
-          this.JobForecastId = response.data.jobForcastId;
-        });
-      }
-      this.refresh.next();
-    })
-}
-
-loadDirectDataCalender() {
-  this.events = [];
-  this.nowDate = new Date();
-  this.date = new Date();
-  this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-  this.sfm.excel.setValue('False');
-  this.sfm.pageNumber.setValue(this.currentPage);
-  this.sfm.pageSize.setValue(this.pageDirectSize);
-  this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
-    .subscribe((response) => {
-      this.events = [];
-      if (response.data) {
-        response.data.forEach(element => {
-          this.events.push(
-            {
-              start: startOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
-              title: 'Due Job',
-              color: colors.yellow,
-              id: element.jobForcastId,
-              end: endOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency)))
-            }
-          );
-          // this.JobForecastId = response.data.jobForcastId;        
-        });
-      }
-      this.refresh.next();
-    })
-}
-
-
-applyFilter() {
-  this.page = 1; this.pageNumber = 0;
-  this.loadDirectComponentJobLink(this.flagDirect);
-}
-applyFilterMtoPlan() {
-  this.page = 1; this.pageNumber = 0;
-  this.loadComponentJobLink(0);
-}
-applyFilterWorkOrder() {
-  this.page = 1; this.pageNumber = 0;
-  this.KeyWord = this.sfm.keyword.value;
-  this.loadWorkOrder(0);
-}
-applyFilterPostpone() {
-  this.page = 1; this.pageNumber = 0;
-  this.loadJobPostpone(0);
-}
-
-onSubmit(form: any) {
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rows);
-
-  this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
-    .subscribe((response) => {
-      this.flagMtoPlan = status;
-      this.dataJobSource = response.data;
-    },
-      (error) => {
-        console.log(error);
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(jobPlanJson));
+      this.shipmasterService.JobPlanSubmit(formData).subscribe(data => {
+        if (data.message) {
+          this.swal.success('Job Planned Successfully.')
+          this.selection = [];
+          this.closeModalPlan();
+          this.loadComponentJobLink(0);
+          this.loadWorkOrder(0);
+        }
       })
-}
+    }
+  }
 
-JobPlanSubmit() {
-  var flag;
-  let jobPlanJson: any[] = [];
-  $("#tblJobPlan tr").each(function () {
-    var shipComponentJobLinkId = $(this).find("label:first").attr('id');
-    var jobForcastId = $(this).find("b:first").html();
-    var maintenanceId = $(this).find("span:first").html();
+  JobPlanDirect() {
+    var flag;
+    let jobPlanJson: any[] = [];
+    $("#tblDirectJobPlan tr").each(function () {
+      var shipComponentJobLinkId = $(this).find("label:first").attr('id');
+      var maintenanceId = $(this).find("span:first").html();
+      var jobForcastId = $(this).find("b:first").html();
+      if (shipComponentJobLinkId > 0) {
 
+        if ($('#overDueRemarks' + shipComponentJobLinkId).val() != null && $('#overDueRemarks' + shipComponentJobLinkId).val() != undefined && $('#overDueRemarks' + shipComponentJobLinkId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
+        }
 
-    if (shipComponentJobLinkId > 0) {
-      var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
+        if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() == '') {
+          flag = 'Counter Missing';
+          return;
+        }
 
-      if ($('#responsibilities' + shipComponentJobLinkId).val() == null || $('#responsibilities' + shipComponentJobLinkId).val() == undefined || $('#responsibilities' + shipComponentJobLinkId).val() == '') {
-        flag = 'Responsibility';
-        return;
+        if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
+          flag = 'Date Missing';
+          return;
+        }
+        else {
+          jobPlanJson.push({
+            shipMaintenanceId: maintenanceId,
+            shipComponentJobLinkId: shipComponentJobLinkId,
+            jobForecastId: jobForcastId,
+            //  responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
+            // targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
+            completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
+            CurrentCounterValue: $('#currentCounterReading' + shipComponentJobLinkId).val(),
+            maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
+            // timeTaken:$('#timeTaken' + shipComponentJobLinkId).val(),
+            completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
+            overDueRemarks: $('#overDueRemarks' + shipComponentJobLinkId).val(),
+            maintenancePlanningId: 0,
+            workOrderStatus: 'Completed'
+          })
+        }
       }
-      else if ($('#nextScheduleDate' + shipComponentJobLinkId).val() == null || $('#nextScheduleDate' + shipComponentJobLinkId).val() == undefined || $('#nextScheduleDate' + shipComponentJobLinkId).val() == '') {
-        flag = 'Date';
-        return;
-      }
-      else if (lastDoneDate > ($('#nextScheduleDate' + shipComponentJobLinkId).val())) {
-        flag = 'WrongDate';
-        return;
-      }
+    })
+    if (flag == 'Date Missing') {
+      this.swal.error('Completion date is missing. Please select completion date.');
+      flag = '';
+    }
+    else if (flag == 'Remarks Missing') {
+      this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
+      flag = '';
+    }
+    else if (flag == 'Counter Missing') {
+      this.swal.error('For counter based maintenances, counter reading is required. Please enter current counter reading.');
+      flag = '';
+    }
+    else {
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(jobPlanJson));
+      this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
+        if (data.message) {
+          this.swal.success('Direct Job Completed Successfully.')
+          this.selectionDir = [];
+          this.closeModalDirect();
+          this.loadDirectComponentJobLink(0);
+          // this.loadComponentJobLink(0);
+          this.loadWorkOrder(0);
+        }
+      })
+    }
+  }
 
-      else {
-        jobPlanJson.push({
-          shipMaintenanceId: maintenanceId,
-          jobForecastId: jobForcastId,
-          shipComponentJobLinkId: shipComponentJobLinkId,
-          responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
-          targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
-          completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
-          maintenancePlanningId: 0,
-          workOrderStatus: 'Planned'
+  loadReference() {
+    this.unitmasterService.getMaintenanceReferences(0)
+      .subscribe(response => {
+        if (response.status) {
+          this.ReferenceData = response.data;
+        } else {
+          this.ReferenceData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
         })
-      }
-    }
-  })
-
-  if (flag == 'Responsibility') {
-    this.swal.error('Work order responsibility is missing. Please select responsibility.');
-    flag = '';
   }
-  else if (flag == 'Date') {
-    this.swal.error('Target Date is missing. Please select date.');
-    flag = '';
-  }
-  else if (flag == 'WrongDate') {
-    this.swal.error('Target Date cannot be less than last done date. Please check dates.');
-    flag = '';
-  }
-  else {
 
-    const formData = new FormData();
-    formData.append('data', JSON.stringify(jobPlanJson));
-    this.shipmasterService.JobPlanSubmit(formData).subscribe(data => {
-      if (data.message) {
-        this.swal.success('Job Planned Successfully.')
-        this.selection=[];
-        this.closeModalPlan();
-        this.loadComponentJobLink(0);
-        this.loadWorkOrder(0);
-      }
-    })
-  }
-}
 
-JobPlanDirect() {
-  var flag;
-  let jobPlanJson: any[] = [];
-  $("#tblDirectJobPlan tr").each(function () {
-    var shipComponentJobLinkId = $(this).find("label:first").attr('id');
-    var maintenanceId = $(this).find("span:first").html();
-    var jobForcastId = $(this).find("b:first").html();
-    if (shipComponentJobLinkId > 0) {
-
-      if ($('#overDueRemarks' + shipComponentJobLinkId).val() != null && $('#overDueRemarks' + shipComponentJobLinkId).val() != undefined && $('#overDueRemarks' + shipComponentJobLinkId).val() == '') {
-        flag = 'Remarks Missing';
-        return;
-      }
-
-      if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() == '') {
-        flag = 'Counter Missing';
-        return;
-      }
-
-      if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
-        flag = 'Date Missing';
-        return;
-      }
-      else {
-        jobPlanJson.push({
-          shipMaintenanceId: maintenanceId,
-          shipComponentJobLinkId: shipComponentJobLinkId,
-          jobForecastId: jobForcastId,
-          //  responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
-          // targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
-          completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
-          CurrentCounterValue: $('#currentCounterReading' + shipComponentJobLinkId).val(),
-          maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
-          // timeTaken:$('#timeTaken' + shipComponentJobLinkId).val(),
-          completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
-          overDueRemarks: $('#overDueRemarks' + shipComponentJobLinkId).val(),
-          maintenancePlanningId: 0,
-          workOrderStatus: 'Completed'
+  loadProcedure() {
+    this.unitmasterService.getMaintenanceProcedures(0)
+      .subscribe(response => {
+        if (response.status) {
+          this.ProcedureData = response.data;
+        } else {
+          this.ProcedureData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
         })
-      }
-    }
-  })
-  if (flag == 'Date Missing') {
-    this.swal.error('Completion date is missing. Please select completion date.');
-    flag = '';
   }
-  else if (flag == 'Remarks Missing') {
-    this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
-    flag = '';
-  }
-  else if (flag == 'Counter Missing') {
-    this.swal.error('For counter based maintenances, counter reading is required. Please enter current counter reading.');
-    flag = '';
-  }
-  else {
-    const formData = new FormData();
-    formData.append('data', JSON.stringify(jobPlanJson));
-    this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
-      if (data.message) {
-        this.swal.success('Direct Job Completed Successfully.')
-        this.selectionDir=[];
-        this.closeModalDirect();
-        this.loadDirectComponentJobLink(0);
-        // this.loadComponentJobLink(0);
-        this.loadWorkOrder(0);
-      }
-    })
-  }
-}
-
-loadReference() {
-  this.unitmasterService.getMaintenanceReferences(0)
-    .subscribe(response => {
-      if (response.status) {
-        this.ReferenceData = response.data;
-      } else {
-        this.ReferenceData = [];
-      }
-    },
-      (error) => {
-        console.log(error);
-      })
-}
-
-
-loadProcedure() {
-  this.unitmasterService.getMaintenanceProcedures(0)
-    .subscribe(response => {
-      if (response.status) {
-        this.ProcedureData = response.data;
-      } else {
-        this.ProcedureData = [];
-      }
-    },
-      (error) => {
-        console.log(error);
-      })
-}
   //#region  Work Order
 
   loadWorkOrder(status: number) {
@@ -2033,512 +1991,512 @@ loadProcedure() {
   }
 
 
-    //#region  Multi select Responsibily
+  //#region  Multi select Responsibily
 
-    onResponsibilyDirectSelect(event: any) {
-      let isSelect = event.userPositionId;
-      if (isSelect) {
-        this.selectResponsibilityDirect.push(event.userPositionId);
-      }
+  onResponsibilyDirectSelect(event: any) {
+    let isSelect = event.userPositionId;
+    if (isSelect) {
+      this.selectResponsibilityDirect.push(event.userPositionId);
     }
-  
-    onResponsibilyDirectSelectAll(event: any) {
-      if (event)
-        this.selectResponsibilityDirect = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onResponsibilyDirectSelectAll(event: any) {
+    if (event)
+      this.selectResponsibilityDirect = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+  onResponsibilyDirectDeSelect(event: any) {
+    let rindex = this.selectResponsibilityDirect.findIndex(userPositionId => userPositionId == event.userPositionId);
+    if (rindex != -1) {
+      this.selectResponsibilityDirect.splice(rindex, 1)
     }
-    onResponsibilyDirectDeSelect(event: any) {
-      let rindex = this.selectResponsibilityDirect.findIndex(userPositionId => userPositionId == event.userPositionId);
-      if (rindex != -1) {
-        this.selectResponsibilityDirect.splice(rindex, 1)
-      }
+  }
+
+  onResponsibilyDirectDeSelectAll(event: any) {
+    this.selectResponsibilityDirect.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+
+  onResponsibilyPlanSelect(event: any) {
+    let isSelect = event.userPositionId;
+    if (isSelect) {
+      this.selectResponsibilityPlan.push(event.userPositionId);
     }
-  
-    onResponsibilyDirectDeSelectAll(event: any) {
-      this.selectResponsibilityDirect.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onResponsibilyPlanSelectAll(event: any) {
+    if (event)
+      this.selectResponsibilityPlan = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onResponsibilyPlanDeSelect(event: any) {
+    let rindex = this.selectResponsibilityPlan.findIndex(userPositionId => userPositionId == event.userPositionId);
+    if (rindex != -1) {
+      this.selectResponsibilityPlan.splice(rindex, 1)
     }
-  
-  
-    onResponsibilyPlanSelect(event: any) {
-      let isSelect = event.userPositionId;
-      if (isSelect) {
-        this.selectResponsibilityPlan.push(event.userPositionId);
-      }
+  }
+
+  onResponsibilyPlanDeSelectAll(event: any) {
+    this.selectResponsibilityPlan.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onResponsibilyWorkOrderSelect(event: any) {
+    let isSelect = event.userPositionId;
+    if (isSelect) {
+      this.selectResponsibilityWorkOrder.push(event.userPositionId);
     }
-  
-    onResponsibilyPlanSelectAll(event: any) {
-      if (event)
-        this.selectResponsibilityPlan = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onResponsibilyWorkSelectAll(event: any) {
+    if (event)
+      this.selectResponsibilityWorkOrder = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onResponsibilyWorkDeSelect(event: any) {
+    let rindex = this.selectResponsibilityWorkOrder.findIndex(userPositionId => userPositionId == event.userPositionId);
+    if (rindex != -1) {
+      this.selectResponsibilityWorkOrder.splice(rindex, 1)
     }
-  
-    onResponsibilyPlanDeSelect(event: any) {
-      let rindex = this.selectResponsibilityPlan.findIndex(userPositionId => userPositionId == event.userPositionId);
-      if (rindex != -1) {
-        this.selectResponsibilityPlan.splice(rindex, 1)
-      }
+  }
+
+  onResponsibilyWorkDeSelectAll(event: any) {
+    this.selectResponsibilityWorkOrder.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onResponsibilyPostponeSelect(event: any) {
+    let isSelect = event.userPositionId;
+    if (isSelect) {
+      this.selectResponsibilityPostpone.push(event.userPositionId);
     }
-  
-    onResponsibilyPlanDeSelectAll(event: any) {
-      this.selectResponsibilityPlan.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onResponsibilyPostponeSelectAll(event: any) {
+    if (event)
+      this.selectResponsibilityPostpone = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onResponsibilyPostponeDeSelect(event: any) {
+    let rindex = this.selectResponsibilityPostpone.findIndex(userPositionId => userPositionId == event.userPositionId);
+    if (rindex != -1) {
+      this.selectResponsibilityPostpone.splice(rindex, 1)
     }
-  
-    onResponsibilyWorkOrderSelect(event: any) {
-      let isSelect = event.userPositionId;
-      if (isSelect) {
-        this.selectResponsibilityWorkOrder.push(event.userPositionId);
-      }
+  }
+  onResponsibilyPostponeDeSelectAll(event: any) {
+    this.selectResponsibilityPostpone.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  //#endregion
+
+  //#region  Multiselect Group
+
+  onGroupDirestSelect(event: any) {
+    let isSelect = event.jobGroupId;
+    if (isSelect) {
+      this.selectGroupDirect.push(event.jobGroupId);
     }
-  
-    onResponsibilyWorkSelectAll(event: any) {
-      if (event)
-        this.selectResponsibilityWorkOrder = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onGroupDirectSelectAll(event: any) {
+    if (event)
+      this.selectGroupDirect = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
+  }
+
+  onGroupDirectDeSelect(event: any) {
+    let rindex = this.selectGroupDirect.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
+    if (rindex != -1) {
+      this.selectGroupDirect.splice(rindex, 1)
     }
-  
-    onResponsibilyWorkDeSelect(event: any) {
-      let rindex = this.selectResponsibilityWorkOrder.findIndex(userPositionId => userPositionId == event.userPositionId);
-      if (rindex != -1) {
-        this.selectResponsibilityWorkOrder.splice(rindex, 1)
-      }
+  }
+
+  onGroupDirectDeSelectAll(event: any) {
+    this.selectGroupDirect.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onGroupPlanSelect(event: any) {
+    let isSelect = event.jobGroupId;
+    if (isSelect) {
+      this.selectGroupPlan.push(event.jobGroupId);
     }
-  
-    onResponsibilyWorkDeSelectAll(event: any) {
-      this.selectResponsibilityWorkOrder.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onGroupPlanSelectAll(event: any) {
+    if (event)
+      this.selectGroupPlan = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
+  }
+  onGroupPlanDeSelect(event: any) {
+    let rindex = this.selectGroupPlan.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
+    if (rindex != -1) {
+      this.selectGroupPlan.splice(rindex, 1)
     }
-  
-    onResponsibilyPostponeSelect(event: any) {
-      let isSelect = event.userPositionId;
-      if (isSelect) {
-        this.selectResponsibilityPostpone.push(event.userPositionId);
-      }
+  }
+  onGroupPlanDeSelectAll(event: any) {
+    this.selectGroupPlan.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onGroupWorkOrderSelect(event: any) {
+    let isSelect = event.jobGroupId;
+    if (isSelect) {
+      this.selectGroupWorkOrder.push(event.jobGroupId);
     }
-  
-    onResponsibilyPostponeSelectAll(event: any) {
-      if (event)
-        this.selectResponsibilityPostpone = event.map((x: { userPositionId: any; }) => x.userPositionId);
+  }
+
+  onGroupWorkOrderSelectAll(event: any) {
+    if (event)
+      this.selectGroupWorkOrder = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
+  }
+
+  onGroupWorkOrderDeSelect(event: any) {
+    let rindex = this.selectGroupWorkOrder.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
+    if (rindex != -1) {
+      this.selectGroupWorkOrder.splice(rindex, 1)
     }
-  
-    onResponsibilyPostponeDeSelect(event: any) {
-      let rindex = this.selectResponsibilityPostpone.findIndex(userPositionId => userPositionId == event.userPositionId);
-      if (rindex != -1) {
-        this.selectResponsibilityPostpone.splice(rindex, 1)
-      }
+  }
+
+  onGroupWorkOrderDeSelectAll(event: any) {
+    this.selectGroupWorkOrder.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+  onGroupPostponeSelect(event: any) {
+    let isSelect = event.jobGroupId;
+    if (isSelect) {
+      this.selectGroupPostpone.push(event.jobGroupId);
     }
-    onResponsibilyPostponeDeSelectAll(event: any) {
-      this.selectResponsibilityPostpone.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  onGroupPostponeSelectAll(event: any) {
+    if (event)
+      this.selectGroupPostpone = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
+  }
+
+  onGroupPostponeDeSelect(event: any) {
+    let rindex = this.selectGroupPostpone.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
+    if (rindex != -1) {
+      this.selectGroupPostpone.splice(rindex, 1)
     }
-    //#endregion
-  
-    //#region  Multiselect Group
-  
-    onGroupDirestSelect(event: any) {
-      let isSelect = event.jobGroupId;
-      if (isSelect) {
-        this.selectGroupDirect.push(event.jobGroupId);
-      }
+  }
+
+  onGroupPostponeDeSelectAll(event: any) {
+    this.selectGroupPostpone.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  //#endregion
+
+  //#region  MultiSelect Vessel
+
+
+  onvesselSelect(event: any) {
+    let isSelect = event.vesselId;
+    if (isSelect) {
+
+      this.selectVessel.push(event.vesselId);
     }
-  
-    onGroupDirectSelectAll(event: any) {
-      if (event)
-        this.selectGroupDirect = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
+  }
+
+  onvesselDirestSelect(event: any) {
+    let isSelect = event.vesselId;
+    if (isSelect) {
+      this.selectDirectVessel.push(event.vesselId);
     }
-  
-    onGroupDirectDeSelect(event: any) {
-      let rindex = this.selectGroupDirect.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
-      if (rindex != -1) {
-        this.selectGroupDirect.splice(rindex, 1)
-      }
+  }
+
+  onvesselWorkOrderSelect(event: any) {
+    let isSelect = event.vesselId;
+    if (isSelect) {
+      this.selectWorkOrderVessel.push(event.vesselId);
     }
-  
-    onGroupDirectDeSelectAll(event: any) {
-      this.selectGroupDirect.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  onvesselPostJobSelect(event: any) {
+    let isSelect = event.vesselId;
+    if (isSelect) {
+      this.selectPostponeVessel.push(event.vesselId);
     }
-  
-    onGroupPlanSelect(event: any) {
-      let isSelect = event.jobGroupId;
-      if (isSelect) {
-        this.selectGroupPlan.push(event.jobGroupId);
-      }
+  }
+  onVesselSelectAll(event: any) {
+    if (event)
+      this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
+  }
+  onVesselDirectSelectAll(event: any) {
+    if (event)
+      this.selectDirectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
+  }
+  onVesselWorkOrderSelectAll(event: any) {
+    if (event)
+      this.selectWorkOrderVessel = event.map((x: { vesselId: any; }) => x.vesselId);
+  }
+  onVesselPostponeSelectAll(event: any) {
+    if (event)
+      this.selectPostponeVessel = event.map((x: { vesselId: any; }) => x.vesselId);
+  }
+
+
+
+  onVesselDeSelect(event: any) {
+    let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
+    if (rindex != -1) {
+      this.selectVessel.splice(rindex, 1)
     }
-  
-    onGroupPlanSelectAll(event: any) {
-      if (event)
-        this.selectGroupPlan = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
+  }
+
+  onVesselDirectDeSelect(event: any) {
+    let rindex = this.selectDirectVessel.findIndex(vesselId => vesselId == event.vesselId);
+    if (rindex != -1) {
+      this.selectDirectVessel.splice(rindex, 1)
     }
-    onGroupPlanDeSelect(event: any) {
-      let rindex = this.selectGroupPlan.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
-      if (rindex != -1) {
-        this.selectGroupPlan.splice(rindex, 1)
-      }
+  }
+  onVesselWorkOrderDeSelect(event: any) {
+    let rindex = this.selectWorkOrderVessel.findIndex(vesselId => vesselId == event.vesselId);
+    if (rindex != -1) {
+      this.selectWorkOrderVessel.splice(rindex, 1)
     }
-    onGroupPlanDeSelectAll(event: any) {
-      this.selectGroupPlan.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  onVesselPostponeDeSelect(event: any) {
+    let rindex = this.selectPostponeVessel.findIndex(vesselId => vesselId == event.vesselId);
+    if (rindex != -1) {
+      this.selectPostponeVessel.splice(rindex, 1)
     }
-  
-    onGroupWorkOrderSelect(event: any) {
-      let isSelect = event.jobGroupId;
-      if (isSelect) {
-        this.selectGroupWorkOrder.push(event.jobGroupId);
-      }
-    }
-  
-    onGroupWorkOrderSelectAll(event: any) {
-      if (event)
-        this.selectGroupWorkOrder = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
-    }
-  
-    onGroupWorkOrderDeSelect(event: any) {
-      let rindex = this.selectGroupWorkOrder.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
-      if (rindex != -1) {
-        this.selectGroupWorkOrder.splice(rindex, 1)
-      }
-    }
-  
-    onGroupWorkOrderDeSelectAll(event: any) {
-      this.selectGroupWorkOrder.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
-    }
-  
-    onGroupPostponeSelect(event: any) {
-      let isSelect = event.jobGroupId;
-      if (isSelect) {
-        this.selectGroupPostpone.push(event.jobGroupId);
-      }
-    }
-    onGroupPostponeSelectAll(event: any) {
-      if (event)
-        this.selectGroupPostpone = event.map((x: { jobGroupId: any; }) => x.jobGroupId);
-    }
-  
-    onGroupPostponeDeSelect(event: any) {
-      let rindex = this.selectGroupPostpone.findIndex(jobGroupId => jobGroupId == event.jobGroupId);
-      if (rindex != -1) {
-        this.selectGroupPostpone.splice(rindex, 1)
-      }
-    }
-  
-    onGroupPostponeDeSelectAll(event: any) {
-      this.selectGroupPostpone.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
-    }
-    //#endregion
-  
-    //#region  MultiSelect Vessel
-  
-  
-    onvesselSelect(event: any) {
-      let isSelect = event.vesselId;
-      if (isSelect) {
-  
-        this.selectVessel.push(event.vesselId);
-      }
-    }
-  
-    onvesselDirestSelect(event: any) {
-      let isSelect = event.vesselId;
-      if (isSelect) {
-        this.selectDirectVessel.push(event.vesselId);
-      }
-    }
-  
-    onvesselWorkOrderSelect(event: any) {
-      let isSelect = event.vesselId;
-      if (isSelect) {
-        this.selectWorkOrderVessel.push(event.vesselId);
-      }
-    }
-    onvesselPostJobSelect(event: any) {
-      let isSelect = event.vesselId;
-      if (isSelect) {
-        this.selectPostponeVessel.push(event.vesselId);
-      }
-    }
-    onVesselSelectAll(event: any) {
-      if (event)
-        this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
-    }
-    onVesselDirectSelectAll(event: any) {
-      if (event)
-        this.selectDirectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
-    }
-    onVesselWorkOrderSelectAll(event: any) {
-      if (event)
-        this.selectWorkOrderVessel = event.map((x: { vesselId: any; }) => x.vesselId);
-    }
-    onVesselPostponeSelectAll(event: any) {
-      if (event)
-        this.selectPostponeVessel = event.map((x: { vesselId: any; }) => x.vesselId);
-    }
-  
-  
-  
-    onVesselDeSelect(event: any) {
-      let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
-      if (rindex != -1) {
-        this.selectVessel.splice(rindex, 1)
-      }
-    }
-  
-    onVesselDirectDeSelect(event: any) {
-      let rindex = this.selectDirectVessel.findIndex(vesselId => vesselId == event.vesselId);
-      if (rindex != -1) {
-        this.selectDirectVessel.splice(rindex, 1)
-      }
-    }
-    onVesselWorkOrderDeSelect(event: any) {
-      let rindex = this.selectWorkOrderVessel.findIndex(vesselId => vesselId == event.vesselId);
-      if (rindex != -1) {
-        this.selectWorkOrderVessel.splice(rindex, 1)
-      }
-    }
-    onVesselPostponeDeSelect(event: any) {
-      let rindex = this.selectPostponeVessel.findIndex(vesselId => vesselId == event.vesselId);
-      if (rindex != -1) {
-        this.selectPostponeVessel.splice(rindex, 1)
-      }
-    }
-    onVesselDeSelectAll(event: any) {
-      this.selectVessel.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
-    }
-    onVesselDirectDeSelectAll(event: any) {
-      this.selectDirectVessel.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
-    }
-    onVesselWorkOrderDeSelectAll(event: any) {
-      this.selectWorkOrderVessel.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
-    }
-    onVesselPostponeDeSelectAll(event: any) {
-      this.selectPostponeVessel.length = 0;
-      // this.selectedCountries.splice(0, this.selectedCountries.length);
-    }
-    //#endregion
-    loadPriority() {
-      this.typemasterService.getPriorityList(0)
-        .subscribe((response) => {
-          if (response.status) {
-            this.priorities = response.data.filter(x => x.priorityType == 'Component');
-          } else {
-            this.priorities = [];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-  
-    setDue(next, est, afreq, freq) {
-      if (afreq > 0 && freq > 0) {
-        if (next != null && est != null) {
-          if (next > est) return est;
-          else return next;
+  }
+  onVesselDeSelectAll(event: any) {
+    this.selectVessel.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  onVesselDirectDeSelectAll(event: any) {
+    this.selectDirectVessel.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  onVesselWorkOrderDeSelectAll(event: any) {
+    this.selectWorkOrderVessel.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  onVesselPostponeDeSelectAll(event: any) {
+    this.selectPostponeVessel.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+  //#endregion
+  loadPriority() {
+    this.typemasterService.getPriorityList(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.priorities = response.data.filter(x => x.priorityType == 'Component');
+        } else {
+          this.priorities = [];
         }
-        else if (next != null && est == null) {
-          return next;
-        }
-        else if (next == null && est != null) {
-          return est;
-        }
-        return '';
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  setDue(next, est, afreq, freq) {
+    if (afreq > 0 && freq > 0) {
+      if (next != null && est != null) {
+        if (next > est) return est;
+        else return next;
       }
-      else if (afreq > 0 && freq <= 0) {
-        return est;
-      }
-      else if (afreq <= 0 && freq > 0) {
+      else if (next != null && est == null) {
         return next;
       }
-      else
-        return '';
+      else if (next == null && est != null) {
+        return est;
+      }
+      return '';
     }
-    checkDue(next, est, start, end) {
+    else if (afreq > 0 && freq <= 0) {
+      return est;
+    }
+    else if (afreq <= 0 && freq > 0) {
+      return next;
+    }
+    else
+      return '';
+  }
+  checkDue(next, est, start, end) {
 
-      if (start != null) {
-        var dateBefore;
-        var dateAfter
-  
-        if (next != null && est != null) {
-          if (next > est) {
-            dateBefore = moment(new Date(est)).add(-start, 'd');
-            dateAfter = moment(new Date(est)).add(end, 'd');
-  
-            if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
-              return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-            else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-  
-            else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-  
-          }
-          else {
-  
-            dateBefore = moment(new Date(next)).add(-start, 'd');
-            dateAfter = moment(new Date(next)).add(end, 'd');
-  
-  
-            if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-            else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-            else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-  
-          }
-        }
-        else if (next != null && est == null) {
-          dateBefore = moment(new Date(next)).add(-start, 'd');
-          dateAfter = moment(new Date(next)).add(end, 'd');
-  
-          if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
-            return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-          else if (new Date(dateAfter) < new Date())
-            return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-          else
-            return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-        }
-        else if (next == null && est != null) {
+    if (start != null) {
+      var dateBefore;
+      var dateAfter
+
+      if (next != null && est != null) {
+        if (next > est) {
           dateBefore = moment(new Date(est)).add(-start, 'd');
           dateAfter = moment(new Date(est)).add(end, 'd');
-  
+
+          if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
+            return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+
+          else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+
+        }
+        else {
+
+          dateBefore = moment(new Date(next)).add(-start, 'd');
+          dateAfter = moment(new Date(next)).add(end, 'd');
+
+
           if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
           else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-  
           else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+
         }
       }
-      // return new Array('Not Due', dateBefore.format('DD.MM.YYYY') + ' - ' + dateAfter.format('DD.MM.YYYY'));
+      else if (next != null && est == null) {
+        dateBefore = moment(new Date(next)).add(-start, 'd');
+        dateAfter = moment(new Date(next)).add(end, 'd');
+
+        if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
+          return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        else if (new Date(dateAfter) < new Date())
+          return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        else
+          return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+      }
+      else if (next == null && est != null) {
+        dateBefore = moment(new Date(est)).add(-start, 'd');
+        dateAfter = moment(new Date(est)).add(end, 'd');
+
+        if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+
+        else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+      }
     }
-  
-    checkDirectDue(next, est, start, end) {
-  
-      if (start != null) {
-  
-        var daysBefore = start;
-        var daysAfter = end;
-        if (next != null && est != null) {
-          if (next > est) {
-            if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(est)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
-            else if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
-  
-            else return 'Not Due';
-  
-          }
-          else {
-            if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(next)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
-            else if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
-            else return 'Not Due';
-  
-          }
+    // return new Array('Not Due', dateBefore.format('DD.MM.YYYY') + ' - ' + dateAfter.format('DD.MM.YYYY'));
+  }
+
+  checkDirectDue(next, est, start, end) {
+
+    if (start != null) {
+
+      var daysBefore = start;
+      var daysAfter = end;
+      if (next != null && est != null) {
+        if (next > est) {
+          if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(est)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
+          else if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
+
+          else return 'Not Due';
+
         }
-        else if (next != null && est == null) {
+        else {
           if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(next)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
           else if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
           else return 'Not Due';
-        }
-        else if (next == null && est != null) {
-          if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(est)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
-          else if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
-  
-          else return 'Not Due';
+
         }
       }
-      return 'Not Due';
+      else if (next != null && est == null) {
+        if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(next)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
+        else if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
+        else return 'Not Due';
+      }
+      else if (next == null && est != null) {
+        if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(est)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
+        else if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
+
+        else return 'Not Due';
+      }
     }
-    
-    
-    jobpostPone() {
-      var flag;
-      let jobPostpone: any[] = [];
-      $("#tblPostPone tr").each(function () {
-        var shipComponentJobLinkId = $(this).find("label:first").attr('id');
-        var maintenanceId = $(this).find("span:first").html();
-        var jobForcastId = $(this).find("b:first").html();
-        if (shipComponentJobLinkId > 0) {
-          if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
-            flag = 'Remarks Missing';
-            return;
-          }
-          // else if ($('#frequency' + shipComponentJobLinkId).val() == 'Frequency' && ($('#postponeFreq' + shipComponentJobLinkId).val() == undefined || $('#postponeFreq' + shipComponentJobLinkId).val() == '')) {
-          //   flag = 'Frequency Missing';
-          //   return;
-          // }
-          else if ($('#frequency' + shipComponentJobLinkId).val() == 'Date' && ($('#postponeDate' + shipComponentJobLinkId).val() == undefined || $('#postponeDate' + shipComponentJobLinkId).val() == '')) {
-            flag = 'Frequency Missing';
-            return;
-          }
-          else {
-            if ($('#frequency' + shipComponentJobLinkId).val() != undefined) {
-              jobPostpone.push({
-                shipMaintenanceId: maintenanceId,
-                shipComponentJobLinkId: shipComponentJobLinkId,
-                jobForecastId: jobForcastId,
-                currentDuedate: $('#dueDate' + shipComponentJobLinkId).val(),
-                postponeTill: $('#frequency' + shipComponentJobLinkId).val(),
-                postponeFrequency: $('#postponeFreq' + shipComponentJobLinkId).val(),
-                postponeDate: $('#postponeDate' + shipComponentJobLinkId).val(),
-                postponeReason: $('#postponeReason' + shipComponentJobLinkId).val(),
-                postponeRemarks: $('#postponeRemarks' + shipComponentJobLinkId).val(),
-                approvedBy: $('#approvedBy' + shipComponentJobLinkId).val(),
-                // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
-                // vesselId: ,  
-              })
-            }
-          }
+    return 'Not Due';
+  }
+
+
+  jobpostPone() {
+    var flag;
+    let jobPostpone: any[] = [];
+    $("#tblPostPone tr").each(function () {
+      var shipComponentJobLinkId = $(this).find("label:first").attr('id');
+      var maintenanceId = $(this).find("span:first").html();
+      var jobForcastId = $(this).find("b:first").html();
+      if (shipComponentJobLinkId > 0) {
+        if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
         }
-      })
-      if (flag == 'Frequency Missing') {
-        this.swal.error('Postpone interval/date is missing. Please enter postpone interval/date.');
-        flag = '';
-      }
-      else if (flag == 'Remarks Missing') {
-        this.swal.error('Postpone remarks is missing. Please enter overdue remarks');
-        flag = '';
-      }
-      else {
-        if (jobPostpone.length > 0) {
-          const formData = new FormData();
-          formData.append('data', JSON.stringify(jobPostpone));
-          this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
-            if (data.message) {
-              this.swal.success('Job postponed successfully.')
-              this.selection=[];
-              this.closeModalpostpone();
-              this.loadComponentJobLink(0);
-              this.loadJobPostpone(0);
-              // this.loadComponentJobLink(0);
-              //this.loadWorkOrder(0);
-            }
-          })
+        // else if ($('#frequency' + shipComponentJobLinkId).val() == 'Frequency' && ($('#postponeFreq' + shipComponentJobLinkId).val() == undefined || $('#postponeFreq' + shipComponentJobLinkId).val() == '')) {
+        //   flag = 'Frequency Missing';
+        //   return;
+        // }
+        else if ($('#frequency' + shipComponentJobLinkId).val() == 'Date' && ($('#postponeDate' + shipComponentJobLinkId).val() == undefined || $('#postponeDate' + shipComponentJobLinkId).val() == '')) {
+          flag = 'Frequency Missing';
+          return;
         }
         else {
-          this.swal.error('Postpone job queue is empty. Please select valid jobs to postpone.');
+          if ($('#frequency' + shipComponentJobLinkId).val() != undefined) {
+            jobPostpone.push({
+              shipMaintenanceId: maintenanceId,
+              shipComponentJobLinkId: shipComponentJobLinkId,
+              jobForecastId: jobForcastId,
+              currentDuedate: $('#dueDate' + shipComponentJobLinkId).val(),
+              postponeTill: $('#frequency' + shipComponentJobLinkId).val(),
+              postponeFrequency: $('#postponeFreq' + shipComponentJobLinkId).val(),
+              postponeDate: $('#postponeDate' + shipComponentJobLinkId).val(),
+              postponeReason: $('#postponeReason' + shipComponentJobLinkId).val(),
+              postponeRemarks: $('#postponeRemarks' + shipComponentJobLinkId).val(),
+              approvedBy: $('#approvedBy' + shipComponentJobLinkId).val(),
+              // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
+              // vesselId: ,  
+            })
+          }
         }
       }
+    })
+    if (flag == 'Frequency Missing') {
+      this.swal.error('Postpone interval/date is missing. Please enter postpone interval/date.');
+      flag = '';
     }
-    completeJob(shipComponentJobLinkId, workOrderId, jsa, jsaFilled) {
-      //  alert(this.aaaa)
-      if (jsa == true && jsaFilled != true) {
-        this.swal.info("JSA required. Please complete JSA before job completion.")
+    else if (flag == 'Remarks Missing') {
+      this.swal.error('Postpone remarks is missing. Please enter overdue remarks');
+      flag = '';
+    }
+    else {
+      if (jobPostpone.length > 0) {
+        const formData = new FormData();
+        formData.append('data', JSON.stringify(jobPostpone));
+        this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
+          if (data.message) {
+            this.swal.success('Job postponed successfully.')
+            this.selection = [];
+            this.closeModalpostpone();
+            this.loadComponentJobLink(0);
+            this.loadJobPostpone(0);
+            // this.loadComponentJobLink(0);
+            //this.loadWorkOrder(0);
+          }
+        })
       }
       else {
-        this.router.navigate(['/pmsOverview/jobCompletion/' + shipComponentJobLinkId + '/' + workOrderId])
-        // [routerLink]="['/pmsOverview/jobCompletion',row.shipComponentJobLinkId,row.workOrderId]"
+        this.swal.error('Postpone job queue is empty. Please select valid jobs to postpone.');
       }
     }
-    getJSAData() {
-      this.hierarchyService.getJSAs(0)
-        .subscribe(response => {
-          this.jsaData = response.data;
-        })
+  }
+  completeJob(shipComponentJobLinkId, workOrderId, jsa, jsaFilled) {
+    //  alert(this.aaaa)
+    if (jsa == true && jsaFilled != true) {
+      this.swal.info("JSA required. Please complete JSA before job completion.")
     }
-    getJobJSAData() {
-      this.hierarchyService.getJobJSAs(0)
-        .subscribe(response => {
-          this.jsaJobData = response.data;
-        })
+    else {
+      this.router.navigate(['/pmsOverview/jobCompletion/' + shipComponentJobLinkId + '/' + workOrderId])
+      // [routerLink]="['/pmsOverview/jobCompletion',row.shipComponentJobLinkId,row.workOrderId]"
     }
+  }
+  getJSAData() {
+    this.hierarchyService.getJSAs(0)
+      .subscribe(response => {
+        this.jsaData = response.data;
+      })
+  }
+  getJobJSAData() {
+    this.hierarchyService.getJobJSAs(0)
+      .subscribe(response => {
+        this.jsaJobData = response.data;
+      })
+  }
 
-      //#region JSA
+  //#region JSA
   openJSA(workOrderId, workOrderNo) {
     this.WorkOrderId = workOrderId;
     this.WorkOrderNo = workOrderNo;
@@ -2651,86 +2609,86 @@ loadProcedure() {
   }
   //#endregion
 
-    //#region  Job Postpone Tab
+  //#region  Job Postpone Tab
 
-    loadJobPostpone(status: number) {
-      this.sfm.pageNumber.setValue(this.currentPage);
-      this.sfm.pageSize.setValue(this.rowsPostpone);
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.sfm.excel.setValue('False');
-      this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
-        .subscribe((response) => {
-          this.flagPostpone = status;
-          this.postponeDataSource = response.data;
-          this.postponePageTotal = response.total;
-          //this.JobPostponeId = response.data.jobPostponeId;
-        },
-          (error) => {
-            console.log(error);
+  loadJobPostpone(status: number) {
+    this.sfm.pageNumber.setValue(this.currentPage);
+    this.sfm.pageSize.setValue(this.rowsPostpone);
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('False');
+    this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
+      .subscribe((response) => {
+        this.flagPostpone = status;
+        this.postponeDataSource = response.data;
+        this.postponePageTotal = response.total;
+        //this.JobPostponeId = response.data.jobPostponeId;
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+
+
+
+
+  closePostponeApprove() {
+    this.selectionPostpone = [];
+    $("#openPostPoneApprove").modal('hide');
+  }
+
+  openPostPoneApprove() {
+    if (this.selectionPostpone.length > 0) {
+      $("#openPostPoneApprove").modal('show');
+      this.dataPostponeApprove = this.selectionPostpone;
+    }
+    else
+      this.swal.error('Please select maintenance to approve postpone.')
+  }
+
+  ApprovePostpone() {
+    var flag;
+    let jobJson: any[] = [];
+    $("#tblPostponeApprove tr").each(function () {
+      var jobPostponeId = $(this).find("label:first").attr('id');
+      if (jobPostponeId > 0) {
+
+        if ($('#Remarks' + jobPostponeId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
+        }
+        else {
+          jobJson.push({
+            jobPostponeId: jobPostponeId,
+            postponeStatus: $('#Action' + jobPostponeId).val(),
+            ApprovalRemarks: $('#Remarks' + jobPostponeId).val(),
           })
-    }
-  
-   
-  
-  
-  
-    closePostponeApprove() {
-      this.selectionPostpone=[];
-      $("#openPostPoneApprove").modal('hide');
-    }
-  
-    openPostPoneApprove() {
-      if (this.selectionPostpone.length > 0) {
-        $("#openPostPoneApprove").modal('show');
-        this.dataPostponeApprove = this.selectionPostpone;
+        }
       }
-      else
-        this.swal.error('Please select maintenance to approve postpone.')
+    })
+    if (flag == 'Remarks Missing') {
+      this.swal.error('Remarks is missing. Please enter remarks');
+      flag = '';
     }
-  
-    ApprovePostpone() {
-      var flag;
-      let jobJson: any[] = [];
-      $("#tblPostponeApprove tr").each(function () {
-        var jobPostponeId = $(this).find("label:first").attr('id');
-        if (jobPostponeId > 0) {
-  
-          if ($('#Remarks' + jobPostponeId).val() == '') {
-            flag = 'Remarks Missing';
-            return;
-          }
-          else {
-            jobJson.push({
-              jobPostponeId: jobPostponeId,
-              postponeStatus: $('#Action' + jobPostponeId).val(),
-              ApprovalRemarks: $('#Remarks' + jobPostponeId).val(),
-            })
-          }
+    else {
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(jobJson));
+      this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
+        if (data.message) {
+          this.swal.success('Postpone status update successfully.')
+          this.selectionPost = [];
+          this.closePostponeApprove();
+          this.loadJobPostpone(0);
         }
       })
-      if (flag == 'Remarks Missing') {
-        this.swal.error('Remarks is missing. Please enter remarks');
-        flag = '';
-      }
-      else {
-        const formData = new FormData();
-        formData.append('data', JSON.stringify(jobJson));
-        this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
-          if (data.message) {
-            this.swal.success('Postpone status update successfully.')
-            this.selectionPost=[];
-            this.closePostponeApprove();
-            this.loadJobPostpone(0);
-          }
-        })
-      }
     }
-    //#endregion
-  
-   //#region Postpone Attachment
+  }
+  //#endregion
 
-   openAttachmentPopup(JobPostponeId, vesselId) {
+  //#region Postpone Attachment
+
+  openAttachmentPopup(JobPostponeId, vesselId) {
     $("#openAttachmentModal").modal('show');
     this.JobPostponeId = JobPostponeId;
     this.VesselsId = vesselId;
@@ -2741,7 +2699,7 @@ loadProcedure() {
   }
 
   loadattachment(status: number) {
-    this.selectionattachment=[];
+    this.selectionattachment = [];
     this.shipmasterService.getmattachment(status, 'Job Postpone', this.JobPostponeId)
       .subscribe(response => {
         this.flagAttac = status;
@@ -2749,17 +2707,17 @@ loadProcedure() {
         this.loadUser();
       });
   }
-  loadUser(){
+  loadUser() {
     this.userManagementService.getLineManagers(0)
-    .subscribe(response => {
-     // console.log(response.data)
-      this.userData = response.data;
-    });
+      .subscribe(response => {
+        // console.log(response.data)
+        this.userData = response.data;
+      });
   }
-  getUserName(userId){
-    var UserName =  this.userData.filter(x=>x.userId==userId);
-    return UserName[0]?.firstName+' '+UserName[0]?.lastName;
-    }
+  getUserName(userId) {
+    var UserName = this.userData.filter(x => x.userId == userId);
+    return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
+  }
   Deleteattachment() {
     var message = ""
     var title = "";
@@ -2769,8 +2727,8 @@ loadProcedure() {
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
@@ -2785,7 +2743,7 @@ loadProcedure() {
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
-            this.selectionattachment=[];
+            this.selectionattachment = [];
             this.swal.success(message);
             this.loadattachment(this.flagAttac);
           })
@@ -2795,12 +2753,12 @@ loadProcedure() {
       this.swal.info('Select at least one row');
     }
   }
-  UnArchiveDataachment(){
+  UnArchiveDataachment() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -2820,7 +2778,7 @@ loadProcedure() {
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
-            this.selectionattachment=[];
+            this.selectionattachment = [];
             this.swal.success(message);
             this.loadattachment(this.flagAttac);
           })
@@ -2920,7 +2878,7 @@ loadProcedure() {
     this.fileList.splice(index, 1);
   }
 
- 
+
 
   fillattachmenttype() {
     this.typemasterService.getAttachmentTypes(0)
@@ -2975,7 +2933,23 @@ loadProcedure() {
 
   //#endregion
 
+
+
+  loadUserFleetData() {
+    this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
+      .subscribe(response => {
+        this.myFleet = response.data;
+        if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
+
+          var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
+          this.searchForm.controls.fleetId.setValue(defaultFleetId);
+          this.filteredVessels(defaultFleetId);
+        }
+      });
+  }
+
   filteredVessels(id) {
+    this.searchForm.controls.fleetId.setValue(id);
     this.VesselId = null;
     var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
 
@@ -2998,219 +2972,209 @@ loadProcedure() {
       this.loadJobPostpone(0);
     }
   }
-  loadUserFleetData() {
-    this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-      .subscribe(response => {
-        this.myFleet = response.data;
-        if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
 
-          var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
-          this.filteredVessels(defaultFleetId);
-        }
-      });
+
+  //#region  Excel
+
+  generateExcelDirect() {
+    if (this.VesselId <= 0) {
+      this.swal.info("Please select vessel to get maintenance details.")
+    }
+    else {
+       this.ngxUiLoaderService.start();
+      this.isDirectSearch = false;
+      this.nowDate = new Date();
+      this.date = new Date();
+      this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+      // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
+      this.sfm.pageNumber.setValue(this.currentPage);
+      this.sfm.pageSize.setValue(this.pageDirectSize);
+      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.sfm.excel.setValue('True');
+      this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+        });
+    }
   }
+  exportAsXLSX(data: any[]): void {
+    data = data.map(item => ({
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
+      Priority: item.prioirty,
+      OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
 
-    //#region  Excel
+    }))
+    data.forEach((item) => {
+      // item.nextScheduleDate = moment(new Date(this.setDue(item.nextScheduleDate, item.estScheduleDate, item.alternateFrequency, item.frequency))).format("DD-MMM-YYYY");
+      // item.lastDoneDate = moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY");
+      // item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : '');
+      delete item.currentCounterValue,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy,
+        delete item.jobForcastId, delete item.vesselId, delete item.ShipMaintenanceId, delete item.shipComponentJobLinkId, delete item.responsibilityId, delete item.frequencyType,
+        delete item.JobCritical, delete item.componentCritical, delete item.jobGroup, delete item.lastCounterValue, delete item.CurrentCounterValue
+        , delete item.alternateFrequency, delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
+        , delete item.CurrentCounterUpdateDate, delete item.estScheduleDate, delete item.jobStatus, delete item.postponeNumber
+        , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Maintenance Direct Completion', 'Maintenance Direct Completion');
+     this.ngxUiLoaderService.stop();
+  }
+  generateExcelMtoPlan() {
+    if (this.VesselId <= 0) {
+      this.swal.info("Please select vessel to get maintenance details.")
+    }
+    else {
+      this.ngxUiLoaderService.start();
+      this.nowDate = new Date();
+      this.date = new Date();
+      this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+      this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
 
-    generateExcelDirect() {
-      if (this.VesselId <= 0) {
-        this.swal.info("Please select vessel to get maintenance details.")
-      }
-      else {
-        // this.ngxUiLoaderService.start();
-        this.isDirectSearch = false;
-        this.nowDate = new Date();
-        this.date = new Date();
-        this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-        // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
-        this.sfm.pageNumber.setValue(this.currentPage);
-        this.sfm.pageSize.setValue(this.pageDirectSize);
-        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-        this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-        this.sfm.excel.setValue('True');
-        this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
-          .subscribe((response) => {
-            if (response.data.length == 0)
-              this.swal.info('No data to Export');
-            else
-              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-  
-          });
-      }
+      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.sfm.excel.setValue('True');
+      this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+        });
     }
-    exportAsXLSX(data: any[]): void {
-      data = data.map(item => ({
-        VesselName:item.vesselName,Maintenance:item.jobName,MaintenanceCode:item.jobCode,Component:item.shipComponentName+'-'+item.shipComponentCode,Responsibility:item.userPosition,Frequency:item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
-        LastDoneDate:moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
-        Priority:item.prioirty,
-        OperationProcedure:item.operationProcedure,SafetyProcedure:item.safetyProcedure,ScheduleReference:item.scheduleReference,ProcedureReference:item.procedureReference,
-    
-      }))
-      data.forEach((item) => {
-        // item.nextScheduleDate = moment(new Date(this.setDue(item.nextScheduleDate, item.estScheduleDate, item.alternateFrequency, item.frequency))).format("DD-MMM-YYYY");
-        // item.lastDoneDate = moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY");
-        // item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : '');
-          delete item.currentCounterValue,
-          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy,
-          delete item.jobForcastId, delete item.vesselId, delete item.ShipMaintenanceId, delete item.shipComponentJobLinkId, delete item.responsibilityId, delete item.frequencyType,
-          delete item.JobCritical, delete item.componentCritical, delete item.jobGroup, delete item.lastCounterValue, delete item.CurrentCounterValue
-          , delete item.alternateFrequency, delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
-          , delete item.CurrentCounterUpdateDate, delete item.estScheduleDate, delete item.jobStatus, delete item.postponeNumber
-          , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
-      })
-      this.exportExcelService.exportAsExcelFile(data, 'Maintenance Direct Completion', 'Maintenance Direct Completion');
-      // this.ngxUiLoaderService.stop();
+  }
+  onPageChangeDirect(event: any) {
+    if (event == undefined) {
+
     }
-    generateExcelMtoPlan() {
-      if (this.VesselId <= 0) {
-        this.swal.info("Please select vessel to get maintenance details.")
-      }
-      else {
-        // this.ngxUiLoaderService.start();
-        this.nowDate = new Date();
-        this.date = new Date();
-        this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-        //this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
-        this.sfm.pageNumber.setValue(this.pageNumber);
-        this.sfm.pageSize.setValue(this.rows);
-  
-        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-        this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-        this.sfm.excel.setValue('True');
-        this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
-          .subscribe((response) => {
-            if (response.data.length == 0)
-              this.swal.info('No data to Export');
-            else
-              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
-          });
-      }
-    }
-    onPageChangeDirect(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rowsDirect =  event.rows;
-      this.pageNumber =  event.page;
+    else {
+      this.rowsDirect = event.rows;
+      this.pageNumber = event.page;
       this.loadDirectComponentJobLink(this.flagDirect);
-      }
+    }
   }
   onPageChangePostpone(event: any) {
     if (event == undefined) {
 
     }
     else {
-    this.rowsPostpone =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadJobPostpone(this.flagPostpone);
+      this.rowsPostpone = event.rows;
+      this.pageNumber = event.page;
+      this.loadJobPostpone(this.flagPostpone);
     }
-}
+  }
   onPageChangeMtoPlan(event: any) {
     if (event == undefined) {
 
     }
     else {
-    this.rowsMtoPlan =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadComponentJobLink(this.flagMtoPlan);
+      this.rowsMtoPlan = event.rows;
+      this.pageNumber = event.page;
+      this.loadComponentJobLink(this.flagMtoPlan);
     }
-}
-onPageChangeWorkOrder(event: any) {
-  if (event == undefined) {
+  }
+  onPageChangeWorkOrder(event: any) {
+    if (event == undefined) {
 
+    }
+    else {
+      this.rowsWorkOrder = event.rows;
+      this.pageNumber = event.page;
+      this.loadWorkOrder(this.flagWorkOrder);
+    }
   }
-  else {
-  this.rowsWorkOrder =  event.rows;
-  this.pageNumber =  event.page;
-  this.loadWorkOrder(this.flagWorkOrder);
+  exportAsXLSXMtoPlan(data: any[]): void {
+    data = data.map(item => ({
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
+      Priority: item.prioirty,
+      OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
+    }))
+    data.forEach((item) => {
+      delete item.currentCounterValue,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy, delete item.frequencyType,
+        delete item.jobForcastId, delete item.vesselId, delete item.ShipMaintenanceId, delete item.shipComponentJobLinkId, delete item.responsibilityId
+        , delete item.JobCritical, delete item.componentCritical, delete item.jobGroup, delete item.lastCounterValue, delete item.CurrentCounterValue
+        , delete item.alternateFrequency, delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
+        , delete item.CurrentCounterUpdateDate, delete item.estScheduleDate, delete item.jobStatus, delete item.postponeNumber
+        , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Maintenance To Plan', 'Maintenance To Plan');
+     this.ngxUiLoaderService.stop();
   }
-}
-    exportAsXLSXMtoPlan(data: any[]): void {
-      data = data.map(item => ({
-        VesselName:item.vesselName,Maintenance:item.jobName,MaintenanceCode:item.jobCode,Component:item.shipComponentName+'-'+item.shipComponentCode,Responsibility:item.userPosition,Frequency:item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
-        LastDoneDate:moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
-        Priority:item.prioirty,
-        OperationProcedure:item.operationProcedure,SafetyProcedure:item.safetyProcedure,ScheduleReference:item.scheduleReference,ProcedureReference:item.procedureReference,
-      }))
-      data.forEach((item) => {
-        delete item.currentCounterValue,
-          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy, delete item.frequencyType,
-          delete item.jobForcastId, delete item.vesselId, delete item.ShipMaintenanceId, delete item.shipComponentJobLinkId, delete item.responsibilityId
-          , delete item.JobCritical, delete item.componentCritical, delete item.jobGroup, delete item.lastCounterValue, delete item.CurrentCounterValue
-          , delete item.alternateFrequency, delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
-          , delete item.CurrentCounterUpdateDate, delete item.estScheduleDate, delete item.jobStatus, delete item.postponeNumber
-          , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
-      })
-      this.exportExcelService.exportAsExcelFile(data, 'Maintenance To Plan', 'Maintenance To Plan');
-      // this.ngxUiLoaderService.stop();
-    }
-  
-    generateExcelWorkOrder() {
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.shipmasterService.GetWorkOrderList(this.searchForm.value)
-        .subscribe((response) => {
-  
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
-  
-        });
-    }
-    exportAsXLSXWorkOrder(data: any[]): void {
-      data = data.map(item => ({
-        WorkOrderNo:item.workOrderNo,
-        VesselName:item.vesselName,Maintenance:item.jobName,Component:item.shipComponentName+'-'+item.shipComponentCode,TargetDate:moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-        Responsibility:item.positionName
-      }))
-  
-  
-      data.forEach((item) => {
-        // item.targetDate = moment(new Date(item.targetDate)).format("DD-MMM-YYYY");
-        delete item.jobForecastId,
-          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-          , delete item.workOrderId, delete item.jobForcastId, delete item.shipMaintenanceId, delete item.jobType, delete item.jsa
-          , delete item.shipComponentJobLinkId, delete item.shipComponentId, delete item.responsibilityId, delete item.vesselId
-        delete item.timeTaken, delete item.plannedDate, delete item.componentConditionId, delete item.componentCondition, delete item.completionDate
-          , delete item.lastCounterValue, delete item.currentCounterValue, delete item.nonRoutine, delete item.jsaFilled, delete item.raRequired
-          , delete item.maintenanceCause, delete item.maintenanceCausename, delete item.completionRemarks, delete item.overDueRemarks
-          , delete item.workDoneStatus, delete item.cancellationDate, delete item.cancellationReasonId, delete item.cancellationRemarks
-          , delete item.shipRecordId, delete item.workOrderStatus
-      })
-      this.exportExcelService.exportAsExcelFile(data, 'Maintenance Forecast Work Order', 'Maintenance Forecast Work Order');
-    }
-  
-    generateExcelPostponeJob() {
-      this.sfm.pageNumber.setValue(this.currentPage);
-      this.sfm.pageSize.setValue(this.pagePostSize)
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.sfm.excel.setValue('True');
-      this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
-        .subscribe((response) => {
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
-        });
-    }
-  
-  
-    exportAsXLSXPostponeJob(data: any[]): void {
-      data = data.map(item => ({
-        VesselName:item.vesselName,Maintenance:item.jobName,MaintenanceCode:item.jobCode,Component:item.shipComponentName,
-        ComponentCode:item.shipComponentCode,AssignTo:item.approver,PostponedDate:moment(new Date(item.postponeDate)).format("DD-MMM-YYYY"),Priority:item.prioirty,
-        PostponeRequest:item.postponeRequest,Status:item.postponeStatus
-      }))
-      data.forEach((item) => {
+
+  generateExcelWorkOrder() {
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.shipmasterService.GetWorkOrderList(this.searchForm.value)
+      .subscribe((response) => {
+
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSXWorkOrder(data: any[]): void {
+    data = data.map(item => ({
+      WorkOrderNo: item.workOrderNo,
+      VesselName: item.vesselName, Maintenance: item.jobName, Component: item.shipComponentName + '-' + item.shipComponentCode, TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      Responsibility: item.positionName
+    }))
+
+
+    data.forEach((item) => {
+      // item.targetDate = moment(new Date(item.targetDate)).format("DD-MMM-YYYY");
+      delete item.jobForecastId,
         delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-      })
-      this.exportExcelService.exportAsExcelFile(data, 'Maintenance Forecast Postpone Job', 'Maintenance Forecast Postpone Job');
-    }
-  
-  
-    //#endregion
-  
+        , delete item.workOrderId, delete item.jobForcastId, delete item.shipMaintenanceId, delete item.jobType, delete item.jsa
+        , delete item.shipComponentJobLinkId, delete item.shipComponentId, delete item.responsibilityId, delete item.vesselId
+      delete item.timeTaken, delete item.plannedDate, delete item.componentConditionId, delete item.componentCondition, delete item.completionDate
+        , delete item.lastCounterValue, delete item.currentCounterValue, delete item.nonRoutine, delete item.jsaFilled, delete item.raRequired
+        , delete item.maintenanceCause, delete item.maintenanceCausename, delete item.completionRemarks, delete item.overDueRemarks
+        , delete item.workDoneStatus, delete item.cancellationDate, delete item.cancellationReasonId, delete item.cancellationRemarks
+        , delete item.shipRecordId, delete item.workOrderStatus
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Maintenance Forecast Work Order', 'Maintenance Forecast Work Order');
+  }
+
+  generateExcelPostponeJob() {
+    this.sfm.pageNumber.setValue(this.currentPage);
+    this.sfm.pageSize.setValue(this.pagePostSize)
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('True');
+    this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
+      });
+  }
+
+
+  exportAsXLSXPostponeJob(data: any[]): void {
+    data = data.map(item => ({
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName,
+      ComponentCode: item.shipComponentCode, AssignTo: item.approver, PostponedDate: moment(new Date(item.postponeDate)).format("DD-MMM-YYYY"), Priority: item.prioirty,
+      PostponeRequest: item.postponeRequest, Status: item.postponeStatus
+    }))
+    data.forEach((item) => {
+      delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Maintenance Forecast Postpone Job', 'Maintenance Forecast Postpone Job');
+  }
+
+
+  //#endregions
+
 }
