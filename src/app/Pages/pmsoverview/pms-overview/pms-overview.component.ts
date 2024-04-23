@@ -314,6 +314,42 @@ export class PmsOverviewComponent implements OnInit {
       });
     }
 
+    // transformData(data: TemplateTree[]): TreeNode[] {
+    //   // Your transformation logic here
+    //   return data.map(node => {
+    //     const treeNode: TreeNode = {
+    //       icon: 'fa fa-folder',
+    //       label: node.groupName,
+    //       data: {
+    //         groupId: node.groupId,
+    //         type: node.type,
+    //         groupName: node.groupName,
+    //         subGroup: node.subGroup,
+    //       },
+    //     };
+    //     if (node.subGroup) {
+    //       // Handle both object and array cases for subGroup
+    //       if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
+    //         treeNode.children = this.transformData(Object.values(node.subGroup));
+    //         if (treeNode.children.length > 1) {
+    //           treeNode.icon = 'fa fa-bars'; // Change the icon for parent node with multiple children
+    //         }
+    //       } else {
+    //         treeNode.children = this.transformData(node.subGroup);
+    //         if (treeNode.children.length > 1) {
+    //           treeNode.icon = 'fa fa-bars'; // Change the icon for parent node with multiple children
+    //         }
+    //       }
+    //       // Change the icon for child nodes
+    //       treeNode.children.forEach(childNode => {
+    //         childNode.icon = 'far fa-file'; // Change this to whatever icon you want for child nodes
+    //       });
+    //     }
+    //     return treeNode;
+    //   });
+    // }
+
+
     loadJobGroup() {
       this.unitmasterService.getJobGroups(0)
         .subscribe((response) => {

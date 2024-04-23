@@ -78,7 +78,8 @@
       <div class="tab-content">
         <div class="tab-pane preview-tab-pane active" role="tabpanel">
             <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item"><a class="nav-link" id="tablink1" (click)="tabSelect('tab1')" data-bs-toggle="tab" href="#tab1" role="tab"
+                <li class="nav-item">
+                  <a class="nav-link  active" id="tablink1" (click)="tabSelect('tab1')" data-bs-toggle="tab" href="#tab1" role="tab"
                     aria-selected="true">Maintenance Direct Completion</a></li>
                 <li class="nav-item"><a class="nav-link" id="tablink2"  (click)="tabSelect('tab2')" data-bs-toggle="tab" href="#tab2" role="tab"
                     aria-selected="false">Maintenance To Plan</a></li>
@@ -88,14 +89,14 @@
                       aria-selected="false">Postpone Job</a></li>
               </ul>
               <div class="tab-content border-top py-3" id="myTabContent">
-                <div class="tab-pane fade" id="tab1" role="tabpanel">
+                <div class="tab-pane fade active show" id="tab1" role="tabpanel">
                     <div class="row">
                       <div class="col-lg-4">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <button class="btn btn-sm active" data-bs-toggle="pill" id="tab1c" data-bs-target="#list-job" type="button"
+                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab1c" data-bs-target="#list-job" type="button"
                             role="tab" aria-selected="true">List View</button>
                           <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadDirectDataCalender()" data-bs-target="#calendar-job" type="button"
-                            role="tab" aria-selected="false">Calendar View</button>
+                            role="tab" aria-selected="false">Calendar View</button> -->
                         </div>
                       </div>
                       
@@ -112,7 +113,7 @@
                                 style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                                 </div>
-                          <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel"  (click)="generateExcelDirect()"
+                          <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDirect()"
                                      aria-label=""><i
                                         class="fas fa-file-excel"></i></a>
                           <a class="btn btn-primary m-r-5" href="javascript:void(0)" (click)="openModalDirect()" *ngIf="rights?.addRight"
@@ -501,10 +502,10 @@
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <button class="btn btn-sm active" data-bs-toggle="pill" id="tab2c" data-bs-target="#list-job2" type="button"
-                            role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadMtoPlanDataCalender()" data-bs-target="#calendar-job2"  type="button"
-                            role="tab" aria-selected="false">Calendar View</button>
+                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab2c" data-bs-target="#list-job2" type="button"
+                            role="tab" aria-selected="true">List View</button> -->
+                          <!-- <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadMtoPlanDataCalender()" data-bs-target="#calendar-job2"  type="button"
+                            role="tab" aria-selected="false">Calendar View</button> -->
                         </div>
                       </div>
                       <div class="col-xl-6 col-lg-12">
@@ -519,7 +520,7 @@
                                 <button class="btn btn-primary form-small m-r-5"
                                 style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputMtoPlan()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel"  (click)="generateExcelMtoPlan()"
+                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelMtoPlan()"
                                      aria-label=""><i
                                         class="fas fa-file-excel"></i></a>
                           <a class="btn btn-primary m-r-5" href="javascript:void(0)" pTooltip="Plan Job" tooltipPosition="bottom" *ngIf="rights?.addRight" 
@@ -901,10 +902,10 @@
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <button class="btn btn-sm active" data-bs-toggle="pill" id="tab3c" data-bs-target="#list-work3" type="button"
-                            role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadWorkOrderCalender()" data-bs-target="#calendar-work3" type="button"
-                            role="tab" aria-selected="false">Calendar View</button>
+                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab3c" data-bs-target="#list-work3" type="button"
+                            role="tab" aria-selected="true">List View</button> -->
+                          <!-- <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadWorkOrderCalender()" data-bs-target="#calendar-work3" type="button"
+                            role="tab" aria-selected="false">Calendar View</button> -->
                         </div>
                       </div>
                       <div class="col-xl-6 col-lg-12">
@@ -919,7 +920,7 @@
                                 <button class="btn btn-primary form-small m-r-5"
                                 style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputWorkOrder()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel"  (click)="generateExcelWorkOrder()"
+                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelWorkOrder()"
                                      aria-label=""><i
                                         class="fas fa-file-excel"></i></a>
                         </div>
@@ -1027,7 +1028,7 @@
         
         
                                   <a href="javascript:void(0)" pTooltip="Complete JSA" tooltipPosition="bottom" type="button" *ngIf="rights?.ammendRight"
-                                  (click)="openJSA(data.workOrderId,data.workOrderNo)" class="px-2 font-medium-1 m-r-3"
+                                  (click)="openJSA(data.workOrderId,data.workOrderNo,data.vesselId)" class="px-2 font-medium-1 m-r-3"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-list" aria-hidden="true"></i>
                                 </a>   
@@ -1221,7 +1222,7 @@
                                 <button class="btn btn-primary form-small m-r-5"
                                 style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel"  (click)="generateExcelPostponeJob()"
+                            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelPostponeJob()"
                                      aria-label=""><i
                                         class="fas fa-file-excel"></i></a>
                             <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneApprove()"
@@ -1390,7 +1391,7 @@
 
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title text-primary">Maintenance Detail: {{MaintenanceForecast?.jobDescription | titlecase}}
+          <h5 class="modal-title ">Maintenance Detail: <span class="text-primary"> <b>   {{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
           </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
@@ -1415,7 +1416,7 @@
               <div class="row mt-0">
                 <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
                   aria-expanded="true" aria-controls="dispatch">
-                  <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3"  data-fa-transform="shrink-2"></span>Detail</h5>
+                  <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"  data-fa-transform="shrink-2"></span>Detail</h5>
                 </div>
               </div>
             </div>
@@ -1572,7 +1573,7 @@
               <div class="row mt-0">
                 <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch2"
                   aria-expanded="false" aria-controls="dispatch2">
-                  <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3"
+                  <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
                       data-fa-transform="shrink-2"></span>Maintenance Procedure</h5>
                 </div>
               </div>
@@ -1613,7 +1614,7 @@
               <div class="row mt-0">
                 <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch3"
                   aria-expanded="false" aria-controls="dispatch3">
-                  <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3"
+                  <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
                       data-fa-transform="shrink-2"></span>Maintenance Reference</h5>
                 </div>
               </div>
@@ -2183,8 +2184,8 @@
         <div class="form">
           <div class="row">
             <div class="col-xl-6 col-lg-12">
-              <h5 class="card-title proper-case">Attachments
-              </h5>
+              <!-- <h5 class="proper-case">Attachments
+              </h5> -->
             </div>
 
             <div class="col-xl-6 col-lg-12">
@@ -2420,12 +2421,15 @@
     <br>
     <form [formGroup]="MaintenanceDirectSearchForm" (ngSubmit)="OnSubmitDirectPlanSearch(MaintenanceDirectSearchForm)">
       <div class="row g-3 mb-3">
-        <div class="col-sm">
+        <div class="col-sm mt-0">
           <div class="form-group mb-0">
             <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+
+&nbsp;&nbsp;
+
             <p-radioButton  [value]="9" [(ngModel)]="DirectFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0" >Match Any</label>
             
 
           </div>
@@ -2459,10 +2463,6 @@
             {{item.jobType | titlecase}}
           </option>
         </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupDirestSelect($event)"  
-          (onSelectAll)="onGroupDirectSelectAll($event)" (onDeSelect)="onGroupDirectDeSelect($event)"
-          (onDeSelectAll)="onGroupDirectDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -2489,9 +2489,6 @@
     </div>
 
     <div class="row g-3 mb-3">
-    <!-- <div class="col">      
-     
-    </div> -->
     <div class="col-sm">      
       <fieldset class="form-group mb-0">
         <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
@@ -2542,23 +2539,8 @@
         <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
         <label class="form-check-label text-bold-600 " for="">In Next</label> 
       </div>
-      <!-- <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due</mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div> -->
     </div>
-    <!-- <div  class="row g-3 mb-3">
-      
-    </div> -->
     <div *ngIf="this.InNext==true" class="row g-3 mb-3">
-      <!-- <div class="col-4">
-        <input class="form-control form-small" id="" placeholder="Months" type="number" formControlName="dateType">
-      </div> -->
       <div class="col-sm">
         <label>Months</label>
         <fieldset class="form-group mb-0">
@@ -2595,12 +2577,13 @@
     <br>
     <form [formGroup]="MaintenanceToPlanSearchForm" (ngSubmit)="OnSubmitSearch(MaintenanceToPlanSearchForm)">
       <div class="row g-3 mb-3">
-        <div class="col-sm">
+        <div class="col-sm mt-0">
           <div class="form-group mb-0">
           <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
       </div>
@@ -2633,10 +2616,6 @@
             {{item.jobType | titlecase}}
           </option>
         </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupPlanSelect($event)"  
-          (onSelectAll)="onGroupPlanSelectAll($event)" (onDeSelect)="onGroupPlanDeSelect($event)"
-          (onDeSelectAll)="onGroupPlanDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -2663,9 +2642,6 @@
     </div>
 
     <div class="row g-3 mb-3">
-    <!-- <div class="col">      
-      
-    </div> -->
     <div class="col-sm">      
       <fieldset class="form-group mb-0">
         <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
@@ -2700,18 +2676,6 @@
       </div>
       <div class="col-sm"></div>
     </div>
-
-    <!-- <div class="row g-3 mb-3">
-      <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due </mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div>
-    </div> -->
     <div class="row g-3 mb-3">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (click)="RemoveDateInput()" [(ngModel)]="OverDue">
@@ -2727,23 +2691,8 @@
         <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
         <label class="form-check-label text-bold-600 " for="">In Next</label> 
       </div>
-      <!-- <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due</mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div> -->
     </div>
-    <!-- <div  class="row g-3 mb-3">
-      
-    </div> -->
     <div *ngIf="this.InNext==true" class="row g-3 mb-3">
-      <!-- <div class="col-4">
-        <input class="form-control form-small" id="" placeholder="Months" type="number" formControlName="dateType">
-      </div> -->
       <div class="col-sm">
         <label>Months</label>
         <fieldset class="form-group mb-0">
@@ -2781,12 +2730,13 @@
     <br>
     <form  [formGroup]="WorkOrderSearchForm" (ngSubmit)="OnSubmitWorkOrderSearch(WorkOrderSearchForm)">
       <div class="row g-3 mb-3">
-        <div class="col-sm">
+        <div class="col-sm mt-0">
           <div class="form-group mb-0">
           <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="WorkOrderFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
       </div>
@@ -2818,10 +2768,6 @@
             {{item.jobType | titlecase}}
           </option>
         </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupWorkOrderSelect($event)"  
-          (onSelectAll)="onGroupWorkOrderSelectAll($event)" (onDeSelect)="onGroupWorkOrderDeSelect($event)"
-          (onDeSelectAll)="onGroupWorkOrderDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -2874,18 +2820,6 @@
       </div>
       <div class="col-sm"></div>
     </div>
-
-    <!-- <div class="row g-3 mb-3">
-      <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due </mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div>
-    </div> -->
     <div class="row g-3 mb-3">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (click)="RemoveDateInput()" [(ngModel)]="OverDue">
@@ -2901,23 +2835,8 @@
         <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
         <label class="form-check-label text-bold-600 " for="">In Next</label> 
       </div>
-      <!-- <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due</mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div> -->
     </div>
-    <!-- <div  class="row g-3 mb-3">
-      
-    </div> -->
     <div *ngIf="this.InNext==true" class="row g-3 mb-3">
-      <!-- <div class="col-4">
-        <input class="form-control form-small" id="" placeholder="Months" type="number" formControlName="dateType">
-      </div> -->
       <div class="col-sm">
         <label>Months</label>
         <fieldset class="form-group mb-0">
@@ -2954,12 +2873,13 @@
     <br>
     <form  [formGroup]="PostponeJobSearchForm" (ngSubmit)="OnSubmitPostponeSearch(PostponeJobSearchForm)">
       <div class="row g-3 mb-3">
-        <div class="col-sm">
+        <div class="col-sm mt-0">
           <div class="form-group mb-0">
           <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="PostponeJobFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
       </div>
@@ -2991,10 +2911,6 @@
             {{item.jobType | titlecase}}
           </option>
         </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupPostponeSelect($event)"  
-          (onSelectAll)="onGroupPostponeSelectAll($event)" (onDeSelect)="onGroupPostponeDeSelect($event)"
-          (onDeSelectAll)="onGroupPostponeDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -3041,9 +2957,6 @@
         </select>
       </fieldset>
     </div>
-    <!-- <div class="col">
-      
-    </div> -->
     </div>
     <div class="row g-3 mb-3">
       <div class="col-4">        
@@ -3075,23 +2988,8 @@
         <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
         <label class="form-check-label text-bold-600 " for="">In Next</label> 
       </div>
-      <!-- <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due</mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div> -->
     </div>
-    <!-- <div  class="row g-3 mb-3">
-      
-    </div> -->
     <div *ngIf="this.InNext==true" class="row g-3 mb-3">
-      <!-- <div class="col-4">
-        <input class="form-control form-small" id="" placeholder="Months" type="number" formControlName="dateType">
-      </div> -->
       <div class="col-sm">
         <label>Months</label>
         <fieldset class="form-group mb-0">
