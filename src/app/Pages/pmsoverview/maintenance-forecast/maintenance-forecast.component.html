@@ -1719,7 +1719,7 @@
                   </td>
                   <td>
                  <input type="date" id='{{"nextScheduleDate"+planCrew.shipComponentJobLinkId}}'
-                      class="form-control form-small abcd" style="border: 1px solid red;">
+                      class="form-control form-small abcd" style="border: 1px solid lightsalmon;">
                   </td>
                 </tr>
               </table>
@@ -1795,11 +1795,11 @@
                       -{{planCrew.shipComponentCode}}
                     </td>
                     <td >
-                      <input type="date" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}' style="border: 1px solid red;"
-                        class="form-control form-small abcd"   >
+                      <input type="date" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}' style="border: 1px solid lightsalmon;"
+                        class="form-control form-small abcd">
                     </td>
                     <td>
-                      <input type="number"  min="0" style="border: 1px solid red;" *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'" id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
+                      <input type="number"  min="0" style="border: 1px solid lightsalmon;" *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'" id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
                         class="form-control form-small m-l-5">
                     </td>
                     <td>
@@ -1821,7 +1821,7 @@
                         class="form-control m-l-5 abcd"></textarea>
                     </td>                   
                     <td>
-                      <textarea rows="1" style="border: 1px solid red; width: 95%;" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}'
+                      <textarea rows="1" style="border: 1px solid lightsalmon; width: 95%;" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}'
                         class="form-control m-l-5 abcd" *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'"></textarea>
                       <!-- <input type="text" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
                     </td>

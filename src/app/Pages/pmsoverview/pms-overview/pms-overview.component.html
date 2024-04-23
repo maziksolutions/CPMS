@@ -1035,12 +1035,13 @@
     <br>
     <form [formGroup]="OverviewSearchForm" (ngSubmit)="SearchSubmit()">
       <div class="row g-3 mb-3">
-        <div class="col-sm">
+        <div class="col-sm mt-0">
           <div class="form-group mb-0">
             <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
             <!-- <mat-radio-group aria-label="Select an option" [(ngModel)]="FilterToggle" formControlName="filterType">
               <mat-radio-button [value]="8" class=" m-r-10">Match All</mat-radio-button>
               <mat-radio-button [value]="9" [checked]="true" class=" m-r-10">Match Any</mat-radio-button>
@@ -1073,12 +1074,17 @@
         <mat-radio-button [value]="1" [checked]="true" (click)="ComponentName()" class=" m-r-10">Component Name</mat-radio-button>
         <mat-radio-button [value]="2" (click)="ComponentType()" class=" m-r-10">Component Code</mat-radio-button>
       </mat-radio-group> -->
+      <div class="col-sm mt-0">
       <p-radioButton class=" m-r-10" [value]="1" formControlName="componentFilterType" (click)="ComponentName()"></p-radioButton>
-      <label class="form-group">Component Name</label>
+      <label class="form-group mb-0">Component Name</label>
+      &nbsp;&nbsp;
       <p-radioButton  [value]="2" [(ngModel)]="FilterComponentToggle" formControlName="componentFilterType" class=" m-r-10" (click)="ComponentType()"></p-radioButton>
-      <label class="form-group">Component Code</label>
+      <label class="form-group mb-0">Component Code</label>
+    </div>
+  </div>
+  <div class="row g-2 mb-3">
         <div *ngIf="this.ComponentNameToggle == true" class="col-sm">
-          <!-- <label for="" class="m-b-5">Component Name</label> -->
+          <label for="" class="m-b-5">Component Name</label>
           <ng-multiselect-dropdown placeholder="Select Components" [data]="components" 
             class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)"
             (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
