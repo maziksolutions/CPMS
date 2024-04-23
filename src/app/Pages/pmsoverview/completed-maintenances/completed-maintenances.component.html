@@ -17,8 +17,8 @@
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
                   {{item.fleetName | titlecase}}
                 </option>
-              </select> 
-  <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span> 
+              </select> &nbsp;
+  <!-- <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>  -->
               <select class="form-control form-small form-select mb-d3" formControlName="vesselId"
                 (change)="filteredData()" *ngIf="targetLoc=='Office'">
                 <option selected="" value="0" disabled>Select Ship</option>
