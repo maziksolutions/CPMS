@@ -15,12 +15,12 @@
         <div class="col-lg-9">
           <form [formGroup]="searchForm" >
           <div class="form-inline float-end mt-2">
-            <select class="form-control form-small form-select" formControlName="vesselId" (change)="filteredData()">
+            <!-- <select class="form-control form-small form-select" formControlName="vesselId" (change)="filteredData()">
               <option selected="" value="0" disabled>Select Ship</option>
               <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                 {{item.vesselName | titlecase}}
               </option>
-  </select> &nbsp;
+  </select> &nbsp; -->
             <select class="form-control form-small form-select" #docStatus formControlName="status" (change)="loaddata($any($event.target).value)">
               <option selected="" value="0">Active Data</option>
               <option value="1">Archive Data</option>

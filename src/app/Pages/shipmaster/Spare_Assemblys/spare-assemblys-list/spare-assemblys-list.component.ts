@@ -69,7 +69,7 @@ $('#spareAssemblysList').addClass('active');
    
 this.loadRights();
 
-this.loadVessels();
+// this.loadVessels();
   }
   get sfm() { return this.searchForm.controls };
   ngAfterViewInit()
@@ -96,7 +96,7 @@ this.loadVessels();
 
   filteredData() {
     this.VesselId = this.sfm.vesselId.value;
-    localStorage.setItem('searchVessel',this.VesselId)
+    // localStorage.setItem('searchVessel',this.VesselId)
     this.page = 1; this.pageNumber = 0;
     this.loadData(this.flag);
   }
@@ -158,19 +158,19 @@ console.log(error);
       });
     }
   }
-  loadVessels() {
-    this.vesselManagementService.getVessels(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.vessels = response.data;
-        } else {
-          this.vessels = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  // loadVessels() {
+  //   this.vesselManagementService.getVessels(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         this.vessels = response.data;
+  //       } else {
+  //         this.vessels = [];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
 
   DeleteData() {
     var message = ""

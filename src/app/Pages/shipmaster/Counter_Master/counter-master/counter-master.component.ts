@@ -70,7 +70,7 @@ export class CounterMasterComponent implements OnInit{
   }
   
   this.loadRights();
-  this.loadVessels();
+  //this.loadVessels();
  
 }
 
@@ -98,19 +98,19 @@ ngAfterViewInit()
 
 get sfm() { return this.searchForm.controls };
 
-loadVessels() {
-  this.vesselManagementService.getVessels(0)
-    .subscribe((response) => {
-      if (response.status) {
-        this.vessels = response.data;
-      } else {
-        this.vessels = [];
-      }
-    },
-      (error) => {
-        console.log(error);
-      })
-}
+// loadVessels() {
+//   this.vesselManagementService.getVessels(0)
+//     .subscribe((response) => {
+//       if (response.status) {
+//         this.vessels = response.data;
+//       } else {
+//         this.vessels = [];
+//       }
+//     },
+//       (error) => {
+//         console.log(error);
+//       })
+// }
 Updatedata(id) {
   this.router.navigateByUrl('/shipmaster/addCounterMaster?id='+ id)
  }
@@ -170,7 +170,7 @@ loaddata(status: number) {
 }
 filteredData() {
   this.VesselId = this.sfm.vesselId.value;
-  localStorage.setItem('searchVessel',this.VesselId)
+  // localStorage.setItem('searchVessel',this.VesselId)
   this.page = 1; this.pageNumber = 0;
   this.loaddata(this.flag);
 }

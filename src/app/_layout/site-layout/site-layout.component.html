@@ -488,8 +488,37 @@
             </ul>
           </div>
           <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
+            
             <li routerLinkActive="active" class="nav-item">
-              Switch Theme
+              <form [formGroup]="searchForm">
+              <select class="form-control form-small form-select " *ngIf="targetLoc=='Office'" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
+                <option selected="" value="" disabled>Select Vessel Group</option>
+                <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
+                  {{item.fleetName | titlecase}}
+                </option>
+              </select> 
+            </form>
+            </li>
+            &nbsp;
+              <li routerLinkActive="active" class="nav-item">
+                <form [formGroup]="searchForm">
+              <!-- <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span> -->
+              <select class="form-control form-small form-select " *ngIf="targetLoc=='Office'"  formControlName="vesselId" (change)="filteredData()">
+                <option value="0" disabled>Select Ship</option>
+                <option *ngFor="let item of vessels" value="{{item.vesselId}}">
+                  {{item.vesselName | titlecase}}
+                </option>
+              </select>
+            </form>
+            </li>
+&nbsp;
+            <li routerLinkActive="active" class="nav-item">
+           
+
+              <a class="nav-link px-0" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false" (click)="refreshVessel()">
+              <div class="fas fa-sync" data-fa-transform="shrink-6" style="font-size: 33px;"></div>
+            </a>
             </li>
             <li routerLinkActive="active" class="nav-item">
               <div class="theme-control-toggle fa-icon-wait px-2">

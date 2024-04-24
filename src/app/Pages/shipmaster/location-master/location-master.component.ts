@@ -184,12 +184,13 @@ console.log(error);
   } 
 
  //#region   Manage Groups
- submitGroup(vesselId) {
-  if (vesselId <= 0) {
+ submitGroup() {
+  this.VesselId = localStorage.getItem('searchVessel');
+  if (this.VesselId <= 0) {
     this.swal.info("Please select vessel first.")
   }
   else {
-    this.groupFrm.controls.vesselId.setValue(vesselId)
+    this.groupFrm.controls.vesselId.setValue(this.VesselId)
     this.groupFrm.controls.departmentId.setValue(this.searchForm.controls.departmentId.value)
     this.groupFrm.controls.location.setValue(this.location);
     if (this.isParent == true)
@@ -201,7 +202,7 @@ console.log(error);
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
-          this.loadLocationTree(vesselId, this.location, 'Vessel');
+          this.loadLocationTree(this.location, 'Vessel');
           this.clear();
           this.closeModal();
         }
@@ -221,8 +222,9 @@ console.log(error);
       });
   }
 }
-openFleetModal(vesselId) {
-  if (vesselId <= 0) {
+openFleetModal() {
+  this.VesselId = localStorage.getItem('searchVessel');
+  if (this.VesselId <= 0) {
     this.swal.info("Please select vessel first.")
   }
   else {
@@ -279,10 +281,10 @@ LoadParentGroup() {
 //#endregion
 
   // define method
-  loadLocationTree(shipId, location, Site) {
+  loadLocationTree(location, Site) {
     this.LoadPositions();
-    this.VesselId = shipId;
-    localStorage.setItem('searchVessel',this.VesselId)
+    this.VesselId = localStorage.getItem('searchVessel');
+    // localStorage.setItem('searchVessel',this.VesselId)
     this.isParent = false;
     this.locationGroupId = null;
     this.locationName = null;
@@ -292,14 +294,14 @@ LoadParentGroup() {
     this.dataSpareSource = [];
     this.dataSourceTree = [];
     var departmentId = this.searchForm.controls.departmentId.value;
-    if (shipId <= 0) this.swal.info('Select vessel.');
+    if (this.VesselId <= 0) this.swal.info('Select vessel.');
     else if (Site == "") this.swal.info('Select site.');
     else if (departmentId <= 0 || departmentId == null) this.swal.info('Select departmnent.');
     else {
-      this.shipId = shipId;
+      this.shipId = this.VesselId;
       this.site = Site;
       this.location = location;
-      this.shipmasterService.getLocationTree(shipId, Site, location, departmentId)
+      this.shipmasterService.getLocationTree(this.VesselId, Site, location, departmentId)
         .subscribe((data: LocationTree[]) => {
           this.dataSourceTree=this.transformData(data);
         });
@@ -371,8 +373,9 @@ LoadParentGroup() {
           })
     }
   }
-  openModalPos(vesselId) {
-    if (vesselId <= 0) {
+  openModalPos() {
+    this.VesselId = localStorage.getItem('searchVessel');
+    if (this.VesselId <= 0) {
       this.swal.info("Please select vessel first.")
     }
     else if (this.locationGroupId <= 0) {
@@ -400,16 +403,16 @@ LoadParentGroup() {
     filterValue = filterValue.toLowerCase();
     // this.dataSourcePos.filter = filterValue;
   }
-  onPositionLinkSubmit(shipId) {
-
+  onPositionLinkSubmit() {
+    this.VesselId = localStorage.getItem('searchVessel');
     const numSelected = this.dataSourcePos.filter((val) => this.selectionPositions?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no position selected');
       return;
     }
     const formData = new FormData();
-    if (shipId > 0) {
-      this.positionForm.controls.vesselId.setValue(shipId);
+    if (this.VesselId > 0) {
+      this.positionForm.controls.vesselId.setValue(this.VesselId);
       this.positionForm.controls.positionId.setValue(0);
       this.positionForm.controls.locationPositionId.setValue(0);
       this.positionForm.controls.locationGroupId.setValue(this.locationGroupId);
@@ -443,13 +446,13 @@ LoadParentGroup() {
         });
     }
   }
-  GetComponentData(positionId, vesselId, locationPositionId) {
+  GetComponentData(positionId, locationPositionId) {
     this.selectedIndex = locationPositionId;
 this.PositionId = positionId;
-this.VesseId = vesselId;
+this.VesselId = localStorage.getItem('searchVessel');
     //Get Componets by Position
     this.csfm.positionId.setValue(positionId);
-    this.csfm.vesselId.setValue(vesselId);
+    this.csfm.vesselId.setValue(this.VesselId);
     this.csfm.pageNumber.setValue(this.pageNumberComp);
     this.csfm.pageSize.setValue(this.rowsComp);
     this.shipmasterService.ComponentsPositions(this.componentSearchForm.value)
@@ -462,7 +465,7 @@ this.VesseId = vesselId;
         })
     //Get Spares by position
     this.ssfm.positionId.setValue(positionId);
-    this.ssfm.vesselId.setValue(vesselId);
+    this.ssfm.vesselId.setValue(this.VesselId);
     this.ssfm.pageNumber.setValue(this.pageNumberSpare);
     this.ssfm.pageSize.setValue(this.rowsSpare);
     this.shipmasterService.SparesByPositions(this.spareSearchForm.value)
@@ -539,13 +542,13 @@ removeLocationGroup() {
 applyComponentLinksFilter() {
   this.page = 1; this.pageNumberComp = 0;
   // this.dataSourceChild.filter = filterValue;
-  this.GetComponentData(this.PositionId,this.VesseId,this.selectedIndex)
+  this.GetComponentData(this.PositionId,this.selectedIndex)
 }
 
 applySpareFilter() {
   this.page = 1; this.pageNumberSpare = 0;
   // this.dataSpareSource.filter = filterValue;
-  this.GetComponentData(this.PositionId,this.VesseId,this.selectedIndex)
+  this.GetComponentData(this.PositionId,this.selectedIndex)
 }
 
 
@@ -609,7 +612,7 @@ onPageChangeComponent(event: any) {
   else {
   this.rows =  event.rows;
   this.pageNumber =  event.page;
-  this.GetComponentData(this.positionId,this.VesseId,this.selectedIndex);
+  this.GetComponentData(this.positionId,this.selectedIndex);
   }
 }
   onPageChangeSpare(event: any) {
@@ -619,7 +622,7 @@ onPageChangeComponent(event: any) {
     else {
     this.rows =  event.rows;
     this.pageNumber =  event.page;
-    this.GetComponentData(this.positionId,this.VesseId,this.selectedIndex);
+    this.GetComponentData(this.positionId,this.selectedIndex);
     }
 }
 }

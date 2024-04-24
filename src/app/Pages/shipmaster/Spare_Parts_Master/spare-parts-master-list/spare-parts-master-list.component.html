@@ -13,14 +13,14 @@
           <form [formGroup]="searchForm">
             <div class="form-inline float-end m-t-10">
   
-              <select class="form-control form-small form-select mb-d3" formControlName="vesselId"
+              <!-- <select class="form-control form-small form-select mb-d3" formControlName="vesselId"
                 (change)="filteredData()">
                 <option selected="" value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
               </select>
-              <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>
+              <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span> -->
               <select class="form-control form-small form-select mb-d3" #docStatus formControlName="status"
                 (change)="loaddata($any($event.target).value)">
                 <option selected="" value="0">Active Data</option>

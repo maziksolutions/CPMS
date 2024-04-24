@@ -10,27 +10,27 @@
         <div class="col-auto ms-auto">
           <form [formGroup]="searchForm">
             <div class="form-inline m-t-13 m-r-5">             
-              <select class="form-control form-small form-select mb-d3 me-3" formControlName="vesselId"  #shipId (change)="loadLocationTree(shipId.value,location.value,site.value)">
+              <!-- <select class="form-control form-small form-select mb-d3 me-3" formControlName="vesselId"  #shipId (change)="loadLocationTree(location.value,site.value)">
                 <option selected="" value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
-              </select>    
+              </select>     -->
               
-              <select class="form-control form-small form-select mb-d3 me-3" formControlName="location" #location required (change)="loadLocationTree(shipId.value,location.value,site.value)">
+              <select class="form-control form-small form-select mb-d3 me-3" formControlName="location" #location required (change)="loadLocationTree(location.value,site.value)">
                 <option value="" disabled>Site</option>
                 <option value="Work">Working Location</option>
                 <option value="Store">Storage Location</option>
               </select>
 
-              <select class="form-control form-small form-select mb-d3 me-3" formControlName="type" #site maxlength="100" required (change)="loadLocationTree(shipId.value,location.value,site.value)">
+              <select class="form-control form-small form-select mb-d3 me-3" formControlName="type" #site maxlength="100" required (change)="loadLocationTree(location.value,site.value)">
                 <option value="" disabled>Site</option>
                 <option value="Vessel">Vessel</option>
                 <!-- <option value="Shore">Shore</option> -->
               </select>
 
               <select class="form-control form-small form-select mb-d3 me-3" id="basicSelect" 
-              formControlName="departmentId" (change)="loadLocationTree(shipId.value,location.value,site.value)">
+              formControlName="departmentId" (change)="loadLocationTree(location.value,site.value)">
               <option value="" disabled>Department</option>
               <option *ngFor="let item of vesselDepartments" value="{{item.departmentId}}">{{item.departmentName | titlecase}}</option>
             </select>
@@ -57,7 +57,7 @@
                     </div>
                   </div>
                   <div class="col-auto ms-auto">
-                    <a *ngIf="rights?.addRight" class="px-1" type="button" (click)="openFleetModal(shipId.value)" data-bs-toggle="modal"
+                    <a *ngIf="rights?.addRight" class="px-1" type="button" (click)="openFleetModal()" data-bs-toggle="modal"
                     aria-expanded="false" title="" matTooltip="Add Location Group"><i class="fas fa-plus text-primary"></i></a>  
                     <a *ngIf="rights?.deleteRight" class="px-1" type="button" data-bs-toggle="tooltip"   (click)="removeLocationGroup()"
                     data-bs-placement="top" data-bs-original-title="Delete" aria-label=""><i class="fas fa-trash text-danger"></i></a>
@@ -96,7 +96,7 @@
                 <label class="text-bold-600 mb-0">Positions</label> 
             </div>
             <div class="col-auto ms-auto">
-        <a *ngIf="rights?.addRight" class="px-1" type="button" (click)="openModalPos(shipId.value)" data-bs-toggle="modal"
+        <a *ngIf="rights?.addRight" class="px-1" type="button" (click)="openModalPos()" data-bs-toggle="modal"
         aria-expanded="false" title="" matTooltip="Add Positions"><i class="fas fa-plus text-primary"></i></a> 
         </div>
         </div>
@@ -135,7 +135,7 @@
               <ng-template pTemplate="body" let-data>
                 <tr>
                   <td pTooltip="{{data.position?.position}}" tooltipPosition="bottom">
-                    <span> <a (click)="GetComponentData(data.positionId, shipId.value,data.locationPositionId)"   class="show px-2 m-r-5" type="button"  type="button"> 
+                    <span> <a (click)="GetComponentData(data.positionId,data.locationPositionId)"   class="show px-2 m-r-5" type="button"  type="button"> 
                         {{data.position?.position}}</a></span>
                 </td>
                 <td>
@@ -424,7 +424,7 @@
   aria-hidden="true" data-bs-backdrop="static">
   <div class="modal-dialog modal-xl mt-6" role="document">
     <div class="modal-content border-0" >
-      <form [formGroup]="groupFrm" (ngSubmit)="submitGroup(shipId.value)">
+      <form [formGroup]="groupFrm" (ngSubmit)="submitGroup()">
         <div class="modal-header">
 
           <div class="col-xl-6 col-lg-12" >
@@ -482,7 +482,7 @@
   aria-hidden="true">
   <div class="modal-dialog mt-6" role="document">
     <div class="modal-content border-0">
-      <form [formGroup]="positionForm" (ngSubmit)="onPositionLinkSubmit(shipId.value)">
+      <form [formGroup]="positionForm" (ngSubmit)="onPositionLinkSubmit()">
         <div class="modal-header">
 
           <div class="col-xl-4 col-lg-12" >

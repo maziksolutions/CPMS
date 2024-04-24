@@ -24,7 +24,7 @@ declare let Swal,$;
 export class MaintenanceMasterListComponent implements OnInit {
   dataSource:any[];
   selection:any[];page: number = 1;ShipMaintenanceId: any;flag;PageTotal: number;
-  Id: any; vessels:any;
+  Id: any; 
   VesselId:any;searchForm: FormGroup;
   targetLoc: string;
   rights:RightsModel;
@@ -69,7 +69,7 @@ export class MaintenanceMasterListComponent implements OnInit {
     }
     
     this. loadRights();
-    this.loadVessels();
+    //this.loadVessels();
     
   }
 
@@ -114,19 +114,19 @@ console.log(error);
     })
   } 
 
-  loadVessels() {
-    this.vesselManagementService.getVessels(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.vessels = response.data;
-        } else {
-          this.vessels = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  // loadVessels() {
+  //   this.vesselManagementService.getVessels(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         this.vessels = response.data;
+  //       } else {
+  //         this.vessels = [];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
   Updatedata(id) {
     this.router.navigateByUrl('/shipmaster/addShipPms?id='+ id)
    }
@@ -174,7 +174,7 @@ console.log(error);
   }
   filteredData() {
     this.VesselId = this.sfm.vesselId.value;
-    localStorage.setItem('searchVessel',this.VesselId)
+    // localStorage.setItem('searchVessel',this.VesselId)
     this.page = 1; this.pageNumber = 0;
     this.loaddata(this.flag);
   }

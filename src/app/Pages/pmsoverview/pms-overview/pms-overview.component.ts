@@ -14,6 +14,7 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import { environment } from 'src/environments/environment';
 import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { ActivatedRoute } from '@angular/router';
 declare let $: any;
 @Component({
   selector: 'app-pms-overview',
@@ -96,7 +97,6 @@ export class PmsOverviewComponent implements OnInit {
     CompletedId: number;
     defaultFleetId: any;
     vesselName: string;
-
     constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
       private unitmasterService: UnitmasterService,private pmsHierarchyService: PMSHierarchyService,private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private ngxUiLoaderService:NgxUiLoaderService
     ) { }
@@ -104,7 +104,7 @@ export class PmsOverviewComponent implements OnInit {
     ngOnInit(): void {
       this.targetLoc=environment.location; 
       if(environment.location=='Vessel')
-      this.vesselName=environment.vesselname;   
+      this.vesselName=environment.vesselname;  
       this.ComponentNameToggle = true;
       this.componentForm = this.fb.group({
         shipComponentId: [0],
@@ -226,24 +226,47 @@ export class PmsOverviewComponent implements OnInit {
       this.loadJobGroup();
       //this.loadProcedure();
       this.loadReference();
-      this.loadUserFleetData();  
+     // this.loadUserFleetData();  
       this.loadMakers(); 
       //this.searchForm.controls.fleetId.setValue('');
       this.searchForm.controls.vesselId.setValue(0);
     }
+    // ngAfterViewInit()
+    // {      
+    //   if(this.targetLoc=='Vessel')
+    //   {
+    //   this.VesselId=environment.vesselId; 
+    //   this.searchForm.controls.vesselId.setValue(this.VesselId);
+    //   this.searchForm.controls.vesselId.disable();
+    //   }
+    //   else
+    //   { 
+    //   this.VesselId=null;
+    //   }    
+    // }
+
     ngAfterViewInit()
-    {      
+    {
       if(this.targetLoc=='Vessel')
       {
       this.VesselId=environment.vesselId; 
-      this.searchForm.controls.vesselId.setValue(this.VesselId);
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       }
-      else
-      { 
-      this.VesselId=null;
-      }    
+      {
+        if(localStorage.getItem('searchVessel')){
+      this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+        else{
+          this.VesselId =null;
+        }
+      }
+      
     }
+
+
+
     get fm() { return this.shipComponentForm.controls };
     get sfm() { return this.searchForm.controls };
     get ssfm() { return this.OverviewSearchForm.controls };
@@ -1006,32 +1029,32 @@ getWorkOrder(id) {
         }  
 
          //Load My Fleet
-         loadUserFleetData() {
-          this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-            .subscribe(response => {
-              this.myFleet= response.data;     
-              if(response.data.filter(x=>x.fleetName=='Default Vessels').length>0) 
-              {        
-              this.defaultFleetId=response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']; 
-              this.filteredVessels(response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']);  
-              }            
-            });
-        }
+        //  loadUserFleetData() {
+        //   this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
+        //     .subscribe(response => {
+        //       this.myFleet= response.data;     
+        //       if(response.data.filter(x=>x.fleetName=='Default Vessels').length>0) 
+        //       {        
+        //       this.defaultFleetId=response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']; 
+        //       this.filteredVessels(response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']);  
+        //       }            
+        //     });
+        // }
 
-        filteredVessels(id)
-        {
-          this.sfm.fleetId.setValue(id);      
-          this.VesselId=null;
-          var vesselList=this.myFleet.filter(x=>x.userFleetId==id)[0]["vessels"];
+        // filteredVessels(id)
+        // {
+        //   this.sfm.fleetId.setValue(id);      
+        //   this.VesselId=null;
+        //   var vesselList=this.myFleet.filter(x=>x.userFleetId==id)[0]["vessels"];
 
-         if(vesselList!=null || vesselList!=undefined)
-         {        
-          this.vessels=this.fullVesselList.filter(x=>vesselList.split(",").includes(x.vesselId.toString()));          
-         }             
-          this.page = 1; this.currentPage = 0;   
-          this.loadShipComponentList(this.sfm.componentId.value, this.searchForm.controls.type.value);   
+        //  if(vesselList!=null || vesselList!=undefined)
+        //  {        
+        //   this.vessels=this.fullVesselList.filter(x=>vesselList.split(",").includes(x.vesselId.toString()));          
+        //  }             
+        //   this.page = 1; this.currentPage = 0;   
+        //   this.loadShipComponentList(this.sfm.componentId.value, this.searchForm.controls.type.value);   
          
-        }  
+        // }  
 
         //#region  Excel
 

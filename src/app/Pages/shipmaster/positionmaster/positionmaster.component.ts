@@ -61,7 +61,7 @@ export class PositionmasterComponent implements OnInit{
          } 
          this.loadRights();
      
-         this.loadVessels();
+        // this.loadVessels();
          this.VesselId = localStorage.getItem('searchVessel');
          if (this.VesselId != null) {
            this.searchForm.controls.vesselId.setValue(this.VesselId);
@@ -106,23 +106,23 @@ export class PositionmasterComponent implements OnInit{
       }
       filteredData() {
         this.VesselId = this.sfm.vesselId.value;
-        localStorage.setItem('searchVessel', this.VesselId)
+        // localStorage.setItem('searchVessel', this.VesselId)
         this.page = 1; this.pageNumber = 0;
         this.loaddata(this.flag);
       }
-      loadVessels() {
-        this.vesselManagementService.getVessels(0)
-          .subscribe((response) => {
-            if (response.status) {
-              this.vessels = response.data;
-            } else {
-              this.vessels = [];
-            }
-          },
-            (error) => {
-              console.log(error);
-            })
-      }
+      // loadVessels() {
+      //   this.vesselManagementService.getVessels(0)
+      //     .subscribe((response) => {
+      //       if (response.status) {
+      //         this.vessels = response.data;
+      //       } else {
+      //         this.vessels = [];
+      //       }
+      //     },
+      //       (error) => {
+      //         console.log(error);
+      //       })
+      // }
 
       loaddata(status: number) {
         this.selection=[];

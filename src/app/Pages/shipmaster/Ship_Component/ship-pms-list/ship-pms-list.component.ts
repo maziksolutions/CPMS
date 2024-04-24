@@ -66,7 +66,7 @@ export class ShipPmsListComponent implements OnInit{
       
       this.loadRights();
      
-      this.loadVessels();
+      // this.loadVessels();
     }
     get sfm() { return this.searchForm.controls };
 
@@ -107,22 +107,22 @@ export class ShipPmsListComponent implements OnInit{
       })
     }
   
-    loadVessels() {
-      this.vesselManagementService.getVessels(0)
-        .subscribe((response) => {
-          if (response.status) {
-            if (this.targetLoc == 'Vessel')
-              this.vessels = response.data.filter(x => x.vesselId == environment.vesselId);
-            else
-              this.vessels = response.data;
-          } else {
-            this.vessels = [];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
+    // loadVessels() {
+    //   this.vesselManagementService.getVessels(0)
+    //     .subscribe((response) => {
+    //       if (response.status) {
+    //         if (this.targetLoc == 'Vessel')
+    //           this.vessels = response.data.filter(x => x.vesselId == environment.vesselId);
+    //         else
+    //           this.vessels = response.data;
+    //       } else {
+    //         this.vessels = [];
+    //       }
+    //     },
+    //       (error) => {
+    //         console.log(error);
+    //       })
+    // }
   
     Updatedata(id) {
       this.router.navigateByUrl('/shipmaster/addShipPms?id=' + id)
@@ -170,7 +170,7 @@ export class ShipPmsListComponent implements OnInit{
 
     filteredData() {
       this.VesselId = this.sfm.vesselId.value;
-      localStorage.setItem('searchVessel',this.VesselId)
+      // localStorage.setItem('searchVessel',this.VesselId)
       this.page = 1; this.pageNumber = 0;
       this.loaddata(this.flag);
     }

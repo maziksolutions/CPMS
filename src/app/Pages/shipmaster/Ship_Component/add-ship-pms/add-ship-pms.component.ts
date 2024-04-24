@@ -809,6 +809,9 @@ this.slfm.isSimilar.setValue(false);
           this.ShipCompId = data.componentId;
           this.cancelEditComponent();
         }
+        else if (data.message == "duplicateCode") {
+          this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
+        }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
         }

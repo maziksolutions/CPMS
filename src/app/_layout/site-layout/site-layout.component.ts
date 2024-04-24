@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum, pmsStepEnum, registerNavEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -8,6 +8,7 @@ import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { environment } from 'src/environments/environment';
 declare let Swal, PerfectScrollbar: any,$: any;
 @Component({
   selector: 'app-site-layout',
@@ -43,12 +44,13 @@ export class SiteLayoutComponent implements OnInit{
   location:any;
   email:any;
   companyName:any;
-  currentRoute: string;
+  currentRoute: string;searchForm: FormGroup;
   routeUrl:any;
   abUrl: string;
   selectVessel: string[] = [];
   dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   vesselss: any;
+  vesselNull:string;
   userFleetForm: FormGroup;
   objProcR:any;
   userFleetdataSource:any[];
@@ -60,14 +62,19 @@ export class SiteLayoutComponent implements OnInit{
   selectedVessel: string[] = [];
   notifications: any;
   userLoc: any;
+  targetLoc: string;
+  VesselId: any;
+  myFleet: any;defaultFleetId: any;vessels: any;fullVesselList: any;
   constructor(private authStatusService: AuthStatusService,private userManagementService: UserManagementService
     ,private vesselManagementService: VesselManagementService,private swal: SwalToastService,private router: Router, private fb: FormBuilder) {
       var url= window.location.href; 
       this.routeUrl=url.split('//')[1].split('/')[1].toString(); 
      }
      ngOnInit(): void {  
+      this.targetLoc=environment.location;
       this.userLoc=localStorage.getItem(Keys.site); 
       this.userId = this.authStatusService.userId();
+      
       this.changePassForm = this.fb.group({
         userId: [ this.userId ],
         oldPass: ['', Validators.required],
@@ -80,7 +87,10 @@ export class SiteLayoutComponent implements OnInit{
         fleetName:['', [Validators.required]],
         vessels:[''],      
       });
-  
+      this.searchForm = this.fb.group({ 
+        vesselId: [''],
+        fleetId:[''],
+      });
       this.dropdownVesselSetting = {
         singleSelection: false,
         idField: 'vesselId',
@@ -90,6 +100,7 @@ export class SiteLayoutComponent implements OnInit{
         itemsShowLimit: 1,
         allowSearchFilter: true
       };
+      this.loadVesselss();
       this.loadRights();
       this.loadModules();
       this.loadName();
@@ -97,9 +108,84 @@ export class SiteLayoutComponent implements OnInit{
       this.loadNotifications();
       this.loadRightsPms();
       this.loadRightsSetUp();
+      this.loadUserFleetDatas();
     }
     get fm() { return this.changePassForm.controls };
+    get sfm() { return this.searchForm.controls };
   get uflfm() { return this.userFleetForm.controls };
+
+  ngAfterViewInit()
+    {      
+      if(this.targetLoc=='Vessel')
+      {
+      this.VesselId=environment.vesselId;
+      this.searchForm.controls.vesselId.setValue(this.VesselId);
+      this.searchForm.controls.vesselId.disable();
+      
+      // localStorage.setItem('searchVessel',this.sfm.vesselId.value);
+      }
+      else
+      { 
+        if(localStorage.getItem('searchVessel')){
+          this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+            this.VesselId = localStorage.getItem('searchVessel');
+          }
+          else{
+            this.searchForm.controls.vesselId.setValue(0);
+            this.VesselId = null;
+      }
+      }    
+    }
+    refreshVessel(){
+      // this.loadUserFleetDatas();
+      this.vesselNull = '0';
+       localStorage.setItem('searchVessel',this.vesselNull);
+      this.searchForm.controls.vesselId.setValue(0);
+      this.VesselId = null;
+       window.location.reload();
+    }
+    filteredData() {
+      this.VesselId = this.sfm.vesselId.value;
+      localStorage.setItem('searchVessel',this.sfm.vesselId.value);
+      window.location.reload();
+    }
+    loadUserFleetDatas() {
+      this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
+        .subscribe(response => {
+          this.myFleet= response.data;     
+          if(response.data.filter(x=>x.fleetName=='Default Vessels').length>0) 
+          {        
+          this.defaultFleetId=response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']; 
+          this.filteredVessels(response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']);  
+          }            
+        });
+    }
+    filteredVessels(id)
+    {
+       this.sfm.fleetId.setValue(id);      
+      this.VesselId=null;
+      var vesselList=this.myFleet.filter(x=>x.userFleetId==id)[0]["vessels"];
+
+     if(vesselList!=null || vesselList!=undefined)
+     {        
+      this.vessels=this.fullVesselList.filter(x=>vesselList.split(",").includes(x.vesselId.toString()));          
+     }        
+    }  
+    loadVesselss() {
+      this.vesselManagementService.getVessels(0)
+        .subscribe((response) => {
+          if (response.status) {
+            this.vessels = response.data;
+            this.fullVesselList= response.data;
+          } else {
+            this.vessels = [];
+            this.fullVesselList=[];
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
   loadRights() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.masterMenus.join(',')).subscribe((response) => {
       if (response.status) {
