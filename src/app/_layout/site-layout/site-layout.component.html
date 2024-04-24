@@ -500,9 +500,10 @@
             </form>
             </li>
             &nbsp;
+           
               <li routerLinkActive="active" class="nav-item">
                 <form [formGroup]="searchForm">
-              <!-- <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span> -->
+              
               <select class="form-control form-small form-select " *ngIf="targetLoc=='Office'"  formControlName="vesselId" (change)="filteredData()">
                 <option value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
@@ -520,6 +521,7 @@
               <div class="fas fa-sync" data-fa-transform="shrink-6" style="font-size: 33px;"></div>
             </a>
             </li>
+            <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span>
             <li routerLinkActive="active" class="nav-item">
               <div class="theme-control-toggle fa-icon-wait px-2">
                 <input class="form-check-input ms-0 theme-control-toggle-input" id="themeControlToggle" type="checkbox"
