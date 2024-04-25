@@ -155,8 +155,10 @@ export class SiteLayoutComponent implements OnInit {
         if (localStorage.getItem('searchFleet')) {
           this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
           this.VesselId = null;
-          var vesselList = this.myFleet.filter(x => x.userFleetId == Id)[0]["vessels"];
+          var Ids = localStorage.getItem('searchFleet');
+          var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];
           if (vesselList != null || vesselList != undefined) {
+            localStorage.setItem('vesselList', vesselList);
             this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
           }
         }
@@ -170,6 +172,7 @@ export class SiteLayoutComponent implements OnInit {
             this.VesselId = null;
             var vesselList = this.myFleet.filter(x => x.userFleetId == Id)[0]["vessels"];
             if (vesselList != null || vesselList != undefined) {
+              localStorage.setItem('vesselList', vesselList);
               this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
             }
           }
@@ -184,6 +187,7 @@ export class SiteLayoutComponent implements OnInit {
     this.VesselId = null;
     var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
     if (vesselList != null || vesselList != undefined) {
+      localStorage.setItem('vesselList', vesselList);
       this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
     }
     window.location.reload();
