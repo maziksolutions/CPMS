@@ -12,26 +12,26 @@
           <form [formGroup]="searchForm">
             <div class="form-inline float-end m-t-10">
   
-              <select class="form-control form-small form-select mb-d3" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)" *ngIf="targetLoc=='Office'">
+              <!-- <select class="form-control form-small form-select mb-d3" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)" *ngIf="targetLoc=='Office'">
                 <option selected="" value="0" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
                   {{item.fleetName | titlecase}}
                 </option>
-              </select> 
-  <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block" *ngIf="targetLoc=='Office'">|</span> 
+              </select>  -->
+  <!-- <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block" *ngIf="targetLoc=='Office'">|</span> 
               <select class="form-control form-small form-select mb-d3" formControlName="vesselId"
                 (change)="filteredData()" #vessel *ngIf="targetLoc=='Office'">
                 <option selected="" value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of fleetVessel" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
-              </select>
+              </select> -->
              
               <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
                 <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{SiteVesselName}}
                 </div>
   
-              <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>
+              <!-- <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span> -->
   
               <input type="text" class="form-control form-small mb-d3 d-input" 
                 formControlName="keyword" placeholder="Search" (keydown.enter)="filteredData()"

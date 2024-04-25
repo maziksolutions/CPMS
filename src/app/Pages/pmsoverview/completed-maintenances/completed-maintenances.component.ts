@@ -26,7 +26,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   rights:RightsModel;
   myFleet: any;
   fullVesselList: any;
-  FleetId: null;
+  FleetId: any;
   fleetVessel: any;
   vesselName: string; pageNumber: number = 0;
   rows: number = 20;
@@ -56,7 +56,7 @@ export class CompletedMaintenancesComponent implements OnInit{
       
       
       this.loadRights(); 
-      this.loadFleetVessels();
+      //this.loadFleetVessels();
       if (environment.location=='Vessel') {
         this.VesselId = environment.vesselId;
         this.vesselName=environment.vesselname; 
@@ -65,9 +65,25 @@ export class CompletedMaintenancesComponent implements OnInit{
       }
       else
       {
-      this.loadUserFleetData();
+        if (localStorage.getItem('searchVessel')) {
+          this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+          this.VesselId = localStorage.getItem('searchVessel');
+          this.loadData(0);
+        }else {
+          this.VesselId =null;
+        }
+        if(localStorage.getItem('searchFleet')){
+          this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
+          this.FleetId = localStorage.getItem('searchFleet');
+          this.loadData(0);
+        }
+        else{
+          this.FleetId = null;
+        }
+
+      //this.loadUserFleetData();
       }
-      this.loadVessels();  
+      //this.loadVessels();  
      // this.loadData(0);
       
       this.searchForm.controls.fleetId.setValue('0');
@@ -95,47 +111,47 @@ export class CompletedMaintenancesComponent implements OnInit{
           this.attachmentdataSource = response.data;
         });
     }
-    loadUserFleetData() {
-      this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-        .subscribe(response => {
-          this.myFleet= response.data;     
-          if(response.data.filter(x=>x.fleetName=='Default Vessels').length>0)    
-          {     
-          var defaultFleetId=response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']; 
-          this.filteredVessels(defaultFleetId);   
-          }           
-        });
-    }
-    loadFleetVessels() {
-      this.vesselManagementService.getVessels(0)
-        .subscribe((response) => {
-          if (response.status) {
-            this.fleetVessel = response.data;
-            this.fullVesselList = response.data;
-          } else {
-            this.fleetVessel =[];
-            this.fullVesselList =[];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-    filteredVessels(id)
-    {
-      this.sfm.fleetId.setValue(id);
-      this.VesselId = null;
-      var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-      if (vesselList != null || vesselList != undefined) {
-        this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-        this.searchForm.controls.vesselId.setValue('');
-      }
+    // loadUserFleetData() {
+    //   this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
+    //     .subscribe(response => {
+    //       this.myFleet= response.data;     
+    //       if(response.data.filter(x=>x.fleetName=='Default Vessels').length>0)    
+    //       {     
+    //       var defaultFleetId=response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']; 
+    //       this.filteredVessels(defaultFleetId);   
+    //       }           
+    //     });
+    // }
+    // loadFleetVessels() {
+    //   this.vesselManagementService.getVessels(0)
+    //     .subscribe((response) => {
+    //       if (response.status) {
+    //         this.fleetVessel = response.data;
+    //         this.fullVesselList = response.data;
+    //       } else {
+    //         this.fleetVessel =[];
+    //         this.fullVesselList =[];
+    //       }
+    //     },
+    //       (error) => {
+    //         console.log(error);
+    //       })
+    // }
+    // filteredVessels(id)
+    // {
+    //   this.sfm.fleetId.setValue(id);
+    //   this.VesselId = null;
+    //   var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
+    //   if (vesselList != null || vesselList != undefined) {
+    //     this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+    //     this.searchForm.controls.vesselId.setValue('');
+    //   }
       
-      this.FleetId=id;
-      this.page = 1; this.pageNumber = 0;
-     this.loadData(0);
-     //this.pageChanged(this.pageEvent);
-    }
+    //   this.FleetId=id;
+    //   this.page = 1; this.pageNumber = 0;
+    //  this.loadData(0);
+    //  //this.pageChanged(this.pageEvent);
+    // }
   
     loadRights(){
       this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsOverviewEnum.completedMaintenances).subscribe((response)=>{
@@ -206,19 +222,19 @@ export class CompletedMaintenancesComponent implements OnInit{
        }
 
 
-       loadVessels() {
-        this.vesselManagementService.getVessels(0)
-          .subscribe((response) => {
-            if (response.status) {
-              this.vessels = response.data;
-            } else {
-              this.vessels = [];
-            }
-          },
-            (error) => {
-              console.log(error);
-            })
-      }
+      //  loadVessels() {
+      //   this.vesselManagementService.getVessels(0)
+      //     .subscribe((response) => {
+      //       if (response.status) {
+      //         this.vessels = response.data;
+      //       } else {
+      //         this.vessels = [];
+      //       }
+      //     },
+      //       (error) => {
+      //         console.log(error);
+      //       })
+      // }
       clearSearchInput(){
         this.sfm.keyword.setValue('');
         this.filteredData()
