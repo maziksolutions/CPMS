@@ -16,14 +16,14 @@
                         <!-- <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
                           <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
                           </div> -->
-                        <select class="form-control form-small form-select mb-d3" #ship formControlName="vesselId"
+                        <select class="form-control form-small form-select mb-d3 d-none" #ship formControlName="vesselId"
                           (change)="LoadHierarchy(type.value,ship.value)">
                           <option selected="" value="0" disabled>Select Ship</option>
                           <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                             {{item.vesselName | titlecase}}
                           </option>
                         </select>           
-                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                        <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
                         <select class="form-control form-small form-select" #type formControlName="status"
                           (change)="LoadHierarchy(type.value,ship.value)">
                           <option selected="" value="0">View By</option>
@@ -39,10 +39,14 @@
               </div>
         </div>
         <div class="row g-0">
-            <div class="col-lg-4 mb-3" id="div1">
+          <p-splitter [panelSizes]="[25,50,20]" styleClass="mb-5">
+            <ng-template pTemplate>
+              <div class="col flex align-items-center justify-content-center overflow-auto border">
+            <div class="mb-3" id="div1">
                 <div class="card" style="height: 75vh !important; overflow-y: auto;">
                     <div class="card-body py-2">
-                        <div *ngIf="type.value=='Spare'">
+                      
+                         <div *ngIf="type.value=='Spare'">
                             <div class="row mb-2">
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Spare Assemblies</label>
@@ -93,7 +97,7 @@
                   currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>          
             </div>
                           </div>
-                          <div *ngIf="type.value=='Component'">
+                         <div *ngIf="type.value=='Component'">
               
                             <div class="row mb-2">
                               <div class="col-lg-6">
@@ -134,12 +138,12 @@
                                                 <i class="fa fa-bars m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} </a>
 
-                                                <span style="padding-left: 25px;" *ngIf="rowData.type=='Group'&& node.node.children.length <= 0"
+                                                <span *ngIf="rowData.type=='Group'&& node.node.children.length <= 0"
                                                 pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} 
                                               </span>
-                                            <a style="cursor: pointer; padding-left: 25px;" (click)="loadComponenthierarchy(rowData.groupId,'group')"
+                                            <a style="cursor: pointer; " (click)="loadComponenthierarchy(rowData.groupId,'group')"
                                               *ngIf="rowData.type=='Component' && node.node.children.length <= 0" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                               <i class="fa fa-cog" aria-hidden="true"></i>
                                               {{rowData.groupName}} 
@@ -149,7 +153,7 @@
                                 </ng-template>
                             </p-treeTable>
                           </div>
-                          <div *ngIf="type.value=='Location'">
+                         <div *ngIf="type.value=='Location'">
                             <div class="card-header bg-light">        
                             <div class="row" style="width: 100%;" >
                               <!-- <div class="col-auto ms-auto">
@@ -179,7 +183,7 @@
                             <ng-container>
                                 <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                             </ng-container>
-                           <span style="cursor: pointer; padding-left: 25px;"
+                           <span style="cursor: pointer; "
                             (click)="GetPositionLinking(location.value,ship.value,rowData.locationGroupId,'Child')" pTooltip="{{rowData.group.length>40?rowData.group:''}}" tooltipPosition="bottom">
                             <i class="fa fa-folder" aria-hidden="true"></i>
                             {{rowData.group}} ({{rowData.department}})
@@ -189,18 +193,19 @@
                 </ng-template>
             </p-treeTable>
                           </div>
-                          <div *ngIf="type.value=='Store'">
-                          <div class="row mb-2">
-                            <div class="col-lg-4">
-                          <label class="text-bold-600 mb-0">Ship Stores</label>
-                        </div>
-                        <div class="col-lg-8">
-                            <!-- <div class="input-group">
-                            <input type="text"  [(ngModel)]="searchString"  placeholder="Search Hierarchy" class="form-control form-small">
-                        </div> -->
-                        </div>
+                         <div *ngIf="type.value=='Store'">   
+                            <div class="row mb-2">
+                              <div class="col-lg-6">
+                            <label class="text-bold-600 mb-0">Stores</label>
                           </div>
-
+                          <div class="col-lg-6">
+                              <!-- <div class="input-group">
+              
+                              <input type="text"  [(ngModel)]="searchString2"  placeholder="Search Hierarchy" class="form-control form-small">
+                          </div> -->
+                          </div>
+                            </div>                            
+                         <hr class="mt-0">  
                         <p-treeTable #abcc [value]="dataSourceGroupTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
                           <ng-template pTemplate="caption">
                             <div class="flex justify-content-end align-items-center">
@@ -211,7 +216,7 @@
                         </ng-template>
                             <ng-template pTemplate="body" let-node let-rowData="rowData">
                                 <tr [ttRow]="node">
-                                    <td style="margin: 2px; padding: 2px;" (click)="activeNode = node" [ngClass]="{ 'active-node': activeNode === node}">
+                                    <td (click)="activeNode = node" style="margin: 2px; padding: 2px;"  [ngClass]="{ 'active-node': activeNode === node}">
                                         <ng-container>
                                             <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                                         </ng-container>
@@ -225,7 +230,7 @@
                                             <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
                                             {{rowData.groupName}} </span> -->
 
-                                            <a *ngIf="node.node.children.length <= 0" style="cursor: pointer; padding-left: 25px;" (click)="loadStores(ship.value,rowData.groupId)" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
+                                            <a *ngIf="node.node.children.length <= 0" style="cursor: pointer; " (click)="loadStores(ship.value,rowData.groupId)" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} 
                                               </a>
@@ -233,14 +238,16 @@
                                 </tr>
                             </ng-template>
                         </p-treeTable>
-
-
-
                           </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-8 ps-lg-1 mb-0" id="div2">
+</div>
+</ng-template>
+  <ng-template pTemplate>
+    <div class="col flex align-items-center justify-content-center overflow-auto border">
+
+            <div class="ps-lg-1 mb-0" id="div2">
                 <div class="card mb-3">
                   <div class="card-header bg-light py-2">
                     <div class="row flex-between-center">
@@ -686,6 +693,11 @@
                   </div>
                 </div>
               </div>
+</div>
+</ng-template>
+<ng-template pTemplate>
+  <div class="col flex align-items-center justify-content-center overflow-auto border">
+
               <div class="col-lg-0 ps-lg-1 mb-0" id="div3">
                 <div class="card mb-3">
                   <div class="card-header bg-light m-b-5">
@@ -745,6 +757,9 @@
                 </div>
       
               </div>
+              </div>
+              </ng-template>
+              </p-splitter>
         </div>
     </div>
 </main>

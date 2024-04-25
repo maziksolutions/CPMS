@@ -489,36 +489,42 @@
           </div>
           <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
             
-            <li routerLinkActive="active" class="nav-item">
+            <li routerLinkActive="active" class="nav-item me-3">
               <form [formGroup]="searchForm">
-              <select class="form-control form-small form-select " *ngIf="targetLoc=='Office'" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
+
+                
+              <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
                 <option selected="" value="" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
                   {{item.fleetName | titlecase}}
                 </option>
               </select> 
+
             </form>
             </li>
-            &nbsp;
+            
            
-              <li routerLinkActive="active" class="nav-item">
+              <li routerLinkActive="active" class="nav-item me-2">
                 <form [formGroup]="searchForm">
               
-              <select class="form-control form-small form-select " *ngIf="targetLoc=='Office'"  formControlName="vesselId" (change)="filteredData()">
+
+              <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'"  formControlName="vesselId" (change)="filteredData()">
                 <option value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
               </select>
+
+
             </form>
             </li>
 &nbsp;
             <li routerLinkActive="active" class="nav-item">
            
 
-              <a class="nav-link px-0" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
+              <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
               aria-expanded="false" (click)="refreshVessel()">
-              <div class="fas fa-sync" data-fa-transform="shrink-6" style="font-size: 33px;"></div>
+              <div class="fas fa-sync" data-fa-transform="shrink-6"></div>
             </a>
             </li>
             <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span>
