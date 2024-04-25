@@ -24,7 +24,7 @@ declare let $: any;
 export class PmsOverviewComponent implements OnInit {
   searchForm: FormGroup; CounterNameData: any;
   ShipCompId: any = 0; workingPositions: any;
-  pageSize = 20; makerpageSize = 20; completedPageSize = 20; currentPageMaker = 0; currentPage = 0; page: number = 1; pageTotal: number = 0; pageTotalMaker: number = 0; spageTotal: number;
+  pageSize = 20;pageSizeS = 20; makerpageSize = 20; completedPageSize = 20; currentPageMaker = 0; currentPage = 0;currentPageS = 0; page: number = 1; pageTotal: number = 0; pageTotalMaker: number = 0; spageTotal: number;
   dataSource: any[];
   vessels: any; searchString: any = "";
   FilterToggle: string = '9'; activeMaker: any;
@@ -97,6 +97,7 @@ export class PmsOverviewComponent implements OnInit {
   CompletedId: number;
   defaultFleetId: any;
   vesselName: string; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
+  SearchPagination: string;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private pmsHierarchyService: PMSHierarchyService, private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
   ) { }
@@ -519,6 +520,7 @@ export class PmsOverviewComponent implements OnInit {
       .subscribe(response => {
         if (response.status) {
           // this.dataSource = new MatTableDataSource(response.data);
+          this.SearchPagination = 'No';
           this.dataSource = response.data;
           this.pageTotalMaker = response.total;
         }
@@ -544,6 +546,18 @@ export class PmsOverviewComponent implements OnInit {
         this.currentPage = event.page;
         this.loadShipComponentList(this.activeMaker, this.Type);
       }
+    }
+  }
+  onPageChangeSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+
+
+        this.pageSizeS = event.rows;
+        this.currentPageS = event.page;
+        this.SearchSubmit();
     }
   }
   loadShipComponentList(id, type) {
@@ -583,6 +597,7 @@ export class PmsOverviewComponent implements OnInit {
       .subscribe(response => {
         if (response.status) {
           // this.dataSource = new MatTableDataSource(response.data);
+          this.SearchPagination = 'No';
           this.dataSource = response.data;
           this.pageTotal = response.total;
         }
@@ -833,17 +848,26 @@ export class PmsOverviewComponent implements OnInit {
 
   SearchSubmit() {
     this.isSearch = true;
-    this.sfm.vesselId.setValue(0);
-    this.sfm.fleetId.setValue('');
+    // this.sfm.vesselId.setValue(0);
+    // this.sfm.fleetId.setValue('');
     if (this.isSearch = true) {
-      this.ssfm.pageNumber.setValue(this.currentPage);
-      this.ssfm.pageSize.setValue(this.pageSize);
+      this.ssfm.pageNumber.setValue(this.currentPageS);
+      this.ssfm.pageSize.setValue(this.pageSizeS);
       this.ssfm.vessel.setValue(this.selectVessel.join(','));
       this.ssfm.component.setValue(this.selectComponent.join(','));
       // this.ssfm.componentCode.setValue(this.selectComponent.join(','));
 
+      if (localStorage.getItem('searchVessel')) {
+        this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
+        // this.VesselId = localStorage.getItem('searchVessel');
+      }
+      else{
+        this.ssfm.vessel.setValue(this.selectVessel.join(','));
+      }
+
       this.shipmasterService.ComponentSearch(this.OverviewSearchForm.value)
         .subscribe((response) => {
+          this.SearchPagination = 'Yes';
           this.dataSource = response.data;
           this.pageTotal = response.total;
 
@@ -854,7 +878,7 @@ export class PmsOverviewComponent implements OnInit {
 
 
   SearchReset() {
-    // this.OverviewSearchForm.reset();  
+    this.OverviewSearchForm.reset();  
     this.selectVessel.length = 0;
     this.selectComponent.length = 0;
 
