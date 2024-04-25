@@ -914,8 +914,17 @@ export class MaintenanceForecastComponent implements OnInit {
         }
       }
     }
+
+    if (localStorage.getItem('searchVessel')) {
+      this.ssfm.vesselPlan.setValue(localStorage.getItem('searchVessel') as string);
+      // this.VesselId = localStorage.getItem('searchVessel');
+    }
+    else{
+      this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));
+    }
+
     var selCom = this.selectComponent;
-    this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));
+   // this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));
     this.ssfm.componentMTIds.setValue(selCom.join(','));
     this.ssfm.pageNumber.setValue(this.pageNumber);
     this.ssfm.pageSize.setValue(this.rows);
@@ -961,7 +970,16 @@ export class MaintenanceForecastComponent implements OnInit {
         }
       }
     }
-    this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
+
+    if (localStorage.getItem('searchVessel')) {
+      this.swofm.vesselWO.setValue(localStorage.getItem('searchVessel') as string);
+      // this.VesselId = localStorage.getItem('searchVessel');
+    }
+    else{
+      this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
+    }
+
+    //this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
     this.swofm.woComponentIds.setValue(this.selectWorkOrderComponent.join(','));
     this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
     this.swofm.groupWorkOrder.setValue(this.selectGroupWorkOrder.join(','));
@@ -1052,6 +1070,15 @@ export class MaintenanceForecastComponent implements OnInit {
         }
       }
     }
+    if (localStorage.getItem('searchVessel')) {
+      this.spofm.vesselPO.setValue(localStorage.getItem('searchVessel') as string);
+      // this.VesselId = localStorage.getItem('searchVessel');
+    }
+    else{
+      this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
+    }
+
+
     this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
     this.spofm.poComponentIds.setValue(this.selectPostponeComponent.join(','));
     this.spofm.responsibilityPostpone.setValue(this.selectResponsibilityPostpone.join(','));
