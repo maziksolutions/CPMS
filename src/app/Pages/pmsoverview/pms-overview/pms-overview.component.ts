@@ -226,7 +226,7 @@ export class PmsOverviewComponent implements OnInit {
     this.loadMakers();
 
     this.loadTemplateTree('Default');
-
+    this.loadShipComponentList(1, 'group');
     //this.searchForm.controls.fleetId.setValue('');
     //this.searchForm.controls.vesselId.setValue(0);
   }
@@ -280,7 +280,7 @@ export class PmsOverviewComponent implements OnInit {
             }
 
             this.isMultiSelectDisable = true;
-            this.loadShipComponentList(data[0]["groupId"], 'group')
+            //this.loadShipComponentList(data[0]["groupId"], 'group')
           }
           else {
 
@@ -318,7 +318,7 @@ export class PmsOverviewComponent implements OnInit {
             // }
             this.filteredVessels(localStorage.getItem('searchFleet'));
           }
-          //this.ngxUiLoaderService.stop();
+          this.ngxUiLoaderService.stop();
         });
     }
     else {
@@ -347,7 +347,7 @@ export class PmsOverviewComponent implements OnInit {
                 this.selectedVessel = merge1;
               }
               this.isMultiSelectDisable = true;
-              this.loadShipComponentList(data[0]["groupId"], 'group')
+              //this.loadShipComponentList(data[0]["groupId"], 'group')
             }
             else {
               // if (localStorage.getItem('searchVessel')) {
@@ -381,7 +381,7 @@ export class PmsOverviewComponent implements OnInit {
               //}    
             }
 
-           // this.ngxUiLoaderService.stop();
+            this.ngxUiLoaderService.stop();
           }
           else {
             this.ngxUiLoaderService.stop();
@@ -547,6 +547,7 @@ export class PmsOverviewComponent implements OnInit {
     }
   }
   loadShipComponentList(id, type) {
+   // this.ngxUiLoaderService.start();
     this.pageTotal = 0;
     this.activeMaker = id;
     this.Type = type;
@@ -558,6 +559,10 @@ export class PmsOverviewComponent implements OnInit {
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.sfm.vesselId.setValue(environment.vesselId);
+    }
+    else if (localStorage.getItem('searchVessel')) {
+      this.VesselId = environment.vesselId;
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel'));
     }
     else if (this.VesselId == undefined || this.VesselId == null) {
       this.sfm.vesselId.setValue(0);
@@ -584,7 +589,7 @@ export class PmsOverviewComponent implements OnInit {
         else {
           this.dataSource = [];
         }
-        this.ngxUiLoaderService.stop();
+        //this.ngxUiLoaderService.stop();
       });
     this.FetchComponentData(null);
   }
@@ -1127,8 +1132,7 @@ export class PmsOverviewComponent implements OnInit {
       this.isMultiSelectDisable = false;
     }
     
-    this.page = 1; this.currentPage = 0;
-    this.loadShipComponentList(this.sfm.componentId.value, this.searchForm.controls.type.value);
+    this.page = 1; this.currentPage = 0;    
 
   }
 
