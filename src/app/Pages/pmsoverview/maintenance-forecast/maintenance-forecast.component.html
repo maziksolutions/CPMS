@@ -464,9 +464,12 @@
                           </tr>
                         </ng-template>
                       </p-table>
-                      <div class="flex justify-content-center">
+                      <div *ngIf="this.SearchPagination != 'Yes'" class="flex justify-content-center">
                         <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div>
+                    <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
+                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirectSearch($event)" [rows]="pageDirectSize"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  </div>
                       </div>
         
         
@@ -800,9 +803,12 @@
                           </tr>
                         </ng-template>
                       </p-table>
-                      <div class="flex justify-content-center">
+                      <div *ngIf="this.SearchPaginationMtoP!='Yes'" class="flex justify-content-center">
                         <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div>
+                    <div *ngIf="this.SearchPaginationMtoP=='Yes'" class="flex justify-content-center">
+                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlanSearch($event)" [rows]="rows"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  </div>
                       </div>
         
                       <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-job2">
@@ -1096,9 +1102,12 @@
                     </tr>
                   </ng-template>
                 </p-table>
-                <div class="flex justify-content-center">
+                <div *ngIf="this.SearchPaginationWO != 'Yes'" class="flex justify-content-center">
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
               </div>
+              <div *ngIf="this.SearchPaginationWO == 'Yes'" class="flex justify-content-center">
+                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrderSearch($event)" [rows]="pageWorkSize"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            </div>
                       </div>
                       <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-work3">
                         <br>
@@ -1406,9 +1415,12 @@
                     </tr>
                   </ng-template>
                 </p-table>
-                <div class="flex justify-content-center">
+                <div *ngIf="this.SearchPaginationPO != 'Yes'" class="flex justify-content-center">
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostpone($event)" [rows]="rowsPostpone"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
               </div>
+              <div *ngIf="this.SearchPaginationPO == 'Yes'" class="flex justify-content-center">
+                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostponeSearch($event)" [rows]="pagePostSize"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            </div>
                       </div>
                     </div>
                   </div>

@@ -50,6 +50,7 @@ export class MaintenanceForecastComponent implements OnInit {
   MaintenanceDirectSearchForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0;
+  SearchPaginationWO:string;
   PostponeJobSearchForm: FormGroup;
   postponeDataSource: any[];
   dataDirectJobSource: any[];
@@ -157,6 +158,7 @@ export class MaintenanceForecastComponent implements OnInit {
   postponeDueinMonth: any;
   newNextMonth: any;
   vessels: any;
+  SearchPaginationMtoP:string;
   WorkOrderId: any;
   jobGroups: any;
   priorities: any;
@@ -170,7 +172,7 @@ export class MaintenanceForecastComponent implements OnInit {
   attachmentdataSource: any[];
   JobPostponeId: any;
   myFiles: string[] = [];
-  listOfFiles: any[] = [];
+  listOfFiles: any[] = [];SearchPaginationPO:string;
   FileName: string = "Choose file";
   fileList: File[] = [];
   attachmenttypelist: any;
@@ -178,6 +180,7 @@ export class MaintenanceForecastComponent implements OnInit {
   VesselsId: any;
   targetLoc: string;
   rights: RightsModel;
+  SearchPagination: string;
   isDirectSearch: boolean;
   myFleet: any;
   fullVesselList: any;
@@ -647,14 +650,15 @@ export class MaintenanceForecastComponent implements OnInit {
     this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
     this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
       .subscribe((response) => {
+
+this.SearchPagination = 'Yes';
+
         this.dataDirectJobSource = response.data;
         this.directPageTotal = response.total;
       })
   }
 
   ResetDirectSearch() {
-    this.MaintenanceDirectSearchForm.reset();
-    this.selectDirectVessel = [];
     this.ShowDate = false;
     this.ShowDropDown = false;
     this.InNext = false;
@@ -662,7 +666,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.OverDue = false;
     $("#DueJobs").attr("checked", false);
     $("#OverDues").attr("checked", false);
-    this.selectDirectVessel.length = 0;
+    
     this.selectDirectComponent.length = 0;
     this.selectResponsibilityDirect = [];
     this.selectResponsibilityDirect.length = 0;
@@ -670,7 +674,6 @@ export class MaintenanceForecastComponent implements OnInit {
     this.selectGroupDirect.length = 0;
     this.sdpfm.dateType.setValue(0);
     this.sdpfm.dateTypeInput.setValue(0);
-    this.sdpfm.vesselIds.setValue([]);
     this.sdpfm.responsibilityIds.setValue([]);
     this.sdpfm.components.setValue([]);
     this.sdpfm.jobTypeId.setValue('');
@@ -687,7 +690,21 @@ export class MaintenanceForecastComponent implements OnInit {
     this.sdpfm.maintenanceCritical.setValue(false);
     this.sdpfm.priorityId.setValue('');
     this.DirectDueinMonth = null;
+
+
+    if (localStorage.getItem('searchVessel')) {
+      // this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+      // const merge1 = this.selectedVessel.flat(1);
+      // this.selectedVessel = merge1;
+      // this.isMultiSelectDisable = true;
+    }
+    else{
+      this.sdpfm.vesselIds.setValue([]);
+      this.selectDirectVessel = [];
+      this.selectDirectVessel.length = 0;
+    }
     this.loadDirectComponentJobLink(0);
+
   }
   //#endregion
   //#region  Side Nav 2
@@ -832,10 +849,8 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
   ResetSearch() {
-    this.MaintenanceToPlanSearchForm.reset();
+   // this.MaintenanceToPlanSearchForm.reset();
     this.FilterToggle = '9';
-    this.selectVessel = [];
-    this.selectVessel.length = 0;
     this.selectComponent = [];
     this.ShowDate = false;
     this.ShowDropDown = false;
@@ -852,7 +867,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.ssfm.dateType.setValue(0);
     this.ssfm.frequencyType.setValue('');
     this.ssfm.priorityId.setValue('');
-    this.ssfm.vesselIds.setValue([]);
+    
     this.ssfm.responsibilityIds.setValue([]);
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
@@ -862,6 +877,19 @@ export class MaintenanceForecastComponent implements OnInit {
     this.ssfm.componentCritical.setValue(false);
     this.ssfm.maintenanceCritical.setValue(false);
     this.DueinMonth = null;
+
+    if (localStorage.getItem('searchVessel')) {
+      // this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+      // const merge1 = this.selectedVessel.flat(1);
+      // this.selectedVessel = merge1;
+      // this.isMultiSelectDisable = true;
+    }
+    else{
+      this.ssfm.vesselIds.setValue([]);
+      this.selectVessel = [];
+      this.selectVessel.length = 0;
+    }
+
     this.loadComponentJobLink(0);
 
   }
@@ -935,6 +963,7 @@ export class MaintenanceForecastComponent implements OnInit {
     // if(this.ssfm.filterType.value=="8"){
     this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
       .subscribe((response) => {
+        this.SearchPaginationMtoP = 'Yes';
         this.dataJobSource = response.data;
         this.mToPlanPageTotal = response.total;
       })
@@ -989,6 +1018,7 @@ export class MaintenanceForecastComponent implements OnInit {
 
     this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
       .subscribe((response) => {
+        this.SearchPaginationWO = 'Yes';
         this.dataWorkOrder = response.data;
         this.workOrderPageTotal = response.total;
       })
@@ -1005,8 +1035,6 @@ export class MaintenanceForecastComponent implements OnInit {
     $("#DueJobs").attr("checked", false);
     $("#OverDues").attr("checked", false);
     this.swofm.filterType.setValue(9);
-    this.selectWorkOrderVessel = [];
-    this.selectWorkOrderVessel.length = 0;
     this.selectWorkOrderComponent = [];
     this.swofm.jobTypeId.setValue('');
     this.swofm.dateTypeInput.setValue(0);
@@ -1016,7 +1044,6 @@ export class MaintenanceForecastComponent implements OnInit {
     this.swofm.frequencyType.setValue('');
     this.swofm.fromDate.setValue('');
     this.swofm.toDate.setValue('');
-    this.swofm.vesselIds.setValue([]);
     this.swofm.responsibilityIds.setValue([]);
     this.swofm.componentWs.setValue([]);
     this.swofm.priorityId.setValue('');
@@ -1025,6 +1052,20 @@ export class MaintenanceForecastComponent implements OnInit {
     this.swofm.componentCritical.setValue(false);
     this.swofm.maintenanceCritical.setValue(false);
     this.DirectDueinMonth = null;
+
+    if (localStorage.getItem('searchVessel')) {
+      // this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+      // const merge1 = this.selectedVessel.flat(1);
+      // this.selectedVessel = merge1;
+      // this.isMultiSelectDisable = true;
+    }
+    else{
+      this.swofm.vesselIds.setValue([]);
+      this.selectWorkOrderVessel = [];
+    this.selectWorkOrderVessel.length = 0;
+    }
+
+
     this.loadWorkOrder(0);
 
   }
@@ -1089,6 +1130,7 @@ export class MaintenanceForecastComponent implements OnInit {
     //   fmdata.append('data', JSON.stringify(formValues));
     this.shipmasterService.PostponeSearch(this.PostponeJobSearchForm.value)
       .subscribe((response) => {
+        this.SearchPaginationPO = 'Yes';
         this.postponeDataSource = response.data;
         this.postponePageTotal = response.total;
       })
@@ -1097,8 +1139,7 @@ export class MaintenanceForecastComponent implements OnInit {
   ResetPostponeSearch() {
     this.PostponeJobSearchForm.reset();
     this.WorkOrderFilterToggle = '9';
-    this.selectPostponeVessel = [];
-    this.selectPostponeVessel.length = 0;
+    
     this.selectPostponeComponent = [];
     this.ShowDate = false;
     this.ShowDropDown = false;
@@ -1116,7 +1157,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.spofm.jobStatus.setValue('');
     this.spofm.frequencyType.setValue('');
     this.spofm.priorityId.setValue('');
-    this.spofm.vesselIds.setValue([]);
+    
     this.spofm.responsibilityIds.setValue([]);
     this.spofm.componentPs.setValue([]);
     this.spofm.fromDate.setValue('');
@@ -1128,6 +1169,18 @@ export class MaintenanceForecastComponent implements OnInit {
     this.spofm.componentCritical.setValue(false);
     this.spofm.maintenanceCritical.setValue(false);
     this.postponeDueinMonth = null;
+
+    if (localStorage.getItem('searchVessel')) {
+      // this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+      // const merge1 = this.selectedVessel.flat(1);
+      // this.selectedVessel = merge1;
+      // this.isMultiSelectDisable = true;
+    }
+    else{
+      this.spofm.vesselIds.setValue([]);
+      this.selectPostponeVessel = [];
+    this.selectPostponeVessel.length = 0;
+    }
     this.loadJobPostpone(0);
 
   }
@@ -1538,6 +1591,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
       .subscribe((response) => {
         this.flagMtoPlan = status;
+        this.SearchPaginationMtoP = 'No';
         this.dataJobSource = response.data;
         this.mToPlanPageTotal = response.total;
       },
@@ -1612,6 +1666,7 @@ export class MaintenanceForecastComponent implements OnInit {
       .subscribe((response) => {
         if (response.status == true) {
           this.flagDirect = status;
+          this.SearchPagination = 'No';
           this.dataDirectJobSource = response.data;
           this.directPageTotal = response.total;
         }
@@ -1791,19 +1846,20 @@ export class MaintenanceForecastComponent implements OnInit {
     this.loadJobPostpone(0);
   }
 
-  onSubmit(form: any) {
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
+  // onSubmit(form: any) {
+  //   this.sfm.pageNumber.setValue(this.pageNumber);
+  //   this.sfm.pageSize.setValue(this.rows);
 
-    this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
-      .subscribe((response) => {
-        this.flagMtoPlan = status;
-        this.dataJobSource = response.data;
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  //   this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
+  //     .subscribe((response) => {
+  //       this.SearchPaginationMtoP = 'Yes';
+  //       this.flagMtoPlan = status;
+  //       this.dataJobSource = response.data;
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
 
   JobPlanSubmit() {
     var flag;
@@ -1991,6 +2047,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.shipmasterService.GetWorkOrderList(this.searchForm.value)
       .subscribe((response) => {
         this.flagWorkOrder = status;
+        this.SearchPaginationWO = 'No';
         this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
         this.dataWorkOrder = response.data;
         this.workOrderPageTotal = response.total;
@@ -2738,6 +2795,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
       .subscribe((response) => {
         this.flagPostpone = status;
+        this.SearchPaginationPO = 'No';
         this.postponeDataSource = response.data;
         this.postponePageTotal = response.total;
         //this.JobPostponeId = response.data.jobPostponeId;
@@ -3193,6 +3251,16 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadDirectComponentJobLink(this.flagDirect);
     }
   }
+  onPageChangeDirectSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.pageDirectSize = event.rows;
+      this.currentPage = event.page;
+      this.OnSubmitDirectPlanSearch(this.MaintenanceDirectSearchForm.value);
+    }
+  }
   onPageChangePostpone(event: any) {
     if (event == undefined) {
 
@@ -3201,6 +3269,16 @@ export class MaintenanceForecastComponent implements OnInit {
       this.rowsPostpone = event.rows;
       this.pageNumberPostpone = event.page;
       this.loadJobPostpone(this.flagPostpone);
+    }
+  }
+  onPageChangePostponeSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.pagePostSize = event.rows;
+      this.currentPage = event.page;
+      this.OnSubmitPostponeSearch(this.PostponeJobSearchForm.value);
     }
   }
   onPageChangeMtoPlan(event: any) {
@@ -3213,6 +3291,18 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadComponentJobLink(this.flagMtoPlan);
     }
   }
+  onPageChangeMtoPlanSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+
+
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.OnSubmitSearch(this.MaintenanceToPlanSearchForm.value);
+    }
+  }
   onPageChangeWorkOrder(event: any) {
     if (event == undefined) {
 
@@ -3220,6 +3310,16 @@ export class MaintenanceForecastComponent implements OnInit {
     else {
       this.rowsWorkOrder = event.rows;
       this.pageNumberWO = event.page;
+      this.loadWorkOrder(this.flagWorkOrder);
+    }
+  }
+  onPageChangeWorkOrderSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.pageWorkSize = event.rows;
+      this.currentPage = event.page;
       this.loadWorkOrder(this.flagWorkOrder);
     }
   }
