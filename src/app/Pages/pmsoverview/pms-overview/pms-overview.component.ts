@@ -321,7 +321,7 @@ export class PmsOverviewComponent implements OnInit {
             // }
             this.filteredVessels(localStorage.getItem('searchFleet'));
           }
-          this.ngxUiLoaderService.stop();
+          //this.ngxUiLoaderService.stop();
         });
     }
     else {
@@ -384,7 +384,7 @@ export class PmsOverviewComponent implements OnInit {
               //}    
             }
 
-            this.ngxUiLoaderService.stop();
+           // this.ngxUiLoaderService.stop();
           }
           else {
             this.ngxUiLoaderService.stop();
@@ -602,9 +602,11 @@ export class PmsOverviewComponent implements OnInit {
         else {
           this.dataSource = [];
         }
+        this.ngxUiLoaderService.stop();
       });
     this.FetchComponentData(null);
   }
+
   loadVessels() {
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
