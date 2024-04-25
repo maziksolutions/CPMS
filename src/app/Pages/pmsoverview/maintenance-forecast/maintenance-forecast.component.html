@@ -8,59 +8,81 @@
           <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
           <span class="btn-sm p-0">Maintenance Forecast</span>
         </div>
-        <div class="col-lg-8">
+        <div *ngIf="this.activeTab=='tab1'" class="col-lg-8">
           <form [formGroup]="searchForm"> 
             <div class="form-inline float-end m-t-10">
-              <!-- <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'"  formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
-                <option value="0" disabled>Select Vessel Group</option>
-                <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
-                  {{item.fleetName | titlecase}}
-                </option>
-              </select>   -->
-              
-              <!-- <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>  
-  
-              <select class="form-control form-small form-select mb-d3" #shipId   formControlName="vesselId" (change)="setShip(shipId.value)" *ngIf="targetLoc=='Office'">
-                <option value="0" disabled>Select Ship</option>
-                <option *ngFor="let item of fleetVessel" value="{{item.vesselId}}">
-                  {{item.vesselName | titlecase}}
-                </option>
-              </select>   -->
-  
-  
-              <!-- <select class="form-control form-small form-select mb-d3" #shipId  (change)="setShip(shipId.value)">
-                <option selected="" value="" disabled>Select Ship</option>
-                <option *ngFor="let item of vessels" value="{{item.vesselId}}">
-                  {{item.vesselName | titlecase}}
-                </option>
-              </select> -->
-  
-              <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span>
-              <select class="form-control form-small form-select" formControlName="status"
-                (change)="loadComponentJobLink($any($event.target).value)">
-                <option selected="" value="0">Active Data</option>
-                <option value="1">Archive Data</option>
-              </select>
-              <span class="p-l-10 p-r-10 mm-t-3">|</span>
-              <input type="text" class="form-control form-small" placeholder="Search"
-                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" (keyup)="filteredData()"
-                formControlName="keyword">
-              <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" title="" data-bs-original-title="Search" aria-label=""><i class="fa fa-search"
-                  aria-hidden="true"></i></button>
-              <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" matTooltip="Clear Search Input" (click)="clearSearchInput()"
-                data-bs-original-title="Search" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              <span class="p-l-10 p-r-10 mm-t-3">|</span>
-              <a class="accordion-btn collapsed px-2 m-r-5" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><i
-                  class="fas fa-chevron-down text-primary"></i></a>
-              <a class="px-2 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
-                data-bs-original-title="Export" aria-label=""><i class="fas fa-file-export text-primary"></i></a>
-              <a class="" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
-                data-bs-original-title="Import" aria-label=""><i class="fas fa-file-download text-primary"></i></a> -->
+                <div class="float-end form-inline">
+                  <div class="input-group">
+                  <input type="text" class="form-control form-small"  (keydown.enter)="applyFilter()" formControlName="keyword" placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                    <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                        </div>
+                  <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDirect()"
+                             aria-label=""><i
+                                class="fas fa-file-excel"></i></a>
+                  <a class="btn btn-primary m-r-5" href="javascript:void(0)" (click)="openModalDirect()" *ngIf="rights?.addRight"
+                  pTooltip="Direct Completion" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                  aria-expanded="false"><i class="fas fa-check-square"></i></a>
+                  
+                  <!-- <div pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn"><i class="fa fa-info" aria-hidden="true"></i></div> -->
+                  <div class="dropdown font-sans-serif btn-reveal-trigger">
+                    <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
+                    <div class="dropdown-menu">
+                          <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                          <p style="margin-bottom: 5px !important;">
+                            <span class="red">Component Name In Red</span>: Critical Component
+                          </p>
+                          </a>
+                          <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                          <p style="margin-bottom: 5px !important;">
+                        <p style="margin-bottom: 5px !important;" >
+                          <span class="red">Maintenance Name In Red</span>: Critical Maintenance
+                        </p>
+                      </a>
+                      <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                        <p style="margin-bottom:5px !important;">
+                        <span title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i>: Maintenance Not Due </span></p>
+                      </a>
+                      <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                        <p style="margin-bottom:5px !important;">
+                        <p style="margin-bottom: 5px !important;" >
+                        <span title="Due"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i>: Maintenance Due </span></p>
+                      </a>
+                      <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                        <p style="margin-bottom: 5px !important;">
+                        <span  title="Overdue"><i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> : Maintenance over Due</span>
+                        </p>
+                      </a>
+                      <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                        <p style="margin-bottom: 5px !important;" >
+                          <span  title="Planned">  <i class="fas fa-calendar-check  m-r-5 font-medium-1 "></i> : Maintenance Planned</span>
+                          </p>
+                        </a>
+                        <a class="dropdown-item" 
+                          type="button" data-bs-toggle="modal" aria-label="">
+                          <p style="margin-bottom: 5px !important;" >
+                            <span  title="Postponed">  <i class="fa fa-calendar-times due  m-r-5 font-medium-1 "></i> : Maintenance Postponed</span>
+                          </p>
+                        </a>
+
+
+
+                        </div>
+                  </div>
+                </div>
+
+
                 <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>  
                 <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
                   <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
@@ -68,6 +90,122 @@
            
               </div>
            </form>
+        </div>
+
+        <div *ngIf="this.activeTab=='tab2'" class="col-lg-8">
+          <form [formGroup]="searchForm" >
+            <div class="form-inline float-end m-t-10">
+            <div class="float-end form-inline">
+            <input type="text" class="form-control form-small" (keydown.enter)="applyFilterMtoPlan()" formControlName="keyword" 
+                  placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+              <button class="btn btn-primary form-small m-r-5" (click)="applyFilterMtoPlan()"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                  aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-5"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                  data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputMtoPlan()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelMtoPlan()"
+                       aria-label=""><i
+                          class="fas fa-file-excel"></i></a>
+            <a class="btn btn-primary m-r-5" href="javascript:void(0)" pTooltip="Plan Job" tooltipPosition="bottom" *ngIf="rights?.addRight" 
+            type="button" (click)="openModalPlan()" data-bs-toggle="modal" 
+            aria-expanded="false"><i class="fas fa-tasks"></i></a>
+            <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostpone()" *ngIf="rights?.postponeRequest" 
+            pTooltip="Postpone Maintenance" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+            aria-expanded="false"><i class="fa fa-calendar-times"></i></a>                 
+            <div class="dropdown font-sans-serif btn-reveal-trigger">
+              <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
+              <div class="dropdown-menu">
+                    <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                    <p style="margin-bottom: 5px !important;">
+                      <span class="red">Component Name In Red</span>: Critical Component
+                    </p>
+                    </a>
+                    <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                    <p style="margin-bottom: 5px !important;">
+                  <p style="margin-bottom: 5px !important;" >
+                    <span class="red">Maintenance Name In Red</span>: Critical Maintenance
+                  </p>
+                </a>
+                <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                  <p style="margin-bottom:5px !important;">
+                  <span title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i>: Maintenance Not Due </span></p>
+                </a>
+                <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                  <p style="margin-bottom:5px !important;">
+                  <p style="margin-bottom: 5px !important;" >
+                  <span title="Due"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i>: Maintenance Due </span></p>
+                </a>
+                <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                  <p style="margin-bottom: 5px !important;">
+                  <span  title="Overdue"><i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> : Maintenance over Due</span>
+                  </p>
+                </a>
+                <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                  <p style="margin-bottom: 5px !important;" >
+                    <span  title="Planned">  <i class="fas fa-calendar-check  m-r-5 font-medium-1 "></i> : Maintenance Planned</span>
+                    </p>
+                  </a>
+                  <a class="dropdown-item" 
+                    type="button" data-bs-toggle="modal" aria-label="">
+                    <p style="margin-bottom: 5px !important;" >
+                      <span  title="Postponed">  <i class="fa fa-calendar-times due  m-r-5 font-medium-1 "></i> : Maintenance Postponed</span>
+                    </p>
+                  </a>
+                  </div>
+            </div>
+          </div>
+        </div>
+        </form>
+        </div>
+        <div *ngIf="this.activeTab=='tab3'" class="col-lg-8">
+          <form [formGroup]="searchForm" >
+            <div class="form-inline float-end m-t-10">
+            <div class="float-end form-inline">
+            <input type="text" class="form-control form-small" (keydown.enter)="applyFilterWorkOrder()" formControlName="keyword" 
+                  placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+              <button class="btn btn-primary form-small m-r-5" (click)="applyFilterWorkOrder()"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                  aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-5"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                  data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputWorkOrder()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelWorkOrder()"
+                       aria-label=""><i
+                          class="fas fa-file-excel"></i></a>
+          </div>
+        </div>
+        </form>
+        </div>
+        <div *ngIf="this.activeTab=='tab4'" class="col-lg-8">
+          <form [formGroup]="searchForm" >
+            <div class="form-inline float-end m-t-10">
+            <div class="float-end form-inline">
+            <input type="text" class="form-control form-small"  (keydown.enter)="applyFilterPostpone()" formControlName="keyword" 
+                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+            <button class="btn btn-primary form-small m-r-5" (click)="applyFilterPostpone()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                <button class="btn btn-primary form-small m-r-5"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelPostponeJob()"
+                     aria-label=""><i
+                        class="fas fa-file-excel"></i></a>
+            <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneApprove()"
+            type="button" ><i class="fas fa-check-square"></i></a>
+          </div>
+        </div>
+          </form>
         </div>
       </div>
     </div>
@@ -88,7 +226,7 @@
                     <li class="nav-item"><a class="nav-link" id="tablink4"  data-bs-toggle="tab" (click)="tabSelect('tab4')" href="#tab4" role="tab"
                       aria-selected="false">Postpone Job</a></li>
               </ul>
-              <div class="tab-content border-top py-3" id="myTabContent">
+              <div class="tab-content border-top" id="myTabContent">
                 <div class="tab-pane fade active show" id="tab1" role="tabpanel">
                     <div class="row">
                       <div class="col-lg-4">
@@ -101,7 +239,7 @@
                       </div>
                       
                       <div class="col-lg-8">
-                        <form [formGroup]="searchForm" >
+                        <!-- <form [formGroup]="searchForm" >
                         <div class="float-end form-inline">
                           <div class="input-group">
                           <input type="text" class="form-control form-small"  (keydown.enter)="applyFilter()" formControlName="keyword" placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
@@ -120,7 +258,6 @@
                           pTooltip="Direct Completion" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                           aria-expanded="false"><i class="fas fa-check-square"></i></a>
                           
-                          <!-- <div pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn"><i class="fa fa-info" aria-hidden="true"></i></div> -->
                           <div class="dropdown font-sans-serif btn-reveal-trigger">
                             <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
                             <div class="dropdown-menu">
@@ -172,7 +309,7 @@
                                 </div>
                           </div>
                         </div>
-                      </form>
+                      </form> -->
                       </div>
                     
                     </div>
@@ -509,75 +646,7 @@
                         </div>
                       </div>
                       <div class="col-xl-6 col-lg-12">
-                        <form [formGroup]="searchForm" >
-                          <div class="float-end form-inline">
-                          <input type="text" class="form-control form-small" (keydown.enter)="applyFilterMtoPlan()" formControlName="keyword" 
-                                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                            <button class="btn btn-primary form-small m-r-5" (click)="applyFilterMtoPlan()"
-                                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                                data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
-                                aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-                                <button class="btn btn-primary form-small m-r-5"
-                                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputMtoPlan()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelMtoPlan()"
-                                     aria-label=""><i
-                                        class="fas fa-file-excel"></i></a>
-                          <a class="btn btn-primary m-r-5" href="javascript:void(0)" pTooltip="Plan Job" tooltipPosition="bottom" *ngIf="rights?.addRight" 
-                          type="button" (click)="openModalPlan()" data-bs-toggle="modal" 
-                          aria-expanded="false"><i class="fas fa-tasks"></i></a>
-                          <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostpone()" *ngIf="rights?.postponeRequest" 
-                          pTooltip="Postpone Maintenance" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
-                          aria-expanded="false"><i class="fa fa-calendar-times"></i></a>                 
-                          <div class="dropdown font-sans-serif btn-reveal-trigger">
-                            <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
-                            <div class="dropdown-menu">
-                                  <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                  <p style="margin-bottom: 5px !important;">
-                                    <span class="red">Component Name In Red</span>: Critical Component
-                                  </p>
-                                  </a>
-                                  <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                  <p style="margin-bottom: 5px !important;">
-                                <p style="margin-bottom: 5px !important;" >
-                                  <span class="red">Maintenance Name In Red</span>: Critical Maintenance
-                                </p>
-                              </a>
-                              <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                <p style="margin-bottom:5px !important;">
-                                <span title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i>: Maintenance Not Due </span></p>
-                              </a>
-                              <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                <p style="margin-bottom:5px !important;">
-                                <p style="margin-bottom: 5px !important;" >
-                                <span title="Due"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i>: Maintenance Due </span></p>
-                              </a>
-                              <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                <p style="margin-bottom: 5px !important;">
-                                <span  title="Overdue"><i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> : Maintenance over Due</span>
-                                </p>
-                              </a>
-                              <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                <p style="margin-bottom: 5px !important;" >
-                                  <span  title="Planned">  <i class="fas fa-calendar-check  m-r-5 font-medium-1 "></i> : Maintenance Planned</span>
-                                  </p>
-                                </a>
-                                <a class="dropdown-item" 
-                                  type="button" data-bs-toggle="modal" aria-label="">
-                                  <p style="margin-bottom: 5px !important;" >
-                                    <span  title="Postponed">  <i class="fa fa-calendar-times due  m-r-5 font-medium-1 "></i> : Maintenance Postponed</span>
-                                  </p>
-                                </a>
-                                </div>
-                          </div>
-                        </div>
-                      </form>
+                        
                       </div>
                     </div>
                     <!-- <hr class="mb-3"> -->
@@ -909,22 +978,7 @@
                         </div>
                       </div>
                       <div class="col-xl-6 col-lg-12">
-                        <form [formGroup]="searchForm" >
-                          <div class="float-end form-inline">
-                          <input type="text" class="form-control form-small" (keydown.enter)="applyFilterWorkOrder()" formControlName="keyword" 
-                                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                            <button class="btn btn-primary form-small m-r-5" (click)="applyFilterWorkOrder()"
-                                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                                data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
-                                aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-                                <button class="btn btn-primary form-small m-r-5"
-                                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputWorkOrder()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelWorkOrder()"
-                                     aria-label=""><i
-                                        class="fas fa-file-excel"></i></a>
-                        </div>
-                      </form>
+                      
                       </div>
                     </div>
         
@@ -1211,24 +1265,6 @@
                         </div>
                       </div>
                         <div class="col-xl-6 col-lg-12">
-                          <form [formGroup]="searchForm" >
-                            <div class="float-end form-inline">
-                            <input type="text" class="form-control form-small"  (keydown.enter)="applyFilterPostpone()" formControlName="keyword" 
-                                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                            <button class="btn btn-primary form-small m-r-5" (click)="applyFilterPostpone()"
-                                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                                data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
-                                aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-                                <button class="btn btn-primary form-small m-r-5"
-                                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelPostponeJob()"
-                                     aria-label=""><i
-                                        class="fas fa-file-excel"></i></a>
-                            <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneApprove()"
-                            type="button" ><i class="fas fa-check-square"></i></a>
-                          </div>
-                          </form>
                         </div>
                     </div>
                     <!-- <hr class="mb-3"> -->
@@ -2438,7 +2474,7 @@
     <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'" placeholder="Select Vessels" [data]="vessels" 
-        formControlName="vesselIds" class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselDirestSelect($event)"  
+        formControlName="vesselIds" class="multiselect-dropdown" [disabled]="isMultiSelectDisable"[(ngModel)]="selectedVessel" [settings]="dropdownVesselSetting" (onSelect)="onvesselDirestSelect($event)"  
           (onSelectAll)="onVesselDirectSelectAll($event)" (onDeSelect)="onVesselDirectDeSelect($event)"
           (onDeSelectAll)="onVesselDirectDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
@@ -2589,7 +2625,7 @@
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
-        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
+        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"  [disabled]="isMultiSelectDisable"[(ngModel)]="selectedVessel"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"
          
           (onSelectAll)="onVesselSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
@@ -2742,7 +2778,7 @@
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
-        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
+        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"  [disabled]="isMultiSelectDisable"[(ngModel)]="selectedVessel"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselWorkOrderSelect($event)" 
           (onSelectAll)="onVesselWorkOrderSelectAll($event)" (onDeSelect)="onVesselWorkOrderDeSelect($event)"
           (onDeSelectAll)="onVesselWorkOrderDeSelectAll($event)"></ng-multiselect-dropdown>
@@ -2885,7 +2921,7 @@
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
-        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
+        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"  [disabled]="isMultiSelectDisable"[(ngModel)]="selectedVessel"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselPostJobSelect($event)"  
           (onSelectAll)="onVesselPostponeSelectAll($event)" (onDeSelect)="onVesselPostponeDeSelect($event)"
           (onDeSelectAll)="onVesselPostponeDeSelectAll($event)"></ng-multiselect-dropdown>

@@ -200,7 +200,7 @@ export class MaintenanceForecastComponent implements OnInit {
   rowsPostpone: number = 20;
   rows: number = 20;
   rowsWorkOrder: number = 20;
-  WOVesselId: any;
+  WOVesselId: any;isMultiSelectDisable: boolean; selectedVessel: string[] = [];
   constructor(private router: Router, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService:NgxUiLoaderService) {
   }
@@ -591,6 +591,11 @@ export class MaintenanceForecastComponent implements OnInit {
   //#region  Search Direct Maintenance
 
   OnSubmitDirectPlanSearch(form: any) {
+
+
+
+
+
     this.isDirectSearch = true;
     if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
       this.sdpfm.dateType.setValue(0);
@@ -619,9 +624,24 @@ export class MaintenanceForecastComponent implements OnInit {
       }
     }
 
+    if (localStorage.getItem('searchVessel')) {
+      this.sdpfm.vesselDirect.setValue(localStorage.getItem('searchVessel') as string);
+      // this.VesselId = localStorage.getItem('searchVessel');
+    }
+    else{
+      this.sdpfm.vesselDirect.setValue(this.selectDirectVessel.join(','));
+    }
+    // if (localStorage.getItem('searchFleet')) {
+
+    //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    //   this.FleetId = localStorage.getItem('searchFleet');
+    // }
+
+
+
     this.sdpfm.pageNumber.setValue(this.currentPage);
     this.sdpfm.pageSize.setValue(this.pageDirectSize);
-    this.sdpfm.vesselDirect.setValue(this.selectDirectVessel.join(','));
+    
     this.sdpfm.componentIds.setValue(this.selectDirectComponent.join(','));
     this.sdpfm.responsibilityDirect.setValue(this.selectResponsibilityDirect.join(','));
     this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
@@ -679,6 +699,9 @@ export class MaintenanceForecastComponent implements OnInit {
     this.loadJobType();
   }
   tabSelect(tab) {
+    // if(localStorage.getItem('searchVessel')){
+    //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+    //    }
     this.isDirectSearch = false;
     this.activeTab = tab;
     this.currentPage = 0;
@@ -693,6 +716,9 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadDirectComponentJobLink(0);
       // this.loadDirectComponentJobLink(0);
       this.ResetDirectSearch();
+      // if(localStorage.getItem('searchVessel')){
+      //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+      //    }
     }
     else if (tab == 'tab2') {
       $('#tab2c').tab('show');
@@ -712,6 +738,9 @@ export class MaintenanceForecastComponent implements OnInit {
       // this.loadComponents();
       // this.loadComponentJobLink(0);
       this.ResetSearch();
+      // if(localStorage.getItem('searchVessel')){
+      //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+      //    }
     }
     else if (tab == 'tab3') {
       $('#tab3c').tab('show');
@@ -729,6 +758,9 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadComponents();
       this.loadWorkOrder(0);
       this.ResetWorkorderSearch();
+      // if(localStorage.getItem('searchVessel')){
+      //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+      //    }
     }
     else {
       this.selectionDir = [];
@@ -742,7 +774,11 @@ export class MaintenanceForecastComponent implements OnInit {
       //this.loadJobPostpone(0);
       this.ResetPostponeSearch();
       this.loadJobPostpone(0);
+      // if(localStorage.getItem('searchVessel')){
+      //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+      //    }
     }
+  
   }
 
   RemoveDateInput() {
@@ -1133,10 +1169,29 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
   loadVessels() {
+
+    this.VesselId = localStorage.getItem('searchVessel');
+    var vesselList = localStorage.getItem('vesselList');
+
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
-          this.vessels = response.data;
+
+          if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
+            this.vessels =  response.data.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
+          }
+      
+          if (localStorage.getItem('searchVessel')) {
+            this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+            const merge1 = this.selectedVessel.flat(1);
+            this.selectedVessel = merge1;
+            this.isMultiSelectDisable = true;
+            
+      
+          }
+
+
+          
         } else {
           this.vessels = [];
         }
@@ -2979,20 +3034,36 @@ export class MaintenanceForecastComponent implements OnInit {
 
           var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
           this.searchForm.controls.fleetId.setValue(defaultFleetId);
-          this.filteredVessels(defaultFleetId);
+          this.filteredVessels(localStorage.getItem('searchFleet'));
         }
       });
   }
 
   filteredVessels(id) {
-    this.VesselId = null;
-    var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-
+    this.sfm.fleetId.setValue(id);
+    this.VesselId = localStorage.getItem('searchVessel');
+    var vesselList = localStorage.getItem('vesselList');
+    //var vesselList =  this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
     if (vesselList != null && vesselList != undefined && this.fullVesselList.length > 0) {
-      this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-      this.searchForm.controls.vesselId.setValue('');
+      this.fleetVessel = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
     }
-    this.FleetId = id;;
+    if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
+      this.vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
+    }
+    // if (localStorage.getItem('searchVessel')) {
+    //   this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+    //   const merge1 = this.selectedVessel.flat(1);
+    //   this.selectedVessel = merge1;
+
+    //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+    //   this.isMultiSelectDisable = true;
+
+    // }
+    // else {
+    //   this.VesselId = null;
+    //   this.isMultiSelectDisable = false;
+    // }
+    // this.FleetId = id;;
     this.page = 1; this.currentPage = 0;
     if (this.activeTab == 'tab1') {
       this.loadDirectComponentJobLink(0);
