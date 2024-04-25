@@ -1,6 +1,6 @@
 <div class="card px-3 py-2 mb-1">
     <!--/.bg-holder-->
-  
+
     <div class="position-relative">
       <div class="row">
         <div class="col-lg-4">
@@ -11,21 +11,21 @@
         <div class="col-lg-8">
           <form [formGroup]="searchForm"> 
             <div class="form-inline float-end m-t-10">
-              <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'"  formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
+              <!-- <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'"  formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
                 <option value="0" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
                   {{item.fleetName | titlecase}}
                 </option>
-              </select>  
+              </select>   -->
               
-              <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>  
+              <!-- <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>  
   
               <select class="form-control form-small form-select mb-d3" #shipId   formControlName="vesselId" (change)="setShip(shipId.value)" *ngIf="targetLoc=='Office'">
                 <option value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of fleetVessel" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
-              </select>  
+              </select>   -->
   
   
               <!-- <select class="form-control form-small form-select mb-d3" #shipId  (change)="setShip(shipId.value)">
