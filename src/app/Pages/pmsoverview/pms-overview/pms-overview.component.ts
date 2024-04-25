@@ -217,13 +217,10 @@ export class PmsOverviewComponent implements OnInit {
       allowSearchFilter: true
     };
     this.isMultiSelectDisable = false;
-    this.loadPositions();
+    //this.loadPositions();
     this.loadVessels();
-    this.loadComponents();
-    this.loadPriority();
-    this.loadComponentType();
-    this.ComponentName();
-    this.loadJobGroup();
+    
+    
     //this.loadProcedure();
     this.loadReference();
     this.loadMakers();
@@ -451,21 +448,6 @@ export class PmsOverviewComponent implements OnInit {
   //   });
   // }
 
-
-  loadJobGroup() {
-    this.unitmasterService.getJobGroups(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.jobGroups = response.data;
-        } else {
-          this.jobGroups = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
   loadMakers() {
     this.typemasterService.getMakers(0)
       .subscribe((response) => {
@@ -689,19 +671,19 @@ export class PmsOverviewComponent implements OnInit {
           console.log(error);
         })
   }
-  loadPositions() {
-    this.shipmasterService.getworkingPositions(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.workingPositions = response.data;
-        } else {
-          this.workingPositions = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  // loadPositions() {
+  //   this.shipmasterService.getworkingPositions(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         this.workingPositions = response.data;
+  //       } else {
+  //         this.workingPositions = [];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
   //#endregion
   //#region  Linked Maintenance table
   //   onPageChangeJob(event: any) {
@@ -809,7 +791,12 @@ export class PmsOverviewComponent implements OnInit {
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
   //#endregion
-
+  SideNavLoad() {
+    this.loadComponents();
+    this.loadComponentType();
+    this.loadPriority();
+    this.ComponentName();
+  }
   loadComponents() {
     this.pmsService.GetComponent(0)
       .subscribe((response) => {
