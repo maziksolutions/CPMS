@@ -4,7 +4,7 @@
     <div class="position-relative">
       <div class="row">
         <div class="col-lg-4">
-          <h5 class="mb-0">Maintenance Master</h5>
+          <h5 class="mb-0 font-medium-1">Maintenance Master</h5>
           <span class="btn-sm ps-0 text-primary fw-bold">Master<span
               class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">PMS Master<span
               class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Maintenance Master</span>
@@ -44,7 +44,7 @@
                 <form (ngSubmit)="onSubmit(maintenancefrm)" [formGroup]="maintenancefrm">
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
-                        <h5 class="card-title proper-case">Details</h5>
+                        <h6 class="proper-case font-medium-1">Details</h6>
                       </div>
                       <div class="col-xl-6 col-lg-12">
                         <div class="float-end">
@@ -58,7 +58,7 @@
                         </div>
                       </div>
                     </div>
-                    <hr class="mb-3">
+                    <hr class="mb-2 mt-1">
                     <div class="row g-3 mb-1">
                       <!-- <div class="col-sm">
                       <fieldset class="form-group mb-0">
@@ -351,12 +351,13 @@
             </div>
             <div *ngIf="this.MaintenanceId>0" class="tab-pane fade" id="tab2" role="tabpanel">
                 <div class="row">
-                    <div class="col-xl-6 col-lg-12">
-                      <h5 class="card-title proper-case">Components:  (Maintenance: {{jobName}})
+                    <div class="col-xl-5 col-lg-12">
+                      <h6 class="proper-case font-medium-1">Components<br> 
+                        <span class="fs--1">{{jobName}}</span>
       
-                      </h5>
+                      </h6>
                     </div>
-                    <div class="col-xl-6 col-lg-12">
+                    <div class="col-xl-7 col-lg-12">
                         <form [formGroup]="componentsSearchForm" >
                         <div class="form-inline float-end">
                           <input type="text"  formControlName="keyword" class="form-control form-small p-t-3 p-b-3"
@@ -373,7 +374,7 @@
                       </form>
                       </div>
                 </div>
-                <hr class="mb-3">
+                <hr class="mb-2 mt-1">
             <div class="row">
                 <div class="col-xl-12 col-lg-12">
                       <p-table #dt1 [value]="componentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="componentName" [resizableColumns]="true" [rows]="20"
@@ -414,7 +415,7 @@
                           </th>
                           <th pSortableColumn="critical" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
-                                crit.
+                              Critical
                               <p-columnFilter type="text" field="critical" display="menu"></p-columnFilter>
                               <p-sortIcon field="critical"></p-sortIcon>
                             </div>      
@@ -459,9 +460,9 @@
                 <form (ngSubmit)="Submitcheck(checksfrm)" [formGroup]="checksfrm">
                   <div class="row">
                     <div class="col-xl-6 col-lg-12">
-                      <h5 class="card-title proper-case">Checks :
-                        (Maintenance: {{jobName}})
-                      </h5>
+                      <h6 class="proper-case font-medium-1">Checks <br>
+                        <span class="fs--1">{{jobName}}</span>
+                      </h6>
                     </div>
                     <div class="col-xl-6 col-lg-12">
                       <div class="float-end">
@@ -473,7 +474,7 @@
                       </div>
                     </div>
                   </div>
-                  <hr class="mb-3">
+                  <hr class="mb-2 mt-1">
                   <div class="row">
                     <div class="col-xl-12 col-lg-12">
                       <div class="row g-3 mb-1">
@@ -549,12 +550,12 @@
               </div>
               <div class="tab-pane fade" id="tab4" role="tabpanel">
                 <div class="row">
-                    <div class="col-xl-6 col-lg-12">
-                      <h5 class="card-title proper-case">CSM Maintenances :
-                        (Maintenance: {{jobName}})
-                      </h5>
+                    <div class="col-xl-5 col-lg-12">
+                      <h6 class="proper-case font-medium-1">CSM Maintenances<br>
+                        <span class="fs--1"> {{jobName}}</span>
+                      </h6>
                     </div>
-                    <div class="col-xl-6 col-lg-12">
+                    <div class="col-xl-7 col-lg-12">
       
                       <div class="form-inline float-end">
                         <select class="form-control form-small form-select" #docStatus
@@ -584,7 +585,7 @@
                       </div>
                     </div>
                   </div>
-                  <hr class="mb-3">
+                  <hr class="mb-2 mt-1">
                   <div class="row">
                     <div class="col-xl-12 col-lg-12">
                         <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="maintenanceClassificationId" [resizableColumns]="true" [rows]="20"
@@ -663,12 +664,12 @@
               </div>
               <div class="tab-pane fade" id="tab5" role="tabpanel">
                 <div class="row">
-                  <div class="col-xl-6 col-lg-12">
-                    <h5 class="card-title proper-case">Spares :
-                      (Maintenance: {{jobName}})
-                    </h5>
+                  <div class="col-xl-5 col-lg-12">
+                    <h6 class="proper-case font-medium-1">Spares<br>
+                      <span class="fs--1"> {{jobName}}</span>
+                    </h6>
                   </div>
-                  <div class="col-xl-6 col-lg-12">
+                  <div class="col-xl-7 col-lg-12">
                     <div class="form-inline float-end">
                       <select class="form-control form-small form-select" #docStatus2
                         (change)="loadsparesdata($any($event.target).value)">
@@ -693,7 +694,7 @@
                     </div>
                   </div>
                 </div>
-                <hr class="mb-3">
+                <hr class="mb-2 mt-1">
                 <form (ngSubmit)="submitspares()" [formGroup]="sparefrm">
                   <div class="accordion-collapse collapse mb-3" id="collapse2" aria-labelledby="heading1"
                     data-bs-parent="#accordionExample">
@@ -818,9 +819,9 @@
               <div class="tab-pane fade" id="tab6" role="tabpanel">
                 <div class="row">
                   <div class="col-xl-6 col-lg-12">
-                    <h5 class="card-title proper-case">Attachment Linking :
-                      (Maintenance: {{jobName}})
-                    </h5>
+                    <h6 class="proper-case font-medium-1">Attachment Linking <br>
+                      <span class="fs--1">{{jobName}}</span>
+                    </h6>
                   </div>
                   <div class="col-xl-6 col-lg-12">
                     <div class="form-inline float-end">
@@ -850,7 +851,7 @@
                     </div>
                   </div>
                 </div>
-                <hr class="mb-3">
+                <hr class="mb-2 mt-1">
                 <div class="accordion-collapse collapse mb-3" id="collapse3" aria-labelledby="heading1"
                 data-bs-parent="#accordionExample">
                 <form (ngSubmit)="submitattachmentfrm(attachmentfrm)" [formGroup]="attachmentfrm">
@@ -1016,7 +1017,7 @@
       <form (ngSubmit)="SubmitClassificationLink(classificationfrm)" [formGroup]="classificationfrm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-            <h5 class="modal-title" id="changePassLabel">CSM Maintenances
+            <h5 class="modal-title font-medium-1" id="changePassLabel">CSM Maintenances
           </h5>
           </div>
 
@@ -1136,7 +1137,7 @@
         <div class="modal-header">
 
           <div class="col-xl-8 col-lg-12" >
-          <h5 class="modal-title" id="changePassLabel">Link Spare Parts
+          <h5 class="modal-title font-medium-1" id="changePassLabel">Link Spare Parts
           </h5>
           </div>
 
@@ -1224,7 +1225,7 @@
                     </th>
                     <th pSortableColumn="reOrderQty" pResizableColumn >
                       <div class="p-d-flex p-jc-between p-ai-center">
-                        ReOrder Qty
+                        ReOrder Quantity
                         <p-columnFilter type="text" field="reOrderQty" display="menu"></p-columnFilter>
                         <p-sortIcon field="reOrderQty"></p-sortIcon>
                       </div>      

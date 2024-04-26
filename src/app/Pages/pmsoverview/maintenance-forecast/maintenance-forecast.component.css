@@ -111,4 +111,8 @@ font-weight: 600;
   .maint-forcast-cal h3 {
     font-size: 1.2rem !important;
   }
+  .card-body
+  {
+    padding: 0.2rem 0.7rem !important;
+  }
 

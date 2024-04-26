@@ -51,7 +51,8 @@ export class AttachmentTypeComponent implements OnInit{
       });
       this.attachmentTypeForm = this.fb.group({
         attachmentTypeId: [0],
-        attachmentTypeName: ['', [Validators.required]]
+        attachmentTypeName: ['', [Validators.required]],
+        module:['']
       });
       this.loadRights();
       this.loadData(0);
@@ -103,7 +104,7 @@ export class AttachmentTypeComponent implements OnInit{
       }
   }
     onSubmit(form: any) {
-  
+  this.fm.module.setValue('PMS');
       this.typemasterService.addAttachmentTypes(form.value)
         .subscribe(data => {
   

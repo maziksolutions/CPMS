@@ -193,7 +193,6 @@ export class InventoryExplorerComponent {
     else if (localStorage.getItem('searchVessel')) {
       this.VesselId = localStorage.getItem('searchVessel')
       this.searchForm.controls.vesselId.setValue(this.VesselId);
-      this.searchForm.controls.vesselId.disable();
     }
     else
       this.VesselId = null;
@@ -301,9 +300,9 @@ export class InventoryExplorerComponent {
       });
   }
   filteredDataSpareAssembly(shipId) {
-    this.VesselId = shipId;
+     this.VesselId = localStorage.getItem('searchVessel');
     this.page = 1; this.spareCurrentPage = 0;
-    this.loadSpareAssemblies(shipId);
+    this.loadSpareAssemblies(this.VesselId);
 
   }
   filteredData() {
@@ -407,7 +406,7 @@ export class InventoryExplorerComponent {
     this.dataSourceStore = [];
     this.dropType = type;
     //this.selection=[];
-    this.VesselId = shipId;
+    // this.VesselId = shipId;
     // this.pageTotal = 0;
     if (shipId <= 0) {
       this.swal.error('Please select vessel.')
@@ -421,7 +420,7 @@ export class InventoryExplorerComponent {
       switch (type) {
         case "Spare":
           if (shipId > 0) {
-            this.loadSpareAssemblies(shipId);
+            this.loadSpareAssemblies(this.VesselId);
             this.viewDivs('hierarchy');
             break;
           }
@@ -469,10 +468,12 @@ export class InventoryExplorerComponent {
   //Load Assemblies
   loadSpareAssemblies(shipId: number) {
     this.spareAssemblypageTotal = 0;
-    this.ShipId = shipId;
-    this.sfm.vesselId.setValue(shipId);
+    // this.ShipId = shipId;
+    if (localStorage.getItem('searchVessel')) {
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel'));
+    }
     this.sfm.pageNumber.setValue(this.spareCurrentPage);
-    this.sfm.pageSize.setValue(this.pageSize)
+    this.sfm.pageSize.setValue(this.pageSize);
     this.selection = [];
     this.isStore = false;
     this.shipmasterService.SpareAssemblyExplorer(this.searchForm.value)
@@ -490,7 +491,7 @@ export class InventoryExplorerComponent {
     else {
       this.spareCurrentPage = event.page;
       this.pageSize = event.rows;
-      this.loadSpareAssemblies(this.ShipId);
+      this.loadSpareAssemblies(this.VesselId);
     }
   }
   loadStoreGroups(shipId) {
@@ -886,7 +887,7 @@ export class InventoryExplorerComponent {
   GetPositionLinking(location, shipId, id, type) {
     this.LocationPageTotal = 0;
     this.location = location;
-    this.VesselId = shipId;
+    this.VesselId = localStorage.getItem('searchVessel');
     this.locationId = id;
     this.locationType = type;
     if (location == 'Work') {
@@ -903,7 +904,7 @@ export class InventoryExplorerComponent {
     this.lsfm.pageNumber.setValue(this.currentLocationPage);
     this.lsfm.pageSize.setValue(this.pageSizeLocation);
     this.lsfm.locationId.setValue(id);
-    this.lsfm.shipId.setValue(shipId);
+    this.lsfm.shipId.setValue(this.VesselId);
     this.lsfm.excel.setValue('False');
     this.lsfm.keyword.setValue(this.sfm.keyword.value);
     this.shipmasterService.getItemsByLocation(this.LocationSearchForm.value)

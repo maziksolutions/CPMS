@@ -193,7 +193,7 @@
 
  .p-paginator {
    /* border-top: 1px solid #eeeeee; */
-   margin-top: 20px;
+   margin-top: 2px;
  }
 
  ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {

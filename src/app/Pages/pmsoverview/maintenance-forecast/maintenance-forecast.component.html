@@ -317,7 +317,7 @@
                     <div class="tab-content">
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">
                         &nbsp;       
-                        <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selectionDir" 
@@ -657,7 +657,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         &nbsp;
                       
-                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -993,7 +993,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">               
                         &nbsp;
 
-                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
@@ -1281,7 +1281,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
                         &nbsp;
 
-                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="20"
+                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionPostpone" 
@@ -1439,7 +1439,7 @@
 
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title ">Maintenance Detail: <span class="text-primary"> <b>   {{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
+          <h5 class="modal-title font-medium-1">Maintenance Detail: <span class="text-primary"> <b>   {{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
           </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
@@ -1712,7 +1712,7 @@
       <form (ngSubmit)="JobPlanSubmit()" [formGroup]="JobPlanForm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Maintenance Planning
+          <h5 class="modal-title font-medium-1">Maintenance Planning
           </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
@@ -1740,13 +1740,13 @@
                 </tr>
                 <tr *ngFor="let planCrew of dataJobPlanSource"
                   [ngClass]="{'sent':planCrew.maintenancePlanningId!=null}">
-                  <td>
+                  <td pTooltip="{{planCrew.jobName}}" tooltipPosition="bottom">
                     <label id="{{planCrew.shipComponentJobLinkId}}"
                       class="m-l-5">{{planCrew.jobName}}</label>
                     <span hidden>{{planCrew.shipMaintenanceId}}</span>
                     <b hidden>{{planCrew.jobForcastId}}</b>                  
                   </td>
-                  <td>
+                  <td pTooltip="{{planCrew.shipComponentName}}-{{planCrew.shipComponentCode}}" tooltipPosition="bottom">
                     {{planCrew.shipComponentName}}
                     -{{planCrew.shipComponentCode}}
                   </td>
@@ -1794,7 +1794,7 @@
       <form (ngSubmit)="JobPlanDirect()" [formGroup]="JobPlanForm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Direct Maintenance Completion
+          <h5 class="modal-title font-medium-1">Direct Maintenance Completion
           </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
@@ -1832,13 +1832,13 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let planCrew of dataJobPlanSource1">
-                    <td>
+                    <td pTooltip="{{planCrew.jobName}}" tooltipPosition="bottom">
                       <label id="{{planCrew.shipComponentJobLinkId}}"
                         class="m-0">{{planCrew.jobName}}</label>
                       <span hidden>{{planCrew.shipMaintenanceId}}</span>
                       <b hidden>{{planCrew.jobForcastId}}</b>
                     </td>
-                    <td>
+                    <td pTooltip="{{planCrew.shipComponentName}}-{{planCrew.shipComponentCode}}" tooltipPosition="bottom">
                       {{planCrew.shipComponentName}}
                       -{{planCrew.shipComponentCode}}
                     </td>
@@ -1898,14 +1898,14 @@
       <form [formGroup]="jobPostponeForm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Postpone Maintenance
+          <h5 class="modal-title font-medium-1">Postpone Maintenance
           </h5>
           </div>
           <div class="col-xl-6 col-lg-12">
             <div class="float-end">
-              <button class="btn btn-primary form-small m-r-5" (click)="jobpostPone()" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
-              data-bs-original-title="Save" aria-label="" ><i class="fas fa-save"></i></button>  
-              <button type="button" class="btn btn-danger form-small m-r-5"  (click)="closeModalpostpone()" data-mdb-dismiss="modal">
+              <button class="btn btn-primary form-small m-r-5" (click)="jobpostPone()" data-bs-toggle="tooltip" data-bs-placement="top" type="submit" pTooltip="Save" tooltipPosition="bottom"
+               aria-label="" ><i class="fas fa-save"></i></button>  
+              <button type="button" class="btn btn-danger form-small m-r-5" pTooltip="Cancel" tooltipPosition="bottom" (click)="closeModalpostpone()" data-mdb-dismiss="modal">
                 <i class="fas fa-ban"></i>
               </button>
             </div>
@@ -1932,13 +1932,13 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let planCrew of dataJobPlanSource">
-                    <td>
+                    <td pTooltip="{{planCrew.jobName}}" tooltipPosition="bottom">
                       <label id="{{planCrew.shipComponentJobLinkId}}"
                         class="m-0">{{planCrew.jobName}}</label>
                       <span hidden>{{planCrew.shipMaintenanceId}}</span>
                       <b hidden>{{planCrew.jobForcastId}}</b>
                     </td>
-                    <td>
+                    <td pTooltip="{{planCrew.shipComponentName}}-{{planCrew.shipComponentCode}}" tooltipPosition="bottom">
                       {{planCrew.shipComponentName}}
                       -{{planCrew.shipComponentCode}}
                     </td>
@@ -2022,7 +2022,7 @@
       <form (ngSubmit)="JSAsubmit()" [formGroup]="JSAForm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">JSA (Work Order:{{WorkOrderNo}}) </h5>
+          <h5 class="modal-title font-medium-1">JSA (Work Order:{{WorkOrderNo}}) </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
           <div class="float-end">
@@ -2142,8 +2142,8 @@
     <div class="modal-content border-0">      
         <div class="modal-header">
 
-          <div class="col-xl-6 col-lg-12" >
-            <h5 class="modal-title">Postpone maintenance approval
+          <div class="col-xl-6 col-lg-12">
+            <h5 class="modal-title font-medium-1">Postpone maintenance approval
             </h5>
             </div>
 

@@ -208,7 +208,7 @@
                       </th>
                       <th pSortableColumn="modelNo" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
-                            Model No.
+                            Model Number
                           <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
                           <p-sortIcon field="modelNo"></p-sortIcon>
                         </div>      
@@ -447,25 +447,26 @@
   
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Critical?</label>                     
-                           <span class="spn">{{shipComponentData?.critical!=true?'No':'Yes'}}</span>  
+                           <span class="spn">{{shipComponentData?.critical==null?'':(shipComponentData?.critical==true?'Yes':'No')}}</span>  
                         </fieldset>                      
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Unit Based?</label>                     
-                           <span class="spn">{{shipComponentData?.unitBased!=true?'No':'Yes'}}</span>  
+                           <span class="spn">
+                            {{shipComponentData?.unitBased==null?'':(shipComponentData?.unitBased==true?'Yes':'No')}}</span>  
                         </fieldset>   
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Rotate?</label>                     
-                           <span class="spn">{{shipComponentData?.rotate!=true?'No':'Yes'}}</span>  
+                           <span class="spn">{{shipComponentData?.rotate==null?'':(shipComponentData?.rotate==true?'Yes':'No')}}</span>  
                         </fieldset>                       
                       </div>
                       <div class="col-3">                      
                             <fieldset class="form-group mb-0">
                               <label for="" class="m-b-5">Spare?</label>                     
-                               <span class="spn">{{shipComponentData?.spare!=true?'No':'Yes'}}</span>  
+                               <span class="spn">{{shipComponentData?.spare==null?'':(shipComponentData?.spare==true?'Yes':'No')}}</span>  
                             </fieldset> 
                       </div>
                     </div>
@@ -474,13 +475,13 @@
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Instrument?</label>                     
-                           <span class="spn">{{shipComponentData?.instrument!=true?'No':'Yes'}}</span>  
+                           <span class="spn">{{shipComponentData?.instrument==null?'':(shipComponentData?.instrument==true?'Yes':'No')}}</span>  
                         </fieldset>                      
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Inactive?</label>                     
-                           <span class="spn">{{shipComponentData?.inactive!=true?'No':'Yes'}}</span>  
+                           <span class="spn">{{shipComponentData?.inactive==null?'':(shipComponentData?.inactive==true?'Yes':'No')}}</span>  
                         </fieldset>                      
                       </div>
                       <div class="col-3"></div>
@@ -604,7 +605,7 @@
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Model No.</label>
+                          <label for="" class="m-b-5">Model Number</label>
                            <span class="spn">{{shipComponentData?.modelNo}}</span>   
                      
                         </fieldset>
@@ -613,26 +614,26 @@
                     <div class="row g-3">
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Drawing No.</label>
+                          <label for="" class="m-b-5">Drawing Number</label>
                            <span class="spn">{{shipComponentData?.drawingNo}}</span>                         
                         </fieldset>
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Serial No.</label>
+                          <label for="" class="m-b-5">Serial Number</label>
                            <span class="spn">{{shipComponentData?.serialNo}}</span>      
                        
                         </fieldset>
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Part No.</label>
+                          <label for="" class="m-b-5">Part Number</label>
                            <span class="spn">{{shipComponentData?.partNo}}</span>                           
                         </fieldset>
                       </div>
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">IMO No.</label>
+                          <label for="" class="m-b-5">IMO Number</label>
                            <span class="spn">{{shipComponentData?.imoNo}}</span>                        
                         </fieldset>
                       </div>
@@ -770,21 +771,21 @@
                           </th>
                           <th pSortableColumn="drawingNo" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
-                                Drawing No.
+                                Drawing Number
                               <p-columnFilter type="text" field="drawingNo" display="menu"></p-columnFilter>
                               <p-sortIcon field="drawingNo"></p-sortIcon>
                             </div>      
                           </th>
                           <th pSortableColumn="partNo" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
-                                Part No.
+                                Part Number
                               <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
                               <p-sortIcon field="partNo"></p-sortIcon>
                             </div>      
                           </th>
                           <th pSortableColumn="modelNo" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
-                                Model No.
+                                Model Number
                               <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
                               <p-sortIcon field="modelNo"></p-sortIcon>
                             </div>      
@@ -851,7 +852,7 @@
                               <tr>
                                 <th pSortableColumn="workOrderNo" pResizableColumn >
                                     <div class="p-d-flex p-jc-between p-ai-center">
-                                        Work Order No.
+                                        Work Order Number
                                       <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
                                       <p-sortIcon field="workOrderNo"></p-sortIcon>
                                     </div>      
@@ -1460,7 +1461,7 @@
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
 
-          <h5 class="modal-title">Maintenance Detail: <span class="text-primary"> <b>{{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
+          <h5 class="modal-title font-medium-1">Maintenance Detail: <span class="text-primary"> <b>{{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
           </h5>
           </div>
           <div class="col-xl-6 col-lg-12">

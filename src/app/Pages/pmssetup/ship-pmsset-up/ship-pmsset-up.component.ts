@@ -100,6 +100,12 @@ export class ShipPMSSetUpComponent implements OnInit{
       })
     } 
     loaddata(status: number) {
+
+      if(localStorage.getItem('searchVessel')){
+        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel'));
+        }
+
       this.selection=[];
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
