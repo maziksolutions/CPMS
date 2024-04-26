@@ -227,7 +227,7 @@ export class PmsOverviewComponent implements OnInit {
     this.loadMakers();
 
     this.loadTemplateTree('Default');
-    this.loadShipComponentList(1, 'group');
+    this.loadShipComponentList(1, 'component');
     //this.searchForm.controls.fleetId.setValue('');
     //this.searchForm.controls.vesselId.setValue(0);
   }
