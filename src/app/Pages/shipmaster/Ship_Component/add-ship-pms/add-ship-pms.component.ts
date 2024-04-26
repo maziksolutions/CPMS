@@ -3,6 +3,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as moment from 'moment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { debounceTime, finalize, switchMap, tap } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -84,7 +85,7 @@ export class AddShipPmsComponent implements OnInit{
   totalJobLink: any;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,private router:Router, private http: HttpClient,
     private pmsService: PmsgroupService, private unitService: UnitmasterService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,
-    private typeService: TypemasterService, private swal: SwalToastService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService) { }
+    private typeService: TypemasterService, private swal: SwalToastService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
 
     ngOnDestroy() {
       $('#listShipPms').removeClass('active');
@@ -313,9 +314,9 @@ export class AddShipPmsComponent implements OnInit{
         this.loadattachment(0);
       }
     }
-    loadjobLists(){
-      this.loadjobList();
-    }
+    // loadjobLists(){
+    //   this.loadjobList();
+    // }
 
     loadRights(){
       this.userManagementService.checkAccessRight(moduleEnum.PMS,shipMasterEnum.listShipPms).subscribe((response)=>{
@@ -837,6 +838,7 @@ this.slfm.isSimilar.setValue(false);
   }
   //#region Component-Maintenance Linking 
   loadjobList() {
+    this.ngxUiLoaderService.start();
     this.jsfm.pageNumber.setValue(this.pageNumber);
     this.jsfm.pageSize.setValue(this.rows)
     this.shipmasterService.GetJobListss(this.JobLinkSearchForm.value)
@@ -845,10 +847,12 @@ this.slfm.isSimilar.setValue(false);
           this.jobs = response.data;
           this.dataSourceLinkedJob = response.data;
           this.totalJobLink = response.total;
+          this.ngxUiLoaderService.stop();
         }
         else {
           this.jobs = [];
         }
+        
       },
         (error) => {
 

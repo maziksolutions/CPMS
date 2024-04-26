@@ -107,7 +107,7 @@ getAttachmentTypess(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}attachmentTypess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
 addAttachmentTypes(formData): Observable<any> {
-  return this.httpClient.post<any>(this.linkurl + 'addAttachmentTypes', formData, httpOptions)
+  return this.httpClient.post<any>(this.linkurl + 'addAttachmentTypesPMS', formData, httpOptions)
   .pipe(catchError(this.handleError));
 }
 
@@ -117,10 +117,10 @@ getAttachmentTypeById(id):Observable<any>{
 }
 
 archiveAttachmentType(attachmentType: any[]): Observable < string > {   
-  return this.httpClient.post<string> (`${this.linkurl}archiveAttachmentType/`, attachmentType, httpOptions);  
+  return this.httpClient.post<string> (`${this.linkurl}archiveAttachmentTypePMS/`, attachmentType, httpOptions);  
 }  
 UnarchiveAttachmentType(attachmentType: any[]): Observable < string > {   
-  return this.httpClient.post<string> (`${this.linkurl}UnarchiveAttachmentType/`, attachmentType, httpOptions);  
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveAttachmentTypePMS/`, attachmentType, httpOptions);  
 }
 
 //#endregion

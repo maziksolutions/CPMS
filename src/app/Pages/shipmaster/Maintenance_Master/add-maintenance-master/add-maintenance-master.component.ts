@@ -334,7 +334,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
               documentReference = null;
   
               this.shipMaintenanceForm.patchValue(response.data);
-              this.componentName = this.shipMaintenanceForm.controls.jobName.value;
+              this.jobName = this.shipMaintenanceForm.controls.jobName.value;
               this.pkey = response.data.shipMaintenanceId;
               this.checksfrm.patchValue(response.data);
   

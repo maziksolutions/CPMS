@@ -2,7 +2,9 @@
     <div class="card-body">
         <div class="tab-content">
             <div class="row">
-                <div class="col-lg-11"></div>
+                <div class="col-lg-11">
+                  <h4 class="card-title proper-case font-medium-1">Operational Maintenance Procedure Details</h4>
+                </div>
                 <div class="col-lg-1">
                   <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
                   [routerLink]="['/shipmaster/shipMaintenanceProcedure',ProcedureId,VesselId]" data-bs-placement="top" pTooltip="Go to Operational Maintenance Procedure Page" tooltipPosition="bottom"
@@ -17,7 +19,7 @@
 
                     <div class="row">
                         <div class="col-xl-6 col-lg-12">
-                          <h4 class="card-title proper-case">Operational Maintenance Procedure Details</h4>
+                          
                         </div>
                         <div class="col-xl-6 col-lg-12">
                           <div class="float-end">
@@ -72,7 +74,7 @@
                 <div *ngIf="this.ProcedureId>0">
                     <div class="row">
                         <div class="col-xl-6 col-lg-12">
-                            <h5 class="card-title proper-case">Attachments</h5>
+                            <h5 class="card-title proper-case font-medium-1">Attachments</h5>
                           </div>
                           <div class="col-xl-6 col-lg-12">
                             <div class="form-inline float-end">

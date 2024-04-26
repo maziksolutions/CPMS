@@ -639,13 +639,13 @@ export class PmsOverviewComponent implements OnInit {
   FetchComponentData(id) {
     if (id == null) {
       this.shipComponentData = [];
-      this.componentName = '-';
-      this.componentType = '-';
-      this.priorityName = '-';
-      this.workLoaction = '-';
-      this.storageLocation = '-';
-      this.makerName = '-';
-      this.categoryName = '-';
+      this.componentName = '';
+      this.componentType = '';
+      this.priorityName = '';
+      this.workLoaction = '';
+      this.storageLocation = '';
+      this.makerName = '';
+      this.categoryName = '';
       this.dataCompletedSource = [];
       this.CounterNameData = [];
       this.dataJobSource = [];

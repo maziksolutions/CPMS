@@ -4,7 +4,7 @@
     <div class="position-relative">
     <div class="row">
     <div class="col-lg-4">
-    <h5 class="mb-0">PMS Component Setup: {{vesselDetail?.vessel?.vesselName}}</h5>
+    <h5 class="mb-0 font-medium-1">PMS Component Setup: {{vesselDetail?.vessel?.vesselName}}</h5>
     <span class="btn-sm ps-0 text-primary fw-bold">PMS Setup<span
     class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">PMS Component
     Setup</span>
@@ -76,7 +76,7 @@
             <div class="card-body">
             <div class="row">
             <div class="col-xl-6 col-lg-12">
-                <h4 class="card-title proper-case">Component Detail</h4>
+                <h4 class="card-title proper-case font-medium-1">Component Detail</h4>
             </div>
             <div class="col-xl-6 col-lg-12">
 
@@ -209,7 +209,7 @@
                 </div>
                 </form>
                 <hr>
-                <h4 class="card-title proper-case">Ship Components Detail</h4>
+                <h4 class="card-title proper-case font-medium-1">Ship Components Detail</h4>
                 <div class="table-responsive scrollbar">
                 <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
                     <thead>
@@ -389,8 +389,8 @@ aria-hidden="true">
     <div class="modal-content border-0" >
 <form [formGroup]="updateCompForm" (ngSubmit)="updateShipComponent()">
 <div class="modal-header">
-<h5 class="modal-title" id="changePassLabel">Update Ship Component
-<small class="font-small">All fields marked with * are required</small>
+<h5 class="modal-title font-medium-1" id="changePassLabel">Update Ship Component
+<!-- <small class="font-small">All fields marked with * are required</small> -->
 </h5>
 </div>
 <div class="modal-body" style="font-weight: 400;">
