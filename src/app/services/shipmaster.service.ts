@@ -415,7 +415,7 @@ GetComponentCounterLinks(status,componentId): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}componentCounterLinks/${status}/${componentId}`, httpOptions);
 }
 GetComponentCounterLinkss(formData): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}componentCounterLinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}componentCounterLinksss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
 }
 GetCounterName(status,componentId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}GetCounterName/${status}/${componentId}`, httpOptions);

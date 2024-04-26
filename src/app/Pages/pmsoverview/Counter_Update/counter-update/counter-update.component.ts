@@ -382,9 +382,17 @@ export class CounterUpdateComponent implements OnInit {
   }
 
   exportAsXLSX(data: any[]): void {
+
+    data = data.map(item => ({
+
+      VesselName: item.vesselName, CounterName: item.counterName, UpdateDate: item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY"), CurrentCounter: item.currentCounter,RunningAverage: item.runningAverage,
+    }))
+
+
+
     data.forEach((item) => {
 
-      item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY");
+      // item.counterUpdateDate = moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY");
 
       delete item.counterUpdateId, delete item.counterId, delete item.vesselId, delete item.cumulativeAverage, delete item.startupAverage,
         delete item.entriestoCalculateRunningAverage, delete item.runHours,

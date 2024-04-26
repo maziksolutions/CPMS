@@ -263,11 +263,20 @@ generateExcel() {
 }
 
 exportAsXLSX(data: any[]): void {
+
+  data = data.map(item => ({
+
+    VesselName: item.vesselName, WorkOrderNo: item.workOrderNo, Maintenance: item.jobName, Component: item.shipComponentName,
+    PlannedDate: item.plannedDate=moment(new Date(item.plannedDate)).format("DD-MMM-YYYY"), Responisbility: item.positionName, CompletionDate: item.completionDate=moment(new Date(item.completionDate)).format("DD-MMM-YYYY"), MaintenanceType: item.nonRoutine!=true?'Routine':'Non-Routine',
+  }))
+
+
+
   data.forEach((item) => {
 
 
-    item.plannedDate=moment(new Date(item.plannedDate)).format("DD-MMM-YYYY");
-    item.completionDate=moment(new Date(item.completionDate)).format("DD-MMM-YYYY");
+    
+    // item.completionDate=moment(new Date(item.completionDate)).format("DD-MMM-YYYY");
 
     delete item.workOrderId,delete item.jobForecastId,delete item.shipMaintenanceId,delete item.jobType,delete item.jsa,
     delete item.shipComponentJobLinkId,delete item.shipComponentId,delete item.shipComponentCode,delete item.responisbilityId,

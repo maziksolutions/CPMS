@@ -1300,7 +1300,7 @@ export class InventoryExplorerComponent {
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
 
-      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNo: item.partNo, Position: item.position,
+      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo, Position: item.position,
       Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel, ROQ: item.reOrderQty, ROB: item.rob,
     }))
     data.forEach((item) => {
@@ -1334,7 +1334,7 @@ export class InventoryExplorerComponent {
   exportAsXLSXStore(data: any[]): void {
     data = data.map(item => ({
 
-      ImpaItemNo: item.partNo, ItemName: item.inventoryName, ROQ: item.reOrderQty, ROB: item.rob,
+      ImpaItemNumber: item.partNo, ItemName: item.inventoryName, ROQ: item.reOrderQty, ROB: item.rob,
     }))
     data.forEach((item) => {
       delete item.shipStoreId, delete item.storeMasterId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,
@@ -1371,7 +1371,8 @@ export class InventoryExplorerComponent {
   exportAsXLSXComponent(data: any[]): void {
     data = data.map(item => ({
 
-      ImpaItemNo: item.partNo, ItemName: item.inventoryName, ROQ: item.reOrderQty, ROB: item.rob,
+      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo, Position: item.position,
+      Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel, ROQ: item.reOrderQty, ROB: item.rob,
     }))
     data.forEach((item) => {
       delete item.shipStoreId, delete item.storeMasterId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,
@@ -1409,10 +1410,11 @@ export class InventoryExplorerComponent {
 
 
   exportAsXLSXLocation(data: any[]): void {
-    data = data.map(item => ({
+      data = data.map(item => ({
 
-      ImpaItemNo: item.partNo, ItemName: item.inventoryName, ROQ: item.reOrderQty, ROB: item.rob,
-    }))
+        ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo, Position: item.position,
+        Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel, ROQ: item.reOrderQty, ROB: item.rob,
+      }))
     data.forEach((item) => {
       delete item.shipStoreId, delete item.storeMasterId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,
         delete item.drawingNo, delete item.shipSpares, delete item.vessel, delete item.components, delete item.spareAssemblies, delete item.spareAssembly,

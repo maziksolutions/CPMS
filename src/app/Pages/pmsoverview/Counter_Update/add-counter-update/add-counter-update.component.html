@@ -236,24 +236,24 @@
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
                     <tr>
-                      <td pTooltip="{{data.shipComponents?.shipComponentName}}" tooltipPosition="bottom">
-                        <span>    {{data.shipComponents?.shipComponentName}}</span>
+                      <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                        <span>    {{data.shipComponentName}}</span>
                     </td>
-                    <td pTooltip="{{data.shipComponents?.shipComponentCode}}" tooltipPosition="bottom">
-                        <span>     {{data.shipComponents?.shipComponentCode}}</span>
+                    <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
+                        <span>     {{data.shipComponentCode}}</span>
                     </td>
-                    <td pTooltip="{{data.shipComponents?.componentType?.componentType}}" tooltipPosition="bottom">
-                        <span>   {{data.shipComponents?.componentType?.componentType}}</span>
+                    <td pTooltip="{{data.componentType}}" tooltipPosition="bottom">
+                        <span>   {{data.componentType}}</span>
           
                     </td>
-                    <td pTooltip="{{data.shipComponents?.category?.categoryName}}" tooltipPosition="bottom">
-                        <span>    {{data.shipComponents?.category?.categoryName}}</span>
+                    <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
+                        <span>    {{data.categoryName}}</span>
                     </td>
                     <td>
-                        <span> {{data.shipComponents?.lifeTimeHrs}}</span>
+                        <span> {{data.lifeTimeHrs}}</span>
                     </td>
                     <td>
-                        <span> {{data.shipComponents?.counterUpdateDate | date:'dd-MMM-yyyy'}}</span>
+                        <span> {{data.counterUpdateDate | date:'dd-MMM-yyyy'}}</span>
                     </td>
                     </tr>
                   </ng-template>
