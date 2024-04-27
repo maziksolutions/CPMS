@@ -326,7 +326,18 @@ td {
   text-overflow: ellipsis;
   max-width: 50px;
 }
-
+select.ng-invalid
+{
+  border: 2px rgb(255 185 185) solid !important;
+}
+.ng-invalid > .p-multiselect
+{
+ border:  2px rgb(255 185 185) solid !important;
+}
+.ng-invalid > .p-dropdown
+{
+ border:  2px rgb(255 185 185) solid !important;
+}
 textarea.ng-invalid
 {
  border: 1px rgb(255 185 185) solid !important;

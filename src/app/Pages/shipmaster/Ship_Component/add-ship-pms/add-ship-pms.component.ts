@@ -100,7 +100,7 @@ export class AddShipPmsComponent implements OnInit{
       this.shipComponentForm = this.fb.group({
         shipComponentId: [0],
         shipComponentName: ['', [Validators.required]],
-        shipComponentCode: [''],
+        shipComponentCode: ['', [Validators.required]],
         componentTypeId: ['', [Validators.required]],
         Capacity: [''],
         componentId: ['', [Validators.required]],

@@ -19,8 +19,6 @@ import { CounterUpdateComponent } from './Counter_Update/counter-update/counter-
 import { AddCounterUpdateComponent } from './Counter_Update/add-counter-update/add-counter-update.component';
 import { CompletedMaintenancesComponent } from './completed-maintenances/completed-maintenances.component';
 import { MaintenanceForecastComponent } from './maintenance-forecast/maintenance-forecast.component';
-import { CalendarModule, DateAdapter } from 'angular-calendar';
-import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { MenuModule } from 'primeng/menu';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
@@ -48,10 +46,6 @@ import { SplitterModule } from 'primeng/splitter';
       FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
     ReactiveFormsModule,DirectivesModule,RadioButtonModule ,
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
-    CalendarModule.forRoot({
-      provide: DateAdapter,
-      useFactory: adapterFactory,
-    }),
   ]
 })
 export class PMSOverviewModule { }
