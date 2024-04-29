@@ -39,6 +39,7 @@ import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { DialogModule } from 'primeng/dialog';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { TreeTableModule } from 'primeng/treetable';
+import { LogsComponent } from './logs/logs.component';
 @NgModule({
   declarations: [
     JobTypeComponent,
@@ -65,6 +66,7 @@ import { TreeTableModule } from 'primeng/treetable';
     UserBasedAccessRightsComponent,
     EmailComponent,
     FileExplorerComponent,
+    LogsComponent,
   ],
   imports: [
     CommonModule,

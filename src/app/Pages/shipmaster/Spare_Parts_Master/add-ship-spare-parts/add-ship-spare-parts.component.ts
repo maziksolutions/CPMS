@@ -206,7 +206,7 @@ console.log(error);
     this.typemasterservice.getPriorityList(0)
       .subscribe((response) => {
         if (response.status) {
-          this.priorities = response.data;
+          this.priorities = response.data.filter(x=>x.priorityType=='Inventory');
         } else {
           this.priorities = [];
         }

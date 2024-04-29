@@ -26,6 +26,7 @@ import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
 import { EmailComponent } from './email/email.component';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
+import { LogsComponent } from './logs/logs.component';
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -53,6 +54,7 @@ const routes: Routes = [
       {path: 'userBasedAccessRights',component: UserBasedAccessRightsComponent,canActivate:[Guard]},
       { path: "configureemail", component: EmailComponent,canActivate:[Guard]},
       {path: 'FileExplorer',component: FileExplorerComponent,canActivate:[Guard]},
+      {path: 'logs',component: LogsComponent,canActivate:[Guard]},
 ]}
 ];
 
