@@ -531,32 +531,39 @@
                       </p-table>
 
                       
-                      <div *ngIf="type.value=='Spare' && this.sfm.keyword.value==''" class="flex justify-content-center">
+                      <div *ngIf="type.value=='Spare' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                         <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                         currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                     </div>
-                    <div *ngIf="type.value=='Spare' && this.sfm.keyword.value!=''" class="flex justify-content-center">
+                    <div *ngIf="type.value=='Spare' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
-                    <div *ngIf="type.value=='Component' && this.sfm.keyword.value==''" class="flex justify-content-center">
+
+                  <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
+
+                    <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="{first} - {last} of {totalRecords}" (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS" [totalRecords]="this.pageTotalSideSearch"   [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                     [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
+                </div>
+
+                    <div *ngIf="type.value=='Component' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="pageSizeComp" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
-                  <div *ngIf="type.value=='Component' && this.sfm.keyword.value!=''" class="flex justify-content-center">
+                  <div *ngIf="type.value=='Component' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                     <p-paginator [rows]="pageSizeCompKey" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
-                    <div *ngIf="type.value=='Location' && this.sfm.keyword.value==''" class="flex justify-content-center">
+                    <div *ngIf="type.value=='Location' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="pageSizeLocation" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
-                  <div *ngIf="type.value=='Location' && this.sfm.keyword.value!=''" class="flex justify-content-center">
+                  <div *ngIf="type.value=='Location' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                     <p-paginator [rows]="pageSizeLocationKey" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
@@ -1335,3 +1342,148 @@
     </div>
   </div>
 </div>
+
+
+<div class="offcanvas offcanvas-end border-0" id="settings-offcanvas" tabindex="-1"
+aria-labelledby="settings-offcanvas">
+<div class="offcanvas-header settings-panel-header bg-shape">
+  <div class="z-index-1 py-1 light">
+    <h5 class="text-white">Search</h5>
+  </div>
+  <button class="btn-close btn-close-white z-index-1 mt-0" type="button" data-bs-dismiss="offcanvas"
+    aria-label="Close"></button>
+</div>
+<div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
+  <br>
+  <form [formGroup]="SpareSideSearchForm" (ngSubmit)="SearchSubmit()">
+    <div class="row g-3 mb-3">
+      <div class="col-sm mt-0">
+        <div class="form-group mb-0">
+          <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <label class="form-group mb-0">Match All</label>
+          &nbsp;&nbsp;
+          <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
+          <label class="form-group mb-0">Match Any</label>
+        </div>
+      </div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-sm">
+        <fieldset class="form-group mb-0">
+            <input type="text" formControlName="inventoryName" class="form-control form-small"
+                placeholder="Item Number">
+        </fieldset>
+    </div>
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">
+          <input type="text" formControlName="inventoryCode" class="form-control form-small"
+              placeholder="Item Code">
+      </fieldset>
+  </div>
+ 
+      
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-sm">
+        <fieldset class="form-group mb-0">
+          <label for="" class="m-b-5">&nbsp;</label>  
+            <input type="text" formControlName="partNumber" class="form-control form-small"
+                placeholder="Part Number">
+        </fieldset>
+    </div>
+    <div class="col-sm">
+        <fieldset class="form-group mb-0">  
+          <label for="" class="m-b-5">Spare Assembly</label>       
+          <select class="form-control form-small form-select" formControlName="shipSpareAssemblyId">
+            <option value="" selected="" disabled>Select Spare Assembly</option>
+            <option *ngFor="let item of spareAssembliesDrop" value="{{item.shipSpareAssemblyId}}">
+              {{item.spareAssembly | titlecase}}
+            </option>
+          </select>
+        </fieldset>
+      </div>
+      
+</div>
+<div class="row g-2 mb-3">
+  <div class="col-sm">
+    <fieldset class="form-group mb-0">  
+      <label for="" class="m-b-5">Priority</label>       
+      <select class="form-control form-small form-select" formControlName="priorityId">
+        <option value="" selected="" disabled>Select Priority</option>
+        <option *ngFor="let item of priorities" value="{{item.priorityId}}">
+          {{item.priorityName | titlecase}}
+        </option>
+      </select>
+    </fieldset>
+  </div>
+  <div class="col-sm">
+    <fieldset class="form-group mb-0">  
+      <label for="" class="m-b-5">Category</label>       
+      <select class="form-control form-small form-select" formControlName="categoryId">
+        <option value="" selected="" disabled>Select Category</option>
+        <option *ngFor="let item of categories" value="{{item.categoryId}}">
+          {{item.categoryName | titlecase}}
+        </option>
+      </select>
+    </fieldset>
+  </div>
+  
+    </div>
+  <div class="row g-3">
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">  
+        <label for="" class="m-b-5">Storage Position</label>       
+        <select class="form-control form-small form-select" formControlName="positionId">
+          <option value="" selected="" disabled>Select Position</option>
+          <option *ngFor="let item of positions" value="{{item.positionId}}">
+            {{item.position | titlecase}}
+          </option>
+        </select>
+      </fieldset>
+    </div>
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">    
+        <label for="" class="m-b-2">Ship Component</label>     
+        <select class="form-control form-small form-select" formControlName="shipComponentId">
+          <option value="" selected="" disabled>Select Component</option>
+          <option *ngFor="let item of shipComponents" value="{{item.shipComponentId}}">
+            {{item.shipComponentName | titlecase}}-{{item.shipComponentCode | titlecase}}
+          </option>
+        </select>
+      </fieldset>
+    </div>
+   
+    
+  </div>
+  <div class="row g-3">
+    <div class="row g-3">
+<div class="col-sm">  
+      <label for="" class="m-b-2">&nbsp;</label>
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="SpareCritical" formControlName="critical">
+      <label class="form-check-label text-bold-600 " for="">Critical</label> 
+    </div>
+    <div class="col-sm">  
+      <label for="" class="m-b-2">&nbsp;</label>
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="SpareHazardous" formControlName="hazardous">
+      <label class="form-check-label text-bold-600 " for="">Hazardous</label> 
+    </div>
+    </div>
+ 
+  
+    <div class="float-end">
+      <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas">Search</button>
+      <button type="button" (click)="SearchReset()" class="btn btn-secondary">Reset</button>
+    </div>
+  </div>
+  </form>
+</div>
+</div>
+
+
+<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
+    <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
+      <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
+    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"(click)="SideNavLoad()">Search</small>
+  </div>
+</a>

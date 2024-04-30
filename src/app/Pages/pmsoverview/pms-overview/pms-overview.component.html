@@ -1114,6 +1114,17 @@
         </div>
       </div>
     <div class="row g-3">
+      <div class="col-sm">
+        <fieldset class="form-group mb-0">    
+          <label for="" class="m-b-2">Component Category</label>     
+          <select class="form-control form-small form-select" formControlName="componentCategoryId">
+            <option value="" selected="" disabled>Select Category</option>
+            <option *ngFor="let item of categories" value="{{item.categoryId}}">
+              {{item.categoryName | titlecase}}
+            </option>
+          </select>
+        </fieldset>
+      </div>
       <div class="col-sm">  
         <label for="" class="m-b-2">&nbsp;</label>
         <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="critical">

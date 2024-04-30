@@ -75,7 +75,7 @@ export class PmsOverviewComponent implements OnInit {
   ShiPmsId: any;
   categoryName: any;
   shipComponentData: any;
-  components: any;
+  components: any;categories:any;
   priorities: any;
   componentTypes: any;
   targetLoc: string;
@@ -179,6 +179,7 @@ export class PmsOverviewComponent implements OnInit {
       pageNumber: [''],
       pageSize: [this.pageSize],
       type: [''],
+      componentCategoryId: [''],
 
     });
     this.dropdownVesselSetting = {
@@ -818,6 +819,21 @@ export class PmsOverviewComponent implements OnInit {
     this.loadComponentType();
     this.loadPriority();
     this.ComponentName();
+    this.loadCateogry();
+  }
+  loadCateogry(){
+    this.typemasterService.GetcategoryList(0)
+    .subscribe((response) => {
+      if (response.status) {
+        console.log(response.data)
+        this.categories = response.data.filter(x=>x.categoryType=='Component');
+      } else {
+        this.categories = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
   }
   loadComponents() {
     this.pmsService.GetComponent(0)
@@ -881,8 +897,8 @@ export class PmsOverviewComponent implements OnInit {
     this.OverviewSearchForm.reset();  
     this.selectVessel.length = 0;
     this.selectComponent.length = 0;
-
     this.ssfm.priorityId.setValue('');
+    this.ssfm.componentCategoryId.setValue('');
     this.ssfm.componentTypeId.setValue('');
     this.ComponentCritical = false;
     this.loadShipComponentList(this.sfm.componentId.value, this.searchForm.controls.type.value);
