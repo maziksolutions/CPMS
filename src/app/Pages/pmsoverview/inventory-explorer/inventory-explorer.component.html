@@ -24,7 +24,7 @@
                           </option>
                         </select>           
                         <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
-                        <select class="form-control form-small form-select" #type formControlName="status"
+                        <select class="form-control form-small form-select" #type id="viewByDrop" formControlName="status"
                           (change)="LoadHierarchy(type.value,ship.value)">
                           <option selected="" value="0">View By</option>
                           <option value="Spare">Spare Assembly</option>
@@ -46,7 +46,7 @@
                 <div class="card" style="height: 75vh !important; overflow-y: auto;">
                     <div class="card-body py-2">
                       
-                         <div *ngIf="type.value=='Spare' || searchType.value=='Spare'">
+                         <div *ngIf="type.value=='Spare'">
                             <div class="row mb-2">
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Spare Assemblies</label>
@@ -193,7 +193,7 @@
                 </ng-template>
             </p-treeTable>
                           </div>
-                         <div *ngIf="type.value=='Store' || searchType.value=='Store'">   
+                         <div *ngIf="type.value=='Store'">   
                             <div class="row mb-2">
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Stores</label>
@@ -363,7 +363,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Spare' ||type.value=='Component'||type.value=='Location' || searchType.value=='Spare'">
+                  <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Spare' ||type.value=='Component'||type.value=='Location'">
 
                         <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="shipSpareId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
@@ -531,12 +531,12 @@
                       </p-table>
 
                       
-                      <div *ngIf="(type.value=='Spare' || searchType.value=='Spare') && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
+                      <div *ngIf="(type.value=='Spare') && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                         <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                         currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                     </div>
-                    <div *ngIf="(type.value=='Spare' || searchType.value=='Spare') && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
+                    <div *ngIf="(type.value=='Spare') && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
@@ -569,7 +569,7 @@
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
                     </div>
-                    <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Store' || searchType.value=='Store'">
+                    <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Store'">
                        <p-table #dt1 [value]="dataSourceStore"  [rowHover]="true" [scrollable]="true" scrollHeight="60vh" dataKey="shipStoreId" [resizableColumns]="true" [rows]="20"
                        responsiveLayout="stack"
                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -687,12 +687,12 @@
                    <!-- <div class="flex justify-content-center">
                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{pageStoreTotal}} entries" (onPageChange)="onPageChangeStore($event,ship.value)" [rows]="pageSizeStore"  [totalRecords]="this.pageStoreTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div> -->
-                    <div *ngIf="(type.value=='Store' || searchType.value=='Store') && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
+                    <div *ngIf="(type.value=='Store') && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
-                  <div *ngIf="(type.value=='Store' || searchType.value=='Store') && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
+                  <div *ngIf="(type.value=='Store') && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
                     <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
@@ -1366,8 +1366,8 @@ aria-labelledby="settings-offcanvas">
   <!-- <div class="col-sm"></div> -->
   <div class="col-sm">
     <fieldset class="form-group mb-0">          
-      <select class="form-control form-small form-select" #searchType (change)="LoadHierarchy(searchType.value,ship.value)">
-        <option value="" selected>Select Type</option>
+      <select class="form-control form-small form-select" id="selectTypes" #searchType (change)="loadSearchHierarchy(searchType.value)">
+        <option value="">Select Type</option>
         <option value="Spare">Spare</option>
         <option value="Store" >Store</option>
       </select>
@@ -1572,6 +1572,6 @@ aria-labelledby="settings-offcanvas">
   <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
     <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
       <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
-    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"(click)="SideNavLoad()">Search</small>
+    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"(click)="SideNavLoad(type.value)">Search</small>
   </div>
 </a>

@@ -445,6 +445,20 @@ export class InventoryExplorerComponent {
     }
   }
 
+loadSearchHierarchy(type: any){
+if(type=='Spare'){
+  $('#viewByDrop').val('Spare').prop('selected', true);
+ this.LoadHierarchy('Spare',localStorage.getItem('searchVessel'))
+
+}
+if(type=='Store'){
+  $('#viewByDrop').val('Store').prop('selected', true);
+  this.LoadHierarchy('Store',localStorage.getItem('searchVessel'))
+ }
+
+}
+
+
 
   LoadHierarchy(type: any, shipId: any) {
     this.dataSource = [];
@@ -1542,12 +1556,19 @@ export class InventoryExplorerComponent {
 
 //#region  Side Search
 
-SideNavLoad(){
+SideNavLoad(type){
 if(localStorage.getItem('searchVessel')==null || localStorage.getItem('searchVessel')==''){
   this.swal.info('Please select vessel');
   return;
 }
- 
+ if(type=='Spare' || type=='Component'|| type=='Location'){
+  $('#selectTypes').val('Spare').prop('selected', true);
+  // $("#selectTypes").prop("disabled", true);
+ }
+ if(type=='Store'){
+  $('#selectTypes').val('Store').prop('selected', true);
+  // $("#selectTypes").prop("disabled", true);
+ }
 }
 SearchSubmit() {
   this.activeAssembly = 0;

@@ -616,10 +616,11 @@ export class PmsOverviewComponent implements OnInit {
         if (response.status) {
           if (this.VesselId > 0) {
             this.vessels = response.data.filter(x => x.vesselId == this.VesselId);
+            this.fullVesselList = response.data;
           }
           else {
             this.vessels = response.data;
-            this.fullVesselList = response.data;
+            
           }
           // else {
           //   this.vessels = [];
@@ -1150,7 +1151,7 @@ export class PmsOverviewComponent implements OnInit {
 
   filteredVessels(id) {
 
-     this.sfm.fleetId.setValue(id);
+     //this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel'); 
     var vesselList = localStorage.getItem('vesselList');
     
