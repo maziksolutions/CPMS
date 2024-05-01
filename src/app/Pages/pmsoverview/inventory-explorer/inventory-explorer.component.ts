@@ -16,6 +16,7 @@ import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TypemasterService } from 'src/app/services/typemaster.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
 declare var $, Swal: any;
 @Component({
   selector: 'app-inventory-explorer',
@@ -23,21 +24,22 @@ declare var $, Swal: any;
   styleUrls: ['./inventory-explorer.component.css']
 })
 export class InventoryExplorerComponent {
-  flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup;SpareSideSearchForm: FormGroup; ComponentSearchForm: FormGroup; LocationSearchForm: FormGroup; StockReconciliation: FormGroup; StoreSearchForm: FormGroup; RequisitionForm: FormGroup; currentAassembPage: number = 0; currentAassembSearchPage: number = 0; currentStorePage = 0; pageSize = 20; pageSizeStore = 20; pageSizeStoreKey = 20; storeCurrentPage = 0; storePageTotal: number; ComponentPageTotal: number = 0;
+  flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup;SpareSideSearchForm: FormGroup; ComponentSearchForm: FormGroup; LocationSearchForm: FormGroup; StockReconciliation: FormGroup; 
+  StoreSideSearchForm: FormGroup;StoreSearchForm: FormGroup; RequisitionForm: FormGroup; currentAassembPage: number = 0; currentAassembSearchPage: number = 0; currentStorePage = 0; pageSize = 20; pageSizeStore = 20; pageSizeStoreKey = 20; storeCurrentPage = 0; storePageTotal: number; ComponentPageTotal: number = 0;
   pageSizeComp: number = 20; pageSizeCompKey: number = 20; LocationPageTotal: number = 0;
   currentCompPage = 0; currentCompSearchPage = 0; pageNumberCompnentsLinkSpare: number = 0;
   pageSizeLocation: number = 20; pageSizeLocationKey: number = 20;
-  currentLocationPage = 0; currentLocationPageKey = 0; rows: number = 20; rowsKey: number = 20; currentPage = 0; page: number = 1; pageTotal: number = 0; spareAssemblypageTotal: number; pageSasseTotal: number; pageStoreTotal: number = 0;
+  currentLocationPage = 0; currentLocationPageKey = 0; rows: number = 20; rowsKey: number = 20; currentPage = 0; page: number = 1; pageTotal: number = 0; spareAssemblypageTotal: number; pageSasseTotal: number; pageStoreTotal: number = 0;pageStoreTotalSideSearch: number = 0;groups:any;
   spareCurrentPage: number = 0; searchString: any = "";
-  searchString2: any = ""; spareAssemblies: any[]; storeLinkedDataSource: any[]; dataStockReconciliation: any[];
-  dataStoreReconciliation: any[];currentPageS = 0;pageSizeS = 20;
+  searchString2: any = ""; spareAssemblies: any[]; storeLinkedDataSource: any[]; dataStockReconciliation: any[];inventoryTypes:any;
+  dataStoreReconciliation: any[];currentPageS = 0;pageSizeS = 20;currentPageStore = 0;pageSizeStores = 20;
   dataSourceStockReconciliation: any[]; dataSource: any[];
   dataComponentSpareSource: any[];
   dataSourceStore: any[]; vessels: any; checkvessels: boolean = false;
   ShipSpareAssemblyId: any; Id: any; VesselId: any;
   storeGroups: any;positions: any;
-  SpareCritical: boolean = false;SpareHazardous: boolean = false;FilterToggle: string = '9';
-  selection: any[]; total: any;
+  SpareCritical: boolean = false;SpareHazardous: boolean = false;FilterToggle: string = '9';FilterToggleStore: string = '9';
+  selection: any[]; total: any;StoreCritical: boolean = false;
   prevROB: any;shipComponents: any;
   selectedIndex: any;priorities: any;
   // testing datasocurce
@@ -65,6 +67,7 @@ export class InventoryExplorerComponent {
   locationType: any;categories: any;
   SearchPagination: string;
   pageTotalSideSearch: any;
+  SearchPaginationStore: string;
   toggleDataSource() {
     this.useDataSource1 = !this.useDataSource1;
   }
@@ -76,7 +79,7 @@ export class InventoryExplorerComponent {
   pageNumberSpare: number = 0;
   rowsSpare: number = 20; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
-    private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private typemasterService: TypemasterService,
+    private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private typemasterService: TypemasterService,private unitmasterService: UnitmasterService,
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
@@ -136,7 +139,19 @@ export class InventoryExplorerComponent {
       critical: [''],
       hazardous: [''],
       pageNumber: [''],
-      pageSize: [this.pageSize],
+      pageSize: [this.pageSize]
+
+    });
+    this.StoreSideSearchForm = this.fb.group({
+      vesselId: [localStorage.getItem('searchVessel')],
+      filterType: [''],
+      partNo:[''],
+      inventoryName:[''],
+      inventoryTypeId:[''],
+      groupId:[''],
+      critical: [''],
+      pageNumber: [''],
+      pageSize: [this.pageSize]
 
     });
     this.ComponentSearchForm = this.fb.group({
@@ -197,11 +212,19 @@ export class InventoryExplorerComponent {
     this.loadVessels();
     this.loadDepartment();
     this.viewDivs('hierarchy');
+    this.loadSpareAssemblyByVessel();
+    this.loadPriority();
+    this.loadCategory();
+    this.loadPosition();
+    this.loadShipComponent();
+    this.loadInventoryType();
+    this.loadGroupData();
   }
   get rfm() { return this.RequisitionForm.controls };
   get sfm() { return this.searchForm.controls };
   get ssfm() { return this.SpareSearchForm.controls };
   get sssfm() { return this.SpareSideSearchForm.controls };
+  get storesfm() { return this.StoreSideSearchForm.controls };
   get csfm() { return this.ComponentSearchForm.controls };
   get lsfm() { return this.LocationSearchForm.controls };
   get stfm() { return this.StoreSearchForm.controls };
@@ -1151,7 +1174,7 @@ export class InventoryExplorerComponent {
           else {
             cartJson.push({
               shipStoreId: shipStoreId,
-              vesselId: VesselId,
+              vesselId: localStorage.getItem('searchVessel'),
               requiredQuantity: $('#RequiredQuantity' + shipStoreId).val(),
               createdBy: localStorage.getItem(Keys.userId)
             })
@@ -1173,7 +1196,7 @@ export class InventoryExplorerComponent {
             cartJson.push({
               shipSpareId: ShipSpareId,
               shipComponentSpareId: shipComponentSpareId,
-              vesselId: VesselId,
+              vesselId: localStorage.getItem('searchVessel'),
               requiredQuantity: $('#RequiredQuantity' + ShipSpareId).val(),
               createdBy: localStorage.getItem(Keys.userId)
             })
@@ -1520,12 +1543,7 @@ if(localStorage.getItem('searchVessel')==null || localStorage.getItem('searchVes
   this.swal.info('Please select vessel');
   return;
 }
-
-  this.loadSpareAssemblyByVessel();
-  this.loadPriority();
-  this.loadCategory();
-  this.loadPosition();
-  this.loadShipComponent();
+ 
 }
 SearchSubmit() {
   this.activeAssembly = 0;
@@ -1540,9 +1558,31 @@ SearchSubmit() {
 
   })
 }
+SearchStoreSubmit(){
+  this.activeAssembly = 0;
+  this.storesfm.pageNumber.setValue(this.currentPageStore);
+  this.storesfm.pageSize.setValue(this.pageSizeStores);
+  this.storesfm.vesselId.setValue(localStorage.getItem('searchVessel'));
+  this.shipmasterService.InventoryStoreSearch(this.StoreSideSearchForm.value)
+  .subscribe((response) => {  
+    this.SearchPaginationStore = 'Yes';
+    this.dataSourceStore = response.data;
+    this.pageStoreTotalSideSearch = response.total;
+  })
+}
 
-
-
+StoreSearchReset(){
+  this.SearchPaginationStore = 'No';
+  this.storesfm.pageSize.setValue(this.pageSizeStores);
+  this.storesfm.filterType.setValue('9');
+  this.storesfm.partNo.setValue('');
+  this.storesfm.inventoryName.setValue('');
+  this.storesfm.inventoryTypeId.setValue('');
+  this.storesfm.groupId.setValue('');
+  this.storesfm.critical.setValue(false);
+  this.dataSourceStore = [];
+  this.pageStoreTotalSideSearch = 0;
+}
 
 SearchReset(){
 
@@ -1562,6 +1602,18 @@ SearchReset(){
   this.activeAssembly = 0;
   this.dataSource = [];
   this.pageTotalSideSearch =0;
+}
+onPageChangeStoreSearch(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+
+
+      this.pageSizeStores = event.rows;
+      this.currentPageStore = event.page;
+      this.SearchStoreSubmit();
+  }
 }
 onPageChangeSearch(event: any) {
   if (event == undefined) {
@@ -1634,6 +1686,32 @@ loadShipComponent(){
       this.shipComponents = response.data;
     } else {
       this.shipComponents = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+loadInventoryType(){
+  this.unitmasterService.getinventorydata(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.inventoryTypes = response.data.filter(x=>x.isHierarchyComponent!='1');
+    } else {
+      this.inventoryTypes = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+loadGroupData(){
+  this.pmsGroupService.GetPMSGroupdataInventory(0,localStorage.getItem('searchVessel'))
+  .subscribe((response) => {
+    if (response.status) {
+      this.groups = response.data;
+    } else {
+      this.groups = [];
     }
   },
     (error) => {

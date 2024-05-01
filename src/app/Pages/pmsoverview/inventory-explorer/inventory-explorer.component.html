@@ -46,7 +46,7 @@
                 <div class="card" style="height: 75vh !important; overflow-y: auto;">
                     <div class="card-body py-2">
                       
-                         <div *ngIf="type.value=='Spare'">
+                         <div *ngIf="type.value=='Spare' || searchType.value=='Spare'">
                             <div class="row mb-2">
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Spare Assemblies</label>
@@ -193,7 +193,7 @@
                 </ng-template>
             </p-treeTable>
                           </div>
-                         <div *ngIf="type.value=='Store'">   
+                         <div *ngIf="type.value=='Store' || searchType.value=='Store'">   
                             <div class="row mb-2">
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Stores</label>
@@ -363,7 +363,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="card-body" style="height: 68vh !important;" *ngIf="type.value!='Store'">
+                  <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Spare' || searchType.value=='Spare'">
 
                         <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="shipSpareId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
@@ -569,7 +569,7 @@
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
                     </div>
-                    <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Store'">
+                    <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Store' || searchType.value=='Store'">
                        <p-table #dt1 [value]="dataSourceStore"  [rowHover]="true" [scrollable]="true" scrollHeight="60vh" dataKey="shipStoreId" [resizableColumns]="true" [rows]="20"
                        responsiveLayout="stack"
                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -687,16 +687,24 @@
                    <!-- <div class="flex justify-content-center">
                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{pageStoreTotal}} entries" (onPageChange)="onPageChangeStore($event,ship.value)" [rows]="pageSizeStore"  [totalRecords]="this.pageStoreTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div> -->
-                    <div *ngIf="type.value=='Store' && this.sfm.keyword.value==''" class="flex justify-content-center">
+                    <div *ngIf="type.value=='Store' && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
-                  <div *ngIf="type.value=='Store' && this.sfm.keyword.value!=''" class="flex justify-content-center">
+                  <div *ngIf="type.value=='Store' && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
                     <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
+
+                <div *ngIf="this.SearchPaginationStore == 'Yes'" class="flex justify-content-center">
+
+                  <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="{first} - {last} of {totalRecords}" (onPageChange)="onPageChangeStoreSearch($event)" [rows]="pageSizeStores" [totalRecords]="this.pageStoreTotalSideSearch"   [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                   [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
+              </div>
+
+
                   </div>
                 </div>
               </div>
@@ -1055,7 +1063,7 @@
                 <tr *ngFor="let item of dataStoreReconciliation">
                   <td>
                     <label id="{{item.shipStoreId}}" class="m-l-5">{{item.partNo}}</label>
-                    <span hidden id="{{item.shipSpareId}}">{{item.shipSpareId}}</span>
+                    <span hidden id="{{item.shipStoreId}}">{{item.shipStoreId}}</span>
                   </td>
                   <td>
                     <label class="m-l-5">{{item.inventoryName}}</label>
@@ -1070,7 +1078,7 @@
                     <label class="m-l-5">{{item.rob}}</label>
                   </td>
                   <td>
-                    <input type="number" class="test1 m-l-5" id='{{"RequiredQuantity"+item.shipSpareId}}'>
+                    <input type="number" class="test1 m-l-5" id='{{"RequiredQuantity"+item.shipStoreId}}'>
                   </td>
                 </tr>
               </tbody>
@@ -1355,7 +1363,22 @@ aria-labelledby="settings-offcanvas">
 </div>
 <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
   <br>
-  <form [formGroup]="SpareSideSearchForm" (ngSubmit)="SearchSubmit()">
+<div class="row mb-3">
+  <!-- <div class="col-sm"></div> -->
+  <div class="col-sm">
+    <fieldset class="form-group mb-0">  
+      <label for="" class="m-b-5">Type</label>       
+      <select class="form-control form-small form-select" #searchType (change)="LoadHierarchy(searchType.value,ship.value)">
+        <option value="" selected>Select Type</option>
+        <option value="Spare">Spare</option>
+        <option value="Store" >Store</option>
+      </select>
+    </fieldset>
+  </div>
+</div>
+
+
+  <form *ngIf="searchType.value=='Spare'" [formGroup]="SpareSideSearchForm" (ngSubmit)="SearchSubmit()">
     <div class="row g-3 mb-3">
       <div class="col-sm mt-0">
         <div class="form-group mb-0">
@@ -1366,18 +1389,19 @@ aria-labelledby="settings-offcanvas">
           <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
-    </div>
+
+  </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
         <fieldset class="form-group mb-0">
-            <input type="text" formControlName="inventoryName" class="form-control form-small"
-                placeholder="Item Number">
+          <label for="" class="m-b-5">Item Number</label> 
+            <input type="text" formControlName="inventoryName" class="form-control form-small">
         </fieldset>
     </div>
     <div class="col-sm">
       <fieldset class="form-group mb-0">
-          <input type="text" formControlName="inventoryCode" class="form-control form-small"
-              placeholder="Item Code">
+        <label for="" class="m-b-5">Item Code</label>  
+          <input type="text" formControlName="inventoryCode" class="form-control form-small">
       </fieldset>
   </div>
  
@@ -1386,9 +1410,8 @@ aria-labelledby="settings-offcanvas">
     <div class="row g-2 mb-3">
       <div class="col-sm">
         <fieldset class="form-group mb-0">
-          <label for="" class="m-b-5">&nbsp;</label>  
-            <input type="text" formControlName="partNumber" class="form-control form-small"
-                placeholder="Part Number">
+          <label for="" class="m-b-5">Part Number</label>  
+            <input type="text" formControlName="partNumber" class="form-control form-small">
         </fieldset>
     </div>
     <div class="col-sm">
@@ -1476,6 +1499,72 @@ aria-labelledby="settings-offcanvas">
     </div>
   </div>
   </form>
+
+  <form *ngIf="searchType.value=='Store'" [formGroup]="StoreSideSearchForm" (ngSubmit)="SearchStoreSubmit()">
+    <div class="row g-3 mb-3">
+      <div class="col-sm mt-0">
+        <div class="form-group mb-0">
+          <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <label class="form-group mb-0">Match All</label>
+          &nbsp;&nbsp;
+          <p-radioButton  [value]="9" [(ngModel)]="FilterToggleStore" formControlName="filterType" class=" m-r-10"></p-radioButton>
+          <label class="form-group mb-0">Match Any</label>
+        </div>
+      </div>
+
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">
+        <label for="" class="m-b-5">IMPA / Item Number</label> 
+          <input type="text" formControlName="partNo" class="form-control form-small">
+      </fieldset>
+  </div>
+  <div class="col-sm">
+    <fieldset class="form-group mb-0">
+      <label for="" class="m-b-5">Item Name</label> 
+        <input type="text" formControlName="inventoryName" class="form-control form-small">
+    </fieldset>
+</div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">  
+        <label for="" class="m-b-5">Inventory Type</label>       
+        <select class="form-control form-small form-select" formControlName="inventoryTypeId">
+          <option value="" selected="" disabled>Select Inventory Type</option>
+          <option *ngFor="let item of inventoryTypes" value="{{item.inventoryTypeId}}">
+            {{item.inventoryType | titlecase}}
+          </option>
+        </select>
+      </fieldset>
+    </div>
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">  
+        <label for="" class="m-b-5">Group</label>       
+        <select class="form-control form-small form-select" formControlName="groupId">
+          <option value="" selected="" disabled>Select Group</option>
+          <option *ngFor="let item of groups" value="{{item.pmsGroupId}}">
+            {{item.groupName | titlecase}}
+          </option>
+        </select>
+      </fieldset>
+    </div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm">  
+      <label for="" class="m-b-2">&nbsp;</label>
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="StoreCritical" formControlName="critical">
+      <label class="form-check-label text-bold-600 " for="">Critical</label> 
+    </div>
+  </div>
+  <div class="float-end">
+    <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas">Search</button>
+    <button type="button" (click)="StoreSearchReset()" class="btn btn-secondary">Reset</button>
+  </div>
+  </form>
+
+
 </div>
 </div>
 
