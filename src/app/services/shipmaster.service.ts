@@ -519,10 +519,13 @@ ComponentSearch(formData): Observable<any> {
 //#region  Inventory Side Serch
 InventorySpareSearch(formData): Observable<any> {
   // var vesselId=environment.location=='Vessel'?null:formData.vessel;
-  return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&Critical=${formData.critical}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}`, httpOptions);
 }
 
-
+InventoryStoreSearch(formData): Observable<any> {
+  // var vesselId=environment.location=='Vessel'?null:formData.vessel;
+  return this.httpClient.get<any[]>(`${this.linkurl}InventoryStoreSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&Critical=${formData.critical}&FilterType=${formData.filterType}&PartNumber=${formData.partNo}&InventoryName=${formData.inventoryName}&InventoryTypeId=${formData.inventoryTypeId}&GroupId=${formData.groupId}`, httpOptions);
+}
 
 //#endregion
 

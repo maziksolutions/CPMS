@@ -164,6 +164,9 @@ ExcelPMSGrouplist(formData): Observable<any> {
 GetPMSGroupdata(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}filter/${status}`, httpOptions);
 }
+GetPMSGroupdataInventory(status,vesselId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}filterGroupdataInventory/${status}/${vesselId}`, httpOptions);
+}
 GetPMSGroupdatas(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}filters/${status}`, httpOptions);
 }
