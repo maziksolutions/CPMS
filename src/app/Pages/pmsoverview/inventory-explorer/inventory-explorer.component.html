@@ -363,7 +363,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Spare' || searchType.value=='Spare'">
+                  <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Spare' ||type.value=='Component'||type.value=='Location' || searchType.value=='Spare'">
 
                         <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="shipSpareId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
@@ -531,12 +531,12 @@
                       </p-table>
 
                       
-                      <div *ngIf="type.value=='Spare' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
+                      <div *ngIf="type.value=='Spare' || searchType.value=='Spare' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                         <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                         currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                     </div>
-                    <div *ngIf="type.value=='Spare' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
+                    <div *ngIf="type.value=='Spare' || searchType.value=='Spare' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
@@ -687,12 +687,12 @@
                    <!-- <div class="flex justify-content-center">
                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{pageStoreTotal}} entries" (onPageChange)="onPageChangeStore($event,ship.value)" [rows]="pageSizeStore"  [totalRecords]="this.pageStoreTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div> -->
-                    <div *ngIf="type.value=='Store' && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
+                    <div *ngIf="type.value=='Store' || searchType.value=='Store' && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
                       <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
-                  <div *ngIf="type.value=='Store' && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
+                  <div *ngIf="type.value=='Store' || searchType.value=='Store' && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
                     <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>

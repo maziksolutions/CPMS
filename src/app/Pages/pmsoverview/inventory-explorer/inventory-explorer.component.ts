@@ -561,6 +561,8 @@ export class InventoryExplorerComponent {
   //Load Assembly  related Spares
   loadlistAssemblies(shipId: any, spareId: any) {
     this.pageTotal = 0;
+    this.pageTotalSideSearch = 0;
+    this.SearchPagination = 'No';
     this.viewDivs('hierarchy')
     this.activeAssembly = spareId;
     // this.page = 1;
@@ -603,6 +605,8 @@ export class InventoryExplorerComponent {
   //Load Assembly  related Spares
   loadStores(shipId: any, groupId: any) {
     this.pageStoreTotal = 0;
+    this.pageStoreTotalSideSearch = 0;
+    this.SearchPaginationStore ='No';
     this.selection = [];
     this.isStore = true;
     this.viewDivs('hierarchy')
@@ -1582,6 +1586,7 @@ StoreSearchReset(){
   this.storesfm.critical.setValue(false);
   this.dataSourceStore = [];
   this.pageStoreTotalSideSearch = 0;
+  this.pageStoreTotal = 0;
 }
 
 SearchReset(){
@@ -1602,6 +1607,7 @@ SearchReset(){
   this.activeAssembly = 0;
   this.dataSource = [];
   this.pageTotalSideSearch =0;
+  this.pageTotal =0;
 }
 onPageChangeStoreSearch(event: any) {
   if (event == undefined) {
