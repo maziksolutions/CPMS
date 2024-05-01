@@ -1354,7 +1354,7 @@
 
 <div class="offcanvas offcanvas-end border-0" id="settings-offcanvas" tabindex="-1"
 aria-labelledby="settings-offcanvas">
-<div class="offcanvas-header settings-panel-header bg-shape">
+<div class="offcanvas-header settings-panel-header bg-primary">
   <div class="z-index-1 py-1 light">
     <h5 class="text-white">Search</h5>
   </div>
@@ -1362,12 +1362,10 @@ aria-labelledby="settings-offcanvas">
     aria-label="Close"></button>
 </div>
 <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
-  <br>
 <div class="row mb-3">
   <!-- <div class="col-sm"></div> -->
   <div class="col-sm">
-    <fieldset class="form-group mb-0">  
-      <label for="" class="m-b-5">Type</label>       
+    <fieldset class="form-group mb-0">          
       <select class="form-control form-small form-select" #searchType (change)="LoadHierarchy(searchType.value,ship.value)">
         <option value="" selected>Select Type</option>
         <option value="Spare">Spare</option>
@@ -1377,7 +1375,8 @@ aria-labelledby="settings-offcanvas">
   </div>
 </div>
 
-
+<hr class="mb-1">
+<br>
   <form *ngIf="searchType.value=='Spare'" [formGroup]="SpareSideSearchForm" (ngSubmit)="SearchSubmit()">
     <div class="row g-3 mb-3">
       <div class="col-sm mt-0">
