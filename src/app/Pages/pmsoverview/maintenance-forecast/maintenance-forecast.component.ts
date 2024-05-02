@@ -773,7 +773,7 @@ this.SearchPagination = 'Yes';
       this.loadResponsibility();
       this.loadJobGroup();
       this.loadComponents();
-      this.loadWorkOrder(0);
+      // this.loadWorkOrder(0);
       this.ResetWorkorderSearch();
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
@@ -2030,7 +2030,7 @@ this.SearchPagination = 'Yes';
   //#region  Work Order
 
   loadWorkOrder(status: number) {
-
+    this.VesselId = localStorage.getItem('searchVessel');
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -3346,6 +3346,7 @@ this.SearchPagination = 'Yes';
   generateExcelWorkOrder() {
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('True');
     this.shipmasterService.GetWorkOrderList(this.searchForm.value)
       .subscribe((response) => {
 
