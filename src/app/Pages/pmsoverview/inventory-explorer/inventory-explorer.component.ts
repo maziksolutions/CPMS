@@ -1229,7 +1229,7 @@ if(type=='Store'){
     }
     else {
 
-      if (this.aaaAddTCart <= 0) {
+      if (this.aaaAddTCart <= 0 && type != 'Store') {
         this.swal.error('Please enter Required Quantity greater then 0');
         return;
       }
