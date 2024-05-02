@@ -116,6 +116,13 @@
                           <p-sortIcon field="nonRoutine"></p-sortIcon>
                         </div>      
                       </th>
+                      <th pSortableColumn="action" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          &nbsp;
+                          <!-- <p-columnFilter type="text" field="action" display="menu"></p-columnFilter>
+                          <p-sortIcon field="action"></p-sortIcon> -->
+                        </div>      
+                      </th>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
@@ -144,6 +151,11 @@
                     <td>
                         {{data.nonRoutine!=true?'Routine':'Non-Routine'}}
                     </td>
+                    <td>
+                      <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom" 
+                      type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
+                      aria-expanded="false"><i class="fas fa-eye"></i></a>
+                  </td>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
@@ -156,4 +168,308 @@
                     <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                 </div>
     </div>
+</div>
+
+
+
+<div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-xl " role="document">
+    <div class="modal-content border-0">    
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Maintenance Detail:
+          </h5>         
+        </div>
+        <div class="col-xl-6 col-lg-12">
+          <div class="float-end">
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="CloseopenModal()" data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+                
+<div class="card mb-3">
+  <div class="card-header bg-light">
+  
+  <div class="row mt-0">
+    <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch" aria-expanded="true" aria-controls="dispatch">
+      <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Work Order No: {{workOrderDetails?.workOrderNo}}</h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">     
+      </div>
+    </div>
+  </div> 
+  <hr class="m-0">
+  <div class="card-body fs--1 collapse show" id="dispatch">
+          <div class="row g-3 mb-1">        
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Maintenance Name</label><br>
+                <small> {{workOrderDetails?.jobName}}</small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Component Name</label><br>
+                <small> {{workOrderDetails?.shipComponentName}}
+               </small> 
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Component Code</label><br>
+                <small> 
+                  {{workOrderDetails?.shipComponentCode}}</small>
+              </fieldset>
+            </div>        
+  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Planned Date</label><br>
+                {{workOrderDetails?.plannedDate| date:'dd-MMM-yyyy'}}              
+              </fieldset>
+            </div> 
+          </div>
+          <div class="row g-3 mb-1">         
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Component Condition</label>   <br>            
+                {{workOrderDetails?.componentCondition}} 
+             
+              </fieldset>
+            </div>
+  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Time Taken(Hours)</label>    <br>            
+                {{workOrderDetails?.timeTaken}}            
+              </fieldset>
+            </div>       
+  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Completion Date</label>       <br>      
+                  {{workOrderDetails?.completionDate | date:'dd-MMM-yyyy'}} 
+              </fieldset>
+            </div>
+         
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Assignee</label> <br>
+                {{workOrderDetails?.positionName}} 
+              </fieldset>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Last Counter Reading</label>   <br>           
+                {{workOrderDetails?.lastCounterValue}} 
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Current Counter Reading</label>   <br>            
+                {{workOrderDetails?.currentCounterValue}} 
+              </fieldset>
+            </div>
+         
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Maintenance Cause</label><br>
+                {{workOrderDetails?.maintenanceCausename}} 
+              </fieldset>
+            </div>
+            <div class="col-sm"></div>
+          </div>       
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0 bg-300 card-body">
+               <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
+               </div>
+                <div style="height: 150px;">{{workOrderDetails?.completionRemarks}}</div>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0 bg-300 card-body">              
+                <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
+                  </div>
+                 <div style="height: 150px;">{{workOrderDetails?.overDueRemarks}}</div>            
+              </fieldset>
+            </div>
+          </div>
+     
+      </div>
+</div>
+
+  <div class="card mb-3">
+    <div class="card-header bg-light">
+      <div type="button" data-bs-toggle="collapse" data-bs-target="#check" aria-expanded="false" aria-controls="check">
+        <h5 class="mb-0"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Supporting Documents</h5>
+  </div>
+    </div>
+    <hr class="m-0">
+    <div class="card-body fs--1 collapse" id="check"> 
+        <div class="row">
+          <div class="col-xl-12 col-lg-12">
+            <p-table #table [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            
+            >
+              <ng-template pTemplate="header">
+                <tr >
+                  <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Attachment Type
+                      <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="filename" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      File Name
+                      <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                      <p-sortIcon field="filename"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="description" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Description
+                      <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                      <p-sortIcon field="description"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="fileSize" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Size
+                      <p-columnFilter type="text" field="fileSize" display="menu"></p-columnFilter>
+                      <p-sortIcon field="fileSize"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                
+                <td>
+                  <span pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom"> {{data.attachmentTypeName}}</span>
+                </td>
+                <td>
+                  <span pTooltip="{{data.filename}}" tooltipPosition="bottom"> {{data.filename}}</span>
+             </td>
+             <td>
+             <span pTooltip="{{data.description}}" tooltipPosition="bottom"> {{data.description}}</span>
+         </td>
+         <td>
+          {{data.fileSize}}
+     </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+  </div>
+  </div>
+
+
+<div class="card mb-3">
+  <div class="card-header bg-light">
+    <div class="row mt-0">
+    <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#spare" aria-expanded="false" aria-controls="spare">
+      <h5 class="mb-0"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Spare Parts Consumption</h5>
+</div>
+<div class="col-xl-6 col-lg-12">
+  <div class="float-end">   
+  </div>
+</div>
+
+  </div>
+</div>
+  <hr class="m-0">
+  <div class="card-body fs--1 collapse" id="spare">     
+        <p-table #table [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderSpareId" [resizableColumns]="true" [rows]="20"
+        responsiveLayout="stack"
+        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+        
+        >
+          <ng-template pTemplate="header">
+            <tr >
+              <th pSortableColumn="inventoryName" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Spares
+                  <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="inventoryName"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="rob" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  ROB
+                  <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                  <p-sortIcon field="rob"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="drawingNumber" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Drawing Number
+                  <p-columnFilter type="text" field="drawingNumber" display="menu"></p-columnFilter>
+                  <p-sortIcon field="drawingNumber"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="partNo" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Part Number
+                  <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                  <p-sortIcon field="partNo"></p-sortIcon>
+                </div>      
+              </th>
+              <th pSortableColumn="consumed" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Consumed
+                  <p-columnFilter type="text" field="consumed" display="menu"></p-columnFilter>
+                  <p-sortIcon field="consumed"></p-sortIcon>
+                </div>      
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-data>
+            <tr>
+            
+            <td>
+              <span pTooltip="{{data.inventoryName}}" tooltipPosition="bottom"> {{data.inventoryName}}</span>
+            </td>
+            <td>
+              <span pTooltip="{{data.rob}}" tooltipPosition="bottom"> {{data.rob}}</span>
+         </td>
+         <td>
+         <span pTooltip="{{data.drawingNumber}}" tooltipPosition="bottom"> {{data.drawingNumber}}</span>
+     </td>
+     <td>
+      {{data.partNo}}
+ </td>
+ <td>
+  {{data.consumed}}
+</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7" style="text-align: center;">No Data found.</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div> 
+      
+</div>
+        </div>
+    </div>
+  </div>
 </div>
