@@ -37,7 +37,11 @@ export class PmsOverviewComponent implements OnInit {
   ComponentTypeToggle: boolean = false;
   ComponentCritical: boolean = false;
   selectComponent: string[] = [];
+  selectComponentType: string[] = [];
+  selectComponentCategory: string[] = [];
+  dropdownComponentCodeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentTypeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+  dropdownComponentCategorySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   VesselId: any;
@@ -172,14 +176,14 @@ export class PmsOverviewComponent implements OnInit {
       component: [''],
       group: [''],
       priorityId: [''],
-      componentTypeId: [''],
+      componentTypes: [''],
       critical: [''],
       filterType: [''],
       componentFilterType: [''],
       pageNumber: [''],
       pageSize: [this.pageSize],
       type: [''],
-      componentCategoryId: [''],
+      componentCategoryIds: [''],
 
     });
     this.dropdownVesselSetting = {
@@ -200,10 +204,28 @@ export class PmsOverviewComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    this.dropdownComponentTypeSetting = {
+    this.dropdownComponentCodeSetting = {
       singleSelection: false,
       idField: 'componentId',
       textField: 'componentCode',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    this.dropdownComponentTypeSetting = {
+      singleSelection: false,
+      idField: 'componentTypeId',
+      textField: 'componentType',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    this.dropdownComponentCategorySetting = {
+      singleSelection: false,
+      idField: 'categoryId',
+      textField: 'categoryName',
       selectAllText: 'Select All',
       unSelectAllText: 'UnSelect All',
       itemsShowLimit: 1,
@@ -788,6 +810,65 @@ export class PmsOverviewComponent implements OnInit {
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
   //#endregion
+
+//#region  Component Category Multiselect Dropdown
+
+onComponentCategorySelect(event: any) {
+  let isSelect = event.categoryId;
+  if (isSelect) {
+
+    this.selectComponentCategory.push(event.categoryId);
+
+  }
+}
+
+onComponentCategorySelectAll(event: any) {
+  if (event)
+    this.selectComponentCategory = event.map((x: { categoryId: any; }) => x.categoryId);
+}
+
+onComponentCategoryDeSelect(event: any) {
+  let rindex = this.selectComponentCategory.findIndex(categoryId => categoryId == event.categoryId);
+  if (rindex != -1) {
+    this.selectComponentCategory.splice(rindex, 1)
+  }
+}
+onComponentCategoryDeSelectAll(event: any) {
+  this.selectComponentCategory.length = 0;
+  // this.selectedCountries.splice(0, this.selectedCountries.length);
+}
+
+
+//#endregion
+
+//#region  Component Type Multiselect Dropdown
+
+onComponentTypeSelect(event: any) {
+  let isSelect = event.componentTypeId;
+  if (isSelect) {
+
+    this.selectComponentType.push(event.componentTypeId);
+
+  }
+}
+
+onComponentTypeSelectAll(event: any) {
+  if (event)
+    this.selectComponentType = event.map((x: { componentTypeId: any; }) => x.componentTypeId);
+}
+
+onComponentTypeDeSelect(event: any) {
+  let rindex = this.selectComponentType.findIndex(componentTypeId => componentTypeId == event.componentTypeId);
+  if (rindex != -1) {
+    this.selectComponentType.splice(rindex, 1)
+  }
+}
+onComponentTypeDeSelectAll(event: any) {
+  this.selectComponentType.length = 0;
+  // this.selectedCountries.splice(0, this.selectedCountries.length);
+}
+//#endregion
+
   //#region  Component Multiselect Dropdown
 
   onComponentSelect(event: any) {
@@ -826,7 +907,6 @@ export class PmsOverviewComponent implements OnInit {
     this.typemasterService.GetcategoryList(0)
     .subscribe((response) => {
       if (response.status) {
-        console.log(response.data)
         this.categories = response.data.filter(x=>x.categoryType=='Component');
       } else {
         this.categories = [];
@@ -872,6 +952,8 @@ export class PmsOverviewComponent implements OnInit {
       this.ssfm.pageSize.setValue(this.pageSizeS);
       this.ssfm.vessel.setValue(this.selectVessel.join(','));
       this.ssfm.component.setValue(this.selectComponent.join(','));
+      this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
+      this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
       // this.ssfm.componentCode.setValue(this.selectComponent.join(','));
 
       if (localStorage.getItem('searchVessel')) {
@@ -892,16 +974,24 @@ export class PmsOverviewComponent implements OnInit {
         })
     }
   }
-
+  CrearHierarchy(){
+   
+    this.activeNode =null;
+    $('.treeDataClear').val('');
+    // this.loadTemplateTree('Default');
+     this.loadShipComponentList(1, 'component');
+  }
 
   SearchReset() {
     this.OverviewSearchForm.reset();  
     this.selectVessel.length = 0;
     this.selectComponent.length = 0;
     this.ssfm.priorityId.setValue('');
-    this.ssfm.componentCategoryId.setValue('');
+    this.ssfm.componentCategoryIds.setValue('');
     this.ssfm.componentTypeId.setValue('');
     this.ComponentCritical = false;
+    this.selectComponentCategory.length = 0;
+    this.selectComponentCategory = [];
     this.loadShipComponentList(this.sfm.componentId.value, this.searchForm.controls.type.value);
     // this.loadShipComponentList(0, this.searchForm.controls.type.value);
   }

@@ -69,12 +69,16 @@
             <div class="card-body">                
                 <!-- <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small"> -->
                 <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
-                      <p-treeTable #tt [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
+                      <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
                         <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
                           <div class="flex justify-content-end align-items-center">
                                   <div class="input-group">                                
-                                    <input type="text" pInputText placeholder="Search hierarchy" class="form-control" (input)="tt.filterGlobal($any($event.target).value, 'contains')" />  
+                                    <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear" (input)="tt.filterGlobal($any($event.target).value, 'contains')"/> 
+                                    <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="tt.filterGlobal('', 'contains')" (click)="CrearHierarchy()" 
+                                    data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"   aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                                 </div>
+                               
                           </div>
                       </ng-template>
                         <ng-template  pTemplate="body" let-node let-rowData="rowData">
@@ -790,11 +794,11 @@
                               <p-sortIcon field="modelNo"></p-sortIcon>
                             </div>      
                           </th>
-                          <th pSortableColumn="reservedQuantity" pResizableColumn >
+                          <th pSortableColumn="rob" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
-                                Required Quantity
-                              <p-columnFilter type="text" field="reservedQuantity" display="menu"></p-columnFilter>
-                              <p-sortIcon field="reservedQuantity"></p-sortIcon>
+                                ROB
+                              <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                              <p-sortIcon field="rob"></p-sortIcon>
                             </div>      
                           </th>
                           <th pSortableColumn="drgPosition" pResizableColumn >
@@ -825,7 +829,7 @@
                             <span>{{data.modelNo}}</span>
                         </td>
                         <td>
-                            {{data.reservedQuantity}}
+                            {{data.rob}}
                         </td>
                         <td>
                             {{data.drgPosition}}
@@ -1097,24 +1101,31 @@
         <div *ngIf="this.ComponentTypeToggle == true" class="col-sm">
           <label for="" class="m-b-5">Component Code</label>
           <ng-multiselect-dropdown placeholder="Select Code" [data]="components" 
-            class="multiselect-dropdown" [settings]="dropdownComponentTypeSetting" (onSelect)="onComponentSelect($event)"
+            class="multiselect-dropdown" [settings]="dropdownComponentCodeSetting" (onSelect)="onComponentSelect($event)"
             (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
             (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div class="col-sm">
-          <fieldset class="form-group mb-0">    
-            <label for="" class="m-b-5">Component Type</label>     
-            <select class="form-control form-small form-select" formControlName="componentTypeId">
-              <option value="" selected="" disabled>Select Type</option>
-              <option *ngFor="let item of componentTypes" value="{{item.componentTypeId}}">
-                {{item.componentType | titlecase}}
-              </option>
-            </select>
-          </fieldset>
+          <label for="" class="m-b-5">Component Type</label>
+          <ng-multiselect-dropdown placeholder="Select Component Type" [data]="componentTypes" 
+            class="multiselect-dropdown" [settings]="dropdownComponentTypeSetting" (onSelect)="onComponentTypeSelect($event)"
+            (onSelectAll)="onComponentTypeSelectAll($event)" (onDeSelect)="onComponentTypeDeSelect($event)"
+            (onDeSelectAll)="onComponentTypeDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
+
+
       </div>
     <div class="row g-3">
+
       <div class="col-sm">
+        <label for="" class="m-b-5">Component Category</label>
+        <ng-multiselect-dropdown placeholder="Select Category" [data]="categories" 
+          class="multiselect-dropdown" [settings]="dropdownComponentCategorySetting" (onSelect)="onComponentCategorySelect($event)"
+          (onSelectAll)="onComponentCategorySelectAll($event)" (onDeSelect)="onComponentCategoryDeSelect($event)"
+          (onDeSelectAll)="onComponentCategoryDeSelectAll($event)"></ng-multiselect-dropdown>
+      </div>
+
+      <!-- <div class="col-sm">
         <fieldset class="form-group mb-0">    
           <label for="" class="m-b-2">Component Category</label>     
           <select class="form-control form-small form-select" formControlName="componentCategoryId">
@@ -1124,7 +1135,7 @@
             </option>
           </select>
         </fieldset>
-      </div>
+      </div> -->
       <div class="col-sm">  
         <label for="" class="m-b-2">&nbsp;</label>
         <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="critical">
