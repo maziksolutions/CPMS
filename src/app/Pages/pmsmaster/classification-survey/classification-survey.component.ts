@@ -276,8 +276,11 @@ export class ClassificationSurveyComponent implements OnInit {
     }
   
     exportAsXLSX(data: any[]): void {
+      data = data.map(item => ({
+
+        ClassificationSociety: item.classificationName, SurveyCode: item.code, CSMMaintenance: item.csmJob,CSMHeader: item.csmHeader
+      }))
       data.forEach((item) => {
-  
         item.classificationSociety = item.classifications.classificationName
         delete item.surveyId,delete item.classificationId,delete item.classifications,
           delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy

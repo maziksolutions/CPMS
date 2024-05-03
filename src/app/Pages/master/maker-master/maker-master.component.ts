@@ -280,8 +280,12 @@ export class MakerMasterComponent implements OnInit{
       });
     }
     exportAsXLSX(data: any[]): void {
+      data = data.map(item => ({
+
+        Code: item.makerCode, MakerName: item.makerName, Location: item.codeList?.countryMaster?.countryName, PhoneNumber: item.phoneNumber1,Email: item.email1,Website: item.website1,
+                              }))
       data.forEach((item) => {
-        item.countryName = item.codeList?.countryMaster?.countryName;
+        //item.countryName = item.codeList?.countryMaster?.countryName;
         delete item.makerId, delete item.address1, delete item.city, delete item.address2, delete item.zipCode, delete item.address3, delete item.phoneNumber2, delete item.phoneNumber3, delete item.email2, delete item.email3, delete item.website2, delete item.website3, delete item.email3
         delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy, delete item.locationCode, delete item.codeList
       })

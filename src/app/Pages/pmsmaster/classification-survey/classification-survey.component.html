@@ -122,18 +122,18 @@
                           <p-sortIcon field="code"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="cSMJob" pResizableColumn >
+                      <th pSortableColumn="csmJob" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             CSM Maintenance
-                          <p-columnFilter type="text" field="cSMJob" display="menu"></p-columnFilter>
-                          <p-sortIcon field="cSMJob"></p-sortIcon>
+                          <p-columnFilter type="text" field="csmJob" display="menu"></p-columnFilter>
+                          <p-sortIcon field="csmJob"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="cSMHeader" pResizableColumn >
+                      <th pSortableColumn="csmHeader" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             CSM Header
-                          <p-columnFilter type="text" field="cSMHeader" display="menu"></p-columnFilter>
-                          <p-sortIcon field="cSMHeader"></p-sortIcon>
+                          <p-columnFilter type="text" field="csmHeader" display="menu"></p-columnFilter>
+                          <p-sortIcon field="csmHeader"></p-sortIcon>
                         </div>      
                       </th>
                     </tr>
@@ -144,7 +144,7 @@
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
                     <td>
-                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.classifications?.classificationName | titlecase}}</span>   
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.classificationName | titlecase}}</span>   
                     </td>
                     <td>
                         <a (click)="Updatedata(data.surveyId)"   class="show px-2 m-r-5" href="javascript:void(0)" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"
