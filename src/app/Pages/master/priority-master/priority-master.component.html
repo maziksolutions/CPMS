@@ -72,14 +72,7 @@
               </select>
             </fieldset>
           </div>
-          <div class="col">
-            <div class="form-group mb-0">
-              <div class="form-check form-switch">
-                <label class="form-check-label text-bold-600" for="">Dangerous Good</label>
-                <input class="form-check-input" id="" formControlName="dangerousGood" type="checkbox">
-              </div>
-            </div>
-          </div>     
+             
           <!-- <div class="col">
             <div class="form-check form-switch p-l-0">
                 <label class="form-check-label text-bold-600" for="">Postpone Allowed?</label> &nbsp; &nbsp;
@@ -88,7 +81,23 @@
         </div> -->
         </div> 
         <div class="row mb-2">
-            <div class="col">
+          <div class="col-3">
+            <div class="form-group mb-0">
+              <div class="form-check form-switch">
+                <label class="form-check-label text-bold-600" for="">Dangerous Good</label>
+                <input class="form-check-input" id="" formControlName="dangerousGood" type="checkbox">
+              </div>
+            </div>
+          </div>  
+          <div class="col-3">
+            <div class="form-group mb-0">
+              <div class="form-check form-switch">
+                <label class="form-check-label text-bold-600" for="">Owner Essential</label>
+                <input class="form-check-input" id="" formControlName="isOwnerEssential" type="checkbox">
+              </div>
+            </div>
+          </div>
+            <div class="col-6">
                 <fieldset class="form-group mb-0">
                     <textarea rows="3" class="form-control" placeholder="Description" formControlName="description"  maxlength="500"></textarea>
                   </fieldset>
