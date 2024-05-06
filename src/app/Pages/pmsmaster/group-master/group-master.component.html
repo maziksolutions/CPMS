@@ -71,7 +71,7 @@
   
   </div>
 
-  <div class="card mb-3 bg-light">
+  <div class="card  bg-light">
     <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1" data-bs-parent="#accordionExample">
       <div class="accordion-body">
         <form (ngSubmit)="onSubmit(pmsgroupfrm)" [formGroup]="pmsgroupfrm">
@@ -144,7 +144,7 @@
 
   <div class="card mb-3">
     <div class="card-body">
-          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="groupName" [resizableColumns]="true" [rows]="20"
+          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="groupName" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 

@@ -1040,12 +1040,10 @@
       aria-label="Close"></button>
   </div>
   <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
-    <br>
     <form [formGroup]="OverviewSearchForm" (ngSubmit)="SearchSubmit()">
-      <div class="row g-3 mb-3">
-        <div class="col-sm mt-0">
+      <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
-            <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+            <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
             <label class="form-group mb-0">Match All</label>
             &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
@@ -1055,19 +1053,17 @@
               <mat-radio-button [value]="9" [checked]="true" class=" m-r-10">Match Any</mat-radio-button>
             </mat-radio-group>      -->
           </div>
-        </div>
-      </div>
+    </div>
+    <hr>
       <div class="row g-3 mb-3" *ngIf="targetLoc=='Office'">
         <div class="col-sm">
-          <label for="" class="m-b-5">Vessel</label>
           <ng-multiselect-dropdown placeholder="Select Vessels" [disabled]="isMultiSelectDisable" [data]="vessels" [(ngModel)]="selectedVessel" [ngModelOptions]="{standalone: true}"
             class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"  
             (onSelectAll)="onVesseSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
             (onDeSelectAll)="onVesselDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div class="col-sm">
-          <fieldset class="form-group mb-0">  
-            <label for="" class="m-b-5">Priority</label>       
+          <fieldset class="form-group mb-0">        
             <select class="form-control form-small form-select" formControlName="priorityId">
               <option value="" selected="" disabled>Select Priority</option>
               <option *ngFor="let item of priorities" value="{{item.priorityId}}">
@@ -1077,36 +1073,32 @@
           </fieldset>
         </div>
       </div>
-      <div class="row g-2 mb-3">
+      <hr>
+      <div class="py-2 px-3 bg-light border mb-2">
       <!-- <mat-radio-group aria-label="Select an option" [(ngModel)]="FilterComponentToggle" formControlName="componentFilterType">
         <mat-radio-button [value]="1" [checked]="true" (click)="ComponentName()" class=" m-r-10">Component Name</mat-radio-button>
         <mat-radio-button [value]="2" (click)="ComponentType()" class=" m-r-10">Component Code</mat-radio-button>
       </mat-radio-group> -->
-      <div class="col-sm mt-0">
       <p-radioButton class=" m-r-10" [value]="1" formControlName="componentFilterType" (click)="ComponentName()"></p-radioButton>
       <label class="form-group mb-0">Component Name</label>
       &nbsp;&nbsp;
       <p-radioButton  [value]="2" [(ngModel)]="FilterComponentToggle" formControlName="componentFilterType" class=" m-r-10" (click)="ComponentType()"></p-radioButton>
       <label class="form-group mb-0">Component Code</label>
-    </div>
-  </div>
-  <div class="row g-2 mb-3">
+</div>
+  <div class="row g-3 mb-3">
         <div *ngIf="this.ComponentNameToggle == true" class="col-sm">
-          <label for="" class="m-b-5">Component Name</label>
           <ng-multiselect-dropdown placeholder="Select Components" [data]="components" 
             class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)"
             (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
             (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div *ngIf="this.ComponentTypeToggle == true" class="col-sm">
-          <label for="" class="m-b-5">Component Code</label>
           <ng-multiselect-dropdown placeholder="Select Code" [data]="components" 
             class="multiselect-dropdown" [settings]="dropdownComponentCodeSetting" (onSelect)="onComponentSelect($event)"
             (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
             (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div class="col-sm">
-          <label for="" class="m-b-5">Component Type</label>
           <ng-multiselect-dropdown placeholder="Select Component Type" [data]="componentTypes" 
             class="multiselect-dropdown" [settings]="dropdownComponentTypeSetting" (onSelect)="onComponentTypeSelect($event)"
             (onSelectAll)="onComponentTypeSelectAll($event)" (onDeSelect)="onComponentTypeDeSelect($event)"
@@ -1118,31 +1110,44 @@
     <div class="row g-3">
 
       <div class="col-sm">
-        <label for="" class="m-b-5">Component Category</label>
         <ng-multiselect-dropdown placeholder="Select Category" [data]="categories" 
           class="multiselect-dropdown" [settings]="dropdownComponentCategorySetting" (onSelect)="onComponentCategorySelect($event)"
           (onSelectAll)="onComponentCategorySelectAll($event)" (onDeSelect)="onComponentCategoryDeSelect($event)"
           (onDeSelectAll)="onComponentCategoryDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
 
-      <!-- <div class="col-sm">
-        <fieldset class="form-group mb-0">    
-          <label for="" class="m-b-2">Component Category</label>     
-          <select class="form-control form-small form-select" formControlName="componentCategoryId">
-            <option value="" selected="" disabled>Select Category</option>
-            <option *ngFor="let item of categories" value="{{item.categoryId}}">
-              {{item.categoryName | titlecase}}
+      <div class="col-sm">
+        <fieldset class="form-group mb-0">        
+          <select class="form-control form-small form-select" formControlName="makerId">
+            <option value="" selected="" disabled>Select Maker</option>
+            <option *ngFor="let item of makers" value="{{item.makerId}}">
+              {{item.makerName | titlecase}}
             </option>
           </select>
         </fieldset>
-      </div> -->
+      </div>
+    </div>
+      <div class="row g-3">
+        <!-- <div class="col-sm">
+          <fieldset class="form-group mb-0">    
+            <label for="" class="m-b-2">Inventory Type</label>     
+            <select class="form-control form-small form-select" formControlName="inventoryTypeId">
+              <option value="" selected="" disabled>Select Inventory Type</option>
+              <option *ngFor="let item of inventoryTypes" value="{{item.inventoryTypeId}}">
+                {{item.inventoryType | titlecase}}
+              </option>
+            </select>
+          </fieldset>
+        </div> -->
+
       <div class="col-sm">  
-        <label for="" class="m-b-2">&nbsp;</label>
-        <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="critical">
+        <label for="" class="mt-3">&nbsp;</label>
+        <input class="form-check-input float-none m-l-0 m-r-5 mt-3" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="critical">
         <label class="form-check-label text-bold-600 " for="">Component Critical</label> 
       </div>
       
     </div>
+    <hr>
       <div class="float-end">
         <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas">Search</button>
         <button type="button" (click)="SearchReset()" class="btn btn-secondary">Reset</button>

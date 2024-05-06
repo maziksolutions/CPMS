@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { RightsModel } from '../../Models/page-rights';
 import { Router } from '@angular/router';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
@@ -16,9 +16,9 @@ export class DataSyncLogComponent implements OnInit{
   importDataSource:any[];selection:any[];
   exportDataSource:any[];rights:RightsModel;
   PageTotal: any;PageTotal2: any; pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup;
   constructor(
-    private exportExcelService: ExportExcelService,
+    private exportExcelService: ExportExcelService,private fb: FormBuilder,
      private userManagementService: UserManagementService, 
     private swal: SwalToastService,private router: Router
   ) { }
@@ -28,12 +28,33 @@ export class DataSyncLogComponent implements OnInit{
     //   RID: [0],
     //   DataFilename: ['', [Validators.required]],
     // });
+
+    this.iSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      excel: ['']
+    });
+    this.eSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      excel: ['']
+    });
 this.loadImportData(0);
 this.loadExportData(0);
   }
-  loadImportData(status: number) {
 
-    this.userManagementService.getImportdataDetails(status)
+  get ifm() { return this.iSearchForm.controls };
+  get efm() { return this.eSearchForm.controls };
+
+
+
+  loadImportData(status: number) {
+this.ifm.excel.setValue('False');
+this.ifm.pageNumber.setValue(this.pageNumber);
+this.ifm.pageSize.setValue(this.rows);
+    this.userManagementService.getImportdataDetailss(this.iSearchForm.value)
       .subscribe(response => {
         this.flag = status;
         this.importDataSource = response.data;
@@ -51,8 +72,10 @@ this.loadExportData(0);
     }
 }
   loadExportData(status: number) {
-
-    this.userManagementService.getExportdataDetails(status)
+    this.efm.excel.setValue('False');
+    this.efm.pageNumber.setValue(this.pageNumber);
+    this.efm.pageSize.setValue(this.rows);
+    this.userManagementService.getExportdataDetailss(this.eSearchForm.value)
       .subscribe(response => {
         this.flag2 = status;
         this.exportDataSource = response.data;
@@ -70,10 +93,17 @@ this.loadExportData(0);
     }
 }
   generateExcelImport() {
-    if (this.importDataSource.length == 0)
+    this.ifm.excel.setValue('False');
+this.ifm.pageNumber.setValue(this.pageNumber);
+this.ifm.pageSize.setValue(this.rows);
+    this.userManagementService.getImportdataDetailss(this.iSearchForm.value)
+    .subscribe((response) => {
+
+    if (response.data.length == 0)
       this.swal.info('No data to Export');
     else
-      this.exportAsXLSX(JSON.parse(JSON.stringify(this.importDataSource)));
+      this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+    });
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
@@ -83,10 +113,17 @@ this.loadExportData(0);
   }
 
   generateExcelExport() {
-    if (this.exportDataSource.length == 0)
+    this.efm.excel.setValue('True');
+    this.efm.pageNumber.setValue(this.pageNumber);
+    this.efm.pageSize.setValue(this.rows);
+    this.userManagementService.getExportdataDetailss(this.eSearchForm.value)
+    .subscribe((response) => {
+
+    if (response.data.length == 0)
       this.swal.info('No data to Export');
     else
-      this.exportAsXLSXExpo(JSON.parse(JSON.stringify(this.exportDataSource)));
+      this.exportAsXLSXExpo(JSON.parse(JSON.stringify(response.data)));
+    });
   }
   exportAsXLSXExpo(data: any[]): void {
     data.forEach((item) => {

@@ -115,9 +115,58 @@ font-weight: 600;
     width: 100% !important;
   }
 
-  ::ng-deep .ng-multiselect-dropdown span{
-    font-size: 13px !important;
+  
+  ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
+    height: 27px !important;
+    width: 48px !important;
   }
+
+  ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret:before {
+    top: 0% !important;
+    border: solid black !important;
+    border-width: 0 1px 1px 0 !important;
+    display: inline-block !important;
+    padding: 3px !important;
+    transform: rotate(45deg) !important;
+    -webkit-transform: rotate(45deg) !important;
+  }
+
+  ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect--active .dropdown-multiselect__caret {
+    transform: rotate(0deg) !important;
+  }  
+
+  ::ng-deep .multiselect-dropdown .dropdown-btn {
+    height: calc(1.5rem + 2px) !important; 
+    padding: 0.3125rem 3rem 0.3125rem 1rem !important;
+    line-height: 1 !important;
+  }
+
+  ::ng-deep .multiselect-dropdown .dropdown-btn span {
+    font-size: 0.75rem !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+  }
+
+  ::ng-deep .p-radiobutton {
+    width: 12px !important;
+    height: 18px !important;
+  }
+
+  ::ng-deep .p-radiobutton .p-radiobutton-box {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  ::ng-deep .p-radiobutton .p-radiobutton-box {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  ::ng-deep .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+
   ::ng-deep .dropdown-btn
   {
     padding: 3px 15px !important;

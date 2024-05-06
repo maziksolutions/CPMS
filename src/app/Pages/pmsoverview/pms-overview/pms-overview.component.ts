@@ -102,6 +102,7 @@ export class PmsOverviewComponent implements OnInit {
   defaultFleetId: any;
   vesselName: string; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
   SearchPagination: string;
+  inventoryTypes: any;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private pmsHierarchyService: PMSHierarchyService, private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
   ) { }
@@ -184,7 +185,7 @@ export class PmsOverviewComponent implements OnInit {
       pageSize: [this.pageSize],
       type: [''],
       componentCategoryIds: [''],
-
+      makerId: [''],
     });
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -248,7 +249,7 @@ export class PmsOverviewComponent implements OnInit {
     //this.loadProcedure();
     this.loadReference();
     this.loadMakers();
-
+// this.loadInventoryType();
     this.loadTemplateTree('Default');
     this.loadShipComponentList(1, 'component');
     //this.searchForm.controls.fleetId.setValue('');
@@ -929,6 +930,19 @@ onComponentTypeDeSelectAll(event: any) {
           console.log(error);
         })
   }
+  // loadInventoryType(){
+  //   this.unitmasterService.getinventorydata(0)
+  //   .subscribe((response) => {
+  //     if (response.status) {
+  //       this.inventoryTypes = response.data;
+  //     } else {
+  //       this.inventoryTypes = [];
+  //     }
+  //   },
+  //     (error) => {
+  //       console.log(error);
+  //     })
+  // }
   ComponentName() {
     this.loadComponents();
     this.ComponentTypeToggle = false;
@@ -989,6 +1003,7 @@ onComponentTypeDeSelectAll(event: any) {
     this.ssfm.priorityId.setValue('');
     this.ssfm.componentCategoryIds.setValue('');
     this.ssfm.componentTypeId.setValue('');
+    this.ssfm.makerId.setValue('');
     this.ComponentCritical = false;
     this.selectComponentCategory.length = 0;
     this.selectComponentCategory = [];
