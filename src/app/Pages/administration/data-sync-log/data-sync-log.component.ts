@@ -93,7 +93,7 @@ this.ifm.pageSize.setValue(this.rows);
     }
 }
   generateExcelImport() {
-    this.ifm.excel.setValue('False');
+    this.ifm.excel.setValue('True');
 this.ifm.pageNumber.setValue(this.pageNumber);
 this.ifm.pageSize.setValue(this.rows);
     this.userManagementService.getImportdataDetailss(this.iSearchForm.value)
