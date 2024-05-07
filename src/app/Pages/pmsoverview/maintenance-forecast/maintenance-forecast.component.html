@@ -2493,7 +2493,7 @@
 
 <div class="offcanvas offcanvas-end settings-panel border-0" id="settings-offcanvas" tabindex="-1"
   aria-labelledby="settings-offcanvas">
-  <div class="offcanvas-header settings-panel-header bg-shape">
+  <div class="offcanvas-header settings-panel-header bg-primary">
     <div class="z-index-1 py-1 light">
       <h5 class="text-white">Search</h5>
     </div>
@@ -2501,10 +2501,8 @@
       aria-label="Close"></button>
   </div>
   <div  *ngIf="activeTab=='tab1'" class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
-    <br>
     <form [formGroup]="MaintenanceDirectSearchForm" (ngSubmit)="OnSubmitDirectPlanSearch(MaintenanceDirectSearchForm)">
-      <div class="row g-3 mb-3">
-        <div class="col-sm">
+      <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
             <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
             <label class="form-group">Match All</label>
@@ -2513,8 +2511,7 @@
             
 
           </div>
-        </div>
-      </div>
+    </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'" placeholder="Select Vessels" [data]="vessels" 
@@ -2599,7 +2596,7 @@
       </fieldset>
     </div>
     </div>
-    <div class="row g-3 mb-3">
+    <div class="row g-3 mb-2">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="DirectComponentCritical" formControlName="componentCritical">
         <label class="form-check-label text-bold-600 " for="">Component Critical</label> 
@@ -2610,8 +2607,8 @@
       </div>
       <div class="col-sm"></div>
     </div>
-
-    <div class="row g-3 mb-3">
+    <div class="py-2 px-3 bg-light border mb-2">
+    <div class="row g-3 mb-0">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (click)="RemoveDateInput()" [(ngModel)]="OverDue" > 
         <label class="form-check-label text-bold-600 " for="">Over Due Jobs</label> 
@@ -2636,13 +2633,8 @@
         </mat-radio-group>
       </div> -->
     </div>
-    <!-- <div  class="row g-3 mb-3">
-      
-    </div> -->
-    <div *ngIf="this.InNext==true" class="row g-3 mb-3">
-      <!-- <div class="col-4">
-        <input class="form-control form-small" id="" placeholder="Months" type="number" formControlName="dateType">
-      </div> -->
+    
+    <div *ngIf="this.InNext==true" class="row g-3 mb-1">
       <div class="col-sm">
         <label>Months</label>
         <fieldset class="form-group mb-0">
@@ -2653,7 +2645,7 @@
       <div class="col-sm"></div>
       <div class="col-sm"></div>
     </div>
-    <div *ngIf="this.ShowDate==true" class="row g-3 mb-3">
+    <div *ngIf="this.ShowDate==true" class="row g-3 mb-1">
       <div class="col-sm" >
         <label>From date</label>
         <fieldset class="form-group mb-0">
@@ -2669,6 +2661,8 @@
       </div>
       <div class="col-sm"></div>
     </div>
+  </div>
+  <hr>
     <div class="float-end">
       <button type="submit" class="btn btn-primary m-r-5" data-bs-toggle="offcanvas" >Search</button>
       <button type="button" (click)="ResetDirectSearch()" class="btn btn-secondary">Reset</button>

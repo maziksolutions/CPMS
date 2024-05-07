@@ -63,7 +63,7 @@
 <div class="card mb-3">
 
     <div class="card-body">
-            <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="procedure" [resizableColumns]="true" [rows]="20"
+            <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="procedure" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
              [(selection)]="selection" 

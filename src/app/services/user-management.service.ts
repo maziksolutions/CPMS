@@ -463,11 +463,15 @@ return this.httpClient.get<any[]>(`${this.linkurl}filterCodeList?PageNumber=${fo
 getImportdataDetails(status): Observable<any> {  
 return this.httpClient.get<any[]>(`${this.linkurl}ImportdataDetails/${status}`, httpOptions);
 }
-
+getImportdataDetailss(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}ImportdataDetailss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Excel=${formData.excel}`, httpOptions);
+}
 getExportdataDetails(status): Observable<any> {  
 return this.httpClient.get<any[]>(`${this.linkurl}ExportdataDetails/${status}`, httpOptions);
 }
-
+getExportdataDetailss(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}ExportdataDetailss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Excel=${formData.excel}`, httpOptions);
+}
 extrectFileClick(status): Observable<any> {
 return this.httpClient.post<any>(this.linkurl + 'extrectFileClick', status)
   .pipe(catchError(this.handleError));

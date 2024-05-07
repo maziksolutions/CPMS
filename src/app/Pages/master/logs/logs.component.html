@@ -1,0 +1,143 @@
+<div class="card px-1 py-2 mb-1"> 
+    <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-2">
+        <h5 class="mb-0 font-medium-1">Log Data</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Log Data</span>
+      </div>
+      <div class="col-lg-10">
+        <form [formGroup]="searchForm" >
+            <div class="form-inline float-end mt-2">
+            <select class="form-control form-small form-select" formControlName="actionType"  (change)="loaddata()">
+                <option selected="" value="">Select Action</option>
+                <option value="Create">Create</option>
+                <option value="Update">Update</option>
+                <option value="Archive">Archive</option>
+                <option value="UnArchive">UnArchive</option>
+              </select>
+              &nbsp;
+
+
+<span>From Date :</span>&nbsp;
+<input type="date" class="form-control form-small" formControlName="fromDate">
+&nbsp;
+<span>To Date :</span>&nbsp;
+<input type="date" class="form-control form-small" formControlName="toDate">
+&nbsp;
+          <input type="text" class="form-control form-small" formControlName="keyword"  (keydown.enter)="applyFilter()"
+            placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          <button class="btn btn-primary form-small m-r-5"  pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
+            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+            data-bs-placement="top" title=""  aria-label=""><i class="fa fa-search"
+              aria-hidden="true"></i></button>
+              <button class="btn btn-primary form-small m-r-5"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+              data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"  (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            </div>
+      </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="card mb-3">
+
+    <div class="card-body">
+        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="logId" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="pageName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Page Name
+                          <p-columnFilter type="text" field="pageName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="pageName"></p-sortIcon>
+                        </div>      
+                      </th>
+      
+                  <th pSortableColumn="actions" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Action
+                      <p-columnFilter type="text" field="actions" display="menu"></p-columnFilter>
+                      <p-sortIcon field="actions"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="columnName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        ColumnName
+                      <p-columnFilter type="text" field="columnName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="columnName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="oldValue" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Old Value
+                      <p-columnFilter type="text" field="oldValue" display="menu"></p-columnFilter>
+                      <p-sortIcon field="oldValue"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="newValue" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        New Value
+                      <p-columnFilter type="text" field="newValue" display="menu"></p-columnFilter>
+                      <p-sortIcon field="newValue"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="addedDate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Log Date
+                      <p-columnFilter type="text" field="addedDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="addedDate"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="addedBy" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Added By / Modified By
+                      <p-columnFilter type="text" field="addedBy" display="menu"></p-columnFilter>
+                      <p-sortIcon field="addedBy"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr >
+                  <td>
+                    {{data.pageName}}
+                </td>
+                
+                <td>
+                    {{data.actions}}  
+                </td>
+                <td>
+                    {{data.columnName}}
+                </td>
+                <td>
+                    <span> {{data.oldValue=='NULL'?'-':data.oldValue}}</span>
+                </td>
+                <td>
+                    {{data.newValue}}
+                </td>
+                <td>
+                    {{data.addedDate | date:'dd-MMM-yyyy'}}
+                </td>
+                <td>
+                    {{getUserName(data.addedBy)}}
+                </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            <div class="flex justify-content-center">
+                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+        </div>
+    </div>
+  </div>

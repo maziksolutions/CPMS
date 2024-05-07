@@ -42,6 +42,7 @@ export class PriorityMasterComponent implements OnInit{
            priorityType: ['', [Validators.required]],
            description: [''],
            dangerousGood:[''],
+           isOwnerEssential:[''],
            // isPostpone:['']
          });
          this.searchForm = this.fb.group({

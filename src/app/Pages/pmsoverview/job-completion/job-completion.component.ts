@@ -71,6 +71,7 @@ export class JobCompletionComponent implements OnInit{
   isCounterBased: any = 0;
   safetyProcedure:any; operationalProcedure:any; documentReference:any;  procedureReference:any;
   abcdef: any;
+  abcdefg: any;
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
     private userManagementService: UserManagementService, private swal: SwalToastService, private typemasterService: TypemasterService, private router: Router) { }
@@ -924,10 +925,13 @@ export class JobCompletionComponent implements OnInit{
   SubmitWorkOrderSpares() {
     var flag;
     var WId = this.WorkOrderId;
-    this.abcdef=$('.aaaa').val();
+   
+    
     let WorkOrderSparesJson: any[] = [];
     $("#tblAddSpares tr").each(function () {
       var shipSpareId = $(this).find("b:first").html();
+      this.abcdef = $('#consumed' + shipSpareId).val();
+      this.abcdefg = $('#rob' + shipSpareId).val();
       if (shipSpareId > 0) {
 
         var chkBox = $(this).find("input:checkbox")[0];
@@ -972,7 +976,7 @@ export class JobCompletionComponent implements OnInit{
       this.swal.error("Please select spare consumed.")
 
     else {
-      if(this.abcdef<=0){
+      if(this.abcdef <=0 || this.abcdefg <=0){
         this.swal.error("The nagetive value is not allowed.please check the data.");
         return;
       }
@@ -1008,6 +1012,7 @@ export class JobCompletionComponent implements OnInit{
       .subscribe(response => {
         this.spareflag = status;
         this.workSparesdataSource = response.data;
+        console.log(response.data)
       })
   }
 

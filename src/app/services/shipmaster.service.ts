@@ -132,7 +132,9 @@ GetSpareList(status): Observable<any> {
 GetComponentList(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getComponentList/${status}`, httpOptions);
 }
-
+GetComponentListByVessel(vesselId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getComponentListByVessel/${vesselId}`, httpOptions);
+}
 GetSpareCompList(componentId, vesselId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getSpareCompList/${componentId}/${vesselId}`, httpOptions);
 }
@@ -509,10 +511,23 @@ GetPostPoneJobs(formData): Observable<any> {
 
 ComponentSearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?null:formData.vessel;
-  return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselIds=${vesselId}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}&ComponentTypeId=${formData.componentTypeId}&Critical=${formData.critical}&FilterType=${formData.filterType}&ComponentFilterType=${formData.componentFilterType}&type=${formData.type}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselIds=${vesselId}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}&ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}&ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}&MakerId=${formData.makerId}`, httpOptions);
 }
 //#endregion
 
+
+//#region  Inventory Side Serch
+InventorySpareSearch(formData): Observable<any> {
+  // var vesselId=environment.location=='Vessel'?null:formData.vessel;
+  return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}`, httpOptions);
+}
+
+InventoryStoreSearch(formData): Observable<any> {
+  // var vesselId=environment.location=='Vessel'?null:formData.vessel;
+  return this.httpClient.get<any[]>(`${this.linkurl}InventoryStoreSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&Critical=${formData.critical}&FilterType=${formData.filterType}&PartNumber=${formData.partNo}&InventoryName=${formData.inventoryName}&InventoryTypeId=${formData.inventoryTypeId}&GroupId=${formData.groupId}`, httpOptions);
+}
+
+//#endregion
 
 
 GetmaintenanceForecastSideNav(formData): Observable<any> {  
@@ -576,7 +591,9 @@ GetShipChildComponentss(formData): Observable<any> {
 
 
 GetWorkOrderList(formData): Observable<any> {
-  return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+
+  return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
  }
  GetWorkOrderListCalender(formData): Observable<any> { 
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
@@ -789,6 +806,11 @@ SpareAssemblyExplorer(formData): Observable<any> {
 // SpareAssemblyExplorer(vesselId): Observable<any> { 
 //   return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblyExplorer/${vesselId}`, httpOptions);
 // }
+shipSpareAssemblyByVessel(vesselId): Observable<any> {
+  var vesselId=environment.location=='Vessel'?environment.vesselId:vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}shipSpareAssemblyByVessel/${vesselId}`, httpOptions);
+}
+
 
 //#endregion
 StockReconciliation(isStore,formData): Observable < any > { 

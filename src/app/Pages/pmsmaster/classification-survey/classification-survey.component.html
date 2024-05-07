@@ -54,7 +54,7 @@
       </div>        
     </div>
 
-    <div class="card mb-2 bg-light">
+    <div class="card bg-light">
         <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1" data-bs-parent="#accordionExample">
             <div class="accordion-body">
               <form (ngSubmit)="onSubmit(classificationSurveyfrm)" [formGroup]="classificationSurveyfrm">
@@ -97,7 +97,7 @@
 
       <div class="card mb-3">
         <div class="card-body">
-                <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="classificationId" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="classificationId" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
@@ -122,18 +122,18 @@
                           <p-sortIcon field="code"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="cSMJob" pResizableColumn >
+                      <th pSortableColumn="csmJob" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             CSM Maintenance
-                          <p-columnFilter type="text" field="cSMJob" display="menu"></p-columnFilter>
-                          <p-sortIcon field="cSMJob"></p-sortIcon>
+                          <p-columnFilter type="text" field="csmJob" display="menu"></p-columnFilter>
+                          <p-sortIcon field="csmJob"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="cSMHeader" pResizableColumn >
+                      <th pSortableColumn="csmHeader" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             CSM Header
-                          <p-columnFilter type="text" field="cSMHeader" display="menu"></p-columnFilter>
-                          <p-sortIcon field="cSMHeader"></p-sortIcon>
+                          <p-columnFilter type="text" field="csmHeader" display="menu"></p-columnFilter>
+                          <p-sortIcon field="csmHeader"></p-sortIcon>
                         </div>      
                       </th>
                     </tr>
@@ -144,7 +144,7 @@
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
                     <td>
-                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.classifications?.classificationName | titlecase}}</span>   
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.classificationName | titlecase}}</span>   
                     </td>
                     <td>
                         <a (click)="Updatedata(data.surveyId)"   class="show px-2 m-r-5" href="javascript:void(0)" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"

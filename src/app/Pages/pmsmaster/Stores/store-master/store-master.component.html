@@ -61,7 +61,7 @@
 <div class="card mb-3">
     <div class="card-body">
         <div class="table-responsive scrollbar">
-          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="storeId" [resizableColumns]="true" [rows]="20"
+          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="storeId" [resizableColumns]="true" [rows]="20"
           responsiveLayout="stack"
           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
            [(selection)]="selection" 
@@ -129,17 +129,17 @@
               <td>
                 <p-tableCheckbox [value]="data"></p-tableCheckbox>
             </td>
-            <td>
+            <td pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">
                 <a [routerLink]="['/PMSmaster/addstore',data.storeId]" class="show px-2 m-r-5" type="button" type="button"  aria-expanded="true" [ngClass]="{'red':data.isDeleted==true}">                           
                     {{data.inventoryName | titlecase}}</a>      
             </td>
-            <td>
+            <td >
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.inventoryCode | titlecase}}</span>
             </td>
             <td pTooltip="{{data.inventoryType | titlecase}}" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}"> {{data.inventoryType | titlecase}}</span>
             </td>
-            <td>
+            <td pTooltip="{{data.makerReference}}" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.makerReference | titlecase}}</span>
             </td>
             <td pTooltip="{{data.groupName | titlecase}}" tooltipPosition="bottom">

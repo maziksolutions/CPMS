@@ -95,6 +95,16 @@ addclassification(formData): Observable<any> {
 }
 //#endregion
 
+//#region Logs
+
+GetLogs(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}filterLogs?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&ActionType=${formData.actionType}&FilterType=${formData.filterType}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+}
+
+
+//#endregion
+
+
 //#region "Inventory Type Master"
 //Get unit data
 getinventorydata(status): Observable<any> {  

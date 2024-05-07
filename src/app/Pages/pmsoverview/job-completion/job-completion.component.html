@@ -486,7 +486,7 @@
               <ng-template pTemplate="body" let-data>
                 <tr >
                   <td>
-                    <span pTooltip="{{data.shipSpare?.inventoryName}}" tooltipPosition="bottom">{{data.shipSpare?.inventoryName}}</span>
+                    <span pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">{{data.inventoryName}}</span>
                 </td>
                 <td>
                   {{data.rob}}
@@ -625,7 +625,7 @@ aria-hidden="true">
     <input type="checkbox" class="checkId"  (change)="enableFields($event,item.shipSpares?.shipSpareId)" 
     id='{{item.shipSpares?.shipSpareId}}'>
   </td>
-<td > {{item.shipSpares?.inventoryName}}
+<td pTooltip="{{item.shipSpares?.inventoryName}}" tooltipPosition="bottom"> {{item.shipSpares?.inventoryName}}
   <b hidden>{{item.shipSpares?.shipSpareId}}</b>
 </td>
 <td> {{item.shipSpares?.drawingNumber}}</td>
@@ -636,9 +636,7 @@ aria-hidden="true">
   class="consumed form-control form-small m-l-5 aaaa" disabled></td>
 
   <td> <input type="number" [readonly]="item.shipSpares?.rob>0"  min="0" id='{{"rob" + item.shipSpares?.shipSpareId}}'
-    class="rob form-control form-small m-l-5 aaaa" disabled>
-
-
+    class="rob form-control form-small m-l-5 aaaab" disabled>
   </td>
 </tr> </tbody>
               

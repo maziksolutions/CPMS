@@ -194,10 +194,10 @@ export class CompletedMaintenancesComponent implements OnInit{
     loadData(status: number) {
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
+      this.VesselId = localStorage.getItem('searchVessel');
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.sfm.fleetId.setValue((this.FleetId == null || this.FleetId =='') ? 0 : this.FleetId);
       this.sfm.excel.setValue('False');
-      console.log(this.searchForm.getRawValue())
       this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())
           .subscribe((response) => {
             this.flag = status;

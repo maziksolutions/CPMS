@@ -106,6 +106,12 @@
                   </div>
                 </a>
                 <ul class="nav collapse" id="config" [ngClass]="{'show': routeUrl=='master'}">
+                  <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/logs"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Logs</span>
+                    </div>
+                  </a>
+                </li>
                   <li routerLinkActive="active" id="pages" class="nav-item"><a class="nav-link" routerLink="/master/pages"
                       aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Pages</span>

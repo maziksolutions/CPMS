@@ -136,7 +136,7 @@ export class SiteLayoutComponent implements OnInit {
   refreshVessel() {
     // this.loadUserFleetDatas();
     this.vesselNull = '0';
-    localStorage.setItem('searchVessel', this.vesselNull);
+    localStorage.removeItem('searchVessel');
     this.searchForm.controls.vesselId.setValue(0);
     this.VesselId = null;
     window.location.reload();
