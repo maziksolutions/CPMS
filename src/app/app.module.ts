@@ -26,6 +26,8 @@ import { ImportDataComponent } from './Pages/common/import-data/import-data.comp
 import { DialogModule } from 'primeng/dialog';
 import { AdministrationLayoutComponent } from './_layout/administration-layout/administration-layout.component';
 import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
@@ -102,6 +104,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
       }
     }),
     NgxUiLoaderModule,
+    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     NgxUiLoaderRouterModule,
   ],

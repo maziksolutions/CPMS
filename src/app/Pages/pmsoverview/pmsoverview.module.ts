@@ -29,6 +29,9 @@ import { InventoryExplorerComponent } from './inventory-explorer/inventory-explo
 import { JobCompletionComponent } from './job-completion/job-completion.component';
 import { PmsOverviewComponent } from './pms-overview/pms-overview.component';
 import { SplitterModule } from 'primeng/splitter';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -45,6 +48,13 @@ import { SplitterModule } from 'primeng/splitter';
     TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
       FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
     ReactiveFormsModule,DirectivesModule,RadioButtonModule ,
+    NgbPopoverModule,
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory,
+
+    }),
+
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
   ]
 })
