@@ -123,11 +123,12 @@ font-weight: 600;
     background-color:#fa9536!important;
   } */
   .abcdef{
-    background-color:green!important;
+    background-color:#d5bd13 !important;
   }
 
-  .yellow{
-    background-color:#ffe000!important;
+ 
+  .redss{
+    background-color:#d51f1f!important;
   }
   ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
     height: 27px !important;

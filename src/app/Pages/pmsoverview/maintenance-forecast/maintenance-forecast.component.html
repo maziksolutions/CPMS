@@ -8,66 +8,13 @@
           <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
           <span class="btn-sm p-0">Maintenance Forecast</span>
         </div>
-        <div class="col-lg-8">
-          <form [formGroup]="searchForm"> 
+        <div class="col-lg-8"> 
             <div class="form-inline float-end m-t-10">
-              <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'"  formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
-                <option value="0" disabled>Select Vessel Group</option>
-                <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
-                  {{item.fleetName | titlecase}}
-                </option>
-              </select>  
-              
-              <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>  
-  
-              <select class="form-control form-small form-select mb-d3" #shipId   formControlName="vesselId"  *ngIf="targetLoc=='Office'">
-                <option value="0" disabled>Select Ship</option>
-                <option *ngFor="let item of fleetVessel" value="{{item.vesselId}}">
-                  {{item.vesselName | titlecase}}
-                </option>
-              </select>  
-  
-  
-              <!-- <select class="form-control form-small form-select mb-d3" #shipId  (change)="setShip(shipId.value)">
-                <option selected="" value="" disabled>Select Ship</option>
-                <option *ngFor="let item of vessels" value="{{item.vesselId}}">
-                  {{item.vesselName | titlecase}}
-                </option>
-              </select> -->
-  
-              <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span>
-              <select class="form-control form-small form-select" formControlName="status"
-                (change)="loadComponentJobLink($any($event.target).value)">
-                <option selected="" value="0">Active Data</option>
-                <option value="1">Archive Data</option>
-              </select>
-              <span class="p-l-10 p-r-10 mm-t-3">|</span>
-              <input type="text" class="form-control form-small" placeholder="Search"
-                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" (keyup)="filteredData()"
-                formControlName="keyword">
-              <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" title="" data-bs-original-title="Search" aria-label=""><i class="fa fa-search"
-                  aria-hidden="true"></i></button>
-              <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" matTooltip="Clear Search Input" (click)="clearSearchInput()"
-                data-bs-original-title="Search" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              <span class="p-l-10 p-r-10 mm-t-3">|</span>
-              <a class="accordion-btn collapsed px-2 m-r-5" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><i
-                  class="fas fa-chevron-down text-primary"></i></a>
-              <a class="px-2 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
-                data-bs-original-title="Export" aria-label=""><i class="fas fa-file-export text-primary"></i></a>
-              <a class="" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
-                data-bs-original-title="Import" aria-label=""><i class="fas fa-file-download text-primary"></i></a> -->
                 <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>  
                 <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
                   <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
                   </div>
-           
               </div>
-           </form>
         </div>
       </div>
     </div>
@@ -78,7 +25,7 @@
       <div class="tab-content">
         <div class="tab-pane preview-tab-pane active" role="tabpanel">
             <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item"><a class="nav-link" id="tablink1" (click)="tabSelect('tab1')" data-bs-toggle="tab" href="#tab1" role="tab"
+                <li class="nav-item"><a class="nav-link"  (click)="tabSelect('tab1')" data-bs-toggle="tab" href="#tab1" role="tab" 
                     aria-selected="true">Maintenance Direct Completion</a></li>
                 <li class="nav-item"><a class="nav-link" id="tablink2"  (click)="tabSelect('tab2')" data-bs-toggle="tab" href="#tab2" role="tab"
                     aria-selected="false">Maintenance To Plan</a></li>
@@ -94,7 +41,7 @@
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
                           <button class="btn btn-sm active" data-bs-toggle="pill" id="tab1c" data-bs-target="#list-job" type="button"
                             role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadDirectDataCalender()" data-bs-target="#calendar-job" type="button"
+                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="LoadDueCountsCalender()" data-bs-target="#calendar-job" type="button"
                             role="tab" aria-selected="false">Calendar View</button>
                         </div>
                       </div>
@@ -330,8 +277,6 @@
                         <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                     </div>
                       </div>
-        
-        
                       <div class="tab-pane code-tab-pane maint-forcast-cal" role="tabpanel" id="calendar-job">
                         <br>
                         <div class="row">
@@ -344,6 +289,7 @@
                                 mwlCalendarPreviousView
                                 [view]="view"
                 [(viewDate)]="viewDate"
+                (click)="setViewPrevious(CalendarView.Month)"
                               >
                                 Previous
                               </div>
@@ -351,6 +297,7 @@
                                 class="btn btn-outline-secondary"
                                 mwlCalendarToday
                                 [(viewDate)]="viewDate"
+                                (click)="setView(CalendarView.Month)"
                               >
                                 Today
                               </div> 
@@ -359,6 +306,7 @@
                                 mwlCalendarNextView
                                 [view]="view"
                                 [(viewDate)]="viewDate"
+                                (click)="setView(CalendarView.Month)"
                               >
                                 Next
                               </div> 
@@ -376,20 +324,7 @@
                               >
                                 Month
                               </div>
-                              <!-- <div
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Week)"
-                                [class.active]="view === CalendarView.Week"
-                              >
-                                Week
-                              </div>
-                              <div
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Day)"
-                                [class.active]="view === CalendarView.Day"
-                              >
-                                Day
-                              </div> -->
+                              
                             </div>
                           </div>
                         </div>
@@ -397,26 +332,24 @@
                         <div class="row">
                           <div class="col-md-12">
 
-                            <ng-template #customCellTemplate let-day="day" let-locale="locale">
-                              <div class="cal-cell-top">
-                                <span class="cal-day-badge yellow" *ngIf="day.badgeTotal > 0 && this.colorChangeYellow=='Yellow'"
-                                  >{{ day.badgeTotal }}</span
-                                >
-                                <!-- <span class="cal-day-badge abcdef" *ngIf="day.badgeTotal > 0 && this.colorChange=='Green' && this.lenthGreen=='2'"
-                                  >{{ day.badgeTotal }}</span
-                                > -->
+                            <ng-template #customCellTemplate let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
+                              <div class="cal-cell-top" >
+                           <span  *ngFor="let item of events">                                
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef" *ngIf="CompareDates(item.start,day.date) && 
+                            item.title=='Due Job'">
+                              {{item.badgeTotal}}
+                              </span>
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss" *ngIf="CompareDates(item.start,day.date) && 
+                              item.title=='Overdue' && item.badgeTotal>0">
+                                {{item.badgeTotal}}
+                                </span>
+                              </span>
+                           
                                 <span class="cal-day-number"
                                   >{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span
                                 >
                               </div>
-                              <!-- <div class="cell-totals">
-                                <span
-                                  *ngFor="let group of day.eventGroups"
-                                  class="badge text-bg-{{ group[0] }}"
-                                >
-                                  {{ group[1].length }}
-                                </span>
-                              </div> -->
+                              
                             </ng-template>
                             
                             <ng-template
@@ -478,34 +411,14 @@
                             [viewDate]="viewDate"
                             [refresh]="refresh"
                             [events]="events"
-                    
-                            (dayClicked)="LoadDueCounts($event.day)"
-                            (eventClicked)="handleEvent('Clicked', $event.event)"
                             
                             [cellTemplate]="customCellTemplate"
-                            (beforeViewRender)="beforeMonthViewRender($event)"
-                                                   
+                            
                             >                            
                           </mwl-calendar-month-view> 
 
 
-                          <mwl-calendar-week-view
-                            *ngSwitchCase="CalendarView.Week"
-                            [viewDate]="viewDate"
-                            [events]="events"
-                            [refresh]="refresh"
-                            (eventClicked)="handleEvent('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-week-view>
-                           <mwl-calendar-day-view
-                            *ngSwitchCase="CalendarView.Day"
-                            [viewDate]="viewDate"
-                            [events]="events"
-                            [refresh]="refresh"
-                            (eventClicked)="handleEvent('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-day-view> 
-                        
+                          
                         </div>
                       </div>
                       </div>
@@ -585,10 +498,10 @@
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <button class="btn btn-sm active" data-bs-toggle="pill" id="tab2c" data-bs-target="#list-job2" type="button"
+                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab2c" data-bs-target="#list-job2" type="button"
                             role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadMtoPlanDataCalender()" data-bs-target="#calendar-job2"  type="button"
-                            role="tab" aria-selected="false">Calendar View</button>
+                          <button class="btn btn-sm" data-bs-toggle="pill" data-bs-target="#calendar-job2"  type="button"
+                            role="tab" aria-selected="false">Calendar View</button> -->
                         </div>
                       </div>
                       <div class="col-xl-6 col-lg-12">
@@ -819,7 +732,7 @@
                     </div>
                       </div>
         
-                      <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-job2">
+                      <!-- <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-job2">
                         <br>
                         <div class="row">
                           <div class="col-md-8">
@@ -863,20 +776,6 @@
                               >
                                 Month
                               </div>
-                              <!-- <div
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Week)"
-                                [class.active]="view === CalendarView.Week"
-                              >
-                                Week
-                              </div> -->
-                              <!-- <div
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Day)"
-                                [class.active]="view === CalendarView.Day"
-                              >
-                                Day
-                              </div> -->
                             </div>
                           </div>
                         </div>
@@ -978,17 +877,17 @@
                       </p-table>
                     </div>
                   </div>
-                      </div>
+                      </div> -->
                     </div>
                   </div>
                   <div class="tab-pane fade" id="tab3" role="tabpanel">
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <button class="btn btn-sm active" data-bs-toggle="pill" id="tab3c" data-bs-target="#list-work3" type="button"
+                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab3c" data-bs-target="#list-work3" type="button"
                             role="tab" aria-selected="true">List View</button>
                           <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadWorkOrderCalender()" data-bs-target="#calendar-work3" type="button"
-                            role="tab" aria-selected="false">Calendar View</button>
+                            role="tab" aria-selected="false">Calendar View</button> -->
                         </div>
                       </div>
                       <div class="col-xl-6 col-lg-12">
@@ -1129,7 +1028,7 @@
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
               </div>
                       </div>
-                      <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-work3">
+                      <!-- <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-work3">
                         <br>
                         <div class="row">
                           <div class="col-md-8">
@@ -1173,20 +1072,6 @@
                               >
                                 Month
                               </div>
-                              <!-- <div
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Week)"
-                                [class.active]="view === CalendarView.Week"
-                              >
-                                Week
-                              </div> -->
-                              <!-- <div
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Day)"
-                                [class.active]="view === CalendarView.Day"
-                              >
-                                Day
-                              </div> -->
                             </div>
                           </div>
                         </div>
@@ -1283,7 +1168,7 @@
                       </p-table>
                     </div>
                   </div>
-                      </div>
+                      </div> -->
                     </div>
                   </div>
 

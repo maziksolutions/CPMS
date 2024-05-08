@@ -543,7 +543,9 @@ GetmaintenanceDirectCalender(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:(formData.vesselId==null||formData.vesselId==undefined?0:formData.vesselId);
   return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCalender?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SelectDueDate=${formData.selectDueDate}`, httpOptions);
 }
-
+LoadDueCountsCalender(id,today): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${id}/${today}`, httpOptions);
+}
 GetDueCount(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
   return this.httpClient.get<any[]>(`${this.linkurl}getDueCount?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&CurrentDate=${formData.currentDate}`, httpOptions);

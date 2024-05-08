@@ -17,7 +17,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
- import { endOfDay, isSameMonth, startOfDay ,isSameMinute} from 'date-fns';
+ import { endOfDay, isSameMonth, startOfDay ,isSameMinute, formatDate} from 'date-fns';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { MenuItem } from 'primeng/api';
@@ -26,6 +26,7 @@ declare let Swal, $: any;
 //1.5.2024
 
 import { colors } from '../maintenance-forecast/colors';
+import { Title } from '@angular/platform-browser';
 
 interface EventGroupMeta {
   type: string;
@@ -34,30 +35,17 @@ interface EventGroupMeta {
 
 @Component({
   selector: 'app-maintenance-forecast',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+ // changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './maintenance-forecast.component.html',
   styleUrls: ['./maintenance-forecast.component.css'],
-
- styles: [
-    `
-      .cell-totals {
-        margin: 5px;
-        text-align: center;
-      } 
-      .badge {
-        margin-right: 5px;     
-      }
-    `,
-  ]
 })
 export class MaintenanceForecastComponent implements OnInit {
 
-  @ViewChild('modalContent', { static: true }) modalContent: TemplateRef<any>;
   view: CalendarView = CalendarView.Month;
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
-  items: MenuItem[] | undefined;
   viewDate: Date = new Date();
+  
   viewDate1: Date = new Date();
   colorChange:string; colorChangeYellow:string;
   modalData: {
@@ -78,6 +66,7 @@ export class MaintenanceForecastComponent implements OnInit {
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
   dataWorkOrder: any[];
+  datasourceCala: any[];
   dataMtoPCalender: any[];
   dataWOrderCalender: any[];
   pageDirectOptions: number[] = [20, 40, 60, 100];
@@ -159,6 +148,8 @@ export class MaintenanceForecastComponent implements OnInit {
   ComponentCritical: boolean = false;
   DirectComponentCritical: boolean = false;
   OverDue: boolean = false;
+  OverdueColor:string;
+  DueColor:string;
   OverDueCount:any[];
   DateRange: boolean = false;
   InNext: boolean = false;
@@ -227,7 +218,7 @@ export class MaintenanceForecastComponent implements OnInit {
   rows: number = 20;
   rowsWorkOrder: number = 20;
   WOVesselId: any;isMultiSelectDisable: boolean; selectedVessel: string[] = [];
-
+  dueJOobs:any;
 
   //1.5.2024
   groupedSimilarEvents: CalendarEvent[] = [];
@@ -264,7 +255,7 @@ export class MaintenanceForecastComponent implements OnInit {
     };
 
 
-
+    
   
 
 
@@ -513,6 +504,7 @@ export class MaintenanceForecastComponent implements OnInit {
     // this.loadWorkOrder(0);
     this.loadCause();
     this.loadPriority();
+    
     //this.loadDirectDataCalender();
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
@@ -527,7 +519,6 @@ export class MaintenanceForecastComponent implements OnInit {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
       $('.nav-tabs a[href="#tab1"]').tab('show');
-      $('#tablink1').addClass('active');    
        this.activeTab = 'tab1';
        this.loadDirectComponentJobLink(0);
     }
@@ -544,8 +535,7 @@ export class MaintenanceForecastComponent implements OnInit {
     else
     {      
       //$('#tab1').tab('show');      
-      $('.nav-tabs a[href="#tab1"]').tab('show');
-      $('#tablink1').addClass('active');    
+      $('.nav-tabs a[href="#tab1"]').tab('show'); 
       this.activeTab = 'tab1';
       this.loadUserFleetData();
       
@@ -577,66 +567,79 @@ export class MaintenanceForecastComponent implements OnInit {
 
   //#region  Calander View
 
-  dayClicked({ date, events }: { date: Date; events: CalendarEvent[] }): void {
-    if (isSameMonth(date, this.viewDate)) {
-      //     this.ClickDate =  moment(new Date(date)).format("DD-MMM-YYYY");
-      // this.VesselId = this.sfm.vesselId.value;
-      // this.shipmasterService.GetDueCount(this.ClickDate,this.VesselId)
-      // .subscribe((response) => {
-      //   response.data.forEach(element => {
-      //     this.viewDate = response.data.total;
-      //this.DueCounts = this.setDue(element.nextScheduleDate,element.estScheduleDate,element.alternateFrequency,element.frequency).length;
-      // alert(this.DueCounts)
-      //  this.viewDate = date;
-      //  })
-      // })
-      // if (
-      //   (isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
-      //   events.length === 0
-      // ) {
-      //   this.activeDayIsOpen = false;
-      // } else {
-      //   this.activeDayIsOpen = true;
-      // }
-      this.viewDate = date;
-      this.viewDate1=date;
-    }
-  }
+  // dayClicked({ date, events }: { date: Date; events: CalendarEvent[] }): void {
+  //   if (isSameMonth(date, this.viewDate)) {
+  //     //     this.ClickDate =  moment(new Date(date)).format("DD-MMM-YYYY");
+  //     // this.VesselId = this.sfm.vesselId.value;
+  //     // this.shipmasterService.GetDueCount(this.ClickDate,this.VesselId)
+  //     // .subscribe((response) => {
+  //     //   response.data.forEach(element => {
+  //     //     this.viewDate = response.data.total;
+  //     //this.DueCounts = this.setDue(element.nextScheduleDate,element.estScheduleDate,element.alternateFrequency,element.frequency).length;
+  //     // alert(this.DueCounts)
+  //     //  this.viewDate = date;
+  //     //  })
+  //     // })
+  //     // if (
+  //     //   (isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
+  //     //   events.length === 0
+  //     // ) {
+  //     //   this.activeDayIsOpen = false;
+  //     // } else {
+  //     //   this.activeDayIsOpen = true;
+  //     // }
+  //     this.viewDate = date;
+  //     this.viewDate1=date;
+  //   }
+  // }
 
 
-  handleEvent(action: string, event: CalendarEvent): void {
-    this.modalData = { event, action };
-    this.sfm.selectDueDate.setValue(moment(new Date(this.modalData.event.start)).format("DD-MMM-YYYY"));
-    this.shipmasterService.GetmaintenanceDirectCalender(this.searchForm.value)
-      .subscribe((response) => {
-        this.dataDirectJobSourceCalender = response.data;
-      });
-  }
-  handleEventMtoP(action: string, event: CalendarEvent) {
-    this.modalData = { event, action };
-    this.sfm.selectDueDate.setValue(moment(new Date(this.modalData.event.start)).format("DD-MMM-YYYY"));
-    this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
-      .subscribe((response) => {
-        this.dataMtoPCalender = response.data;
-      });
-  }
-  handleEventWO(action: string, event: CalendarEvent) {
-    this.modalData = { event, action };
-    this.sfm.selectDueDate.setValue(moment(new Date(this.modalData.event.start)).format("DD-MMM-YYYY"));
-    this.shipmasterService.GetWorkOrderListCalender(this.searchForm.value)
-      .subscribe((response) => {
-        this.dataWOrderCalender = response.data;
-      });
-  }
+  // handleEvent(action: string, event: CalendarEvent): void {
+  //   this.modalData = { event, action };
+  //   this.sfm.selectDueDate.setValue(moment(new Date(this.modalData.event.start)).format("DD-MMM-YYYY"));
+  //   this.shipmasterService.GetmaintenanceDirectCalender(this.searchForm.value)
+  //     .subscribe((response) => {
+  //       this.dataDirectJobSourceCalender = response.data;
+  //     });
+  // }
+  // handleEventMtoP(action: string, event: CalendarEvent) {
+  //   this.modalData = { event, action };
+  //   this.sfm.selectDueDate.setValue(moment(new Date(this.modalData.event.start)).format("DD-MMM-YYYY"));
+  //   this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
+  //     .subscribe((response) => {
+  //       this.dataMtoPCalender = response.data;
+  //     });
+  // }
+  // handleEventWO(action: string, event: CalendarEvent) {
+  //   this.modalData = { event, action };
+  //   this.sfm.selectDueDate.setValue(moment(new Date(this.modalData.event.start)).format("DD-MMM-YYYY"));
+  //   this.shipmasterService.GetWorkOrderListCalender(this.searchForm.value)
+  //     .subscribe((response) => {
+  //       this.dataWOrderCalender = response.data;
+  //     });
+  // }
 
 
-  deleteEvent(eventToDelete: CalendarEvent) {
-    this.events = this.events.filter((event) => event !== eventToDelete);
-  }
+  // deleteEvent(eventToDelete: CalendarEvent) {
+  //   this.events = this.events.filter((event) => event !== eventToDelete);
+  // }
 
   setView(view: CalendarView) {
     this.view = view;
+     this.LoadDueCountsCalender();
   }
+  setViewPrevious(view: CalendarView) {
+    
+this.nowDate = new Date().toISOString().slice(0,10);
+if(this.viewDate.toISOString().slice(0,10)<this.nowDate){
+this.swal.info('Please select current or next month');
+return;
+}
+else{
+  this.view = view;
+     this.LoadDueCountsCalender();
+  }
+}
   //#endregion
   //#region  Search Direct Maintenance
 
@@ -1708,7 +1711,7 @@ this.SearchPagination = 'Yes';
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsDirect);
-
+   
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
 
@@ -1716,8 +1719,8 @@ this.SearchPagination = 'Yes';
           this.flagDirect = status;
           this.SearchPagination = 'No';
           this.dataDirectJobSource = response.data;
-          console.log( this.dataDirectJobSource)
           this.directPageTotal = response.total;
+          
         }
       },
         (error) => {
@@ -1786,177 +1789,144 @@ this.SearchPagination = 'Yes';
     }
   }
 
-  loadMtoPlanDataCalender() {
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
+  // loadMtoPlanDataCalender() {
+  //   this.sfm.pageNumber.setValue(this.pageNumber);
+  //   this.sfm.pageSize.setValue(this.rows);
 
-    if (this.targetLoc == 'Vessel') {
-      this.sfm.vesselId.setValue(environment.vesselId);
+  //   if (this.targetLoc == 'Vessel') {
+  //     this.sfm.vesselId.setValue(environment.vesselId);
+  //   }
+  //   else {
+  //     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  //   }
+  //   this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+  //   this.sfm.excel.setValue('False');
+  //   this.sfm.pageNumber.setValue(this.pageNumber);
+  //   this.sfm.pageSize.setValue(this.rows);
+  //   this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
+  //     .subscribe((response) => {
+  //       this.events = [];
+  //       if (response.data) {
+  //         response.data.forEach(element => {
+  //           this.events.push(
+  //             {
+  //               start: startOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
+  //               title: 'Due Job',
+  //                color: colors.yellow,
+  //               id: element.jobForcastId,
+  //               badgeTotal:element.dueJobs,
+  //               backgroundColor:colors.yellow,
+  //               end: endOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
+  //             }
+  //           );
+  //           this.JobForecastId = response.data.jobForcastId;
+  //         });
+  //       }
+  //       this.refresh.next();
+  //     })
+  // }
+
+  // loadWorkOrderCalender() {
+  //   this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  //   this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+  //   this.sfm.pageNumber.setValue(this.pageNumber);
+  //   this.sfm.pageSize.setValue(this.rows);
+  //   this.shipmasterService.GetWorkOrderList(this.searchForm.value)
+  //     .subscribe((response) => {
+  //       this.events = [];
+  //       if (response.data) {
+  //         response.data.forEach(element => {
+  //           this.events.push(
+  //             {
+  //               start: startOfDay(new Date(element.targetDate)),
+  //               title: 'Target Date',         
+  //               color: colors.yellow,
+  //               backgroundColor:colors.red,
+  //               id: element.jobForcastId,
+  //               badgeTotal:element.dueJobs,
+  //               end: endOfDay(new Date(element.targetDate)),
+  //             }
+  //           );
+  //           this.JobForecastId = response.data.jobForcastId;
+  //         });
+  //       }
+  //       this.refresh.next();
+  //     })
+  // }
+  LoadDueCountsCalender(){
+    if(localStorage.getItem('searchVessel')){
+    var today = formatDate(this.viewDate, 'MM-dd-yyyy');
+    // var today = new Date();
+    this.shipmasterService.LoadDueCountsCalender(this.VesselId,today)
+    .subscribe((response) => {
+       this.events = [];
+      this.datasourceCala= response.data;
+response.data.forEach(element => {
+  this.DueColor = 'True';
+  this.events.push(
+    {
+      
+      start:   startOfDay(element.schduleDate.split('T')[0].toString()),
+      title: 'Overdue',
+      color: colors.red,
+      badgeTotal:element.overDueJobs,
+      backgroundColor: colors.yellow,
+      id: element.vesselId,
+      meta: {
+        type: 'warning',
+      },
+      end: endOfDay(element.schduleDate.split('T')[0].toString()),
     }
-    else {
-      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    }
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.sfm.excel.setValue('False');
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
-    this.shipmasterService.GetmaintenanceForecastCalender(this.searchForm.value)
-      .subscribe((response) => {
-        this.events = [];
-        if (response.data) {
-          response.data.forEach(element => {
-            this.events.push(
-              {
-                start: startOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
-                title: 'Due Job',
-                 color: colors.yellow,
-                id: element.jobForcastId,
-                backgroundColor:colors.yellow,
-                end: endOfDay(new Date(this.setDue(element.nextScheduleDate, element.estScheduleDate, element.alternateFrequency, element.frequency))),
-              }
-            );
-            this.JobForecastId = response.data.jobForcastId;
-          });
-        }
-        this.refresh.next();
-      })
-  }
-
-  loadWorkOrderCalender() {
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
-    this.shipmasterService.GetWorkOrderList(this.searchForm.value)
-      .subscribe((response) => {
-        this.events = [];
-        if (response.data) {
-          response.data.forEach(element => {
-            this.events.push(
-              {
-                start: startOfDay(new Date(element.targetDate)),
-                title: 'Target Date',         
-                color: colors.yellow,
-                backgroundColor:colors.red,
-                id: element.jobForcastId,
-                end: endOfDay(new Date(element.targetDate)),
-              }
-            );
-            this.JobForecastId = response.data.jobForcastId;
-          });
-        }
-        this.refresh.next();
-      })
-  }
-
-  loadDirectDataCalender() {
-    this.events = [];
-    this.nowDate = new Date();
-    this.date = new Date();
-    this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.sfm.excel.setValue('False');
-    this.sfm.pageNumber.setValue(this.currentPage);
-    this.sfm.pageSize.setValue(this.pageDirectSize);
-    this.shipmasterService.GetmaintenanceDirectCalender(this.searchForm.value)
-      .subscribe((response) => {
-
+  );
+  this.dueJOobs = element.dueJobs;
+});
+  response.data.forEach(element => {
+    this.DueColor = 'True';
+    this.events.push(
+      {
         
-        this.pageTotal = 2;
-        this.events = [];
-        if (response.data) {
-          response.data.forEach(element => {
-
-          this.countNext =  this.setDue(element.nextScheduleDate,element.estScheduleDate,element.alternateFrequency,element.frequency).length;
-          this.checkDue(element.nextScheduleDate,element.estScheduleDate,element.windowStart,element.windowEnd);
-          // console.log(this.OverDueCount)
-          
-
-  this.colorChangeYellow = 'Yellow'; 
-            // this.events.push(
-            //   {
-            //     start:   startOfDay(new Date(this.setDue(element.nextScheduleDate,element.estScheduleDate,element.alternateFrequency,element.frequency))),
-            //     title: 'Due Job',
-            //     color: colors.yellow,
-            //     backgroundColor: colors.yellow,
-            //     id: element.jobForcastId,
-            //     meta: {
-            //       type: 'warning',
-            //     },
-            //     end: endOfDay(new Date(this.setDue(element.nextScheduleDate,element.estScheduleDate,element.alternateFrequency,element.frequency))),
-              
-            //   });
-
-              this.events.push(
-                {
-                  start:   startOfDay(new Date()),
-                  title: 'Due Job',
-                  color: colors.yellow,
-                  backgroundColor: colors.yellow,
-                  id: element.jobForcastId,
-                  meta: {
-                    type: 'warning',
-                  },
-                  end: endOfDay(new Date(this.countNext)),
-                
-                });
-            });
-
-//             response.data.filter(x=>x.nextScheduleDate=='2024-09-30T00:00:00').forEach(element => {
-//               if(response.data.filter(x=>x.nextScheduleDate=='2024-09-30T00:00:00')){
-//                 console.log(response.data.filter(x=>x.nextScheduleDate=='2024-09-30T00:00:00'))
-// if(response.data.filter(x=>x.nextScheduleDate=='2024-09-30T00:00:00').length=1)
-//                 this.lenthGreen = '2';
-//               this.colorChange = 'Green';
-//               // $(".badge").css({"background-color":"yellow"});
-//               this.events.push(
-//                 {
-//                   start: startOfDay((new Date("2024-02-1"))),
-//                   title: ' Over Due Job',
-//                   backgroundColor:colors.yellow.primary,
-//                   color: colors.yellow.primary,
-//                   id: element.jobForcastId,
-//                   meta: {
-//                     type: 'danger',
-//                   },
-//                   end: endOfDay(new Date("2024-2-2")),
-                
-//                 } );
-//               }
-//               })
-           
-            // this.JobForecastId = response.data.jobForcastId;    
-
-
-         
-        }
-        this.refresh.next();
-      })
+        start:   startOfDay(element.schduleDate.split('T')[0].toString()),
+        title: 'Due Job',
+        color: colors.yellow,
+        badgeTotal:element.dueJobs,
+        backgroundColor: colors.yellow,
+        id: element.vesselId,
+        meta: {
+          type: 'warning',
+        },
+        end: endOfDay(element.schduleDate.split('T')[0].toString()),
+      }
+    );
+    this.dueJOobs = element.dueJobs
+  })
+// }
+      
+  });
+  this.refresh.next();
+}
+else{
+      this.swal.info('Please select vessel');
+      return;
+    }
   }
 
-
-
-
-
-
-  beforeMonthViewRender({
-    body,
-  }: {
-    body: CalendarMonthViewDay<EventGroupMeta>[];
-  }): void {
-    // month view has a different UX from the week and day view so we only really need to group by the type
-    body.forEach((cell) => {
-      const groups: { [key: string]: CalendarEvent<EventGroupMeta>[] } = {};
-      cell.events.forEach((event: CalendarEvent<EventGroupMeta>) => {
-        if (event.meta) {
-          groups[event.meta.type] = groups[event.meta.type] || [];
-          groups[event.meta.type].push(event);
-        }
-      });
-      cell['eventGroups'] = Object.entries(groups);
-    });
-  }
+  // beforeMonthViewRender({
+  //   body,
+  // }: {
+  //   body: CalendarMonthViewDay<EventGroupMeta>[];
+  // }): void {
+  //   // month view has a different UX from the week and day view so we only really need to group by the type
+  //   body.forEach((cell) => {
+  //     const groups: { [key: string]: CalendarEvent<EventGroupMeta>[] } = {};
+  //     cell.events.forEach((event: CalendarEvent<EventGroupMeta>) => {
+  //       if (event.meta) {
+  //         groups[event.meta.type] = groups[event.meta.type] || [];
+  //         groups[event.meta.type].push(event);
+  //       }
+  //     });
+  //     cell['eventGroups'] = Object.entries(groups);
+  //   });
+  // }
   
 
 
@@ -2653,7 +2623,6 @@ this.SearchPagination = 'Yes';
           return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         else if (new Date(dateAfter) < new Date()){
           this.OverDueCount = dateBefore;
-          console.log(this.OverDueCount)
           return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         
         }
@@ -3275,7 +3244,6 @@ this.SearchPagination = 'Yes';
   }
 
   filteredVessels(id) {
-    alert("filteredVessels"+id)
     this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
@@ -3302,7 +3270,9 @@ this.SearchPagination = 'Yes';
     // this.FleetId = id;;
     this.page = 1; this.currentPage = 0;
     if (this.activeTab == 'tab1') {
+
       this.loadDirectComponentJobLink(0);
+      
     }
     else if (this.activeTab == 'tab2') {
       this.loadComponentJobLink(0);
@@ -3563,8 +3533,10 @@ this.SearchPagination = 'Yes';
   //#endregions
 
 
-
-
-
+  CompareDates(DateStart,Datdte)
+  {
+if(DateStart.getTime()==Datdte.getTime())
+      return true;
+  }
   
 }
