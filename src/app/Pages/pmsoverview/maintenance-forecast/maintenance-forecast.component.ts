@@ -55,7 +55,7 @@ export class MaintenanceForecastComponent implements OnInit {
   refresh = new Subject<void>();
   activeDayIsOpen: boolean;
   @ViewChild('attachments') fileInput: ElementRef;
-  VesselId: any = 0; searchForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; jobCancellationForm: FormGroup;
+  VesselId: any = 0; searchForm: FormGroup; CalendarDirectForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20;pageDirectCalenSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; currentCalenPage = 0; jobCancellationForm: FormGroup;
   flagMtoPlan; flagDirect; dataJobSource: any[];
   MaintenanceDirectSearchForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
@@ -179,6 +179,7 @@ export class MaintenanceForecastComponent implements OnInit {
   jsaData: any;
   jsaJobData: any;
   WorkOrderNo: any;
+  directPageCalenTotal:number=0;
   dateRange: number;
   MtoPlanVessels: any;
   selectionattachment: any[];
@@ -195,6 +196,7 @@ export class MaintenanceForecastComponent implements OnInit {
   targetLoc: string;
   rights: RightsModel;
   SearchPagination: string;
+  CalendarPagination: string;
   isDirectSearch: boolean;
   myFleet: any;
   fullVesselList: any;
@@ -214,6 +216,7 @@ export class MaintenanceForecastComponent implements OnInit {
   pageNumber: number = 0;pageNumberMtoP: number = 0; pageNumberWO: number = 0;pageNumberPostpone: number = 0;
   rowsMtoPlan: number = 20;
   rowsDirect: number = 20;
+  rowsDirectCal: number = 20;
   rowsPostpone: number = 20;
   rows: number = 20;
   rowsWorkOrder: number = 20;
@@ -224,6 +227,7 @@ export class MaintenanceForecastComponent implements OnInit {
   groupedSimilarEvents: CalendarEvent[] = [];
   lenthGreen: string;
   countNext: any;
+  CalType: any;
 
 
   constructor(private router: Router, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
@@ -291,7 +295,17 @@ export class MaintenanceForecastComponent implements OnInit {
       excel: [''],
       selectDueDate: [''],
     });
-
+    this.CalendarDirectForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      vesselId: ['0'],
+      fleetId: [''],
+      selectedDate: [''],
+      type: [''],
+    });
+    
     this.MaintenanceDirectSearchForm = this.fb.group({
       vesselDirect: [''],
       componentIds: [''],
@@ -519,6 +533,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
       $('.nav-tabs a[href="#tab1"]').tab('show');
+      $('#tablink1').addClass('active');  
        this.activeTab = 'tab1';
        this.loadDirectComponentJobLink(0);
     }
@@ -536,6 +551,7 @@ export class MaintenanceForecastComponent implements OnInit {
     {      
       //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show'); 
+      $('#tablink1').addClass('active'); 
       this.activeTab = 'tab1';
       this.loadUserFleetData();
       
@@ -553,7 +569,7 @@ export class MaintenanceForecastComponent implements OnInit {
   get swofm() { return this.WorkOrderSearchForm.controls };
   get spofm() { return this.PostponeJobSearchForm.controls };
   get atfm() { return this.attachmentfrm.controls };
-
+  get cdfm() { return this.CalendarDirectForm.controls };
 
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
@@ -700,9 +716,7 @@ else{
     this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
     this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
       .subscribe((response) => {
-
-this.SearchPagination = 'Yes';
-
+        this.SearchPagination = 'Yes';
         this.dataDirectJobSource = response.data;
         this.directPageTotal = response.total;
       })
@@ -1688,7 +1702,8 @@ this.SearchPagination = 'Yes';
   }
   //  maintenance.isCritical
   loadDirectComponentJobLink(status: number) {
-   
+    this.ngxUiLoaderService.start();
+    (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -1717,10 +1732,12 @@ this.SearchPagination = 'Yes';
 
         if (response.status == true) {
           this.flagDirect = status;
-          this.SearchPagination = 'No';
+          this.SearchPagination = 'Yes';
+          this.CalendarPagination= 'No';
           this.dataDirectJobSource = response.data;
           this.directPageTotal = response.total;
           
+          this.ngxUiLoaderService.stop();
         }
       },
         (error) => {
@@ -1728,7 +1745,37 @@ this.SearchPagination = 'Yes';
         })
   }
 
+  FilterDirectByCalendar(date,type){
+    this.CalType = type;
+    if (localStorage.getItem('searchVessel')) {
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
 
+      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    this.cdfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+    this.cdfm.type.setValue(type);
+    this.cdfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.cdfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.isDirectSearch = false;
+    this.cdfm.pageNumber.setValue(this.currentCalenPage);
+    this.cdfm.pageSize.setValue(this.rowsDirectCal);
+    this.shipmasterService.GetmaintenanceDirectByCalender(this.CalendarDirectForm.value)
+      .subscribe((response) => {
+        if (response.status == true) {
+          this.SearchPagination = 'No';
+          this.CalendarPagination = 'Yes';
+          this.dataDirectJobSource = response.data;
+          this.directPageCalenTotal = response.total;
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
   LoadDueCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
 
  
@@ -3370,6 +3417,16 @@ else{
       this.rowsDirect = event.rows;
       this.pageNumber = event.page;
       this.loadDirectComponentJobLink(this.flagDirect);
+    }
+  }
+  onPageChangeDirectCalendar(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rowsDirectCal = event.rows;
+      this.currentCalenPage = event.page;
+      this.FilterDirectByCalendar(this.cdfm.selectedDate.value,this.CalType);
     }
   }
   onPageChangeDirectSearch(event: any) {

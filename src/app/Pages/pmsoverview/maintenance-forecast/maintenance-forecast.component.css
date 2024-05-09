@@ -85,7 +85,7 @@ font-weight: 600;
     z-index: 1051 !important;
   }
   ::ng-deep .cal-month-view .cal-cell-top {
-    min-height: 60px !important;
+    min-height: 40px !important;
   }
   
   ::ng-deep .cal-month-view .cal-day-cell {

@@ -538,6 +538,12 @@ GetmaintenanceDirectComplete(formData): Observable<any> {
 
   return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectComplete?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
 }
+
+GetmaintenanceDirectByCalender(formData): Observable<any> {  
+  var vesselId=environment.location=='Vessel'?null:formData.vesselId;
+
+  return this.httpClient.get<any[]>(`${this.linkurl}GetmaintenanceDirectByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}`, httpOptions);
+}
 GetmaintenanceDirectCalender(formData): Observable<any> { 
 
   var vesselId=environment.location=='Vessel'?environment.vesselId:(formData.vesselId==null||formData.vesselId==undefined?0:formData.vesselId);
