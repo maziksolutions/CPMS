@@ -231,10 +231,6 @@
                     <div class="row">
                       <div class="col-lg-4">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab1c" data-bs-target="#list-job" type="button"
-                            role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="LoadDueCountsCalender()" data-bs-target="#calendar-job" type="button"
-                            role="tab" aria-selected="false">Calendar View</button> -->
                         </div>
                       </div>
                     </div>
@@ -291,10 +287,6 @@
                             data-bs-placement="top" pTooltip="Close" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-ban"></i></button>
 
-                            <!-- <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" (click)="loadDirectComponentJobLink(0)"
-              aria-expanded="false" >
-              <div class="fas fa-sync" data-fa-transform="shrink-6"></div>
-            </a> -->
                           </div>
                         </div>
                       </div>
@@ -394,74 +386,11 @@
                     </div>
                   </div>
                   
-
-                      <!-- <p-table #tableCal [value]="dataDirectJobSourceCalender"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="responsibilityId" [resizableColumns]="true" [rows]="20"
-                responsiveLayout="stack"
-                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                 [(selection)]="selectionDir" 
-                >
-                <ng-template pTemplate="header">
-                  <tr>
-                    <th style="width:50px !important;">
-                      <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
-                  </th>
-        
-                    <th pSortableColumn="vesselName" pResizableColumn >
-                      <div class="p-d-flex p-jc-between p-ai-center">
-                        Vessel
-                        <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="vesselName"></p-sortIcon>
-                      </div>      
-                    </th>
-                    <th pSortableColumn="jobName" pResizableColumn >
-                      <div class="p-d-flex p-jc-between p-ai-center">
-                        Maintenance
-                        <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="jobName"></p-sortIcon>
-                      </div>      
-                    </th>
-                    <th pSortableColumn="componentName" pResizableColumn >
-                      <div class="p-d-flex p-jc-between p-ai-center">
-                        Component
-                        <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="componentName"></p-sortIcon>
-                      </div>      
-                    </th>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-data>
-                  <tr>
-                    <td>
-                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                  </td>
-                  <td>
-                    {{data.vesselName}}
-                  </td>
-                  <td>
-                    <i class="fas fa-calendar-check normal  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Planned'"></i>
-                    <i class="fa fa-calendar-times due  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Postpone'"></i>
-                    <span [ngClass]="{'red':data.jobCritical==true}">{{data.jobName}}</span>
-        
-                  </td>
-                  <td>
-                    <span [ngClass]="{'red':data.compCritical==true}">
-                      {{data.shipComponentName}}
-                      - {{data.shipComponentCode}}
-                    </span>
-                  </td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="7" style="text-align: center;">No Data found.</td>
-                  </tr>
-                </ng-template>
-              </p-table> -->
                 </div>
           </div>
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">
                                
-                        <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selectionDir" 
@@ -618,231 +547,15 @@
 
 
                       
-                      <!-- <div class="tab-pane code-tab-pane maint-forcast-cal" role="tabpanel" id="calendar-job">
-                        <br>
-                        <div class="row">
-                          <div class="col-md-8">
-                        <div class="row">
-                          <div class="col-md-4">
-                            <div class="btn-group">
-                              <div
-                                class="btn btn-primary"
-                                mwlCalendarPreviousView
-                                [view]="view"
-                [(viewDate)]="viewDate"
-                (click)="setViewPrevious(CalendarView.Month)"
-                              >
-                                Previous
-                              </div>
-                               <div
-                                class="btn btn-outline-secondary"
-                                mwlCalendarToday
-                                [(viewDate)]="viewDate"
-                                (click)="setView(CalendarView.Month)"
-                              >
-                                Today
-                              </div> 
-                               <div
-                                class="btn btn-primary"
-                                mwlCalendarNextView
-                                [view]="view"
-                                [(viewDate)]="viewDate"
-                                (click)="setView(CalendarView.Month)"
-                              >
-                                Next
-                              </div> 
-                            </div>
-                          </div>
-                          <div class="col-md-4 text-center">
-                             <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3> 
-                          </div>
-                          <div class="col-md-4 text-end">
-                            <div class="btn-group">
-                              <div hidden
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Month)"
-                                [class.active]="view === CalendarView.Month"
-                              >
-                                Month
-                              </div>
-                              
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div class="row">
-                          <div class="col-md-12">
-
-                            <ng-template #customCellTemplate let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
-                              <div class="cal-cell-top" >
-                           <span  *ngFor="let item of events">                                
-                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef" *ngIf="CompareDates(item.start,day.date) && 
-                            item.title=='Due Job'">
-                              {{item.badgeTotal}}
-                              </span>
-                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss" *ngIf="CompareDates(item.start,day.date) && 
-                              item.title=='Overdue' && item.badgeTotal>0">
-                                {{item.badgeTotal}}
-                                </span>
-                              </span>
-                           
-                                <span class="cal-day-number"
-                                  >{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span
-                                >
-                              </div>
-                              
-                            </ng-template>
-                            
-                            <ng-template
-                            #customEventTemplate
-                            let-weekEvent="weekEvent"
-                            let-tooltipPlacement="tooltipPlacement"
-                            let-eventClicked="eventClicked"
-                            let-tooltipTemplate="tooltipTemplate"
-                            let-tooltipAppendToBody="tooltipAppendToBody"
-                            let-tooltipDisabled="tooltipDisabled"
-                            let-tooltipDelay="tooltipDelay"
-                            let-column="column"
-                          >
-                            <ng-template #groupedEventsTemplate>
-                              <div style="min-width: 150px">
-                                <div *ngFor="let event of weekEvent.event.meta.groupedEvents">
-                                  <mwl-calendar-event-actions [event]="event">
-                                  </mwl-calendar-event-actions>
-                                  &nbsp;
-                                  <mwl-calendar-event-title [event]="event" view="week">
-                                  </mwl-calendar-event-title>
-                                </div>
-                              </div>
-                            </ng-template>
-                          
-                            <div
-                            [ngbPopover]="groupedEventsTemplate"
-                            [disablePopover]="!weekEvent.event.meta.groupedEvents"
-                            class="cal-event"
-                           
-                            [mwlCalendarTooltip]="
-                                  !tooltipDisabled && !weekEvent.event.meta.groupedEvents
-                                    ? (weekEvent.event.title
-                                      | calendarEventTitle: 'weekTooltip':weekEvent.event)
-                                    : ''
-                                "
-                            [tooltipPlacement]="tooltipPlacement"
-                            [tooltipEvent]="weekEvent.event"
-                            [tooltipTemplate]="tooltipTemplate"
-                            [tooltipAppendToBody]="tooltipAppendToBody"
-                            [tooltipDelay]="tooltipDelay"
-                            (mwlClick)="eventClicked.emit()"
-                          >
-                              <ng-container *ngIf="!weekEvent.event.meta.groupedEvents">
-                                <mwl-calendar-event-actions [event]="weekEvent.event">
-                                </mwl-calendar-event-actions>
-                                &nbsp;;
-                              </ng-container>
-                              <mwl-calendar-event-title [event]="weekEvent.event" view="week">
-                              </mwl-calendar-event-title>
-                            </div>
-                          </ng-template>
-                            
-
-
-                        <div [ngSwitch]="view">
-                           <mwl-calendar-month-view
-                            *ngSwitchCase="CalendarView.Month"
-                            [viewDate]="viewDate"
-                            [refresh]="refresh"
-                            [events]="events"
-                            
-                            [cellTemplate]="customCellTemplate"
-                            
-                            >                            
-                          </mwl-calendar-month-view> 
-
-
-                          
-                        </div>
-                      </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4">
-                      <br><br>
-
-                        <p-table #tableCal [value]="dataDirectJobSourceCalender"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="responsibilityId" [resizableColumns]="true" [rows]="20"
-                  responsiveLayout="stack"
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                   [(selection)]="selectionDir" 
-                  >
-                  <ng-template pTemplate="header">
-                    <tr>
-                      <th style="width:50px !important;">
-                        <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
-                    </th>
-          
-                      <th pSortableColumn="vesselName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          Vessel
-                          <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="vesselName"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="jobName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          Maintenance
-                          <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="jobName"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="componentName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                          Component
-                          <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="componentName"></p-sortIcon>
-                        </div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <td>
-                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                    </td>
-                    <td>
-                      {{data.vesselName}}
-                    </td>
-                    <td>
-                      <i class="fas fa-calendar-check normal  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Planned'"></i>
-                      <i class="fa fa-calendar-times due  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Postpone'"></i>
-                      <span [ngClass]="{'red':data.jobCritical==true}">{{data.jobName}}</span>
-          
-                    </td>
-                    <td>
-                      <span [ngClass]="{'red':data.compCritical==true}">
-                        {{data.shipComponentName}}
-                        - {{data.shipComponentCode}}
-                      </span>
-                    </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-        
-                    </div>
-                  </div>
-                      </div> -->
+                    
+                  
                     </div>
                   </div>
                   <div class="tab-pane fade" id="tab2" role="tabpanel">
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab2c" data-bs-target="#list-job2" type="button"
-                            role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" data-bs-target="#calendar-job2"  type="button"
-                            role="tab" aria-selected="false">Calendar View</button> -->
+                         
                         </div>
                       </div>
                      
@@ -852,7 +565,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         
                       
-                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -1003,162 +716,14 @@
                     </div>
                       </div>
         
-                      <!-- <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-job2">
-                        <br>
-                        <div class="row">
-                          <div class="col-md-8">
-                        <div class="row">
-                          <div class="col-md-4">
-                            <div class="btn-group">
-                              <div
-                                class="btn btn-primary"
-                                mwlCalendarPreviousView
-                                [view]="viewMToP"
-                [(viewDate)]="viewDate"
-                              >
-                                Previous
-                              </div>
-                               <div
-                                class="btn btn-outline-secondary"
-                                mwlCalendarToday
-                                [(viewDate)]="viewDate"
-                              >
-                                Today
-                              </div> 
-                               <div
-                                class="btn btn-primary"
-                                mwlCalendarNextView
-                                [view]="view"
-                                [(viewDate)]="viewDate"
-                              >
-                                Next
-                              </div> 
-                            </div>
-                          </div>
-                          <div class="col-md-4 text-center">
-                             <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3> 
-                          </div>
-                          <div class="col-md-4 text-end">
-                            <div class="btn-group">
-                              <div hidden
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Month)"
-                                [class.active]="view === CalendarView.Month"
-                              >
-                                Month
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="row">
-                          <div class="col-md-12">
-                        <div [ngSwitch]="view">
-                           <mwl-calendar-month-view
-                            *ngSwitchCase="CalendarView.Month"
-                            [viewDate]="viewDate"
-                            [refresh]="refresh"
-                            [events]="events"
-                            (dayClicked)="LoadMtoPCounts($event.day)"
-                            (eventClicked)="handleEventMtoP('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-month-view> 
-                          <mwl-calendar-week-view
-                            *ngSwitchCase="CalendarView.Week"
-                            [viewDate]="viewDate"
-                            [events]="events"
-                            [refresh]="refresh"
-                            (eventClicked)="handleEventMtoP('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-week-view>
-                           <mwl-calendar-day-view
-                            *ngSwitchCase="CalendarView.Day"
-                            [viewDate]="viewDate"
-                            [events]="events"
-                            [refresh]="refresh"
-                            (eventClicked)="handleEventMtoP('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-day-view> 
-                        
-                        </div>
-                      </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4">
-                      <br><br>
-                        <p-table #tableCal2 [value]="dataMtoPCalender"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="currentCounterUpdateDate" [resizableColumns]="true" [rows]="20"
-                        responsiveLayout="stack"
-                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                         [(selection)]="selection" 
-                        >
-                        <ng-template pTemplate="header">
-                          <tr>
-                            <th style="width:50px !important;">
-                              <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
-                          </th>
-                
-                            <th pSortableColumn="vesselName" pResizableColumn >
-                              <div class="p-d-flex p-jc-between p-ai-center">
-                                Vessel
-                                <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="vesselName"></p-sortIcon>
-                              </div>      
-                            </th>
-                            <th pSortableColumn="jobName" pResizableColumn >
-                              <div class="p-d-flex p-jc-between p-ai-center">
-                                Maintenance
-                                <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="jobName"></p-sortIcon>
-                              </div>      
-                            </th>
-                            <th pSortableColumn="componentName" pResizableColumn >
-                              <div class="p-d-flex p-jc-between p-ai-center">
-                                Component
-                                <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="componentName"></p-sortIcon>
-                              </div>      
-                            </th>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-data>
-                          <tr>
-                            <td>
-                              <p-tableCheckbox [value]="data" *ngIf="data.jobStatus!='Planned'"></p-tableCheckbox>
-                          </td>
-                          <td>
-                            {{data.vesselName}}
-                          </td>
-                          <td>
-                            <i class="fas fa-calendar-check normal  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Planned'"></i>
-                            <i class="fa fa-calendar-times due  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Postpone'"></i>
-                            <span [ngClass]="{'red':data.jobCritical==true}">{{data.jobName}}</span>
-                          </td>
-                          <td>
-                            <span [ngClass]="{'red':data.compCritical==true}">
-                              {{data.shipComponentName}}
-                              - {{data.shipComponentCode}}
-                            </span>
-                          </td>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                          <tr>
-                            <td colspan="7" style="text-align: center;">No Data found.</td>
-                          </tr>
-                        </ng-template>
-                      </p-table>
-                    </div>
-                  </div>
-                      </div> -->
+                      
                     </div>
                   </div>
                   <div class="tab-pane fade" id="tab3" role="tabpanel">
                     <div class="row">
                       <div class="col-xl-6 col-lg-12">
                         <div class="nav nav-pills nav-pills-pms flex-grow-1 float-start me-1" role="tablist">
-                          <!-- <button class="btn btn-sm active" data-bs-toggle="pill" id="tab3c" data-bs-target="#list-work3" type="button"
-                            role="tab" aria-selected="true">List View</button>
-                          <button class="btn btn-sm" data-bs-toggle="pill" (click)="loadWorkOrderCalender()" data-bs-target="#calendar-work3" type="button"
-                            role="tab" aria-selected="false">Calendar View</button> -->
+                         
                         </div>
                       </div>
                     </div>
@@ -1168,7 +733,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">               
                         
 
-                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
@@ -1281,147 +846,7 @@
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
               </div>
                       </div>
-                      <!-- <div class="tab-pane code-tab-pane" role="tabpanel" id="calendar-work3">
-                        <br>
-                        <div class="row">
-                          <div class="col-md-8">
-                        <div class="row">
-                          <div class="col-md-4">
-                            <div class="btn-group">
-                              <div
-                                class="btn btn-primary"
-                                mwlCalendarPreviousView
-                                [view]="viewMToP"
-                [(viewDate)]="viewDate"
-                              >
-                                Previous
-                              </div>
-                               <div
-                                class="btn btn-outline-secondary"
-                                mwlCalendarToday
-                                [(viewDate)]="viewDate"
-                              >
-                                Today
-                              </div> 
-                               <div
-                                class="btn btn-primary"
-                                mwlCalendarNextView
-                                [view]="view"
-                                [(viewDate)]="viewDate"
-                              >
-                                Next
-                              </div> 
-                            </div>
-                          </div>
-                          <div class="col-md-4 text-center">
-                             <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3> 
-                          </div>
-                          <div class="col-md-4 text-end">
-                            <div class="btn-group">
-                              <div hidden
-                                class="btn btn-primary"
-                                (click)="setView(CalendarView.Month)"
-                                [class.active]="view === CalendarView.Month"
-                              >
-                                Month
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="row">
-                          <div class="col-md-12">
-                        <div [ngSwitch]="view">
-                           <mwl-calendar-month-view
-                            *ngSwitchCase="CalendarView.Month"
-                            [viewDate]="viewDate"
-                            [refresh]="refresh"
-                            [events]="events"
-                            (dayClicked)="LoadWorkOrderCounts($event.day)"
-                            (eventClicked)="handleEventWO('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-month-view> 
-                          <mwl-calendar-week-view
-                            *ngSwitchCase="CalendarView.Week"
-                            [viewDate]="viewDate"
-                            [events]="events"
-                            [refresh]="refresh"
-                            (eventClicked)="handleEventWO('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-week-view>
-                           <mwl-calendar-day-view
-                            *ngSwitchCase="CalendarView.Day"
-                            [viewDate]="viewDate"
-                            [events]="events"
-                            [refresh]="refresh"
-                            (eventClicked)="handleEventWO('Clicked', $event.event)"
-                          >
-                          </mwl-calendar-day-view> 
-                        
-                        </div>
-                      </div>
-                      </div>
-                    </div>
-                    <div class="col-md-4">
-                      <br><br>
-                        <p-table #tableCal3 [value]="dataWOrderCalender"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobForecastId" [resizableColumns]="true" [rows]="20"
-                        responsiveLayout="stack"
-                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                        
-                        >
-                        <ng-template pTemplate="header">
-                          <tr>
-                            <th pSortableColumn="vesselName" pResizableColumn >
-                              <div class="p-d-flex p-jc-between p-ai-center">
-                                  Vessel
-                                <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="vesselName"></p-sortIcon>
-                              </div>      
-                            </th>
-                
-                            <th pSortableColumn="jobName" pResizableColumn >
-                              <div class="p-d-flex p-jc-between p-ai-center">
-                                  Maintenance 
-                                <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="jobName"></p-sortIcon>
-                              </div>      
-                            </th>
-                            <th pSortableColumn="componentName" pResizableColumn >
-                              <div class="p-d-flex p-jc-between p-ai-center">
-                                Component
-                                <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="componentName"></p-sortIcon>
-                              </div>      
-                            </th>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-data>
-                          <tr>
-                            <td>
-                              {{data.vesselName}}
-                          </td>
-                          <td>
-                            <i class="fas fa-calendar-check normal  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Planned'"></i>
-                                <i class="fa fa-calendar-times due  m-r-5 font-medium-1" *ngIf="data.jobStatus=='Postpone'"></i>
-                                <span [ngClass]="{'red':data.jobCritical==true}">{{data.jobName}}</span>  
-                          </td>
-                          <td>
-                            <span [ngClass]="{'red':data.compCritical==true}">
-                              {{data.shipComponentName}}
-                              - {{data.shipComponentCode}}
-                            </span>
-                
-                          </td>
-                          </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                          <tr>
-                            <td colspan="7" style="text-align: center;">No Data found.</td>
-                          </tr>
-                        </ng-template>
-                      </p-table>
-                    </div>
-                  </div>
-                      </div> -->
+                      
                     </div>
                   </div>
 
@@ -1438,7 +863,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
                         
 
-                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="20"
+                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionPostpone" 
@@ -1593,7 +1018,7 @@
 
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title text-primary">Maintenance Detail: {{MaintenanceForecast?.jobDescription | titlecase}}
+          <h5 class="modal-title font-medium-1">Maintenance Detail: <span class="text-primary"> <b>{{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
           </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
@@ -1618,7 +1043,7 @@
               <div class="row mt-0">
                 <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
                   aria-expanded="true" aria-controls="dispatch">
-                  <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3"  data-fa-transform="shrink-2"></span>Detail</h5>
+                  <h5 class=" proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"  data-fa-transform="shrink-2"></span>Detail</h5>
                 </div>
               </div>
             </div>
@@ -1775,7 +1200,7 @@
               <div class="row mt-0">
                 <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch2"
                   aria-expanded="false" aria-controls="dispatch2">
-                  <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3"
+                  <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
                       data-fa-transform="shrink-2"></span>Maintenance Procedure</h5>
                 </div>
               </div>
@@ -1816,7 +1241,7 @@
               <div class="row mt-0">
                 <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch3"
                   aria-expanded="false" aria-controls="dispatch3">
-                  <h5 class="card-title proper-case"><span class="fas fa-caret-right accordion-icon me-3"
+                  <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
                       data-fa-transform="shrink-2"></span>Maintenance Reference</h5>
                 </div>
               </div>
