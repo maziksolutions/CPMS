@@ -125,8 +125,9 @@ font-weight: 600;
   .abcdef{
     background-color:#d5bd13 !important;
   }
-
- 
+  .cal-month-view .cal-day-badgess {
+    background-color:#fa9536!important;
+  } 
   .redss{
     background-color:#d51f1f!important;
   }

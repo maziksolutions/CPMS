@@ -282,6 +282,7 @@ export class PmsOverviewComponent implements OnInit {
       });
   }
 
+
   loadTemplateTree(type) {
     this.ngxUiLoaderService.start();
     if (type == 'NoCode') {
@@ -1338,5 +1339,57 @@ onComponentTypeDeSelectAll(event: any) {
 
   //#endregion
 
+
+
+  GenerateExceldata(exceltype:any)
+  {
+    
+    if(this.VesselId==null ||this.VesselId==0)
+      {
+        this.swal.error("Select Vessel")
+      }
+      else
+      {
+   
+        this.shipmasterService.Getexceldata(this.VesselId,exceltype)
+            .subscribe(response => {
+           
+              if (response.data.length == 0)
+                this.swal.info('No data to Export');
+              else
+                this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)),exceltype,this.VesselId);
+            });
+  
+      }
+  
+  }
+  
+  
+  
+  exportAsXLSXData(data: any[],exceltype,seletedvesselidexcel): void {
+   var vesselSelected= this.vessels.filter(x=>x.vesselId==seletedvesselidexcel)[0].vesselName;
+    data = data.map(item => ({
+      Equipment: item.shipComponentName, Spare: item.inventoryName, Unit:"pcs", Priority:item.priorityName, MinReorderlevel:item.minimumLevel,  ROB: item.rob, remarks:item.remarks
+    }));
+   
+    this.exportExcelService.exportAsExcelFile(data, 
+  
+  
+      exceltype == "CriticalSpare"
+      ? 'Critical Spare Report '
+      : 'OwnerEssential Report',
+  
+  
+      exceltype == "CriticalSpare"
+      ? 'ASM - Critical Spare list'
+      : 'Owner Essential Report '  
+       +vesselSelected);
+  }
+
+
+
+
+
+  
 
 }

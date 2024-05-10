@@ -20,7 +20,7 @@ export class UsersComponent implements OnInit {
   dataSource:any[];userForm: FormGroup;
   selection:any[];status: number = 0;uploadPhoto: string = "Choose Image";
   photoName: string = '';rights:RightsModel;  userId: any;
-  Id: any;pageNumber: number = 0;PageTotal: any;
+  Id: any;pageNumber: number = 0;PageTotal: any;page: number = 1;
   rows: number = 20;
   constructor(private fb: FormBuilder,public dialog: DialogService,
     private exportExcelService: ExportExcelService,private route: ActivatedRoute,
@@ -30,36 +30,18 @@ export class UsersComponent implements OnInit {
     ngOnInit(): void {
       this.userId =this.route.snapshot.paramMap.get('id');
       this.route.params.subscribe(params => {this.Id = params['id']; });
-  
-  
-      this.userForm = this.fb.group({
-        userId: [0],
-        firstName: ['', [Validators.required]],
-        lastName: ['', [Validators.required]],
-        userName: ['', [Validators.required]],
-        password: [''],    //  Auto generated(Hashed Password), later usrer'll change
-        userCode: ['', [Validators.required]],   // //  User Input (3 letter code)
-        companyId: ['0', [Validators.required]],
-        site: ['0', [Validators.required]],
-        dOB: ['', [Validators.required]],
-        joiningDate: ['', [Validators.required]],
-        email: ['', [Validators.required, Validators.email]],
-        mobileNumber: ['', [Validators.required]],
-        photo: [''],
-        moduleAccess: ['', [Validators.required]],    // PMS, Crewlink, Purchase etc. (Comma separate data save)
-        lineManagerId: ['0'],
-        backUpPersonId: ['0'],
-        // token: ['0'],
-        // refreshToken: ['0'],
-        // refreshTokenExpiryTime: ['0'],
-        isActive: [''],
-        activeDate: ['']
-       });
+      this.searchForm = this.fb.group({
+        pageNumber: [''],
+        pageSize: [this.rows],
+        status: ['0'],
+        keyword: [''],
+        excel: ['']
+      });
        this.loadRights();
        this.loadData(0);
     }
     get fm() { return this.userForm.controls };
-
+    get sfm() { return this.searchForm.controls };
     loadRights(){
       this.userManagementService.checkAccessRight(moduleEnum.ADMINISTRATION,administrationNavEnum.users).subscribe((response)=>{
   if(response.status){
@@ -81,21 +63,27 @@ export class UsersComponent implements OnInit {
   
   
     loadData(status: number) {
+      this.selection=[];
+      
       if(this.Id>0)
       {
-      this.userManagementService.getLineManagers(status)
+        this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('False');
+      this.userManagementService.getLineManagerss(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
-  
-  
         });
         $('#txtSearch').val(localStorage.getItem('searchCompany'));      
-        this.applyFilter(localStorage.getItem('searchCompany') as string);
+        this.applyFilter();
       }
       else
       {
-        this.userManagementService.getLineManagers(status)
+        this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('False');
+        this.userManagementService.getLineManagerss(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
@@ -181,14 +169,13 @@ export class UsersComponent implements OnInit {
   
     }
 
-    applyFilter(filterValue: string) {
-      localStorage.setItem('searchCompany',filterValue)
-      filterValue = filterValue.trim();
-      filterValue = filterValue.toLowerCase();
+    applyFilter() {
+      this.page = 1; this.pageNumber = 0;
+      this.loadData(this.flag);
     }
     clearSearchInput(){
-      // this.searchInput.nativeElement.value ='';
-      // this.applyFilter(this.searchInput.nativeElement.value)
+      this.sfm.keyword.setValue('');
+      this.applyFilter();
    }
    generateExcel() {
     if (this.dataSource.length == 0)
@@ -297,7 +284,7 @@ export class UsersComponent implements OnInit {
     }
     else {
     this.rows =  event.rows;
-    this.PageTotal =  event.page;
+    this.pageNumber =  event.page;
     this.loadData(this.flag);
     }
 }

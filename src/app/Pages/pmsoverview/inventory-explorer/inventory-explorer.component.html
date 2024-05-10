@@ -16,6 +16,7 @@
                         <!-- <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
                           <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
                           </div> -->
+
                         <select class="form-control form-small form-select mb-d3 d-none" #ship formControlName="vesselId"
                           (change)="LoadHierarchy(type.value,ship.value)">
                           <option selected="" value="0" disabled>Select Ship</option>
@@ -32,6 +33,40 @@
                           <option value="Location">Location</option>
                           <option value="Store">Ship Store</option>
                         </select>
+
+                              <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                        <div class="dropdown font-sans-serif btn-reveal-trigger">
+
+                          <button pTooltip="Excel Download" tooltipPosition="bottom" class=" dropdown-toggle dropdown-caret-none btn-reveal" 
+                          type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true"style="color: green; border: 1px solid #ccc;"
+                          aria-expanded="false"><i class="fas fa-file-excel" aria-hidden="true"></i></button>
+
+
+                          <div class="dropdown-menu">
+                            <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare  (click)="GenerateExceldata(ship.value,'CriticalSpare')">
+                                <p style="margin-bottom: 5px !important;">
+                                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                                    <span >&nbsp;  Critical Spare Report</span>
+                                </p>
+                            </a>
+                            <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label=""  #CriticalSpare (click)="GenerateExceldata(ship.value,'OwnerEssential')">
+                                <p style="margin-bottom: 5px !important;">
+                                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                                    <span > &nbsp;  Owner Essential Report</span>
+                                </p>
+                            </a>
+                        </div>
+                        
+                        </div>
+
+
+
+
+
+
+
+
+
                       </div>
                     </form>
                   </div>

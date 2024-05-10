@@ -281,7 +281,9 @@ return this.httpClient.post<string> (`${this.linkurl}UnArchiveUser/`, jobType, h
 getLineManagers(status): Observable<any> {  
 return this.httpClient.get<any[]>(`${this.linkurl}UserLineManager/${status}`, httpOptions);
 }
-
+getLineManagerss(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}UserLineManagers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
 //#endregion
 
 
