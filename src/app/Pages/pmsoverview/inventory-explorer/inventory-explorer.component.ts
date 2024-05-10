@@ -18,7 +18,6 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 
-import { ExceltestService } from 'src/app/services/exceltest.service';
 declare var $, Swal: any;
 @Component({
   selector: 'app-inventory-explorer',
@@ -83,7 +82,7 @@ export class InventoryExplorerComponent {
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
   pageNumberSpare: number = 0;
   rowsSpare: number = 20; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
-  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,private ExceltestService:ExceltestService,
+  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private typemasterService: TypemasterService,private unitmasterService: UnitmasterService,
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
