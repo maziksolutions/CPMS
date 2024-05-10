@@ -30,7 +30,7 @@
                 aria-expanded="false"><i class="fas fa-check-square"></i></a>
 
                 <a class="btn btn-primary m-r-5" href="javascript:void(0)"
-                pTooltip="Calendar View" tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalender()" data-bs-toggle="collapse" data-bs-target="#calenderDirect" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
+                pTooltip="Calendar View" tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalenderDirect()" data-bs-toggle="collapse" data-bs-target="#calenderDirect" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
                 <!-- <div pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn"><i class="fa fa-info" aria-hidden="true"></i></div> -->
                 <div class="dropdown font-sans-serif btn-reveal-trigger">
                   <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
@@ -111,7 +111,11 @@
             aria-expanded="false"><i class="fas fa-tasks"></i></a>
             <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostpone()" *ngIf="rights?.postponeRequest" 
             pTooltip="Postpone Maintenance" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
-            aria-expanded="false"><i class="fa fa-calendar-times"></i></a>                 
+            aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
+            <a class="btn btn-primary m-r-5" href="javascript:void(0)"
+                pTooltip="Calendar View" tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalenderMtoP()" data-bs-toggle="collapse" data-bs-target="#calenderMtoP" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
+
+
             <div class="dropdown font-sans-serif btn-reveal-trigger">
               <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
               <div class="dropdown-menu">
@@ -179,6 +183,8 @@
             <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelWorkOrder()"
                        aria-label=""><i
                           class="fas fa-file-excel"></i></a>
+                          <a class="btn btn-primary m-r-5" href="javascript:void(0)"
+                pTooltip="Calendar View" tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalenderWO()" data-bs-toggle="collapse" data-bs-target="#calenderWO" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
           </div>
         </div>
         </form>
@@ -201,6 +207,8 @@
                         class="fas fa-file-excel"></i></a>
             <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneApprove()"
             type="button" ><i class="fas fa-check-square"></i></a>
+            <a class="btn btn-primary m-r-5" href="javascript:void(0)"
+                pTooltip="Calendar View" tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalenderPostpone()" data-bs-toggle="collapse" data-bs-target="#calenderPostpone" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
           </div>
         </div>
           </form>
@@ -292,7 +300,7 @@
                         <div class="col-md-12">
 
                           <ng-template #customCellTemplate let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
-                            <div class="cal-cell-top" >
+                            <div class="cal-cell-top">
                          <span  *ngFor="let item of events">                                
                           <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterDirectByCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
                           item.title=='Due Job' && item.badgeTotal>0" >
@@ -303,7 +311,6 @@
                               {{item.badgeTotal}}
                               </span>
                             </span>
-                         
                               <span class="cal-day-number"
                                 >{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span
                               >
@@ -370,9 +377,7 @@
                           [viewDate]="viewDate"
                           [refresh]="refresh"
                           [events]="events"
-                          
                           [cellTemplate]="customCellTemplate"
-                          
                           >                            
                         </mwl-calendar-month-view> 
 
@@ -553,6 +558,159 @@
                     </div>
                     <!-- <hr class="mb-3"> -->
                     <div class="tab-content">
+                      <div class="accordion-collapse collapse mb-3" id="calenderMtoP" >
+                        <div class="row">
+                          <div class="col-md-11 mx-auto">
+                        <div class="row">
+                          <div class="col-md-4">
+                            <div class="btn-group">
+                              <div
+                                class="btn btn-primary"
+                                mwlCalendarPreviousView
+                                [view]="view"
+                [(viewDate)]="viewDate"
+                (click)="setViewPreviousMtoP(CalendarView.Month)"
+                              >
+                                Previous
+                              </div>
+                               <div
+                                class="btn btn-outline-secondary"
+                                mwlCalendarToday
+                                [(viewDate)]="viewDate"
+                                (click)="setViewMtoP(CalendarView.Month)"
+                              >
+                                Today
+                              </div> 
+                               <div
+                                class="btn btn-primary"
+                                mwlCalendarNextView
+                                [view]="view"
+                                [(viewDate)]="viewDate"
+                                (click)="setViewMtoP(CalendarView.Month)"
+                              >
+                                Next
+                              </div> 
+                            </div>
+                          </div>
+                          <div class="col-md-4 text-center">
+                             <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3> 
+                          </div>
+                          <div class="col-md-4 text-end">
+                            <div class="btn-group">
+                              <div hidden
+                                class="btn btn-primary"
+                                (click)="setView(CalendarView.Month)"
+                                [class.active]="view === CalendarView.Month"
+                              >
+                                Month
+                              </div>
+  
+                              <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip"  (click)="loadComponentJobLink(0)"
+                              data-bs-placement="top" pTooltip="Close" tooltipPosition="bottom" aria-label=""><i
+                                  class="fas fa-ban"></i></button>
+  
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="row">
+                          <div class="col-md-12">
+  
+                            <ng-template #customCellTemplateMtoP let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
+                              <div class="cal-cell-top">
+                           <span  *ngFor="let item of events">                               
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterMtoPByCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            item.title=='Due Job' && item.badgeTotal>0" >
+                              {{item.badgeTotal}}
+                              </span>
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="FilterMtoPByCalendar(day.date,item.title)">
+                                {{item.badgeTotal}}
+                                </span>
+                              </span>
+                                <span class="cal-day-number"
+                                  >{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span
+                                >
+                              </div>
+                              
+                            </ng-template>
+                            
+                            <ng-template
+                            #customEventTemplate
+                            let-weekEvent="weekEvent"
+                            let-tooltipPlacement="tooltipPlacement"
+                            let-eventClicked="eventClicked"
+                            let-tooltipTemplate="tooltipTemplate"
+                            let-tooltipAppendToBody="tooltipAppendToBody"
+                            let-tooltipDisabled="tooltipDisabled"
+                            let-tooltipDelay="tooltipDelay"
+                            let-column="column"
+                          >
+                            <ng-template #groupedEventsTemplate>
+                              <div style="min-width: 150px">
+                                <div *ngFor="let event of weekEvent.event.meta.groupedEvents">
+                                  <mwl-calendar-event-actions [event]="event">
+                                  </mwl-calendar-event-actions>
+                                  &nbsp;
+                                  <mwl-calendar-event-title [event]="event" view="week">
+                                  </mwl-calendar-event-title>
+                                </div>
+                              </div>
+                            </ng-template>
+                          
+                            <div
+                            [ngbPopover]="groupedEventsTemplate"
+                            [disablePopover]="!weekEvent.event.meta.groupedEvents"
+                            class="cal-event"
+                           
+                            [mwlCalendarTooltip]="
+                                  !tooltipDisabled && !weekEvent.event.meta.groupedEvents
+                                    ? (weekEvent.event.title
+                                      | calendarEventTitle: 'weekTooltip':weekEvent.event)
+                                    : ''
+                                "
+                            [tooltipPlacement]="tooltipPlacement"
+                            [tooltipEvent]="weekEvent.event"
+                            [tooltipTemplate]="tooltipTemplate"
+                            [tooltipAppendToBody]="tooltipAppendToBody"
+                            [tooltipDelay]="tooltipDelay"
+                            (mwlClick)="eventClicked.emit()"
+                          >
+                              <ng-container *ngIf="!weekEvent.event.meta.groupedEvents">
+                                <mwl-calendar-event-actions [event]="weekEvent.event">
+                                </mwl-calendar-event-actions>
+                                &nbsp;;
+                              </ng-container>
+                              <mwl-calendar-event-title [event]="weekEvent.event" view="week">
+                              </mwl-calendar-event-title>
+                            </div>
+                          </ng-template>
+                            
+  
+  
+                        <div [ngSwitch]="view">
+                           <mwl-calendar-month-view
+                            *ngSwitchCase="CalendarView.Month"
+                            [viewDate]="viewDate"
+                            [refresh]="refresh"
+                            [events]="events"
+                            [cellTemplate]="customCellTemplateMtoP"
+                            >                            
+                          </mwl-calendar-month-view> 
+  
+  
+                          
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+            </div>
+
+
+
+
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         
                       
@@ -703,7 +861,10 @@
                         </ng-template>
                       </p-table>
                       <div class="flex justify-content-center">
-                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='Yes'"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.MtPCalPageTotal}} entries" (onPageChange)="onPageChangeMtoPCalendar($event)" [rows]="rowsDirectCal"  [totalRecords]="this.MtPCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
                     </div>
                       </div>
         
@@ -721,6 +882,158 @@
         
                     <!-- <hr class="mb-3"> -->
                     <div class="tab-content">
+                      <div class="accordion-collapse collapse mb-3" id="calenderWO" >
+                        <div class="row">
+                          <div class="col-md-11 mx-auto">
+                        <div class="row">
+                          <div class="col-md-4">
+                            <div class="btn-group">
+                              <div
+                                class="btn btn-primary"
+                                mwlCalendarPreviousView
+                                [view]="view"
+                [(viewDate)]="viewDate"
+                (click)="setViewPreviousWO(CalendarView.Month)"
+                              >
+                                Previous
+                              </div>
+                               <div
+                                class="btn btn-outline-secondary"
+                                mwlCalendarToday
+                                [(viewDate)]="viewDate"
+                                (click)="setViewWO(CalendarView.Month)"
+                              >
+                                Today
+                              </div> 
+                               <div
+                                class="btn btn-primary"
+                                mwlCalendarNextView
+                                [view]="view"
+                                [(viewDate)]="viewDate"
+                                (click)="setViewWO(CalendarView.Month)"
+                              >
+                                Next
+                              </div> 
+                            </div>
+                          </div>
+                          <div class="col-md-4 text-center">
+                             <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3> 
+                          </div>
+                          <div class="col-md-4 text-end">
+                            <div class="btn-group">
+                              <div hidden
+                                class="btn btn-primary"
+                                (click)="setViewWO(CalendarView.Month)"
+                                [class.active]="view === CalendarView.Month"
+                              >
+                                Month
+                              </div>
+  
+                              <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip"  (click)="loadWorkOrder(0)"
+                              data-bs-placement="top" pTooltip="Close" tooltipPosition="bottom" aria-label=""><i
+                                  class="fas fa-ban"></i></button>
+  
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="row">
+                          <div class="col-md-12">
+  
+                            <ng-template #customCellTemplateWO let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
+                              <div class="cal-cell-top">
+                           <span  *ngFor="let item of events">                               
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterWOCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            item.title=='Due Job' && item.badgeTotal>0" >
+                              {{item.badgeTotal}}
+                              </span>
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="FilterWOCalendar(day.date,item.title)">
+                                {{item.badgeTotal}}
+                                </span>
+                              </span>
+                                <span class="cal-day-number"
+                                  >{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span
+                                >
+                              </div>
+                              
+                            </ng-template>
+                            
+                            <ng-template
+                            #customEventTemplate
+                            let-weekEvent="weekEvent"
+                            let-tooltipPlacement="tooltipPlacement"
+                            let-eventClicked="eventClicked"
+                            let-tooltipTemplate="tooltipTemplate"
+                            let-tooltipAppendToBody="tooltipAppendToBody"
+                            let-tooltipDisabled="tooltipDisabled"
+                            let-tooltipDelay="tooltipDelay"
+                            let-column="column"
+                          >
+                            <ng-template #groupedEventsTemplate>
+                              <div style="min-width: 150px">
+                                <div *ngFor="let event of weekEvent.event.meta.groupedEvents">
+                                  <mwl-calendar-event-actions [event]="event">
+                                  </mwl-calendar-event-actions>
+                                  &nbsp;
+                                  <mwl-calendar-event-title [event]="event" view="week">
+                                  </mwl-calendar-event-title>
+                                </div>
+                              </div>
+                            </ng-template>
+                          
+                            <div
+                            [ngbPopover]="groupedEventsTemplate"
+                            [disablePopover]="!weekEvent.event.meta.groupedEvents"
+                            class="cal-event"
+                           
+                            [mwlCalendarTooltip]="
+                                  !tooltipDisabled && !weekEvent.event.meta.groupedEvents
+                                    ? (weekEvent.event.title
+                                      | calendarEventTitle: 'weekTooltip':weekEvent.event)
+                                    : ''
+                                "
+                            [tooltipPlacement]="tooltipPlacement"
+                            [tooltipEvent]="weekEvent.event"
+                            [tooltipTemplate]="tooltipTemplate"
+                            [tooltipAppendToBody]="tooltipAppendToBody"
+                            [tooltipDelay]="tooltipDelay"
+                            (mwlClick)="eventClicked.emit()"
+                          >
+                              <ng-container *ngIf="!weekEvent.event.meta.groupedEvents">
+                                <mwl-calendar-event-actions [event]="weekEvent.event">
+                                </mwl-calendar-event-actions>
+                                &nbsp;;
+                              </ng-container>
+                              <mwl-calendar-event-title [event]="weekEvent.event" view="week">
+                              </mwl-calendar-event-title>
+                            </div>
+                          </ng-template>
+                            
+  
+  
+                        <div [ngSwitch]="view">
+                           <mwl-calendar-month-view
+                            *ngSwitchCase="CalendarView.Month"
+                            [viewDate]="viewDate"
+                            [refresh]="refresh"
+                            [events]="events"
+                            [cellTemplate]="customCellTemplateWO"
+                            >                            
+                          </mwl-calendar-month-view> 
+  
+  
+                          
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+            </div>
+
+
+
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">               
                         
 
@@ -834,7 +1147,12 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.SearchPaginationWO=='Yes' && (this.CalendarPaginationWO=='No' || this.SearchPaginationSearchWO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                  <p-paginator *ngIf="this.SearchPaginationSearchWO=='Yes' && (this.CalendarPaginationWO=='No' || this.SearchPaginationWO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotalSearch}} entries" (onPageChange)="onPageChangeWorkOrderSearch($event)" [rows]="pageWorkSize"  [totalRecords]="this.workOrderPageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                  <p-paginator *ngIf="this.CalendarPaginationWO=='Yes' && (this.SearchPaginationSearchWO=='No' || this.SearchPaginationWO=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.WOCalPageTotal}} entries" (onPageChange)="onPageChangeWOCalendar($event)" [rows]="rowsWOCal"  [totalRecords]="this.WOCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
               </div>
                       </div>
                       
@@ -851,6 +1169,158 @@
                     </div>
                     <!-- <hr class="mb-3"> -->
                     <div class="tab-content">
+
+                      <div class="accordion-collapse collapse mb-3" id="calenderPostpone" >
+                        <div class="row">
+                          <div class="col-md-11 mx-auto">
+                        <div class="row">
+                          <div class="col-md-4">
+                            <div class="btn-group">
+                              <div
+                                class="btn btn-primary"
+                                mwlCalendarPreviousView
+                                [view]="view"
+                [(viewDate)]="viewDate"
+                (click)="setViewPreviousPostpone(CalendarView.Month)"
+                              >
+                                Previous
+                              </div>
+                               <div
+                                class="btn btn-outline-secondary"
+                                mwlCalendarToday
+                                [(viewDate)]="viewDate"
+                                (click)="setViewPostpone(CalendarView.Month)"
+                              >
+                                Today
+                              </div> 
+                               <div
+                                class="btn btn-primary"
+                                mwlCalendarNextView
+                                [view]="view"
+                                [(viewDate)]="viewDate"
+                                (click)="setViewPostpone(CalendarView.Month)"
+                              >
+                                Next
+                              </div> 
+                            </div>
+                          </div>
+                          <div class="col-md-4 text-center">
+                             <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3> 
+                          </div>
+                          <div class="col-md-4 text-end">
+                            <div class="btn-group">
+                              <div hidden
+                                class="btn btn-primary"
+                                (click)="setViewPostpone(CalendarView.Month)"
+                                [class.active]="view === CalendarView.Month"
+                              >
+                                Month
+                              </div>
+  
+                              <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip"  (click)="loadJobPostpone(0)"
+                              data-bs-placement="top" pTooltip="Close" tooltipPosition="bottom" aria-label=""><i
+                                  class="fas fa-ban"></i></button>
+  
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="row">
+                          <div class="col-md-12">
+  
+                            <ng-template #customCellTemplatePostpone let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
+                              <div class="cal-cell-top">
+                           <span  *ngFor="let item of events">                               
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterPostponeCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            item.title=='Due Job' && item.badgeTotal>0" >
+                              {{item.badgeTotal}}
+                              </span>
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="FilterPostponeCalendar(day.date,item.title)">
+                                {{item.badgeTotal}}
+                                </span>
+                              </span>
+                                <span class="cal-day-number"
+                                  >{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span
+                                >
+                              </div>
+                              
+                            </ng-template>
+                            
+                            <ng-template
+                            #customEventTemplate
+                            let-weekEvent="weekEvent"
+                            let-tooltipPlacement="tooltipPlacement"
+                            let-eventClicked="eventClicked"
+                            let-tooltipTemplate="tooltipTemplate"
+                            let-tooltipAppendToBody="tooltipAppendToBody"
+                            let-tooltipDisabled="tooltipDisabled"
+                            let-tooltipDelay="tooltipDelay"
+                            let-column="column"
+                          >
+                            <ng-template #groupedEventsTemplate>
+                              <div style="min-width: 150px">
+                                <div *ngFor="let event of weekEvent.event.meta.groupedEvents">
+                                  <mwl-calendar-event-actions [event]="event">
+                                  </mwl-calendar-event-actions>
+                                  &nbsp;
+                                  <mwl-calendar-event-title [event]="event" view="week">
+                                  </mwl-calendar-event-title>
+                                </div>
+                              </div>
+                            </ng-template>
+                          
+                            <div
+                            [ngbPopover]="groupedEventsTemplate"
+                            [disablePopover]="!weekEvent.event.meta.groupedEvents"
+                            class="cal-event"
+                           
+                            [mwlCalendarTooltip]="
+                                  !tooltipDisabled && !weekEvent.event.meta.groupedEvents
+                                    ? (weekEvent.event.title
+                                      | calendarEventTitle: 'weekTooltip':weekEvent.event)
+                                    : ''
+                                "
+                            [tooltipPlacement]="tooltipPlacement"
+                            [tooltipEvent]="weekEvent.event"
+                            [tooltipTemplate]="tooltipTemplate"
+                            [tooltipAppendToBody]="tooltipAppendToBody"
+                            [tooltipDelay]="tooltipDelay"
+                            (mwlClick)="eventClicked.emit()"
+                          >
+                              <ng-container *ngIf="!weekEvent.event.meta.groupedEvents">
+                                <mwl-calendar-event-actions [event]="weekEvent.event">
+                                </mwl-calendar-event-actions>
+                                &nbsp;;
+                              </ng-container>
+                              <mwl-calendar-event-title [event]="weekEvent.event" view="week">
+                              </mwl-calendar-event-title>
+                            </div>
+                          </ng-template>
+                            
+  
+  
+                        <div [ngSwitch]="view">
+                           <mwl-calendar-month-view
+                            *ngSwitchCase="CalendarView.Month"
+                            [viewDate]="viewDate"
+                            [refresh]="refresh"
+                            [events]="events"
+                            [cellTemplate]="customCellTemplatePostpone"
+                            >                            
+                          </mwl-calendar-month-view> 
+  
+  
+                          
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+            </div>
+
+
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
                         
 
@@ -989,7 +1459,14 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostpone($event)" [rows]="rowsPostpone"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                  <p-paginator *ngIf="this.PaginationPO=='Yes' && (this.SearchPaginationPO=='No' || this.CalendarPaginationPO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostpone($event)" [rows]="rowsPostpone"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                  <p-paginator *ngIf="this.SearchPaginationPO=='Yes' && (this.PaginationPO=='No' || this.CalendarPaginationPO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotalSearch}} entries" (onPageChange)="onPageChangePostponeSearch($event)" [rows]="pagePostSize"  [totalRecords]="this.postponePageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                  <p-paginator *ngIf="this.CalendarPaginationPO=='Yes' && (this.SearchPaginationPO=='No' && this.PaginationPO=='No' )"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.POCalPageTotal}} entries" (onPageChange)="onPageChangePostponeCalendar($event)" [rows]="rowsPOCal"  [totalRecords]="this.POCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+
               </div>
                       </div>
                     </div>

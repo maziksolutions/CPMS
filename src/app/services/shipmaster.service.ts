@@ -544,13 +544,40 @@ GetmaintenanceDirectByCalender(formData): Observable<any> {
 
   return this.httpClient.get<any[]>(`${this.linkurl}GetmaintenanceDirectByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}`, httpOptions);
 }
+GetMtoPByCalender(formData): Observable<any> { 
+  var vesselId=environment.location=='Vessel'?null:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}`, httpOptions);
+}
+GetWOByCalender(formData): Observable<any> { 
+  var vesselId=environment.location=='Vessel'?null:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}GetWOByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}`, httpOptions);
+}
+GetPostponeByCalender(formData): Observable<any> { 
+  var vesselId=environment.location=='Vessel'?null:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}GetPostponeByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}`, httpOptions);
+}
 GetmaintenanceDirectCalender(formData): Observable<any> { 
 
   var vesselId=environment.location=='Vessel'?environment.vesselId:(formData.vesselId==null||formData.vesselId==undefined?0:formData.vesselId);
   return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCalender?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SelectDueDate=${formData.selectDueDate}`, httpOptions);
 }
-LoadDueCountsCalender(id,today): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${id}/${today}`, httpOptions);
+LoadDueCountsCalender(id,today,fleetId): Observable<any> {  
+
+  var vesselId=environment.location=='Vessel'?environment.vesselId:id;
+  return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${vesselId}/${today}/${fleetId}`, httpOptions);
+}
+LoadDueCountsCalenderMtoP(id,today,fleetId): Observable<any> {  
+  var vesselId=environment.location=='Vessel'?environment.vesselId:id;
+
+  return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalenderMtoP/${vesselId}/${today}/${fleetId}`, httpOptions);
+}
+LoadDueCountsCalenderWO(id,today,fleetId): Observable<any> { 
+  var vesselId=environment.location=='Vessel'?environment.vesselId:id; 
+  return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalenderWO/${vesselId}/${today}/${fleetId}`, httpOptions);
+}
+LoadDueCountsCalenderPostpone(id,today,fleetId): Observable<any> { 
+  var vesselId=environment.location=='Vessel'?environment.vesselId:id; 
+  return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalenderPostpone/${vesselId}/${today}/${fleetId}`, httpOptions);
 }
 GetDueCount(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
@@ -596,7 +623,6 @@ GetShipChildComponentss(formData): Observable<any> {
  }
 
 //#region  Work Order
-
 
 GetWorkOrderList(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
