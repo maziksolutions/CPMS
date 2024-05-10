@@ -1917,7 +1917,6 @@ response.data.forEach(element => {
       title: 'Overdue',
       color: colors.red,
       badgeTotal:element.overDueJobs,
-      backgroundColor: colors.yellow,
       id: element.vesselId,
       meta: {
         type: 'warning',
@@ -1936,7 +1935,6 @@ response.data.forEach(element => {
         title: 'Due Job',
         color: colors.yellow,
         badgeTotal:element.dueJobs,
-        backgroundColor: colors.yellow,
         id: element.vesselId,
         meta: {
           type: 'warning',
@@ -1973,18 +1971,7 @@ else{
   //     });
   //     cell['eventGroups'] = Object.entries(groups);
   //   });
-  // }
-  
-
-
-
-
-
-
-
-
-
-
+  // }  
 
   applyFilter() {
     this.page = 1; this.pageNumber = 0;
@@ -2026,7 +2013,6 @@ else{
       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
       var jobForcastId = $(this).find("b:first").html();
       var maintenanceId = $(this).find("span:first").html();
-
 
       if (shipComponentJobLinkId > 0) {
         var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
@@ -2223,15 +2209,12 @@ else{
     let isSelect = event.componentId;
     if (isSelect) {
       this.selectComponent.push(event.componentId);
-
     }
   }
   onDirectComponentSelect(event: any) {
     let isSelect = event.componentId;
     if (isSelect) {
-
       this.selectDirectComponent.push(event.componentId);
-
     }
   }
   onWorkOrderComponentSelect(event: any) {
