@@ -519,7 +519,6 @@ export class MaintenanceForecastComponent implements OnInit {
     this.loadCause();
     this.loadPriority();
     
-    //this.loadDirectDataCalender();
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
   }
@@ -1305,7 +1304,6 @@ else{
     this.page = 1; this.pageNumber = 0;
     // this.loadComponentJobLink(0);
     this.loadDirectComponentJobLink(0);
-    //this.loadDirectDataCalender();
     // this.loadJobPostpone(0);
     // this.loadWorkOrder(0);
     // this.onSubmit(this.searchForm)
@@ -1680,7 +1678,6 @@ else{
       this.loadJobGroup();
       this.loadComponents();
       this.loadDirectComponentJobLink(0);
-      // this.loadDirectDataCalender();
     }
     else if (this.activeTab == 'tab2') {
       this.loadResponsibility();
