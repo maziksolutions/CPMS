@@ -718,6 +718,15 @@ GetInventoryexploreHierarchy(formData): Observable<any> {
 GetInventoryexploreHierarchyByKeyword(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}&Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
+
+Getexceldata(seletedvesselidexcel,exceltype): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}GetexceldataCriticalSpare/${seletedvesselidexcel}/${exceltype}`, httpOptions);
+}
+
+
+
+
+
 //#endregion
 
 

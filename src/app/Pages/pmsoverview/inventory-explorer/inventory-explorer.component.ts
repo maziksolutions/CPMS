@@ -17,6 +17,8 @@ import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
+
+import { ExceltestService } from 'src/app/services/exceltest.service';
 declare var $, Swal: any;
 @Component({
   selector: 'app-inventory-explorer',
@@ -68,6 +70,9 @@ export class InventoryExplorerComponent {
   SearchPagination: string;
   pageTotalSideSearch: any;
   SearchPaginationStore: string;
+  seletedvesselidexcel:any;
+  CriticalSparevesselname:any;
+  shipId:any;
   toggleDataSource() {
     this.useDataSource1 = !this.useDataSource1;
   }
@@ -78,7 +83,7 @@ export class InventoryExplorerComponent {
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
   pageNumberSpare: number = 0;
   rowsSpare: number = 20; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
-  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
+  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,private ExceltestService:ExceltestService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private typemasterService: TypemasterService,private unitmasterService: UnitmasterService,
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
@@ -93,6 +98,7 @@ export class InventoryExplorerComponent {
     this.targetLoc = environment.location;
     if (environment.location == 'Vessel')
       this.vesselName = environment.vesselname;
+
 
     this.selectedIndex = -1;
     this.ShipSpareAssemblyId = this.route.snapshot.paramMap.get('id');
@@ -1748,4 +1754,48 @@ loadGroupData(){
 //#endregion
 
 
+
+GenerateExceldata(seletedvesselidexcel: any,exceltype:any)
+{
+  if(seletedvesselidexcel==null ||seletedvesselidexcel==0)
+    {
+      this.swal.error("Select Vessel")
+    }
+    else
+    {
+ 
+      this.shipmasterService.Getexceldata(seletedvesselidexcel,exceltype)
+          .subscribe(response => {
+         
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)),exceltype,seletedvesselidexcel);
+          });
+
+    }
+
+}
+
+
+
+exportAsXLSXData(data: any[],exceltype,seletedvesselidexcel): void {
+ var vesselSelected= this.vessels.filter(x=>x.vesselId==seletedvesselidexcel)[0].vesselName;
+  data = data.map(item => ({
+    Equipment: item.shipComponentName, Spare: item.inventoryName, Unit:"pcs", Priority:item.priorityName, MinReorderlevel:item.minimumLevel,  ROB: item.rob, remarks:item.remarks
+  }));
+ 
+  this.exportExcelService.exportAsExcelFile(data, 
+
+
+    exceltype == "CriticalSpare"
+    ? 'Critical Spare Report '
+    : 'OwnerEssential Report',
+
+
+    exceltype == "CriticalSpare"
+    ? 'ASM - Critical Spare list'
+    : 'Owner Essential Report '  
+     +vesselSelected);
+}
 }
