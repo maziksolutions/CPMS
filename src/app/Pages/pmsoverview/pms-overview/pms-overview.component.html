@@ -12,7 +12,7 @@
         <div class="col-lg-8">
           <form [formGroup]="searchForm">
             <div class="form-inline float-end m-t-10">
-              <select class="form-control form-small form-select m-r-5" #type formControlName="types"
+              <select class="form-control form-small form-select m-r-5" (change)="ViewByChange(type.value)" #type formControlName="types"
               >
               <option selected="Hierarchy" value="Hierarchy" disabled>View By</option>
               <option value="Hierarchy">Hierarchy</option>
@@ -1188,7 +1188,22 @@
             </select>
           </fieldset>
         </div> -->
+        <div class="col-sm">
+            <!-- <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Name</label>
+              <input formControlName="jobName" type="text" class="form-control form-small" required noWhiteSpace id="abc">
+            </fieldset> -->
 
+
+
+          <fieldset class="form-group mt-3 mb-0">
+            <label for="" class="m-b-5">Search Model No. / Drawing No. / Serial No. /Part No. /IMO No.</label>
+              <input type="text" formControlName="textSearch" class="form-control form-small"
+                 placeholder="Search"  maxlength="100">
+          </fieldset>
+      </div>
+    </div>
+      <div class="row g-3">
       <div class="col-sm">  
         <label for="" class="mt-3">&nbsp;</label>
         <input class="form-check-input float-none m-l-0 m-r-5 mt-3" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="critical">

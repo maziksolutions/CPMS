@@ -511,7 +511,8 @@ GetPostPoneJobs(formData): Observable<any> {
 
 ComponentSearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?null:formData.vessel;
-  return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselIds=${vesselId}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}&ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}&ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}&MakerId=${formData.makerId}`, httpOptions);
+  var vesselIds=environment.location=='Vessel'?null:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselIds=${vesselId}&VesselId=${vesselIds}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}&ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}&ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}&MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}`, httpOptions);
 }
 //#endregion
 
