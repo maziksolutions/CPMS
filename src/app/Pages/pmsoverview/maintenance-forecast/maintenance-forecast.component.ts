@@ -2392,18 +2392,7 @@ this.refresh.next();
   //     });
   //     cell['eventGroups'] = Object.entries(groups);
   //   });
-  // }
-  
-
-
-
-
-
-
-
-
-
-
+  // }  
 
   applyFilter() {
     this.page = 1; this.pageNumber = 0;
@@ -2445,7 +2434,6 @@ this.refresh.next();
       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
       var jobForcastId = $(this).find("b:first").html();
       var maintenanceId = $(this).find("span:first").html();
-
 
       if (shipComponentJobLinkId > 0) {
         var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
@@ -2645,15 +2633,12 @@ this.refresh.next();
     let isSelect = event.componentId;
     if (isSelect) {
       this.selectComponent.push(event.componentId);
-
     }
   }
   onDirectComponentSelect(event: any) {
     let isSelect = event.componentId;
     if (isSelect) {
-
       this.selectDirectComponent.push(event.componentId);
-
     }
   }
   onWorkOrderComponentSelect(event: any) {
