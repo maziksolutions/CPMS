@@ -2549,12 +2549,13 @@
   </div>
   <div  *ngIf="activeTab=='tab1'" class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
     <form [formGroup]="MaintenanceDirectSearchForm" (ngSubmit)="OnSubmitDirectPlanSearch(MaintenanceDirectSearchForm)">
-      <div class="py-2 px-3 bg-light border mb-2">
+      <div class="py-2 px-3 bg-light border ">
           <div class="form-group mb-0">
-            <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="DirectFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
             
 
           </div>
@@ -2717,17 +2718,15 @@
   </form>
   </div>
   <div *ngIf="activeTab=='tab2'" class="offcanvas-body scrollbar-overlay px-card" id="themeController2">
-    <br>
     <form [formGroup]="MaintenanceToPlanSearchForm" (ngSubmit)="OnSubmitSearch(MaintenanceToPlanSearchForm)">
-      <div class="row g-3 mb-3">
-        <div class="col-sm">
+      <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
           <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
         </div>
-      </div>
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
@@ -2837,6 +2836,7 @@
         </mat-radio-group>
       </div>
     </div> -->
+    <div class="py-2 px-3 bg-light border mb-2">
     <div class="row g-3 mb-3">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (click)="RemoveDateInput()" [(ngModel)]="OverDue">
@@ -2865,6 +2865,7 @@
     <!-- <div  class="row g-3 mb-3">
       
     </div> -->
+    
     <div *ngIf="this.InNext==true" class="row g-3 mb-3">
       <!-- <div class="col-4">
         <input class="form-control form-small" id="" placeholder="Months" type="number" formControlName="dateType">
@@ -2895,6 +2896,7 @@
       </div>
       <div class="col-sm"></div>
     </div>
+  </div>
     <div class="float-end">
       <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas" >Search</button>
       <button type="button" (click)="ResetSearch()" class="btn btn-secondary">Reset</button>
@@ -2903,18 +2905,16 @@
   </div>
  
   <div *ngIf="activeTab=='tab3'" class="offcanvas-body scrollbar-overlay px-card" id="themeController3">
-    <br>
     <form  [formGroup]="WorkOrderSearchForm" (ngSubmit)="OnSubmitWorkOrderSearch(WorkOrderSearchForm)">
-      <div class="row g-3 mb-3">
-        <div class="col-sm">
+      <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
           <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="WorkOrderFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
         </div>
-      </div>
-      </div>
+    </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
@@ -3011,6 +3011,7 @@
         </mat-radio-group>
       </div>
     </div> -->
+    <div class="py-2 px-3 bg-light border mb-2">
     <div class="row g-3 mb-3">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (click)="RemoveDateInput()" [(ngModel)]="OverDue">
@@ -3069,6 +3070,7 @@
       </div>
       <div class="col-sm"></div>
     </div>
+    </div>
     <div class="float-end">
       <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas" >Search</button>
       <button type="button" (click)="ResetWorkorderSearch()" class="btn btn-secondary">Reset</button>
@@ -3076,17 +3078,15 @@
   </form>
   </div>
   <div *ngIf="activeTab=='tab4'" class="offcanvas-body scrollbar-overlay px-3" id="themeController4">
-    <br>
     <form  [formGroup]="PostponeJobSearchForm" (ngSubmit)="OnSubmitPostponeSearch(PostponeJobSearchForm)">
-      <div class="row g-3 mb-3">
-        <div class="col-sm">
+      <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
           <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
-            <label class="form-group">Match All</label>
+            <label class="form-group mb-0">Match All</label>
+            &nbsp;&nbsp;
             <p-radioButton  [value]="9" [(ngModel)]="PostponeJobFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group">Match Any</label>
+            <label class="form-group mb-0">Match Any</label>
         </div>
-      </div>
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
@@ -3184,7 +3184,7 @@
         <label class="form-check-label text-bold-600" for="">DryDock Postpone Job</label>
       </div>
     </div>
-
+    <div class="py-2 px-3 bg-light border mb-2">
     <div class="row g-3 mb-3">
       <div class="col-sm">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (click)="RemoveDateInput()" [(ngModel)]="OverDue">
@@ -3242,6 +3242,7 @@
            formControlName="toDate"> </fieldset>
       </div>
       <div class="col-sm"></div>
+    </div>
     </div>
     <div class="float-end">
       <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas" >Search</button>
