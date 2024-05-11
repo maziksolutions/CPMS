@@ -485,7 +485,10 @@ export class PmsOverviewComponent implements OnInit {
           console.log(error);
         })
   }
-
+clearSearchMaker(){
+  this.sfm.keyword.setValue('');
+  this.searchMaker();
+}
   searchMaker() {
     this.Text = this.sfm.keyword.value;
 

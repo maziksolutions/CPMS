@@ -309,8 +309,6 @@ export class MaintenanceForecastComponent implements OnInit {
     this.CalendarDirectForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
-      status: ['0'],
-      keyword: [''],
       vesselId: ['0'],
       fleetId: [''],
       selectedDate: [''],

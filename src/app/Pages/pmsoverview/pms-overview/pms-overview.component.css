@@ -16,6 +16,10 @@
 {
     left: 0;
 }
+::ng-deep .p-treetable .p-treetable-header {
+  padding: 8px !important;
+}
+
 .red
   {
     color:#f54141 !important;

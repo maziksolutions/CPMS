@@ -12,7 +12,7 @@
         <div class="col-lg-8">
           <form [formGroup]="searchForm">
             <div class="form-inline float-end m-t-10">
-              <select class="form-control form-small form-select" #type formControlName="types"
+              <select class="form-control form-small form-select m-r-5" #type formControlName="types"
               >
               <option selected="Hierarchy" value="Hierarchy" disabled>View By</option>
               <option value="Hierarchy">Hierarchy</option>
@@ -39,9 +39,9 @@
                                   <!-- <span class="m-r-5">|</span> -->
               <!-- <a class="float-end" style="font-size: 12px;" type="button" (click)="sizePlus()" class="m-r-5"> <i class="fa fa-plus"></i></a> Size  <a class="float-end" style="font-size: 12px;" type="button" (click)="sizeMinus()" class="m-l-5 m-r-5"> <i class="fa fa-minus"></i></a>
   <span class="m-r-5">|</span> -->
-              <a class="float-end" id="btnHide" style="font-size: 12px;" type="button" (click)="loadTemplateTree('NoCode')"> Hide Code</a>
+              <a class="float-end m-r-5" id="btnHide" style="font-size: 12px;" type="button" (click)="loadTemplateTree('NoCode')"> Hide Code</a>
   
-              <a class="float-end" id="btnShow" style="font-size: 12px;" type="button" (click)="loadTemplateTree('Default')"> Show Code</a>
+              <a class="float-end m-r-5" id="btnShow" style="font-size: 12px;" type="button" (click)="loadTemplateTree('Default')"> Show Code</a>
               <span class="m-r-5">|</span>
 
               <!-- <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" matTooltip="Excel" formControlName="excel"  (click)="generateExcel()"
@@ -49,10 +49,10 @@
                  class="fas fa-file-excel"></i></a> -->
 
 
-                 <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                 <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
                  <div class="dropdown font-sans-serif btn-reveal-trigger">
 
-                   <button pTooltip="Excel Download" tooltipPosition="bottom" class=" dropdown-toggle dropdown-caret-none btn-reveal" 
+                   <button pTooltip="Excel" tooltipPosition="bottom" class="dropdown-toggle dropdown-caret-none btn-reveal btn" 
                    type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true"style="color: green; border: 1px solid #ccc;"
                    aria-expanded="false"><i class="fas fa-file-excel" aria-hidden="true"></i></button>
 
@@ -110,7 +110,7 @@
                 <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
                       <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
                         <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
-                          <div class="flex justify-content-end align-items-center">
+                          <div class="flex justify-content-end align-items-center ">
                                   <div class="input-group">                                
                                     <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear" (input)="tt.filterGlobal($any($event.target).value, 'contains')"/> 
                                     <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
@@ -156,9 +156,19 @@
 
                 </div>
                 <form [formGroup]="searchForm">
-                    <input *ngIf="this.sfm.types.value=='Maker'" type="text" class="form-control form-small"
+
+                  <div class="flex justify-content-end align-items-center border" style="padding: 10px;">
+                    <div class="input-group">
+                    <input *ngIf="this.sfm.types.value=='Maker'" type="text" class="form-control treeDataClear"
       formControlName="keyword" placeholder="Search Makers (press enter)" (keydown.enter)="searchMaker()">
-      <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1 scrollbar viewArea2">
+      <button *ngIf="this.sfm.types.value=='Maker'" class="btn btn-primary form-small m-r-5" (click)="clearSearchMaker()"
+      style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" 
+      data-bs-placement="top" pTooltip="Clear Search Makers" tooltipPosition="bottom"   aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                    </div>
+                  </div>
+
+
+      <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1">
         <p-table #dt1 [value]="makers"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="makerId" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
