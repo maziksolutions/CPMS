@@ -66,14 +66,14 @@
             
                             </tr>
                             <tr>
-                                <td>Port of Registry</td>
+                                <!-- <td>Port of Registry</td>
                                 <td>
                                     <select formControlName="portOfRegistry" class="form-control form-select">
                                         <option value="" disabled>Port Of Registry</option>
                                         <option *ngFor="let port of seaports" [value]="port.locationId">
                                             {{port.locationName}}</option>
                                     </select>
-                                </td>
+                                </td> -->
                                 <td>Builder Name</td>
                                 <td><select formControlName="builderId" class="form-control form-select">
                                     <option value="0" disabled>Select Builder Name</option>
@@ -98,16 +98,14 @@
                                 <td>Official No.</td>
                                 <td> <input type="text" class="form-control" formControlName="official"
                                         placeholder=""></td>
-                                <td>Takeover Port </td>
+                                <!-- <td>Takeover Port </td>
                                 <td>
-                                    <select formControlName="portOfTakeover" class="form-control form-select">
-                                        <!-- <option *ngFor="let port of seaports" [value]="port.seaportId">
-                                            {{port.seaportName}}</option> -->
+                                    <select formControlName="portOfTakeover" class="form-control form-select">                                        
                                             <option value="0" disabled>Port Of Takeover</option>
                                             <option *ngFor="let port of seaports" [value]="port.locationId">
                                                 {{port.locationName}}</option>
                                     </select>
-                                </td>
+                                </td> -->
                             </tr>
                 
                             <tr>
@@ -125,14 +123,12 @@
                                 <td>Vessel Short Code</td>
                                 <td><input type="text" class="form-control" formControlName="vesselCode"
                                         placeholder="" required [ngClass]="{ 'is-invalid': submitted && fm.vesselCode.errors }" noWhiteSpace></td>
-                                <td>Handover Port </td>
-                                <td><select formControlName="portOfHandover" class="form-control form-select">
-                                        <!-- <option *ngFor="let port of seaports" [value]="port.seaportId">
-                                            {{port.seaportName}}</option> -->
+                                <!-- <td>Handover Port </td>
+                                <td><select formControlName="portOfHandover" class="form-control form-select">                                      
                                             <option value="0" disabled>Handover Port</option>
                                             <option *ngFor="let port of seaports" [value]="port.locationId">
                                                 {{port.locationName}}</option>
-                                    </select></td>
+                                    </select></td> -->
                             </tr>
                             <tr>
                                 <td>Ship Type</td>

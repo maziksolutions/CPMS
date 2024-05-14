@@ -126,10 +126,8 @@
               </div>
   
               <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Purchase_View}">
-                <div class="card card-span h-100">
-                  <!-- <a href="http://localhost:8083/login?pms={{userId}}" target="_blank"> -->
-                  <!-- <a href="http://stgpc.maziksolutions.com/login?pms={{userId}}" target="_blank"> -->
-                    <a href="http://pclink.maziksolutions.com/login?pms={{userId}}" target="_blank">
+                <div class="card card-span h-100">                 
+                    <a href="{{purchaseUrl}}login?pms={{userId}}" target="_blank">
                     <div class="card-span-img"><span class="fas fa-money-check-alt fs-3 text-primary"></span></div>
                     <div class="card-body pt-5 pb-3">
                       <h5 class="mb-0 font-small-4">Purchase Link</h5>
@@ -140,7 +138,7 @@
               </div>
               <div class="col-md mt-6 mt-lg-0" *ngIf="targetLoc=='Office'">
                 <div class="card card-span h-100">
-                  <a target="_blank" href="https://www.maziksolutions.com/mazik/pms-new/accounts-link-currency.html">
+                  <a href="{{accountUrl}}login?pms={{userId}}" target="_blank">
                     <div class="card-span-img"><span class="fas fa-calculator fs-3 text-primary"></span></div>
                     <div class="card-body pt-5 pb-3">
                       <h5 class="mb-0 font-small-4">Accounts Link</h5>

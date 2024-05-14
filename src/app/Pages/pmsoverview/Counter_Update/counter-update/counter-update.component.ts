@@ -125,7 +125,7 @@ export class CounterUpdateComponent implements OnInit {
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       // this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
-      // this.loaddata(0);
+       this.loaddata(0);
     }
     else {
       if (localStorage.getItem('searchVessel')) {

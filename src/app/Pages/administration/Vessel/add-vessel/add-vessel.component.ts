@@ -58,7 +58,7 @@ export class AddVesselComponent implements OnInit{
         vesselCode: ['', [Validators.required]],
         iceClass: [''],
         flagId: ['', [Validators.required]],
-        portOfRegistry: ['', [Validators.required]],
+        portOfRegistry: [''],
         ownerId: ['', [Validators.required]],
         disponentOwnerId: [0],
         principalId: ['', [Validators.required]],
@@ -237,7 +237,7 @@ export class AddVesselComponent implements OnInit{
       this.loadEngineModels();
       this.loadECDISs();
       this.loadCountry();
-      this.loadSeaport(); 
+      // this.loadSeaport(); 
     }
     ngAfterViewInit()
     {
@@ -294,12 +294,12 @@ export class AddVesselComponent implements OnInit{
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
             this.clear();
-            this.router.navigateByUrl('/administration/vesselRegister');       
+            this.router.navigateByUrl('/administration/vesselRegister/'+this.VesselId);       
           }
   
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
-            this.router.navigateByUrl('/administration/vesselRegister');
+            this.router.navigateByUrl('/administration/vesselRegister/'+this.VesselId);
             this.clear();         
           }
           else if (data.message == "duplicate") {

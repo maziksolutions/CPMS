@@ -72,6 +72,7 @@ export class InventoryExplorerComponent {
   seletedvesselidexcel:any;
   CriticalSparevesselname:any;
   shipId:any;
+  purchaseUrl: string;
   toggleDataSource() {
     this.useDataSource1 = !this.useDataSource1;
   }
@@ -87,6 +88,7 @@ export class InventoryExplorerComponent {
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
+    this.purchaseUrl=environment.purl; 
     this.userId = localStorage.getItem(Keys.userId);;
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
