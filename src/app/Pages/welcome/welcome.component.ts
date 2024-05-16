@@ -53,12 +53,17 @@ export class WelcomeComponent implements OnInit{
   targetLoc: any;
   //#endregion
   dropdownList: { vesselId: number, vesselName: string }[] = [];
+  purchaseUrl: string;
+  accountUrl: string;
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     // , private pmsHierarchyService: PMSHierarchyService, 
      private swal: SwalToastService, private fb: FormBuilder, private router: Router,
        private vesselManagementService: VesselManagementService,
     ) { }
     ngOnInit(): void {
+      this.purchaseUrl=environment.purl; 
+      this.accountUrl=environment.aurl; 
+
       this.targetLoc=environment.location; 
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({

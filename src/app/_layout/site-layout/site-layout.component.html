@@ -477,12 +477,9 @@
                   <div class="bg-white dark__bg-1000 rounded-3 py-2">
                     <a *ngIf="PMS_View" class="dropdown-item link-600 fw-medium" routerLink="/pmsOverview/pmsOverview">PMS
                       Link</a>
-                    <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" href="#">QHSE Link</a>
-                    <!-- <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="http://localhost:8083/login?pms={{userId}}" target="_blank">Purchase Link</a> -->
-                    <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="http://pclink.maziksolutions.com/login?pms={{userId}}" target="_blank">Purchase Link</a>
-                    <!-- <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="http://stgpc.maziksolutions.com/login?pms={{userId}}" target="_blank">Purchase Link</a>                  -->
-  
-  
+                    <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" href="#">QHSE Link</a>                   
+                    <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="{{purchaseUrl}}/login?pms={{userId}}" target="_blank">Purchase Link</a>
+                           
                     <a *ngIf="Crewlink_View" class="dropdown-item link-600 fw-medium" href="#">Crewlink</a>
   
   

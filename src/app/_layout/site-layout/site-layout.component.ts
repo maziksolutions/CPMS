@@ -65,12 +65,17 @@ export class SiteLayoutComponent implements OnInit {
   targetLoc: string;
   VesselId: any;
   myFleet: any; defaultFleetId: any; vessels: any; fullVesselList: any;
+  purchaseUrl: string;
+  accountUrl: string;
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService
     , private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
   }
   ngOnInit(): void {
+    this.purchaseUrl=environment.purl; 
+    this.accountUrl=environment.aurl; 
+
     this.targetLoc = environment.location;
     this.userLoc = localStorage.getItem(Keys.site);
     this.userId = this.authStatusService.userId();
