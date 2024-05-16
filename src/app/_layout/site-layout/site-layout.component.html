@@ -528,7 +528,7 @@
             <li routerLinkActive="active" class="nav-item">
            
 
-              <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
+              <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" *ngIf="targetLoc=='Office'" 
               aria-expanded="false" (click)="refreshVessel()">
               <div class="fas fa-sync" data-fa-transform="shrink-6"></div>
             </a>

@@ -32,6 +32,7 @@ import { SplitterModule } from 'primeng/splitter';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
+import { AddDefectManagementComponent } from './add-defect-management/add-defect-management.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -41,7 +42,8 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
     FileExplorerComponent,
     InventoryExplorerComponent,
     JobCompletionComponent,
-    PmsOverviewComponent
+    PmsOverviewComponent,
+    AddDefectManagementComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,

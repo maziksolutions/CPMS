@@ -10,6 +10,7 @@ import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { InventoryExplorerComponent } from './inventory-explorer/inventory-explorer.component';
 import { JobCompletionComponent } from './job-completion/job-completion.component';
 import { PmsOverviewComponent } from './pms-overview/pms-overview.component';
+import { AddDefectManagementComponent } from './add-defect-management/add-defect-management.component';
 
 const routes: Routes = [
   {
@@ -23,6 +24,7 @@ children:[
   { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent,canActivate:[Guard]},
   { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent,canActivate:[Guard]},
   { path: 'pmsOverview', component: PmsOverviewComponent,canActivate:[Guard]},
+  { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent,canActivate:[Guard]},
 ]
   }
 ];

@@ -4,7 +4,7 @@ import { EventColor } from 'calendar-utils';
 import { RightsModel } from '../../Models/page-rights';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
@@ -57,7 +57,7 @@ export class MaintenanceForecastComponent implements OnInit {
   @ViewChild('attachments') fileInput: ElementRef;
   VesselId: any = 0; searchForm: FormGroup; CalendarDirectForm: FormGroup;CalendarMtoPForm: FormGroup; CalendarWOForm: FormGroup;CalendarPostponeForm: FormGroup;MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20;pageDirectCalenSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; currentCalenPage = 0; currentCalenMtoPPage = 0;jobCancellationForm: FormGroup;currentCalenWOPage = 0;
   flagMtoPlan; flagDirect; dataJobSource: any[];currentCalenPOPage = 0;
-  MaintenanceDirectSearchForm: FormGroup;
+  MaintenanceDirectSearchForm: FormGroup;defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0;
   SearchPaginationWO:string;
@@ -116,7 +116,8 @@ export class MaintenanceForecastComponent implements OnInit {
   selectGroupWorkOrder: string[] = [];
   selectResponsibilityPostpone: string[] = [];
   selectGroupPostpone: string[] = [];
-
+  defectFlag;
+  PageTotalDefect:number=0;
   dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   //#endregion
   dropdownGroupSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -183,6 +184,8 @@ export class MaintenanceForecastComponent implements OnInit {
   dateRange: number;
   MtoPlanVessels: any;
   selectionattachment: any[];
+  selectionDefect: any[];
+  dataSourceDefect: any[];
   deletetooltip: any;
   attachmentdataSource: any[];
   JobPostponeId: any;
@@ -212,14 +215,14 @@ export class MaintenanceForecastComponent implements OnInit {
    events: CalendarEvent[] = [];
   DueCounts: any;
   ClickDate: any;
-  JobForecastId: any;
+  JobForecastId: any;pageNumberDefect: number = 0;
   pageNumber: number = 0;pageNumberMtoP: number = 0; pageNumberWO: number = 0;pageNumberPostpone: number = 0;
   rowsMtoPlan: number = 20;
   rowsDirect: number = 20;
   rowsDirectCal: number = 20;
   rowsMtoPCal: number = 20;rowsWOCal: number = 20;rowsPOCal: number = 20;
   rowsPostpone: number = 20;
-  rows: number = 20;
+  rows: number = 20; rowsDefect: number = 20;
   rowsWorkOrder: number = 20;
   WOVesselId: any;isMultiSelectDisable: boolean; selectedVessel: string[] = [];
   dueJOobs:any;
@@ -239,9 +242,10 @@ export class MaintenanceForecastComponent implements OnInit {
   SearchPaginationSearchWO: string;
   CalTypePostpone: any;
   PaginationPO: string;
+  DefectId: any;  Id: any;
 
 
-  constructor(private router: Router, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
+  constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService:NgxUiLoaderService) {
   }
   // nestedFilterCheck(search, data, key) {
@@ -268,13 +272,8 @@ export class MaintenanceForecastComponent implements OnInit {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     };
-
-
-    
-  
-
-
-
+    this.DefectId = this.route.snapshot.paramMap.get('id');
+    this.route.params.subscribe(params => { this.Id = params['id']; });
     // if (localStorage.getItem('JC') == 'True')
     // {
     //   $('#tab3').addClass('active show'); 
@@ -537,7 +536,15 @@ export class MaintenanceForecastComponent implements OnInit {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
     }
-
+    this.defectForm = this.fb.group({
+      pageSize: [this.rowsDefect],
+      pageNumber: [''],
+      status: ['0'],
+      keyword: [''],
+      vesselId:[this.VesselId],
+      fleetId: [''],
+      excel: [''],
+    });
     //this.loadVessels();
     //this.getMaintenanceName();
 
@@ -610,7 +617,7 @@ export class MaintenanceForecastComponent implements OnInit {
   get cmtpfm() { return this.CalendarMtoPForm.controls };
   get cWOfm() { return this.CalendarWOForm.controls };
   get cPOfm() { return this.CalendarPostponeForm.controls };
-  
+  get dfm() { return this.defectForm.controls };
 
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
@@ -936,7 +943,7 @@ setViewPreviousMtoP(view: CalendarView) {
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
     }
-    else {
+    else if (tab == 'tab4') {
       this.selectionDir = [];
       this.selection = [];
       this.selectionPostpone = [];
@@ -951,6 +958,10 @@ setViewPreviousMtoP(view: CalendarView) {
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
+    }
+    else{
+      this.selectionDefect = [];
+      this.loadDefectData(0);
     }
   
   }
@@ -4038,5 +4049,208 @@ if(DateStart.getTime()==Datdte.getTime())
   
       return true;
   }
+
+
+  //#region  Defect
+
+  loadDefectData(status: number){
+    this.selectionDefect=[];
+    this.dfm.pageNumber.setValue(this.pageNumberDefect);
+    this.dfm.pageSize.setValue(this.rowsDefect);
+    if (localStorage.getItem('searchVessel')) {
+      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId =environment.vesselId;
+      this.dfm.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    }
+    this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.dfm.excel.setValue('False');
+this.shipmasterService.getDefectList(this.defectForm.value)
+.subscribe(response => {
+  this.defectFlag = status;
+  this.dataSourceDefect = response.data;
+  this.PageTotalDefect = response.total;
+});
+  }
+  
+  onPageChangeDefect(event:any){
+    if (event == undefined) {
+
+    }
+    else {
+    this.rowsDefect =  event.rows;
+    this.pageNumberDefect =  event.page;
+    this.loadDefectData(this.defectFlag);
+    }
+  }
+  applyFilterDefect(){
+    this.page = 1; this.pageNumberDefect = 0;
+      this.loadDefectData(this.defectFlag);
+  }
+  clearSearchInputDefect(){
+    this.dfm.keyword.setValue('');
+    this.applyFilterDefect();
+  }
+
+  AddDefect(){
+    // if (this.targetLoc == 'Vessel') {
+    //   this.VesselId = environment.vesselId;
+    //   this.router.navigate(['/pmsOverview/addDefectManagement/' + 0 + '/' + this.VesselId]);
+    // }
+    // if (this.sfm.vesselId.value == 0) {
+    //   this.swal.error('Please select the Ship then click on add button');
+    //   return;
+    // }
+    // else{
+    this.router.navigate(['/pmsOverview/addDefectManagement/' + 0 + '/' + 0]);
+  }
+  
+  // }
+  UnArchiveDefectData(){
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+      message = "Un-archived successfully.";
+      title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.UnArchiveDefectData(numSelected).subscribe(result => {
+            this.selectionDefect=[];
+            this.swal.success(message);
+            this.loadDefectData(this.defectFlag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+  DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+      message = "Archived successfully.";
+      title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.archiveDefect(numSelected).subscribe(result => {
+            this.selectionDefect=[];
+            this.swal.success(message);
+            this.loadDefectData(this.defectFlag);
+          })
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+  }
+
+
+  generateExcelDefect() {
+    if (this.VesselId <= 0) {
+      this.swal.info("Please select vessel to get maintenance details.")
+    }
+    else {
+      this.selectionDefect=[];
+    this.dfm.pageNumber.setValue(this.pageNumberDefect);
+    this.dfm.pageSize.setValue(this.rowsDefect);
+    if (localStorage.getItem('searchVessel')) {
+      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId =environment.vesselId;
+      this.dfm.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    }
+    this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.dfm.excel.setValue('False');
+this.shipmasterService.getDefectList(this.defectForm.value)
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
+
+        });
+    }
+  }
+  exportAsXLSXDefect(data: any[]): void {
+    data = data.map(item => ({
+      VesselName: item.vesselName, DefectNumber: item.defectNumber, DefectCategory: item.categoryName, IFD: '', BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
+      TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
+      JobAssignedTo: item.roleName,
+      ShoreAssistenceRequired: item.shoreAssistenceRequired
+    }))
+    data.forEach((item) => {
+       delete item.defectId, delete item.isDeleted, delete item.vesselId
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
+     this.ngxUiLoaderService.stop();
+  }
+
+
+
+
+
+  //#endregion
   
 }

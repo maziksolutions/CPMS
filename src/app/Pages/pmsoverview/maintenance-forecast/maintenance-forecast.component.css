@@ -131,6 +131,9 @@ font-weight: 600;
   .redss{
     background-color:#d51f1f!important;
   }
+  .redDefect{
+    background-color:#d51f1f!important;
+  }
   ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
     height: 27px !important;
     width: 48px !important;

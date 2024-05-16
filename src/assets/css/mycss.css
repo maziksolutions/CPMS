@@ -21,9 +21,9 @@
    background: #fff !important;
  }
 
- span {
+ /* span {
    font-size: 13px;
- }
+ } */
 
  .selected-item {
    max-width: 250px !important;

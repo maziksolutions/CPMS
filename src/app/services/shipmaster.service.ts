@@ -507,6 +507,58 @@ GetPostPoneJobs(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}postponeJobs?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
 }
 
+//#region  Defect Management
+
+getDefectList(formData): Observable<any> {  
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+
+  return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+}
+
+UnArchiveDefectData(defect: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnArchiveDefect/`, defect, httpOptions);  
+}
+archiveDefect(defect: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveDefect/`, defect, httpOptions);  
+} 
+
+AddDefectData(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addDefect', formData)
+  .pipe(catchError(this.handleError));
+}
+
+GetDefectDataId(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetDefectyById/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+loadComponentautodata(query:string,vesselId) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchShipComponents/${query}/${vesselId}`, httpOptions);
+}
+getDefectNumber(defectId, status):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getDefectNumber/'+defectId+'/'+status,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+//#endregion
+
+//#region Defect Comments
+
+AddDefectComments(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addDefectComments', formData)
+  .pipe(catchError(this.handleError));
+}
+
+GetDefectComments(vesselId,defectId):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetDefectComments/'+vesselId+'/'+defectId,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+GetMyDefectComments(vesselId,defectId):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetMyDefectComments/'+vesselId+'/'+defectId,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+//#endregion
+
+
 //#region  PMS Overview Search
 
 ComponentSearch(formData): Observable<any> {

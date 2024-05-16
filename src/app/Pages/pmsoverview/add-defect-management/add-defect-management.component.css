@@ -1,0 +1,8 @@
+.red
+{
+  color:#f54141 !important;
+}
+
+.chat-content-body {
+  height: calc(100% - 0rem) !important;
+}

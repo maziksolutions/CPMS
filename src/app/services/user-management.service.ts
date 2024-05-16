@@ -147,7 +147,9 @@ return this.httpClient.get<any[]>(`${this.linkurl}DesignationRoles?PageNumber=${
 getDesignationRole(status): Observable<any> {  
 return this.httpClient.get<any[]>(`${this.linkurl}getDesignationRole/${status}`, httpOptions);
 }
-
+getDesignationRoleBySite(status,type): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getDesignationRoleBySite/${status}/${type}`, httpOptions);
+  }
 addDesignationRoles(formData): Observable<any> {
 return this.httpClient.post<any>(this.linkurl + 'addDesignationRoles', formData, httpOptions)
 .pipe(catchError(this.handleError));
