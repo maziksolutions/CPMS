@@ -20,7 +20,7 @@
           <h5 class="mb-0">Defect Details</h5>
         </div>
         <div class="col-auto ms-auto"> 
-            <button  type="button" *ngIf="DefectId >0" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+            <button  type="button" *ngIf="defectId >0" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
                 (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
                 aria-label=""><i class="fas fa-edit"></i></button>
 
@@ -28,7 +28,7 @@
                 id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""
                 [disabled]="defectForm.invalid || !defectForm.dirty" ><i class="fas fa-save"></i></button>
 
-                <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                <button type="button" id="btnBack" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
                 [routerLink]="['/pmsOverview/maintenanceForecast']" data-bs-placement="top"
                pTooltip="Go to Maintenance Forecast" tooltipPosition="bottom" aria-label=""
                 style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
@@ -57,22 +57,37 @@
                 </div>
             <div class="col-lg mb-2">
                 <h6 class="text-900 mb-2">Defect Category</h6>
-                <select class="form-control form-small form-select" formControlName="defectCategoryId" required>
+                <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
                     <option value="" disabled>Select Category</option>
                     <option *ngFor="let item of categories" value="{{item.categoryId}}">
                       {{item.categoryName | titlecase}}
                     </option>
                   </select>
-                </div>
+                </div> 
             <div class="col-lg mb-2">
                 <h6 class="text-900 mb-2">If other, please specify</h6>
                 <fieldset class="form-group mb-0">
          <input type="text" class="form-control form-small" placeholder="" formControlName="others">
        </fieldset>
                 </div>
-            
 </div>
 <div class="row g-3 mb-3">
+  <div class="col-lg mb-2">
+    <h6 class="text-900 mb-2">Defect Type</h6>
+    <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
+        <option value="" disabled>Select Category</option>
+        <option *ngFor="let item of defects" value="{{item.defectTypeId}}">
+          {{item.defectType | titlecase}}
+        </option>
+      </select>
+    </div>
+    <div class="col-lg mb-2">
+      <h6 class="text-900 mb-2">If other, please specify</h6>
+      <fieldset class="form-group mb-0">
+<input type="text" class="form-control form-small" placeholder="" formControlName="otherTypes">
+</fieldset>
+      </div>
+
   <div class="col-lg mb-2">
     <h6 class="text-900 mb-1">Identified Date</h6>
     <fieldset class="form-group mb-0">
@@ -84,45 +99,35 @@
              <fieldset class="form-group mb-0">
       <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate">
     </fieldset>
-             </div>
-<div class="col-lg mb-2">
-             <h6 class="text-900 mb-1">Rectified Date</h6>
-             <fieldset class="form-group mb-0">
-      <input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
-    </fieldset>
-             </div>			
-             <div class="col-lg mb-2">
-              <h6 class="text-900 mb-1">Ship Component</h6>
-              <fieldset class="form-group mb-0">
-                <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
-                styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchComponents($event)"
-                (onSelect)="getEngPosts($event.value)">
-                <ng-template let-selected pTemplate="item">
-                    <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-                        <div>
-                          {{selected.shipComponentDetails}}
-                        </div>
-                    </div>
-                </ng-template>
-            </p-autoComplete>
-
-
-     </fieldset>
-              </div>	
-
-              
-              
+             </div>	
   </div>
-  <div class="row g-3 mb-3">   
+  <div class="row g-3 mb-3"> 
     <div class="col-lg mb-2">
-      <h6 class="text-900 mb-1">Shore Assistence Required</h6>
-    <select class="form-control form-small form-select w-100" id="" formControlName="shoreAssistenceRequired">
-        <option value="" disabled>Select</option>
-        <option>Drydock</option>
-        <option selected>Repair Order</option>
-        <option>Not Required</option>
-      </select>
-  </div>
+      <h6 class="text-900 mb-1">Rectified Date</h6>
+      <fieldset class="form-group mb-0">
+<input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
+</fieldset>
+      </div>			
+      <div class="col-lg mb-2">
+       <h6 class="text-900 mb-1">Ship Component</h6>
+       <fieldset class="form-group mb-0">
+         <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchComponents($event)"
+         (onSelect)="getEngPosts($event.value)">
+         <ng-template let-selected pTemplate="item">
+             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                 <div>
+                   {{selected.shipComponentDetails}}
+                 </div>
+             </div>
+         </ng-template>
+     </p-autoComplete>
+
+
+</fieldset>
+       </div>    
+
+    
     <!-- <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">&nbsp;</h6>    
 <div class="form-check form-switch">
@@ -153,21 +158,28 @@
                 </select>
               </div>
 
-
+            </div>
+            <div class="row g-3  mb-3">  
+              <div class="col-lg mb-2">
+                <h6 class="text-900 mb-1">Shore Assistence Required</h6>
+              <select class="form-control form-small form-select w-100" id="" formControlName="shoreAssistenceRequired">
+                  <option value="" disabled>Select</option>
+                  <option>Drydock</option>
+                  <option selected>Repair Order</option>
+                  <option>Not Required</option>
+                </select>
+            </div>
     <div class="col-lg mb-2">
           <h6 class="text-900 mb-1">Order Number</h6>
         <input type="text" class="form-control form-small" placeholder="" formControlName="orderNumber" readonly>
       </div>
     
          
-    </div>
-    <div class="row g-3">  
+ 
       <div class="col-lg mb-2">
         <h6 class="text-900 mb-1">Order Created Date</h6>
       <input type="text" class="form-control form-small" placeholder="" formControlName="orderCreatedDate" readonly>
     </div>
-    <div class="col-lg mb-2"></div>
-    <div class="col-lg mb-2"></div>
     <div class="col-lg mb-2"></div>
     </div> 
     <div class="row g-3"> 
@@ -217,7 +229,7 @@
   </form>
 
 
-  <div *ngIf="DefectId>0" class="card mb-3">
+  <div *ngIf="defectId>0" class="card mb-3">
     <div class="card-header bg-light" (click)="CommentTabClick()">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse"
@@ -481,3 +493,5 @@
       
     </div>
   </div>
+
+  

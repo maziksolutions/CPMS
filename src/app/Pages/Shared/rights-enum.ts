@@ -20,7 +20,7 @@ export enum registerNavEnum {
     maintenanceReference = 'maintenanceReference',
     // maintenanceProcedure    
     maintenanceProcedure = 'maintenanceProcedure',
-  
+    defectType = 'defectType',
     // makerMaster 
     makerMaster = 'makerMaster',
     reasonMaster = 'reasonMaster',

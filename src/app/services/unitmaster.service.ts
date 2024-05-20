@@ -596,4 +596,32 @@ private handleError(error: HttpErrorResponse) {
   return throwError("Some thing went wrong.Please check with administrator.");
 }
 
+
+
+//Get component Consition data
+getDefectTypes(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}defectTypes/${status}`, httpOptions);
+}
+filterDefectTypes(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}filterDefectTypes?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+getDefectTypeById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'defectType/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+// Add New unit
+addDefectType(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addDefectType', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+archiveDefectType(defectType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveDefectType/`, defectType, httpOptions);  
+}  
+
+UnArchiveDefectType(defectType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnArchiveDefectTypes/`, defectType, httpOptions);  
+}  
+//#endregion
+
+
 }

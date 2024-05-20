@@ -132,7 +132,7 @@ font-weight: 600;
     background-color:#d51f1f!important;
   }
   .redDefect{
-    background-color:#d51f1f!important;
+    color:#d51f1f!important;
   }
   ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
     height: 27px !important;
@@ -182,4 +182,8 @@ font-weight: 600;
   ::ng-deep .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
     width: 10px !important;
     height: 10px !important;
+  }
+
+  .overdue{
+    background: #ffa8a8 !important;
   }

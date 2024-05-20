@@ -154,7 +154,7 @@
                 </a>
                 <ul class="nav collapse" id="register" [ngClass]="{'show': routeUrl=='master'}">
                   <li id="jobType"
-                    [ngClass]="{'active': (abUrl=='jobType' || abUrl=='attachmentType' || abUrl=='inventorytype'|| abUrl=='componentType' )}"
+                    [ngClass]="{'active': (abUrl=='jobType' || abUrl=='attachmentType' || abUrl=='inventorytype'|| abUrl=='componentType' || abUrl=='defectType' )}"
                     *ngIf="rights[0]?.viewRight" class="nav-item"><a class="nav-link" routerLink="/master/jobType"
                       aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Type Master</span>

@@ -92,6 +92,13 @@
                 </select>
               </fieldset>
             </div>
+            <div class="col">
+              <div class="form-check form-switch p-l-0">
+                  <label class="form-check-label text-bold-600" for="">Other specification required</label> &nbsp; &nbsp;
+                  <input class="form-check-input float-none m-l-0" id="" type="checkbox"
+                  [(ngModel)]="otherToggle"  formControlName="otherRequired">
+                </div>
+          </div>
           </div>
           <div class="row mb-2">
             <div class="col">
@@ -157,6 +164,13 @@
                       <p-sortIcon field="description"></p-sortIcon>
                     </div>      
                   </th>
+                  <th pSortableColumn="otherRequired" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Other Specification Required
+                      <p-columnFilter type="text" field="otherRequired" display="menu"></p-columnFilter>
+                      <p-sortIcon field="otherRequired"></p-sortIcon>
+                    </div>      
+                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
@@ -182,6 +196,10 @@
                     <span [ngClass]="{'red':data.isDeleted==true}"> 
                         {{data.description}}</span>     
                 </td>
+                <td>                    
+                  {{data.otherRequired==true?'Yes':'No'}}    
+                 </td>
+
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">

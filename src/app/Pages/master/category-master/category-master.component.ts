@@ -19,7 +19,7 @@ declare let Swal, $, PerfectScrollbar: any;
   providers: [DialogService]
 })
 export class CategoryMasterComponent implements OnInit {
-  dataSource:any[];  errorMsg;
+  dataSource:any[];  errorMsg; otherToggle: boolean = false;
   indLoading = false; page: number = 1;
   status: number = 0;deletetooltip:any;
   math: Math = Math;
@@ -62,9 +62,8 @@ export class CategoryMasterComponent implements OnInit {
         categoryName: ['', [Validators.required]],
         categoryCode: ['', [Validators.required]],
         categoryType: ['', [Validators.required]],
-        description: ['']
-  
-  
+        description: [''],
+        otherRequired: ['']  
       });
   
       this.searchForm = this.fb.group({

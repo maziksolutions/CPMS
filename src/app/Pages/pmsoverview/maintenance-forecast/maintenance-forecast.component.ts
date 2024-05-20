@@ -23,6 +23,7 @@ import { Keys } from '../../Shared/localKeys';
 import { MenuItem } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
+import { DialogService } from 'primeng/dynamicdialog';
 //1.5.2024
 
 import { Title } from '@angular/platform-browser';
@@ -37,6 +38,7 @@ interface EventGroupMeta {
  // changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './maintenance-forecast.component.html',
   styleUrls: ['./maintenance-forecast.component.css'],
+  providers: [DialogService]
 })
 export class MaintenanceForecastComponent implements OnInit {
 
@@ -591,6 +593,13 @@ export class MaintenanceForecastComponent implements OnInit {
       this.activeTab = 'tab3';
       this.loadUserFleetData();
     }
+    else if (localStorage.getItem('Def') == 'True')
+      {
+        $('.nav-tabs a[href="#tab5"]').tab('show');
+        $('#tablink5').addClass('active');      
+        this.activeTab = 'tab5';
+        this.loadDefectData(0);
+      }
     else
     {      
       //$('#tab1').tab('show');      
@@ -602,7 +611,7 @@ export class MaintenanceForecastComponent implements OnInit {
     }
 
      localStorage.setItem('JC', 'False');
-      
+     localStorage.setItem('Def', 'False');
     }
   }
   get sfm() { return this.searchForm.controls };

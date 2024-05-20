@@ -27,6 +27,8 @@ import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-
 import { EmailComponent } from './email/email.component';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { LogsComponent } from './logs/logs.component';
+import { DefectTypeComponent } from './defect-type/defect-type.component';
+
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -55,6 +57,8 @@ const routes: Routes = [
       { path: "configureemail", component: EmailComponent,canActivate:[Guard]},
       {path: 'FileExplorer',component: FileExplorerComponent,canActivate:[Guard]},
       {path: 'logs',component: LogsComponent,canActivate:[Guard]},
+      {path: 'defectType',component: DefectTypeComponent,canActivate:[Guard]},
+      
 ]}
 ];
 

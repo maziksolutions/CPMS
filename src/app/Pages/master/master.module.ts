@@ -40,6 +40,7 @@ import { DialogModule } from 'primeng/dialog';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { TreeTableModule } from 'primeng/treetable';
 import { LogsComponent } from './logs/logs.component';
+import { DefectTypeComponent } from './defect-type/defect-type.component';
 @NgModule({
   declarations: [
     JobTypeComponent,
@@ -67,6 +68,7 @@ import { LogsComponent } from './logs/logs.component';
     EmailComponent,
     FileExplorerComponent,
     LogsComponent,
+    DefectTypeComponent,
   ],
   imports: [
     CommonModule,
