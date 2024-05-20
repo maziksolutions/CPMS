@@ -257,6 +257,9 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   onSubmit() {
+    if (this.CompareDates() == false) {
+      return
+    }
     this.targetLoc = environment.location;
     if (this.targetLoc == 'Vessel' || this.VesselSelect == true) {
       this.defectForm.controls.site.setValue('Vessel');
@@ -322,10 +325,7 @@ export class AddDefectManagementComponent implements OnInit {
 
   //#region  Comments
   onSubmitComments() {
-    if (this.CompareDates() == false) {
-      return
-    }
-
+  
 
     if (this.cfm.remarks.value == '') {
       this.swal.info('Please enter comment');
@@ -635,26 +635,20 @@ export class AddDefectManagementComponent implements OnInit {
     var identifiedDate = this.defectForm.controls.identifiedDate.value
     var targetDate = this.defectForm.controls.targetDate.value
     var rectifiedDate = this.defectForm.controls.rectifiedDate.value
-
     if (rectifiedDate != null && rectifiedDate != undefined) {
-      if (identifiedDate.getTime() > targetDate.getTime()) {
+      if (new Date(identifiedDate).getTime() > new Date(targetDate).getTime()) {
         this.swal.error("Target date cannot be less than identified date. Please check.")
         return false;
       }
-      else if (identifiedDate.getTime() > rectifiedDate.getTime()) {
+      else if (new Date(identifiedDate).getTime() > new Date(rectifiedDate).getTime()) {
         this.swal.error("Rectified date cannot be less than identified date. Please check.");
         return false;
-      }
-      else if (targetDate.getTime() > rectifiedDate.getTime()) {
-        this.swal.error("Target date cannot be less than rectified date. Please check.");
-        return false;
-      }
+      }      
       else {
         return true;
       }
-
     }
-    else if (identifiedDate.getTime() > targetDate.getTime()) {
+    else if (new Date(identifiedDate).getTime() > new Date(targetDate).getTime()) {
       this.swal.error("Target date cannot be less than identified date. Please check.")
       return false;
     }
