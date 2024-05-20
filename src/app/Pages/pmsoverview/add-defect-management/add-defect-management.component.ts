@@ -135,6 +135,14 @@ export class AddDefectManagementComponent implements OnInit {
     $("#btnEdit").show();
     $("#btnSubmit").hide();
     $("#btnBack").attr("disabled", false);
+    $("#AttachmentType").prop("disabled", false);
+    $("#description").attr("disabled", false);
+    $("#simpleAttach").prop("disabled", false);
+    $("#simpleAttachType").prop("disabled", false);
+    $("#fileSelectSimple").attr("disabled", false);
+    $("#descriptionSimple").attr("disabled", false);
+    
+    
   }
 
   editComponent() {
@@ -732,7 +740,7 @@ DeleteCommentAttachment() {
   title = "you want to archive data."
 
   // }
-  const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
+  const numSelected = this.attachmentCommentdataSource.filter((val) => this.selectionCommentattachment?.includes(val));
   if (numSelected.length > 0) {
     Swal.fire({
       title: 'Are you sure?',
@@ -772,7 +780,7 @@ UnArchiveCommentDataachment() {
 
   // }
 
-  const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
+  const numSelected = this.attachmentCommentdataSource.filter((val) => this.selectionCommentattachment?.includes(val));
   if (numSelected.length > 0) {
 
     Swal.fire({

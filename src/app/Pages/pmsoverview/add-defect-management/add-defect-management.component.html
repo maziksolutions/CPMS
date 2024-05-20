@@ -320,7 +320,7 @@
           <h6 class="text-900 mb-1">Attachments</h6>
         <hr>
           <div class="form-inline float-end">
-            <select class="form-control form-small form-select" #docStatusAttach
+            <select class="form-control form-small form-select" id="simpleAttach" #docStatusAttach
             (change)="loadattachment($any($event.target).value)" >
                       <option selected="" value="0">Active Data</option>
                       <option value="1">Archive Data</option>
@@ -348,7 +348,7 @@
                   <div class="row mb-3">
                     <div class="col-8">
                       <fieldset class="form-group mb-0">
-                        <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId">
+                        <select class="form-control form-small form-select" id="simpleAttachType" formControlName="attachmentTypeId">
                           <option value="" disabled>Select Attachment Type</option>
                           <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
                             {{item.attachmentTypeName | titlecase}}
@@ -361,14 +361,14 @@
                       <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
                         Select File</a>                
     
-                      <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput
+                      <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput id="fileSelectSimple"
                         multiple="true" />
                     </div>
                   </div>
                   <div class="row mb-3">
                   <div class="col-8">
                     <fieldset class="form-group mb-0">
-                        <textarea class="form-control form-small" id="" rows="3" placeholder="Description" maxlength="200" formControlName="description" required></textarea>
+                        <textarea class="form-control form-small" id="descriptionSimple" rows="3" placeholder="Description" maxlength="200" formControlName="description" required></textarea>
                     </fieldset>
                   </div>
                   <div class="col-4">
@@ -540,7 +540,7 @@
             <div class="row mb-3">
               <div class="col">
                 <fieldset class="form-group mb-0">
-                  <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId">
+                  <select class="form-control form-small form-select" id="AttachmentType" formControlName="attachmentTypeId">
                     <option value="" disabled>Select Attachment Type</option>
                     <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
                       {{item.attachmentTypeName | titlecase}}
@@ -550,7 +550,7 @@
               </div>
               <div class="col">
                 <fieldset class="form-group mb-0">
-                    <textarea class="form-control form-small" id="" rows="2" placeholder="Description" maxlength="200" formControlName="description"></textarea>
+                    <textarea class="form-control form-small" id="description" rows="2" placeholder="Description" maxlength="200" formControlName="description"></textarea>
                 </fieldset>
               </div>
               <div class="col-xl-6 col-lg-12">
