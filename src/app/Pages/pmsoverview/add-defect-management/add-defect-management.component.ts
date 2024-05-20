@@ -125,15 +125,16 @@ export class AddDefectManagementComponent implements OnInit {
   cancelEditComponent() {
     $("input").attr("disabled", true);
     $("#compAttach").attr("disabled", false);
+   
     $("select").attr("disabled", true);
     $('#compLoadAttach').prop('disabled', false);
     $("textarea").attr("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
     $("#btnBack").attr("disabled", false);
-
     $("#btnEdit").show();
     $("#btnSubmit").hide();
+    $("#btnBack").attr("disabled", false);
   }
 
   editComponent() {
