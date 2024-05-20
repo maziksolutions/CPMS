@@ -62,7 +62,7 @@ getParentGroups(shipId,site):Observable<any>{
 
 
 GetShipPmslist(formData): Observable<any> {
-  return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23')}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&','%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
 }
 
 ExcelShipPmslist(formData): Observable<any> {
@@ -742,7 +742,7 @@ AddComponentJobLink(formData): Observable<any> {
 
 //#region  Ship Spare Assemblys
 getspareAssemblys(formData): Observable<any> { 
-  return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&','%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
 }
 
 ExcelspareAssemblys(formData): Observable<any> { 
