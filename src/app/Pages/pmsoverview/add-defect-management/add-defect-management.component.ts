@@ -141,6 +141,7 @@ export class AddDefectManagementComponent implements OnInit {
     $("#simpleAttachType").prop("disabled", false);
     $("#fileSelectSimple").attr("disabled", false);
     $("#descriptionSimple").attr("disabled", false);
+    $("#remarks").attr("disabled", false);
     
     
   }
