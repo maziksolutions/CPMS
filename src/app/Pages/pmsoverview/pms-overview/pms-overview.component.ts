@@ -881,7 +881,6 @@ onComponentCategorySelect(event: any) {
 
   }
 }
-
 onComponentCategorySelectAll(event: any) {
   if (event)
     this.selectComponentCategory = event.map((x: { categoryId: any; }) => x.categoryId);
