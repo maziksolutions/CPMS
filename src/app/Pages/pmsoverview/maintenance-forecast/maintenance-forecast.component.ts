@@ -4206,7 +4206,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
 
   generateExcelDefect() {
     if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
+      this.swal.info("Please select vessel to get Defect details.")
     }
     else {
       this.selectionDefect=[];
@@ -4243,7 +4243,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: item.defectNumber, DefectCategory: item.categoryName, IFD: '', BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
+      VesselName: item.vesselName, DefectNumber: item.defectNumber,Status : item.defectStatus, DefectCategory: item.categoryName, IFD: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
       TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
       RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
       JobAssignedTo: item.roleName,
