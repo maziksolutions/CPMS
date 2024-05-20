@@ -20,7 +20,7 @@
           <h5 class="mb-0">Defect Details</h5>
         </div>
         <div class="col-auto ms-auto"> 
-            <button  type="button" *ngIf="defectId >0" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+            <button  type="button" *ngIf="DefectId >0" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
                 (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
                 aria-label=""><i class="fas fa-edit"></i></button>
 
@@ -229,7 +229,7 @@
   </form>
 
 
-  <div *ngIf="defectId>0" class="card mb-3">
+  <div *ngIf="DefectId>0" class="card mb-3">
     <div class="card-header bg-light" (click)="CommentTabClick()">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse"
@@ -251,19 +251,21 @@
               <div class="card-body d-flex p-0">				
                 <div class="tab-content card-chat-content"> 
                   <div class="tab-pane card-chat-pane active" role="tabpanel" aria-labelledby="chat-link-1">
-                    <div class="chat-content-body" style="display: inherit;">
-                      <div class="chat-content-scroll-area scrollbar">
+                    <div class="chat-content-scroll-area scrollbar" >
+                    <div class="chat-content-body"  style='overflow:scroll;overflow-x:hidden;max-height:300px;' id="scroll">
                         <div class="d-flex p-3">
                           <div class="flex-1">
                             <div class="w-xxl-75">
-                              <span *ngFor="let item of dataSourceComments">
-                              <div class="hover-actions-trigger d-flex align-items-center">
-                                <div class="chat-message bg-200 py-1 px-2 rounded-2" [ngClass]="{'bg-primary text-white':item.userId==userId}">
+                              <span *ngFor="let item of dataSourceComments" >
+                              <div class="hover-actions-trigger d-flex align-items-center" >
+                                <div class="chat-message bg-200 py-1 px-2 rounded-2" [ngClass]="{'bg-primary text-white':item.userId==userId}" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)">
                                   {{item.remarks}}
                                 </div>
                    <ul class="position-relative list-inline mb-0 text-400 ms-2">
-                                  <li class="list-inline-item"><a class="chat-option"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Attachment" tooltipPosition="bottom"><span class="fas fa-paperclip"></span></a></li>
-                                  <li *ngIf="item.userId==userId" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
+
+                                  <li class="list-inline-item" *ngIf="(item.isFileAttached>0 && this.userId!=item.userId)|| (this.userId==item.userId) "><a class="chat-option"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Attachment" href="javascript:void(0)" (click)="openAttachmentPopup(item.defectRemarkId,item.vesselId,item.userId)" tooltipPosition="bottom"><span [ngClass]="{attached:item.isFileAttached>0}" class="fas fa-paperclip"></span></a></li>
+
+                                  <li *ngIf="item.userId==userId" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" href="javascript:void(0)" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
                                 </ul>
                               </div>
                               <div class="text-400 fs--2 mb-3 text-600">
@@ -304,8 +306,8 @@
                     </div> -->
 <input type="text" class="form-control form-small" formControlName="remarks" placeholder="Type your message">
 
-                    <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label>
-                    <button class="btn btn-sm btn-send" type="submit">Send</button>
+                    <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
+                    <button class="btn btn-sm btn-primary" type="submit">Send</button>
                   <!-- </form> -->
                 </form>
                 </div>
@@ -313,12 +315,6 @@
             </div>
            </div>
 
-
-
-
-
-
-           
         </div>
         <div class="col-lg-6">
           <h6 class="text-900 mb-1">Attachments</h6>
@@ -494,4 +490,229 @@
     </div>
   </div>
 
-  
+  <div class="modal fade" id="openAttachmentModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Comments Attachments
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <!-- <div class="float-end">   -->
+              <div class="form-inline float-end">
+                <select id="compLoadAttach" class="form-control form-small form-select compLoadAttach"  #docStatusComment
+                (change)="loadCommentAttachment($any($event.target).value)">
+                <option selected="" value="0">Active Data</option>
+                <option value="1">Archive Data</option>
+                <option value="2">All Data</option>
+              </select>
+              <span class="p-l-10 p-r-10 mm-t-3">|</span>
+              <a *ngIf="this.userId==this.CommentUserId" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse"  aria-expanded="true" data-bs-target="#collapse4" 
+              aria-controls="collapse4"
+              ><i class="fas fa-plus text-primary"></i></a>
+              <a *ngIf="(docStatusComment.value=='0' || docStatusComment.value=='2') && (this.userId==this.CommentUserId)" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteCommentAttachment()"
+              data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                  class="fas fa-trash text-danger"></i></a>
+                  <a *ngIf="(docStatusComment.value=='1')&& (this.userId==this.CommentUserId)" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveCommentDataachment()"
+                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                      class="fas fa-trash-restore text-primary"></i></a>
+                  <a *ngIf="(docStatusComment.value=='2')&& (this.userId==this.CommentUserId)" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveCommentDataachment()"
+                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                      class="fas fa-trash-restore text-primary"></i></a>
+                      &nbsp;
+                      <button type="button"  (click)="CloseAttachment()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+              </div>
+             
+
+            <!-- </div> -->
+          </div>
+
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+          <div class="accordion-collapse collapse mb-3" id="collapse4" aria-labelledby="heading1"
+          data-bs-parent="#accordionExample">
+          <form (ngSubmit)="submitCommentAttachmentfrm(commentAttachmentfrm)" [formGroup]="commentAttachmentfrm">
+            <div class="row mb-3">
+              <div class="col">
+                <fieldset class="form-group mb-0">
+                  <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId">
+                    <option value="" disabled>Select Attachment Type</option>
+                    <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
+                      {{item.attachmentTypeName | titlecase}}
+                    </option>
+                  </select>
+                </fieldset>
+              </div>
+              <div class="col">
+                <fieldset class="form-group mb-0">
+                    <textarea class="form-control form-small" id="" rows="2" placeholder="Description" maxlength="200" formControlName="description"></textarea>
+                </fieldset>
+              </div>
+              <div class="col-xl-6 col-lg-12">
+                <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
+                <a class="btn btn-primary form-small" (click)="fileInputComment.click()"> <i class="fas fa-paperclip"></i>
+                  Select File</a>                
+
+                <input style="display: none" #Commentattachments id="compAttach"  type="file" (change)="CommentFileSelect($event)" #fileInputComment multiple="true"  />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-2">
+                <button type="submit" [disabled]="commentAttachmentfrm.invalid" class="btn btn-primary form-small m-r-5"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Save"
+                  aria-label=""><i class="fas fa-save"></i></button>
+                  <button type="button" (click)="clearCommentAttachmentfrm()" class="btn btn-danger form-small"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Cancel"
+                  aria-label=""><i class="fas fa-ban"></i></button>
+              </div>
+            </div>
+          </form>
+          <hr class="mb-3">
+          <div id="" class="table-responsive scrollbar">
+            <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
+              <thead class="bg-primary text-white">
+                <tr>
+                  <th>File</th>
+                  <th>File Size (KB)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let selected of listOfCommentFiles; let index = index">
+                  <td>{{ selected.name }}</td>
+                  <td>{{ selected.size/1024 | number:'1.0-0' }}</td>
+                  <td>
+                    <a class="px-2 m-r-1" type="button" (click)="removeCommentSelectedFile(index)" data-bs-toggle="tooltip"
+                      data-bs-placement="top" title="" data-bs-original-title="Delete" aria-label=""><i
+                        class="fas fa-trash text-danger"></i></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xl-12 col-lg-12">
+            <p-table #dt1 [value]="attachmentCommentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="20"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                   [(selection)]="selectionCommentattachment" 
+                  >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatusComment.value!='2' && this.userId==this.CommentUserId"></p-tableHeaderCheckbox>
+                    </th>
+          
+                      <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Attachment Type
+                          <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filename" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            File Name
+                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filename"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="description" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Description
+                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-sortIcon field="description"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filesize" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Size
+                          <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filesize"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th  pSortableColumn="uploadeddatetime" pResizableColumn >
+                        <div *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" class="p-d-flex p-jc-between p-ai-center">
+                            Upload Date
+                          <p-columnFilter type="text" field="uploadeddatetime" display="menu"></p-columnFilter>
+                          <p-sortIcon field="uploadeddatetime"></p-sortIcon>
+                        </div>    
+                        <div *ngIf="docStatusComment.value=='1'" class="p-d-flex p-jc-between p-ai-center">
+                            Removed on
+                          <p-columnFilter type="text" field="uploadeddatetime" display="menu"></p-columnFilter>
+                          <p-sortIcon field="uploadeddatetime"></p-sortIcon>
+                        </div>   
+                      </th>
+                      <th  pSortableColumn="Uploadedby" pResizableColumn >
+                        <div *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" class="p-d-flex p-jc-between p-ai-center">
+                            Uploaded by 
+                          <p-columnFilter type="text" field="Uploadedby" display="menu"></p-columnFilter>
+                          <p-sortIcon field="Uploadedby"></p-sortIcon>
+                        </div>    
+                        <div *ngIf="docStatusComment.value=='1'" class="p-d-flex p-jc-between p-ai-center">
+                            Removed by
+                          <p-columnFilter type="text" field="Uploadedby" display="menu"></p-columnFilter>
+                          <p-sortIcon field="Uploadedby"></p-sortIcon>
+                        </div>   
+                      </th>
+                      <th pSortableColumn="filess" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                        </div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        <p-tableCheckbox *ngIf="this.userId==this.CommentUserId" [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
+                        <a (click)="UpdateComponentAttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
+                          data-bs-toggle="collapse"  aria-expanded="true">
+                          {{data.attachmentTypeName}}</a>    
+                    </td>
+                    <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
+          
+                    </td>
+                    <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
+                    </td>
+                    <td >
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.fileSize}} KB</span>
+                    </td>
+                    <td>
+                        <span *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" [ngClass]="{'red':data.isDeleted==true}"> {{data.recDate |date:'dd-MMM-yyyy'}}
+                        </span>
+                        <span *ngIf="docStatusComment.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{data.modifiedDate |date:'dd-MMM-yyyy'}}
+                        </span>
+                    </td>
+                    <td>
+                        <span *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.createdBy)}}</span>
+                          <span *ngIf="docStatusComment.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.modifiedBy)}}</span>
+                    </td>
+                    <td>
+                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+                    </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>

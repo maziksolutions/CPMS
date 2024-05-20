@@ -11,30 +11,38 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-defect-management',
   templateUrl: './add-defect-management.component.html',
-  styleUrls: ['./add-defect-management.component.css']
+  styleUrls: ['./add-defect-management.component.css'],
+  providers: [DialogService]
 })
 export class AddDefectManagementComponent implements OnInit {
-  @ViewChild('attachments') fileInput: ElementRef; listOfFiles: any[] = [];
+  @ViewChild('Commentattachments') fileInputComment: ElementRef;
+  @ViewChild('attachments') fileInput: ElementRef;
+  
+  listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
   defects: any;
-  desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[]; fileToUpload: File; fileUrl;
-  VesselId: any; defectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
-  selectedCompoCode: string; defect: boolean = false; fileList: File[] = []; vessels: any[];
+  desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[];attachmentCommentdataSource: any[]; fileToUpload: File;commentFileToUpload: File; fileUrl;
+  VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
+  selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];commentFileList: File[] = []; vessels: any[];
   defectTT: boolean; dataSourceComments: any[]; dataSourceMyComments: any[];
-  UserRoleId: any; selectionattachment: any[]; attachmentfrm: FormGroup;
-  userId: any; flagAttach: number; userData: any[]; myFiles: string[] = [];
-  DefectRemarkId: any; atttachmentTotal: any; pkey: number = 0;
+  UserRoleId: any; selectionattachment: any[];selectionCommentattachment: any[]; attachmentfrm: FormGroup;
+  userId: any; flagAttach: number;flagCommentAttach: number; userData: any[]; myFiles: string[] = [];
+  DefectRemarkId: any; atttachmentTotal: any;atttachmentCommentTotal: number=0; pkey: number = 0;commentMyFiles: string[] = [];
   RemarksDate: any; attachmenttypelist: any; FileName: string = "Choose file";
+  DefectRemarksId: any;commentAttachmentfrm: FormGroup;CommentFileName: string = "Choose file";
+  CommentUserId: any;
+  hash: any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
-    this.defectId = this.route.snapshot.paramMap.get('id');
+    this.DefectId = this.route.snapshot.paramMap.get('id');
     this.VesselId = this.route.snapshot.paramMap.get('vesselId');
 
     localStorage.setItem('Def', 'True');
@@ -76,8 +84,18 @@ export class AddDefectManagementComponent implements OnInit {
       shipAttachmentId: [0],
       attachmentTypeId: ['', [Validators.required]],
       tableName: ['tblDefect'],
-      tablePkeyId: [this.defectId],
+      tablePkeyId: [this.DefectId],
       pageName: ['Defect Management'],
+      attachment: [''],
+      description: ['', [Validators.required]],
+      vesselId: [this.VesselId]
+    });
+    this.commentAttachmentfrm = this.fb.group({
+      shipAttachmentId: [0],
+      attachmentTypeId: ['', [Validators.required]],
+      tableName: ['tblDefectRemarks'],
+      tablePkeyId: [''],
+      pageName: ['Defect Remarks'],
       attachment: [''],
       description: ['', [Validators.required]],
       vesselId: [this.VesselId]
@@ -87,9 +105,9 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
 
-    if (parseInt(this.defectId) > 0) {
+    if (parseInt(this.DefectId) > 0) {
       this.cancelEditComponent();
-      this.UpdateDefectData(this.defectId);
+      this.UpdateDefectData(this.DefectId);
     }
 
     else {
@@ -102,10 +120,13 @@ export class AddDefectManagementComponent implements OnInit {
   get dfm() { return this.defectForm.controls };
   get cfm() { return this.commentsForm.controls };
   get afm() { return this.attachmentfrm.controls };
+  get cafm() { return this.commentAttachmentfrm.controls };
 
   cancelEditComponent() {
     $("input").attr("disabled", true);
+    $("#compAttach").attr("disabled", false);
     $("select").attr("disabled", true);
+    $('#compLoadAttach').prop('disabled', false);
     $("textarea").attr("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
@@ -271,22 +292,22 @@ export class AddDefectManagementComponent implements OnInit {
     //   this.defectForm.controls.jobAssignedType.setValue(false);
     // }
     const formData = new FormData();
-    if (this.defectId > 0) {
-      this.defectForm.controls.defectId.setValue(this.defectId);
+    if (this.DefectId > 0) {
+      this.defectForm.controls.defectId.setValue(this.DefectId);
     }
     formData.append('data', JSON.stringify(this.defectForm.value));
     this.shipmasterService.AddDefectData(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
-          this.defectId = data.defectId;
+          this.DefectId = data.defectId;
           this.cancelEditComponent();
           this.getDefectNumber(data.defectId)
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          this.defectId = data.defectId;
+          this.DefectId = data.defectId;
           this.cancelEditComponent();
         }
         else if (data.message == "duplicateCode") {
@@ -331,7 +352,7 @@ export class AddDefectManagementComponent implements OnInit {
       this.swal.info('Please enter comment');
       return;
     }
-    this.cfm.defectId.setValue(this.defectId);
+    this.cfm.defectId.setValue(this.DefectId);
     const formData = new FormData();
     if (this.targetLoc == 'Office') {
       this.cfm.site.setValue('Office');
@@ -372,6 +393,12 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   CommentTabClick() {
+            $('html,body').animate({
+                scrollTop: $("#scroll").offset().top
+            },
+                'slow');
+            $("#scroll").animate({ scrollTop: $('#scroll').prop("scrollHeight")}, 1000);
+
     this.loadComments();
     this.fillattachmenttype();
     this.loadattachment(0);
@@ -381,10 +408,10 @@ export class AddDefectManagementComponent implements OnInit {
     if (localStorage.getItem('searchVessel')) {
       this.VesselId = localStorage.getItem('searchVessel');
     }
-    this.shipmasterService.GetDefectComments(this.VesselId, this.defectId)
+    this.shipmasterService.GetDefectComments(this.VesselId, this.DefectId)
       .subscribe(response => {
         this.dataSourceComments = response.data;
-
+        console.log(response.data);
       });
   }
 
@@ -400,7 +427,7 @@ export class AddDefectManagementComponent implements OnInit {
 
   loadattachment(status: number) {
     this.selectionattachment = [];
-    this.shipmasterService.getmattachment(status, 'Defect Management', this.defectId)
+    this.shipmasterService.getmattachment(status, 'Defect Management', this.DefectId)
       .subscribe(response => {
         this.flagAttach = status;
         this.attachmentdataSource = response.data;
@@ -495,7 +522,7 @@ export class AddDefectManagementComponent implements OnInit {
       return;
     }
     let formValues = form.value;
-    formValues.defectId = this.defectId;
+    formValues.defectId = this.DefectId;
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -656,4 +683,241 @@ export class AddDefectManagementComponent implements OnInit {
       return true;
     }
   }
+
+//#region Comments Attachment
+
+openAttachmentPopup(defectRemarkId, vesselId,userId) {
+  // if(this.userId==userId){
+    this.CommentUserId = userId;
+  $("#openAttachmentModal").modal('show');
+  this.DefectRemarksId = defectRemarkId;
+  this.VesselId = vesselId;
+  (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+  this.loadCommentAttachment(0);
+}
+// else{
+//   this.swal.info('This is not your comment.')
+// }
+// }
+
+CloseAttachment() {
+  $("#openAttachmentModal").modal('hide');
+  this.selectionCommentattachment = [];
+}
+
+loadCommentAttachment(status: number) {
+  this.selectionCommentattachment = [];
+  this.shipmasterService.getmattachment(status, 'Defect Remarks', this.DefectRemarksId)
+    .subscribe(response => {
+      this.flagCommentAttach = status;
+      this.attachmentCommentdataSource = response.data;
+      this.atttachmentCommentTotal = response.total;
+    });
+  this.loadUser();
+}
+
+DeleteCommentAttachment() {
+  if(this.userId==this.CommentUserId){
+  var message = ""
+  var title = "";
+
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+  message = "Archived successfully.";
+  title = "you want to archive data."
+
+  // }
+  const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
+  if (numSelected.length > 0) {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
+          this.selectionCommentattachment = [];
+          this.swal.success(message);
+          this.loadCommentAttachment(this.flagAttach);
+        })
+      }
+    })
+  } else {
+    this.swal.info('Select at least one row');
+  }
+}
+else{
+  this.swal.info('This is not your Comment.');
+}
+}
+UnArchiveCommentDataachment() {
+  if(this.userId==this.CommentUserId){
+  var message = ""
+  var title = "";
+  // if (this.flag == 1) {
+  message = "Un-archived successfully.";
+  title = "you want to un-archive data."
+  // }
+  // else {
+  //   message = "Archived successfully.";
+  //   title = "you want to archive data."
+
+  // }
+
+  const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
+  if (numSelected.length > 0) {
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
+          this.selectionCommentattachment = [];
+          this.swal.success(message);
+          this.loadCommentAttachment(this.flagAttach);
+        })
+
+      }
+    })
+
+  } else {
+    this.swal.info('Select at least one row')
+  }
+}
+else{
+  this.swal.info('This is not your Comment.');
+}
+}
+
+submitCommentAttachmentfrm(form: any) {
+  if (this.commentMyFiles.length === 0) {
+    this.swal.error('Firstly please add attachment ');
+    return;
+  }
+this.cafm.tablePkeyId.setValue(this.DefectRemarksId);
+  let formValues = form.value;
+  formValues.defectRemarkId = this.DefectRemarkId;
+  const fmdata = new FormData();
+  fmdata.append('data', JSON.stringify(formValues));
+  if (this.commentFileToUpload != null) {
+    this.commentMyFiles.forEach((f) => fmdata.append('attachment', f));
+    //fmdata.append('attachment', this.myFiles);
+  }
+  this.shipmasterService.addattachment(fmdata)
+    .subscribe(res => {
+      if (res.message == "data added") {
+        this.swal.success('Added successfully.');
+        this.clearCommentAttachmentfrm();
+        this.fileInputComment.nativeElement.value = null;
+        this.loadCommentAttachment(0);
+        this.commentMyFiles.length === 0;
+      }
+      else if (res.message == "updated") {
+        this.swal.success('Data has been updated successfully.');
+        this.clearCommentAttachmentfrm();
+        this.fileInputComment.nativeElement.value = null;
+        this.loadCommentAttachment(0);
+        this.commentMyFiles.length === 0;
+      }
+      else if (res.message == "duplicate") {
+        this.swal.info('Data already exist. Please enter new data');
+      }
+      else if (res.message == "not found") {
+        this.swal.info('Data exist not exist');
+      }
+      else {
+
+      }
+    });
+}
+
+clearCommentAttachmentfrm() {
+  this.commentMyFiles = [];
+  this.commentMyFiles.length === 0;
+  this.commentFileList = [];
+  this.commentFileList.length === 0;
+  this.listOfCommentFiles = [];
+  this.listOfCommentFiles.length === 0;
+  this.commentAttachmentfrm.controls.attachmentTypeId.setValue('');
+  this.commentAttachmentfrm.controls.description.setValue('');
+  (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+}
+
+CommentFileSelect(event) {
+  if (event.target.files.length > 0) {
+    const file = event.target.files[0];
+    this.commentFileToUpload = file;
+    this.CommentFileName = file.name;
+    for (var i = 0; i <= event.target.files.length - 1; i++) {
+      this.commentMyFiles.push(event.target.files[i]);
+      var selectedFile = event.target.files[i];
+      if (this.listOfCommentFiles.indexOf(selectedFile.name) === -1) {
+        this.listOfCommentFiles.push(selectedFile);
+        this.commentFileList.push(selectedFile);
+      }
+
+    }
+  } else {
+    this.CommentFileName = "Choose file";
+  }
+}
+removeCommentSelectedFile(index) {
+  // Delete the item from fileNames list
+  this.listOfCommentFiles.splice(index, 1);
+  // delete file from FileList
+  this.commentFileList.splice(index, 1);
+}
+
+showComponentAttachment(filePath) {
+  if (filePath.indexOf(".") !== -1) {
+    window.open(environment.url + filePath);
+  }
+  else {
+    this.swal.info('No attachment found');
+  }
+  $('.tooltip').remove();
+}
+getUserName(userId) {
+  var UserName = this.userData.filter(x => x.userId == userId);
+  return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
+}
+UpdateComponentAttachment(id) {
+  if(this.userId==this.CommentUserId){
+  (document.getElementById('collapse4') as HTMLElement).classList.remove("collapse");
+  (document.getElementById('collapse4') as HTMLElement).classList.add("show");
+  this.shipmasterService.GetattachmentById(id)
+    .subscribe((response) => {
+      if (response.status) {
+        this.commentAttachmentfrm.patchValue(response.data);
+        this.fileUrl = response.data.filePath;
+        this.pkey = response.data.shipAttachmentId;
+        // this.FileName = response.data.filename;
+      }
+    },
+      (error) => {
+
+      });
+    }
+    else{
+      (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+      return;
+    }
+}
+//#endregion
+
+
 }

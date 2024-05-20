@@ -6,3 +6,7 @@
 .chat-content-body {
   height: calc(100% - 0rem) !important;
 }
+
+.attached{
+  color: #154876 !important;
+}
