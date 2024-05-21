@@ -1068,19 +1068,20 @@ onComponentTypeDeSelectAll(event: any) {
   SearchReset() {
     //this.loadTemplateTree(this.sfm.types.value);
     this.loadShipComponentList(1, 'component');
-    this.OverviewSearchForm.reset();  
+   // this.OverviewSearchForm.reset();  
+   this.ssfm.makerId.setValue('');
     this.selectVessel.length = 0;
     this.selectComponent.length = 0;
     this.ssfm.priorityId.setValue('');
     this.ssfm.componentCategoryIds.setValue('');
     this.ssfm.componentTypeId.setValue('');
-    this.ssfm.makerId.setValue('');
+    
     this.ComponentCritical = false;
     this.selectComponentCategory.length = 0;
     this.selectComponentCategory = [];
     this.shipComponentData = [];
-    this.FetchComponentData(null);
-    this.ShiPmsId=0;
+   // this.FetchComponentData(null);
+    //this.ShiPmsId=0;
     // this.loadShipComponentList(0, this.searchForm.controls.type.value);
   }
 
