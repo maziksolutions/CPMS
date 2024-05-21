@@ -53,7 +53,7 @@ export class AddDefectManagementComponent implements OnInit {
       defectNumber: [''],
       others: ['', [Validators.required]],
       identifiedDate: ['', [Validators.required]],
-      targetDate: ['', [Validators.required]],
+      targetDate: [''],
       rectifiedDate: [''],
       jobAssignedType: [''],
       defectCategoryId: ['', [Validators.required]],
@@ -176,6 +176,7 @@ export class AddDefectManagementComponent implements OnInit {
           this.checkValue();
 
           this.defectForm.patchValue(response.data);
+          this.cancelEditComponent();
           if (response.data.identifiedDate != null)
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
           if (response.data.targetDate != null)
@@ -190,7 +191,7 @@ export class AddDefectManagementComponent implements OnInit {
 
 
           // this.dfm.JobAssignedTo.setValue(response.data.JobAssignedTo)
-          this.cancelEditComponent();
+          
         }
       },
         (error) => {
