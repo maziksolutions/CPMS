@@ -25,18 +25,20 @@ export class AddDefectManagementComponent implements OnInit {
   
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
-  defects: any;
+  defects: any;IsCommentAttachments: boolean = false;
   desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[];attachmentCommentdataSource: any[]; fileToUpload: File;commentFileToUpload: File; fileUrl;
   VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
-  selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];commentFileList: File[] = []; vessels: any[];
+  selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];commentFileList: File[] = []; vessels: any[];rows: number = 20;rowsRemarks: number = 20;
   defectTT: boolean; dataSourceComments: any[]; dataSourceMyComments: any[];
   UserRoleId: any; selectionattachment: any[];selectionCommentattachment: any[]; attachmentfrm: FormGroup;
   userId: any; flagAttach: number;flagCommentAttach: number; userData: any[]; myFiles: string[] = [];
   DefectRemarkId: any; atttachmentTotal: any;atttachmentCommentTotal: number=0; pkey: number = 0;commentMyFiles: string[] = [];
   RemarksDate: any; attachmenttypelist: any; FileName: string = "Choose file";
   DefectRemarksId: any;commentAttachmentfrm: FormGroup;CommentFileName: string = "Choose file";
-  CommentUserId: any;
-  hash: any;
+  CommentUserId: any;attachmentAllCommentsdataSource:any[];
+  hash: any;pageNumber: number = 0;pageNumberRemarks: number = 0;
+  atttachmentTotalCommentsdata: number=0;
+  flagAttachComments: number;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -124,8 +126,8 @@ export class AddDefectManagementComponent implements OnInit {
 
   cancelEditComponent() {
     $("input").attr("disabled", true);
+     $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
-   
     $("select").attr("disabled", true);
     $('#compLoadAttach').prop('disabled', false);
     $("textarea").attr("disabled", true);
@@ -142,6 +144,7 @@ export class AddDefectManagementComponent implements OnInit {
     $("#fileSelectSimple").attr("disabled", false);
     $("#descriptionSimple").attr("disabled", false);
     $("#remarks").attr("disabled", false);
+    $("#attachToggle").attr("disabled", false);
     
     
   }
@@ -402,7 +405,14 @@ export class AddDefectManagementComponent implements OnInit {
       });
 
   }
-
+  loadattachments(){
+    if(this.IsCommentAttachments==false){
+      this.loadattachment(0);
+    }
+    else{
+     this.loadAllCommentsattachment(0); 
+    }
+  }
   CommentTabClick() {
             $('html,body').animate({
                 scrollTop: $("#scroll").offset().top
@@ -412,7 +422,8 @@ export class AddDefectManagementComponent implements OnInit {
 
     this.loadComments();
     this.fillattachmenttype();
-    this.loadattachment(0);
+     this.loadattachment(0);
+    // this.loadAllCommentsattachment(0);
   }
 
   loadComments() {
@@ -445,6 +456,16 @@ export class AddDefectManagementComponent implements OnInit {
         this.atttachmentTotal = response.total;
       });
     this.loadUser();
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+  
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loadattachment(this.flagAttach);
+    }
   }
   loadUser() {
     this.userManagementService.getLineManagers(0)
@@ -929,6 +950,31 @@ UpdateComponentAttachment(id) {
     }
 }
 //#endregion
+
+//#region Comments All Attachments
+
+loadAllCommentsattachment(status: number) {
+  this.selectionattachment = [];
+  this.shipmasterService.loadAllCommentsattachment(status, 'Defect Remarks', this.DefectId)
+    .subscribe(response => {
+      this.flagAttachComments = status;
+      this.attachmentAllCommentsdataSource = response.data;
+      this.atttachmentTotalCommentsdata = response.total;
+    });
+}
+
+onPageChangeRemarksAttach(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+  this.rowsRemarks =  event.rows;
+  this.pageNumberRemarks =  event.page;
+  this.loadAllCommentsattachment(this.flagAttachComments);
+  }
+}
+//#endregion
+
 
 
 }

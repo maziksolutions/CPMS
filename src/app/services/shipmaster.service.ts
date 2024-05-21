@@ -390,7 +390,9 @@ GetComponentSpareList(formData): Observable<any> {
 getmattachment(status,pagename,mid): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
 }
-
+loadAllCommentsattachment(status,pagename,mid): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
+}
 archiveattachments(attachments: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}archiveattachment/`, attachments, httpOptions);  
 }
