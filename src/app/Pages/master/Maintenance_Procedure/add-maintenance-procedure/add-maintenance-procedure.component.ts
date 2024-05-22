@@ -54,7 +54,7 @@ export class AddMaintenanceProcedureComponent implements OnInit{
       attachmentTypeId: ['',[Validators.required]],
       tableName: ['tblMaintenanceProcedure'],
       tablePkeyId: [''],
-      pageName : ['Maintenance Procedure'],  
+      pageName : ['Safety Maintenance Procedure'],  
       description: [''],
       attachment: [''],      
     });
@@ -134,7 +134,7 @@ console.log(error);
   loadattachment(status: number) {
     this.selectionattachment=[];
     this.afm.tablePkeyId.setValue(this.ProcedureId);
-    this.unitmasterService.getmattachment(status,'Maintenance Procedure',this.ProcedureId)
+    this.unitmasterService.getmattachment(status,'Safety Maintenance Procedure',this.ProcedureId)
       .subscribe(response => {
         this.flag = status;
         this.attachmentdataSource = response.data;
@@ -337,6 +337,8 @@ console.log(error);
       }
       FileSelect(event) {
         if (event.target.files.length > 0) {
+          this.myFiles.length === 0; 
+          this.myFiles=[]; 
           const file = event.target.files[0];
           this.fileToUpload = file;
           this.FileName = file.name;
@@ -361,6 +363,7 @@ console.log(error);
               this.attachmentfrm.patchValue(response.data);
              this.fileUrl = response.data.filePath;
               this.pkey = response.data.attachmentId;
+              this.myFiles = response.data.filename;
             }
           },
             (error) => {

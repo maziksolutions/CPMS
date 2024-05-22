@@ -931,10 +931,10 @@ onComponentTypeDeSelectAll(event: any) {
   //#region  Component Multiselect Dropdown
 
   onComponentSelect(event: any) {
-    let isSelect = event.shipComponentId;
+    let isSelect = event.componentId;
     if (isSelect) {
 
-      this.selectComponent.push(event.shipComponentId);
+      this.selectComponent.push(event.componentId);
 
     }
   }

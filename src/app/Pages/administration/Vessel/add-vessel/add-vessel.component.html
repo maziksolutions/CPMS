@@ -8,7 +8,13 @@
                             <tr style="color: #ffffff; background: var(--pms-body-bg)">
                                 <th colspan="4">
                                     <h5 class="mb-3 mt-3">General Information
-                                        <span class="float-end"><button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                                        <span class="float-end">
+                                            <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
+                                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty"><i
+                                                class="fas fa-save"></i></button>
+                                            <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
+                                                class="fas fa-ban"></i></button>
+                                            <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
                                             [routerLink]="['/administration/vesselRegister',this.VesselId]" data-bs-placement="top" pTooltip="Go to Vessel Page" tooltipPosition="bottom"
                                              aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                                               class="fas fa-arrow-left"></i></button></span>
@@ -200,7 +206,7 @@
                             <tr>
                                 <td width="25%">Vessel E-mail*</td>
                                 <td >
-                                        <input class="form-control" matInput type="email" placeholder=""
+                                        <input class="form-control" required type="email" placeholder=""
                                             formControlName="email" >
                                 </td>
                            
@@ -814,7 +820,7 @@
                 
                         </tbody>
                     </table>
-                    <div class="row mb-4 mt-2">
+                    <!-- <div class="row mb-4 mt-2">
                        
                         <div class="col-xl-12 col-lg-12">
                           <div class="float-end">
@@ -825,7 +831,7 @@
                                 class="fas fa-ban"></i></button>
                           </div>
                         </div>
-                      </div>
+                      </div> -->
                 </form>
     </div>
 </div>

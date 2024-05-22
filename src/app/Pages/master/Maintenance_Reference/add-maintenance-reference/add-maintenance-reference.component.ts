@@ -31,6 +31,8 @@ export class AddMaintenanceReferenceComponent implements OnInit{
  fileList: File[] = [];  PageTotal: any;
  rights:RightsModel;
   CreatedBy: any;
+  fileSize: any;
+  fileDatabase: any;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,private router: Router,private userManagementService: UserManagementService,
     private unitmasterService: UnitmasterService,public typemasterservice:TypemasterService, private swal: SwalToastService) { }
     ngOnDestroy() {
@@ -59,7 +61,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
         attachmentTypeId: ['',[Validators.required]],
         tableName: ['tblMaintenanceReference'],
         tablePkeyId: [''],
-        pageName : ['Maintenance Reference'],  
+        pageName : ['Schedule Maintenance Reference'],  
         description: [''],
         attachment: [''],      
       });
@@ -141,7 +143,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
     loadattachment(status: number) {
       this.selectionattachment=[];
       this.afm.tablePkeyId.setValue(this.ReferenceId);
-      this.unitmasterService.getmattachment(status,'Maintenance Reference',this.ReferenceId)
+      this.unitmasterService.getmattachment(status,'Schedule Maintenance Reference',this.ReferenceId)
         .subscribe(response => {
           this.flag = status;
           this.attachmentdataSource = response.data;
@@ -295,7 +297,6 @@ export class AddMaintenanceReferenceComponent implements OnInit{
       fmdata.append('data', JSON.stringify( this.attachmentfrm.value));
       if (this.fileToUpload != null) {
         this.myFiles.forEach((f) => fmdata.append('attachment', f));
-       
      }
      
       this.unitmasterService.addattachment(fmdata)
@@ -342,6 +343,8 @@ export class AddMaintenanceReferenceComponent implements OnInit{
       }
       FileSelect(event) {
         if (event.target.files.length > 0) {
+          this.myFiles.length === 0; 
+          this.myFiles=[]; 
           const file = event.target.files[0];
           this.fileToUpload = file;
           this.FileName = file.name;
@@ -366,6 +369,9 @@ export class AddMaintenanceReferenceComponent implements OnInit{
               this.attachmentfrm.patchValue(response.data);
              this.fileUrl = response.data.filePath;
               this.pkey = response.data.attachmentId;
+              this.myFiles = response.data.filename;
+              this.fileSize = response.data.fileSize; 
+              this.fileDatabase = response.data.fileDatabase;
             }
           },
             (error) => {

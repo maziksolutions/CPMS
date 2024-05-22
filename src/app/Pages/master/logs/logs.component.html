@@ -19,10 +19,10 @@
               &nbsp;
 
 
-<span>From Date :</span>&nbsp;
+<span class="fs--1">From Date :</span>&nbsp;
 <input type="date" class="form-control form-small" formControlName="fromDate">
 &nbsp;
-<span>To Date :</span>&nbsp;
+<span class="fs--1">To Date :</span>&nbsp;
 <input type="date" class="form-control form-small" formControlName="toDate">
 &nbsp;
           <input type="text" class="form-control form-small" formControlName="keyword"  (keydown.enter)="applyFilter()"
@@ -32,7 +32,7 @@
             data-bs-placement="top" title=""  aria-label=""><i class="fa fa-search"
               aria-hidden="true"></i></button>
               <button class="btn btn-primary form-small m-r-5"
-              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+               type="button" data-bs-toggle="tooltip"
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"  (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
             </div>
       </form>
@@ -97,7 +97,7 @@
                   </th>
                   <th pSortableColumn="addedBy" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                        Added By / Modified By
+                        Added / Modified By
                       <p-columnFilter type="text" field="addedBy" display="menu"></p-columnFilter>
                       <p-sortIcon field="addedBy"></p-sortIcon>
                     </div>      
@@ -106,20 +106,20 @@
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr >
-                  <td>
+                  <td pTooltip="{{data.pageName}}" tooltipPosition="bottom">
                     {{data.pageName}}
                 </td>
                 
                 <td>
                     {{data.actions}}  
                 </td>
-                <td>
+                <td pTooltip="{{data.columnName}}" tooltipPosition="bottom">
                     {{data.columnName}}
                 </td>
-                <td>
+                <td pTooltip="{{data.oldValue=='NULL'?'-':data.oldValue}}" tooltipPosition="bottom">
                     <span> {{data.oldValue=='NULL'?'-':data.oldValue}}</span>
                 </td>
-                <td>
+                <td pTooltip="{{data.newValue}}" tooltipPosition="bottom">
                     {{data.newValue}}
                 </td>
                 <td>

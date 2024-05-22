@@ -296,7 +296,7 @@ export class AddShipPmsComponent implements OnInit{
     get msfm() { return this.MaintenanceSearchForm.controls };
     get csfm() { return this.componentSearchForm.controls };
     get jsfm() { return this.JobLinkSearchForm.controls };
-
+    get afm() { return this.attachmentfrm.controls };
     tabSelect(tab) {
       if (tab == 'tab2') {
         this.loadComponentSpare(0);
@@ -1422,6 +1422,7 @@ Updatesttachment(id) {
         this.attachmentfrm.patchValue(response.data);
         this.fileUrl = response.data.filePath;
         this.pkey = response.data.shipAttachmentId;
+        this.myFiles = response.data.filename;
       }
     },
       (error) => {

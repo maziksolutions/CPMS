@@ -525,20 +525,14 @@
                   <p-table #dt1 [value]="attachmentAllCommentsdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
                     responsiveLayout="stack"
                     styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                     [(selection)]="selectionattachment" 
+                     
                     >
                     <ng-template pTemplate="header">
                       <tr>
-                        <th style="width:50px !important;">
-                          <p-tableHeaderCheckbox *ngIf="docStatusAttach.value!='2'"></p-tableHeaderCheckbox>
-                      </th>
-                      <th pSortableColumn="filess" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                        </div>      
-                      </th>
+                      
                         <th pSortableColumn="remarks" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Comments Name
+                            Comments
                             <p-columnFilter type="text" field="remarks" display="menu"></p-columnFilter>
                             <p-sortIcon field="remarks"></p-sortIcon>
                           </div>      
@@ -550,18 +544,15 @@
                             <p-sortIcon field="description"></p-sortIcon>
                           </div>      
                         </th>
-                       
+                        <th pSortableColumn="filess" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                          </div>      
+                        </th>
                         
                       </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-data>
                       <tr>
-                        <td>
-                          <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                      </td>
-                      <td>
-                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
-                    </td>
                       <td pTooltip="{{data.remarks}}" tooltipPosition="bottom">
                           <span  [ngClass]="{'red':data.isDeleted==true}">{{data.remarks}}</span>
             
@@ -569,7 +560,9 @@
                       <td pTooltip="{{data.description}}" tooltipPosition="bottom">
                           <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
                       </td>
-                      
+                      <td>
+                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+                    </td>
                       </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
