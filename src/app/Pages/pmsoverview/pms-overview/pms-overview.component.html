@@ -1104,11 +1104,11 @@
           </div>
     </div>
     <hr>
-      <div class="row g-3 mb-3" *ngIf="targetLoc=='Office'">
-        <div class="col-sm">
-          <ng-multiselect-dropdown placeholder="Select Vessels" [disabled]="isMultiSelectDisable" [data]="vessels" [(ngModel)]="selectedVessel" [ngModelOptions]="{standalone: true}"
+      <div class="row g-3 mb-3" >
+        <div class="col-sm" *ngIf="targetLoc=='Office'">
+          <ng-multiselect-dropdown placeholder="Select Vessels" formControlName="vesselsss" [disabled]="isMultiSelectDisable" [data]="vessels" [(ngModel)]="selectedVessel" 
             class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"  
-            (onSelectAll)="onVesseSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
+            (onSelectAll)="onVesseSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)" 
             (onDeSelectAll)="onVesselDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div class="col-sm">
@@ -1136,20 +1136,20 @@
 </div>
   <div class="row g-3 mb-3">
         <div *ngIf="this.ComponentNameToggle == true" class="col-sm">
-          <ng-multiselect-dropdown placeholder="Select Components" [data]="components" 
-            class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)"
+          <ng-multiselect-dropdown placeholder="Select Components" formControlName="componentsss" [data]="components" 
+            class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)" 
             (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
             (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div *ngIf="this.ComponentTypeToggle == true" class="col-sm">
-          <ng-multiselect-dropdown placeholder="Select Code" [data]="components" 
+          <ng-multiselect-dropdown placeholder="Select Code" [data]="components" formControlName="componentCodesss" 
             class="multiselect-dropdown" [settings]="dropdownComponentCodeSetting" (onSelect)="onComponentSelect($event)"
             (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
             (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
         <div class="col-sm">
-          <ng-multiselect-dropdown placeholder="Select Component Type" [data]="componentTypes" 
-            class="multiselect-dropdown" [settings]="dropdownComponentTypeSetting" (onSelect)="onComponentTypeSelect($event)"
+          <ng-multiselect-dropdown placeholder="Select Component Type" formControlName="componentTypesss" [data]="componentTypes" 
+            class="multiselect-dropdown" [settings]="dropdownComponentTypeSetting" (onSelect)="onComponentTypeSelect($event)" 
             (onSelectAll)="onComponentTypeSelectAll($event)" (onDeSelect)="onComponentTypeDeSelect($event)"
             (onDeSelectAll)="onComponentTypeDeSelectAll($event)"></ng-multiselect-dropdown>
         </div>
@@ -1159,8 +1159,8 @@
     <div class="row g-3">
 
       <div class="col-sm">
-        <ng-multiselect-dropdown placeholder="Select Category" [data]="categories" 
-          class="multiselect-dropdown" [settings]="dropdownComponentCategorySetting" (onSelect)="onComponentCategorySelect($event)"
+        <ng-multiselect-dropdown placeholder="Select Category" formControlName="categoriesss" [data]="categories" 
+          class="multiselect-dropdown" [settings]="dropdownComponentCategorySetting" (onSelect)="onComponentCategorySelect($event)" 
           (onSelectAll)="onComponentCategorySelectAll($event)" (onDeSelect)="onComponentCategoryDeSelect($event)"
           (onDeSelectAll)="onComponentCategoryDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>

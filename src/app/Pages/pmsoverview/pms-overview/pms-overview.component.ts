@@ -190,6 +190,11 @@ export class PmsOverviewComponent implements OnInit {
       makerId: [''],
       textSearch: [''],
       fleetId: [''],
+      vesselsss: [''],
+      componentsss:[''],
+      componentCodesss:[''],
+      componentTypesss:[''],
+      categoriesss:[''],
     });
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -1005,18 +1010,18 @@ onComponentTypeDeSelectAll(event: any) {
     this.loadComponents();
     this.ComponentTypeToggle = false;
     this.ComponentNameToggle = true;
-    this.selectComponent = [];
+    // this.selectComponent = [];
 
   }
   ComponentType() {
     this.loadComponents();
     this.ComponentNameToggle = false;
     this.ComponentTypeToggle = true;
-    this.selectComponent = [];
+    // this.selectComponent = [];
   }
 
   SearchSubmit() {
-    this.FetchComponentData(null);
+    //this.FetchComponentData(null);
     this.isSearch = true;
     // this.sfm.vesselId.setValue(0);
     // this.sfm.fleetId.setValue('');
@@ -1028,7 +1033,7 @@ onComponentTypeDeSelectAll(event: any) {
       this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
       // this.ssfm.componentCode.setValue(this.selectComponent.join(','));
-
+      
       if (localStorage.getItem('searchVessel')) {
         this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
          this.VesselId = localStorage.getItem('searchVessel');
@@ -1067,19 +1072,28 @@ onComponentTypeDeSelectAll(event: any) {
 
   SearchReset() {
     //this.loadTemplateTree(this.sfm.types.value);
-    this.loadShipComponentList(1, 'component');
+     this.loadShipComponentList(1, 'component');
    // this.OverviewSearchForm.reset();  
+   this.ssfm.textSearch.setValue('');
+  //  $("#vesselMulti option:selected").removeAttr("selected");
    this.ssfm.makerId.setValue('');
-    this.selectVessel.length = 0;
-    this.selectComponent.length = 0;
+if(!localStorage.getItem('searchVessel')){
+  this.ssfm.vesselsss.setValue('');
+}
+   this.ssfm.componentsss.setValue('');
+   this.ssfm.componentCodesss.setValue('');
+   this.ssfm.componentTypesss.setValue('');
+   this.ssfm.categoriesss.setValue('');
+   this.ComponentNameToggle = true;
+   this.ComponentTypeToggle = false;
+   this.ssfm.componentFilterType.setValue(1);
     this.ssfm.priorityId.setValue('');
     this.ssfm.componentCategoryIds.setValue('');
-    this.ssfm.componentTypeId.setValue('');
-    
     this.ComponentCritical = false;
-    this.selectComponentCategory.length = 0;
     this.selectComponentCategory = [];
     this.shipComponentData = [];
+    
+    
    // this.FetchComponentData(null);
     //this.ShiPmsId=0;
     // this.loadShipComponentList(0, this.searchForm.controls.type.value);
