@@ -59,7 +59,7 @@ ngOnInit(): void {
     tableName: ['tblSpareAssemblys'],
     tablePkeyId: [''],
     pageName : ['Spare Assembly'],  
-    description: [''],
+    description: ['',[Validators.required]],
     attachment: [''],      
   })
   this.searchForm = this.fb.group({
@@ -163,6 +163,7 @@ Updatesttachment(id) {
       if (response.status) {
         this.attachmentfrm.patchValue(response.data);
        this.fileUrl = response.data.filePath;
+       this.myFiles = response.data.filename;
         this.pkey = response.data.attachmentId;
       }
     },
