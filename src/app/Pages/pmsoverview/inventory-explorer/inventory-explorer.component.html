@@ -138,21 +138,19 @@
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Components</label>
                           </div>
-                          <div class="col-lg-6">
                               <!-- <div class="input-group">
               
                               <input type="text"  [(ngModel)]="searchString2"  placeholder="Search Hierarchy" class="form-control form-small">
                           </div> -->
-                          </div>
                             </div>
-                            
-                            <hr class="mt-0">
-
                             <p-treeTable #tts [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']" (onNodeExpand)="nodeExpand($event)">
                               <ng-template pTemplate="caption">
                                 <div class="flex justify-content-end align-items-center">
                                         <div class="input-group">                                
-                                          <input type="text" pInputText placeholder="Search hierarchy" class="form-control" (input)="tts.filterGlobal($any($event.target).value, 'contains')" />  
+                                          <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear" (input)="tts.filterGlobal($any($event.target).value, 'contains')" />  
+                                          <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="tts.filterGlobal('', 'contains')" (click)="CrearHierarchy()" 
+                                    data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"   aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                                       </div>
                                 </div>
                             </ng-template>
@@ -229,7 +227,7 @@
             </p-treeTable>
                           </div>
                          <div *ngIf="type.value=='Store'">   
-                            <div class="row mb-2">
+                            <div class="row mb-1">
                               <div class="col-lg-6">
                             <label class="text-bold-600 mb-0">Stores</label>
                           </div>
@@ -240,12 +238,15 @@
                           </div> -->
                           </div>
                             </div>                            
-                         <hr class="mt-0">  
+                         <!-- <hr class="mt-0">   -->
                         <p-treeTable #abcc [value]="dataSourceGroupTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
                           <ng-template pTemplate="caption">
                             <div class="flex justify-content-end align-items-center">
                                     <div class="input-group">                                
-                                      <input type="text" pInputText placeholder="Search hierarchy" class="form-control" (input)="abcc.filterGlobal($any($event.target).value, 'contains')" />  
+                                      <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear" (input)="abcc.filterGlobal($any($event.target).value, 'contains')" />  
+                                      <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+                                      style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="abcc.filterGlobal('', 'contains')" (click)="CrearHierarchyStore()" 
+                                      data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"   aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                                   </div>
                             </div>
                         </ng-template>

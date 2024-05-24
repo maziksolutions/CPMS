@@ -73,6 +73,8 @@ export class InventoryExplorerComponent {
   CriticalSparevesselname:any;
   shipId:any;
   purchaseUrl: string;
+  Location: any;
+  DepartmentId: any;
   toggleDataSource() {
     this.useDataSource1 = !this.useDataSource1;
   }
@@ -912,6 +914,10 @@ if(type=='Store'){
   //#region Location Tree
   // define method
   loadLocationTree(shipId, location, departmentId) {
+
+this.ShipId = shipId;
+this.Location = location;
+this.DepartmentId = departmentId;
 
     this.selection = [];
     this.isStore = false;
@@ -1798,5 +1804,21 @@ exportAsXLSXData(data: any[],exceltype,seletedvesselidexcel): void {
     ? 'ASM - Critical Spare list'
     : 'Owner Essential Report '  
      +vesselSelected);
+}
+
+CrearHierarchy(){
+   
+  this.activeNode =null;
+  $('.treeDataClear').val('');
+  //  this.loadLocationTree(this.ShipId,this.Location,this.DepartmentId);
+  this.viewDivs('hierarchy');
+            this.loadTemplateTree();
+            this.dataSource = [];
+}
+CrearHierarchyStore(){
+  this.activeNode =null;
+  $('.treeDataClear').val('');
+  this.loadGroupTree();
+  this.dataSourceStore = [];
 }
 }
