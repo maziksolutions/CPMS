@@ -172,3 +172,7 @@
 {
   width: 40vw !important;
 }
+::ng-deep  .p-treetable-header
+{
+  padding: 0.5rem !important;
+}

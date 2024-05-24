@@ -221,6 +221,7 @@ export class AddMaintenanceComponent implements OnInit{
     
               this.pkey = response.data.maintenanceId;
                this.checksfrm.patchValue(response.data);
+               this.cancelEditComponent();  
               if(response.data.safetyProcedure!=null && response.data.safetyProcedure!=undefined)
                   this.selectedSafetyProc=response.data.safetyProcedure.split(',');
               else
@@ -715,7 +716,7 @@ export class AddMaintenanceComponent implements OnInit{
           this.pmsJobs = this.csmJobs.filter(x => x.surveyId == response.data.surveyId);
           this.classificationfrm.patchValue(response.data);
           this.pkey = response.data.classificationId;         
-
+this.cancelEditComponent();
         }
 
         this.clearClassification()
@@ -1190,7 +1191,8 @@ filterSpareData(spareAssembly) {
 
 closeModalAss() {
   this.clear();
-  // this.spareParts=[];   
+  // this.spareParts=[];  
+  this.dataSourceAss =[];  
   $("#addModalAss").modal('hide');
 }
 
