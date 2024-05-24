@@ -217,6 +217,8 @@
  th {
    /* border: 1px solid #e2e2e2 !important; */
    border: 1px solid var(--pms-input-border-color) !important;
+   background-color: var(--pms-table-bg);     
+   color: var(--pms-headings-color)  !important;
  }
 
  .nowrap-off {
@@ -291,8 +293,24 @@
 
  .p-component {
   font-size: .85rem !important;
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+  border-color: var(--pms-input-border-color) !important;
 }
 
+.form-select {
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+  border-color: var(--pms-input-border-color) !important;
+}
+
+
+.p-treetable .p-treetable-header
+{
+  background-color: var(--pms-table-bg);     
+  color: var(--pms-headings-color)  !important;
+  border: 1px solid var(--pms-input-border-color) !important;
+}
 
 .p-tooltip>.p-tooltip-text {
   font-size: small;
@@ -325,6 +343,8 @@ td {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 50px;
+  background-color: var(--pms-table-bg);     
+  color: var(--pms-headings-color)  !important;
 }
 select.ng-invalid
 {
