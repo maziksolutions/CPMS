@@ -310,7 +310,7 @@
 
 .p-treetable .p-treetable-header
 {
-  background-color: var(--pms-table-bg);     
+  background-color: var(--pms-table-bg) !important;     
   color: var(--pms-headings-color)  !important;
   border: 1px solid var(--pms-input-border-color) !important;
 }
@@ -346,7 +346,7 @@ td {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 50px;
-  background-color: var(--pms-table-bg);     
+  background-color: var(--pms-table-bg) !important;     
   color: var(--pms-headings-color)  !important;
 }
 select.ng-invalid
@@ -385,7 +385,7 @@ th {
   border: 1px solid var(--pms-input-border-color) !important;
   border-bottom: none !important;
   border-right: none !important;
-  background-color: var(--pms-table-bg);     
+  background-color: var(--pms-table-bg) !important;     
   color: var(--pms-headings-color)  !important;
 }
 .p-datatable.p-datatable-sm .p-datatable-thead>tr>th
@@ -410,6 +410,7 @@ th {
 
 
 .highlight > td{
-  background-color: var(--pms-gray-300)  !important;
+  /* background-color: var(--pms-gray-300)  !important; */
+  background-color:#8cb6fa !important;
   outline: none;
 }
