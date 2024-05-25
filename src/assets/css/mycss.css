@@ -290,10 +290,13 @@
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
 }
 
-
+.p-splitter
+{
+  background-color: var(--pms-table-bg) !important;
+}
  .p-component {
   font-size: .85rem !important;
-  background-color: var(--pms-table-bg) !important;     
+  /* background-color: var(--pms-table-bg) !important;      */
   color: var(--pms-headings-color)  !important;
   border-color: var(--pms-input-border-color) !important;
 }
