@@ -23,7 +23,7 @@ declare let $,Swal: any;
 })
 export class GroupMasterComponent implements OnInit{
   vessels: any;selectedIndex: number; specificVessel:any; isChecked : boolean;
-  storeItemsfrm: FormGroup;
+  storeItemsfrm: FormGroup;selectedInventoryType:any;
   pmsgroupfrm: FormGroup; flag; modalTitle: string; tablename: string;
   Inventorytypelist: any; PMSGlist: any; pkey: number = 0; selected: boolean = false;
   searchForm: FormGroup; mainPageTotal: number; storePageTotal: number=0; storeItemPageTotal: number=0;

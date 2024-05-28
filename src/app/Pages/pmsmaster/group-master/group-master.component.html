@@ -100,14 +100,35 @@
             </div>
 
             <div class="col-sm">
-              <fieldset class="form-group mb-0">
+              <p-dropdown 
+              [options]="Inventorytypelist"
+              optionLabel="inventoryType"
+              dataKey="inventoryTypeId" 
+               optionValue="inventoryTypeId"
+              formControlName="inventoryTypeId"
+              [filter]="true"
+              filterBy="inventoryType"
+              [showClear]="true"
+              placeholder="Select Inventory Type">
+              <ng-template pTemplate="Inventorytypelist" let-selectedOption>
+                <div class="flex align-items-center gap-2">
+                    <div>{{ selectedOption.inventoryType }}</div>
+                </div>
+            </ng-template>
+            <ng-template let-country pTemplate="item">
+              <div class="flex align-items-center gap-2">
+                  <div>{{ country.inventoryType }}</div>
+              </div>
+          </ng-template>
+            </p-dropdown>
+              <!-- <fieldset class="form-group mb-0">
                 <select class="form-control form-small form-select" formControlName="inventoryTypeId">
                   <option value="" disabled>Inventory Type</option>
                   <option *ngFor="let item of Inventorytypelist" value="{{item.inventoryTypeId}}">
                     {{item.inventoryType | titlecase}}
                   </option>
                 </select>
-              </fieldset>
+              </fieldset> -->
             </div>
 
           </div>
