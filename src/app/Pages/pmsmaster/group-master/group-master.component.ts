@@ -21,7 +21,7 @@ declare let $,Swal: any;
   providers: [DialogService]
 })
 export class GroupMasterComponent implements OnInit{
-  vessels: any;selectedIndex: number; 
+  vessels: any;selectedIndex: number; specificVessel:any; isChecked : boolean;
   storeItemsfrm: FormGroup;
   pmsgroupfrm: FormGroup; flag; modalTitle: string; tablename: string;
   Inventorytypelist: any; PMSGlist: any; pkey: number = 0; selected: boolean = false;
@@ -63,6 +63,8 @@ export class GroupMasterComponent implements OnInit{
         inventoryTypeId: [''],
         consumables: [''],
         accountCode: [''],
+        vesselSpecific: [''],
+        vesselId: [''],
       });
       this.storeItemsfrm = this.fb.group({
         storeId: [0],
@@ -78,6 +80,7 @@ export class GroupMasterComponent implements OnInit{
       this.loadVessels();
       //this.loaddataForStoreItems();
       // this.selectInventory = 0; this.selectedgroup = 0; this.selectstores = 0;
+      this.pmsgroupfrm.controls.vesselId.setValue("");
     }
     get sfm() { return this.searchForm.controls };
     get fm() { return this.pmsgroupfrm.controls };
@@ -484,4 +487,5 @@ storePageTotalGroup(event: any){
   }
 
 }
+
 }

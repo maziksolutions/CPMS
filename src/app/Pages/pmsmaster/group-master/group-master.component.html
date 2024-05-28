@@ -98,8 +98,7 @@
                 </select>
               </fieldset>
             </div>
-          </div>
-          <div class="row g-3">
+
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <select class="form-control form-small form-select" formControlName="inventoryTypeId">
@@ -110,6 +109,34 @@
                 </select>
               </fieldset>
             </div>
+
+          </div>
+          <div class="row g-3">         
+
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <input type="text" class="form-control form-small" maxlength="15" placeholder="Account Code"
+                  formControlName="accountCode">
+              </fieldset>
+            </div>
+            <div class="col">
+              <div class="form-check form-switch p-l-0">
+                  <label class="form-check-label text-bold-600" for="">Vessel Specific</label> &nbsp; &nbsp;
+                  <input class="form-check-input float-none m-l-0" id="" type="checkbox"
+                  [(ngModel)]="specificVessel"  formControlName="vesselSpecific">
+                </div>
+              </div>
+              <div class="col-sm" *ngIf="this.fm.vesselSpecific.value==true" >
+                <fieldset class="form-group mb-0">
+                  <select class="form-control form-small form-select" formControlName="vesselId">
+                    <option value="" disabled>Select Vessel</option>
+                    <option *ngFor="let item of vessels" value="{{item.vesselId}}">
+                      {{item.vesselName | titlecase}}
+                    </option>
+                  </select>
+                </fieldset>
+              </div>
+
             <!-- <div class="col-sm">
                   <fieldset class="form-group mb-0">
                     <select class="form-control form-small form-select" formControlName="consumables">
@@ -119,12 +146,7 @@
                     </select>
                   </fieldset>
                 </div> -->
-            <div class="col-sm">
-              <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small" maxlength="15" placeholder="Account Code"
-                  formControlName="accountCode">
-              </fieldset>
-            </div>
+           
             <div class="col-sm">
               <button *ngIf="rights?.ammendRight || this.fm.pmsGroupId.value=='0'"  type="submit" [disabled]="pmsgroupfrm.invalid  || !pmsgroupfrm.dirty"
                 class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
@@ -287,9 +309,14 @@
                 </ul>
                 <div class="tab-content border-top py-3" id="myTabContent">
                   <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-                    <div class="row mb-2">
+                    <div class="row mb-2">                    
+                       
                       <div class="col">
                         <div class="float-end mb-2">
+                          <select class="form-select" style="width: auto !important; display: initial !important;" #adddata>                             
+                            <option value="All">Add All Groups</option>
+                            <option value="Specific">Add Specific Groups</option>
+                          </select>&nbsp;
                           <button type="submit" class="btn btn-primary" style="margin-left: 20px;" data-bs-toggle="tooltip"
                           data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"><i class="fas fa-save"></i></button>
                           <button type="button" class="btn btn-danger"  data-bs-toggle="tooltip"
@@ -308,7 +335,7 @@
                   <ng-template pTemplate="header">
                     <tr>
                       <th style="width:50px !important;">
-                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2' && adddata.value!='All'"></p-tableHeaderCheckbox>
                     </th>
           
                       <th pSortableColumn="groupName" pResizableColumn >
@@ -351,7 +378,7 @@
                   <ng-template pTemplate="body" let-data>
                     <tr>
                       <td>
-                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                        <p-tableCheckbox [value]="data"  *ngIf="adddata.value!='All'"></p-tableCheckbox>
                     </td>
                     <td pTooltip="{{data.groupName}}" tooltipPosition="bottom">
                         {{data.groupName}}   
