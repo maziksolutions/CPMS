@@ -112,6 +112,7 @@ export class GroupMasterComponent implements OnInit{
         console.log(error);
       })
     }
+    
     loadVessels() {
       this.vesselManagementService.getVessels(0)
         .subscribe((response) => {
