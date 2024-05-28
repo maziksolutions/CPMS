@@ -498,9 +498,9 @@ clearSearchMaker(){
   this.sfm.keyword.setValue('');
   this.searchMaker();
 }
+
   searchMaker() {
     this.Text = this.sfm.keyword.value;
-
     if (this.Text == '' || this.Text == null) {
       this.typemasterService.getMakers(0)
         .subscribe((response) => {
@@ -531,6 +531,7 @@ clearSearchMaker(){
     }
   }
   ViewByChange(type){
+    this.SearchReset();
     if(type=='Maker'){
       // this.componentName = '';
       // this.componentType = '';
@@ -961,11 +962,13 @@ onComponentTypeDeSelectAll(event: any) {
   }
   //#endregion
   SideNavLoad() {
+    this.sfm.keyword.setValue('');
     this.loadComponents();
     this.loadComponentType();
     this.loadPriority();
     this.ComponentName();
     this.loadCateogry();
+    this.loadMakers();
   }
   loadCateogry(){
     this.typemasterService.GetcategoryList(0)
@@ -1033,18 +1036,19 @@ onComponentTypeDeSelectAll(event: any) {
       this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
       // this.ssfm.componentCode.setValue(this.selectComponent.join(','));
-      
-      if (localStorage.getItem('searchVessel')) {
-        this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
-         this.VesselId = localStorage.getItem('searchVessel');
-      }
-      else{
-        this.ssfm.vessel.setValue(this.selectVessel.join(','));
-      }
-      if (localStorage.getItem('searchVessel')) {
-        this.ssfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-         this.VesselId = localStorage.getItem('searchVessel');
-      }
+      this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+      // if (localStorage.getItem('searchVessel')) {
+      //   this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
+      //    this.VesselId = localStorage.getItem('searchVessel');
+      // }
+      // else{
+      //   this.ssfm.vessel.setValue(this.selectVessel.join(','));
+      // }
+      // if (localStorage.getItem('searchVessel')) {
+      //   this.ssfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      //    this.VesselId = localStorage.getItem('searchVessel');
+      // }
       if (localStorage.getItem('searchFleet')) {
         this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
         this.FleetId = localStorage.getItem('searchFleet');
@@ -1072,9 +1076,9 @@ onComponentTypeDeSelectAll(event: any) {
 
   SearchReset() {
     //this.loadTemplateTree(this.sfm.types.value);
-     this.loadShipComponentList(1, 'component');
    // this.OverviewSearchForm.reset();  
    this.ssfm.textSearch.setValue('');
+   this.sfm.keyword.setValue('');
   //  $("#vesselMulti option:selected").removeAttr("selected");
    this.ssfm.makerId.setValue('');
 if(!localStorage.getItem('searchVessel')){
@@ -1093,7 +1097,7 @@ if(!localStorage.getItem('searchVessel')){
     this.selectComponentCategory = [];
     this.shipComponentData = [];
     
-    
+    this.loadShipComponentList(1, 'component');
    // this.FetchComponentData(null);
     //this.ShiPmsId=0;
     // this.loadShipComponentList(0, this.searchForm.controls.type.value);
@@ -1232,28 +1236,28 @@ if(!localStorage.getItem('searchVessel')){
 
           //   this.SafetyProcedureData = this.ProcedureData.filter(x => SafetyProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
           // }
-          this.SafetyProcedureData = response.data?.safetyProcedure.replace(/\//g, ' ').split('*');
+          this.SafetyProcedureData = response.data?.safetyProcedure?.replace(/\//g, ' ').split('*');
           // if (response.data.operationalProcedure != null && response.data.operationalProcedure != '') {
           //   var OpProcedure = response.data.operationalProcedure.split(',');
 
           //   this.OperationalProcedureData = this.ProcedureData.filter(x => OpProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
 
           // }
-          this.OperationalProcedureData = response.data?.operationalProcedure.replace(/\//g, ' ').split('*');
+          this.OperationalProcedureData = response.data?.operationalProcedure?.replace(/\//g, ' ').split('*');
 
           // if (response.data.documentReference != null && response.data.documentReference != '') {
           //   var DocReference = response.data.documentReference.split(',');
           //   this.ProcedureReferenceData = this.ReferenceData.filter(x => DocReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
 
           // }
-          this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');
+          this.ProcedureReferenceData = response.data?.procedureReference?.replace(/\//g, ' ').split('*');
 
           // if (response.data.procedureReference != null && response.data.procedureReference != '') {
           //   var ProReference = response.data.procedureReference.split(',');
           //   this.DocumentReferenceData = this.ReferenceData.filter(x => ProReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
 
           // }
-          this.DocumentReferenceData = response.data?.scheduleReference.replace(/\//g, ' ').split('*');
+          this.DocumentReferenceData = response.data?.scheduleReference?.replace(/\//g, ' ').split('*');
 
           // console.log( this.SafetyProcedureData )
           // 

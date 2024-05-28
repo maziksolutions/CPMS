@@ -202,7 +202,7 @@ export class MaintenanceProcedureComponent implements OnInit{
       delete item.procedureId,
         delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
     })
-    this.exportExcelService.exportAsExcelFile(data, 'Maintenance Procedure', 'Maintenance Procedure');
+    this.exportExcelService.exportAsExcelFile(data, 'Safety Maintenance Procedure', 'Safety Maintenance Procedure');
   }
   exportLoadSheet() {
     var data;

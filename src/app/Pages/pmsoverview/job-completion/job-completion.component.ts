@@ -77,6 +77,7 @@ export class JobCompletionComponent implements OnInit{
     private userManagementService: UserManagementService, private swal: SwalToastService, private typemasterService: TypemasterService, private router: Router) { }
 
   ngOnInit(): void {
+    $('#maintenanceForecast').addClass('active');
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     this.WorkOrderId = this.route.snapshot.paramMap.get('id');
     this.ShipComponentJobLinkId = this.route.snapshot.paramMap.get('forcastId');

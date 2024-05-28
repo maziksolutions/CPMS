@@ -42,6 +42,7 @@ export class AddDefectManagementComponent implements OnInit {
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
+    $('#maintenanceForecast').addClass('active');
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
     this.DefectId = this.route.snapshot.paramMap.get('id');
@@ -134,6 +135,8 @@ export class AddDefectManagementComponent implements OnInit {
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
     $("#btnBack").attr("disabled", false);
+    $("#headerVessel").prop("disabled", false);
+    $("#headerFleet").prop("disabled", false);
     $("#btnEdit").show();
     $("#btnSubmit").hide();
     $("#btnBack").attr("disabled", false);
@@ -374,6 +377,7 @@ export class AddDefectManagementComponent implements OnInit {
     else {
       this.cfm.site.setValue('Vessel');
     }
+    this.cfm.vesselId.setValue(this.dfm.vesselId.value)
     this.cfm.userRoleId.setValue(this.UserRoleId);
     if (this.DefectRemarkId > 0) {
       this.commentsForm.controls.defectRemarkId.setValue(this.DefectRemarkId);
@@ -427,13 +431,12 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   loadComments() {
-    if (localStorage.getItem('searchVessel')) {
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    this.shipmasterService.GetDefectComments(this.VesselId, this.DefectId)
+    // if (localStorage.getItem('searchVessel')) {
+    //   this.VesselId = localStorage.getItem('searchVessel');
+    // }
+    this.shipmasterService.GetDefectComments(this.dfm.vesselId.value, this.DefectId)
       .subscribe(response => {
         this.dataSourceComments = response.data;
-        console.log(response.data);
       });
   }
 
