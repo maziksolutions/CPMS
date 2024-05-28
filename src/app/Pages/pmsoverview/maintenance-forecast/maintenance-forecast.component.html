@@ -2758,7 +2758,7 @@
     <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'" placeholder="Select Vessels" [data]="vessels" 
-        formControlName="vesselIds" class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselDirestSelect($event)"  
+        formControlName="vesselIds" class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselDirestSelect($event)"  [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           (onSelectAll)="onVesselDirectSelectAll($event)" (onDeSelect)="onVesselDirectDeSelect($event)"
           (onDeSelectAll)="onVesselDirectDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
@@ -2925,7 +2925,7 @@
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
-        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
+        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds" [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"
          
           (onSelectAll)="onVesselSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
@@ -3112,7 +3112,7 @@
     </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
-        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
+        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds" [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselWorkOrderSelect($event)" 
           (onSelectAll)="onVesselWorkOrderSelectAll($event)" (onDeSelect)="onVesselWorkOrderDeSelect($event)"
           (onDeSelectAll)="onVesselWorkOrderDeSelectAll($event)"></ng-multiselect-dropdown>
@@ -3285,7 +3285,7 @@
       </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">
-        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds"
+        <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds" [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselPostJobSelect($event)"  
           (onSelectAll)="onVesselPostponeSelectAll($event)" (onDeSelect)="onVesselPostponeDeSelect($event)"
           (onDeSelectAll)="onVesselPostponeDeSelectAll($event)"></ng-multiselect-dropdown>
