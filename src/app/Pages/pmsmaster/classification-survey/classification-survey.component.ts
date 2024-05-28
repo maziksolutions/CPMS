@@ -281,7 +281,6 @@ export class ClassificationSurveyComponent implements OnInit {
         ClassificationSociety: item.classificationName, SurveyCode: item.code, CSMMaintenance: item.csmJob,CSMHeader: item.csmHeader
       }))
       data.forEach((item) => {
-        item.classificationSociety = item.classifications.classificationName
         delete item.surveyId,delete item.classificationId,delete item.classifications,
           delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
       })

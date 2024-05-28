@@ -386,6 +386,10 @@ export class AddcompanyComponent {
     }
   
     onCompanySubmit() {
+
+if(this.fmCompany.manageAccount.value==null || this.fmCompany.manageAccount.value==''){
+  this.fmCompany.manageAccount.setValue(false);
+}
       this.fmCompany.moduleAccess.setValue(this.selectedAccessModules.join(','));
       this.fmCompany.departmentIds.setValue(this.selectedDepartments.join(','));
       const formData = new FormData();

@@ -25,6 +25,7 @@ import { AddSpareComponent } from './Spare-Parts/add-spare/add-spare.component';
 import { StoreMasterComponent } from './Stores/store-master/store-master.component';
 import { AddStoreComponent } from './Stores/add-store/add-store.component';
 import { DynamicDialogModule } from 'primeng/dynamicdialog';
+import { DropdownModule } from 'primeng/dropdown';
 
 
 @NgModule({
@@ -44,7 +45,7 @@ import { DynamicDialogModule } from 'primeng/dynamicdialog';
   ],
   imports: [
     CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,DynamicDialogModule,
-    PmsmasterRoutingModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,
+    PmsmasterRoutingModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,DropdownModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]
 })
