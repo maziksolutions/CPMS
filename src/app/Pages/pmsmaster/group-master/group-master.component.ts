@@ -13,6 +13,7 @@ import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let $,Swal: any;
 @Component({
   selector: 'app-group-master',
@@ -36,7 +37,7 @@ export class GroupMasterComponent implements OnInit{
   storeRows: number = 20;
   rows: number = 20;
   constructor(private fb: FormBuilder,public dialog: DialogService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,
-    private router: Router, private pmsgroupService: PmsgroupService, private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
+    private router: Router, private pmsgroupService: PmsgroupService, private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
 
 
     ngOnInit(): void {
@@ -70,7 +71,8 @@ export class GroupMasterComponent implements OnInit{
         storeId: [0],
         vesselId: [''],
         groupId: [''],
-        groupIds: ['']
+        groupIds: [''],
+        type:['']
       });
       this.loaddata(0);
       this.loadRights();
@@ -412,17 +414,57 @@ export class GroupMasterComponent implements OnInit{
     this.selectionStoreItems=[];
     this.selectionLinkedStore=[];
   }
-  submitStoreitems(VesselId) {
+
+  submitStoreitems(VesselId,type) {
+   
     if (VesselId == null || VesselId == '') {
       this.swal.info('Please select vessel');
       return;
     }
+    if(type=='All')
+    {
+      this.ngxUiLoaderService.start();
+      const formData = new FormData();
+      this.storeItemsfrm.controls.vesselId.setValue(VesselId);
+      this.storeItemsfrm.controls.groupIds.setValue('');
+      this.storeItemsfrm.controls.type.setValue('All');
+      formData.append('data', JSON.stringify(this.storeItemsfrm.value));
+      this.shipmasterService.AddStoreitems(formData)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Data has been updated successfully.');
+          this.clearSelection();
+          this.loaddataForStoreItems(VesselId);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clearSelection();
+          this.loaddataForStoreItems(VesselId);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+        }
+        else {
+
+        }
+        
+    this.ngxUiLoaderService.stop();
+      });
+    }
+   else
+    {
     const formData = new FormData();
     const numSelected = this.storeItemsdataSource.filter((val) => this.selectionStoreItems?.includes(val));
     if(numSelected.length>0)
     {
+      this.ngxUiLoaderService.start();
+
     this.storeItemsfrm.controls.vesselId.setValue(VesselId);
     this.storeItemsfrm.controls.groupIds.setValue(numSelected.map(x => x.pmsGroupId).join(','));
+    this.storeItemsfrm.controls.type.setValue('Specific');
     formData.append('data', JSON.stringify(this.storeItemsfrm.value));
     this.shipmasterService.AddStoreitems(formData)
       .subscribe(data => {
@@ -445,10 +487,12 @@ export class GroupMasterComponent implements OnInit{
         else {
 
         }
+        this.ngxUiLoaderService.stop();
       });
     }
     else
     this.swal.info('Please select group to proceed further.');
+      }
   }
   clearSelection() {
     this.storeItemsdataSource = [];
