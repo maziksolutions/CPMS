@@ -394,7 +394,7 @@
                           <p-sortIcon field="inventoryType"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="consumables" pResizableColumn >
+                      <!-- <th pSortableColumn="consumables" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Stores and Consumables
                           <p-columnFilter type="text" field="consumables" display="menu"></p-columnFilter>
@@ -407,7 +407,7 @@
                           <p-columnFilter type="text" field="isHierarchyComponent" display="menu"></p-columnFilter>
                           <p-sortIcon field="isHierarchyComponent"></p-sortIcon>
                         </div>      
-                      </th>
+                      </th> -->
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
@@ -425,13 +425,12 @@
                     <td>
                         {{data.inventoryType}}
                     </td>
-                    <td>
+                    <!-- <td>
                       {{data.consumables=='Yes'?'Yes':'No'}}
-                        <!-- {{data.consumables}} -->
                     </td>
                     <td>
                        {{data.isHierarchyComponent==true?'Yes':'No'}}
-                    </td>
+                    </td> -->
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
@@ -489,13 +488,13 @@
                           <p-sortIcon field="inventoryType"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="consumables" pResizableColumn >
+                      <!-- <th pSortableColumn="consumables" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Stores and Consumables
                           <p-columnFilter type="text" field="consumables" display="menu"></p-columnFilter>
                           <p-sortIcon field="consumables"></p-sortIcon>
                         </div>      
-                      </th>
+                      </th> -->
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
@@ -513,9 +512,9 @@
                     <td>
                         {{data.inventoryType}}
                     </td>
-                    <td>
+                    <!-- <td>
                         {{data.consumables}}
-                    </td>
+                    </td> -->
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="emptymessage">
