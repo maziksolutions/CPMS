@@ -100,6 +100,7 @@
             </div>
 
             <div class="col-sm">
+              <div class="dropdownwithset">
               <p-dropdown 
               [options]="Inventorytypelist"
               optionLabel="inventoryType"
@@ -119,8 +120,9 @@
               <div class="flex align-items-center gap-2">
                   <div>{{ country.inventoryType }}</div>
               </div>
-          </ng-template>
+          </ng-template>        
             </p-dropdown>
+          </div>
               <!-- <fieldset class="form-group mb-0">
                 <select class="form-control form-small form-select" formControlName="inventoryTypeId">
                   <option value="" disabled>Inventory Type</option>
