@@ -3650,8 +3650,8 @@ progress {
   }
 }
 .table {
-  --pms-table-bg: transparent;
-  --pms-table-accent-bg: transparent;
+  /* --pms-table-bg: transparent; */
+  /* --pms-table-accent-bg: transparent; */
   --pms-table-striped-color: #5e6e82;
   --pms-table-striped-bg: rgba(0, 0, 0, 0.05);
   --pms-table-active-color: #5e6e82;

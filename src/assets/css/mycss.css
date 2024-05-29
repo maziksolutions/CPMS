@@ -384,6 +384,7 @@ th {
   height: 17px !important;
   border: 1px solid #ced4da !important;
 }
+
 .p-datatable.p-datatable-sm .p-datatable-tbody>tr>td
 {
   border: 1px solid var(--pms-input-border-color) !important;
@@ -392,6 +393,7 @@ th {
   background-color: var(--pms-table-bg);     
   color: var(--pms-headings-color)  !important;
 }
+
 .p-datatable.p-datatable-sm .p-datatable-thead>tr>th
 {
   border: 1px solid var(--pms-input-border-color) !important;
@@ -417,4 +419,16 @@ th {
   /* background-color: var(--pms-gray-300)  !important; */
   background-color:#8cb6fa !important;
   outline: none;
+}
+
+.p-accordion .p-accordion-content{
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link
+{
+  background-color: var(--pms-table-bg) !important;     
+  color: var(--pms-headings-color)  !important;
+  border: 1px solid var(--pms-input-border-color) !important;
 }

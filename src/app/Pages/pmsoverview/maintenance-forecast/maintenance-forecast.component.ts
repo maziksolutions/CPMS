@@ -31,8 +31,6 @@ import { Title } from '@angular/platform-browser';
 interface EventGroupMeta {
   type: string;
 }
-
-
 @Component({
   selector: 'app-maintenance-forecast',
  // changeDetection: ChangeDetectionStrategy.OnPush,
@@ -4356,10 +4354,6 @@ this.shipmasterService.getDefectList(this.defectForm.value)
     this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
      this.ngxUiLoaderService.stop();
   }
-
-
-
-
 
   //#endregion
   filterType(type)

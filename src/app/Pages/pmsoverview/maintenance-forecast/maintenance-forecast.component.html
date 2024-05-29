@@ -270,6 +270,7 @@
                       <li class="nav-item"><a class="nav-link" id="tablink5" (click)="tabSelect('tab5')" data-bs-toggle="tab" href="#tab5" role="tab" aria-selected="false">Defects</a></li>
               </ul>
               <div class="tab-content border-top py-3" id="myTabContent">
+
                 <div class="tab-pane fade active show" id="tab1" role="tabpanel">
                     <div class="row">
                       <div class="col-lg-4">
@@ -288,18 +289,11 @@
                             <div
                               class="btn btn-primary btn-sm"
                               mwlCalendarPreviousView
-                              [view]="view"
-              [(viewDate)]="viewDate"
-              (click)="setViewPrevious(CalendarView.Month)"
-                            >
-                              Previous
-                            </div>
-                             <div
-                              class="btn btn-outline-secondary  btn-sm"
+                              [view]="view"  [(viewDate)]="viewDate"  (click)="setViewPrevious(CalendarView.Month)" >Previous </div>
+                             <div class="btn btn-outline-secondary  btn-sm"
                               mwlCalendarToday
                               [(viewDate)]="viewDate"
-                              (click)="setView(CalendarView.Month)"
-                            >
+                              (click)="setView(CalendarView.Month)">
                               Today
                             </div> 
                              <div
@@ -413,8 +407,7 @@
                             <mwl-calendar-event-title [event]="weekEvent.event" view="week">
                             </mwl-calendar-event-title>
                           </div>
-                        </ng-template>
-                          
+                        </ng-template>                         
 
 
                       <div [ngSwitch]="view">
@@ -430,6 +423,9 @@
 
                         
                       </div>
+
+
+                      
                     </div>
                   </div>
                   
