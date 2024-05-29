@@ -266,6 +266,10 @@
    margin-top: -0.5rem;
  }
 
+ .dropdownwithset .p-dropdown {
+  width: 100%;
+ }
+
  .dropdownwithset .p-inputtext {
   display: block;
   width: 100%;

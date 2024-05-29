@@ -245,6 +245,7 @@ export class MaintenanceForecastComponent implements OnInit {
   CalTypePostpone: any;
   PaginationPO: string;
   DefectId: any;  Id: any;
+  calenderFilterType: any;
 
 
   constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
@@ -1938,9 +1939,15 @@ setViewPreviousMtoP(view: CalendarView) {
   //       console.log(error);
   //     })
   // }
-  FilterDirectByCalendar(date,type){
-    this.CalType = type;
-  this.cdfm.type.setValue(type);
+  FilterDirectByCalendar(date,type){   
+    if(this.calenderFilterType!="")
+      {
+  this.CalType = this.calenderFilterType;
+  this.calenderFilterType="";
+      }
+else
+this.CalType=type
+  this.cdfm.type.setValue(this.CalType);
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -1965,15 +1972,29 @@ setViewPreviousMtoP(view: CalendarView) {
           this.dataDirectJobSource = response.data;
           this.directPageCalenTotal = response.total;
         }
+        else{
+          this.SearchPagination = 'No';
+          this.CalendarPagination = 'Yes';
+          this.SimplePagination = 'No';
+          this.dataDirectJobSource = [];
+          this.directPageCalenTotal = 0;
+        }
       },
         (error) => {
           console.log(error);
         })
   }
-
   FilterMtoPByCalendar(date,type){
-    this.CalTypeMtoP = type;
-  this.cmtpfm.type.setValue(type);
+
+    if(this.calenderFilterType!="")
+      {
+  this.CalTypeMtoP = this.calenderFilterType;
+  this.calenderFilterType="";
+      }
+else
+this.CalTypeMtoP=type
+  this.cmtpfm.type.setValue(this.CalTypeMtoP);
+
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -1997,6 +2018,13 @@ setViewPreviousMtoP(view: CalendarView) {
           this.dataJobSource = response.data;
           this.MtPCalPageTotal = response.total;
         }
+        else{
+          this.SearchPaginationMtoP = 'No';
+          this.CalendarPaginationMtoP = 'Yes';
+          this.PaginationMtoP = 'No';
+          this.dataJobSource = [];
+          this.MtPCalPageTotal = 0;
+        }
       },
         (error) => {
           console.log(error);
@@ -2004,8 +2032,17 @@ setViewPreviousMtoP(view: CalendarView) {
   }
 
   FilterWOCalendar(date,type){
-    this.CalTypeWO = type;
-  this.cWOfm.type.setValue(type);
+
+
+    if(this.calenderFilterType!="")
+      {
+  this.CalTypeWO = this.calenderFilterType;
+  this.calenderFilterType="";
+      }
+else
+this.CalTypeWO=type
+  this.cWOfm.type.setValue(this.CalTypeWO);
+
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -2029,14 +2066,34 @@ setViewPreviousMtoP(view: CalendarView) {
           this.dataWorkOrder = response.data;
           this.WOCalPageTotal = response.total;
         }
+        else{
+          this.dataWorkOrder = [];
+          this.WOCalPageTotal = 0;
+          this.CalendarPaginationWO = 'Yes';
+          this.SearchPaginationSearchWO = 'No';
+          this.SearchPaginationWO = 'No';
+        }
       },
         (error) => {
           console.log(error);
         })
   }
   FilterPostponeCalendar(date,type){
-    this.CalTypePostpone = type;
-  this.cPOfm.type.setValue(type);
+
+    if(this.calenderFilterType!="")
+      {
+  this.CalTypePostpone = this.calenderFilterType;
+  this.calenderFilterType="";
+      }
+else
+this.CalTypePostpone=type
+  this.cPOfm.type.setValue(this.CalTypePostpone);
+
+
+
+
+  //   this.CalTypePostpone = type;
+  // this.cPOfm.type.setValue(type);
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -2059,8 +2116,13 @@ setViewPreviousMtoP(view: CalendarView) {
           this.PaginationPO = 'No';
           this.postponeDataSource = response.data;
           this.POCalPageTotal = response.total;
-
-
+        }
+        else{
+          this.CalendarPaginationPO = 'Yes';
+          this.SearchPaginationPO = 'No';
+          this.PaginationPO = 'No';
+          this.postponeDataSource = [];
+          this.POCalPageTotal = 0;
         }
       },
         (error) => {
@@ -4294,5 +4356,8 @@ this.shipmasterService.getDefectList(this.defectForm.value)
   }
 
   //#endregion
-  
+  filterType(type)
+  {   
+    this.calenderFilterType=type;    
+  }
 }

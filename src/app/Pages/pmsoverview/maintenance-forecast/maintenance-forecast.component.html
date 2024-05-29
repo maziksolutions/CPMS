@@ -340,14 +340,14 @@
                         <div class="col-md-12">
 
                           <ng-template #customCellTemplate let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
-                            <div class="cal-cell-top">
-                         <span  *ngFor="let item of events">                                
-                          <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterDirectByCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            <div class="cal-cell-top" (click)="FilterDirectByCalendar(day.date,'All')">
+                         <span  *ngFor="let item of events" >                                
+                          <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                           item.title=='Due Job' && item.badgeTotal>0"  style="border-radius: 0;">
                             {{item.badgeTotal}}
                             </span>
                             <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
-                            item.title=='Overdue' && item.badgeTotal>0" (click)="FilterDirectByCalendar(day.date,item.title)" style="border-radius: 0;">
+                            item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')" style="border-radius: 0;">
                               {{item.badgeTotal}}
                               </span>
                             </span>
@@ -672,14 +672,14 @@
                           <div class="col-md-12">
   
                             <ng-template #customCellTemplateMtoP let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
-                              <div class="cal-cell-top">
+                              <div class="cal-cell-top" (click)="FilterMtoPByCalendar(day.date,'All')">
                            <span  *ngFor="let item of events">                               
-                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterMtoPByCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
                               {{item.badgeTotal}}
                               </span>
                               <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
-                              item.title=='Overdue' && item.badgeTotal>0" (click)="FilterMtoPByCalendar(day.date,item.title)" style="border-radius: 0;">
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')" style="border-radius: 0;">
                                 {{item.badgeTotal}}
                                 </span>
                               </span>
@@ -1006,14 +1006,14 @@
                           <div class="col-md-12">
   
                             <ng-template #customCellTemplateWO let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
-                              <div class="cal-cell-top">
+                              <div class="cal-cell-top" (click)="FilterWOCalendar(day.date,'All')">
                            <span  *ngFor="let item of events">                               
-                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterWOCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
                               {{item.badgeTotal}}
                               </span>
                               <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
-                              item.title=='Overdue' && item.badgeTotal>0" (click)="FilterWOCalendar(day.date,item.title)" style="border-radius: 0;">
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')" style="border-radius: 0;">
                                 {{item.badgeTotal}}
                                 </span>
                               </span>
@@ -1303,14 +1303,14 @@
                           <div class="col-md-12">
   
                             <ng-template #customCellTemplatePostpone let-day="day" let-locale="locale" value="badgeTotal.index ? badgeTotal.index : 0">
-                              <div class="cal-cell-top">
+                              <div class="cal-cell-top" (click)="FilterPostponeCalendar(day.date,'All')">
                            <span  *ngFor="let item of events">                               
-                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="FilterPostponeCalendar(day.date,item.title)" *ngIf="CompareDates(item.start,day.date) && 
+                            <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2" (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;" >
                               {{item.badgeTotal}}
                               </span>
                               <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2" *ngIf="CompareDates(item.start,day.date) && 
-                              item.title=='Overdue' && item.badgeTotal>0" (click)="FilterPostponeCalendar(day.date,item.title)" style="border-radius: 0;">
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')" style="border-radius: 0;">
                                 {{item.badgeTotal}}
                                 </span>
                               </span>
