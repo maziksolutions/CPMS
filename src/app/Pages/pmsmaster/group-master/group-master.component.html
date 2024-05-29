@@ -334,6 +334,14 @@
                        
                       <div class="col">
                         <div class="float-end mb-2">
+                          <form [formGroup]="searchForm" >
+                          <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilter()"
+                          placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                      <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                          aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        </form>
                           <select class="form-select" style="width: auto !important; display: initial !important;" #adddata>                             
                             <option value="All">Add All Groups</option>
                             <option value="Specific">Add Specific Groups</option>
@@ -347,11 +355,12 @@
                             data-mdb-dismiss="modal" (click)="closeModal()">
                             <i class="fas fa-ban"></i>
                           </button>
+                       
                         </div>    
                     </div>
                 </div>                    
          
-                <p-table #dt1 [value]="storeItemsdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="groupCode" [resizableColumns]="true" [rows]="20"
+                <p-table #dt2 [value]="storeItemsdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="groupCode" [resizableColumns]="true" [rows]="20"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionStoreItems" 
@@ -415,7 +424,8 @@
                         {{data.inventoryType}}
                     </td>
                     <td>
-                        {{data.consumables}}
+                      {{data.consumables=='Yes'?'Yes':'No'}}
+                        <!-- {{data.consumables}} -->
                     </td>
                     <td>
                        {{data.isHierarchyComponent==true?'Yes':'No'}}

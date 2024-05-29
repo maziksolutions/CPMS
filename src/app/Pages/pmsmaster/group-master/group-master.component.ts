@@ -247,6 +247,12 @@ export class GroupMasterComponent implements OnInit{
         })
   
     }
+    applyFilter() {
+      this.page = 1; this.pageNumber = 0;
+      this.loaddataForStoreItems(this.ShipId);
+      // this.onPageChange(event);
+    }
+
     loaddata(status: number) {
       this.selection=[];
       this.sfm.pageNumber.setValue(this.pageNumber);

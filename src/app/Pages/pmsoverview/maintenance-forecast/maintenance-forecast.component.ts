@@ -1344,7 +1344,7 @@ setViewPreviousMtoP(view: CalendarView) {
    this.spofm.vesselPO.setValue(this.VesselId == null ? 0 : this.VesselId);
  this.spofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
-    this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
+    // this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
     this.spofm.poComponentIds.setValue(this.selectPostponeComponent.join(','));
     this.spofm.responsibilityPostpone.setValue(this.selectResponsibilityPostpone.join(','));
     this.spofm.groupPostpone.setValue(this.selectGroupPostpone.join(','));
