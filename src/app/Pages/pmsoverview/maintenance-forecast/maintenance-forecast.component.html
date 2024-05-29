@@ -583,9 +583,12 @@
                       </ng-template>
                     </p-table>
                     <div class="flex justify-content-center">
-                      <p-paginator *ngIf="this.SearchPagination=='Yes' && this.CalendarPagination=='No'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
 
-                      <p-paginator *ngIf="this.CalendarPagination=='Yes' && this.SearchPagination=='No'"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageCalenTotal}} entries" (onPageChange)="onPageChangeDirectCalendar($event)" [rows]="rowsDirectCal"  [totalRecords]="this.directPageCalenTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator *ngIf="this.SimplePagination=='Yes' && (this.CalendarPagination=='No' && this.SearchPagination=='No')"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                      <p-paginator *ngIf="this.SearchPagination=='Yes' && (this.CalendarPagination=='No' && this.SimplePagination=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotalSearch}} entries" (onPageChange)="onPageChangeDirectSearch($event)" [rows]="rowsDirectSearch"  [totalRecords]="this.directPageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+
+                      <p-paginator *ngIf="this.CalendarPagination=='Yes' && (this.SearchPagination=='No' && this.SimplePagination=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageCalenTotal}} entries" (onPageChange)="onPageChangeDirectCalendar($event)" [rows]="rowsDirectCal"  [totalRecords]="this.directPageCalenTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                   </div>
                     </div>
                   </div>
@@ -913,9 +916,10 @@
                         </ng-template>
                       </p-table>
                       <div class="flex justify-content-center">
-                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.PaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.SearchPaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanSearchPageTotal}} entries" (onPageChange)="onPageChangeMtoPlanSearch($event)" [rows]="rowsMtoPlanSearch"  [totalRecords]="this.mToPlanSearchPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
 
-                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='Yes'"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.MtPCalPageTotal}} entries" (onPageChange)="onPageChangeMtoPCalendar($event)" [rows]="rowsDirectCal"  [totalRecords]="this.MtPCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='Yes' &&(this.PaginationMtoP=='No' &&this.SearchPaginationMtoP=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.MtPCalPageTotal}} entries" (onPageChange)="onPageChangeMtoPCalendar($event)" [rows]="rowsMtoPCal"  [totalRecords]="this.MtPCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
 
                     </div>
                       </div>
@@ -2752,26 +2756,27 @@
           </div>
     </div>
     <div class="row g-3 mb-3">
-      <div class="col-sm">
+      <!-- <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'" placeholder="Select Vessels" [data]="vessels" 
         formControlName="vesselIds" class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselDirestSelect($event)"  [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           (onSelectAll)="onVesselDirectSelectAll($event)" (onDeSelect)="onVesselDirectDeSelect($event)"
           (onDeSelectAll)="onVesselDirectDeSelectAll($event)"></ng-multiselect-dropdown>
-      </div>
+      </div> -->
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" 
         formControlName="components" class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onDirectComponentSelect($event)"
           (onSelectAll)="onDirectComponentSelectAll($event)" (onDeSelect)="onDirectComponentDeSelect($event)"
           (onDeSelectAll)="onDirectComponentDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities" formControlName="responsibilityIds"
           class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting" (onSelect)="onResponsibilyDirectSelect($event)"  
           (onSelectAll)="onResponsibilyDirectSelectAll($event)" (onDeSelect)="onResponsibilyDirectDeSelect($event)"
           (onDeSelectAll)="onResponsibilyDirectDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
@@ -2784,8 +2789,6 @@
           (onSelectAll)="onGroupDirectSelectAll($event)" (onDeSelect)="onGroupDirectDeSelect($event)"
           (onDeSelectAll)="onGroupDirectDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Maintenance Group</option>
@@ -2794,6 +2797,9 @@
           </option>
         </select>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
 
       <div class="col-sm">
         <fieldset class="form-group mb-0">
@@ -2806,23 +2812,24 @@
           </select>
         </fieldset>
       </div>
+      <div class="col-sm">      
+        <fieldset class="form-group mb-0">
+          <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
+            <option value="" selected="" disabled>Select Frequency</option>
+            <option value="Hourly">Counter Based</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+             <option value="Yearly">Yearly</option>
+          </select>
+        </fieldset>
+      </div>
     </div>
-
+    
     <div class="row g-3 mb-3">
     <!-- <div class="col">      
      
     </div> -->
-    <div class="col-sm">      
-      <fieldset class="form-group mb-0">
-        <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
-          <option value="" selected="" disabled>Select Frequency</option>
-          <option value="Hourly">Counter Based</option>
-          <option value="Weekly">Weekly</option>
-          <option value="Monthly">Monthly</option>
-           <option value="Yearly">Yearly</option>
-        </select>
-      </fieldset>
-    </div>
+    
     <div class="col-sm">
       <fieldset class="form-group mb-0">
        
@@ -2834,6 +2841,7 @@
         </select>
       </fieldset>
     </div>
+    <div class="col-sm"> </div>
     </div>
     <div class="row g-3 mb-2">
       <div class="col-sm">        
@@ -2920,27 +2928,28 @@
         </div>
       </div>
     <div class="row g-3 mb-3">
-      <div class="col-sm">
+      <!-- <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds" [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"
          
           (onSelectAll)="onVesselSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
           (onDeSelectAll)="onVesselDeSelectAll($event)"></ng-multiselect-dropdown>
-      </div>
+      </div> -->
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" formControlName="componentMTs"
           class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)"
           (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
           (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities" formControlName="responsibilityIds"
           class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting" (onSelect)="onResponsibilyPlanSelect($event)"  
           (onSelectAll)="onResponsibilyPlanSelectAll($event)" (onDeSelect)="onResponsibilyPlanDeSelect($event)"
           (onDeSelectAll)="onResponsibilyPlanDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
@@ -2953,8 +2962,6 @@
           (onSelectAll)="onGroupPlanSelectAll($event)" (onDeSelect)="onGroupPlanDeSelect($event)"
           (onDeSelectAll)="onGroupPlanDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Job Group</option>
@@ -2963,6 +2970,9 @@
           </option>
         </select>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
 
       <div class="col-sm">
         <fieldset class="form-group mb-0">
@@ -2975,23 +2985,24 @@
           </select>
         </fieldset>
       </div>
+      <div class="col-sm">      
+        <fieldset class="form-group mb-0">
+          <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
+            <option value="" selected="" disabled>Select Frequency</option>
+            <option value="Hourly">Counter Based</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+             <option value="Yearly">Yearly</option>
+          </select>
+        </fieldset>
+      </div>
     </div>
 
     <div class="row g-3 mb-3">
     <!-- <div class="col">      
       
     </div> -->
-    <div class="col-sm">      
-      <fieldset class="form-group mb-0">
-        <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
-          <option value="" selected="" disabled>Select Frequency</option>
-          <option value="Hourly">Counter Based</option>
-          <option value="Weekly">Weekly</option>
-          <option value="Monthly">Monthly</option>
-           <option value="Yearly">Yearly</option>
-        </select>
-      </fieldset>
-    </div>
+    
     <div class="col-sm">
       <fieldset class="form-group mb-0">
        
@@ -3003,6 +3014,7 @@
         </select>
       </fieldset>
     </div>
+    <div class="col-sm"></div>
     </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">        
@@ -3107,26 +3119,27 @@
         </div>
     </div>
     <div class="row g-3 mb-3">
-      <div class="col-sm">
+      <!-- <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds" [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselWorkOrderSelect($event)" 
           (onSelectAll)="onVesselWorkOrderSelectAll($event)" (onDeSelect)="onVesselWorkOrderDeSelect($event)"
           (onDeSelectAll)="onVesselWorkOrderDeSelectAll($event)"></ng-multiselect-dropdown>
-      </div>
+      </div> -->
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" formControlName="componentWs" 
           class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onWorkOrderComponentSelect($event)"
           (onSelectAll)="onWorkOrderComponentSelectAll($event)" (onDeSelect)="onWorkOrderComponentDeSelect($event)"
           (onDeSelectAll)="onWorkOrderComponentDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities" formControlName="responsibilityIds"
           class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting" (onSelect)="onResponsibilyWorkOrderSelect($event)"  
           (onSelectAll)="onResponsibilyWorkSelectAll($event)" (onDeSelect)="onResponsibilyWorkDeSelect($event)"
           (onDeSelectAll)="onResponsibilyWorkDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
@@ -3139,8 +3152,6 @@
           (onSelectAll)="onGroupWorkOrderSelectAll($event)" (onDeSelect)="onGroupWorkOrderDeSelect($event)"
           (onDeSelectAll)="onGroupWorkOrderDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Job Group</option>
@@ -3149,6 +3160,9 @@
           </option>
         </select>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
 
       <div class="col-sm">
         <fieldset class="form-group mb-0">
@@ -3161,23 +3175,17 @@
           </select>
         </fieldset>
       </div>
-    </div>
-
-    <div class="row g-3 mb-3">
-    <div class="col">      
-      <fieldset class="form-group mb-0">
-       
-        <select class="form-control form-small form-select" formControlName="priorityId">
-          <option value="" selected="" disabled>Select Priority</option>
-          <option *ngFor="let item of priorities" value="{{item.priorityId}}">
-            {{item.priorityName | titlecase}}
-          </option>
-        </select>
-      </fieldset>
-    </div>
-    <div class="col">
-     
-    </div>
+      <div class="col">      
+        <fieldset class="form-group mb-0">
+         
+          <select class="form-control form-small form-select" formControlName="priorityId">
+            <option value="" selected="" disabled>Select Priority</option>
+            <option *ngFor="let item of priorities" value="{{item.priorityId}}">
+              {{item.priorityName | titlecase}}
+            </option>
+          </select>
+        </fieldset>
+      </div>
     </div>
     <div class="row g-3 mb-3">
       <div class="col-sm">        
@@ -3280,26 +3288,27 @@
         </div>
       </div>
     <div class="row g-3 mb-3">
-      <div class="col-sm">
+      <!-- <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'"  placeholder="Select Vessels" [data]="vessels"  formControlName="vesselIds" [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselPostJobSelect($event)"  
           (onSelectAll)="onVesselPostponeSelectAll($event)" (onDeSelect)="onVesselPostponeDeSelect($event)"
           (onDeSelectAll)="onVesselPostponeDeSelectAll($event)"></ng-multiselect-dropdown>
-      </div>
+      </div> -->
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" formControlName="componentPs"
           class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onPostponeComponentSelect($event)"
           (onSelectAll)="onPostponeComponentSelectAll($event)" (onDeSelect)="onPostponeComponentDeSelect($event)"
           (onDeSelectAll)="onPostponeDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities" formControlName="responsibilityIds"
           class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting" (onSelect)="onResponsibilyPostponeSelect($event)"  
           (onSelectAll)="onResponsibilyPostponeSelectAll($event)" (onDeSelect)="onResponsibilyPostponeDeSelect($event)"
           (onDeSelectAll)="onResponsibilyPostponeDeSelectAll($event)"></ng-multiselect-dropdown>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
@@ -3312,8 +3321,6 @@
           (onSelectAll)="onGroupPostponeSelectAll($event)" (onDeSelect)="onGroupPostponeDeSelect($event)"
           (onDeSelectAll)="onGroupPostponeDeSelectAll($event)"></ng-multiselect-dropdown> -->
       </div>
-    </div>
-    <div class="row g-3 mb-3">
       <div class="col-sm">
         <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Job Group</option>
@@ -3322,6 +3329,9 @@
           </option>
         </select>
       </div>
+    </div>
+    <div class="row g-3 mb-3">
+      
 
       <div class="col-sm">
         <fieldset class="form-group mb-0">
@@ -3332,9 +3342,6 @@
           </select>
         </fieldset>
       </div>
-    </div>
-
-    <div class="row g-3 mb-3">
       <div class="col">      
         <fieldset class="form-group mb-0">
           <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
@@ -3346,6 +3353,10 @@
           </select>
         </fieldset>
       </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      
     <div class="col">      
       <fieldset class="form-group mb-0">
        
@@ -3357,9 +3368,9 @@
         </select>
       </fieldset>
     </div>
-    <!-- <div class="col">
+    <div class="col">
       
-    </div> -->
+    </div>
     </div>
     <div class="row g-3 mb-3">
       <div class="col-4">        

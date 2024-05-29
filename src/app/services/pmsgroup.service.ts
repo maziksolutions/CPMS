@@ -171,7 +171,7 @@ GetPMSGroupdatas(status): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filters/${status}`, httpOptions);
 }
 GetGroupdataforStoreItems(formData): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}GroupdataforStore?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ShipId=${formData.shipId}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}GroupdataforStore?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ShipId=${formData.shipId}&KeyWord=${formData.keyword}`, httpOptions);
 }
 
 GetStoreLinkedGroups(formData): Observable<any> {  
