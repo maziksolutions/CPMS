@@ -29,7 +29,7 @@ export class GroupMasterComponent implements OnInit{
   searchForm: FormGroup; mainPageTotal: number; storePageTotal: number=0; storeItemPageTotal: number=0;
   parentpmsgroupid: number = 0;page: number = 1;
   dataSource: any[];storeItemsdataSource: any[];storeLinkedDataSource: any[];
-  selection: any[];rights: RightsModel;
+  selection: any[];rights: RightsModel;selectedGroup: any[];
   GroupName: string = ""; GroupCode: string = ""; ParentGroup: string = ""; InventoryType: string = ""; Consumables: string = ""; AccountCode: string = "";
   selectionStoreItems: any[];selectionLinkedStore: any[];pmsgroupid: any;
   parentGroupName: any[];
@@ -66,6 +66,7 @@ export class GroupMasterComponent implements OnInit{
         accountCode: [''],
         vesselSpecific: [''],
         vesselId: [''],
+        parentGroupName: [''],
       });
       this.storeItemsfrm = this.fb.group({
         storeId: [0],
@@ -316,11 +317,14 @@ export class GroupMasterComponent implements OnInit{
          this.pmsgroupService.getPMSbyid(id)
            .subscribe((response) => {
              if (response.status) {
+              console.log(response.data)
               $("html, body").animate({ scrollTop: 0  }, "fast");
                this.pmsgroupfrm.patchValue(response.data);
                if (response.data.parentGroupId <= 0)
                  this.pmsgroupfrm.controls.parentGroupId.setValue(this.parentpmsgroupid);
                this.pkey = response.data.pmsGroupId;
+               this.pmsgroupfrm.controls.parentGroupName.setValue(response.data.pmsGroups.groupName);
+               
              }
            },
              (error) => {
@@ -366,6 +370,28 @@ export class GroupMasterComponent implements OnInit{
     this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
     });
+  }
+  searchGroups($event: any) {
+
+if(this.pkey>0){
+  this.pmsgroupService.loadParentGroupsautodata($event.query,this.pkey).subscribe(
+    (response) => {
+      this.selectedGroup = response;
+    }
+  );
+}
+   else{
+    this.pmsgroupService.loadGroupsautodata($event.query).subscribe(
+      (response) => {
+        this.selectedGroup = response;
+      }
+    );
+   }
+  }
+  
+  getEngPosts(event) {
+    this.fm.parentGroupId.setValue(event.pmsGroupId);
+    this.pmsgroupfrm.controls.parentGroupId.setValue(event.pmsGroupId);
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {

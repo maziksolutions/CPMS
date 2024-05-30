@@ -44,6 +44,7 @@ export class MaintenanceForecastComponent implements OnInit {
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
   viewDate: Date = new Date();
+  
   postponePageTotalSearch:number;
   viewDate1: Date = new Date();
   directPageTotalSearch:number=0;
@@ -155,6 +156,7 @@ export class MaintenanceForecastComponent implements OnInit {
   OverDueCount:any[];
   DateRange: boolean = false;
   InNext: boolean = false;
+  workOrderOverdue: boolean = false;
   Due: boolean = false; userData: any[];
   WorkOrderComponentCritical: boolean = false;
   PostponeComponentCritical: boolean = false;
@@ -270,6 +272,7 @@ export class MaintenanceForecastComponent implements OnInit {
 
   
   ngOnInit(): void {
+    
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -1971,6 +1974,7 @@ this.CalType=type
           this.SimplePagination = 'No';
           this.dataDirectJobSource = response.data;
           this.directPageCalenTotal = response.total;
+         
         }
         else{
           this.SearchPagination = 'No';
@@ -3949,6 +3953,7 @@ this.refresh.next();
     }
   }
   onPageChangeDirectCalendar(event: any) {
+    console.log(event)
     if (event == undefined) {
 
     }
@@ -4154,11 +4159,29 @@ this.refresh.next();
   CompareDates(DateStart,Datdte)
   {
 if(DateStart.getTime()==Datdte.getTime())
-  
       return true;
   }
+  compareDateWorkOrder(targetDate){
+    if(this.currentDate.split('T')[0].toString()>targetDate.split('T')[0].toString()){
+      return  true;
+    }
+  }
+  compareDateWorkOrderDue(targetDate){
+    if(this.currentDate.split('T')[0].toString()==targetDate.split('T')[0].toString()){
+      return  true;
+    }
+  }
 
-
+  postPoneDue(postponeDate){
+    if(this.currentDate.split('T')[0].toString()==postponeDate.split('T')[0].toString()){
+      return  true;
+    }
+  }
+  postPoneOverDue(postponeDate){
+    if(this.currentDate.split('T')[0].toString()>postponeDate.split('T')[0].toString()){
+      return  true;
+    }
+  }
   //#region  Defect
 
   loadDefectData(status: number){

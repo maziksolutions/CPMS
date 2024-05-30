@@ -17,8 +17,7 @@
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
                       <input type="text" formControlName="keyword" (keydown.enter)="applyFilter()" class="form-control form-small" placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
                     <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search" tooltipPosition="bottom"  data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>				
-                    <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                    <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top"  pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>		
                  <span class="p-l-10 p-r-10 mm-t-3">|</span> 
                   <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" pTooltip="Add" tooltipPosition="bottom" aria-controls="collapse1" (click)="clear()"><i class="fas fa-plus text-primary"></i></a>

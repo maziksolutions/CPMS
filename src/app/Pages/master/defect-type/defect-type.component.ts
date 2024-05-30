@@ -33,7 +33,7 @@ export class DefectTypeComponent {
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private userManagementService: UserManagementService) { }
   ngOnInit(): void {
-
+    $('#jobType').addClass('active'); 
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")

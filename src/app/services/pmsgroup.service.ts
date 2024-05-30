@@ -663,4 +663,11 @@ GetStoreByShipId(id):Observable<any>{
   return this.httpClient.get<any>(this.linkurl + 'StoreLinkedGroups/' + id,httpOptions)
   .pipe(catchError(this.handleError));
 }
+loadGroupsautodata(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchGroups/${query}`, httpOptions);
+}
+loadParentGroupsautodata(query:string,pkey) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchParentGroups/${query}/${pkey}`, httpOptions);
+}
+
 }

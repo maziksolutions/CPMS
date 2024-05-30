@@ -76,12 +76,36 @@
                     <div class="col">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Type</label>
-                        <select class="form-control form-small form-select" formControlName="componentTypeId">
+                        <!-- <select class="form-control form-small form-select" formControlName="componentTypeId">
                           <option value="" disabled>Select Component Type</option>
                           <option *ngFor="let item of componentTypes" value="{{item.componentTypeId}}">
                             {{item.componentType | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown  
+                          [options]="componentTypes"
+                          [disabled]="isMultiSelectDisable"
+                          optionLabel="componentType"
+                          dataKey="componentTypeId" 
+                           optionValue="componentTypeId"
+                          formControlName="componentTypeId"
+                          [filter]="true"
+                          filterBy="componentType"
+                          [showClear]="true"
+                          placeholder="Select Component Type">
+                          <ng-template pTemplate="componentTypes" let-selectedOption >
+                            <div class="flex align-items-center gap-2" >
+                                <div>{{ selectedOption.componentType }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-component pTemplate="item">
+                          <div class="flex align-items-center gap-2" >
+                              <div>{{ component.componentType }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
                       </fieldset>
                     </div>
                     <div class="col">

@@ -1160,7 +1160,7 @@ clearSearchInput() {
   this.applyFilter()
 }
 //#endregion
-filterCSMJobs(id) {   
+filterCSMJobs(id) {  
   this.dataSourceCSM = this.csmJobs.filter(x => x.classificationId == id);
 }
 
@@ -1256,7 +1256,7 @@ cancelEditComponent() {
 
   $("#btnSubmit").attr("disabled", false);
   $("#btnEdit").attr("disabled", false);
-
+  
   $("#btnSubmit2").attr("disabled", false);
   $("#btnEdit2").attr("disabled", false);
   
