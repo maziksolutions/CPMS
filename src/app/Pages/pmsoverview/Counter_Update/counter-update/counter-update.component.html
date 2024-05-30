@@ -45,6 +45,9 @@
                   style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                   data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"
                    aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                   <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()"
+                   aria-label=""><i
+                      class="fas fa-file-excel"></i></a>
             </div>
           </form>
         </div>
@@ -106,9 +109,9 @@
          
           <div class="col-xl-12 col-lg-12">
             <div class="form-inline float-end m-t-13">
-            <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel" (click)="generateExcel()"
+            <!-- <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel" (click)="generateExcel()"
             aria-label=""><i
-               class="fas fa-file-excel"></i></a>
+               class="fas fa-file-excel"></i></a> -->
           </div>
         </div>
       </div>
@@ -174,7 +177,7 @@
                 {{data.counterName}}
               </td>
               <td>
-                {{data.counterUpdateDate | date:'dd-MM-yyyy'}}
+                {{data.counterUpdateDate | date:'dd-MMM-yyyy'}}
               </td>
               <td>
                 {{data.currentCounter}}
