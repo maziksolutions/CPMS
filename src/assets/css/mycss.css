@@ -324,26 +324,31 @@
   background-color: #154876;
 }
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 10px;
+  cursor: pointer;
 }
 
  ::-webkit-scrollbar:horizontal {
-  width: 5px;
-  height: 5px;
+  width: 10px;
+  height: 10px;
+  cursor: pointer;
 }
 
 ::-webkit-scrollbar:vertical {
-  width: 5px;
+  width: 10px;
+  cursor: pointer;
 }
 
 ::-webkit-scrollbar-track {
-  box-shadow: inset 0 0 5px #ccc;
+  box-shadow: inset 0 0 10px #ccc;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #ccc;
   border-radius: 10px;
+  cursor: pointer;
 }
 td {
   white-space: nowrap;
@@ -431,4 +436,8 @@ th {
   background-color: var(--pms-table-bg) !important;     
   color: var(--pms-headings-color)  !important;
   border: 1px solid var(--pms-input-border-color) !important;
+}
+
+.p-datatable-table{
+  border-collapse: separate !important;
 }
