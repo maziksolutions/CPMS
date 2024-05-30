@@ -29,7 +29,7 @@
                 data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
                   aria-hidden="true"></i></button>
               <button class="btn btn-primary form-small m-r-5"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                 type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"
                 aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
               <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>
@@ -89,14 +89,46 @@
               </fieldset>
             </div>
             <div class="col-sm">
-              <fieldset class="form-group mb-0">
+              <!-- <fieldset class="form-group mb-0">
                 <select class="form-control form-small form-select" formControlName="parentGroupId">
                   <option value="" disabled>Select Parent Group</option>
                   <option *ngFor="let item of PMSGlist" value="{{item.pmsGroupId}}">
                     {{item.groupName | titlecase}}
                   </option>
                 </select>
-              </fieldset>
+              </fieldset> -->
+              <!-- <div class="dropdownwithset">
+                <p-dropdown 
+                [options]="PMSGlist"
+                optionLabel="groupName"
+                dataKey="pmsGroupId" 
+                 optionValue="pmsGroupId"
+                formControlName="parentGroupId"
+                [filter]="true"
+                filterBy="groupName"
+                [showClear]="true"
+                placeholder="Select Parent Group">
+                <ng-template pTemplate="PMSGlist" let-selectedOption>
+                  <div class="flex align-items-center gap-2">
+                      <div>{{ selectedOption.groupName }}</div>
+                  </div>
+              </ng-template>
+              <ng-template let-country pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                    <div>{{ country.groupName }}</div>
+                </div>
+            </ng-template>        
+              </p-dropdown>
+            </div> -->
+            <p-autoComplete field="groupName" [minLength]="3" formControlName="parentGroupName"
+         styleClass="d-block dropdownwithset" [suggestions]="selectedGroup" (completeMethod)="searchGroups($event)"
+         (onSelect)="getEngPosts($event.value)">
+         <ng-template let-selected pTemplate="item">
+             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                   {{selected.groupName}}
+             </div>
+         </ng-template>
+     </p-autoComplete>
             </div>
 
             <div class="col-sm">
@@ -450,6 +482,16 @@
 
                     <div class="row mb-2">
                       <div class="col">
+                        <form [formGroup]="searchForm" class="form-inline" >
+                          <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilter()"
+                          placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                      <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                          aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        </form>
+
+
                       <div class="float-end mb-2">
                         <button type="button" class="btn btn-danger" style="margin-left: 10px;" pTooltip="Cancel" tooltipPosition="bottom"
                           data-mdb-dismiss="modal" (click)="closeModal()">

@@ -31,7 +31,7 @@ export class AddStoreComponent implements OnInit{
   positions: any;
   userData:any[];
   groups: any;
-  unit: any;
+  unit: any; selected: any[];
   attachmentdataSource:any[];
   vesselDataSource:any[]; 
   attachmenttypelist : any; 
@@ -93,7 +93,8 @@ export class AddStoreComponent implements OnInit{
         assetCost:[''],
         description:[''],
         remarks:[''] ,
-        material:['']    
+        material:['']    ,
+        groupName: [''],
       });
 
       this.attachmentfrm = this.fb.group({
@@ -188,7 +189,6 @@ this.loadunits();
           })
     }
 
-    
   
     loadCategory() {
       this.typeService.GetcategoryList(0)
@@ -257,6 +257,7 @@ this.loadunits();
           if (response.status) {
             this.storeForm.patchValue(response.data);
             this.inventoryName = this.storeForm.controls.inventoryName.value;
+            this.fm.groupName.setValue(response.data.group.groupName);
             this.cancelEditComponent();
           }
         },
@@ -544,4 +545,19 @@ onPageChangeAttach(event: any) {
   this.loadattachment(0);
   }
 }
+
+searchGroups($event: any) {
+  this.pmsService.loadGroupsautodata($event.query).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+
+getEngPosts(event) {
+  this.fm.groupId.setValue(event.pmsGroupId);
+  this.storeForm.controls.groupId.setValue(event.pmsGroupId);
+}
+
+
 }

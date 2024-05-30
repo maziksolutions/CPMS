@@ -80,12 +80,21 @@
                     <div class="col">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Group/Sub Group</label>
-                        <select class="form-control form-small form-select" formControlName="groupId">
+                        <!-- <select class="form-control form-small form-select" formControlName="groupId">
                           <option value="" disabled>Select Group</option>
                           <option *ngFor="let item of groups" value="{{item.pmsGroupId}}">
                             {{item.groupName | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <p-autoComplete field="groupName" [minLength]="3" formControlName="groupName"
+         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchGroups($event)"
+         (onSelect)="getEngPosts($event.value)">
+         <ng-template let-selected pTemplate="item">
+             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                   {{selected.groupName}}
+             </div>
+         </ng-template>
+     </p-autoComplete>
                       </fieldset>
                     </div>
                   

@@ -17,8 +17,7 @@
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
                       <input type="text"  formControlName="keyword" class="form-control form-small" (keydown.enter)="filteredData()"placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
                     <button class="btn btn-primary form-small m-r-5" matTooltip="Search" (click)="filteredData()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"  data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>						
-                    <button class="btn btn-primary form-small m-r-5"
-                    style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                    <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
                     data-bs-placement="top" matTooltip="Clear Search Input" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                  <span class="p-l-10 p-r-10 mm-t-3">|</span> 
 
@@ -60,14 +59,37 @@
               <form (ngSubmit)="onSubmit(classificationSurveyfrm)" [formGroup]="classificationSurveyfrm">
              <div class="row mb-3">
           <div class="col">
-            <fieldset class="form-group mb-0">
+            <!-- <fieldset class="form-group mb-0">
             <select class="form-control form-small form-select" id="" formControlName="classificationId" required>
               <option value="" disabled>Select Classification Society</option>
               <option *ngFor="let item of classificationlist"value="{{item.classificationId}}">
                   {{item.classificationName | titlecase}}
                 </option>
             </select>
-          </fieldset>
+          </fieldset> -->
+          <div class="dropdownwithset">
+            <p-dropdown 
+            [options]="classificationlist"
+            optionLabel="classificationName"
+            dataKey="classificationId" 
+             optionValue="classificationId"
+            formControlName="classificationId"
+            [filter]="true"
+            filterBy="classificationName"
+            [showClear]="true"
+            placeholder="Select Inventory Type">
+            <ng-template pTemplate="classificationlist" let-selectedOption>
+              <div class="flex align-items-center gap-2">
+                  <div>{{ selectedOption.classificationName }}</div>
+              </div>
+          </ng-template>
+          <ng-template let-country pTemplate="item">
+            <div class="flex align-items-center gap-2">
+                <div>{{ country.classificationName }}</div>
+            </div>
+        </ng-template>        
+          </p-dropdown>
+        </div>
         </div>
 
           <div class="col-sm">

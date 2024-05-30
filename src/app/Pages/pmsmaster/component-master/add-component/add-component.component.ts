@@ -22,7 +22,7 @@ export class AddComponentComponent implements OnInit{
   status: number = 0;componentForm: FormGroup;
   spareLinkForm: FormGroup;
   CompLinkForm: FormGroup;JobLinkForm: FormGroup;
-  total: number;
+  total: number;isMultiSelectDisable: boolean;
   totalcomp: number;
   totallink: number;componentName: any;
   totallinkmantc: number; private selectedAccessModules: any[] = [];
@@ -1401,6 +1401,7 @@ export class AddComponentComponent implements OnInit{
   
     //#endregion
     editComponent() {
+      this.isMultiSelectDisable=false;
       $("#tab1 :input").attr("disabled", false);
       $("#btnSubmit").attr("disabled", false);
       $("#btnEdit").attr("disabled", false);
@@ -1409,6 +1410,7 @@ export class AddComponentComponent implements OnInit{
       $("#btnEdit").hide();
     }
     cancelEditComponent() {
+      this.isMultiSelectDisable=true;
       $("#tab1 :input").attr("disabled", true);
       $("#btnSubmit").attr("disabled", false);
       $("#btnEdit").attr("disabled", false);
