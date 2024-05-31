@@ -709,7 +709,13 @@ export class MaintenanceForecastComponent implements OnInit {
 
   setView(view: CalendarView) {
     this.view = view;
+    if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
+      this.swal.info('Please select current or next month');
+      return;
+      }
+      else{
      this.LoadDueCountsCalenderDirect();
+    }
   }
   setViewMtoP(view: CalendarView) {
     this.view = view;
@@ -724,9 +730,8 @@ export class MaintenanceForecastComponent implements OnInit {
      this.LoadDueCountsCalenderPostpone();
   }
   setViewPrevious(view: CalendarView) {
-    
 this.nowDate = new Date().toISOString().slice(0,10);
-if(this.viewDate.toISOString().slice(0,10)<this.nowDate){
+if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
 this.swal.info('Please select current or next month');
 return;
 }
@@ -1942,7 +1947,30 @@ setViewPreviousMtoP(view: CalendarView) {
   //       console.log(error);
   //     })
   // }
-  FilterDirectByCalendar(date,type){   
+//   if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
+// this.swal.info('Please select current or next month');
+// return;
+  FilterDirectByCalendar(date,type){  
+     if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
+      {
+        this.swal.info('You cannot select date less than  current date. Please select valid date.')
+        this.SearchPagination = 'No';
+          this.CalendarPagination = 'Yes';
+          this.SimplePagination = 'No';
+          this.dataDirectJobSource = [];
+          this.directPageCalenTotal = 0;
+
+      }
+      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
+        {
+          this.swal.info('Please select date from selected month.')
+          this.SearchPagination = 'No';
+            this.CalendarPagination = 'Yes';
+            this.SimplePagination = 'No';
+            this.dataDirectJobSource = [];
+            this.directPageCalenTotal = 0;
+        }
+    else{
     if(this.calenderFilterType!="")
       {
   this.CalType = this.calenderFilterType;
@@ -1987,9 +2015,31 @@ this.CalType=type
         (error) => {
           console.log(error);
         })
+      }
+     
   }
   FilterMtoPByCalendar(date,type){
 
+    if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
+      {
+        this.swal.info('You cannot select date less than  current date. Please select valid date.')
+        this.SearchPaginationMtoP = 'No';
+          this.CalendarPaginationMtoP = 'Yes';
+          this.PaginationMtoP = 'No';
+          this.dataJobSource = [];
+          this.MtPCalPageTotal = 0;
+
+      }
+      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
+        {
+          this.swal.info('Please select date from selected month.')
+          this.SearchPaginationMtoP = 'No';
+          this.CalendarPaginationMtoP = 'Yes';
+          this.PaginationMtoP = 'No';
+          this.dataJobSource = [];
+          this.MtPCalPageTotal = 0;
+        }
+    else{
     if(this.calenderFilterType!="")
       {
   this.CalTypeMtoP = this.calenderFilterType;
@@ -2033,11 +2083,30 @@ this.CalTypeMtoP=type
         (error) => {
           console.log(error);
         })
+      }
   }
 
   FilterWOCalendar(date,type){
+    if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
+      {
+        this.swal.info('You cannot select date less than  current date. Please select valid date.')
+        this.dataWorkOrder = [];
+        this.WOCalPageTotal = 0;
+        this.CalendarPaginationWO = 'Yes';
+        this.SearchPaginationSearchWO = 'No';
+        this.SearchPaginationWO = 'No';
 
-
+      }
+      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
+        {
+          this.swal.info('Please select date from selected month.')
+          this.dataWorkOrder = [];
+          this.WOCalPageTotal = 0;
+          this.CalendarPaginationWO = 'Yes';
+          this.SearchPaginationSearchWO = 'No';
+          this.SearchPaginationWO = 'No';
+        }
+    else{
     if(this.calenderFilterType!="")
       {
   this.CalTypeWO = this.calenderFilterType;
@@ -2081,9 +2150,29 @@ this.CalTypeWO=type
         (error) => {
           console.log(error);
         })
+      }
   }
   FilterPostponeCalendar(date,type){
+    if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
+      {
+        this.swal.info('You cannot select date less than  current date. Please select valid date.')
+        this.CalendarPaginationPO = 'Yes';
+        this.SearchPaginationPO = 'No';
+        this.PaginationPO = 'No';
+        this.postponeDataSource = [];
+        this.POCalPageTotal = 0;
 
+      }
+      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
+        {
+          this.swal.info('Please select date from selected month.')
+          this.CalendarPaginationPO = 'Yes';
+          this.SearchPaginationPO = 'No';
+          this.PaginationPO = 'No';
+          this.postponeDataSource = [];
+          this.POCalPageTotal = 0;
+        }
+    else{
     if(this.calenderFilterType!="")
       {
   this.CalTypePostpone = this.calenderFilterType;
@@ -2132,6 +2221,7 @@ this.CalTypePostpone=type
         (error) => {
           console.log(error);
         })
+      }
   }
 
 
