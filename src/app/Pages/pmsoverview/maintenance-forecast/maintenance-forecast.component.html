@@ -445,7 +445,7 @@
                           
                           <th style="width:50px !important;" pResizableColumn>
                             <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </th>
               
                           <th pSortableColumn="vesselName" pResizableColumn >
@@ -531,9 +531,9 @@
                             <p-tableCheckbox [value]="data"></p-tableCheckbox>
                             &nbsp;
                               <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
-                                  <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i> </span>
-                                  <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i> </span>
-                                  <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> </span>
+                                  <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5  normal"></i> </span>
+                                  <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5  due"></i> </span>
+                                  <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5  overdue"></i> </span>
                                   <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span>                          -->
                                 </span>    
                         </td>
@@ -566,9 +566,9 @@
                         </td>
                         <td>
                           <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
-                              <span *ngIf="item=='Not Due'" title="Not Due"> <i class="fas fa-clock m-r-5  normal"></i> </span>
+                              <!-- <span *ngIf="item=='Not Due'" title="Not Due"> <i class="fas fa-clock m-r-5  normal"></i> </span>
                               <span *ngIf="item=='Due'" title="Due"> <i class="fas fa-clock m-r-5  due"></i> </span>
-                              <span *ngIf="item=='OverDue'" title="Overdue"> <i class="fas fa-clock m-r-5  overdue"></i> </span>
+                              <span *ngIf="item=='OverDue'" title="Overdue"> <i class="fas fa-clock m-r-5  overdue"></i> </span> -->
                               <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span>                         
                             </span>    
                         </td>
@@ -787,7 +787,7 @@
                           <tr>
                             <th style="width:50px !important;" pResizableColumn>
                               <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           </th>
                 
                             <th pSortableColumn="vesselName" pResizableColumn >
@@ -873,9 +873,9 @@
                               <p-tableCheckbox [value]="data"></p-tableCheckbox>
                               &nbsp;
                               <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
-                                <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i> </span>
-                                <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i> </span>
-                                <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> </span>
+                                <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 normal"></i> </span>
+                                <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 due"></i> </span>
+                                <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 overdue"></i> </span>
                                 <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
                               </span>
                           </td>
@@ -910,9 +910,9 @@
                           </td>
                           <td>
                             <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
-                                <span *ngIf="item=='Not Due'" title="Not Due" > <i class="fas fa-clock m-r-5 font-medium-1 normal"></i> </span>
+                                <!-- <span *ngIf="item=='Not Due'" title="Not Due" > <i class="fas fa-clock m-r-5 font-medium-1 normal"></i> </span>
                                 <span *ngIf="item=='Due'" title="Due" > <i class="fas fa-clock m-r-5 font-medium-1 due"></i> </span>
-                                <span *ngIf="item=='OverDue'" title="Overdue" > <i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> </span>
+                                <span *ngIf="item=='OverDue'" title="Overdue" > <i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> </span> -->
                                 <span *ngIf="item.includes('-')" title="{{item}}">{{item}}</span>
                               </span>     
                           </td>
@@ -1128,7 +1128,7 @@
                     <tr>
                       <th  pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
-                          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </div>      
                       </th>
                       <th pSortableColumn="workOrderNo" pResizableColumn >
@@ -1185,8 +1185,8 @@
                       <td >
                         
                           <!-- <span *ngIf="item=='Not Due'" title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i> </span> -->
-                          <span *ngIf="compareDateWorkOrderDue(data.targetDate)" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i> </span>
-                          <span *ngIf="compareDateWorkOrder(data.targetDate)" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> </span>
+                          <span *ngIf="compareDateWorkOrderDue(data.targetDate)" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 due"></i> </span>
+                          <span *ngIf="compareDateWorkOrder(data.targetDate)" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 overdue"></i> </span>
                           <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
                     </td>
                       <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom">
@@ -1519,9 +1519,9 @@
                         &nbsp;
                         
                           <!-- <span *ngIf="item=='Not Due'" title="Not Due"> <i class="fas fa-clock m-r-5 font-medium-1 normal"></i> </span> -->
-                          <span *ngIf="postPoneDue(data.postponeDate)"  pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 due"></i> </span>
+                          <span *ngIf="postPoneDue(data.postponeDate)"  pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 due"></i> </span>
 
-                          <span *ngIf="postPoneOverDue(data.postponeDate)"  pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 font-medium-1 overdue"></i> </span>
+                          <span *ngIf="postPoneOverDue(data.postponeDate)"  pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock m-r-5 overdue"></i> </span>
                          <!--  <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
                     </td>
                     <td>
