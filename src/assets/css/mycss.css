@@ -12,7 +12,7 @@
  }
 
  .ng-multiselect-dropdown span {
-   font-size: 13px !important;
+   font-size: 12px !important;
  }
 
  ::ng-deep .dropdown-btn {
@@ -299,7 +299,7 @@
   background-color: var(--pms-table-bg) !important;
 }
  .p-component {
-  font-size: .85rem !important;
+  font-size: .80rem !important;
   /* background-color: var(--pms-table-bg) !important;      */
   color: var(--pms-headings-color)  !important;
   border-color: var(--pms-input-border-color) !important;
@@ -441,3 +441,19 @@ th {
 .p-datatable-table{
   border-collapse: separate !important;
 }
+.p-paginator
+{
+  margin-top: 0 !important;
+  padding: 0.2rem 0.5rem !important;
+}
+.p-paginator .p-dropdown
+{
+  height: 1.7rem !important;
+}
+.btn{
+  padding: 0.3125rem 0.5rem !important;
+}
+.nav-tabs .nav-link
+  {
+    font-size: 0.8rem !important;
+  }
