@@ -26,7 +26,7 @@ export class AddSpareComponent implements OnInit{
   spareForm: FormGroup;
   inventoryName: any;userData:any[]; SpareId: any = 0;
   dataSource:any[];
-  dataJobSource:any[];
+  dataJobSource:any[]; isMultiSelectDisable: boolean;
   selection:any[];
   componentTypes: any;
   priorities: any;
@@ -129,7 +129,7 @@ export class AddSpareComponent implements OnInit{
       this.loadRights();
       this.loadSpareAssembly();
       if (parseInt(this.SpareId) > 0) {
-        this.cancelEditComponent();
+        
         this.UpdateSpareData(this.SpareId);
         this.loadComponentSpare();
         this.loadLinkedJobs();
@@ -271,8 +271,8 @@ export class AddSpareComponent implements OnInit{
         .subscribe((response) => {
           if (response.status) {
             this.spareForm.patchValue(response.data);
-            this.inventoryName = this.spareForm.controls.inventoryName.value;
             this.cancelEditComponent();
+            this.inventoryName = this.spareForm.controls.inventoryName.value;
           }
         },
           (error) => {
@@ -511,6 +511,7 @@ export class AddSpareComponent implements OnInit{
 
         editComponent()
 {
+  this.isMultiSelectDisable=false;
   $("#tab1 :input").attr("disabled", false);
   $("#btnSubmit").attr("dirty", false);
   $("#btnEdit").attr("disabled", false);
@@ -520,6 +521,7 @@ export class AddSpareComponent implements OnInit{
 }
 cancelEditComponent()
 {
+  this.isMultiSelectDisable=true;
   $("#tab1 :input").attr("disabled", true);
   $("#btnSubmit").attr("disabled", false);
   $("#btnEdit").attr("disabled", false);

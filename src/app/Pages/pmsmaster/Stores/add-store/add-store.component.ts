@@ -23,7 +23,7 @@ export class AddStoreComponent implements OnInit{
   status: number = 0;inventoryName: any;
   storeForm: FormGroup;
   attachmentfrm:FormGroup;
-  StoreId: any = 0; 
+  StoreId: any = 0; isMultiSelectDisable: boolean;
   selection:any[];
   inventories: any;
   priorities: any;
@@ -115,7 +115,7 @@ export class AddStoreComponent implements OnInit{
       this.loadRights();
 this.loadunits();
       if (parseInt(this.StoreId) > 0) {
-        this.cancelEditComponent();
+        
         this.UpdateStoreData(this.StoreId);
       }
       else
@@ -232,7 +232,7 @@ this.loadunits();
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
             this.StoreId = data.storeId;
-           this.cancelEditComponent()
+           this.cancelEditComponent();
           }
   
           else if (data.message == "updated") {
@@ -256,9 +256,10 @@ this.loadunits();
         .subscribe((response) => {
           if (response.status) {
             this.storeForm.patchValue(response.data);
+            this.cancelEditComponent();
             this.inventoryName = this.storeForm.controls.inventoryName.value;
             this.fm.groupName.setValue(response.data.group.groupName);
-            this.cancelEditComponent();
+            
           }
         },
           (error) => {
@@ -492,6 +493,7 @@ this.loadunits();
 
         editComponent()
 {
+  this.isMultiSelectDisable=false;
   $("#tab1 :input").attr("disabled", false);
   $("#tab2 :input").attr("disabled", false);
 
@@ -509,6 +511,7 @@ this.loadunits();
 }
 cancelEditComponent()
 {
+  this.isMultiSelectDisable=true;
   $("#tab1 :input").attr("disabled", true);
   $("#tab2 :input").attr("disabled", true);
 

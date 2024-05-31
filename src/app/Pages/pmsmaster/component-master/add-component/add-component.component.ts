@@ -252,7 +252,7 @@ export class AddComponentComponent implements OnInit{
     this.loadComponentLists();
     if (parseInt(this.ComponentId) > 0) {
       
-      this.cancelEditComponent();
+      
       this.UpdateComponentData(this.ComponentId);
       this.loadComponentSpare(0);
       this.loadComponentList();
@@ -483,8 +483,9 @@ export class AddComponentComponent implements OnInit{
       .subscribe((response) => {
         if (response.status) {
           this.componentForm.patchValue(response.data);
-          this.componentName = this.componentForm.controls.componentName.value;
           this.cancelEditComponent();
+          this.componentName = this.componentForm.controls.componentName.value;
+          
         }
       },
         (error) => {
