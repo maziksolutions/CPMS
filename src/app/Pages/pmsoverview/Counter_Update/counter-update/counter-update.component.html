@@ -72,7 +72,7 @@
         <div class="row g-3 mb-3" style="max-height: calc(100vh - 305px); overflow: auto;">
           <div class="col-lg-3" *ngFor="let item of counters">
             <div class="card overflow-hidden" style="min-width: 12rem">
-              <div class="card-body position-relative">
+              <div class="card-body position-relative" style="background: var(--pms-body-bg);">
                 <h6 style="color: #0066d9; font-size: revert;">{{item.vesselName}}</h6>
                 <h6>{{item.counterName}} <a class="float-end" pTooltip="Add" tooltipPosition="bottom" href="javascript:void(0)" type="button" *ngIf="rights?.addRight"
                     (click)="openModal(item.counterId, item.runningHours,item.counterName,item.vesselName,item.vesselId)"
