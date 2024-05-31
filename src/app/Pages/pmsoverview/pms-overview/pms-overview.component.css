@@ -241,7 +241,3 @@ font-weight: 600;
    padding: 0.5rem !important;
   } 
 
-  :host ::ng-deep .p-inputtext
-  {
-    padding: 0.2rem  0.5rem !important;
-  }
