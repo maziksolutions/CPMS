@@ -433,7 +433,7 @@
                           
                           <th style="width:50px !important;" pResizableColumn>
                             <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </th>
               
                           <th pSortableColumn="vesselName" pResizableColumn >
@@ -775,7 +775,7 @@
                           <tr>
                             <th style="width:50px !important;" pResizableColumn>
                               <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           </th>
                 
                             <th pSortableColumn="vesselName" pResizableColumn >
@@ -1116,7 +1116,7 @@
                     <tr>
                       <th  pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
-                          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </div>      
                       </th>
                       <th pSortableColumn="workOrderNo" pResizableColumn >
@@ -1632,7 +1632,7 @@
                               </th>
                               <th pSortableColumn="targetDate" pResizableColumn colspan="3">
                                 <div class="text-center font-small-3">
-                                  DATE
+                                  Date
                                 </div>      
                               </th>
                               <th pSortableColumn="roleName" pResizableColumn rowspan="2">
@@ -2370,12 +2370,12 @@
                           <option *ngIf="x.options=='True/False'" [attr.selected]="x.answer == 'True' ? true : null"  value="True">True</option>
                           <option *ngIf="x.options=='True/False'" [attr.selected]="x.answer == 'False' ? true : null"  value="False">False</option>
                         </select> -->
-                          <input type="radio" *ngIf="x.options=='Yes/No'"  [attr.checked]="x.answer == 'Yes' ? true : null"  value="Yes" name='{{x.jsaId}}'> <label *ngIf="x.options=='Yes/No'" class="m-r-5"> Yes</label>
+                          <input type="radio" *ngIf="x.options=='Yes/No'"  [attr.checked]="x.answer == 'Yes' ? true : null"  value="Yes" name='{{x.jsaId}}'>&nbsp; <label *ngIf="x.options=='Yes/No'" class="m-r-5"> Yes</label>
                           
-                          <input type="radio" *ngIf="x.options=='Yes/No'" [attr.checked]="x.answer == 'No' ? true : null" value="No" name='{{x.jsaId}}'> <label *ngIf="x.options=='Yes/No'"  class="m-r-5"> No</label>
+                          <input type="radio" *ngIf="x.options=='Yes/No'" [attr.checked]="x.answer == 'No' ? true : null" value="No" name='{{x.jsaId}}'>&nbsp; <label *ngIf="x.options=='Yes/No'"  class="m-r-5"> No</label>
                          
-                          <input type="radio" [attr.checked]="x.answer == 'True' ? true : null"  *ngIf="x.options=='True/False'" value="True" name='{{x.jsaId}}'><label *ngIf="x.options=='True/False'"  class="m-r-5"> True</label> 
-                          <input type="radio" [attr.checked]="x.answer == 'False' ? true : null"  *ngIf="x.options=='True/False'" value="False" name='{{x.jsaId}}'><label *ngIf="x.options=='True/False'"  class="m-r-5"> False</label>  
+                          <input type="radio" [attr.checked]="x.answer == 'True' ? true : null"  *ngIf="x.options=='True/False'" value="True" name='{{x.jsaId}}'>&nbsp;<label *ngIf="x.options=='True/False'"  class="m-r-5"> True</label> 
+                          <input type="radio" [attr.checked]="x.answer == 'False' ? true : null"  *ngIf="x.options=='True/False'" value="False" name='{{x.jsaId}}'>&nbsp;<label *ngIf="x.options=='True/False'"  class="m-r-5"> False</label>  
 
                           <input type="radio" value="NA" [attr.checked]="x.answer == 'NA' ? true : null" name='{{x.jsaId}}'> N/A
                       </fieldset>                     
