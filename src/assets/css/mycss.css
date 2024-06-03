@@ -419,13 +419,6 @@ th {
   height: 17px !important;
 } */
 
-
-.highlight > td{
-  /* background-color: var(--pms-gray-300)  !important; */
-  background-color:#8cb6fa !important;
-  outline: none;
-}
-
 .p-accordion .p-accordion-content{
   background-color: var(--pms-table-bg) !important;     
   color: var(--pms-headings-color)  !important;
@@ -464,4 +457,24 @@ th {
     padding: 0.2rem  0.5rem !important;
     font-size: 0.75rem !important;
   }
+
+  .p-dropdown-trigger
+  {
+    background-color: var(--pms-table-bg) !important;     
+    color: var(--pms-headings-color)  !important;
+    border: 1px solid var(--pms-input-border-color) !important;
+  }
+  
+  .highlight td{
+    /* background-color: var(--pms-gray-300)  !important; */
+    background-color:#8cb6fa !important;
+    outline: none;
+  }
+
+
+
+  
+ 
+  
+
 
