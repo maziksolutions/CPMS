@@ -168,10 +168,10 @@ export class MaintenanceForecastComponent implements OnInit {
   DryDockToggle: boolean = false;
   ShowDate: boolean = false;
   ShowDropDown: boolean = false;
-  FilterToggle: string = '9';
-  DirectFilterToggle: string = '9';
-  WorkOrderFilterToggle: string = '9';
-  PostponeJobFilterToggle: string = '9';
+  FilterToggle: string = '8';
+  DirectFilterToggle: string = '8';
+  WorkOrderFilterToggle: string = '8';
+  PostponeJobFilterToggle: string = '8';
   DueinMonth: any;
   DirectDueinMonth: any;
   postponeDueinMonth: any;

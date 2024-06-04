@@ -1049,8 +1049,11 @@ export class PmsOverviewComponent implements OnInit {
       this.ssfm.componentTypes.setValue(this.selectComponentType.join(','));
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
       // this.ssfm.componentCode.setValue(this.selectComponent.join(','));
+
+      if(localStorage.getItem('searchVessel')){
       this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
+    }
       // if (localStorage.getItem('searchVessel')) {
       //   this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
       //    this.VesselId = localStorage.getItem('searchVessel');
@@ -1065,7 +1068,7 @@ export class PmsOverviewComponent implements OnInit {
 
       if (environment.location == 'Vessel'){
         this.VesselId=environment.vesselId;
-        
+        this.ssfm.vesselId.setValue(environment.vesselId)
       }
 
       if (localStorage.getItem('searchFleet')) {

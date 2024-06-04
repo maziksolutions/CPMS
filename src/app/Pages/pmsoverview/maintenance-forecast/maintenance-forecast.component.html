@@ -2770,10 +2770,10 @@
     <form [formGroup]="MaintenanceDirectSearchForm" (ngSubmit)="OnSubmitDirectPlanSearch(MaintenanceDirectSearchForm)">
       <div class="py-2 px-3 bg-light border ">
           <div class="form-group mb-0">
-            <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+            <p-radioButton class="m-r-10" [value]="8" [(ngModel)]="DirectFilterToggle" formControlName="filterType"></p-radioButton>
             <label class="form-group mb-0">Match All</label>
             &nbsp;&nbsp;
-            <p-radioButton  [value]="9" [(ngModel)]="DirectFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
+            <p-radioButton  [value]="9"  formControlName="filterType" class=" m-r-10"></p-radioButton>
             <label class="form-group mb-0">Match Any</label>
             
 
@@ -2944,10 +2944,10 @@
     <form [formGroup]="MaintenanceToPlanSearchForm" (ngSubmit)="OnSubmitSearch(MaintenanceToPlanSearchForm)">
       <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
-          <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <p-radioButton class=" m-r-10" [value]="8" [(ngModel)]="FilterToggle" formControlName="filterType"></p-radioButton>
             <label class="form-group mb-0">Match All</label>
             &nbsp;&nbsp;
-            <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
+            <p-radioButton  [value]="9"  formControlName="filterType" class=" m-r-10"></p-radioButton>
             <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
@@ -3135,10 +3135,10 @@
     <form  [formGroup]="WorkOrderSearchForm" (ngSubmit)="OnSubmitWorkOrderSearch(WorkOrderSearchForm)">
       <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
-          <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <p-radioButton class=" m-r-10" [value]="8" [(ngModel)]="WorkOrderFilterToggle" formControlName="filterType"></p-radioButton>
             <label class="form-group mb-0">Match All</label>
             &nbsp;&nbsp;
-            <p-radioButton  [value]="9" [(ngModel)]="WorkOrderFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
+            <p-radioButton  [value]="9"  formControlName="filterType" class=" m-r-10"></p-radioButton>
             <label class="form-group mb-0">Match Any</label>
         </div>
     </div>
@@ -3304,10 +3304,10 @@
     <form  [formGroup]="PostponeJobSearchForm" (ngSubmit)="OnSubmitPostponeSearch(PostponeJobSearchForm)">
       <div class="py-2 px-3 bg-light border mb-2">
           <div class="form-group mb-0">
-          <p-radioButton class=" m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <p-radioButton class=" m-r-10" [value]="8" [(ngModel)]="PostponeJobFilterToggle" formControlName="filterType"></p-radioButton>
             <label class="form-group mb-0">Match All</label>
             &nbsp;&nbsp;
-            <p-radioButton  [value]="9" [(ngModel)]="PostponeJobFilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
+            <p-radioButton  [value]="9"  formControlName="filterType" class=" m-r-10"></p-radioButton>
             <label class="form-group mb-0">Match Any</label>
         </div>
       </div>
