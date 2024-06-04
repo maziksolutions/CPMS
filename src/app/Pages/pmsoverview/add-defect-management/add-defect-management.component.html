@@ -75,7 +75,7 @@
   <div class="col-lg mb-2">
     <h6 class="text-900 mb-2">Defect Type</h6>
     <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
-        <option value="" disabled>Select Category</option>
+        <option value="" disabled>Select defect type</option>
         <option *ngFor="let item of defects" value="{{item.defectTypeId}}">
           {{item.defectType | titlecase}}
         </option>
@@ -88,20 +88,42 @@
 </fieldset>
       </div>
 
-  <div class="col-lg mb-2">
-    <h6 class="text-900 mb-1">Identified Date</h6>
-    <fieldset class="form-group mb-0">
-<input type="date" class="form-control form-small" placeholder="" formControlName="identifiedDate">
-</fieldset>
-    </div>
-<div class="col-lg mb-2">
-             <h6 class="text-900 mb-1">Target Date</h6>
-             <fieldset class="form-group mb-0">
-      <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate">
+      <div class="col-lg mb-2">
+        <h6 class="text-900 mb-2">Defect Severity/Classfication</h6>
+        <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectSeverityId" required>
+            <option value="" disabled>Select defect severity</option>
+            <option *ngFor="let item of severities" value="{{item.defectSeverityId}}">
+              {{item.defectSeverity | titlecase}}
+            </option>
+          </select>
+        </div>
+        <div class="col-lg mb-2">
+          <h6 class="text-900 mb-2">If other, please specify</h6>
+          <fieldset class="form-group mb-0">
+    <input type="text" class="form-control form-small" id="Ifotherpleasespecify3" placeholder="" formControlName="otherSeverities">
     </fieldset>
-             </div>	
+          </div>
+
+
+
+
+
+ 
   </div>
   <div class="row g-3 mb-3"> 
+
+    <div class="col-lg mb-2">
+      <h6 class="text-900 mb-1">Identified Date</h6>
+      <fieldset class="form-group mb-0">
+  <input type="date" class="form-control form-small" placeholder="" formControlName="identifiedDate">
+  </fieldset>
+      </div>
+  <div class="col-lg mb-2">
+               <h6 class="text-900 mb-1">Target Date</h6>
+               <fieldset class="form-group mb-0">
+        <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate">
+      </fieldset>
+               </div>	
     <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">Rectified Date</h6>
       <fieldset class="form-group mb-0">
@@ -136,6 +158,10 @@
 <label class="form-check-label text-bold-600" for="">Job assigned on Vessel</label>
 </div>
               </div> -->
+             
+
+            </div>
+            <div class="row g-3  mb-3">  
               <div class="col-lg mb-2">
                 <h6 class="text-900 mb-1">Job Assigned On</h6>    
 
@@ -157,9 +183,6 @@
                   </option>
                 </select>
               </div>
-
-            </div>
-            <div class="row g-3  mb-3">  
               <div class="col-lg mb-2">
                 <h6 class="text-900 mb-1">Shore Assistence Required</h6>
               <select class="form-control form-small form-select w-100" id="" formControlName="shoreAssistenceRequired">
@@ -180,7 +203,7 @@
         <h6 class="text-900 mb-1">Order Created Date</h6>
       <input type="text" class="form-control form-small" placeholder="" formControlName="orderCreatedDate" readonly>
     </div>
-    <div class="col-lg mb-2"></div>
+   
     </div> 
     <div class="row g-3"> 
         <div class="col-lg-12">

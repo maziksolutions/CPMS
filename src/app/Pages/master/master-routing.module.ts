@@ -28,6 +28,7 @@ import { EmailComponent } from './email/email.component';
 import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { LogsComponent } from './logs/logs.component';
 import { DefectTypeComponent } from './defect-type/defect-type.component';
+import { DefectSeverityComponent } from './defect-severity/defect-severity.component';
 
 const routes: Routes = [
   {
@@ -58,7 +59,7 @@ const routes: Routes = [
       {path: 'FileExplorer',component: FileExplorerComponent,canActivate:[Guard]},
       {path: 'logs',component: LogsComponent,canActivate:[Guard]},
       {path: 'defectType',component: DefectTypeComponent,canActivate:[Guard]},
-      
+      {path: 'defectSeverity',component: DefectSeverityComponent,canActivate:[Guard]},      
 ]}
 ];
 

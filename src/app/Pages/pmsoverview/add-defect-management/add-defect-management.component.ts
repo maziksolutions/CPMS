@@ -39,6 +39,7 @@ export class AddDefectManagementComponent implements OnInit {
   hash: any;pageNumber: number = 0;pageNumberRemarks: number = 0;
   atttachmentTotalCommentsdata: number=0;
   flagAttachComments: number;
+  severities: any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -71,7 +72,9 @@ export class AddDefectManagementComponent implements OnInit {
       actionToPrevent: [''],
       shipComponentId: [''],
       shipComponentName: [''],
-      site: ['']
+      site: [''],
+      defectSeverityId: ['', [Validators.required]],
+      otherSeverities: ['', [Validators.required]]
     });
     this.commentsForm = this.fb.group({
       defectRemarkId: [0],
@@ -105,6 +108,7 @@ export class AddDefectManagementComponent implements OnInit {
     })
     this.loadCategory();
     this.loadDefectType();
+    this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
 
@@ -194,7 +198,7 @@ export class AddDefectManagementComponent implements OnInit {
 
           this.CheckCategory();
           this.CheckDefectType();
-
+          this.CheckDefectSeverity();
 
           // this.dfm.JobAssignedTo.setValue(response.data.JobAssignedTo)
           
@@ -231,7 +235,19 @@ export class AddDefectManagementComponent implements OnInit {
           console.log(error);
         })
   }
-
+  loadDefectSeverity() {
+    this.unitservice.getDefectSeverities(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.severities = response.data;
+        } else {
+          this.severities = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
 
   loadVessels() {
     this.vesselManagementService.getVessels(0)
@@ -692,6 +708,18 @@ export class AddDefectManagementComponent implements OnInit {
       this.defectForm.controls.otherTypes.disable();
     }
   }
+
+  
+  CheckDefectSeverity() {
+    var defectSeverityId = this.defectForm.controls.defectSeverityId.value;
+    if (this.severities.filter(x => x.defectSeverityId == defectSeverityId)[0].otherRequired == true)
+      this.defectForm.controls.otherSeverities.enable();
+    else {
+      this.defectForm.controls.otherSeverities.setValue('');
+      this.defectForm.controls.otherSeverities.disable();
+    }
+  }
+
 
   CompareDates() {
     var identifiedDate = this.defectForm.controls.identifiedDate.value

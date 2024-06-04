@@ -19,13 +19,13 @@ export enum registerNavEnum {
     // maintenanceReference
     maintenanceReference = 'maintenanceReference',
     // maintenanceProcedure    
-    maintenanceProcedure = 'maintenanceProcedure',
-    defectType = 'defectType',
+    maintenanceProcedure = 'maintenanceProcedure',  
     // makerMaster 
     makerMaster = 'makerMaster',
     reasonMaster = 'reasonMaster',
-    cause = 'cause'
-  
+    cause = 'cause',
+    defectType = 'defectType',
+    defectSeverity='defectSeverity'
   }
   export enum unitMasterNavEnum {
   

@@ -41,6 +41,8 @@ import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { TreeTableModule } from 'primeng/treetable';
 import { LogsComponent } from './logs/logs.component';
 import { DefectTypeComponent } from './defect-type/defect-type.component';
+import { DefectSeverityComponent } from './defect-severity/defect-severity.component';
+
 @NgModule({
   declarations: [
     JobTypeComponent,
@@ -69,6 +71,7 @@ import { DefectTypeComponent } from './defect-type/defect-type.component';
     FileExplorerComponent,
     LogsComponent,
     DefectTypeComponent,
+    DefectSeverityComponent,
   ],
   imports: [
     CommonModule,

@@ -161,7 +161,7 @@
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" *ngIf="rights[7]?.viewRight" class="nav-item">
+                  <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
                     <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Component Condition</span>
@@ -169,7 +169,7 @@
                     </a>
                   </li>
   
-                  <li routerLinkActive="active" *ngIf="rights[8]?.viewRight" class="nav-item">
+                  <li routerLinkActive="active" *ngIf="rights[5]?.viewRight" class="nav-item">
                     <a class="nav-link" routerLink="/master/category" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Category</span>
@@ -192,51 +192,60 @@
                   </li>
   
   
-                  <li routerLinkActive="active" *ngIf="rights[1]?.viewRight" class="nav-item"><a class="nav-link"
+                  <li routerLinkActive="active" *ngIf="rights[7]?.viewRight" class="nav-item"><a class="nav-link"
                       routerLink="/master/unitmaster" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Unit Master</span>
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" *ngIf="rights[1]?.viewRight" class="nav-item"><a class="nav-link"
+                  <li routerLinkActive="active" *ngIf="rights[13]?.viewRight" class="nav-item"><a class="nav-link"
                       routerLink="/master/reasonMaster" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Reason Master</span>
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" *ngIf="rights[2]?.viewRight" class="nav-item"><a class="nav-link"
+                  <li routerLinkActive="active" *ngIf="rights[8]?.viewRight" class="nav-item"><a class="nav-link"
                       routerLink="/master/priority" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Priority Master</span>
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" *ngIf="rights[3]?.viewRight" class="nav-item"><a class="nav-link"
+                  <li routerLinkActive="active" *ngIf="rights[9]?.viewRight" class="nav-item"><a class="nav-link"
                       routerLink="/master/classificationsociety" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Classification
                           Society</span>
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" id="maintenanceReference" class="nav-item">
+                  <li routerLinkActive="active" *ngIf="rights[10]?.viewRight" id="maintenanceReference" class="nav-item">
                     <a class="nav-link" routerLink="/master/maintenanceReference/0" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Schedule Maintenance Reference</span>
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" id="maintenanceProcedure" class="nav-item">
+                  <li routerLinkActive="active" *ngIf="rights[11]?.viewRight" id="maintenanceProcedure" class="nav-item">
                     <a class="nav-link" routerLink="/master/maintenanceProcedure/0" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Safety Maintenance Procedure</span>
                       </div>
                     </a>
                   </li>
-                  <li routerLinkActive="active" *ngIf="rights[5]?.viewRight" class="nav-item"><a class="nav-link"
+                  <li routerLinkActive="active" *ngIf="rights[12]?.viewRight" class="nav-item"><a class="nav-link"
                       routerLink="/master/makerMaster" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maker Master</span>
                       </div>
                     </a>
                   </li>
+                  <li routerLinkActive="active" *ngIf="rights[16]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/defectSeverity" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect Severity</span>
+                    </div>
+                  </a>
+                </li>
+                  
+
+
                 </ul>
                 <a class="nav-link dropdown-indicator" href="#master" role="button" data-bs-toggle="collapse"
                   aria-expanded="false" aria-controls="master">

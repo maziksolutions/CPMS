@@ -624,4 +624,29 @@ UnArchiveDefectType(defectType: any[]): Observable < string > {
 //#endregion
 
 
+//Get defect Severity data
+getDefectSeverities(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}DefectSeverities/${status}`, httpOptions);
+}
+filterDefectSeverities(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}filterDefectSeverities?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+getDefectSeverityById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'defectSeverty/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+// Add New unit
+addDefectSeverity(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addDefectSeverity', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+archiveDefectSeverity(defectType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveDefectSeverity/`, defectType, httpOptions);  
+}  
+
+UnArchiveDefectSeverity(defectType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnArchiveDefectSeverities/`, defectType, httpOptions);  
+}  
+//#endregion
+
 }
