@@ -810,12 +810,12 @@ setViewPreviousMtoP(view: CalendarView) {
     }
     if (environment.location == 'Vessel'){
       this.VesselId=environment.vesselId;
-      
+      this.sdpfm.vesselDirect.setValue(environment.vesselId);
     }
-  
+  if(localStorage.getItem('searchVessel')){
       this.sdpfm.vesselDirect.setValue(localStorage.getItem('searchVessel') as string);
        this.VesselId = localStorage.getItem('searchVessel');
-    
+      }
        if (localStorage.getItem('searchFleet')) {
         this.sdpfm.fleetId.setValue(localStorage.getItem('searchFleet'));
         this.FleetId = localStorage.getItem('searchFleet');
@@ -831,7 +831,7 @@ setViewPreviousMtoP(view: CalendarView) {
 
 
 
-    this.sdpfm.pageNumber.setValue(this.currentPage);
+    this.sdpfm.pageNumber.setValue(this.currentPage); 
     this.sdpfm.pageSize.setValue(this.rowsDirectSearch);
     
     this.sdpfm.componentIds.setValue(this.selectDirectComponent.join(','));
@@ -1146,12 +1146,12 @@ setViewPreviousMtoP(view: CalendarView) {
 
     if (environment.location == 'Vessel'){
       this.VesselId=environment.vesselId;
-      
+      this.ssfm.vesselPlan.setValue(environment.vesselId);
     }
-
+if(localStorage.getItem('searchVessel')){
     this.ssfm.vesselPlan.setValue(localStorage.getItem('searchVessel') as string);
     this.VesselId = localStorage.getItem('searchVessel');
- 
+  }
     if (localStorage.getItem('searchFleet')) {
      this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
      this.FleetId = localStorage.getItem('searchFleet');
@@ -1222,13 +1222,13 @@ setViewPreviousMtoP(view: CalendarView) {
     //this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
     if (environment.location == 'Vessel'){
       this.VesselId=environment.vesselId;
-      
+      this.swofm.vesselWO.setValue(environment.vesselId);
     }
 
-
+if(localStorage.getItem('searchVessel')){
     this.swofm.vesselWO.setValue(localStorage.getItem('searchVessel') as string);
     this.VesselId = localStorage.getItem('searchVessel');
- 
+  }
     if (localStorage.getItem('searchFleet')) {
      this.swofm.fleetId.setValue(localStorage.getItem('searchFleet'));
      this.FleetId = localStorage.getItem('searchFleet');
@@ -1356,12 +1356,12 @@ setViewPreviousMtoP(view: CalendarView) {
 
     if (environment.location == 'Vessel'){
       this.VesselId=environment.vesselId;
-      
+      this.spofm.vesselPO.setValue(environment.vesselId);
     }
-
+if(localStorage.getItem('searchVessel')){
     this.spofm.vesselPO.setValue(localStorage.getItem('searchVessel') as string);
     this.VesselId = localStorage.getItem('searchVessel');
- 
+  }
     if (localStorage.getItem('searchFleet')) {
      this.spofm.fleetId.setValue(localStorage.getItem('searchFleet'));
      this.FleetId = localStorage.getItem('searchFleet');
