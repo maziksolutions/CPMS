@@ -61,7 +61,7 @@ export class AddDefectManagementComponent implements OnInit {
       rectifiedDate: [''],
       jobAssignedType: [''],
       defectCategoryId: ['', [Validators.required]],
-      defectTypeId: ['', [Validators.required]],
+      defectTypeId: [''],
       otherTypes: ['', [Validators.required]],
       userRoleId: [''],
       shoreAssistenceRequired: [''],

@@ -1062,6 +1062,12 @@ export class PmsOverviewComponent implements OnInit {
       //   this.ssfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       //    this.VesselId = localStorage.getItem('searchVessel');
       // }
+
+      if (environment.location == 'Vessel'){
+        this.VesselId=environment.vesselId;
+        
+      }
+
       if (localStorage.getItem('searchFleet')) {
         this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
         this.FleetId = localStorage.getItem('searchFleet');

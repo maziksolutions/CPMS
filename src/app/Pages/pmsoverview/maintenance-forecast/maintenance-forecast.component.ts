@@ -27,6 +27,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 //1.5.2024
 
 import { Title } from '@angular/platform-browser';
+import { ExportDefectExcelService } from 'src/app/services/export-defect-excel.service';
 
 interface EventGroupMeta {
   type: string;
@@ -250,7 +251,7 @@ export class MaintenanceForecastComponent implements OnInit {
   calenderFilterType: any;
 
 
-  constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
+  constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService,private exportDefectExcelService: ExportDefectExcelService ,private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService:NgxUiLoaderService) {
   }
   // nestedFilterCheck(search, data, key) {
@@ -808,7 +809,10 @@ setViewPreviousMtoP(view: CalendarView) {
         }
       }
     }
-
+    if (environment.location == 'Vessel'){
+      this.VesselId=environment.vesselId;
+      
+    }
   
       this.sdpfm.vesselDirect.setValue(localStorage.getItem('searchVessel') as string);
        this.VesselId = localStorage.getItem('searchVessel');
@@ -1141,6 +1145,11 @@ setViewPreviousMtoP(view: CalendarView) {
       }
     }
 
+    if (environment.location == 'Vessel'){
+      this.VesselId=environment.vesselId;
+      
+    }
+
     this.ssfm.vesselPlan.setValue(localStorage.getItem('searchVessel') as string);
     this.VesselId = localStorage.getItem('searchVessel');
  
@@ -1212,6 +1221,11 @@ setViewPreviousMtoP(view: CalendarView) {
     // }
 
     //this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
+    if (environment.location == 'Vessel'){
+      this.VesselId=environment.vesselId;
+      
+    }
+
 
     this.swofm.vesselWO.setValue(localStorage.getItem('searchVessel') as string);
     this.VesselId = localStorage.getItem('searchVessel');
@@ -1340,6 +1354,12 @@ setViewPreviousMtoP(view: CalendarView) {
     // else{
     //   this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
     // }
+
+    if (environment.location == 'Vessel'){
+      this.VesselId=environment.vesselId;
+      
+    }
+
     this.spofm.vesselPO.setValue(localStorage.getItem('searchVessel') as string);
     this.VesselId = localStorage.getItem('searchVessel');
  
@@ -4455,7 +4475,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: item.defectNumber,Status : item.defectStatus, DefectCategory: item.categoryName, IFD: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
+      VesselName: item.vesselName, DefectNumber: item.defectNumber,Status : item.defectStatus, DefectCategory: item.categoryName, ShipComponent: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
       TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
       RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
       JobAssignedTo: item.roleName,
@@ -4464,7 +4484,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
     data.forEach((item) => {
        delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
-    this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
+    this.exportDefectExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
      this.ngxUiLoaderService.stop();
   }
 

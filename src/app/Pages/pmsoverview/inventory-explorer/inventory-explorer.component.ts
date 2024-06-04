@@ -1587,6 +1587,12 @@ SearchSubmit() {
   this.activeAssembly = 0;
   this.sssfm.pageNumber.setValue(this.currentPageS);
   this.sssfm.pageSize.setValue(this.pageSizeS);
+
+  if (environment.location == 'Vessel'){
+    this.VesselId=environment.vesselId;
+    this.sssfm.vesselId.setValue(this.VesselId);
+  }
+
   this.sssfm.vesselId.setValue(localStorage.getItem('searchVessel'));
   this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value)
   .subscribe((response) => {

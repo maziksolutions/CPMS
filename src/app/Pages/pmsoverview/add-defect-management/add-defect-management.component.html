@@ -74,7 +74,7 @@
 <div class="row g-3 mb-3">
   <div class="col-lg mb-2">
     <h6 class="text-900 mb-2">Defect Type</h6>
-    <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
+    <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId">
         <option value="" disabled>Select defect type</option>
         <option *ngFor="let item of defects" value="{{item.defectTypeId}}">
           {{item.defectType | titlecase}}
