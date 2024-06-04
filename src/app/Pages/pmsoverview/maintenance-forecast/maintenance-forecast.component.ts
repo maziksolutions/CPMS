@@ -27,7 +27,6 @@ import { DialogService } from 'primeng/dynamicdialog';
 //1.5.2024
 
 import { Title } from '@angular/platform-browser';
-import { ExportDefectExcelService } from 'src/app/services/export-defect-excel.service';
 
 interface EventGroupMeta {
   type: string;
@@ -251,7 +250,7 @@ export class MaintenanceForecastComponent implements OnInit {
   calenderFilterType: any;
 
 
-  constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService,private exportDefectExcelService: ExportDefectExcelService ,private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
+  constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService,private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService:NgxUiLoaderService) {
   }
   // nestedFilterCheck(search, data, key) {
@@ -4484,7 +4483,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
     data.forEach((item) => {
        delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
-    this.exportDefectExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
+    //this.exportDefectExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
      this.ngxUiLoaderService.stop();
   }
 
