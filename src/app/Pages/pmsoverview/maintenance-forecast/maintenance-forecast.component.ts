@@ -4319,6 +4319,7 @@ if(DateStart.getTime()==Datdte.getTime())
 this.shipmasterService.getDefectList(this.defectForm.value)
 .subscribe(response => {
   this.defectFlag = status;
+  console.log(response.data)
   this.dataSourceDefect = response.data;
   this.PageTotalDefect = response.total;
 });
@@ -4474,16 +4475,17 @@ this.shipmasterService.getDefectList(this.defectForm.value)
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: item.defectNumber,Status : item.defectStatus, DefectCategory: item.categoryName, ShipComponent: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
-      TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
-      JobAssignedTo: item.roleName,
-      ShoreAssistenceRequired: item.shoreAssistenceRequired
+      VesselName: item.vesselName, DefectNumber: item.defectNumber,Description:item.defectDescription,
+      ShipComponent: item.shipComponentName,Category: item.categoryName,DefectType: item.defectType,
+      DefectSeverity:item.defectSeverity,IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),JobAssignedOn:item.jobAssignedType,JobAssignedTo:item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired,Status : item.defectStatus,  
+     
+     
     }))
     data.forEach((item) => {
        delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
-    //this.exportDefectExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
+    this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
      this.ngxUiLoaderService.stop();
   }
 
