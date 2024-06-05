@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { CalendarView, CalendarEvent,CalendarMonthViewDay } from 'angular-calendar';
+import { CalendarView, CalendarEvent, CalendarMonthViewDay } from 'angular-calendar';
 import { EventColor } from 'calendar-utils';
 import { RightsModel } from '../../Models/page-rights';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -17,7 +17,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
 import * as moment from 'moment';
- import { endOfDay, isSameMonth, startOfDay ,isSameMinute, formatDate} from 'date-fns';
+import { endOfDay, isSameMonth, startOfDay, isSameMinute, formatDate } from 'date-fns';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { MenuItem } from 'primeng/api';
@@ -33,36 +33,36 @@ interface EventGroupMeta {
 }
 @Component({
   selector: 'app-maintenance-forecast',
- // changeDetection: ChangeDetectionStrategy.OnPush,
+  // changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './maintenance-forecast.component.html',
   styleUrls: ['./maintenance-forecast.component.css'],
   providers: [DialogService]
 })
 export class MaintenanceForecastComponent implements OnInit {
-  SimplePagination:string;
+  SimplePagination: string;
   view: CalendarView = CalendarView.Month;
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
   viewDate: Date = new Date();
-  
-  postponePageTotalSearch:number;
+
+  postponePageTotalSearch: number;
   viewDate1: Date = new Date();
-  directPageTotalSearch:number=0;
-  colorChange:string; colorChangeYellow:string;
+  directPageTotalSearch: number = 0;
+  colorChange: string; colorChangeYellow: string;
   modalData: {
     action: string;
     event: CalendarEvent;
   };
-  datasourceCalMtoP:any[];
+  datasourceCalMtoP: any[];
   refresh = new Subject<void>();
   activeDayIsOpen: boolean;
   @ViewChild('attachments') fileInput: ElementRef;
-  VesselId: any = 0; searchForm: FormGroup; CalendarDirectForm: FormGroup;CalendarMtoPForm: FormGroup; CalendarWOForm: FormGroup;CalendarPostponeForm: FormGroup;MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20;pageDirectCalenSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; currentCalenPage = 0; currentCalenMtoPPage = 0;jobCancellationForm: FormGroup;currentCalenWOPage = 0;
-  flagMtoPlan; flagDirect; dataJobSource: any[];currentCalenPOPage = 0;
-  MaintenanceDirectSearchForm: FormGroup;defectForm: FormGroup;
+  VesselId: any = 0; searchForm: FormGroup; CalendarDirectForm: FormGroup; CalendarMtoPForm: FormGroup; CalendarWOForm: FormGroup; CalendarPostponeForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20; pageDirectCalenSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; currentCalenPage = 0; currentCalenMtoPPage = 0; jobCancellationForm: FormGroup; currentCalenWOPage = 0;
+  flagMtoPlan; flagDirect; dataJobSource: any[]; currentCalenPOPage = 0;
+  MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0;
-  SearchPaginationWO:string;
+  SearchPaginationWO: string;
   PostponeJobSearchForm: FormGroup;
   postponeDataSource: any[];
   dataDirectJobSource: any[];
@@ -119,7 +119,7 @@ export class MaintenanceForecastComponent implements OnInit {
   selectResponsibilityPostpone: string[] = [];
   selectGroupPostpone: string[] = [];
   defectFlag;
-  PageTotalDefect:number=0;
+  PageTotalDefect: number = 0;
   dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   //#endregion
   dropdownGroupSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -130,8 +130,8 @@ export class MaintenanceForecastComponent implements OnInit {
   workOrderVessel: any;
   cause: any;
   directPageTotal: number;
-  mToPlanPageTotal: number;mToPlanSearchPageTotal: number;  MtPCalPageTotal: number;WOCalPageTotal: number;POCalPageTotal: number;
-  workOrderPageTotal: number;workOrderPageTotalSearch: number;
+  mToPlanPageTotal: number; mToPlanSearchPageTotal: number; MtPCalPageTotal: number; WOCalPageTotal: number; POCalPageTotal: number;
+  workOrderPageTotal: number; workOrderPageTotalSearch: number;
   postponePageTotal: number;
   pageTotal: number; procedureReferenceData: any; documentReferenceData: any;
 
@@ -151,9 +151,9 @@ export class MaintenanceForecastComponent implements OnInit {
   ComponentCritical: boolean = false;
   DirectComponentCritical: boolean = false;
   OverDue: boolean = false;
-  OverdueColor:string;
-  DueColor:string;
-  OverDueCount:any[];
+  OverdueColor: string;
+  DueColor: string;
+  OverDueCount: any[];
   DateRange: boolean = false;
   InNext: boolean = false;
   workOrderOverdue: boolean = false;
@@ -176,14 +176,14 @@ export class MaintenanceForecastComponent implements OnInit {
   postponeDueinMonth: any;
   newNextMonth: any;
   vessels: any;
-  SearchPaginationMtoP:string;
+  SearchPaginationMtoP: string;
   WorkOrderId: any;
   jobGroups: any;
   priorities: any;
   jsaData: any;
   jsaJobData: any;
   WorkOrderNo: any;
-  directPageCalenTotal:number=0;
+  directPageCalenTotal: number = 0;
   dateRange: number;
   MtoPlanVessels: any;
   selectionattachment: any[];
@@ -193,7 +193,7 @@ export class MaintenanceForecastComponent implements OnInit {
   attachmentdataSource: any[];
   JobPostponeId: any;
   myFiles: string[] = [];
-  listOfFiles: any[] = [];SearchPaginationPO:string;
+  listOfFiles: any[] = []; SearchPaginationPO: string;
   FileName: string = "Choose file";
   fileList: File[] = [];
   attachmenttypelist: any;
@@ -215,21 +215,21 @@ export class MaintenanceForecastComponent implements OnInit {
   EstScheduleDate: any;
   AlternateFrequency: any;
   Frequency: any;
-   events: CalendarEvent[] = [];
+  events: CalendarEvent[] = [];
   DueCounts: any;
   ClickDate: any;
-  JobForecastId: any;pageNumberDefect: number = 0;
-  pageNumber: number = 0;pageNumberMtoP: number = 0; pageNumberWO: number = 0;pageNumberPostpone: number = 0;
+  JobForecastId: any; pageNumberDefect: number = 0;
+  pageNumber: number = 0; pageNumberMtoP: number = 0; pageNumberWO: number = 0; pageNumberPostpone: number = 0;
   rowsMtoPlan: number = 20; rowsMtoPlanSearch: number = 20;
   rowsDirect: number = 20;
   rowsDirectSearch: number = 20;
   rowsDirectCal: number = 20;
-  rowsMtoPCal: number = 20;rowsWOCal: number = 20;rowsPOCal: number = 20;
+  rowsMtoPCal: number = 20; rowsWOCal: number = 20; rowsPOCal: number = 20;
   rowsPostpone: number = 20;
   rows: number = 20; rowsDefect: number = 20;
   rowsWorkOrder: number = 20;
-  WOVesselId: any;isMultiSelectDisable: boolean; selectedVessel: string[] = [];
-  dueJOobs:any;
+  WOVesselId: any; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
+  dueJOobs: any;
 
   //1.5.2024
   groupedSimilarEvents: CalendarEvent[] = [];
@@ -246,12 +246,17 @@ export class MaintenanceForecastComponent implements OnInit {
   SearchPaginationSearchWO: string;
   CalTypePostpone: any;
   PaginationPO: string;
-  DefectId: any;  Id: any;
+  DefectId: any; Id: any;
   calenderFilterType: any;
+  AnalysisOverDue: any;
+  AnalysisDue: any;
+  AnalysisCriOverDue: any;
+  AnalysisCriDue: any;
+  AnalysisTotal: number;
 
 
-  constructor(private router: Router,private route: ActivatedRoute, private exportExcelService: ExportExcelService,private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
-    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService:NgxUiLoaderService) {
+  constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
+    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
   // nestedFilterCheck(search, data, key) {
   //   if (typeof data[key] === 'object') {
@@ -270,9 +275,9 @@ export class MaintenanceForecastComponent implements OnInit {
 
 
 
-  
+
   ngOnInit(): void {
-    
+
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -369,7 +374,7 @@ export class MaintenanceForecastComponent implements OnInit {
       pageSize: [this.pageDirectSize],
       dateTypeInput: ['0'],
       vesselIds: [''],
-      fleetId:[''],
+      fleetId: [''],
       components: [''],
       responsibilityIds: [''],
     });
@@ -551,7 +556,7 @@ export class MaintenanceForecastComponent implements OnInit {
       pageNumber: [''],
       status: ['0'],
       keyword: [''],
-      vesselId:[this.VesselId],
+      vesselId: [this.VesselId],
       fleetId: [''],
       excel: [''],
     });
@@ -574,54 +579,50 @@ export class MaintenanceForecastComponent implements OnInit {
     // this.loadWorkOrder(0);
     this.loadCause();
     this.loadPriority();
-    
+
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
   }
 
 
 
-  
+
   ngAfterViewInit() {
-   
+
     if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
       $('.nav-tabs a[href="#tab1"]').tab('show');
-      $('#tablink1').addClass('active');  
-       this.activeTab = 'tab1';
-       this.loadDirectComponentJobLink(0);
-       this.isMultiSelectDisable = true;
+      $('#tablink1').addClass('active');
+      this.activeTab = 'tab1';
+      this.loadDirectComponentJobLink(0);
+      this.isMultiSelectDisable = true;
     }
-    else
-    {
+    else {
 
-   if (localStorage.getItem('JC') == 'True')
-    {
-      $('.nav-tabs a[href="#tab3"]').tab('show');
-      $('#tablink3').addClass('active');      
-      this.activeTab = 'tab3';
-      this.loadUserFleetData();
-    }
-    else if (localStorage.getItem('Def') == 'True')
-      {
+      if (localStorage.getItem('JC') == 'True') {
+        $('.nav-tabs a[href="#tab3"]').tab('show');
+        $('#tablink3').addClass('active');
+        this.activeTab = 'tab3';
+        this.loadUserFleetData();
+      }
+      else if (localStorage.getItem('Def') == 'True') {
         $('.nav-tabs a[href="#tab5"]').tab('show');
-        $('#tablink5').addClass('active');      
+        $('#tablink5').addClass('active');
         this.activeTab = 'tab5';
         this.loadDefectData(0);
       }
-    else
-    {      
-      //$('#tab1').tab('show');      
-      $('.nav-tabs a[href="#tab1"]').tab('show'); 
-      $('#tablink1').addClass('active'); 
-      this.activeTab = 'tab1';
-      this.loadUserFleetData();
-      
-    }
+      else {
+        //$('#tab1').tab('show');      
+        $('.nav-tabs a[href="#tab1"]').tab('show');
+        $('#tablink1').addClass('active');
+        this.activeTab = 'tab1';
+        this.loadUserFleetData();
 
-     localStorage.setItem('JC', 'False');
-     localStorage.setItem('Def', 'False');
+      }
+
+      localStorage.setItem('JC', 'False');
+      localStorage.setItem('Def', 'False');
     }
   }
   get sfm() { return this.searchForm.controls };
@@ -709,73 +710,73 @@ export class MaintenanceForecastComponent implements OnInit {
 
   setView(view: CalendarView) {
     this.view = view;
-    if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
+    if (this.viewDate.getMonth() + 1 < new Date().getMonth() + 1) {
       this.swal.info('Please select current or next month');
       return;
-      }
-      else{
-     this.LoadDueCountsCalenderDirect();
+    }
+    else {
+      this.LoadDueCountsCalenderDirect();
     }
   }
   setViewMtoP(view: CalendarView) {
     this.view = view;
-     this.LoadDueCountsCalenderMtoP();
+    this.LoadDueCountsCalenderMtoP();
   }
   setViewWO(view: CalendarView) {
     this.view = view;
-     this.LoadDueCountsCalenderWO();
+    this.LoadDueCountsCalenderWO();
   }
   setViewPostpone(view: CalendarView) {
     this.view = view;
-     this.LoadDueCountsCalenderPostpone();
+    this.LoadDueCountsCalenderPostpone();
   }
   setViewPrevious(view: CalendarView) {
-this.nowDate = new Date().toISOString().slice(0,10);
-if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
-this.swal.info('Please select current or next month');
-return;
-}
-else{
-  this.view = view;
-     this.LoadDueCountsCalenderDirect();
+    this.nowDate = new Date().toISOString().slice(0, 10);
+    if (this.viewDate.getMonth() + 1 < new Date().getMonth() + 1) {
+      this.swal.info('Please select current or next month');
+      return;
+    }
+    else {
+      this.view = view;
+      this.LoadDueCountsCalenderDirect();
+    }
   }
-}
-setViewPreviousMtoP(view: CalendarView) {
-    
-  this.nowDate = new Date().toISOString().slice(0,10);
-  if(this.viewDate.toISOString().slice(0,10)<this.nowDate){
-  this.swal.info('Please select current or next month');
-  return;
-  }
-  else{
-    this.view = view;
-       this.LoadDueCountsCalenderMtoP();
+  setViewPreviousMtoP(view: CalendarView) {
+
+    this.nowDate = new Date().toISOString().slice(0, 10);
+    if (this.viewDate.toISOString().slice(0, 10) < this.nowDate) {
+      this.swal.info('Please select current or next month');
+      return;
+    }
+    else {
+      this.view = view;
+      this.LoadDueCountsCalenderMtoP();
     }
   }
   setViewPreviousWO(view: CalendarView) {
-    
-    this.nowDate = new Date().toISOString().slice(0,10);
-    if(this.viewDate.toISOString().slice(0,10)<this.nowDate){
-    this.swal.info('Please select current or next month');
-    return;
-    }
-    else{
-      this.view = view;
-         this.LoadDueCountsCalenderWO();
-      }
-    }
-    setViewPreviousPostpone(view: CalendarView) {
-    
-      this.nowDate = new Date().toISOString().slice(0,10);
-      if(this.viewDate.toISOString().slice(0,10)<this.nowDate){
+
+    this.nowDate = new Date().toISOString().slice(0, 10);
+    if (this.viewDate.toISOString().slice(0, 10) < this.nowDate) {
       this.swal.info('Please select current or next month');
       return;
-      }
-      else{
-        this.view = view;
-           this.LoadDueCountsCalenderPostpone();
-        }
-      }
+    }
+    else {
+      this.view = view;
+      this.LoadDueCountsCalenderWO();
+    }
+  }
+  setViewPreviousPostpone(view: CalendarView) {
+
+    this.nowDate = new Date().toISOString().slice(0, 10);
+    if (this.viewDate.toISOString().slice(0, 10) < this.nowDate) {
+      this.swal.info('Please select current or next month');
+      return;
+    }
+    else {
+      this.view = view;
+      this.LoadDueCountsCalenderPostpone();
+    }
+  }
   //#endregion
   //#region  Search Direct Maintenance
 
@@ -808,20 +809,20 @@ setViewPreviousMtoP(view: CalendarView) {
         }
       }
     }
-    if (environment.location == 'Vessel'){
-      this.VesselId=environment.vesselId;
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
       this.sdpfm.vesselDirect.setValue(environment.vesselId);
     }
-  if(localStorage.getItem('searchVessel')){
+    if (localStorage.getItem('searchVessel')) {
       this.sdpfm.vesselDirect.setValue(localStorage.getItem('searchVessel') as string);
-       this.VesselId = localStorage.getItem('searchVessel');
-      }
-       if (localStorage.getItem('searchFleet')) {
-        this.sdpfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-        this.FleetId = localStorage.getItem('searchFleet');
-      }
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+      this.sdpfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
 
-      this.sdpfm.vesselDirect.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sdpfm.vesselDirect.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sdpfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     // if (localStorage.getItem('searchFleet')) {
 
@@ -831,27 +832,27 @@ setViewPreviousMtoP(view: CalendarView) {
 
 
 
-    this.sdpfm.pageNumber.setValue(this.currentPage); 
+    this.sdpfm.pageNumber.setValue(this.currentPage);
     this.sdpfm.pageSize.setValue(this.rowsDirectSearch);
-    
+
     this.sdpfm.componentIds.setValue(this.selectDirectComponent.join(','));
     this.sdpfm.responsibilityDirect.setValue(this.selectResponsibilityDirect.join(','));
     this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
     this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
       .subscribe((response) => {
         this.SearchPagination = 'Yes';
-        this.CalendarPagination= 'No';
-        this.SimplePagination ='No';
+        this.CalendarPagination = 'No';
+        this.SimplePagination = 'No';
         this.dataDirectJobSource = response.data;
         this.directPageTotalSearch = response.total;
       })
   }
 
   ResetDirectSearch() {
-    this.SearchPagination=='No' ;
-			this.CalendarPagination=='No';
-      this.SimplePagination ='Yes';
-			this.directPageCalenTotal = 0;
+    this.SearchPagination == 'No';
+    this.CalendarPagination == 'No';
+    this.SimplePagination = 'Yes';
+    this.directPageCalenTotal = 0;
     this.ShowDate = false;
     this.ShowDropDown = false;
     this.InNext = false;
@@ -859,7 +860,7 @@ setViewPreviousMtoP(view: CalendarView) {
     this.OverDue = false;
     $("#DueJobs").attr("checked", false);
     $("#OverDues").attr("checked", false);
-    
+
     this.selectDirectComponent.length = 0;
     this.selectResponsibilityDirect = [];
     this.selectResponsibilityDirect.length = 0;
@@ -891,7 +892,7 @@ setViewPreviousMtoP(view: CalendarView) {
       // this.selectedVessel = merge1;
       // this.isMultiSelectDisable = true;
     }
-    else{
+    else {
       this.sdpfm.vesselIds.setValue([]);
       this.selectDirectVessel = [];
       this.selectDirectVessel.length = 0;
@@ -988,11 +989,11 @@ setViewPreviousMtoP(view: CalendarView) {
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
     }
-    else{
+    else {
       this.selectionDefect = [];
       this.loadDefectData(0);
     }
-  
+
   }
 
   RemoveDateInput() {
@@ -1046,11 +1047,11 @@ setViewPreviousMtoP(view: CalendarView) {
   }
 
   ResetSearch() {
-    this.PaginationMtoP=='Yes'
-			this.CalendarPaginationMtoP=='No'
-      this.SearchPaginationMtoP = 'No';
-			this.MtPCalPageTotal = 0 ;
-   // this.MaintenanceToPlanSearchForm.reset();
+    this.PaginationMtoP == 'Yes'
+    this.CalendarPaginationMtoP == 'No'
+    this.SearchPaginationMtoP = 'No';
+    this.MtPCalPageTotal = 0;
+    // this.MaintenanceToPlanSearchForm.reset();
     this.FilterToggle = '9';
     this.selectComponent = [];
     this.ShowDate = false;
@@ -1068,7 +1069,7 @@ setViewPreviousMtoP(view: CalendarView) {
     this.ssfm.dateType.setValue(0);
     this.ssfm.frequencyType.setValue('');
     this.ssfm.priorityId.setValue('');
-    
+
     this.ssfm.responsibilityIds.setValue([]);
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
@@ -1085,7 +1086,7 @@ setViewPreviousMtoP(view: CalendarView) {
       // this.selectedVessel = merge1;
       // this.isMultiSelectDisable = true;
     }
-    else{
+    else {
       this.ssfm.vesselIds.setValue([]);
       this.selectVessel = [];
       this.selectVessel.length = 0;
@@ -1144,24 +1145,24 @@ setViewPreviousMtoP(view: CalendarView) {
       }
     }
 
-    if (environment.location == 'Vessel'){
-      this.VesselId=environment.vesselId;
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
       this.ssfm.vesselPlan.setValue(environment.vesselId);
     }
-if(localStorage.getItem('searchVessel')){
-    this.ssfm.vesselPlan.setValue(localStorage.getItem('searchVessel') as string);
-    this.VesselId = localStorage.getItem('searchVessel');
-  }
+    if (localStorage.getItem('searchVessel')) {
+      this.ssfm.vesselPlan.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
     if (localStorage.getItem('searchFleet')) {
-     this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-     this.FleetId = localStorage.getItem('searchFleet');
-   }
+      this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
 
-   this.ssfm.vesselPlan.setValue(this.VesselId == null ? 0 : this.VesselId);
- this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.ssfm.vesselPlan.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
     var selCom = this.selectComponent;
-   // this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));
+    // this.ssfm.vesselPlan.setValue(this.selectVessel.join(','));
     this.ssfm.componentMTIds.setValue(selCom.join(','));
     this.ssfm.pageNumber.setValue(this.pageNumber);
     this.ssfm.pageSize.setValue(this.rowsMtoPlanSearch);
@@ -1220,22 +1221,22 @@ if(localStorage.getItem('searchVessel')){
     // }
 
     //this.swofm.vesselWO.setValue(this.selectWorkOrderVessel.join(','));
-    if (environment.location == 'Vessel'){
-      this.VesselId=environment.vesselId;
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
       this.swofm.vesselWO.setValue(environment.vesselId);
     }
 
-if(localStorage.getItem('searchVessel')){
-    this.swofm.vesselWO.setValue(localStorage.getItem('searchVessel') as string);
-    this.VesselId = localStorage.getItem('searchVessel');
-  }
+    if (localStorage.getItem('searchVessel')) {
+      this.swofm.vesselWO.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
     if (localStorage.getItem('searchFleet')) {
-     this.swofm.fleetId.setValue(localStorage.getItem('searchFleet'));
-     this.FleetId = localStorage.getItem('searchFleet');
-   }
+      this.swofm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
 
-   this.swofm.vesselWO.setValue(this.VesselId == null ? 0 : this.VesselId);
- this.swofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.swofm.vesselWO.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.swofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
     this.swofm.woComponentIds.setValue(this.selectWorkOrderComponent.join(','));
     this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
@@ -1262,11 +1263,11 @@ if(localStorage.getItem('searchVessel')){
     this.InNext = false;
     this.Due = false;
     this.OverDue = false;
-    this.SearchPaginationWO=='Yes' 
-			this.CalendarPaginationWO=='No' 
-			this.SearchPaginationSearchWO=='No'
-			this.workOrderPageTotalSearch = 0;
-			this.WOCalPageTotal = 0;
+    this.SearchPaginationWO == 'Yes'
+    this.CalendarPaginationWO == 'No'
+    this.SearchPaginationSearchWO == 'No'
+    this.workOrderPageTotalSearch = 0;
+    this.WOCalPageTotal = 0;
     $("#DueJobs").attr("checked", false);
     $("#OverDues").attr("checked", false);
     this.swofm.filterType.setValue(9);
@@ -1294,10 +1295,10 @@ if(localStorage.getItem('searchVessel')){
       // this.selectedVessel = merge1;
       // this.isMultiSelectDisable = true;
     }
-    else{
+    else {
       this.swofm.vesselIds.setValue([]);
       this.selectWorkOrderVessel = [];
-    this.selectWorkOrderVessel.length = 0;
+      this.selectWorkOrderVessel.length = 0;
     }
 
 
@@ -1354,21 +1355,21 @@ if(localStorage.getItem('searchVessel')){
     //   this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
     // }
 
-    if (environment.location == 'Vessel'){
-      this.VesselId=environment.vesselId;
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
       this.spofm.vesselPO.setValue(environment.vesselId);
     }
-if(localStorage.getItem('searchVessel')){
-    this.spofm.vesselPO.setValue(localStorage.getItem('searchVessel') as string);
-    this.VesselId = localStorage.getItem('searchVessel');
-  }
+    if (localStorage.getItem('searchVessel')) {
+      this.spofm.vesselPO.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
     if (localStorage.getItem('searchFleet')) {
-     this.spofm.fleetId.setValue(localStorage.getItem('searchFleet'));
-     this.FleetId = localStorage.getItem('searchFleet');
-   }
+      this.spofm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
 
-   this.spofm.vesselPO.setValue(this.VesselId == null ? 0 : this.VesselId);
- this.spofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.spofm.vesselPO.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.spofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
     // this.spofm.vesselPO.setValue(this.selectPostponeVessel.join(','));
     this.spofm.poComponentIds.setValue(this.selectPostponeComponent.join(','));
@@ -1391,11 +1392,11 @@ if(localStorage.getItem('searchVessel')){
   ResetPostponeSearch() {
     //this.PostponeJobSearchForm.reset();
     this.WorkOrderFilterToggle = '9';
-    this.postponePageTotalSearch =0;
-			this.POCalPageTotal = 0;
-			this.CalendarPaginationPO = 'No';
-          this.SearchPaginationPO = 'No';
-		  this.PaginationPO = 'Yes';
+    this.postponePageTotalSearch = 0;
+    this.POCalPageTotal = 0;
+    this.CalendarPaginationPO = 'No';
+    this.SearchPaginationPO = 'No';
+    this.PaginationPO = 'Yes';
     this.selectPostponeComponent = [];
     this.ShowDate = false;
     this.ShowDropDown = false;
@@ -1413,7 +1414,7 @@ if(localStorage.getItem('searchVessel')){
     this.spofm.jobStatus.setValue('');
     this.spofm.frequencyType.setValue('');
     this.spofm.priorityId.setValue('');
-    
+
     this.spofm.responsibilityIds.setValue([]);
     this.spofm.componentPs.setValue([]);
     this.spofm.fromDate.setValue('');
@@ -1432,10 +1433,10 @@ if(localStorage.getItem('searchVessel')){
       // this.selectedVessel = merge1;
       // this.isMultiSelectDisable = true;
     }
-    else{
+    else {
       this.spofm.vesselIds.setValue([]);
       this.selectPostponeVessel = [];
-    this.selectPostponeVessel.length = 0;
+      this.selectPostponeVessel.length = 0;
     }
     this.loadJobPostpone(0);
 
@@ -1513,20 +1514,20 @@ if(localStorage.getItem('searchVessel')){
         if (response.status) {
           this.vessels = response.data.filter(x => x.vesselId == this.VesselId);
           if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
-            this.vessels =  response.data.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
+            this.vessels = response.data.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
           }
-      
+
           // if (localStorage.getItem('searchVessel')) {
           //   this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
           //   const merge1 = this.selectedVessel.flat(1);
           //   this.selectedVessel = merge1;
           //   this.isMultiSelectDisable = true;
-            
-      
+
+
           // }
 
 
-          
+
         } else {
           this.vessels = [];
         }
@@ -1919,17 +1920,24 @@ if(localStorage.getItem('searchVessel')){
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsDirect);
-   
+
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
 
         if (response.status == true) {
           this.flagDirect = status;
           this.SearchPagination = 'No';
-          this.CalendarPagination= 'No';
-          this.SimplePagination= 'Yes';
+          this.CalendarPagination = 'No';
+          this.SimplePagination = 'Yes';
           this.dataDirectJobSource = response.data;
-          this.directPageTotal = response.total;
+          this.directPageTotal = response.total.total;
+
+          this.AnalysisTotal= response.total.total;
+          this.AnalysisOverDue = response.total.overdue;
+          this.AnalysisDue = response.total.criticalDue;
+          this.AnalysisCriOverDue = response.total.criticalOverdue;
+          this.AnalysisCriDue = response.total.due;
+
           this.ngxUiLoaderService.stop();
         }
       },
@@ -1966,287 +1974,286 @@ if(localStorage.getItem('searchVessel')){
   //       console.log(error);
   //     })
   // }
-//   if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
-// this.swal.info('Please select current or next month');
-// return;
-  FilterDirectByCalendar(date,type){  
-     if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
-      {
-        this.swal.info('You cannot select date less than  current date. Please select valid date.')
-        this.SearchPagination = 'No';
-          this.CalendarPagination = 'Yes';
-          this.SimplePagination = 'No';
-          this.dataDirectJobSource = [];
-          this.directPageCalenTotal = 0;
+  //   if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
+  // this.swal.info('Please select current or next month');
+  // return;
+  FilterDirectByCalendar(date, type) {
+    if (new Date(date) < new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth() + 1 <= new Date().getMonth() + 1) && (new Date().getMonth() + 1 >= this.viewDate.getMonth() + 1)) {
+      this.swal.info('You cannot select date less than  current date. Please select valid date.')
+      this.SearchPagination = 'No';
+      this.CalendarPagination = 'Yes';
+      this.SimplePagination = 'No';
+      this.dataDirectJobSource = [];
+      this.directPageCalenTotal = 0;
 
+    }
+    else if ((new Date(date).getMonth() + 1 != this.viewDate.getMonth() + 1)) {
+      this.swal.info('Please select date from selected month.')
+      this.SearchPagination = 'No';
+      this.CalendarPagination = 'Yes';
+      this.SimplePagination = 'No';
+      this.dataDirectJobSource = [];
+      this.directPageCalenTotal = 0;
+    }
+    else {
+      if (this.calenderFilterType != "") {
+        this.CalType = this.calenderFilterType;
+        this.calenderFilterType = "";
       }
-      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
-        {
-          this.swal.info('Please select date from selected month.')
-          this.SearchPagination = 'No';
+      else
+        this.CalType = type
+      this.cdfm.type.setValue(this.CalType);
+      if (localStorage.getItem('searchVessel')) {
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (localStorage.getItem('searchFleet')) {
+
+        this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      this.cdfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.cdfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.cdfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.isDirectSearch = false;
+      this.cdfm.pageNumber.setValue(this.currentCalenPage);
+      this.cdfm.pageSize.setValue(this.rowsDirectCal);
+      this.shipmasterService.GetmaintenanceDirectByCalender(this.CalendarDirectForm.value)
+        .subscribe((response) => {
+          if (response.status == true) {
+            this.SearchPagination = 'No';
+            this.CalendarPagination = 'Yes';
+            this.SimplePagination = 'No';
+            this.dataDirectJobSource = response.data;
+            this.directPageCalenTotal = response.total.total;
+
+            this.AnalysisTotal= response.total.total;
+            this.AnalysisOverDue = response.total.overdue;
+            this.AnalysisDue = response.total.criticalDue;
+            this.AnalysisCriOverDue = response.total.criticalOverdue;
+            this.AnalysisCriDue = response.total.due;
+          }
+          else {
+            this.SearchPagination = 'No';
             this.CalendarPagination = 'Yes';
             this.SimplePagination = 'No';
             this.dataDirectJobSource = [];
             this.directPageCalenTotal = 0;
-        }
-    else{
-    if(this.calenderFilterType!="")
-      {
-  this.CalType = this.calenderFilterType;
-  this.calenderFilterType="";
-      }
-else
-this.CalType=type
-  this.cdfm.type.setValue(this.CalType);
-    if (localStorage.getItem('searchVessel')) {
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
 
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
+            this.AnalysisTotal = 0;
+            this.AnalysisOverDue = 0;
+            this.AnalysisDue = 0;
+            this.AnalysisCriOverDue = 0;
+            this.AnalysisCriDue = 0;
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
     }
-    this.cdfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.cdfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.cdfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.isDirectSearch = false;
-    this.cdfm.pageNumber.setValue(this.currentCalenPage);
-    this.cdfm.pageSize.setValue(this.rowsDirectCal);
-    this.shipmasterService.GetmaintenanceDirectByCalender(this.CalendarDirectForm.value)
-      .subscribe((response) => {
-        if (response.status == true) {
-          this.SearchPagination = 'No';
-          this.CalendarPagination = 'Yes';
-          this.SimplePagination = 'No';
-          this.dataDirectJobSource = response.data;
-          this.directPageCalenTotal = response.total;
-         
-        }
-        else{
-          this.SearchPagination = 'No';
-          this.CalendarPagination = 'Yes';
-          this.SimplePagination = 'No';
-          this.dataDirectJobSource = [];
-          this.directPageCalenTotal = 0;
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-      }
-     
+
   }
-  FilterMtoPByCalendar(date,type){
+  FilterMtoPByCalendar(date, type) {
 
-    if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
-      {
-        this.swal.info('You cannot select date less than  current date. Please select valid date.')
-        this.SearchPaginationMtoP = 'No';
-          this.CalendarPaginationMtoP = 'Yes';
-          this.PaginationMtoP = 'No';
-          this.dataJobSource = [];
-          this.MtPCalPageTotal = 0;
+    if (new Date(date) < new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth() + 1 <= new Date().getMonth() + 1) && (new Date().getMonth() + 1 >= this.viewDate.getMonth() + 1)) {
+      this.swal.info('You cannot select date less than  current date. Please select valid date.')
+      this.SearchPaginationMtoP = 'No';
+      this.CalendarPaginationMtoP = 'Yes';
+      this.PaginationMtoP = 'No';
+      this.dataJobSource = [];
+      this.MtPCalPageTotal = 0;
 
-      }
-      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
-        {
-          this.swal.info('Please select date from selected month.')
-          this.SearchPaginationMtoP = 'No';
-          this.CalendarPaginationMtoP = 'Yes';
-          this.PaginationMtoP = 'No';
-          this.dataJobSource = [];
-          this.MtPCalPageTotal = 0;
-        }
-    else{
-    if(this.calenderFilterType!="")
-      {
-  this.CalTypeMtoP = this.calenderFilterType;
-  this.calenderFilterType="";
-      }
-else
-this.CalTypeMtoP=type
-  this.cmtpfm.type.setValue(this.CalTypeMtoP);
-
-    if (localStorage.getItem('searchVessel')) {
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
     }
-    if (localStorage.getItem('searchFleet')) {
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
+    else if ((new Date(date).getMonth() + 1 != this.viewDate.getMonth() + 1)) {
+      this.swal.info('Please select date from selected month.')
+      this.SearchPaginationMtoP = 'No';
+      this.CalendarPaginationMtoP = 'Yes';
+      this.PaginationMtoP = 'No';
+      this.dataJobSource = [];
+      this.MtPCalPageTotal = 0;
     }
-    this.cmtpfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.cmtpfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.cmtpfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.isDirectSearch = false;
-    this.cmtpfm.pageNumber.setValue(this.currentCalenMtoPPage);
-    this.cmtpfm.pageSize.setValue(this.rowsMtoPCal);
-    this.shipmasterService.GetMtoPByCalender(this.CalendarMtoPForm.value)
-      .subscribe((response) => {
-        if (response.status == true) {
-          this.SearchPaginationMtoP = 'No';
-          this.CalendarPaginationMtoP = 'Yes';
-          this.PaginationMtoP = 'No';
-          this.dataJobSource = response.data;
-          this.MtPCalPageTotal = response.total;
-        }
-        else{
-          this.SearchPaginationMtoP = 'No';
-          this.CalendarPaginationMtoP = 'Yes';
-          this.PaginationMtoP = 'No';
-          this.dataJobSource = [];
-          this.MtPCalPageTotal = 0;
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
+    else {
+      if (this.calenderFilterType != "") {
+        this.CalTypeMtoP = this.calenderFilterType;
+        this.calenderFilterType = "";
       }
+      else
+        this.CalTypeMtoP = type
+      this.cmtpfm.type.setValue(this.CalTypeMtoP);
+
+      if (localStorage.getItem('searchVessel')) {
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (localStorage.getItem('searchFleet')) {
+        this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      this.cmtpfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.cmtpfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.cmtpfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.isDirectSearch = false;
+      this.cmtpfm.pageNumber.setValue(this.currentCalenMtoPPage);
+      this.cmtpfm.pageSize.setValue(this.rowsMtoPCal);
+      this.shipmasterService.GetMtoPByCalender(this.CalendarMtoPForm.value)
+        .subscribe((response) => {
+          if (response.status == true) {
+            this.SearchPaginationMtoP = 'No';
+            this.CalendarPaginationMtoP = 'Yes';
+            this.PaginationMtoP = 'No';
+            this.dataJobSource = response.data;
+            this.MtPCalPageTotal = response.total;
+          }
+          else {
+            this.SearchPaginationMtoP = 'No';
+            this.CalendarPaginationMtoP = 'Yes';
+            this.PaginationMtoP = 'No';
+            this.dataJobSource = [];
+            this.MtPCalPageTotal = 0;
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
   }
 
-  FilterWOCalendar(date,type){
-    if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
-      {
-        this.swal.info('You cannot select date less than  current date. Please select valid date.')
-        this.dataWorkOrder = [];
-        this.WOCalPageTotal = 0;
-        this.CalendarPaginationWO = 'Yes';
-        this.SearchPaginationSearchWO = 'No';
-        this.SearchPaginationWO = 'No';
+  FilterWOCalendar(date, type) {
+    if (new Date(date) < new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth() + 1 <= new Date().getMonth() + 1) && (new Date().getMonth() + 1 >= this.viewDate.getMonth() + 1)) {
+      this.swal.info('You cannot select date less than  current date. Please select valid date.')
+      this.dataWorkOrder = [];
+      this.WOCalPageTotal = 0;
+      this.CalendarPaginationWO = 'Yes';
+      this.SearchPaginationSearchWO = 'No';
+      this.SearchPaginationWO = 'No';
 
+    }
+    else if ((new Date(date).getMonth() + 1 != this.viewDate.getMonth() + 1)) {
+      this.swal.info('Please select date from selected month.')
+      this.dataWorkOrder = [];
+      this.WOCalPageTotal = 0;
+      this.CalendarPaginationWO = 'Yes';
+      this.SearchPaginationSearchWO = 'No';
+      this.SearchPaginationWO = 'No';
+    }
+    else {
+      if (this.calenderFilterType != "") {
+        this.CalTypeWO = this.calenderFilterType;
+        this.calenderFilterType = "";
       }
-      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
-        {
-          this.swal.info('Please select date from selected month.')
-          this.dataWorkOrder = [];
-          this.WOCalPageTotal = 0;
-          this.CalendarPaginationWO = 'Yes';
-          this.SearchPaginationSearchWO = 'No';
-          this.SearchPaginationWO = 'No';
-        }
-    else{
-    if(this.calenderFilterType!="")
-      {
-  this.CalTypeWO = this.calenderFilterType;
-  this.calenderFilterType="";
-      }
-else
-this.CalTypeWO=type
-  this.cWOfm.type.setValue(this.CalTypeWO);
+      else
+        this.CalTypeWO = type
+      this.cWOfm.type.setValue(this.CalTypeWO);
 
-    if (localStorage.getItem('searchVessel')) {
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
-    this.cWOfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.cWOfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.cWOfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.isDirectSearch = false;
-    this.cWOfm.pageNumber.setValue(this.currentCalenWOPage);
-    this.cWOfm.pageSize.setValue(this.rowsWOCal);
-    this.shipmasterService.GetWOByCalender(this.CalendarWOForm.value)
-      .subscribe((response) => {
-        if (response.status == true) {
-          this.CalendarPaginationWO = 'Yes';
-          this.SearchPaginationSearchWO = 'No';
-          this.SearchPaginationWO = 'No';
-          this.dataWorkOrder = response.data;
-          this.WOCalPageTotal = response.total;
-        }
-        else{
-          this.dataWorkOrder = [];
-          this.WOCalPageTotal = 0;
-          this.CalendarPaginationWO = 'Yes';
-          this.SearchPaginationSearchWO = 'No';
-          this.SearchPaginationWO = 'No';
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
+      if (localStorage.getItem('searchVessel')) {
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
       }
+      if (localStorage.getItem('searchFleet')) {
+        this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      this.cWOfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.cWOfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.cWOfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.isDirectSearch = false;
+      this.cWOfm.pageNumber.setValue(this.currentCalenWOPage);
+      this.cWOfm.pageSize.setValue(this.rowsWOCal);
+      this.shipmasterService.GetWOByCalender(this.CalendarWOForm.value)
+        .subscribe((response) => {
+          if (response.status == true) {
+            this.CalendarPaginationWO = 'Yes';
+            this.SearchPaginationSearchWO = 'No';
+            this.SearchPaginationWO = 'No';
+            this.dataWorkOrder = response.data;
+            this.WOCalPageTotal = response.total;
+          }
+          else {
+            this.dataWorkOrder = [];
+            this.WOCalPageTotal = 0;
+            this.CalendarPaginationWO = 'Yes';
+            this.SearchPaginationSearchWO = 'No';
+            this.SearchPaginationWO = 'No';
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
   }
-  FilterPostponeCalendar(date,type){
-    if(new Date(date)<new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth()+1<=new Date().getMonth()+1) && (new Date().getMonth()+1>=this.viewDate.getMonth()+1) )
-      {
-        this.swal.info('You cannot select date less than  current date. Please select valid date.')
-        this.CalendarPaginationPO = 'Yes';
-        this.SearchPaginationPO = 'No';
-        this.PaginationPO = 'No';
-        this.postponeDataSource = [];
-        this.POCalPageTotal = 0;
+  FilterPostponeCalendar(date, type) {
+    if (new Date(date) < new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth() + 1 <= new Date().getMonth() + 1) && (new Date().getMonth() + 1 >= this.viewDate.getMonth() + 1)) {
+      this.swal.info('You cannot select date less than  current date. Please select valid date.')
+      this.CalendarPaginationPO = 'Yes';
+      this.SearchPaginationPO = 'No';
+      this.PaginationPO = 'No';
+      this.postponeDataSource = [];
+      this.POCalPageTotal = 0;
 
-      }
-      else if((new Date(date).getMonth()+1!= this.viewDate.getMonth()+1) )
-        {
-          this.swal.info('Please select date from selected month.')
-          this.CalendarPaginationPO = 'Yes';
-          this.SearchPaginationPO = 'No';
-          this.PaginationPO = 'No';
-          this.postponeDataSource = [];
-          this.POCalPageTotal = 0;
-        }
-    else{
-    if(this.calenderFilterType!="")
-      {
-  this.CalTypePostpone = this.calenderFilterType;
-  this.calenderFilterType="";
-      }
-else
-this.CalTypePostpone=type
-  this.cPOfm.type.setValue(this.CalTypePostpone);
-
-
-
-
-  //   this.CalTypePostpone = type;
-  // this.cPOfm.type.setValue(type);
-    if (localStorage.getItem('searchVessel')) {
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
     }
-    if (localStorage.getItem('searchFleet')) {
-      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
+    else if ((new Date(date).getMonth() + 1 != this.viewDate.getMonth() + 1)) {
+      this.swal.info('Please select date from selected month.')
+      this.CalendarPaginationPO = 'Yes';
+      this.SearchPaginationPO = 'No';
+      this.PaginationPO = 'No';
+      this.postponeDataSource = [];
+      this.POCalPageTotal = 0;
     }
-    this.cPOfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
-    this.cPOfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.cPOfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.isDirectSearch = false;
-    this.cPOfm.pageNumber.setValue(this.currentCalenPOPage);
-    this.cPOfm.pageSize.setValue(this.rowsPOCal);
-    this.shipmasterService.GetPostponeByCalender(this.CalendarPostponeForm.value)
-      .subscribe((response) => {
-        if (response.status == true) {
-          this.CalendarPaginationPO = 'Yes';
-          this.SearchPaginationPO = 'No';
-          this.PaginationPO = 'No';
-          this.postponeDataSource = response.data;
-          this.POCalPageTotal = response.total;
-        }
-        else{
-          this.CalendarPaginationPO = 'Yes';
-          this.SearchPaginationPO = 'No';
-          this.PaginationPO = 'No';
-          this.postponeDataSource = [];
-          this.POCalPageTotal = 0;
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
+    else {
+      if (this.calenderFilterType != "") {
+        this.CalTypePostpone = this.calenderFilterType;
+        this.calenderFilterType = "";
       }
+      else
+        this.CalTypePostpone = type
+      this.cPOfm.type.setValue(this.CalTypePostpone);
+
+
+
+
+      //   this.CalTypePostpone = type;
+      // this.cPOfm.type.setValue(type);
+      if (localStorage.getItem('searchVessel')) {
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (localStorage.getItem('searchFleet')) {
+        this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      this.cPOfm.selectedDate.setValue(moment(new Date(date)).format("DD-MMM-YYYY"));
+      this.cPOfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.cPOfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.isDirectSearch = false;
+      this.cPOfm.pageNumber.setValue(this.currentCalenPOPage);
+      this.cPOfm.pageSize.setValue(this.rowsPOCal);
+      this.shipmasterService.GetPostponeByCalender(this.CalendarPostponeForm.value)
+        .subscribe((response) => {
+          if (response.status == true) {
+            this.CalendarPaginationPO = 'Yes';
+            this.SearchPaginationPO = 'No';
+            this.PaginationPO = 'No';
+            this.postponeDataSource = response.data;
+            this.POCalPageTotal = response.total;
+          }
+          else {
+            this.CalendarPaginationPO = 'Yes';
+            this.SearchPaginationPO = 'No';
+            this.PaginationPO = 'No';
+            this.postponeDataSource = [];
+            this.POCalPageTotal = 0;
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
   }
 
 
   LoadDueCounts({ date, events }: { date: Date; events: CalendarEvent[] }) {
 
- 
+
     if (isSameMonth(date, this.viewDate)) {
       if (this.targetLoc == 'Vessel') {
         this.sfm.vesselId.setValue(environment.vesselId);
@@ -2368,7 +2375,7 @@ this.CalTypePostpone=type
   //       this.refresh.next();
   //     })
   // }
-  LoadDueCountsCalenderDirect(){
+  LoadDueCountsCalenderDirect() {
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -2379,56 +2386,56 @@ this.CalTypePostpone=type
       this.FleetId = localStorage.getItem('searchFleet');
     }
 
-    this.VesselId=this.VesselId == null ? 0 : this.VesselId;
-    this.FleetId=this.FleetId == null ? 0 : this.FleetId;
+    this.VesselId = this.VesselId == null ? 0 : this.VesselId;
+    this.FleetId = this.FleetId == null ? 0 : this.FleetId;
 
     var today = formatDate(this.viewDate, 'MM-dd-yyyy');
     // var today = new Date();
-    this.shipmasterService.LoadDueCountsCalender(this.VesselId,today,this.FleetId)
-    .subscribe((response) => {
-       this.events = [];
-      this.datasourceCala= response.data;
-response.data.forEach(element => {
-  this.DueColor = 'True';
-  this.events.push(
-    {
-      
-      start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-      title: 'Overdue',
-      badgeTotal:element.overDueJobs,
-      id: element.vesselId,
-      meta: {
-        type: 'warning',
-      },
-      end: endOfDay(element.schduleDate.split('T')[0].toString()),
-    }
-  );
-  this.dueJOobs = element.dueJobs;
-});
-  response.data.forEach(element => {
-    this.DueColor = 'True';
-    this.events.push(
-      {
-        
-        start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-        title: 'Due Job',
-        badgeTotal:element.dueJobs,
-        id: element.vesselId,
-        meta: {
-          type: 'warning',
-        },
-        end: endOfDay(element.schduleDate.split('T')[0].toString()),
-      }
-    );
-    this.dueJOobs = element.dueJobs
-  })
-// }
-      
-  });
-  this.refresh.next();
-}
+    this.shipmasterService.LoadDueCountsCalender(this.VesselId, today, this.FleetId)
+      .subscribe((response) => {
+        this.events = [];
+        this.datasourceCala = response.data;
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
 
-  LoadDueCountsCalenderMtoP(){
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Overdue',
+              badgeTotal: element.overDueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs;
+        });
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
+
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Due Job',
+              badgeTotal: element.dueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs
+        })
+        // }
+
+      });
+    this.refresh.next();
+  }
+
+  LoadDueCountsCalenderMtoP() {
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -2439,57 +2446,57 @@ response.data.forEach(element => {
       this.FleetId = localStorage.getItem('searchFleet');
     }
 
-    this.VesselId=this.VesselId == null ? 0 : this.VesselId;
-    this.FleetId=this.FleetId == null ? 0 : this.FleetId;
+    this.VesselId = this.VesselId == null ? 0 : this.VesselId;
+    this.FleetId = this.FleetId == null ? 0 : this.FleetId;
 
     var today = formatDate(this.viewDate, 'MM-dd-yyyy');
     // var today = new Date();
-    this.shipmasterService.LoadDueCountsCalenderMtoP(this.VesselId,today,this.FleetId)
-    .subscribe((response) => {
-       this.events = [];
-      this.datasourceCalMtoP= response.data;
-response.data.forEach(element => {
-  this.DueColor = 'True';
-  this.events.push(
-    {
-      
-      start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-      title: 'Overdue',
-      badgeTotal:element.overDueJobs,
-      id: element.vesselId,
-      meta: {
-        type: 'warning',
-      },
-      end: endOfDay(element.schduleDate.split('T')[0].toString()),
-    }
-  );
-  this.dueJOobs = element.dueJobs;
-});
-  response.data.forEach(element => {
-    this.DueColor = 'True';
-    this.events.push(
-      {
-        
-        start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-        title: 'Due Job',
-        badgeTotal:element.dueJobs,
-        id: element.vesselId,
-        meta: {
-          type: 'warning',
-        },
-        end: endOfDay(element.schduleDate.split('T')[0].toString()),
-      }
-    );
-    this.dueJOobs = element.dueJobs
-  })
-// }
-      
-  });
-  this.refresh.next();
-}
+    this.shipmasterService.LoadDueCountsCalenderMtoP(this.VesselId, today, this.FleetId)
+      .subscribe((response) => {
+        this.events = [];
+        this.datasourceCalMtoP = response.data;
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
+
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Overdue',
+              badgeTotal: element.overDueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs;
+        });
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
+
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Due Job',
+              badgeTotal: element.dueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs
+        })
+        // }
+
+      });
+    this.refresh.next();
+  }
 
 
-  LoadDueCountsCalenderWO(){
+  LoadDueCountsCalenderWO() {
 
 
     this.VesselId = localStorage.getItem('searchVessel');
@@ -2501,111 +2508,111 @@ response.data.forEach(element => {
       this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
       this.FleetId = localStorage.getItem('searchFleet');
     }
-    this.VesselId=this.VesselId == null ? 0 : this.VesselId;
-    this.FleetId=this.FleetId == null ? 0 : this.FleetId;
+    this.VesselId = this.VesselId == null ? 0 : this.VesselId;
+    this.FleetId = this.FleetId == null ? 0 : this.FleetId;
 
     var today = formatDate(this.viewDate, 'MM-dd-yyyy');
     // var today = new Date();
-    this.shipmasterService.LoadDueCountsCalenderWO(this.VesselId,today,this.FleetId)
-    .subscribe((response) => {
-       this.events = [];
-      this.datasourceCalMtoP= response.data;
-response.data.forEach(element => {
-  this.DueColor = 'True';
-  this.events.push(
-    {
-      
-      start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-      title: 'Overdue',
-      badgeTotal:element.overDueJobs,
-      id: element.vesselId,
-      meta: {
-        type: 'warning',
-      },
-      end: endOfDay(element.schduleDate.split('T')[0].toString()),
-    }
-  );
-  this.dueJOobs = element.dueJobs;
-});
-  response.data.forEach(element => {
-    this.DueColor = 'True';
-    this.events.push(
-      {
-        
-        start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-        title: 'Due Job',
-        badgeTotal:element.dueJobs,
-        id: element.vesselId,
-        meta: {
-          type: 'warning',
-        },
-        end: endOfDay(element.schduleDate.split('T')[0].toString()),
-      }
-    );
-    this.dueJOobs = element.dueJobs
-  })
-// }
-      
-  });
-  this.refresh.next();
-}
-LoadDueCountsCalenderPostpone(){
-  this.VesselId = localStorage.getItem('searchVessel');
-  if (localStorage.getItem('searchVessel')) {
-    this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-    this.VesselId = localStorage.getItem('searchVessel');
-  }
-  if (localStorage.getItem('searchFleet')) {
-    this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-    this.FleetId = localStorage.getItem('searchFleet');
-  }
-  this.VesselId=this.VesselId == null ? 0 : this.VesselId;
-  this.FleetId=this.FleetId == null ? 0 : this.FleetId;
+    this.shipmasterService.LoadDueCountsCalenderWO(this.VesselId, today, this.FleetId)
+      .subscribe((response) => {
+        this.events = [];
+        this.datasourceCalMtoP = response.data;
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
 
-  var today = formatDate(this.viewDate, 'MM-dd-yyyy');
-  // var today = new Date();
-  this.shipmasterService.LoadDueCountsCalenderPostpone(this.VesselId,today,this.FleetId)
-  .subscribe((response) => {
-     this.events = [];
-response.data.forEach(element => {
-this.DueColor = 'True';
-this.events.push(
-  {
-    
-    start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-    title: 'Overdue',
-    badgeTotal:element.overDueJobs,
-    id: element.vesselId,
-    meta: {
-      type: 'warning',
-    },
-    end: endOfDay(element.schduleDate.split('T')[0].toString()),
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Overdue',
+              badgeTotal: element.overDueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs;
+        });
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
+
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Due Job',
+              badgeTotal: element.dueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs
+        })
+        // }
+
+      });
+    this.refresh.next();
   }
-);
-this.dueJOobs = element.dueJobs;
-});
-response.data.forEach(element => {
-  this.DueColor = 'True';
-  this.events.push(
-    {
-      
-      start:   startOfDay(element.schduleDate.split('T')[0].toString()),
-      title: 'Due Job',
-      badgeTotal:element.dueJobs,
-      id: element.vesselId,
-      meta: {
-        type: 'warning',
-      },
-      end: endOfDay(element.schduleDate.split('T')[0].toString()),
+  LoadDueCountsCalenderPostpone() {
+    this.VesselId = localStorage.getItem('searchVessel');
+    if (localStorage.getItem('searchVessel')) {
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
     }
-  );
-  this.dueJOobs = element.dueJobs
-})
-// }
-    
-});
-this.refresh.next();
-}
+    if (localStorage.getItem('searchFleet')) {
+      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    this.VesselId = this.VesselId == null ? 0 : this.VesselId;
+    this.FleetId = this.FleetId == null ? 0 : this.FleetId;
+
+    var today = formatDate(this.viewDate, 'MM-dd-yyyy');
+    // var today = new Date();
+    this.shipmasterService.LoadDueCountsCalenderPostpone(this.VesselId, today, this.FleetId)
+      .subscribe((response) => {
+        this.events = [];
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
+
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Overdue',
+              badgeTotal: element.overDueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs;
+        });
+        response.data.forEach(element => {
+          this.DueColor = 'True';
+          this.events.push(
+            {
+
+              start: startOfDay(element.schduleDate.split('T')[0].toString()),
+              title: 'Due Job',
+              badgeTotal: element.dueJobs,
+              id: element.vesselId,
+              meta: {
+                type: 'warning',
+              },
+              end: endOfDay(element.schduleDate.split('T')[0].toString()),
+            }
+          );
+          this.dueJOobs = element.dueJobs
+        })
+        // }
+
+      });
+    this.refresh.next();
+  }
 
   // beforeMonthViewRender({
   //   body,
@@ -3306,13 +3313,12 @@ this.refresh.next();
 
         if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
           return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-        else if (new Date(dateAfter) < new Date()){
+        else if (new Date(dateAfter) < new Date()) {
           this.OverDueCount = dateBefore;
           return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-        
+
         }
-        else
-        {
+        else {
           return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         }
       }
@@ -3459,12 +3465,12 @@ this.refresh.next();
   }
 
   //#region JSA
-  openJSA(workOrderId, workOrderNo,vesselId) {
-    
+  openJSA(workOrderId, workOrderNo, vesselId) {
+
     this.WorkOrderId = workOrderId;
     this.WorkOrderNo = workOrderNo;
     this.WOVesselId = vesselId;
-    
+
     this.getJSAData();
     this.getJsaDataByJoin(workOrderId);
     $("#openModalJSA").modal('show');
@@ -3534,7 +3540,7 @@ this.refresh.next();
           JSAJson.push({
             jsaId: jsaId,
             workOrderId: workOrderId,
-            vesselId:vesselsId,
+            vesselId: vesselsId,
             //  responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
             // targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
             answer: ans,
@@ -3916,14 +3922,14 @@ this.refresh.next();
 
 
   loadUserFleetData() {
-   
-  
+
+
     this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
       .subscribe(response => {
-  
+
         this.myFleet = response.data;
         if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
-    
+
           var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
           this.searchForm.controls.fleetId.setValue(defaultFleetId);
           this.filteredVessels(localStorage.getItem('searchFleet'));
@@ -3961,7 +3967,7 @@ this.refresh.next();
     if (this.activeTab == 'tab1') {
 
       this.loadDirectComponentJobLink(0);
-      
+
     }
     else if (this.activeTab == 'tab2') {
       this.loadComponentJobLink(0);
@@ -3982,7 +3988,7 @@ this.refresh.next();
       this.swal.info("Please select vessel to get maintenance details.")
     }
     else {
-       this.ngxUiLoaderService.start();
+      this.ngxUiLoaderService.start();
       this.isDirectSearch = false;
       this.nowDate = new Date();
       this.date = new Date();
@@ -4024,7 +4030,7 @@ this.refresh.next();
         , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Direct Completion', 'Maintenance Direct Completion');
-     this.ngxUiLoaderService.stop();
+    this.ngxUiLoaderService.stop();
   }
   generateExcelMtoPlan() {
     if (this.VesselId <= 0) {
@@ -4035,7 +4041,7 @@ this.refresh.next();
       this.nowDate = new Date();
       this.date = new Date();
       this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-      this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
+      this.NextMonthformattedDate = this.nowDate.toISOString().slice(0, 10);
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
 
@@ -4069,7 +4075,7 @@ this.refresh.next();
     else {
       this.rowsDirectCal = event.rows;
       this.currentCalenPage = event.page;
-      this.FilterDirectByCalendar(this.cdfm.selectedDate.value,this.CalType);
+      this.FilterDirectByCalendar(this.cdfm.selectedDate.value, this.CalType);
     }
   }
   onPageChangeMtoPCalendar(event: any) {
@@ -4079,7 +4085,7 @@ this.refresh.next();
     else {
       this.rowsMtoPCal = event.rows;
       this.currentCalenMtoPPage = event.page;
-      this.FilterMtoPByCalendar(this.cmtpfm.selectedDate.value,this.CalTypeMtoP);
+      this.FilterMtoPByCalendar(this.cmtpfm.selectedDate.value, this.CalTypeMtoP);
     }
   }
   onPageChangeWOCalendar(event: any) {
@@ -4089,7 +4095,7 @@ this.refresh.next();
     else {
       this.rowsWOCal = event.rows;
       this.currentCalenWOPage = event.page;
-      this.FilterWOCalendar(this.cWOfm.selectedDate.value,this.CalTypeWO);
+      this.FilterWOCalendar(this.cWOfm.selectedDate.value, this.CalTypeWO);
     }
   }
   onPageChangePostponeCalendar(event: any) {
@@ -4099,7 +4105,7 @@ this.refresh.next();
     else {
       this.rowsPOCal = event.rows;
       this.currentCalenPOPage = event.page;
-      this.FilterPostponeCalendar(this.cPOfm.selectedDate.value,this.CalTypePostpone);
+      this.FilterPostponeCalendar(this.cPOfm.selectedDate.value, this.CalTypePostpone);
     }
   }
 
@@ -4193,7 +4199,7 @@ this.refresh.next();
         , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance To Plan', 'Maintenance To Plan');
-     this.ngxUiLoaderService.stop();
+    this.ngxUiLoaderService.stop();
   }
 
   generateExcelWorkOrder() {
@@ -4265,36 +4271,35 @@ this.refresh.next();
   //#endregions
 
 
-  CompareDates(DateStart,Datdte)
-  {
-if(DateStart.getTime()==Datdte.getTime())
+  CompareDates(DateStart, Datdte) {
+    if (DateStart.getTime() == Datdte.getTime())
       return true;
   }
-  compareDateWorkOrder(targetDate){
-    if(this.currentDate.split('T')[0].toString()>targetDate.split('T')[0].toString()){
-      return  true;
+  compareDateWorkOrder(targetDate) {
+    if (this.currentDate.split('T')[0].toString() > targetDate.split('T')[0].toString()) {
+      return true;
     }
   }
-  compareDateWorkOrderDue(targetDate){
-    if(this.currentDate.split('T')[0].toString()==targetDate.split('T')[0].toString()){
-      return  true;
+  compareDateWorkOrderDue(targetDate) {
+    if (this.currentDate.split('T')[0].toString() == targetDate.split('T')[0].toString()) {
+      return true;
     }
   }
 
-  postPoneDue(postponeDate){
-    if(this.currentDate.split('T')[0].toString()==postponeDate.split('T')[0].toString()){
-      return  true;
+  postPoneDue(postponeDate) {
+    if (this.currentDate.split('T')[0].toString() == postponeDate.split('T')[0].toString()) {
+      return true;
     }
   }
-  postPoneOverDue(postponeDate){
-    if(this.currentDate.split('T')[0].toString()>postponeDate.split('T')[0].toString()){
-      return  true;
+  postPoneOverDue(postponeDate) {
+    if (this.currentDate.split('T')[0].toString() > postponeDate.split('T')[0].toString()) {
+      return true;
     }
   }
   //#region  Defect
 
-  loadDefectData(status: number){
-    this.selectionDefect=[];
+  loadDefectData(status: number) {
+    this.selectionDefect = [];
     this.dfm.pageNumber.setValue(this.pageNumberDefect);
     this.dfm.pageSize.setValue(this.rowsDefect);
     if (localStorage.getItem('searchVessel')) {
@@ -4308,7 +4313,7 @@ if(DateStart.getTime()==Datdte.getTime())
       this.FleetId = localStorage.getItem('searchFleet');
     }
     if (this.targetLoc == 'Vessel') {
-      this.VesselId =environment.vesselId;
+      this.VesselId = environment.vesselId;
       this.dfm.vesselId.setValue(environment.vesselId);
     }
     else {
@@ -4316,34 +4321,34 @@ if(DateStart.getTime()==Datdte.getTime())
     }
     this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.dfm.excel.setValue('False');
-this.shipmasterService.getDefectList(this.defectForm.value)
-.subscribe(response => {
-  this.defectFlag = status;
-  this.dataSourceDefect = response.data;
-  this.PageTotalDefect = response.total;
-});
+    this.shipmasterService.getDefectList(this.defectForm.value)
+      .subscribe(response => {
+        this.defectFlag = status;
+        this.dataSourceDefect = response.data;
+        this.PageTotalDefect = response.total;
+      });
   }
-  
-  onPageChangeDefect(event:any){
+
+  onPageChangeDefect(event: any) {
     if (event == undefined) {
 
     }
     else {
-    this.rowsDefect =  event.rows;
-    this.pageNumberDefect =  event.page;
-    this.loadDefectData(this.defectFlag);
+      this.rowsDefect = event.rows;
+      this.pageNumberDefect = event.page;
+      this.loadDefectData(this.defectFlag);
     }
   }
-  applyFilterDefect(){
+  applyFilterDefect() {
     this.page = 1; this.pageNumberDefect = 0;
-      this.loadDefectData(this.defectFlag);
+    this.loadDefectData(this.defectFlag);
   }
-  clearSearchInputDefect(){
+  clearSearchInputDefect() {
     this.dfm.keyword.setValue('');
     this.applyFilterDefect();
   }
 
-  AddDefect(){
+  AddDefect() {
     // if (this.targetLoc == 'Vessel') {
     //   this.VesselId = environment.vesselId;
     //   this.router.navigate(['/pmsOverview/addDefectManagement/' + 0 + '/' + this.VesselId]);
@@ -4355,14 +4360,14 @@ this.shipmasterService.getDefectList(this.defectForm.value)
     // else{
     this.router.navigate(['/pmsOverview/addDefectManagement/' + 0 + '/' + 0]);
   }
-  
+
   // }
-  UnArchiveDefectData(){
+  UnArchiveDefectData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -4382,7 +4387,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.UnArchiveDefectData(numSelected).subscribe(result => {
-            this.selectionDefect=[];
+            this.selectionDefect = [];
             this.swal.success(message);
             this.loadDefectData(this.defectFlag);
           })
@@ -4405,8 +4410,8 @@ this.shipmasterService.getDefectList(this.defectForm.value)
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
@@ -4421,7 +4426,7 @@ this.shipmasterService.getDefectList(this.defectForm.value)
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.archiveDefect(numSelected).subscribe(result => {
-            this.selectionDefect=[];
+            this.selectionDefect = [];
             this.swal.success(message);
             this.loadDefectData(this.defectFlag);
           })
@@ -4440,29 +4445,29 @@ this.shipmasterService.getDefectList(this.defectForm.value)
       this.swal.info("Please select vessel to get Defect details.")
     }
     else {
-      this.selectionDefect=[];
-    this.dfm.pageNumber.setValue(this.pageNumberDefect);
-    this.dfm.pageSize.setValue(this.rowsDefect);
-    if (localStorage.getItem('searchVessel')) {
-      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
+      this.selectionDefect = [];
+      this.dfm.pageNumber.setValue(this.pageNumberDefect);
+      this.dfm.pageSize.setValue(this.rowsDefect);
+      if (localStorage.getItem('searchVessel')) {
+        this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (localStorage.getItem('searchFleet')) {
 
-      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId =environment.vesselId;
-      this.dfm.vesselId.setValue(environment.vesselId);
-    }
-    else {
-      this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    }
-    this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.dfm.excel.setValue('False');
-this.shipmasterService.getDefectList(this.defectForm.value)
+        this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      if (this.targetLoc == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.dfm.vesselId.setValue(environment.vesselId);
+      }
+      else {
+        this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      }
+      this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.dfm.excel.setValue('False');
+      this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe((response) => {
           if (response.data.length == 0)
             this.swal.info('No data to Export');
@@ -4474,22 +4479,30 @@ this.shipmasterService.getDefectList(this.defectForm.value)
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: item.defectNumber,Status : item.defectStatus, DefectCategory: item.categoryName, ShipComponent: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
+      VesselName: item.vesselName, DefectNumber: item.defectNumber, Status: item.defectStatus, DefectCategory: item.categoryName, ShipComponent: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
       TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
       RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
       JobAssignedTo: item.roleName,
       ShoreAssistenceRequired: item.shoreAssistenceRequired
     }))
     data.forEach((item) => {
-       delete item.defectId, delete item.isDeleted, delete item.vesselId
+      delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
     //this.exportDefectExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
-     this.ngxUiLoaderService.stop();
+    this.ngxUiLoaderService.stop();
   }
 
   //#endregion
-  filterType(type)
-  {   
-    this.calenderFilterType=type;    
+  filterType(type) {
+    this.calenderFilterType = type;
+  }
+  //get Percentage of Jobs analysis
+  getPercent(total, count) {
+    if (count <= 0 || total <= 0) {
+      return 0;
+    }
+    else {
+      return Math.round((parseFloat(count) / parseFloat(total)) * 100);
+    }
   }
 }

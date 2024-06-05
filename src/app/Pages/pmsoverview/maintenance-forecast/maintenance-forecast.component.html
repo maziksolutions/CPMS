@@ -24,13 +24,17 @@
                 <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDirect()"
                            aria-label=""><i
                               class="fas fa-file-excel"></i></a>
+
                 <a class="btn btn-primary m-r-5" href="javascript:void(0)" (click)="openModalDirect()" *ngIf="rights?.addRight"
                 pTooltip="Direct Completion" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                 aria-expanded="false"><i class="fas fa-check-square"></i></a>
 
                 <a class="btn btn-primary m-r-5" href="javascript:void(0)"
                 pTooltip="Calendar View" tooltipPosition="bottom" type="button" (click)="LoadDueCountsCalenderDirect()" data-bs-toggle="collapse" data-bs-target="#calenderDirect" aria-expanded="true"><i class="fas fa-solid fa-calendar"></i></a>
+
                 <!-- <div pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn"><i class="fa fa-info" aria-hidden="true"></i></div> -->
+                <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"  data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true" aria-controls="collapseTile"><i class="fas fa-chart-line"></i></button>
+
                 <div class="dropdown font-sans-serif btn-reveal-trigger">
                   <button pTooltip="Page help!" tooltipPosition="bottom" class="btn-secondary btn dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
                   <div class="dropdown-menu">
@@ -280,6 +284,7 @@
                     </div>
                     <!-- <hr class="mb-3"> -->
                     <div class="tab-content">
+                   
                       <div class="accordion-collapse collapse mb-3" id="calenderDirect" >
                       <div class="row">
                         <div class="col-md-11 mx-auto">
@@ -421,6 +426,76 @@
                 </div>
           </div>
         </div>
+        <div class="accordion-collapse collapse mb-3" id="collapseTile" aria-labelledby="heading1" data-bs-parent="#accordionExample">
+          <div class="accordion-body p-0">
+            <div class="row g-3 mb-1">
+              <div class="col-sm-6 col-md-3">
+                <div class="card">
+                  <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                  <div class="card-body">
+                    <div class="row flex-between-center">
+                      <div class="col d-md-flex d-lg-block flex-between-center">
+                        <h6 class="mb-md-0 mb-lg-2">Jobs Overdue</h6>
+                        <span class="badge rounded-pill badge-soft-danger"> {{getPercent(AnalysisTotal,AnalysisOverDue)}}%</span> </div>
+                      <div class="col-auto">
+                        <h4 class="fs-3 fw-normal text-700">{{AnalysisOverDue}}</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card">
+                  <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);"> </div>
+                  <div class="card-body">
+                    <div class="row flex-between-center">
+                      <div class="col d-md-flex d-lg-block flex-between-center">
+                        <h6 class="mb-md-0 mb-lg-2">Jobs Due</h6>
+                        <span class="badge rounded-pill badge-soft-success"> {{getPercent(AnalysisTotal,AnalysisDue)}}%</span> </div>
+                      <div class="col-auto">
+                        <h4 class="fs-3 fw-normal text-700">{{AnalysisDue}}</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="card">
+                  <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                  <div class="card-body">
+                    <div class="row flex-between-center">
+                      <div class="col d-md-flex d-lg-block flex-between-center">
+                        <h6 class="mb-md-0 mb-lg-2">Critical Jobs Overdue</h6>
+                        <span class="badge rounded-pill badge-soft-danger"> {{getPercent(AnalysisTotal,AnalysisCriOverDue)}}%</span> </div>
+                      <div class="col-auto">
+                        <h4 class="fs-3 fw-normal text-700">{{AnalysisCriOverDue}}</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card">
+                  <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);"> </div>
+                  <div class="card-body">
+                    <div class="row flex-between-center">
+                      <div class="col d-md-flex d-lg-block flex-between-center">
+                        <h6 class="mb-md-0 mb-lg-2">Critical Jobs Due</h6>
+                        <span class="badge rounded-pill badge-soft-success"> {{getPercent(AnalysisTotal,AnalysisCriDue)}}%</span> </div>
+                      <div class="col-auto">
+                        <h4 class="fs-3 fw-normal text-700">{{AnalysisCriDue}}</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+
+
+
+
                     <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">
                                
                       <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
@@ -2003,8 +2078,6 @@
     </div>
   </div>
 </div>
-
-
 
 <div class="modal fade" id="openModalPlan" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true" data-bs-backdrop="static">

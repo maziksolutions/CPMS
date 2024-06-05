@@ -113,7 +113,10 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadDesiginationRoles('Shore');
 
     if (parseInt(this.DefectId) > 0) {
-      this.cancelEditComponent();
+      // this.cancelEditComponent();
+      this.defectForm.controls.others.disable();
+      this.defectForm.controls.otherTypes.disable();
+      this.defectForm.controls.otherSeverities.disable();
       this.UpdateDefectData(this.DefectId);
     }
 
@@ -178,6 +181,10 @@ export class AddDefectManagementComponent implements OnInit {
     //   this.JobEditForm.controls.alternateFrequency.disable();
     //   this.JobEditForm.controls.alternateFrequency.reset();
     // }
+
+    this.CheckCategory();
+    this.CheckDefectSeverity();
+    this.CheckDefectType();
   }
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
@@ -311,6 +318,10 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   onSubmit() {
+    if (this.defectForm.invalid) {
+      this.swal.error("Please enter all mandatory fields.")
+      return
+    }
     if (this.CompareDates() == false) {
       return
     }
