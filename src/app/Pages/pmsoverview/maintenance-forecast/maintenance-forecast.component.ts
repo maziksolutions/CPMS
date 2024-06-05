@@ -789,6 +789,12 @@ export class MaintenanceForecastComponent implements OnInit {
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.sdpfm.dateType.setValue('OverDue');
     }
+    if (this.Due == true && this.OverDue == true) {
+      this.sdpfm.dateType.setValue('OverDue');
+    }
+    if (this.Due == true && this.OverDue == false) {
+      this.sdpfm.dateType.setValue('DueJobs');
+    }
     else if (this.OverDue == true && this.InNext == true) {
       this.sdpfm.dateType.setValue('OverMonth');
       this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
@@ -802,12 +808,13 @@ export class MaintenanceForecastComponent implements OnInit {
         this.sdpfm.dateType.setValue('Date');
         this.sdpfm.dateTypeInput.setValue(0);
       }
+      
       else if (this.InNext == true) {
         {
           this.sdpfm.dateType.setValue('Month');
           this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
         }
-      }
+     }
     }
     if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
@@ -877,7 +884,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.sdpfm.priorityId.setValue('');
     this.sdpfm.fromDate.setValue('');
     this.sdpfm.toDate.setValue('');
-    this.sdpfm.filterType.setValue(9);
+    this.sdpfm.filterType.setValue(8);
     this.DirectComponentCritical = false;
     this.DirectMaintenanceCritical = false;
     this.sdpfm.componentCritical.setValue(false);
@@ -1028,6 +1035,7 @@ export class MaintenanceForecastComponent implements OnInit {
   ShowDropdown() {
     if ($('#DueJobs').is(':checked')) {
       this.Due = true;
+      this.sdpfm.dateType.setValue('DueJobs');
     }
     else {
       this.Due = false;
@@ -1124,6 +1132,9 @@ export class MaintenanceForecastComponent implements OnInit {
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.ssfm.dateType.setValue('OverDue');
     }
+    if (this.Due == true && this.OverDue == false) {
+      this.ssfm.dateType.setValue('DueJobs');
+    }
     else if (this.OverDue == true && this.InNext == true) {
       this.ssfm.dateType.setValue('OverMonth');
       this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
@@ -1132,6 +1143,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.ssfm.dateType.setValue('OverDate');
       this.ssfm.dateTypeInput.setValue(0);
     }
+    
     else if (this.OverDue == false) {
       if (this.ShowDate == true) {
         this.ssfm.dateType.setValue('Date');
@@ -1190,6 +1202,9 @@ export class MaintenanceForecastComponent implements OnInit {
     }
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.swofm.dateType.setValue('OverDue');
+    }
+    if (this.Due == true && this.OverDue == false) {
+      this.swofm.dateType.setValue('DueJobs');
     }
     else if (this.OverDue == true && this.InNext == true) {
       this.swofm.dateType.setValue('OverMonth');
@@ -1326,6 +1341,9 @@ export class MaintenanceForecastComponent implements OnInit {
     }
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.spofm.dateType.setValue('OverDue');
+    }
+    if (this.Due == true && this.OverDue == false) {
+      this.spofm.dateType.setValue('DueJobs');
     }
     else if (this.OverDue == true && this.InNext == true) {
       this.spofm.dateType.setValue('OverMonth');
@@ -4275,25 +4293,25 @@ export class MaintenanceForecastComponent implements OnInit {
     if (DateStart.getTime() == Datdte.getTime())
       return true;
   }
-  compareDateWorkOrder(targetDate) {
-    if (this.currentDate.split('T')[0].toString() > targetDate.split('T')[0].toString()) {
-      return true;
+  compareDateWorkOrder(targetDate){
+    if(this.currentDate?.split('T')[0].toString()>targetDate?.split('T')[0].toString()){
+      return  true;
     }
   }
-  compareDateWorkOrderDue(targetDate) {
-    if (this.currentDate.split('T')[0].toString() == targetDate.split('T')[0].toString()) {
-      return true;
+  compareDateWorkOrderDue(targetDate){
+    if(this.currentDate?.split('T')[0].toString()==targetDate?.split('T')[0].toString()){
+      return  true;
     }
   }
 
-  postPoneDue(postponeDate) {
-    if (this.currentDate.split('T')[0].toString() == postponeDate.split('T')[0].toString()) {
-      return true;
+  postPoneDue(postponeDate){
+    if(this.currentDate?.split('T')[0].toString()==postponeDate?.split('T')[0].toString()){
+      return  true;
     }
   }
-  postPoneOverDue(postponeDate) {
-    if (this.currentDate.split('T')[0].toString() > postponeDate.split('T')[0].toString()) {
-      return true;
+  postPoneOverDue(postponeDate){
+    if(this.currentDate?.split('T')[0].toString()>postponeDate?.split('T')[0].toString()){
+      return  true;
     }
   }
   //#region  Defect
@@ -4479,17 +4497,18 @@ export class MaintenanceForecastComponent implements OnInit {
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: item.defectNumber, Status: item.defectStatus, DefectCategory: item.categoryName, ShipComponent: item.shipComponentName, BDD: item.defectDescription, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),
-      TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
-      JobAssignedTo: item.roleName,
-      ShoreAssistenceRequired: item.shoreAssistenceRequired
+      VesselName: item.vesselName, DefectNumber: item.defectNumber,Description:item.defectDescription,
+      ShipComponent: item.shipComponentName,Category: item.categoryName,DefectType: item.defectType,
+      DefectSeverity:item.defectSeverity,IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),JobAssignedOn:item.jobAssignedType,JobAssignedTo:item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired,Status : item.defectStatus,  
+     
+     
     }))
     data.forEach((item) => {
       delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
-    //this.exportDefectExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
-    this.ngxUiLoaderService.stop();
+    this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
+     this.ngxUiLoaderService.stop();
   }
 
   //#endregion
