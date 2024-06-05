@@ -851,7 +851,14 @@ export class MaintenanceForecastComponent implements OnInit {
         this.CalendarPagination = 'No';
         this.SimplePagination = 'No';
         this.dataDirectJobSource = response.data;
-        this.directPageTotalSearch = response.total;
+        this.directPageTotalSearch = response.total.total;
+
+        this.AnalysisTotal= response.total.total;
+        this.AnalysisOverDue = response.total.overdue;
+        this.AnalysisDue = response.total.criticalDue;
+        this.AnalysisCriOverDue = response.total.criticalOverdue;
+        this.AnalysisCriDue = response.total.due;
+
       })
   }
 
