@@ -2241,7 +2241,6 @@ this.CalTypePostpone=type
     this.shipmasterService.GetPostponeByCalender(this.CalendarPostponeForm.value)
       .subscribe((response) => {
         if (response.status == true) {
-          console.log(response.data)
           this.CalendarPaginationPO = 'Yes';
           this.SearchPaginationPO = 'No';
           this.PaginationPO = 'No';
@@ -4338,7 +4337,6 @@ if(DateStart.getTime()==Datdte.getTime())
 this.shipmasterService.getDefectList(this.defectForm.value)
 .subscribe(response => {
   this.defectFlag = status;
-  console.log(response.data)
   this.dataSourceDefect = response.data;
   this.PageTotalDefect = response.total;
 });
