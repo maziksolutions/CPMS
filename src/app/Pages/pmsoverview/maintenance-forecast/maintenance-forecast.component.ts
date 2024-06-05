@@ -788,6 +788,12 @@ setViewPreviousMtoP(view: CalendarView) {
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.sdpfm.dateType.setValue('OverDue');
     }
+    if (this.Due == true && this.OverDue == true) {
+      this.sdpfm.dateType.setValue('OverDue');
+    }
+    if (this.Due == true && this.OverDue == false) {
+      this.sdpfm.dateType.setValue('DueJobs');
+    }
     else if (this.OverDue == true && this.InNext == true) {
       this.sdpfm.dateType.setValue('OverMonth');
       this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
@@ -801,12 +807,13 @@ setViewPreviousMtoP(view: CalendarView) {
         this.sdpfm.dateType.setValue('Date');
         this.sdpfm.dateTypeInput.setValue(0);
       }
+      
       else if (this.InNext == true) {
         {
           this.sdpfm.dateType.setValue('Month');
           this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
         }
-      }
+     }
     }
     if (environment.location == 'Vessel'){
       this.VesselId=environment.vesselId;
@@ -876,7 +883,7 @@ setViewPreviousMtoP(view: CalendarView) {
     this.sdpfm.priorityId.setValue('');
     this.sdpfm.fromDate.setValue('');
     this.sdpfm.toDate.setValue('');
-    this.sdpfm.filterType.setValue(9);
+    this.sdpfm.filterType.setValue(8);
     this.DirectComponentCritical = false;
     this.DirectMaintenanceCritical = false;
     this.sdpfm.componentCritical.setValue(false);
@@ -1027,6 +1034,7 @@ setViewPreviousMtoP(view: CalendarView) {
   ShowDropdown() {
     if ($('#DueJobs').is(':checked')) {
       this.Due = true;
+      this.sdpfm.dateType.setValue('DueJobs');
     }
     else {
       this.Due = false;
