@@ -1131,6 +1131,9 @@ setViewPreviousMtoP(view: CalendarView) {
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.ssfm.dateType.setValue('OverDue');
     }
+    if (this.Due == true && this.OverDue == false) {
+      this.ssfm.dateType.setValue('DueJobs');
+    }
     else if (this.OverDue == true && this.InNext == true) {
       this.ssfm.dateType.setValue('OverMonth');
       this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
@@ -1139,6 +1142,7 @@ setViewPreviousMtoP(view: CalendarView) {
       this.ssfm.dateType.setValue('OverDate');
       this.ssfm.dateTypeInput.setValue(0);
     }
+    
     else if (this.OverDue == false) {
       if (this.ShowDate == true) {
         this.ssfm.dateType.setValue('Date');
@@ -1197,6 +1201,9 @@ if(localStorage.getItem('searchVessel')){
     }
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.swofm.dateType.setValue('OverDue');
+    }
+    if (this.Due == true && this.OverDue == false) {
+      this.swofm.dateType.setValue('DueJobs');
     }
     else if (this.OverDue == true && this.InNext == true) {
       this.swofm.dateType.setValue('OverMonth');
@@ -1333,6 +1340,9 @@ if(localStorage.getItem('searchVessel')){
     }
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.spofm.dateType.setValue('OverDue');
+    }
+    if (this.Due == true && this.OverDue == false) {
+      this.spofm.dateType.setValue('DueJobs');
     }
     else if (this.OverDue == true && this.InNext == true) {
       this.spofm.dateType.setValue('OverMonth');
@@ -2231,6 +2241,7 @@ this.CalTypePostpone=type
     this.shipmasterService.GetPostponeByCalender(this.CalendarPostponeForm.value)
       .subscribe((response) => {
         if (response.status == true) {
+          console.log(response.data)
           this.CalendarPaginationPO = 'Yes';
           this.SearchPaginationPO = 'No';
           this.PaginationPO = 'No';
@@ -4279,23 +4290,23 @@ if(DateStart.getTime()==Datdte.getTime())
       return true;
   }
   compareDateWorkOrder(targetDate){
-    if(this.currentDate.split('T')[0].toString()>targetDate.split('T')[0].toString()){
+    if(this.currentDate?.split('T')[0].toString()>targetDate?.split('T')[0].toString()){
       return  true;
     }
   }
   compareDateWorkOrderDue(targetDate){
-    if(this.currentDate.split('T')[0].toString()==targetDate.split('T')[0].toString()){
+    if(this.currentDate?.split('T')[0].toString()==targetDate?.split('T')[0].toString()){
       return  true;
     }
   }
 
   postPoneDue(postponeDate){
-    if(this.currentDate.split('T')[0].toString()==postponeDate.split('T')[0].toString()){
+    if(this.currentDate?.split('T')[0].toString()==postponeDate?.split('T')[0].toString()){
       return  true;
     }
   }
   postPoneOverDue(postponeDate){
-    if(this.currentDate.split('T')[0].toString()>postponeDate.split('T')[0].toString()){
+    if(this.currentDate?.split('T')[0].toString()>postponeDate?.split('T')[0].toString()){
       return  true;
     }
   }
