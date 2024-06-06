@@ -39,12 +39,12 @@ interface EventGroupMeta {
   providers: [DialogService]
 })
 export class MaintenanceForecastComponent implements OnInit {
-  SimplePagination: string;
+  SimplePagination: string; SimplePaginationByCard: string;
   view: CalendarView = CalendarView.Month;
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
   viewDate: Date = new Date();
-
+  directCardPageTotal:number=0;
   postponePageTotalSearch: number;
   viewDate1: Date = new Date();
   directPageTotalSearch: number = 0;
@@ -53,7 +53,9 @@ export class MaintenanceForecastComponent implements OnInit {
     action: string;
     event: CalendarEvent;
   };
+  MtoPtilesType:any;
   datasourceCalMtoP: any[];
+  directTilesType:string;
   refresh = new Subject<void>();
   activeDayIsOpen: boolean;
   @ViewChild('attachments') fileInput: ElementRef;
@@ -61,7 +63,7 @@ export class MaintenanceForecastComponent implements OnInit {
   flagMtoPlan; flagDirect; dataJobSource: any[]; currentCalenPOPage = 0;
   MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
-  pkey: number = 0;
+  pkey: number = 0;currentCardPage = 0;
   SearchPaginationWO: string;
   PostponeJobSearchForm: FormGroup;
   postponeDataSource: any[];
@@ -129,7 +131,7 @@ export class MaintenanceForecastComponent implements OnInit {
   activeTab: any;
   workOrderVessel: any;
   cause: any;
-  directPageTotal: number;
+  directPageTotal: number; mToPlanPageTotalTiles: number; 
   mToPlanPageTotal: number; mToPlanSearchPageTotal: number; MtPCalPageTotal: number; WOCalPageTotal: number; POCalPageTotal: number;
   workOrderPageTotal: number; workOrderPageTotalSearch: number;
   postponePageTotal: number;
@@ -219,9 +221,9 @@ export class MaintenanceForecastComponent implements OnInit {
   DueCounts: any;
   ClickDate: any;
   JobForecastId: any; pageNumberDefect: number = 0;
-  pageNumber: number = 0; pageNumberMtoP: number = 0; pageNumberWO: number = 0; pageNumberPostpone: number = 0;
-  rowsMtoPlan: number = 20; rowsMtoPlanSearch: number = 20;
-  rowsDirect: number = 20;
+  pageNumber: number = 0; pageNumberMtoP: number = 0;pageNumberMtoPTiles: number = 0; pageNumberWO: number = 0; pageNumberPostpone: number = 0;
+  rowsMtoPlan: number = 20; rowsMtoPTiles: number = 20;rowsMtoPlanSearch: number = 20;
+  rowsDirect: number = 20;rowsDirectCard: number = 20;
   rowsDirectSearch: number = 20;
   rowsDirectCal: number = 20;
   rowsMtoPCal: number = 20; rowsWOCal: number = 20; rowsPOCal: number = 20;
@@ -241,6 +243,7 @@ export class MaintenanceForecastComponent implements OnInit {
   CalTypeWO: any;
   CalendarPaginationMtoP: string;
   PaginationMtoP: string;
+  PaginationMtoPTile: string;
   CalendarPaginationWO: string;
   CalendarPaginationPO: string;
   SearchPaginationSearchWO: string;
@@ -252,9 +255,15 @@ export class MaintenanceForecastComponent implements OnInit {
   AnalysisDue: any;
   AnalysisCriOverDue: any;
   AnalysisCriDue: any;
-  AnalysisTotal: number;
-
-
+  AnalysisTotal: any;
+  OverduePercentage: any;
+  DuePercentage: any;
+  CritJobsOverdue: any;
+  CritJobsDue: any;
+  AnalysisTotalMtoP: any; AnalysisOverDueMtoP: any;AnalysisDueMtoP: any;AnalysisCriOverDueMtoP: any;
+ AnalysisCriDueMtoP: any;OverduePercentageMtoP: any;DuePercentageMtoP: any;CritOverduePercentageMtoP: any;
+ CritDuePercentageMtoP: any;
+  
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -315,6 +324,7 @@ export class MaintenanceForecastComponent implements OnInit {
       fleetId: [''],
       excel: [''],
       selectDueDate: [''],
+      jobType: [''],
     });
     this.CalendarDirectForm = this.fb.group({
       pageNumber: [''],
@@ -850,6 +860,7 @@ export class MaintenanceForecastComponent implements OnInit {
         this.SearchPagination = 'Yes';
         this.CalendarPagination = 'No';
         this.SimplePagination = 'No';
+        this.SimplePaginationByCard = 'No';
         this.dataDirectJobSource = response.data;
         this.directPageTotalSearch = response.total.total;
 
@@ -866,6 +877,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.SearchPagination == 'No';
     this.CalendarPagination == 'No';
     this.SimplePagination = 'Yes';
+    this.SimplePaginationByCard = 'No';
     this.directPageCalenTotal = 0;
     this.ShowDate = false;
     this.ShowDropDown = false;
@@ -1063,6 +1075,7 @@ export class MaintenanceForecastComponent implements OnInit {
 
   ResetSearch() {
     this.PaginationMtoP == 'Yes'
+    this.PaginationMtoPTile = 'No';
     this.CalendarPaginationMtoP == 'No'
     this.SearchPaginationMtoP = 'No';
     this.MtPCalPageTotal = 0;
@@ -1195,6 +1208,7 @@ export class MaintenanceForecastComponent implements OnInit {
         this.SearchPaginationMtoP = 'Yes';
         this.CalendarPaginationMtoP = 'No';
         this.PaginationMtoP = 'No';
+        this.PaginationMtoPTile = 'No';
         this.dataJobSource = response.data;
         this.mToPlanSearchPageTotal = response.total;
       })
@@ -1839,6 +1853,88 @@ export class MaintenanceForecastComponent implements OnInit {
       })
   }
 
+  loadMtoPbyTiles(status: number,type)
+{
+  this.MtoPtilesType = type;
+  this.nowDate = new Date();
+    this.date = new Date();
+    (document.getElementById('calenderMtoP') as HTMLElement).classList.remove("show");
+    this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+    //this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
+    // this.sfm.pageNumber.setValue(this.pageNumber);
+    // this.sfm.pageSize.setValue(this.rows);
+
+
+    if (localStorage.getItem('searchVessel')) {
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+
+    if (this.targetLoc == 'Vessel') {
+      this.sfm.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    }
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('False');
+    this.sfm.pageNumber.setValue(this.pageNumberMtoPTiles);
+    this.sfm.pageSize.setValue(this.rowsMtoPTiles);
+    this.sfm.jobType.setValue(this.MtoPtilesType);
+    this.shipmasterService.GetmaintenanceForecastByTiles(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.status == true) {
+        this.flagMtoPlan = status;
+        this.SearchPaginationMtoP = 'No';
+        this.PaginationMtoP = 'No';
+        this.PaginationMtoPTile = 'Yes';
+        this.CalendarPaginationMtoP = 'No';
+        this.dataJobSource = response.data;
+        this.mToPlanPageTotalTiles = response.total.total;
+
+         this.AnalysisTotalMtoP= response.total.total;
+        }
+        else{
+          this.flagMtoPlan = 0;
+          this.SearchPaginationMtoP = 'No';
+        this.PaginationMtoP = 'No';
+        this.PaginationMtoPTile = 'Yes';
+        this.CalendarPaginationMtoP = 'No';
+        this.dataJobSource = [];
+        this.mToPlanPageTotalTiles = 0;
+        }
+        //  if (response.status == true) {
+        //   this.ngxUiLoaderService.start();
+        //   this.flagDirect = status;
+        //   this.SimplePaginationByCard = 'Yes';
+        //   this.SearchPagination = 'No';
+        //   this.CalendarPagination = 'No';
+        //   this.SimplePagination = 'No';
+        //   this.dataDirectJobSource = response.data;
+        //   this.directCardPageTotal = response.total.total;
+        //   this.ngxUiLoaderService.stop();
+        // }
+        // else{
+        //   this.flagDirect = 0;
+        //   this.SimplePaginationByCard = 'Yes';
+        //   this.SearchPagination = 'No';
+        //   this.CalendarPagination = 'No';
+        //   this.SimplePagination = 'No';
+        //   this.dataDirectJobSource =[];
+        //   this.directCardPageTotal = 0;
+        // }
+
+         
+      },
+        (error) => {
+          console.log(error);
+        })
+}
   //  maintenance.isCritical
   loadComponentJobLink(status: number) {
     this.nowDate = new Date();
@@ -1875,9 +1971,21 @@ export class MaintenanceForecastComponent implements OnInit {
         this.flagMtoPlan = status;
         this.SearchPaginationMtoP = 'No';
         this.PaginationMtoP = 'Yes';
+        this.PaginationMtoPTile = 'No';
         this.CalendarPaginationMtoP = 'No';
         this.dataJobSource = response.data;
-        this.mToPlanPageTotal = response.total;
+        console.log(response.total)
+        this.mToPlanPageTotal = response.total.total;
+
+         this.AnalysisTotalMtoP= response.total.total;
+         this.AnalysisOverDueMtoP = response.total.overdue;
+        this.AnalysisDueMtoP = response.total.due;
+        this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
+        this.AnalysisCriDueMtoP = response.total.criticalDue;
+        this.OverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisOverDueMtoP);
+        this.DuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisDueMtoP);
+        this.CritOverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriOverDueMtoP);
+        this.CritDuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriDueMtoP);
       },
         (error) => {
           console.log(error);
@@ -1919,6 +2027,56 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadJobPostpone(0);
     }
   }
+  overDueCartClickDirect(status: number,type){
+    this.directTilesType = type;
+    (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
+    if (localStorage.getItem('searchVessel')) {
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+
+    this.isDirectSearch = false;
+    this.nowDate = new Date();
+    this.date = new Date();
+    this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.sfm.excel.setValue('False');
+    this.sfm.pageNumber.setValue(this.currentCardPage);
+    this.sfm.pageSize.setValue(this.rowsDirectCard);
+    this.sfm.jobType.setValue(this.directTilesType);
+    this.shipmasterService.GetmaintenanceDirectCompleteCard(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.status == true) {
+          this.ngxUiLoaderService.start();
+          this.flagDirect = status;
+          this.SimplePaginationByCard = 'Yes';
+          this.SearchPagination = 'No';
+          this.CalendarPagination = 'No';
+          this.SimplePagination = 'No';
+          this.dataDirectJobSource = response.data;
+          this.directCardPageTotal = response.total.total;
+          this.ngxUiLoaderService.stop();
+        }
+        else{
+          this.flagDirect = 0;
+          this.SimplePaginationByCard = 'Yes';
+          this.SearchPagination = 'No';
+          this.CalendarPagination = 'No';
+          this.SimplePagination = 'No';
+          this.dataDirectJobSource =[];
+          this.directCardPageTotal = 0;
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
   //  maintenance.isCritical
   loadDirectComponentJobLink(status: number) {
     this.ngxUiLoaderService.start();
@@ -1937,9 +2095,6 @@ export class MaintenanceForecastComponent implements OnInit {
     this.nowDate = new Date();
     this.date = new Date();
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-    // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
-    // this.sfm.pageNumber.setValue(this.currentPage);
-    // this.sfm.pageSize.setValue(this.pageDirectSize);
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
@@ -1951,18 +2106,22 @@ export class MaintenanceForecastComponent implements OnInit {
 
         if (response.status == true) {
           this.flagDirect = status;
+          this.SimplePagination = 'Yes';
           this.SearchPagination = 'No';
           this.CalendarPagination = 'No';
-          this.SimplePagination = 'Yes';
+          this.SimplePaginationByCard = 'No';
           this.dataDirectJobSource = response.data;
           this.directPageTotal = response.total.total;
 
           this.AnalysisTotal= response.total.total;
           this.AnalysisOverDue = response.total.overdue;
-          this.AnalysisDue = response.total.criticalDue;
+          this.AnalysisDue = response.total.due;
           this.AnalysisCriOverDue = response.total.criticalOverdue;
-          this.AnalysisCriDue = response.total.due;
-
+          this.AnalysisCriDue = response.total.criticalDue;
+          this.OverduePercentage = this.getPercent(this.AnalysisTotal,this.AnalysisOverDue);
+          this.DuePercentage= this.getPercent(this.AnalysisTotal,this.AnalysisDue);
+          this.CritJobsOverdue= this.getPercent(this.AnalysisTotal,this.AnalysisCriOverDue);
+          this.CritJobsDue= this.getPercent(this.AnalysisTotal,this.AnalysisCriDue);
           this.ngxUiLoaderService.stop();
         }
       },
@@ -2008,6 +2167,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.SearchPagination = 'No';
       this.CalendarPagination = 'Yes';
       this.SimplePagination = 'No';
+      this.SimplePaginationByCard = 'No';
       this.dataDirectJobSource = [];
       this.directPageCalenTotal = 0;
 
@@ -2017,6 +2177,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.SearchPagination = 'No';
       this.CalendarPagination = 'Yes';
       this.SimplePagination = 'No';
+      this.SimplePaginationByCard = 'No';
       this.dataDirectJobSource = [];
       this.directPageCalenTotal = 0;
     }
@@ -2049,6 +2210,7 @@ export class MaintenanceForecastComponent implements OnInit {
             this.SearchPagination = 'No';
             this.CalendarPagination = 'Yes';
             this.SimplePagination = 'No';
+            this.SimplePaginationByCard = 'No';
             this.dataDirectJobSource = response.data;
             this.directPageCalenTotal = response.total.total;
 
@@ -2062,6 +2224,7 @@ export class MaintenanceForecastComponent implements OnInit {
             this.SearchPagination = 'No';
             this.CalendarPagination = 'Yes';
             this.SimplePagination = 'No';
+            this.SimplePaginationByCard = 'No';
             this.dataDirectJobSource = [];
             this.directPageCalenTotal = 0;
 
@@ -2085,6 +2248,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.SearchPaginationMtoP = 'No';
       this.CalendarPaginationMtoP = 'Yes';
       this.PaginationMtoP = 'No';
+      this.PaginationMtoPTile = 'No';
       this.dataJobSource = [];
       this.MtPCalPageTotal = 0;
 
@@ -2094,6 +2258,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.SearchPaginationMtoP = 'No';
       this.CalendarPaginationMtoP = 'Yes';
       this.PaginationMtoP = 'No';
+      this.PaginationMtoPTile = 'No';
       this.dataJobSource = [];
       this.MtPCalPageTotal = 0;
     }
@@ -2126,6 +2291,7 @@ export class MaintenanceForecastComponent implements OnInit {
             this.SearchPaginationMtoP = 'No';
             this.CalendarPaginationMtoP = 'Yes';
             this.PaginationMtoP = 'No';
+            this.PaginationMtoPTile = 'No';
             this.dataJobSource = response.data;
             this.MtPCalPageTotal = response.total;
           }
@@ -2133,6 +2299,7 @@ export class MaintenanceForecastComponent implements OnInit {
             this.SearchPaginationMtoP = 'No';
             this.CalendarPaginationMtoP = 'Yes';
             this.PaginationMtoP = 'No';
+            this.PaginationMtoPTile = 'No';
             this.dataJobSource = [];
             this.MtPCalPageTotal = 0;
           }
@@ -4093,7 +4260,6 @@ export class MaintenanceForecastComponent implements OnInit {
     }
   }
   onPageChangeDirectCalendar(event: any) {
-    console.log(event)
     if (event == undefined) {
 
     }
@@ -4101,6 +4267,16 @@ export class MaintenanceForecastComponent implements OnInit {
       this.rowsDirectCal = event.rows;
       this.currentCalenPage = event.page;
       this.FilterDirectByCalendar(this.cdfm.selectedDate.value, this.CalType);
+    }
+  }
+  onPageChangeDirectCard(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rowsDirectCard = event.rows;
+      this.currentCardPage = event.page;
+      this.overDueCartClickDirect(0,this.directTilesType);
     }
   }
   onPageChangeMtoPCalendar(event: any) {
@@ -4111,6 +4287,16 @@ export class MaintenanceForecastComponent implements OnInit {
       this.rowsMtoPCal = event.rows;
       this.currentCalenMtoPPage = event.page;
       this.FilterMtoPByCalendar(this.cmtpfm.selectedDate.value, this.CalTypeMtoP);
+    }
+  }
+  onPageChangeMtoPTiles(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rowsMtoPTiles = event.rows;
+      this.pageNumberMtoPTiles = event.page;
+      this.loadMtoPbyTiles(0,this.MtoPtilesType);
     }
   }
   onPageChangeWOCalendar(event: any) {
@@ -4528,7 +4714,7 @@ export class MaintenanceForecastComponent implements OnInit {
       return 0;
     }
     else {
-      return Math.round((parseFloat(count) / parseFloat(total)) * 100);
+      return ((parseFloat(count) / parseFloat(total)) * 100).toFixed(2).toString();
     }
   }
 }
