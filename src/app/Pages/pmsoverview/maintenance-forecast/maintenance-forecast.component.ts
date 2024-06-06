@@ -868,7 +868,10 @@ export class MaintenanceForecastComponent implements OnInit {
         this.AnalysisDue = response.total.criticalDue;
         this.AnalysisCriOverDue = response.total.criticalOverdue;
         this.AnalysisCriDue = response.total.due;
-
+        this.OverduePercentage = this.getPercent(this.AnalysisTotal,this.AnalysisOverDue);
+        this.DuePercentage= this.getPercent(this.AnalysisTotal,this.AnalysisDue);
+        this.CritJobsOverdue= this.getPercent(this.AnalysisTotal,this.AnalysisCriOverDue);
+        this.CritJobsDue= this.getPercent(this.AnalysisTotal,this.AnalysisCriDue);
       })
   }
 
@@ -949,9 +952,9 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadResponsibility();
       this.loadJobGroup();
       this.loadComponents();
-      this.loadDirectComponentJobLink(0);
+      //this.loadDirectComponentJobLink(0);
       // this.loadDirectComponentJobLink(0);
-      this.ResetDirectSearch();
+      this.loadUserFleetData();
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
@@ -966,7 +969,8 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadResponsibility();
       this.loadJobGroup();
       this.loadComponents();
-      this.loadComponentJobLink(0);
+      //this.loadComponentJobLink(0);
+      // this.loadUserFleetData();
       // this.loadComponentJobLink(this.flagMtoPlan)
       // this.loadVessels();
       // this.loadResponsibility();
@@ -1209,7 +1213,19 @@ export class MaintenanceForecastComponent implements OnInit {
         this.PaginationMtoP = 'No';
         this.PaginationMtoPTile = 'No';
         this.dataJobSource = response.data;
-        this.mToPlanSearchPageTotal = response.total;
+        this.mToPlanSearchPageTotal = response.total.total;
+
+        this.AnalysisTotalMtoP= response.total.total;
+        this.AnalysisOverDueMtoP = response.total.overdue;
+       this.AnalysisDueMtoP = response.total.due;
+       this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
+       this.AnalysisCriDueMtoP = response.total.criticalDue;
+       this.OverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisOverDueMtoP);
+       this.DuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisDueMtoP);
+       this.CritOverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriOverDueMtoP);
+       this.CritDuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriDueMtoP);
+
+
       })
   }
   //#endregion
@@ -1973,7 +1989,6 @@ export class MaintenanceForecastComponent implements OnInit {
         this.PaginationMtoPTile = 'No';
         this.CalendarPaginationMtoP = 'No';
         this.dataJobSource = response.data;
-        console.log(response.total)
         this.mToPlanPageTotal = response.total.total;
 
          this.AnalysisTotalMtoP= response.total.total;
@@ -1991,42 +2006,44 @@ export class MaintenanceForecastComponent implements OnInit {
         })
   }
   //Set Ship
-  setShip(shipid) {
-    this.VesselId = shipid;
-    // this.loadDirectComponentJobLink(0);
-    // this.loadComponentJobLink(0);
-    // this.loadWorkOrder(0);
-    // this.loadJobPostpone(0);
-    //  this.tabSelect('tab1');
-    //  this.tabSelect('tab2');
-    //  this.tabSelect('tab3');
-    //  this.tabSelect('tab4');
-    this.currentPage = 0;
-    if (this.activeTab == 'tab1') {
-      this.loadResponsibility();
-      this.loadJobGroup();
-      this.loadComponents();
-      this.loadDirectComponentJobLink(0);
-    }
-    else if (this.activeTab == 'tab2') {
-      this.loadResponsibility();
-      this.loadJobGroup();
-      this.loadComponents();
-      this.loadComponentJobLink(0);
-      // this.loadMtoPlanDataCalender();
-    }
-    else if (this.activeTab == 'tab3') {
-      this.loadResponsibility();
-      this.loadJobGroup();
-      this.loadComponents();
-      this.loadWorkOrder(0);
-      // this.loadWorkOrderCalender();
-    }
-    else {
-      this.loadJobPostpone(0);
-    }
-  }
+  // setShip(shipid) {
+  //   this.VesselId = shipid;
+  //   // this.loadDirectComponentJobLink(0);
+  //   // this.loadComponentJobLink(0);
+  //   // this.loadWorkOrder(0);
+  //   // this.loadJobPostpone(0);
+  //   //  this.tabSelect('tab1');
+  //   //  this.tabSelect('tab2');
+  //   //  this.tabSelect('tab3');
+  //   //  this.tabSelect('tab4');
+  //   this.currentPage = 0;
+  //   if (this.activeTab == 'tab1') {
+  //     this.loadResponsibility();
+  //     this.loadJobGroup();
+  //     this.loadComponents();
+  //     this.loadDirectComponentJobLink(0);
+  //   }
+  //   else if (this.activeTab == 'tab2') {
+  //     this.loadResponsibility();
+  //     this.loadJobGroup();
+  //     this.loadComponents();
+  //     this.loadComponentJobLink(0);
+  //     // this.loadMtoPlanDataCalender();
+  //   }
+  //   else if (this.activeTab == 'tab3') {
+  //     this.loadResponsibility();
+  //     this.loadJobGroup();
+  //     this.loadComponents();
+  //     this.loadWorkOrder(0);
+  //     // this.loadWorkOrderCalender();
+  //   }
+  //   else {
+  //     this.loadJobPostpone(0);
+  //   }
+  // }
   overDueCartClickDirect(status: number,type){
+
+
     this.directTilesType = type;
     (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
@@ -2107,7 +2124,6 @@ export class MaintenanceForecastComponent implements OnInit {
 
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
-        console.log(response)
         if (response.status == true) {
           this.flagDirect = status;
           this.SimplePagination = 'Yes';
