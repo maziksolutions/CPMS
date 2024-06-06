@@ -125,7 +125,7 @@ export class SiteLayoutComponent implements OnInit {
       this.searchForm.controls.vesselId.setValue(this.VesselId);
       this.searchForm.controls.vesselId.disable();
 
-      // localStorage.setItem('searchVessel',this.sfm.vesselId.value);
+      localStorage.setItem('searchVessel',environment.vesselId.toString());
     }
     else {
       if (localStorage.getItem('searchVessel')) {

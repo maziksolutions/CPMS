@@ -150,7 +150,7 @@ export class MaintenanceForecastComponent implements OnInit {
   Question: any;
   ans2: any;
   enableTime: boolean = false;
-  ComponentCritical: boolean = false;
+  CompCritical: boolean = false;
   DirectComponentCritical: boolean = false;
   OverDue: boolean = false;
   OverdueColor: string;
@@ -162,7 +162,7 @@ export class MaintenanceForecastComponent implements OnInit {
   Due: boolean = false; userData: any[];
   WorkOrderComponentCritical: boolean = false;
   PostponeComponentCritical: boolean = false;
-  MaintenanceCritical: boolean = false;
+  MainCritical: boolean = false;
   DirectMaintenanceCritical: boolean = false;
   WorkOrderMaintenanceCritical: boolean = false;
   PostponeMaintenanceCritical: boolean = false;
@@ -251,6 +251,7 @@ export class MaintenanceForecastComponent implements OnInit {
   PaginationPO: string;
   DefectId: any; Id: any;
   calenderFilterType: any;
+
   AnalysisOverDue: any;
   AnalysisDue: any;
   AnalysisCriOverDue: any;
@@ -593,8 +594,6 @@ export class MaintenanceForecastComponent implements OnInit {
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
   }
-
-
 
 
   ngAfterViewInit() {
@@ -1102,8 +1101,8 @@ export class MaintenanceForecastComponent implements OnInit {
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
     this.ssfm.toDate.setValue('');
-    this.ComponentCritical = false;
-    this.MaintenanceCritical = false;
+    this.CompCritical = false;
+    this.MainCritical = false;
     this.ssfm.componentCritical.setValue(false);
     this.ssfm.maintenanceCritical.setValue(false);
     this.DueinMonth = null;
@@ -2095,6 +2094,11 @@ export class MaintenanceForecastComponent implements OnInit {
     this.nowDate = new Date();
     this.date = new Date();
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
+    
+    // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
+    // this.sfm.pageNumber.setValue(this.currentPage);
+    // this.sfm.pageSize.setValue(this.pageDirectSize);
+
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
@@ -2103,7 +2107,7 @@ export class MaintenanceForecastComponent implements OnInit {
 
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
-
+        console.log(response)
         if (response.status == true) {
           this.flagDirect = status;
           this.SimplePagination = 'Yes';
