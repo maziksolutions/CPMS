@@ -1,14 +1,17 @@
-
-<app-type-master-menu></app-type-master-menu>
-
+<app-category-master-menu></app-category-master-menu>
 <div class="card px-3 py-2 mb-1">
     <div class="position-relative">
         <div class="row">
-            <div class="col-lg-4">              
-                <h5 class="mb-0 font-medium-1">Defect Type</h5>
+            <div class="col-lg-4"> 
+                <h5 class="mb-0 font-medium-1">Defect Sub Category</h5>  
+                <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Register<span
+                        class="fas fa-chevron-right ms-1 fs--2"></span></span> &nbsp;<span class="btn-sm p-0">Category<span
+                        class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0"><b> &nbsp;Defect Sub Category</b></span>           
+                <!-- <h5 class="mb-0 font-medium-1">Defect Sub Category</h5>
                 <span class="btn-sm ps-0 text-primary fw-bold">Master<span
                         class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Register<span
-                            class="fas fa-chevron-right ms-1 fs--2"></span></span> &nbsp;<span class="btn-sm p-0"><b>Defect Type</b></span>
+                            class="fas fa-chevron-right ms-1 fs--2"></span></span> &nbsp;<span class="btn-sm p-0"><b>Defect Sub Category</b></span> -->
             </div>
             <div class="col-lg-8">
                 <form [formGroup]="searchForm" >
@@ -70,9 +73,20 @@
                     <div class="col-4">
                         <fieldset class="form-group mb-0">
                             <input type="text" formControlName="defectType" class="form-control form-small" id="abc"
-                                placeholder="defect type"  maxlength="100" required noWhiteSpace>
+                                placeholder="Defect Sub Category"  maxlength="100" required noWhiteSpace>
                         </fieldset>
                     </div>
+                    <div class="col-4">
+                        <fieldset class="form-group mb-0">
+                          <select class="form-control form-small form-select" formControlName="categoryId"
+                            maxlength="500" required>
+                            <option value="" disabled>Select Category</option>
+                            <option *ngFor="let item of categories"value="{{item.categoryId}}">
+                                {{item.categoryName | titlecase}}
+                              </option>
+                          </select>
+                        </fieldset>
+                      </div>
                     <div class="col-4">
                         <div class="form-check form-switch p-l-0">
                             <label class="form-check-label text-bold-600" for="">Other specification required</label> &nbsp; &nbsp;
@@ -118,7 +132,13 @@
                       <p-sortIcon field="defectType"></p-sortIcon>
                     </div>      
                   </th>
-
+                  <th pSortableColumn="categoryName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Category
+                      <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="categoryName"></p-sortIcon>
+                    </div>      
+                  </th>
                   <th pSortableColumn="otherRequired" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Other Specification Required
@@ -139,6 +159,9 @@
                     <a (click)="Updatedata(data.defectTypeId)"   class="show px-2 m-r-5" type="button" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"
                         data-bs-target="#collapse1"  aria-expanded="true" aria-controls="collapse1"> 
                         {{data.defectType}}</a>     
+                </td>
+                <td>
+                      {{data.categoryMaster?.categoryName}}   
                 </td>
                 <td>                    
                         {{data.otherRequired==true?'Yes':'No'}}    

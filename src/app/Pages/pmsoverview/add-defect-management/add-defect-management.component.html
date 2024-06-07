@@ -55,27 +55,45 @@
          <input type="text" readonly class="form-control form-small" placeholder="" formControlName="defectNumber">
        </fieldset>
                 </div>
-            <div class="col-lg mb-2">
-                <h6 class="text-900 mb-2">Defect Category</h6>
-                <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
-                    <option value="" disabled>Select Category</option>
-                    <option *ngFor="let item of categories" value="{{item.categoryId}}">
-                      {{item.categoryName | titlecase}}
-                    </option>
-                  </select>
-                </div> 
-            <div class="col-lg mb-2">
-                <h6 class="text-900 mb-2">If other, please specify</h6>
-                <fieldset class="form-group mb-0">
-         <input type="text" class="form-control form-small" placeholder="" formControlName="others">
-       </fieldset>
-                </div>
+
+                <div class="col-lg mb-2">
+                  <h6 class="text-900 mb-2">Defect Classfication</h6>
+                  <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectClassificationId" required>
+                      <option value="" disabled>Select defect Classfication</option>
+                      <option *ngFor="let item of severities" value="{{item.defectClassificationId}}">
+                        {{item.defectClassification | titlecase}}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-lg mb-2">
+                    <h6 class="text-900 mb-2">If other, please specify</h6>
+                    <fieldset class="form-group mb-0">
+              <input type="text" class="form-control form-small" id="Ifotherpleasespecify3" placeholder="" formControlName="otherSeverities">
+              </fieldset>
+                    </div>
+
+            
 </div>
 <div class="row g-3 mb-3">
   <div class="col-lg mb-2">
-    <h6 class="text-900 mb-2">Defect Type</h6>
-    <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId">
-        <option value="" disabled>Select defect type</option>
+    <h6 class="text-900 mb-2">Defect Category</h6>
+    <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
+        <option value="" disabled>Select Category</option>
+        <option *ngFor="let item of categories" value="{{item.categoryId}}">
+          {{item.categoryName | titlecase}}
+        </option>
+      </select>
+    </div> 
+<div class="col-lg mb-2">
+    <h6 class="text-900 mb-2">If other, please specify</h6>
+    <fieldset class="form-group mb-0">
+<input type="text" class="form-control form-small" placeholder="" formControlName="others">
+</fieldset>
+    </div>
+  <div class="col-lg mb-2">
+    <h6 class="text-900 mb-2">Defect Sub Category</h6>
+    <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
+        <option value="" disabled>Select defect Sub Category</option>
         <option *ngFor="let item of defects" value="{{item.defectTypeId}}">
           {{item.defectType | titlecase}}
         </option>
@@ -88,21 +106,7 @@
 </fieldset>
       </div>
 
-      <div class="col-lg mb-2">
-        <h6 class="text-900 mb-2">Defect Severity/Classfication</h6>
-        <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectSeverityId" required>
-            <option value="" disabled>Select defect severity</option>
-            <option *ngFor="let item of severities" value="{{item.defectSeverityId}}">
-              {{item.defectSeverity | titlecase}}
-            </option>
-          </select>
-        </div>
-        <div class="col-lg mb-2">
-          <h6 class="text-900 mb-2">If other, please specify</h6>
-          <fieldset class="form-group mb-0">
-    <input type="text" class="form-control form-small" id="Ifotherpleasespecify3" placeholder="" formControlName="otherSeverities">
-    </fieldset>
-          </div>
+      
 
 
 

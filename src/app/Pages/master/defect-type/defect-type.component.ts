@@ -10,6 +10,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-defect-type',
@@ -25,15 +26,15 @@ export class DefectTypeComponent {
   otherToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   deletetooltip: any; pageNumber: number = 0;
-  rows: number = 20; page: number = 1;
+  rows: number = 20; page: number = 1;categories: any[];
   selection: any[]; PageTotal: any;
   selectedIndex: number;
   constructor(private fb: FormBuilder,
-    private exportExcelService: ExportExcelService,
+    private exportExcelService: ExportExcelService,private typemasterService: TypemasterService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private userManagementService: UserManagementService) { }
   ngOnInit(): void {
-    $('#jobType').addClass('active'); 
+    $('#category').addClass('active'); 
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -43,7 +44,8 @@ export class DefectTypeComponent {
     this.defectForm = this.fb.group({
       defectTypeId: [0],
       defectType: ['', [Validators.required]],
-      otherRequired: ['']
+      otherRequired: [''],
+      categoryId: ['', [Validators.required]],
     });
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -54,6 +56,7 @@ export class DefectTypeComponent {
     });
     this.loadRights();
     this.loadData(0);
+    this.loadCategories();
   }
   get fm() { return this.defectForm.controls };
   get sfm() { return this.searchForm.controls };
@@ -73,6 +76,20 @@ export class DefectTypeComponent {
       console.log(error);
     })
   }
+loadCategories(){
+  this.typemasterService.getCategories(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.categories = response.data.filter(x=>x.categoryType=='Defect');
+    } else {
+      this.categories = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
   loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -217,6 +234,7 @@ export class DefectTypeComponent {
   clear() {
     this.defectForm.reset();
     this.defectForm.controls.defectTypeId.setValue(0);
+    this.defectForm.controls.categoryId.setValue('');
     (document.getElementById('abc') as HTMLElement).focus();
   }
   generateExcel() {

@@ -61,7 +61,7 @@ export class AddDefectManagementComponent implements OnInit {
       rectifiedDate: [''],
       jobAssignedType: [''],
       defectCategoryId: ['', [Validators.required]],
-      defectTypeId: [''],
+      defectTypeId: ['', [Validators.required]],
       otherTypes: ['', [Validators.required]],
       userRoleId: [''],
       shoreAssistenceRequired: [''],
@@ -73,7 +73,7 @@ export class AddDefectManagementComponent implements OnInit {
       shipComponentId: [''],
       shipComponentName: [''],
       site: [''],
-      defectSeverityId: ['', [Validators.required]],
+      defectClassificationId: ['', [Validators.required]],
       otherSeverities: ['', [Validators.required]]
     });
     this.commentsForm = this.fb.group({
@@ -107,7 +107,7 @@ export class AddDefectManagementComponent implements OnInit {
       vesselId: [this.VesselId]
     })
     this.loadCategory();
-    this.loadDefectType();
+     //this.loadDefectType();
     this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
@@ -123,6 +123,7 @@ export class AddDefectManagementComponent implements OnInit {
     else {
       this.defectForm.controls.others.disable();
       this.defectForm.controls.otherTypes.disable();
+      this.defectForm.controls.otherSeverities.disable();
       this.editComponent();
     }
 
@@ -229,19 +230,7 @@ export class AddDefectManagementComponent implements OnInit {
         })
   }
 
-  loadDefectType() {
-    this.unitservice.getDefectTypes(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.defects = response.data;
-        } else {
-          this.defects = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  
   loadDefectSeverity() {
     this.unitservice.getDefectSeverities(0)
       .subscribe((response) => {
@@ -699,15 +688,48 @@ export class AddDefectManagementComponent implements OnInit {
 
   //#endregion
 
+
+  // loadDefectType() {
+  //   this.unitservice.getDefectTypes(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         this.defects = response.data;
+  //       } else {
+  //         this.defects = [];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
+
   CheckCategory() {
     var categoryId = this.defectForm.controls.defectCategoryId.value;
+if(categoryId>0)
+{
+    this.unitservice.getDefectTypes(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.defects = response.data.filter(x=>x.categoryId==categoryId);
+      } else {
+        this.defects = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      });
+    // this.defects.filter(x => x.categoryId == categoryId)
+// console.log(this.defects)
     if (this.categories.filter(x => x.categoryId == categoryId)[0].otherRequired == true)
       this.defectForm.controls.others.enable();
     else {
       this.defectForm.controls.others.setValue('');
       this.defectForm.controls.others.disable();
     }
-
+  }
+  else{
+    this.defects = [];
+  }
   }
 
   CheckDefectType() {
@@ -722,8 +744,8 @@ export class AddDefectManagementComponent implements OnInit {
 
   
   CheckDefectSeverity() {
-    var defectSeverityId = this.defectForm.controls.defectSeverityId.value;
-    if (this.severities.filter(x => x.defectSeverityId == defectSeverityId)[0].otherRequired == true)
+    var defectClassificationId = this.defectForm.controls.defectClassificationId.value;
+    if (this.severities.filter(x => x.defectClassificationId == defectClassificationId)[0].otherRequired == true)
       this.defectForm.controls.otherSeverities.enable();
     else {
       this.defectForm.controls.otherSeverities.setValue('');

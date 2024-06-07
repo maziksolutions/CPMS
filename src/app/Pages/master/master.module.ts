@@ -42,6 +42,7 @@ import { TreeTableModule } from 'primeng/treetable';
 import { LogsComponent } from './logs/logs.component';
 import { DefectTypeComponent } from './defect-type/defect-type.component';
 import { DefectSeverityComponent } from './defect-severity/defect-severity.component';
+import { CategoryMasterMenuComponent } from './category-master-menu/category-master-menu.component';
 
 @NgModule({
   declarations: [
@@ -72,6 +73,7 @@ import { DefectSeverityComponent } from './defect-severity/defect-severity.compo
     LogsComponent,
     DefectTypeComponent,
     DefectSeverityComponent,
+    CategoryMasterMenuComponent,
   ],
   imports: [
     CommonModule,

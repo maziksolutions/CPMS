@@ -59,7 +59,7 @@ const routes: Routes = [
       {path: 'FileExplorer',component: FileExplorerComponent,canActivate:[Guard]},
       {path: 'logs',component: LogsComponent,canActivate:[Guard]},
       {path: 'defectType',component: DefectTypeComponent,canActivate:[Guard]},
-      {path: 'defectSeverity',component: DefectSeverityComponent,canActivate:[Guard]},      
+      {path: 'defectClassification',component: DefectSeverityComponent,canActivate:[Guard]},      
 ]}
 ];
 

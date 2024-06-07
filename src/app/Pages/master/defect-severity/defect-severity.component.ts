@@ -23,7 +23,7 @@ declare let Swal, $: any;
   @ViewChild('searchInput') searchInput: ElementRef;
   defectForm: FormGroup; flag; pkey: number = 0;
 
-  otherToggle: boolean = false;
+  otherToggle: boolean = false;DrydockJobToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   deletetooltip: any; pageNumber: number = 0;
   rows: number = 20; page: number = 1;
@@ -42,9 +42,10 @@ declare let Swal, $: any;
     };
     this.selectedIndex = 0;
     this.defectForm = this.fb.group({
-      defectSeverityId: [0],
-      defectSeverity: ['', [Validators.required]],
-      otherRequired: ['']
+      defectClassificationId: [0],
+      defectClassification: ['', [Validators.required]],
+      otherRequired: [''],
+      isDrydockJob: [''],
     });
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -82,6 +83,7 @@ declare let Swal, $: any;
     this.unitmasterService.filterDefectSeverities(this.searchForm.value)
       .subscribe(response => {
         this.flag = status;
+        
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
@@ -125,7 +127,7 @@ declare let Swal, $: any;
         if (response.status) {
           $("html, body").animate({ scrollTop: 0 }, "fast");
           this.defectForm.patchValue(response.data);
-          this.pkey = response.data.defectSeverityId;
+          this.pkey = response.data.defectClassificationId;
 
         }
       },
@@ -217,7 +219,7 @@ declare let Swal, $: any;
   }
   clear() {
     this.defectForm.reset();
-    this.defectForm.controls.defectSeverityId.setValue(0);
+    this.defectForm.controls.defectClassificationId.setValue(0);
     (document.getElementById('abc') as HTMLElement).focus();
   }
   generateExcel() {
@@ -235,7 +237,7 @@ declare let Swal, $: any;
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
-      delete item.defectSeverityId,
+      delete item.defectClassificationId,
         delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
     })
     this.exportExcelService.exportAsExcelFile(data, 'Component Condition', 'Component Condition');
@@ -246,18 +248,18 @@ declare let Swal, $: any;
     if (numSelected.length > 0) {
       data = numSelected;
       data.forEach((item) => {
-        delete item.defectSeverityId,
+        delete item.defectClassificationId,
           delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
       })
     }
     else
-      data = [{ defectSeverity: '', otherRequired: '' }];
+      data = [{ defectClassification: '', otherRequired: '' }];
     this.exportExcelService.LoadSheet(data, 'DefectSeverityLoadSheet', 'Defect type Load Sheet', 2);
   }
 
   close() {
     this.defectForm.reset();
-    this.defectForm.controls.defectSeverityId.setValue(0);
+    this.defectForm.controls.defectClassificationId.setValue(0);
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
   }
