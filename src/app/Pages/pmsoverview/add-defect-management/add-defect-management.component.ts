@@ -157,9 +157,9 @@ export class AddDefectManagementComponent implements OnInit {
     $("#descriptionSimple").attr("disabled", false);
     $("#remarks").attr("disabled", false);
     $("#attachToggle").attr("disabled", false);
-    // this.CheckCategory();
-    //       this.CheckDefectType();
-    //       this.CheckDefectSeverity();
+    this.CheckCategory();
+    this.CheckDefectType();
+    this.CheckDefectSeverity();
     
   }
 
@@ -696,7 +696,7 @@ export class AddDefectManagementComponent implements OnInit {
   loadDefectType() {
     this.unitservice.getDefectTypes(0)
       .subscribe((response) => {
-        if (response.status) {
+        if (response.status) {  
           this.defects = response.data;
         } else {
           this.defects = [];
