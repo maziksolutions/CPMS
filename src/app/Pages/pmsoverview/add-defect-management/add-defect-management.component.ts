@@ -26,6 +26,7 @@ export class AddDefectManagementComponent implements OnInit {
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
   defects: any;IsCommentAttachments: boolean = false;
+  filterddefects: any;
   desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[];attachmentCommentdataSource: any[]; fileToUpload: File;commentFileToUpload: File; fileUrl;
   VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
   selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];commentFileList: File[] = []; vessels: any[];rows: number = 20;rowsRemarks: number = 20;
@@ -107,7 +108,7 @@ export class AddDefectManagementComponent implements OnInit {
       vesselId: [this.VesselId]
     })
     this.loadCategory();
-     //this.loadDefectType();
+     this.loadDefectType();
     this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
@@ -156,7 +157,9 @@ export class AddDefectManagementComponent implements OnInit {
     $("#descriptionSimple").attr("disabled", false);
     $("#remarks").attr("disabled", false);
     $("#attachToggle").attr("disabled", false);
-    
+    // this.CheckCategory();
+    //       this.CheckDefectType();
+    //       this.CheckDefectSeverity();
     
   }
 
@@ -182,10 +185,11 @@ export class AddDefectManagementComponent implements OnInit {
     //   this.JobEditForm.controls.alternateFrequency.disable();
     //   this.JobEditForm.controls.alternateFrequency.reset();
     // }
-
+   this.CheckDefectSeverity();
+     this.CheckDefectType();
     this.CheckCategory();
-    this.CheckDefectSeverity();
-    this.CheckDefectType();
+    
+    
   }
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
@@ -689,35 +693,24 @@ export class AddDefectManagementComponent implements OnInit {
   //#endregion
 
 
-  // loadDefectType() {
-  //   this.unitservice.getDefectTypes(0)
-  //     .subscribe((response) => {
-  //       if (response.status) {
-  //         this.defects = response.data;
-  //       } else {
-  //         this.defects = [];
-  //       }
-  //     },
-  //       (error) => {
-  //         console.log(error);
-  //       })
-  // }
+  loadDefectType() {
+    this.unitservice.getDefectTypes(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.defects = response.data;
+        } else {
+          this.defects = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
 
   CheckCategory() {
     var categoryId = this.defectForm.controls.defectCategoryId.value;
-if(categoryId>0)
-{
-    this.unitservice.getDefectTypes(0)
-    .subscribe((response) => {
-      if (response.status) {
-        this.defects = response.data.filter(x=>x.categoryId==categoryId);
-      } else {
-        this.defects = [];
-      }
-    },
-      (error) => {
-        console.log(error);
-      });
+
+        this.filterddefects = this.defects.filter(x=>x.categoryId==categoryId);
     // this.defects.filter(x => x.categoryId == categoryId)
 // console.log(this.defects)
     if (this.categories.filter(x => x.categoryId == categoryId)[0].otherRequired == true)
@@ -726,10 +719,6 @@ if(categoryId>0)
       this.defectForm.controls.others.setValue('');
       this.defectForm.controls.others.disable();
     }
-  }
-  else{
-    this.defects = [];
-  }
   }
 
   CheckDefectType() {
