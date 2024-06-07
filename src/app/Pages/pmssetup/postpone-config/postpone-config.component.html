@@ -59,49 +59,141 @@
                 <div class="row mb-2">  
                     <div class="col-sm">
                         <fieldset class="form-group mt-1">
-                            <select #classfication class="form-control form-small form-select" id=""
+                            <!-- <select #classfication class="form-control form-small form-select" id=""
                               formControlName="maintenanceTypeId">
                               <option value="" disabled>Maintenance Type</option>
                               <option *ngFor="let item of maintenanceTypes" value="{{item.jobTypeId}}">
                                 {{item.jobType | titlecase}}
                               </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                              <p-dropdown 
+                              [options]="maintenanceTypes"
+                              optionLabel="jobType"
+                              dataKey="jobTypeId" 
+                               optionValue="jobTypeId"
+                              formControlName="maintenanceTypeId"
+                              [filter]="true"
+                              filterBy="jobType"
+                              [showClear]="true"
+                              placeholder="Maintenance Type">
+                              <ng-template pTemplate="maintenanceTypes" let-selectedOption>
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ selectedOption.jobType }}</div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-country pTemplate="item">
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ country.jobType }}</div>
+                              </div>
+                          </ng-template>        
+                            </p-dropdown>
+                          </div>
                           </fieldset>
                     </div>
                     <div class="col-sm">
                         <fieldset class="form-group mb-0">
-                            <select #classfication class="form-control form-small form-select" id=""
+                            <!-- <select #classfication class="form-control form-small form-select" id=""
                               formControlName="componentTypeId">
                               <option value="" disabled>Component Type</option>
                               <option *ngFor="let item of componentTypes" value="{{item.componentTypeId}}">
                                 {{item.componentType | titlecase}}
                               </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                              <p-dropdown 
+                              [options]="componentTypes"
+                              optionLabel="componentType"
+                              dataKey="componentTypeId" 
+                               optionValue="componentTypeId"
+                              formControlName="componentTypeId"
+                              [filter]="true"
+                              filterBy="componentType"
+                              [showClear]="true"
+                              placeholder="Component Type">
+                              <ng-template pTemplate="componentTypes" let-selectedOption>
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ selectedOption.componentType }}</div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-country pTemplate="item">
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ country.componentType }}</div>
+                              </div>
+                          </ng-template>        
+                            </p-dropdown>
+                          </div>
                           </fieldset>
                     </div>
                 
                        
                         <div class="col-sm">
                             <fieldset class="form-group mb-0">
-                                <select #classfication class="form-control form-small form-select" id=""
+                                <!-- <select #classfication class="form-control form-small form-select" id=""
                                   formControlName="maintenancePriorityId">
                                   <option value="" disabled>Maintenance Priority</option>
                                   <option *ngFor="let item of maintenancePriorities" value="{{item.priorityId}}">
                                     {{item.priorityName | titlecase}}
                                   </option>
-                                </select>
+                                </select> -->
+                                <div class="dropdownwithset">
+                                  <p-dropdown 
+                                  [options]="maintenancePriorities"
+                                  optionLabel="priorityName"
+                                  dataKey="priorityId" 
+                                   optionValue="priorityId"
+                                  formControlName="maintenancePriorityId"
+                                  [filter]="true"
+                                  filterBy="priorityName"
+                                  [showClear]="true"
+                                  placeholder="Maintenance Priority">
+                                  <ng-template pTemplate="maintenancePriorities" let-selectedOption>
+                                    <div class="flex align-items-center gap-2">
+                                        <div>{{ selectedOption.priorityName }}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-country pTemplate="item">
+                                  <div class="flex align-items-center gap-2">
+                                      <div>{{ country.priorityName }}</div>
+                                  </div>
+                              </ng-template>        
+                                </p-dropdown>
+                              </div>
                               </fieldset>
                         </div>
 
                         <div class="col-sm">
                             <fieldset class="form-group mb-0">
-                                <select #classfication class="form-control form-small form-select" id=""
+                                <!-- <select #classfication class="form-control form-small form-select" id=""
                                   formControlName="componentPriorityId">
                                   <option value="" disabled>Component Priority</option>
                                   <option *ngFor="let item of componentPriorities" value="{{item.priorityId}}">
                                     {{item.priorityName | titlecase}}
                                   </option>
-                                </select>
+                                </select> -->
+                                <div class="dropdownwithset">
+                                  <p-dropdown 
+                                  [options]="componentPriorities"
+                                  optionLabel="priorityName"
+                                  dataKey="priorityId" 
+                                   optionValue="priorityId"
+                                  formControlName="componentPriorityId"
+                                  [filter]="true"
+                                  filterBy="priorityName"
+                                  [showClear]="true"
+                                  placeholder="Component Priority">
+                                  <ng-template pTemplate="componentPriorities" let-selectedOption>
+                                    <div class="flex align-items-center gap-2">
+                                        <div>{{ selectedOption.priorityName }}</div>
+                                    </div>
+                                </ng-template>
+                                <ng-template let-country pTemplate="item">
+                                  <div class="flex align-items-center gap-2">
+                                      <div>{{ country.priorityName }}</div>
+                                  </div>
+                              </ng-template>        
+                                </p-dropdown>
+                              </div>
                               </fieldset>
                         </div>
                       </div>

@@ -25,7 +25,7 @@ export class AddShipSparePartsComponent implements OnInit{
   dataSourceAss:any[];
   dataSource:any[];@ViewChild('attachments') fileInput: ElementRef;
   shipSparePartsForm: FormGroup; otherfrm: FormGroup;
-  componentName:any; page: number = 1;
+  componentName:any; page: number = 1;isMultiSelectDisable: boolean;
   componentSearchForm: FormGroup;
   PageTotal: number;componentPageTotal: number;
   spareAssemblies:any;userData:any[];
@@ -532,6 +532,7 @@ Deleteattachment() {
 
 cancelEditComponent()
   {
+    this.isMultiSelectDisable=true;
     $("#tab1 :input").attr("disabled", true);
     $("#tab3 :input").attr("disabled", true);
     $("#btnSubmit").attr("disabled", false);
@@ -547,6 +548,7 @@ cancelEditComponent()
   }
   editComponent()
   {
+    this.isMultiSelectDisable=true;
     $("#tab1 :input").attr("disabled", false);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);

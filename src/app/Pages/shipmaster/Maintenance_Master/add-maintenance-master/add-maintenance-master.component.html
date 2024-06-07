@@ -79,23 +79,71 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Category</label>
-                        <select class="form-control form-small form-select" id="" formControlName="categoryId" required>
+                        <!-- <select class="form-control form-small form-select" id="" formControlName="categoryId" required>
                           <option value="" disabled>Select Maintenance Category</option>
                           <option *ngFor="let item of jobcategorylist" value="{{item.categoryId}}">
                             {{item.categoryName | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="jobcategorylist"
+                          optionLabel="categoryName"
+                          dataKey="categoryId" 
+                           optionValue="categoryId"
+                          formControlName="categoryId"
+                          [filter]="true"
+                          [disabled]="isMultiSelectDisable"
+                          filterBy="categoryName"
+                          [showClear]="true"
+                          placeholder="Select Maintenance Category">
+                          <ng-template pTemplate="jobcategorylist" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.categoryName }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.categoryName }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
                       </fieldset>
                     </div>
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Type</label>
-                        <select class="form-control form-small form-select" id="" formControlName="jobTypeId" required>
+                        <!-- <select class="form-control form-small form-select" id="" formControlName="jobTypeId" required>
                           <option value="" disabled>Select Maintenance Type</option>
                           <option *ngFor="let item of jobTypes" value="{{item.jobTypeId}}">
                             {{item.jobType | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="jobTypes"
+                          optionLabel="jobType"
+                          dataKey="jobTypeId" 
+                           optionValue="jobTypeId"
+                          formControlName="jobTypeId"
+                          [filter]="true"
+                          [disabled]="isMultiSelectDisable"
+                          filterBy="jobType"
+                          [showClear]="true"
+                          placeholder="Select Maintenance Type">
+                          <ng-template pTemplate="jobTypes" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.jobType }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.jobType }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
                       </fieldset>
                     </div>
                     
@@ -104,12 +152,36 @@
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Group</label>
-                        <select class="form-control form-small form-select" id="" formControlName="jobGroupId" required>
+                        <!-- <select class="form-control form-small form-select" id="" formControlName="jobGroupId" required>
                           <option value="" disabled>Select Maintenance Group</option>
                           <option *ngFor="let item of jobGroups" value="{{item.jobGroupId}}">
                             {{item.jobGroup | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="jobGroups"
+                          optionLabel="jobGroup"
+                          dataKey="jobGroupId" 
+                           optionValue="jobGroupId"
+                          formControlName="jobGroupId"
+                          [filter]="true"
+                          [disabled]="isMultiSelectDisable"
+                          filterBy="jobGroup"
+                          [showClear]="true"
+                          placeholder="Select Maintenance Group">
+                          <ng-template pTemplate="jobGroups" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.jobGroup }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.jobGroup }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
                       </fieldset>
                     </div>
                     <!-- <div class="col-sm">
@@ -226,12 +298,36 @@
                       <div class="col-sm">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Responsibility</label>
-                          <select class="form-control form-small form-select" id="" formControlName="responsibilityId" required>
+                          <!-- <select class="form-control form-small form-select" id="" formControlName="responsibilityId" required>
                             <option value="" disabled>Select Responsibility</option>
                             <option *ngFor="let item of responsibilities" value="{{item.userPositionId}}">
                               {{item.positionName | titlecase}}
                             </option>
-                          </select>
+                          </select> -->
+                          <div class="dropdownwithset">
+                            <p-dropdown 
+                            [options]="responsibilities"
+                            optionLabel="positionName"
+                            dataKey="userPositionId" 
+                             optionValue="userPositionId"
+                            formControlName="responsibilityId"
+                            [filter]="true"
+                            [disabled]="isMultiSelectDisable"
+                            filterBy="positionName"
+                            [showClear]="true"
+                            placeholder="Select Responsibility">
+                            <ng-template pTemplate="responsibilities" let-selectedOption>
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ selectedOption.positionName }}</div>
+                              </div>
+                          </ng-template>
+                          <ng-template let-country pTemplate="item">
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ country.positionName }}</div>
+                            </div>
+                        </ng-template>        
+                          </p-dropdown>
+                        </div>
                         </fieldset>
                       </div>
     
@@ -952,12 +1048,36 @@
                   <div class="row mb-3">
                     <div class="col">
                       <fieldset class="form-group mb-0">
-                        <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId">
+                        <!-- <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId">
                           <option value="" disabled>Select Attachment Type</option>
                           <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
                             {{item.attachmentTypeName | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="attachmenttypelist"
+                          optionLabel="attachmentTypeName"
+                          dataKey="attachmentTypeId" 
+                           optionValue="attachmentTypeId"
+                          formControlName="attachmentTypeId"
+                          [filter]="true"
+                          [disabled]="isMultiSelectDisable"
+                          filterBy="attachmentTypeName"
+                          [showClear]="true"
+                          placeholder="Select  Attachment Type">
+                          <ng-template pTemplate="attachmenttypelist" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.attachmentTypeName }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.attachmentTypeName }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
                       </fieldset>
                     </div>
                     <div class="col">
@@ -1172,13 +1292,38 @@
             <div class="row mb-3">
               <div class="col-md-4">
                 <fieldset class="form-group mb-0">
-                  <select #spareAssem class="form-control form-small form-select" id=""
+                  <!-- <select #spareAssem class="form-control form-small form-select" id=""
                      (change)="filterSpares(spareAssem.value)" formControlName="classificationSocietyId">
                     <option value="" selected disabled>Select Classification</option>
                     <option *ngFor="let item of classificationlist" value="{{item.classificationId}}">
                       {{item.classificationName | titlecase}}
                     </option>
-                  </select>
+                  </select> -->
+                  <div class="dropdownwithset">
+                    <p-dropdown  #spareAssem
+                    [options]="classificationlist"
+                    optionLabel="classificationName"
+                    dataKey="classificationId" 
+                     optionValue="classificationId"
+                     (onChange)="filterSpares(spareAssem.value)"
+                    formControlName="classificationSocietyId"
+                    [filter]="true"
+                    [disabled]="isMultiSelectDisable"
+                    filterBy="classificationName"
+                    [showClear]="true"
+                    placeholder="Select Classification">
+                    <ng-template pTemplate="classificationlist" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.classificationName }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.classificationName }}</div>
+                    </div>
+                </ng-template>        
+                  </p-dropdown>
+                </div>
                 </fieldset>
               </div>
             </div>
@@ -1296,6 +1441,33 @@
                       {{item.spareAssembly | titlecase}}
                     </option>
                   </select>
+                  <!-- <div class="dropdownwithset">
+                    <p-dropdown  #spareAssem2
+                    [options]="spareAssemblies"
+                    optionLabel="spareAssembly"
+                    dataKey="shipSpareAssemblyId" 
+                     optionValue="shipSpareAssemblyId"
+                     (onChange)="filterSpareData(spareAssem2.value)"
+                    formControlName="spareAssemblyId"
+                    [filter]="true"
+                    [disabled]="isMultiSelectDisable"
+                    filterBy="spareAssembly"
+                    [showClear]="true"
+                    placeholder="Select Assembly">
+                    <ng-template pTemplate="spareAssemblies" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.spareAssembly }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.spareAssembly }}</div>
+                    </div>
+                </ng-template>        
+                  </p-dropdown>
+                </div> -->
+
+
                 </fieldset>
               </div>
               <div class="col">

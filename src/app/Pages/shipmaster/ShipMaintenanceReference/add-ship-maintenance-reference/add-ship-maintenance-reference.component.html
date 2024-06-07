@@ -97,12 +97,35 @@
                         <div class="row mb-3">
                             <div class="col">
                                 <fieldset class="form-group mb-0">
-                                  <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId" required>
+                                  <!-- <select class="form-control form-small form-select" id="" formControlName="attachmentTypeId" required>
                                     <option value="" disabled>Select Attachment Type</option>
                                     <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
                                       {{item.attachmentTypeName | titlecase}}
                                     </option>
-                                  </select>
+                                  </select> -->
+                                  <div class="dropdownwithset">
+                                    <p-dropdown 
+                                    [options]="attachmenttypelist"
+                                    optionLabel="attachmentTypeName"
+                                    dataKey="attachmentTypeId" 
+                                     optionValue="attachmentTypeId"
+                                    formControlName="attachmentTypeId"
+                                    [filter]="true"
+                                    filterBy="attachmentTypeName"
+                                    [showClear]="true"
+                                    placeholder="Select Attachment Type">
+                                    <ng-template pTemplate="attachmenttypelist" let-selectedOption>
+                                      <div class="flex align-items-center gap-2">
+                                          <div>{{ selectedOption.attachmentTypeName }}</div>
+                                      </div>
+                                  </ng-template>
+                                  <ng-template let-country pTemplate="item">
+                                    <div class="flex align-items-center gap-2">
+                                        <div>{{ country.attachmentTypeName }}</div>
+                                    </div>
+                                </ng-template>        
+                                  </p-dropdown>
+                                </div>
                                 </fieldset>
                               </div>
                               <div class="col">

@@ -27,7 +27,7 @@ export class AddShipPmsComponent implements OnInit{
   selectionAss:any[];
   dataSourceChild:any[];  pageNumber: number = 0;
   componentSearchForm: FormGroup;
-  rows: number = 20;
+  rows: number = 20;isMultiSelectDisable: boolean;
   dataSpareSource:any[]; selected: any[];
   selectionSpare:any[];  spares: any;  isLoading: boolean;
   flag; pkey: number = 0; Maintenanceflag;
@@ -280,9 +280,10 @@ export class AddShipPmsComponent implements OnInit{
       this.loadCategory();
       if (parseInt(this.ShipCompId) > 0) {
         
-        this.cancelEditComponent();
+        
         this.loadResponsibility();
         this.UpdateComponentData(this.ShipCompId);
+        this.cancelEditComponent();
               
       } else
         this.editComponent();     
@@ -748,6 +749,7 @@ this.slfm.isSimilar.setValue(false);
         })
   }
   cancelEditComponent() {
+    this.isMultiSelectDisable=true;
     $("#tab1 :input").attr("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
@@ -761,8 +763,9 @@ this.slfm.isSimilar.setValue(false);
       .subscribe((response) => {
         if (response.status) {
           this.shipComponentForm.patchValue(response.data);
-          this.componentName = this.shipComponentForm.controls.shipComponentName.value;
           this.cancelEditComponent();
+          this.componentName = this.shipComponentForm.controls.shipComponentName.value;
+          
         }
       },
         (error) => {
@@ -770,6 +773,7 @@ this.slfm.isSimilar.setValue(false);
         });
   }
   editComponent() {
+    this.isMultiSelectDisable=false;
     $("#tab1 :input").attr("disabled", false);
     $("#btnSubmit").attr("dirty", false);
     $("#btnEdit").attr("disabled", false);

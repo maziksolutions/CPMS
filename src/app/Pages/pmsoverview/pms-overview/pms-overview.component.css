@@ -241,3 +241,10 @@ font-weight: 600;
    padding: 0.5rem !important;
   } 
 
+  ::ng-deep .p-icon {
+    width: 0.8rem  !important;
+    height: 0.8rem  !important;
+}
+::ng-deep .p-dropdown-clear-icon {
+  margin-top: -.45rem !important;
+}

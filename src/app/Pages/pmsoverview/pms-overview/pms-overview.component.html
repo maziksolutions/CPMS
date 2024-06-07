@@ -1167,6 +1167,29 @@
               {{item.makerName | titlecase}}
             </option>
           </select>
+          <!-- <div class="dropdownwithset">
+            <p-dropdown 
+            [options]="makers"
+            optionLabel="makerName"
+            dataKey="makerId" 
+             optionValue="makerId"
+            formControlName="makerId"
+            [filter]="true"
+            filterBy="makerName"
+            [showClear]="true"
+            placeholder="Select Maker">
+            <ng-template pTemplate="makers" let-selectedOption>
+              <div class="flex align-items-center gap-2">
+                  <div>{{ selectedOption.makerName }}</div>
+              </div>
+          </ng-template>
+          <ng-template let-country pTemplate="item">
+            <div class="flex align-items-center gap-2">
+                <div>{{ country.makerName }}</div>
+            </div>
+        </ng-template>        
+          </p-dropdown>
+        </div> -->
         </fieldset>
       </div>
       <div class="col-sm">  
