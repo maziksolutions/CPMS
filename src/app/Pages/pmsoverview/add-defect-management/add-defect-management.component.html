@@ -341,10 +341,10 @@
                     <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
 
                     </div> -->
-<input type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
+<input *ngIf="this.DefectStatus!='Closed'" type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
 
                     <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
-                    <span class="me-2">|</span><button class="btn btn-sm btn-send text-primary" type="submit">Send</button>
+                    <span *ngIf="this.DefectStatus!='Closed'" class="me-2">|</span><button *ngIf="this.DefectStatus!='Closed'" class="btn btn-sm btn-send text-primary" type="submit">Send</button>
                   <!-- </form> -->
                 </form>
                 </div>
