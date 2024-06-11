@@ -1822,6 +1822,8 @@
                             <tr>
                               <td>
                                 <p-tableCheckbox [value]="data" ></p-tableCheckbox>
+                                &nbsp;
+                                <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                             </td>
                             <td >
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     
@@ -1831,9 +1833,9 @@
                                 {{data.defectNumber}}
                               </a>
                             </td>
-                            <td [ngClass]="{'overdue':data.defectStatus=='Overdue'}">
-                              <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.defectStatus}}</span>     
-                          </td>
+                          <td  pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom">
+                            <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.defectStatus}}</span> 
+                        </td>
                             <td >
                               <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.categoryName}}</span> 
                             </td>
