@@ -433,9 +433,15 @@ return;
 
 onSubmitCloseDefect(){
   // const formData = new FormData();
+
   this.clfm.defectId.setValue(this.DefectId);
   this.clfm.defectRemarkId.setValue(this.DefectRemarkId);
   this.clfm.rectifiedDate.setValue($('#rectifiedDate').val());
+if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
+  this.swal.error('Please select Rectified date greater than Identified date');
+  return;
+}
+
   if (this.targetLoc == 'Office') {
     this.clfm.site.setValue('Office');
   }
@@ -476,6 +482,7 @@ onSubmitCloseDefect(){
       this.commentsForm.controls.remarksDate.setValue(this.RemarksDate);
     }
     formData.append('data', JSON.stringify(this.commentsForm.value));
+    return
     this.shipmasterService.AddDefectComments(formData)
       .subscribe(data => {
         if (data.message == "data added") {

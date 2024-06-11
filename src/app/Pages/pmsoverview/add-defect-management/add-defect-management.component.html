@@ -129,7 +129,7 @@
     <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">Identified Date</h6>
       <fieldset class="form-group mb-0">
-  <input type="date" class="form-control form-small" (change)="fillTargetDate()"  placeholder="" formControlName="identifiedDate">
+  <input type="date" class="form-control form-small" (change)="fillTargetDate()"  placeholder="" formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
   </fieldset>
       </div>
   <div class="col-lg mb-2">
