@@ -1537,7 +1537,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.userManagementService.getUserPostions(0)
       .subscribe((response) => {
         if (response.status) {
-          this.responsibilities = response.data;
+          this.responsibilities = response.data.filter(x=>x.siteRole=='Vessel');
         } else {
           this.responsibilities = [];
         }
