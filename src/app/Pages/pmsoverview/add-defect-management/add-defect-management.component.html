@@ -29,7 +29,7 @@
         <div class="col-auto ms-auto">
           <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
 
-          <button *ngIf="this.DefectStatus!='Closed'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
+          <button *ngIf="this.DefectStatus!='Closed' && DefectId>0" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
             <button  type="button" *ngIf="DefectId>0 && this.DefectStatus!='Closed'" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
                 (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
                 aria-label=""><i class="fas fa-edit"></i></button>
