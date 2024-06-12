@@ -281,7 +281,10 @@
     <div class="card-body collapse" id="comments">
       <div class="row g-3">
         <div class="col-lg-6">
-              <h6 class="text-900 mb-1">Ship/Office Comments</h6>
+              <h6 class="text-900 mb-1">Ship/Office Comments
+                <a class="float-end" style="cursor: pointer; margin-right: 17px;"(click)="AcknowledgeAll()" >Acknowledge All</a>
+              </h6>
+              
            <hr>
            <div class="col-lg-12 mb-3">
             <div class="card card-chat overflow-hidden vh-50">
@@ -305,10 +308,17 @@
                                   <li *ngIf="item.userId==userId" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" href="javascript:void(0)" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
                                 </ul>
                               </div>
-                              <div class="text-400 fs--2 mb-3 text-600">
+                              <div  [ngClass]="{'bold': item.isRead==false}" class="text-400 fs--2 mb-3 text-600">
                                 <span class="fw-semi-bold me-2">{{item.userName}}</span>
                                 <span>{{item.remarksDate | date:'dd-MMM-yyyy h:mm a'}}</span>
                               </div>
+
+
+
+                              <!-- <div *ngIf="item.isRead==true" class="text-400 fs--2 mb-3 text-600">
+                                <span class="fw-semi-bold me-2">{{item.userName}}</span>
+                                <span>{{item.remarksDate | date:'dd-MMM-yyyy h:mm a'}}</span>
+                              </div> -->
                             </span>
                             </div>
                           </div>

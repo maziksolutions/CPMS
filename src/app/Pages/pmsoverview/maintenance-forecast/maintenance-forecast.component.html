@@ -1819,7 +1819,7 @@
                             </tr>
                           </ng-template>
                           <ng-template pTemplate="body" let-data>
-                            <tr>
+                            <tr   [ngClass]="{'bold': data.isRead==false}">
                               <td>
                                 <p-tableCheckbox [value]="data" ></p-tableCheckbox>
                                 &nbsp;
@@ -1834,33 +1834,34 @@
                               </a>
                             </td>
                           <td  pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom">
-                            <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.defectStatus}}</span> 
+                            <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectStatus}}</span> 
                         </td>
                             <td >
-                              <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.categoryName}}</span> 
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.categoryName}}</span> 
                             </td>
                               <td  pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-                                <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.shipComponentName}}</span> 
+                                <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.shipComponentName}}</span> 
                             </td>
                             <td > 
-                              <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.defectDescription}}</span> 
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectDescription}}</span> 
                             </td>
                             <td>
-                              <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.identifiedDate | date:'dd-MMM-yyyy'}}</span>
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.identifiedDate | date:'dd-MMM-yyyy'}}</span>
                             </td>
                             <td>
-                              <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.targetDate | date:'dd-MMM-yyyy'}}</span>
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.targetDate | date:'dd-MMM-yyyy'}}</span>
                             </td>
                             <td>
-                              <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.rectifiedDate | date:'dd-MMM-yyyy'}}</span>
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.rectifiedDate | date:'dd-MMM-yyyy'}}</span>
                             </td>
                             <td >
-                               <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.roleName}}</span>
+                               <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.roleName}}</span>
                             </td>
                             <td >
                               <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.shoreAssistenceRequired}}</span>
                            </td>
                             </tr>
+
                           </ng-template>
                           <ng-template pTemplate="emptymessage">
                             <tr>

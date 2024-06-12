@@ -194,3 +194,6 @@ font-weight: 600;
 /* .bg-card{
   cursor: pointer;
 } */
+ .bold{
+  font-weight: 700;
+ }

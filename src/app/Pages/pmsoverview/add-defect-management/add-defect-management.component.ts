@@ -460,7 +460,20 @@ if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
       }
     });
 }
-
+AcknowledgeAll(){
+  this.shipmasterService.AcknowledgeAll(this.DefectId)
+    .subscribe(data => {
+      if (data.message == "data added") {
+        this.swal.success('Acknowledge All successfully.');
+        this.loadComments();
+      }
+else if(data.message =="not found"){
+  this.swal.info('Acknowledge All not found.');
+  this.loadComments();
+}
+    });
+  
+}
   //#region  Comments
   onSubmitComments() {
     if (this.cfm.remarks.value == '') {
@@ -482,7 +495,6 @@ if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
       this.commentsForm.controls.remarksDate.setValue(this.RemarksDate);
     }
     formData.append('data', JSON.stringify(this.commentsForm.value));
-    return
     this.shipmasterService.AddDefectComments(formData)
       .subscribe(data => {
         if (data.message == "data added") {
@@ -879,7 +891,6 @@ if(this.DefectStatus=='Closed'){
 //#region Comments Attachment
 
 openAttachmentPopup(defectRemarkId, vesselId,userId) {
-
   if(this.DefectStatus=='Closed'){
     $("#openAttachmentModal").modal('hide');
   }else{

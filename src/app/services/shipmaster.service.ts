@@ -568,6 +568,13 @@ GetDefectComments(vesselId,defectId):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectComments/'+vesselId+'/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
 }
+// AcknowledgeAll(defectId): Observable<any> {
+//   return this.httpClient.post<any[]>(`${this.linkurl}AcknowledgeAll/`, httpOptions);
+// }
+AcknowledgeAll(defectId):Observable<any>{  
+  return  this.httpClient.post<any>(this.linkurl + 'AcknowledgeAll/'+defectId,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 GetMyDefectComments(vesselId,defectId):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'GetMyDefectComments/'+vesselId+'/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
