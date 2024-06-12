@@ -127,7 +127,7 @@ export class JobCompletionComponent implements OnInit{
     this.loadCompCondition();
     this.loadResponsibility();
     this.loadReasonMaster();
-    this.getdatabymaintenance(this.ShipComponentJobLinkId);
+    this.getdatabymaintenance(this.WorkOrderId);
     this.LoadWorkOrderSpares(0);   
     this.loadattachment(0);
     this.fillattachmenttype();
