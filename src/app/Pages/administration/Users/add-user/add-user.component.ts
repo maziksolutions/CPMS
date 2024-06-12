@@ -22,7 +22,7 @@ export class AddUserComponent implements OnInit{
   userForm: FormGroup;  flag;searchForm: FormGroup;
   userMapForm: FormGroup;
   userVesselForm: FormGroup;submitted = false;
-  submittedForUserMAp = false;selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE',];PageTotal:any=0;
+  submittedForUserMAp = false;  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];PageTotal:any=0;
   dataSource:any[]; operatingVessels: any[] = [];
   selection:any[]; companies: any;page: number = 1;
   moduleAccessByComp: any[] = [];
@@ -276,10 +276,7 @@ console.log(error);
 
   onSubmit(form: any) {
     this.submitted = true;
-    if (this.userForm.valid == false) {
-      this.swal.error('Please enter data in required fields.')
-      return;
-    }
+  
 
     if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
       this.swal.error('Date of birth can not be less then 18');
@@ -304,6 +301,12 @@ if(from>=to || from == to)
     if (this.PhotoFile != null) {
       formData.append('photofile', this.PhotoFile, this.PhotoFile.name);
     }
+
+    if (this.userForm.valid == false) {
+      this.swal.error('Please enter data in required fields.')
+      return;
+    }
+
     if (this.fm.accessRights.value == 'Role Based' && this.oldAccessRight=='User Based') {
       Swal.fire({
         title: 'Do you want to change access rights? It will remove all user specific rights of this user & role based access rights will be applicable. Please confirm if you want to proceed!',
@@ -437,7 +440,7 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     this.userForm.controls.lineManagerId.setValue(0);
     this.userForm.controls.backUpPersonId.setValue(0);
     this.selectedAccessModules = [];
-    this.router.navigateByUrl('/administration/users/'+this.UserId);
+    this.router.navigateByUrl('/administration/users/'+0);
   }
 
 
@@ -695,7 +698,6 @@ loadPrincipalListTree() {
   this.userManagementService.getPrincipalTree()
     .subscribe((data: PrincipalListTree[]) => {
       this.dataSourceTree=this.transformData(data);
-      console.log(this.dataSourceTree)
     });
 }
 

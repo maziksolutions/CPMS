@@ -99,11 +99,11 @@
                   MRs. <br>Aligning interests between owners and managers.</p>
               </div>
             </div>
-            <div class="row mt-6" [ngClass]="{'hide': !PMS_View}">
+            <div class="row mt-6">
               <div class="col-md">
               </div>
   
-              <div class="col">
+              <div class="col-md mt-6 mt-lg-0"  [ngClass]="{'hide': !PMS_View}">
                 <div class="card card-span h-100">
                   <a href="/pmsOverview/pmsOverview">
                     <div class="card-span-img"><img src="assets/img/logo.png" alt="" width="50" /></div>
@@ -119,29 +119,32 @@
                   <a target="_blank" href="https://www.maziksolutions.com/mazik/pms-new/QHSE-checklist.html">
                     <div class="card-span-img"><span class="fas fa-shield-alt fs-3 text-primary"></span></div>
                     <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">QHSE Link</h5>
+                      <h5 class="mb-2 font-small-4">QHSE Link</h5>
                     </div>
                   </a>
                 </div>
               </div>
   
               <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Purchase_View}">
-                <div class="card card-span h-100">                 
-                    <a href="{{purchaseUrl}}login?pms={{userId}}" target="_blank">
+                <div class="card card-span h-100">
+                  <!-- <a href="http://PMS-PC:8083/login?pms={{userId}}" target="_blank"> -->
+                    <a href="https://pclink.maziksolutions.com/login?pms={{userId}}" target="_blank">
+                  <!-- <a href="http://stgpc.maziksolutions.com/login?pms={{userId}}" target="_blank"> -->
+                    <!-- <a href="http://pclink.maziksolutions.com/login?pms={{userId}}" target="_blank"> -->
                     <div class="card-span-img"><span class="fas fa-money-check-alt fs-3 text-primary"></span></div>
                     <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">Purchase Link</h5>
+                      <h5 class="mb-2 font-small-4">Purchase Link</h5>
   
                     </div>
                   </a>
                 </div>
               </div>
-              <div class="col-md mt-6 mt-lg-0" *ngIf="targetLoc=='Office'">
+              <div class="col-md mt-6 mt-lg-0"  [ngClass]="{'hide': !Account_View}">
                 <div class="card card-span h-100">
-                  <a href="{{accountUrl}}login?pms={{userId}}" target="_blank">
+                  <a target="_blank" href="https://www.maziksolutions.com/mazik/pms-new/accounts-link-currency.html">
                     <div class="card-span-img"><span class="fas fa-calculator fs-3 text-primary"></span></div>
                     <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">Accounts Link</h5>
+                      <h5 class="mb-2 font-small-4">Accounts Link</h5>
   
                     </div>
                   </a>
@@ -150,27 +153,26 @@
               <div class="col-md">
               </div>
             </div>
-  
-            <div class="row mt-6" *ngIf="targetLoc=='Office'">
+            <div class="row mt-6">
               <div class="col-md">
               </div>
-              <div class="col-md-2 mt-6 mt-lg-0">
+              <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Tech_View}">
                 <div class="card card-span h-100">
                   <a target="_blank" href="https://www.maziksolutions.com/mazik/pms-new/budget-account-master.html">
                     <div class="card-span-img"><span class="fas fa-cogs fs-3 text-primary"></span></div>
                     <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">Technical</h5>
+                      <h5 class="mb-2 font-small-4">Technical</h5>
   
                     </div>
                   </a>
                 </div>
               </div>
-              <div class="col-md-2 mt-6 mt-lg-0" [ngClass]="{'hide': !Crewlink_View}">
+              <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Crewlink_View}">
                 <div class="card card-span h-100">
                   <a href="https://www.crewlinkasm.com/" target="_blank">
                     <div class="card-span-img"><img src="assets/img/crewlink.png" alt="" width="50" /></div>
                     <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">Crewlink</h5>
+                      <h5 class="mb-2 font-small-4">Crewlink</h5>
   
                     </div>
                   </a>
@@ -191,40 +193,40 @@
                     </div>
                   </div>	 -->
   
-              <div class="col-md-2 mt-6 mt-lg-0" *ngIf="targetLoc=='Office'">
-                <div class="card card-span h-100">
-                  <a href="https://quiz.rightclickacademy.com/" target="_blank">
-                    <div class="card-span-img"><img src="assets/img/step-logo.png" alt="" width="50" /></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">STEP</h5>
-  
+                  <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !STEP_View}">
+                    <div class="card card-span h-100">
+                      <a href="https://quiz.rightclickacademy.com/" target="_blank">
+                        <div class="card-span-img"><img src="assets/img/step-logo.png" alt="" width="50" /></div>
+                        <div class="card-body pt-5 pb-3">
+                          <h5 class="mb-2 font-small-4">STEP</h5>
+      
+                        </div>
+                      </a>
                     </div>
-                  </a>
-                </div>
-              </div>
+                  </div>
   
-              <div class="col-md-2 mt-6 mt-lg-0" *ngIf="targetLoc=='Office'">
-                <div class="card card-span h-100">
-                  <a href="http://asmresthours.maziksolutions.com/" target="_blank">
-                    <div class="card-span-img"><img src="assets/img/logo.png" alt="" width="50" /></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">Resthours</h5>
-  
+                  <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !REST_View}">
+                    <div class="card card-span h-100">
+                      <a href="http://asmresthours.maziksolutions.com/" target="_blank">
+                        <div class="card-span-img"><img src="assets/img/restlogo.png" alt="" width="35" /></div>
+                        <div class="card-body pt-5 pb-3">
+                          <h5 class="mb-2 font-small-4">Resthours</h5>
+      
+                        </div>
+                      </a>
                     </div>
-                  </a>
-                </div>
-              </div>
-              <div class="col-md-2 mt-6 mt-lg-0" [ngClass]="{'hide': !Administration_View}" *ngIf="targetLoc=='Office'">
-                <div class="card card-span h-100">
-                  <a href="administration">
-                    <div class="card-span-img"><span class="fas fa-user-cog fs-3 text-primary"></span></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-0 font-small-4">Administration</h5>
-  
+                  </div>
+                  <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Administration_View}" *ngIf="targetLoc=='Office'">
+                    <div class="card card-span h-100">
+                      <a href="administration">
+                        <div class="card-span-img"><span class="fas fa-user-cog fs-3 text-primary"></span></div>
+                        <div class="card-body pt-5 pb-3">
+                          <h5 class="mb-2 font-small-4">Administration</h5>
+      
+                        </div>
+                      </a>
                     </div>
-                  </a>
-                </div>
-              </div>
+                  </div>
   
               <div class="col-md">
               </div>
@@ -275,7 +277,6 @@
                         <p style="color: #233855; font-weight: 600;">{{companyName}}</p>
                       </div>
                     </div>
-
                   </div>
                 </div>
                 <div class="col-md-8 mb-md-0 mb-5">

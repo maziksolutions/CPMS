@@ -16,10 +16,12 @@ declare let Swal, PerfectScrollbar: any, $: any;
 export class WelcomeComponent implements OnInit{
   userId: any;
   moduleAccess: any;
-  changePassForm: FormGroup;
+  changePassForm: FormGroup;Account_View: boolean = false;
   userFleetdataSource:any[];
   alertForm: FormGroup;
-  PMS_View: boolean = false;
+  PMS_View: boolean = false; STEP_View: boolean = false;
+  REST_View: boolean = false;
+  Tech_View: boolean = false;
   QHSE_View: boolean = false;
   Administration_View: boolean = false;
   Purchase_View: boolean = false;
@@ -113,7 +115,18 @@ export class WelcomeComponent implements OnInit{
       if (this.modules.includes('Crewlink')) {
         this.Crewlink_View = true;
       }
-  
+      if (this.modules.includes('Account')) {
+        this.Account_View = true;
+      }
+      if (this.modules.includes('STEP')) {
+        this.STEP_View = true;
+      }
+      if (this.modules.includes('Technical')) {
+        this.Tech_View = true;
+      }
+      if (this.modules.includes('RestHours')) {
+        this.REST_View = true;
+      }
     }
     loadVessels() {
       this.vesselManagementService.getVessels(0)
@@ -351,7 +364,6 @@ export class WelcomeComponent implements OnInit{
       .subscribe(response => {
         // var objProcR = [];
         this.userFleetdataSource = response.data;
-        console.log(response.data)
         // this.userFleetdataSource.sort = this.sort;
         // this.userFleetdataSource.paginator = this.paginator;
 

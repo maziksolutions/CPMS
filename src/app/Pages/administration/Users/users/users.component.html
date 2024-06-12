@@ -68,7 +68,7 @@
 
             <th pSortableColumn="photo" pResizableColumn >
               <div class="p-d-flex p-jc-between p-ai-center">
-                User <br>Image
+                User Image
                 <p-columnFilter type="text" field="photo" display="menu"></p-columnFilter>
                 <p-sortIcon field="photo"></p-sortIcon>
               </div>      
@@ -117,7 +117,7 @@
               </th>
               <th pSortableColumn="resetPassword" pResizableColumn>
                 <div class="p-d-flex p-jc-between p-ai-center">
-                    Reset<br> Password
+                    Reset Password
                 </div>      
               </th>
           </tr>
@@ -153,7 +153,7 @@
           <td>
             <span  [ngClass]="{'red':data.isDeleted==true}">{{data.lineManager}}</span>
           </td>
-          <td>
+          <td style="text-align: center;">
             <a style="margin: auto;" class="mr-2 ml-5" href="javascript:void(0)" data-toggle="tooltip" pTooltip="Reset Password" tooltipPosition="bottom" (click)="resetpassword(data.userId)">
                 <i class="fas fa-solid fa-key text-warning"></i>
               </a>
