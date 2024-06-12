@@ -17,14 +17,24 @@
     <div class="card-header bg-light">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center">
-          <h5 class="proper-case" style="font-size: medium;">Defect Details</h5>
+          <h5 class="proper-case" style="font-size: medium;">Defect Details
+            &nbsp;
+            <span class="m-r-5 m-l-5 fs--1">|</span>
+<span class="fs--1 text-warning">{{this.DefectStatus}}</span>
+<span *ngIf="this.DefectStatus=='Closed'" class="m-r-5 m-l-5 fs--1">|</span>
+<span *ngIf="this.DefectStatus=='Closed'" class="fs--1 text-warning">Rectified Date : {{this.RectifiedDate |date:'dd-MMM-yyyy'}}</span>
+          </h5>
+          
         </div>
-        <div class="col-auto ms-auto"> 
-            <button  type="button" *ngIf="DefectId>0" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+        <div class="col-auto ms-auto">
+          <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
+
+          <button *ngIf="this.DefectStatus!='Closed'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
+            <button  type="button" *ngIf="DefectId>0 && this.DefectStatus!='Closed'" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
                 (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
                 aria-label=""><i class="fas fa-edit"></i></button>
 
-              <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+              <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" *ngIf="this.DefectStatus!='Closed'"
                 id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""
                 [disabled]="defectForm.invalid || !defectForm.dirty" ><i class="fas fa-save"></i></button>
 
@@ -119,7 +129,7 @@
     <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">Identified Date</h6>
       <fieldset class="form-group mb-0">
-  <input type="date" class="form-control form-small" placeholder="" formControlName="identifiedDate">
+  <input type="date" class="form-control form-small" (change)="fillTargetDate()"  placeholder="" formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
   </fieldset>
       </div>
   <div class="col-lg mb-2">
@@ -128,12 +138,12 @@
         <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate">
       </fieldset>
                </div>	
-    <div class="col-lg mb-2">
+    <!-- <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">Rectified Date</h6>
       <fieldset class="form-group mb-0">
 <input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
 </fieldset>
-      </div>			
+      </div>			 -->
       <div class="col-lg mb-2">
        <h6 class="text-900 mb-1">Ship Component</h6>
        <fieldset class="form-group mb-0">
@@ -152,7 +162,15 @@
 
 </fieldset>
        </div>    
+       <div class="col-lg mb-2">
+        <h6 class="text-900 mb-1">Job Assigned On</h6>    
 
+        <select class="form-control form-small form-select" (change)="checkValue()" formControlName="jobAssignedType" required>
+          <option value="" disabled>Select</option>
+          <option value="Vessel">Vessel</option>
+          <option value="Office">Office</option>
+        </select>
+      </div>
     
     <!-- <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">&nbsp;</h6>    
@@ -166,15 +184,7 @@
 
             </div>
             <div class="row g-3  mb-3">  
-              <div class="col-lg mb-2">
-                <h6 class="text-900 mb-1">Job Assigned On</h6>    
-
-                <select class="form-control form-small form-select" (change)="checkValue()" formControlName="jobAssignedType" required>
-                  <option value="" disabled>Select</option>
-                  <option value="Vessel">Vessel</option>
-                  <option value="Office">Office</option>
-                </select>
-              </div>
+              
 
 
               <div class="col-lg mb-2">
@@ -285,7 +295,7 @@
                             <div class="w-xxl-75">
                               <span *ngFor="let item of dataSourceComments" >
                               <div class="hover-actions-trigger d-flex align-items-center" >
-                                <div class="chat-message bg-200 py-1 px-2 rounded-2" [ngClass]="{'bg-primary text-white':item.userId==userId}" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)">
+                                <div class="chat-message bg-200 py-1 px-2 rounded-2" [ngClass]="{'bg-primary text-white':item.userId==userId}">
                                   {{item.remarks}}
                                 </div>
                    <ul class="position-relative list-inline mb-0 text-400 ms-2">
@@ -331,10 +341,10 @@
                     <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
 
                     </div> -->
-<input type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
+<input *ngIf="this.DefectStatus!='Closed'" type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
 
                     <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
-                    <span class="me-2">|</span><button class="btn btn-sm btn-send text-primary" type="submit">Send</button>
+                    <span *ngIf="this.DefectStatus!='Closed'" class="me-2">|</span><button *ngIf="this.DefectStatus!='Closed'" class="btn btn-sm btn-send text-primary" type="submit">Send</button>
                   <!-- </form> -->
                 </form>
                 </div>
@@ -369,15 +379,15 @@
                       <option value="2">All Data</option>
                     </select>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                    <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
+                    <a *ngIf="this.DefectStatus!='Closed'" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" 
                         aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>
-                        <a *ngIf="docStatusAttach.value=='0' || docStatusAttach.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
+                        <a *ngIf="this.DefectStatus!='Closed'&&( docStatusAttach.value=='0' || docStatusAttach.value=='2')" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
                         data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash text-danger"></i></a>  
-                            <a *ngIf="docStatusAttach.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
+                            <a *ngIf="this.DefectStatus!='Closed' && docStatusAttach.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>
-                            <a *ngIf="docStatusAttach.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
+                            <a *ngIf="this.DefectStatus!='Closed' && docStatusAttach.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>
           <!-- </div> -->
@@ -835,6 +845,119 @@
         </div>
         </div>
       </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+        <!-- <button type="button" class="btn btn-secondary" (click)="closeModal()" data-mdb-dismiss="modal">
+          Close
+        </button> -->
+        <!-- <button type="submit" [disabled]="copyForm.invalid" class="btn btn-primary">Copy Access Rights</button> -->
+      </div>
     </div>
   </div>
   </div>
+
+
+  <div class="modal fade" id="openEditCommentModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 " role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Comments
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <!-- <div class="float-end">   -->
+              <div class="form-inline float-end">
+                      <button type="button"  (click)="CloseComment()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+              </div>
+             
+
+            <!-- </div> -->
+          </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+          <form (ngSubmit)="onSubmitComments()" [formGroup]="commentsForm" class="chat-editor-area">
+            <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
+
+            </div> -->
+<input type="text" class="emojiarea-editor outline-none border-0" id="remarks12" formControlName="remarks" placeholder="Type your message">
+
+            <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
+            <span class="me-2">|</span><button class="btn btn-sm btn-send text-primary" type="submit">Send</button>
+          <!-- </form> -->
+        </form>
+        </div>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:1.5rem;">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="CloseDefectModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 " role="document">
+    <div class="modal-content border-0">
+      
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Close Defect
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <!-- <div class="float-end">   -->
+              <div class="form-inline float-end">
+                      <button type="button"  (click)="CloseDefectModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                      <button type="submit" (click)="onSubmitCloseDefect()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
+              </div>
+             
+
+            <!-- </div> -->
+          </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+          <form [formGroup]="closeDefectForm">
+          <div class="row g-3 mb-3">
+            <div class="col-lg mb-2">
+              <h6 class="text-900 mb-1">Rectified Date</h6>
+              <fieldset class="form-group mb-0">
+        <input type="date" class="form-control form-small" id="rectifiedDate" placeholder="" formControlName="rectifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
+        </fieldset>
+              </div>
+              
+          </div>
+          <div class="row g-3 mb-3">
+          <div class="col-lg mb-2">
+            <h6 class="text-900 mb-1">Comment</h6>
+            <fieldset class="form-group mb-0">
+      <textarea type="text" class="form-control form-small" id="remarks123" placeholder="Type your message" formControlName="remarks">
+      </textarea>
+      </fieldset>
+    </div>
+            </div>
+        </form>
+          <form  [formGroup]="commentsForm" class="chat-editor-area">
+            <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
+
+            </div> -->
+<!-- <input type="text" class="emojiarea-editor outline-none border-0" id="remarks123" formControlName="remarks" placeholder="Type your message"> -->
+
+            <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
+            <!-- <span class="me-2">|</span><button (click)="onSubmitComments()" class="btn btn-sm btn-send text-primary" type="submit">Send</button> -->
+          <!-- </form> -->
+        </form>
+        </div>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:1.5rem;">
+      </div>
+    </div>
+  </div>
+</div>

@@ -1537,7 +1537,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.userManagementService.getUserPostions(0)
       .subscribe((response) => {
         if (response.status) {
-          this.responsibilities = response.data;
+          this.responsibilities = response.data.filter(x=>x.siteRole=='Vessel');
         } else {
           this.responsibilities = [];
         }
@@ -1954,6 +1954,7 @@ export class MaintenanceForecastComponent implements OnInit {
   loadComponentJobLink(status: number) {
     this.nowDate = new Date();
     this.date = new Date();
+    this.ngxUiLoaderService.start();
     (document.getElementById('calenderMtoP') as HTMLElement).classList.remove("show");
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
     //this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
@@ -2000,6 +2001,7 @@ export class MaintenanceForecastComponent implements OnInit {
         this.DuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisDueMtoP);
         this.CritOverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriOverDueMtoP);
         this.CritDuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriDueMtoP);
+        this.ngxUiLoaderService.stop();
       },
         (error) => {
           console.log(error);
@@ -2274,6 +2276,7 @@ export class MaintenanceForecastComponent implements OnInit {
 
     }
     else if ((new Date(date).getMonth() + 1 != this.viewDate.getMonth() + 1)) {
+      this.ngxUiLoaderService.start();
       this.swal.info('Please select date from selected month.')
       this.SearchPaginationMtoP = 'No';
       this.CalendarPaginationMtoP = 'Yes';
@@ -2327,6 +2330,7 @@ export class MaintenanceForecastComponent implements OnInit {
           (error) => {
             console.log(error);
           })
+          this.ngxUiLoaderService.stop();
     }
   }
 
@@ -4093,6 +4097,7 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
   Updatesttachment(id) {
+
     (document.getElementById('collapse9') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapse9') as HTMLElement).classList.add("show");
     this.shipmasterService.GetattachmentById(id)

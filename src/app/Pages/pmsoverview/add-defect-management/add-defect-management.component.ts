@@ -12,6 +12,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
 import { DialogService } from 'primeng/dynamicdialog';
+import * as moment from 'moment';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-defect-management',
@@ -22,11 +23,12 @@ declare let Swal, $: any;
 export class AddDefectManagementComponent implements OnInit {
   @ViewChild('Commentattachments') fileInputComment: ElementRef;
   @ViewChild('attachments') fileInput: ElementRef;
-  
+  targetDate:any;submitIdentifiedDate:any;
+  currentDate: any;
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
   defects: any;IsCommentAttachments: boolean = false;
-  filterddefects: any;
+  filterddefects: any;closeDefectForm: FormGroup;
   desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[];attachmentCommentdataSource: any[]; fileToUpload: File;commentFileToUpload: File; fileUrl;
   VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
   selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];commentFileList: File[] = []; vessels: any[];rows: number = 20;rowsRemarks: number = 20;
@@ -41,6 +43,8 @@ export class AddDefectManagementComponent implements OnInit {
   atttachmentTotalCommentsdata: number=0;
   flagAttachComments: number;
   severities: any;
+  DefectStatus: any;
+  RectifiedDate: any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -49,7 +53,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.targetLoc = environment.location;
     this.DefectId = this.route.snapshot.paramMap.get('id');
     this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-
+    this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     localStorage.setItem('Def', 'True');
 
     this.defectForm = this.fb.group({
@@ -58,7 +62,7 @@ export class AddDefectManagementComponent implements OnInit {
       defectNumber: [''],
       others: ['', [Validators.required]],
       identifiedDate: ['', [Validators.required]],
-      targetDate: [''],
+      targetDate: ['', [Validators.required]],
       rectifiedDate: [''],
       jobAssignedType: [''],
       defectCategoryId: ['', [Validators.required]],
@@ -86,6 +90,14 @@ export class AddDefectManagementComponent implements OnInit {
       remarksDate: [''],
       userRoleId: [''],
       userId: [''],
+    });
+    this.closeDefectForm = this.fb.group({
+      defectId: [],
+      defectRemarkId: [],
+      remarks: [''],
+      rectifiedDate: [''],
+      remarksDate: [''],
+      site: [''],
     });
     this.attachmentfrm = this.fb.group({
       shipAttachmentId: [0],
@@ -127,10 +139,11 @@ export class AddDefectManagementComponent implements OnInit {
       this.defectForm.controls.otherSeverities.disable();
       this.editComponent();
     }
-
   }
   get dfm() { return this.defectForm.controls };
   get cfm() { return this.commentsForm.controls };
+  get clfm() { return this.closeDefectForm.controls };
+  
   get afm() { return this.attachmentfrm.controls };
   get cafm() { return this.commentAttachmentfrm.controls };
 
@@ -146,6 +159,9 @@ export class AddDefectManagementComponent implements OnInit {
     $("#btnBack").attr("disabled", false);
     $("#headerVessel").prop("disabled", false);
     $("#headerFleet").prop("disabled", false);
+    // $("#remarks").prop("disabled", false);
+    $("#rectifiedDate").prop("disabled", false);
+    
     $("#btnEdit").show();
     $("#btnSubmit").hide();
     $("#btnBack").attr("disabled", false);
@@ -156,6 +172,8 @@ export class AddDefectManagementComponent implements OnInit {
     $("#fileSelectSimple").attr("disabled", false);
     $("#descriptionSimple").attr("disabled", false);
     $("#remarks").attr("disabled", false);
+    $("#remarks12").attr("disabled", false);
+    $("#remarks123").attr("disabled", false);
     $("#attachToggle").attr("disabled", false);
     this.CheckCategory();
     this.CheckDefectType();
@@ -191,23 +209,34 @@ export class AddDefectManagementComponent implements OnInit {
     
     
   }
+
+  fillTargetDate(){
+    this.targetDate = new Date(this.dfm.identifiedDate.value);
+    this.targetDate.setDate(new Date(this.targetDate.getDate()+90))
+    this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
+    this.dfm.targetDate.setValue(this.targetDate);
+  }
+
+
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
         if (response.status) {
           this.checkValue();
-
           this.defectForm.patchValue(response.data);
           this.cancelEditComponent();
-          if (response.data.identifiedDate != null)
+          if (response.data.identifiedDate != null){
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
-          if (response.data.targetDate != null)
-            this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');
-          if (response.data.rectifiedDate != null)
-            this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
+          }
+          if (response.data.targetDate != null){
+            this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');}
+          if (response.data.rectifiedDate != null){
+            this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');}
+          
+          this.DefectStatus = response.data.defectStatus;
+          this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
           this.dfm.shipComponentName.setValue(response.data.shipComponentMaster.shipComponentName);
           this.UserRoleId = response.data.userRoleId;
-
           this.CheckCategory();
           this.CheckDefectType();
           this.CheckDefectSeverity();
@@ -310,56 +339,76 @@ export class AddDefectManagementComponent implements OnInit {
         })
   }
 
-  onSubmit() {
-    if (this.defectForm.invalid) {
-      this.swal.error("Please enter all mandatory fields.")
-      return
-    }
-    if (this.CompareDates() == false) {
-      return
-    }
-    this.targetLoc = environment.location;
-    if (this.targetLoc == 'Vessel' || this.VesselSelect == true) {
-      this.defectForm.controls.site.setValue('Vessel');
-    }
-    else {
-      this.defectForm.controls.site.setValue('Office');
-    }
-    // if(this.targetLoc=='Office'){
-    //   this.defectForm.controls.jobAssignedType.setValue(false);
-    // }
-    const formData = new FormData();
-    if (this.DefectId > 0) {
-      this.defectForm.controls.defectId.setValue(this.DefectId);
-    }
-    formData.append('data', JSON.stringify(this.defectForm.value));
-    this.shipmasterService.AddDefectData(formData)
-      .subscribe(data => {
-        if (data.message == "data added") {
-          this.swal.success('Added successfully.');
-          this.DefectId = data.defectId;
-          this.cancelEditComponent();
-          this.getDefectNumber(data.defectId)
-        }
 
-        else if (data.message == "updated") {
-          this.swal.success('Data has been updated successfully.');
-          this.DefectId = data.defectId;
-          this.cancelEditComponent();
-        }
-        else if (data.message == "duplicateCode") {
-          this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
-        }
-        else if (data.message == "duplicate") {
-          this.swal.info('Data already exist. Please enter new data');
-        }
-        else if (data.message == "not found") {
-          this.swal.info('Data exist not exist');
-        }
-        else {
-        }
-      });
+
+
+  onSubmit() {
+
+  if (this.defectForm.invalid) {
+    this.swal.error("Please enter all mandatory fields.")
+    return;
   }
+  
+  this.submitIdentifiedDate =new Date(this.dfm.identifiedDate.value)
+  this.submitIdentifiedDate.setDate(new Date(this.submitIdentifiedDate.getDate()+90))
+  this.submitIdentifiedDate= moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
+
+//alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
+if(this.dfm.targetDate.value>this.submitIdentifiedDate){
+this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
+return;
+}
+  // this.targetDate = new Date(this.dfm.identifiedDate.value);
+  // this.targetDate.setDate(new Date(this.targetDate.getDate()+90))
+  // this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
+  // this.dfm.targetDate.setValue(this.targetDate);
+
+  this.targetLoc = environment.location;
+  if (this.targetLoc == 'Vessel' || this.VesselSelect == true) {
+    this.defectForm.controls.site.setValue('Vessel');
+  }
+  else {
+    this.defectForm.controls.site.setValue('Office');
+  }
+  // if(this.targetLoc=='Office'){
+  //   this.defectForm.controls.jobAssignedType.setValue(false);
+  // }
+  const formData = new FormData();
+  if (this.DefectId > 0) {
+    this.defectForm.controls.defectId.setValue(this.DefectId);
+  }
+  formData.append('data', JSON.stringify(this.defectForm.value));
+  this.shipmasterService.AddDefectData(formData)
+    .subscribe(data => {
+      if (data.message == "data added") {
+        this.swal.success('Added successfully.');
+        this.DefectId = data.defectId;
+        this.cancelEditComponent();
+        this.getDefectNumber(data.defectId)
+        this.onSubmitComments();
+      }
+
+      else if (data.message == "updated") {
+        this.swal.success('Data has been updated successfully.');
+        this.DefectId = data.defectId;
+        this.cancelEditComponent();
+        this.onSubmitComments();
+        this.CloseDefectModal();
+      }
+      else if (data.message == "duplicateCode") {
+        this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
+      }
+      else if (data.message == "duplicate") {
+        this.swal.info('Data already exist. Please enter new data');
+      }
+      else if (data.message == "not found") {
+        this.swal.info('Data exist not exist');
+      }
+      else {
+      }
+    });
+}
+
 
   searchComponents($event: any) {
     if (this.dfm.vesselId.value == '') {
@@ -381,10 +430,39 @@ export class AddDefectManagementComponent implements OnInit {
     this.selectedCompoCode = event.shipComponentCode + '-' + event.shipComponentName;
   }
 
+
+onSubmitCloseDefect(){
+  // const formData = new FormData();
+
+  this.clfm.defectId.setValue(this.DefectId);
+  this.clfm.defectRemarkId.setValue(this.DefectRemarkId);
+  this.clfm.rectifiedDate.setValue($('#rectifiedDate').val());
+if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
+  this.swal.error('Please select Rectified date greater than Identified date');
+  return;
+}
+
+  if (this.targetLoc == 'Office') {
+    this.clfm.site.setValue('Office');
+  }
+  else {
+    this.clfm.site.setValue('Vessel');
+  }
+  // formData.append('data', JSON.stringify(this.closeDefectForm.value));
+    this.shipmasterService.AddCloseDefectSubmit(this.closeDefectForm.value)
+    .subscribe(data => {
+      if (data.message == "data added") {
+        this.swal.success('submited successfully.');
+        this.cfm.remarks.setValue('');
+        this.UpdateDefectData(this.DefectId);
+        this.CloseDefectModal();
+        this.loadComments();
+      }
+    });
+}
+
   //#region  Comments
   onSubmitComments() {
-  
-
     if (this.cfm.remarks.value == '') {
       this.swal.info('Please enter comment');
       return;
@@ -404,6 +482,7 @@ export class AddDefectManagementComponent implements OnInit {
       this.commentsForm.controls.remarksDate.setValue(this.RemarksDate);
     }
     formData.append('data', JSON.stringify(this.commentsForm.value));
+    return
     this.shipmasterService.AddDefectComments(formData)
       .subscribe(data => {
         if (data.message == "data added") {
@@ -417,6 +496,7 @@ export class AddDefectManagementComponent implements OnInit {
           this.commentsForm.controls.defectRemarkId.setValue(0);
           this.cfm.remarks.setValue('');
           this.loadComments();
+          $("#openEditCommentModal").modal('hide');
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
@@ -459,11 +539,34 @@ export class AddDefectManagementComponent implements OnInit {
         this.dataSourceComments = response.data;
       });
   }
-
+  OpenCloseDefectModal(){
+    $("#CloseDefectModal").modal('show');
+    this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
+    $('#remarks123').val('');
+  }
   editComment(defectRemarkId, remarks, remarksDate) {
+
+if(this.DefectStatus=='Closed'){
+  $("#openEditCommentModal").modal('hide');
+}else{
+
+    $("#openEditCommentModal").modal('show');
+
     this.cfm.remarks.setValue(remarks);
+
+    $('#remarks').val('');
     this.RemarksDate = formatDate(remarksDate, 'MM-dd-yyyy');
     this.DefectRemarkId = defectRemarkId;
+  }
+}
+
+  CloseComment() {
+    $("#openEditCommentModal").modal('hide');
+    this.cfm.remarks.setValue('');
+  }
+  CloseDefectModal() {
+    $("#CloseDefectModal").modal('hide');
+    this.cfm.remarks.setValue('');
   }
   //#endregion
 
@@ -673,6 +776,7 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   Updatesttachment(id) {
+    if(this.DefectStatus!='Closed'){
     (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapse3') as HTMLElement).classList.add("show");
     this.shipmasterService.GetattachmentById(id)
@@ -688,7 +792,10 @@ export class AddDefectManagementComponent implements OnInit {
 
         });
   }
-
+  else{
+    return;
+  }
+}
 
   //#endregion
 
@@ -772,6 +879,10 @@ export class AddDefectManagementComponent implements OnInit {
 //#region Comments Attachment
 
 openAttachmentPopup(defectRemarkId, vesselId,userId) {
+
+  if(this.DefectStatus=='Closed'){
+    $("#openAttachmentModal").modal('hide');
+  }else{
   // if(this.userId==userId){
     this.CommentUserId = userId;
   $("#openAttachmentModal").modal('show');
@@ -780,6 +891,7 @@ openAttachmentPopup(defectRemarkId, vesselId,userId) {
   (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
   (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
   this.loadCommentAttachment(0);
+  }
 }
 // else{
 //   this.swal.info('This is not your comment.')

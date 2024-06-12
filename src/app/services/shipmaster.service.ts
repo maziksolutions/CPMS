@@ -553,6 +553,14 @@ AddDefectComments(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addDefectComments', formData)
   .pipe(catchError(this.handleError));
 }
+// AddCloseDefectSubmit(formData): Observable<any> {
+//   return this.httpClient.post<any>(this.linkurl + 'addDefectComments', formData)
+//   .pipe(catchError(this.handleError));
+// }
+
+AddCloseDefectSubmit(formData): Observable<any> {
+  return this.httpClient.post<any[]>(`${this.linkurl}CloseDefectSubmit?DefectId=${formData.defectId}&RectifiedDate=${formData.rectifiedDate}&Remarks=${formData.remarks}&Site=${formData.site}`, httpOptions);
+}
 
 GetDefectComments(vesselId,defectId):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectComments/'+vesselId+'/'+defectId,httpOptions)
