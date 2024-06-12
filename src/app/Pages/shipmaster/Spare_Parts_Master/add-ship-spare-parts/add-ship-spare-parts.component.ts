@@ -22,7 +22,7 @@ declare let Swal,$: any;
 export class AddShipSparePartsComponent implements OnInit{
   flag; pkey: number = 0;  VesselId:any;ShipSpareId:any;
   componentdataSource:any[];
-  dataSourceAss:any[];
+  dataSourceAss:any[];selected: any[];
   dataSource:any[];@ViewChild('attachments') fileInput: ElementRef;
   shipSparePartsForm: FormGroup; otherfrm: FormGroup;
   componentName:any; page: number = 1;isMultiSelectDisable: boolean;
@@ -94,7 +94,8 @@ export class AddShipSparePartsComponent implements OnInit{
       lsa: [''],
       ppe: [''],
       autoReOrder: [''],
-      partPositionNumber:['']
+      partPositionNumber:[''],
+      spareAssembly:[''],
     });
     this.otherfrm = this.fb.group({
       shipSpareId: [0],
@@ -235,6 +236,7 @@ console.log(error);
           this.shipSparePartsForm.patchValue(response.data);
           this.pkey = response.data.shipSpareId;
           this.otherfrm.patchValue(response.data);
+          this.fm.spareAssembly.setValue(response.data.spareAssembly.spareAssembly);
           this.cancelEditComponent();
         }
       },
@@ -592,5 +594,23 @@ onPageChangeAttach(event: any) {
   this.pageNumber =  event.page;
   this.loadattachment(this.flag);
   }
+}
+
+searchSpareAssembly($event: any) {
+  if (this.fm.vesselId.value == '') {
+    this.swal.error('Please select vessel');
+    return;
+  }
+
+  this.shipmasterService.loadShipSpareAssemblyautodata($event.query, this.fm.vesselId.value).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+
+getEngPosts(event) {
+  this.fm.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
+  this.shipSparePartsForm.controls.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
 }
 }

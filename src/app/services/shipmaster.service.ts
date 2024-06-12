@@ -546,7 +546,9 @@ getDefectNumber(defectId, status):Observable<any>{
   .pipe(catchError(this.handleError));
 }
 //#endregion
-
+loadShipSpareAssemblyautodata(query:string,vesselId) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchShipSpareAssembly/${query}/${vesselId}`, httpOptions);
+}
 //#region Defect Comments
 
 AddDefectComments(formData): Observable<any> {

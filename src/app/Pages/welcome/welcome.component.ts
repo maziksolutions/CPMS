@@ -90,6 +90,7 @@ export class WelcomeComponent implements OnInit{
       allowSearchFilter: true
     };
     this.loadModules();
+    
     }
     get fm() { return this.changePassForm.controls };
     get uflfm() { return this.userFleetForm.controls };

@@ -71,7 +71,7 @@
                                 </fieldset>
                               </div>
     
-                              <div class="col-sm">
+                              <!-- <div class="col-sm">
                                 <fieldset class="form-group mb-0">
                                     <label for="" class="m-b-5">Spare Assembly</label>
                                   <select #spareAssem class="form-control form-small form-select" id="" formControlName="shipSpareAssemblyId">
@@ -79,7 +79,26 @@
                                     <option *ngFor="let item of spareAssemblies" value="{{item.shipSpareAssemblyId}}">
                                       {{item.spareAssembly | titlecase}}
                                     </option>
-                                  </select>
+                                  </select> -->
+                                  <div class="col-sm">
+                                    <label for="" class="m-b-5">Spare Assembly</label>
+                                    <!-- <h6 class="text-900 mb-1">Spare Assembly</h6> -->
+                                    <fieldset class="form-group mb-0">
+                                      <p-autoComplete field="spareAssembly" [minLength]="3" formControlName="spareAssembly"
+                                      styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchSpareAssembly($event)"
+                                      (onSelect)="getEngPosts($event.value)">
+                                      <ng-template let-selected pTemplate="item">
+                                          <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                                              <div>
+                                                {{selected.spareAssembly}}
+                                              </div>
+                                          </div>
+                                      </ng-template>
+                                  </p-autoComplete>
+                             
+                             
+                             </fieldset>
+                                    </div>
                                   <!-- <div class="dropdownwithset">
                                     <p-dropdown  #spareAssem
                                     [options]="spareAssemblies"
@@ -104,8 +123,8 @@
                                 </ng-template>        
                                   </p-dropdown>
                                 </div> -->
-                                </fieldset>
-                              </div>
+                                <!-- </fieldset>
+                              </div> -->
                               <div class="col-sm">
                                 <fieldset class="form-group mb-0">
                                   <label for="" class="m-b-5">Maker Reference</label>
