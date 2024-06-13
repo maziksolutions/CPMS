@@ -75,8 +75,8 @@ export class AddDefectManagementComponent implements OnInit {
       defectDescription: [''],
       actionToRectify: [''],
       actionToPrevent: [''],
-      shipComponentId: [''],
-      shipComponentName: [''],
+      shipComponentId: ['', [Validators.required]],
+      shipComponentName: ['', [Validators.required]],
       site: [''],
       defectClassificationId: ['', [Validators.required]],
       otherSeverities: ['', [Validators.required]]
@@ -203,9 +203,9 @@ export class AddDefectManagementComponent implements OnInit {
     //   this.JobEditForm.controls.alternateFrequency.disable();
     //   this.JobEditForm.controls.alternateFrequency.reset();
     // }
-   this.CheckDefectSeverity();
-     this.CheckDefectType();
-    this.CheckCategory();
+  //  this.CheckDefectSeverity();
+  //    this.CheckDefectType();
+  //   this.CheckCategory();
     
     
   }
@@ -224,18 +224,20 @@ export class AddDefectManagementComponent implements OnInit {
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);
-          this.cancelEditComponent();
+          this.cancelEditComponent();     
           if (response.data.identifiedDate != null){
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
           }
           if (response.data.targetDate != null){
             this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');}
           if (response.data.rectifiedDate != null){
-            this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');}
+            this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
+            this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
+          }
+
+          this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
           
-          this.DefectStatus = response.data.defectStatus;
-          this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
-          this.dfm.shipComponentName.setValue(response.data.shipComponentMaster.shipComponentName);
+          this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
           this.CheckCategory();
           this.CheckDefectType();
@@ -385,14 +387,14 @@ return;
         this.DefectId = data.defectId;
         this.cancelEditComponent();
         this.getDefectNumber(data.defectId)
-        this.onSubmitComments();
+        this.loadComments();
       }
 
       else if (data.message == "updated") {
         this.swal.success('Data has been updated successfully.');
         this.DefectId = data.defectId;
         this.cancelEditComponent();
-        this.onSubmitComments();
+        this.loadComments();
         this.CloseDefectModal();
       }
       else if (data.message == "duplicateCode") {
@@ -828,10 +830,11 @@ if(this.DefectStatus=='Closed'){
 
   CheckCategory() {
     var categoryId = this.defectForm.controls.defectCategoryId.value;
-
-        this.filterddefects = this.defects.filter(x=>x.categoryId==categoryId);
+    this.filterddefects = this.defects.filter(x=>x.categoryId==categoryId);
     // this.defects.filter(x => x.categoryId == categoryId)
 // console.log(this.defects)
+if(categoryId>0 && this.categories!=null)
+  {    
     if (this.categories.filter(x => x.categoryId == categoryId)[0].otherRequired == true)
       this.defectForm.controls.others.enable();
     else {
@@ -839,9 +842,12 @@ if(this.DefectStatus=='Closed'){
       this.defectForm.controls.others.disable();
     }
   }
+  }
 
   CheckDefectType() {
     var defectTypeId = this.defectForm.controls.defectTypeId.value;
+    if(defectTypeId>0 && this.defects!=null)
+      {
     if (this.defects.filter(x => x.defectTypeId == defectTypeId)[0].otherRequired == true)
       this.defectForm.controls.otherTypes.enable();
     else {
@@ -849,16 +855,20 @@ if(this.DefectStatus=='Closed'){
       this.defectForm.controls.otherTypes.disable();
     }
   }
+  }
 
   
   CheckDefectSeverity() {
     var defectClassificationId = this.defectForm.controls.defectClassificationId.value;
+    if(defectClassificationId>0  && this.severities!=null)
+      {
     if (this.severities.filter(x => x.defectClassificationId == defectClassificationId)[0].otherRequired == true)
       this.defectForm.controls.otherSeverities.enable();
     else {
       this.defectForm.controls.otherSeverities.setValue('');
       this.defectForm.controls.otherSeverities.disable();
     }
+  }
   }
 
 
