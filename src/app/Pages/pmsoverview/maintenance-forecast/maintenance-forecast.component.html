@@ -235,7 +235,9 @@
                   aria-hidden="true"></i></button>
                   <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputDefect()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-
+                <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"  
+                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
                             <button type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" href="javascript:void(0)"  title="" (click)="AddDefect()"  data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
                              <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
                              data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
@@ -1728,7 +1730,7 @@
                         >
                           <ng-template pTemplate="header">
                             <tr>
-                              <th style="min-width:70px !important;" rowspan="2">
+                              <th style="min-width:90px !important;" rowspan="2">
                                 <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
                             </th>
                   
@@ -1823,7 +1825,12 @@
                               <td>
                                 <p-tableCheckbox [value]="data" ></p-tableCheckbox>
                                 &nbsp;
-                                <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
+                                <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
+                                
+                                <a *ngIf="data.isPostpone=='1'" class="text-warning " style="float: right;" href="javascript:void(0)" 
+                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" (click)="openDefectPostponeList(data.defectId)"
+                                aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
                             </td>
                             <td >
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     
@@ -3632,3 +3639,174 @@
     </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"(click)="SideNavLoad()" >Search</small>
   </div>
 </a>
+
+
+
+<div class="modal fade" id="openModalDefectPostpone" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="jobPostponeForm">
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Postpone Defect
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button class="btn btn-primary form-small m-r-5" (click)="defectpostPone()" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+              data-bs-original-title="Save" aria-label="" ><i class="fas fa-save"></i></button>  
+              <button type="button" class="btn btn-danger form-small m-r-5"  (click)="closeModalDefectpostpone()" data-mdb-dismiss="modal">
+                <i class="fas fa-ban"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+              <table id="tblDefectPostpone"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
+                  <tr style="background: #d2d2d2;">
+                    <th style="width: 150px;">Defect Number</th>
+                    <th style="width: 75px;">Status</th>
+                    <th style="width: 140px;">Ship Component</th>
+                    <th style="width: 110px;">Target Date</th>
+                    <th style="width: 130px;">Postpone Date</th> 
+                    <th style="width: 130px;">Assign To</th>
+                    <th style="width: 130px;">Reason</th>
+                    <th style="width: 130px;">Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of dataDefectPostpone">
+                    <td>
+                      <label id="{{item.defectId}}"
+                        class="m-0">{{item.defectNumber}}</label>
+                      <span hidden>{{item.vesselId}}</span>
+                      <b hidden>{{item.targetDate}}</b>
+                    </td>
+                    <td>
+                      {{item.defectStatus}}
+                    </td>
+                    <td> {{item.shipComponentName}}</td>
+                    <td>{{item.targetDate |date:'dd-MMM-yyyy'}} </td>
+                    <td>
+                      <input *ngIf="item.isPostpone!=1 || item.defectStatus!='Closed'" type="date" style="width: 100%;" id='{{"defectPostponeDate"+item.defectId}}'
+                      class="form-control form-small abcd"/>
+                      <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                    </td>  
+                                      
+                    
+                      <td >
+                        <select *ngIf="item.isPostpone!=1 || item.defectStatus!='Closed'"class="m-l-5 form-control form-small form-select"
+                          id='{{"defectAssigneTo"+item.defectId}}'>
+                          <option value="" selected disabled>Select User</option>
+                          <option *ngFor="let item of users" value="{{item.userId}}">
+                            {{item.firstName | titlecase}} {{item.lastName | titlecase}}
+                          </option>
+                        </select>
+                        <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                      </td>  
+                      <td >
+                      <select *ngIf="item.isPostpone!=1 || item.defectStatus!='Closed'" class="m-l-5 form-control form-small form-select"
+                        id='{{"defectPostponeReason"+item.defectId}}'>
+                        <option value="" selected disabled>Select Reason</option>
+                        <option *ngFor="let item of reasons" value="{{item.reasonId}}">
+                          {{item.reasonName | titlecase}}
+                        </option>
+                      </select>
+                      <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                    </td>                   
+                    <td>
+                      <textarea *ngIf="item.isPostpone!=1 || item.defectStatus!='Closed'" rows="1" id='{{"defectPostponeRemarks"+item.defectId}}' class="form-control m-l-5" ></textarea> 
+                      <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span>                    -->
+                    </td>
+                    <td style="color: red;" colspan="5" *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this job Type.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+          <!-- <button type="button" class="btn btn-secondary" (click)="closeModalpostpone()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" (click)="jobpostPone()" class="btn btn-primary">Save</button> -->
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="openModalDefectPostponeList" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="jobPostponeForm">
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Postpone Defect List
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button type="button" class="btn btn-danger form-small m-r-5"  (click)="closeModalDefectpostponeList()" data-mdb-dismiss="modal">
+                <i class="fas fa-ban"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+              <table id="tblDefectPostpone"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
+                  <tr style="background: #d2d2d2;">
+                    <th style="width: 150px;">Defect Number</th>
+                    <th style="width: 75px;">Status</th>
+                    <th style="width: 140px;">Ship Component</th>
+                    <th style="width: 110px;">Target Date</th>
+                    <th style="width: 130px;">Postpone Date</th> 
+                    <th style="width: 130px;">Assign To</th>
+                    <th style="width: 130px;">Reason</th>
+                    <th style="width: 130px;">Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of dataSourcePostponeDefectList">
+                    <td>
+                      <label class="m-0">{{item.defectNumber}}</label>
+                    </td>
+                    <td>
+                      {{item.status}}
+                    </td>
+                    <td> {{item.shipComponentName}}</td>
+                    <td>{{item.oldTargetDate |date:'dd-MMM-yyyy'}} </td>
+                      <td>{{item.postponeDate |date:'dd-MMM-yyyy'}} </td>
+                      <td> {{item.userName}}</td> 
+                      <td> {{item.reasonName}}</td>                  
+                    <td>{{item.remarks}}                
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+          <!-- <button type="button" class="btn btn-secondary" (click)="closeModalpostpone()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" (click)="jobpostPone()" class="btn btn-primary">Save</button> -->
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -136,7 +136,7 @@ export class MaintenanceForecastComponent implements OnInit {
   workOrderPageTotal: number; workOrderPageTotalSearch: number;
   postponePageTotal: number;
   pageTotal: number; procedureReferenceData: any; documentReferenceData: any;
-
+  dataDefectPostpone: any[];
   dataJobPlanSource: any[];
   dataJobPlanSource1: any[];
   dataPostponeApprove: any[];
@@ -232,7 +232,7 @@ export class MaintenanceForecastComponent implements OnInit {
   rowsWorkOrder: number = 20;
   WOVesselId: any; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
   dueJOobs: any;
-
+dataSourcePostponeDefectList:any[];
   //1.5.2024
   groupedSimilarEvents: CalendarEvent[] = [];
   lenthGreen: string;
@@ -264,7 +264,7 @@ export class MaintenanceForecastComponent implements OnInit {
   AnalysisTotalMtoP: any; AnalysisOverDueMtoP: any;AnalysisDueMtoP: any;AnalysisCriOverDueMtoP: any;
  AnalysisCriDueMtoP: any;OverduePercentageMtoP: any;DuePercentageMtoP: any;CritOverduePercentageMtoP: any;
  CritDuePercentageMtoP: any;
-  
+ defectPostponeForm: FormGroup; 
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -513,7 +513,17 @@ export class MaintenanceForecastComponent implements OnInit {
       description: [''],
       vesselId: []
     });
-
+    this.defectPostponeForm = this.fb.group({
+      defectPostponeId: [0],
+      defectId: [''],
+      remarks: [''],
+      oldTargetDate: [],
+      postponeDate: [''],
+      reasonId: [''],
+      vesselId: [''],
+      assigneTo: [''],
+    });
+    
     this.dropdownComponentSetting = {
       singleSelection: false,
       idField: 'componentId',
@@ -647,7 +657,7 @@ export class MaintenanceForecastComponent implements OnInit {
   get cWOfm() { return this.CalendarWOForm.controls };
   get cPOfm() { return this.CalendarPostponeForm.controls };
   get dfm() { return this.defectForm.controls };
-
+  get dpfm() { return this.defectPostponeForm.controls };
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
     this.dataJobPlanSource = this.selection;
@@ -1021,6 +1031,8 @@ export class MaintenanceForecastComponent implements OnInit {
     else {
       this.selectionDefect = [];
       this.loadDefectData(0);
+      this.loadReasonMaster();
+      this.loadUsers();
     }
 
   }
@@ -4742,4 +4754,111 @@ export class MaintenanceForecastComponent implements OnInit {
       return ((parseFloat(count) / parseFloat(total)) * 100).toFixed(2).toString();
     }
   }
+
+  //#region Postpone Defect
+
+  openModalPostponeDefect() {
+    if (this.selectionDefect.length > 0) {
+      $("#openModalDefectPostpone").modal('show');
+      this.dataDefectPostpone = this.selectionDefect;
+      console.log(this.dataDefectPostpone)
+    }
+
+    else
+      this.swal.error('Please select defect to postpone.')
+  }
+
+  defectpostPone() {
+    var flag;
+    let defectPostpone: any[] = [];
+    $("#tblDefectPostpone tr").each(function () {
+      var defectId = $(this).find("label:first").attr('id');
+      var vesselId = $(this).find("span:first").html();
+      var tagetDate = $(this).find("b:first").html();
+      if (defectId > 0) {
+        if ($('#defectPostponeRemarks' + defectId).val() != null && $('#defectPostponeRemarks' + defectId).val() != undefined && $('#defectPostponeRemarks' + defectId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
+        }
+        else if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
+          flag = 'PostponeDate Missing';
+          return;
+        }
+    
+        else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
+          flag = 'Reason Missing';
+          return;
+        }
+        else {
+          defectPostpone.push({
+              defectId: defectId, 
+              vesselId: vesselId,
+              oldTargetDate: tagetDate,
+              postponeDate: $('#defectPostponeDate' + defectId).val(),
+              assigneTo: $('#defectAssigneTo' + defectId).val(),
+              reasonId: $('#defectPostponeReason' + defectId).val(),
+              remarks: $('#defectPostponeRemarks' + defectId).val(),
+              // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
+              // vesselId: ,  
+            })
+          }
+      }
+    })
+    if (flag == 'PostponeDate Missing') {
+      this.swal.error('Postpone date is missing. Please enter postpone date.');
+      flag = '';
+    }
+    else if (flag == 'Remarks Missing') {
+      this.swal.error('Postpone remarks is missing. Please enter remarks');
+      flag = '';
+    }
+    else if (flag == 'Reason Missing') {
+      this.swal.error('Postpone reason is missing. Please select reason');
+      flag = '';
+    }
+    else {
+      if (defectPostpone.length > 0) {
+        const formData = new FormData();
+        formData.append('data', JSON.stringify(defectPostpone));
+        this.shipmasterService.defectPostpone(formData).subscribe(data => {
+          if (data.message) {
+            this.swal.success('defect postponed successfully.')
+            this.selectionDefect = [];
+            this.closeModalDefectpostpone();
+            this.loadDefectData(0);
+          }
+        })
+      }
+      else {
+        this.swal.error('Postpone job queue is empty. Please select valid jobs to postpone.');
+      }
+    }
+  }
+
+  closeModalDefectpostpone() {
+    this.defectPostponeForm.reset();
+    this.dpfm.defectPostponeId.setValue(0);
+    this.dpfm.defectId.setValue('');
+    this.dpfm.reasonId.setValue('');
+    this.dpfm.assigneTo.setValue('');
+    $("#openModalDefectPostpone").modal('hide');
+    this.selectionDefect = [];
+  }
+
+  openDefectPostponeList(defectId){
+    $("#openModalDefectPostponeList").modal('show');
+    this.shipmasterService.GetDefectPostponeList(defectId)
+      .subscribe(response => {
+        this.dataSourcePostponeDefectList = response.data;
+      });
+  }
+
+  closeModalDefectpostponeList() {
+    $("#openModalDefectPostponeList").modal('hide');
+    this.selectionDefect = [];
+  }
+  //#endregion
+
+
+
 }

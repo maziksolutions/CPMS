@@ -545,6 +545,15 @@ getDefectNumber(defectId, status):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'getDefectNumber/'+defectId+'/'+status,httpOptions)
   .pipe(catchError(this.handleError));
 }
+
+
+defectPostpone(formData): Observable < any > { 
+  return this.httpClient.post<any> (`${this.linkurl}defectPostpone`, formData);  
+} 
+GetDefectPostponeList(defectId):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeList/'+defectId,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 //#endregion
 loadShipSpareAssemblyautodata(query:string,vesselId) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchShipSpareAssembly/${query}/${vesselId}`, httpOptions);
