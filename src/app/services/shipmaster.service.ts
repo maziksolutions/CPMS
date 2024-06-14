@@ -695,7 +695,9 @@ JobPlanPostpone(formData): Observable < any > {
 ApprovePostpone(formData): Observable < any > { 
   return this.httpClient.post<any> (`${this.linkurl}approvePostpone`, formData);  
 } 
-
+ApproveDefectPostpone(formData): Observable < any > { 
+  return this.httpClient.post<any> (`${this.linkurl}approveDefectPostpone`, formData);  
+} 
 GetEstimatedDate(jobForcastId,frequency,pNo,type)
 {
   return this.httpClient.get<any[]>(`${this.linkurl}getEstimationDate/${jobForcastId}/${pNo}/${frequency}/${type}`, httpOptions);

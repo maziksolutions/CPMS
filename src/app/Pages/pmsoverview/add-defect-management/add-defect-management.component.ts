@@ -45,6 +45,7 @@ export class AddDefectManagementComponent implements OnInit {
   severities: any;
   DefectStatus: any;
   RectifiedDate: any;
+  IsDeleted: any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -224,6 +225,7 @@ export class AddDefectManagementComponent implements OnInit {
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);
+          console.log(response.data)
           this.cancelEditComponent();     
           if (response.data.identifiedDate != null){
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
@@ -236,7 +238,8 @@ export class AddDefectManagementComponent implements OnInit {
           }
 
           this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
-          
+          this.IsDeleted = response.data.isDeleted;
+
           this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
           this.CheckCategory();
