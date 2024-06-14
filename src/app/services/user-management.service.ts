@@ -82,8 +82,8 @@ Auth(user:UserModel):Observable<any>{
 
 
 getNotifications(): Observable<any> {  
-return this.httpClient.get<any[]>(`${this.linkurl}getNotifications`, httpOptions);
-}
+  return this.httpClient.get<any[]>(`${this.linkurl}getNotifications/${'PMS'}`, httpOptions);
+  }
 
 //#region CompanyType
 

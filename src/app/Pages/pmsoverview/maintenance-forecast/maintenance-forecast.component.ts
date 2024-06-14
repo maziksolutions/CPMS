@@ -4926,7 +4926,7 @@ dataSourcePostponeDefectList:any[];
         if (data.message) {
           this.swal.success('Postpone status update successfully.')
           this.selectionPost = [];
-          this.closeDefectPostponeApprove();
+          this.closeModalDefectpostponeList();
           this.loadDefectData(0);
         }
       })
