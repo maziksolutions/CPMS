@@ -24,7 +24,7 @@ export class AddDefectManagementComponent implements OnInit {
   @ViewChild('Commentattachments') fileInputComment: ElementRef;
   @ViewChild('attachments') fileInput: ElementRef;
   targetDate:any;submitIdentifiedDate:any;
-  currentDate: any;
+  currentDate: any; CommentEditButton :boolean=false;
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
   defects: any;IsCommentAttachments: boolean = false;
@@ -76,8 +76,8 @@ export class AddDefectManagementComponent implements OnInit {
       defectDescription: [''],
       actionToRectify: [''],
       actionToPrevent: [''],
-      shipComponentId: ['', [Validators.required]],
-      shipComponentName: ['', [Validators.required]],
+      shipComponentId: [''],
+      shipComponentName: [''],
       site: [''],
       defectClassificationId: ['', [Validators.required]],
       otherSeverities: ['', [Validators.required]]
@@ -149,6 +149,7 @@ export class AddDefectManagementComponent implements OnInit {
   get cafm() { return this.commentAttachmentfrm.controls };
 
   cancelEditComponent() {
+    this.CommentEditButton=false;
     $("input").attr("disabled", true);
      $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
@@ -183,6 +184,7 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   editComponent() {
+    this.CommentEditButton=true;
     $("input").attr("disabled", false);
     $("select").attr("disabled", false);
     $("textarea").attr("disabled", false);
@@ -225,7 +227,6 @@ export class AddDefectManagementComponent implements OnInit {
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);
-          console.log(response.data)
           this.cancelEditComponent();     
           if (response.data.identifiedDate != null){
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
@@ -236,10 +237,10 @@ export class AddDefectManagementComponent implements OnInit {
             this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
             this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
           }
-
-          this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
+if(response.data.shipComponentId!=null){
+  this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
+}
           this.IsDeleted = response.data.isDeleted;
-
           this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
           this.CheckCategory();

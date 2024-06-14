@@ -69,7 +69,7 @@ export class MaintenanceForecastComponent implements OnInit {
   postponeDataSource: any[];
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
-  dataWorkOrder: any[];
+  dataWorkOrder: any[];PageTotalDefectList :number=0;
   datasourceCala: any[];
   dataMtoPCalender: any[];
   dataWOrderCalender: any[];
@@ -266,6 +266,7 @@ dataSourcePostponeDefectList:any[];
  AnalysisCriDueMtoP: any;OverduePercentageMtoP: any;DuePercentageMtoP: any;CritOverduePercentageMtoP: any;
  CritDuePercentageMtoP: any;
  defectPostponeForm: FormGroup; 
+  UnReadCount: any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -4587,7 +4588,10 @@ dataSourcePostponeDefectList:any[];
       .subscribe(response => {
         this.defectFlag = status;
         this.dataSourceDefect = response.data;
-        this.PageTotalDefect = response.total;
+       this.UnReadCount =  response.data.filter(x=>x.isRead==false);
+      //  alert(this.UnReadCount)
+      this.PageTotalDefectList = response.total
+        this.PageTotalDefect = this.UnReadCount.length;
       });
   }
 

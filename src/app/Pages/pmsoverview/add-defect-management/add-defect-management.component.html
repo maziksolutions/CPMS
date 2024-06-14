@@ -29,12 +29,12 @@
         <div class="col-auto ms-auto">
           <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
 
-          <button *ngIf="this.DefectStatus!='Closed' && DefectId>0 && this.IsDeleted==false" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
-            <button  type="button" *ngIf="DefectId>0 && this.DefectStatus!='Closed' && this.IsDeleted==false" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+          <button *ngIf="DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
+            <button  type="button" *ngIf="DefectId>0  && this.IsDeleted==false" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
                 (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
                 aria-label=""><i class="fas fa-edit"></i></button>
 
-              <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" *ngIf="this.DefectStatus!='Closed'"
+              <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" 
                 id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""
                 [disabled]="defectForm.invalid || !defectForm.dirty" ><i class="fas fa-save"></i></button>
 
@@ -305,7 +305,7 @@
 
                                   <li class="list-inline-item" *ngIf="(item.isFileAttached>0 && this.userId!=item.userId)|| (this.userId==item.userId) "><a class="chat-option"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Attachment" href="javascript:void(0)" (click)="openAttachmentPopup(item.defectRemarkId,item.vesselId,item.userId)" tooltipPosition="bottom"><span [ngClass]="{attached:item.isFileAttached>0}" class="fas fa-paperclip"></span></a></li>
 
-                                  <li *ngIf="item.userId==userId" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" href="javascript:void(0)" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
+                                  <li *ngIf="item.userId==userId && this.CommentEditButton==true" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" href="javascript:void(0)" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
                                 </ul>
                               </div>
                               <div  [ngClass]="{'bold': item.isRead==false}" class="text-400 fs--2 mb-3 text-600">

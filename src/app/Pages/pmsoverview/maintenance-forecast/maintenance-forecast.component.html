@@ -275,7 +275,7 @@
                     aria-selected="false">Work Order</a></li>    
                     <li class="nav-item"><a class="nav-link" id="tablink4"  data-bs-toggle="tab" (click)="tabSelect('tab4')" href="#tab4" role="tab"
                       aria-selected="false">Postpone Job</a></li>
-                      <li class="nav-item"><a class="nav-link" id="tablink5" (click)="tabSelect('tab5')" data-bs-toggle="tab" href="#tab5" role="tab" aria-selected="false">Defects</a></li>
+                      <li class="nav-item"><a class="nav-link" id="tablink5" (click)="tabSelect('tab5')" data-bs-toggle="tab" href="#tab5" role="tab" aria-selected="false">Defects <span *ngIf="this.PageTotalDefect>0" pTooltip="UnRead Defects" tooltipPosition="bottom">({{this.PageTotalDefect}})</span></a></li>
               </ul>
               <div class="tab-content border-top py-3" id="myTabContent">
 
@@ -1883,7 +1883,7 @@
                           </ng-template>
                         </p-table>
                         <div class="flex justify-content-center">
-                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefect}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="rowsDefect"  [totalRecords]="this.PageTotalDefect" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefectList}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="rowsDefect"  [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                   </div>
 
               </div>
