@@ -7,4 +7,6 @@ export class RightsModel{
     postponeRequest:boolean;
     postponeApproval:boolean;
     hideDefect:boolean;
+    showHiddenDefect:boolean;
+    editDefectComment:boolean;
     }

@@ -583,6 +583,7 @@ dataSourcePostponeDefectList:any[];
       vesselId: [this.VesselId],
       fleetId: [''],
       excel: [''],
+      rights:['']
     });
     this.isMultiSelectDisable = false;
     //this.loadVessels();
@@ -1149,7 +1150,7 @@ dataSourcePostponeDefectList:any[];
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();
-        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight =this.rights.hideDefect= this.rights.viewRight = false;
+        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight =this.rights.hideDefect =this.rights.showHiddenDefect= this.rights.viewRight = false;
       }
       if (!this.rights.viewRight) {
         alert('you have no view right')
@@ -4565,6 +4566,7 @@ dataSourcePostponeDefectList:any[];
     this.selectionDefect = [];
     this.dfm.pageNumber.setValue(this.pageNumberDefect);
     this.dfm.pageSize.setValue(this.rowsDefect);
+    this.dfm.rights.setValue(this.rights.showHiddenDefect);
     if (localStorage.getItem('searchVessel')) {
       this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
