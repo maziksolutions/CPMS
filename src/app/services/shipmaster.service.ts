@@ -454,7 +454,7 @@ GetShipComponentList(vesselId,counterId):Observable<any>{
   .pipe(catchError(this.handleError));
 }
 GetShipComponentLists(formData): Observable<any> {
-  return this.httpClient.get<any[]>(`${this.linkurl}ShipComponentLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword.replace('#','%23')}&VesselId=${formData.vesselId}&CounterId=${formData.counterId}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}ShipComponentLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword?.replace('#','%23')}&VesselId=${formData.vesselId}&CounterId=${formData.counterId}`, httpOptions);
 }
 //#endregion
 

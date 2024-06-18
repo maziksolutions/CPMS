@@ -296,7 +296,7 @@ UpdateLinkData(id) {
 }
 
 onComponentLinkSubmit() {
-  const numSelected = this.dataSourceComp.filter((val) => this.selectionComp?.includes(val));
+  const numSelected = this.dataSourceComp?.filter((val) => this.selectionComp?.includes(val));
   if (numSelected.length <= 0) {
     this.swal.error('There is no child component selected');
     return;

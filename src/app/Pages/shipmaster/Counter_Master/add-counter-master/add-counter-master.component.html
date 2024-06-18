@@ -211,11 +211,11 @@
                           <p-sortIcon field="modelNo"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="counterValue" pResizableColumn >
+                      <th pSortableColumn="currentCounter" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Counter Value
-                          <p-columnFilter type="text" field="counterValue" display="menu"></p-columnFilter>
-                          <p-sortIcon field="counterValue"></p-sortIcon>
+                          <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter>
+                          <p-sortIcon field="currentCounter"></p-sortIcon>
                         </div>      
                       </th>
                       <th pSortableColumn="counterUpdateDate" pResizableColumn >
@@ -236,21 +236,21 @@
                     <td>
                       <p-tableCheckbox [value]="data"></p-tableCheckbox>
                   </td>
-                  <td pTooltip="{{data.shipComponents?.shipComponentName}}" tooltipPosition="bottom">
-                    {{data.shipComponents?.shipComponentName}}
+                  <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                    {{data.shipComponentName}}
                   </td>
-                  <td pTooltip="{{data.shipComponents?.shipComponentCode}}" tooltipPosition="bottom">
+                  <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
                     
-                    <span>{{data.shipComponents?.shipComponentCode}}</span>
+                    <span>{{data.shipComponentCode}}</span>
                   </td>
-                  <td pTooltip="{{data.shipComponents?.category?.categoryName}}" tooltipPosition="bottom">
-                    <span>{{data.shipComponents?.category?.categoryName}}</span>
+                  <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
+                    <span>{{data.categoryName}}</span>
                   </td>
-                  <td pTooltip="{{data.shipComponents?.drawingNo}}" tooltipPosition="bottom">
-                    <span>{{data.shipComponents?.drawingNo}}</span>
+                  <td pTooltip="{{data.drawingNo}}" tooltipPosition="bottom">
+                    <span>{{data.drawingNo}}</span>
                   </td>
-                  <td>
-                    <span>{{data.shipComponents?.modelNo}}</span>
+                  <td pTooltip="{{data.modelNo}}" tooltipPosition="bottom">
+                    <span>{{data.modelNo}}</span>
                   </td>
                   <td>
                     <span> {{data.currentCounter}}</span>
@@ -553,20 +553,20 @@
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
                     <td>
-                        {{data.shipComponents?.shipComponentName}}   
+                        {{data.shipComponentName}}   
                     </td>
                     <td>
-                        <span>{{data.shipComponents?.shipComponentCode}}</span>
+                        <span>{{data.shipComponentCode}}</span>
           
                     </td>
                     <td>
-                        <span>{{data.shipComponents?.category?.categoryName}}</span>
+                        <span>{{data.categoryName}}</span>
                     </td>
                     <td>
-                        {{data.shipComponents?.drawingNo}}
+                        {{data.drawingNo}}
                     </td>
                     <td>
-                        {{data.shipComponents?.modelNo}}
+                        {{data.modelNo}}
                     </td>
                     <td>
                         <span> {{data.currentCounter}}</span>
