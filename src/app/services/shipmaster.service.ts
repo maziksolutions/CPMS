@@ -555,6 +555,12 @@ GetDefectPostponeList(defectId):Observable<any>{
   .pipe(catchError(this.handleError));
 }
 //#endregion
+
+HideDefects(hideDefects: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}hideDefect/`, hideDefects, httpOptions);  
+} 
+
+
 loadShipSpareAssemblyautodata(query:string,vesselId) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchShipSpareAssembly/${query}/${vesselId}`, httpOptions);
 }

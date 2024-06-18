@@ -1149,7 +1149,7 @@ dataSourcePostponeDefectList:any[];
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();
-        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight =this.rights.hideDefect= this.rights.viewRight = false;
       }
       if (!this.rights.viewRight) {
         alert('you have no view right')
@@ -4939,5 +4939,48 @@ dataSourcePostponeDefectList:any[];
   //#endregion
 
 
+//#region  Hide Defects
 
+HideDefects() {
+  var message = ""
+  var title = "";
+
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+    message = "Defect hide successfully.";
+    title = "you want to hide defect."
+
+  // }
+  const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+  if (numSelected.length > 0) {
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.HideDefects(numSelected).subscribe(result => {
+          this.selectionDefect=[];
+          this.swal.success(message);
+          this.loadDefectData(0);
+        })
+
+      }
+    })
+
+  } else {
+    this.swal.info('Select at least one row')
+  }
+}
+
+
+
+//#endregion
 }

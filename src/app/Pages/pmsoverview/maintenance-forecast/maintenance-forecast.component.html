@@ -252,7 +252,9 @@
                                      <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDefect()"
                            aria-label=""><i
                               class="fas fa-file-excel"></i></a>
-
+                              <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
+                              aria-label=""><i
+                                 class="fas fa-eye-slash"></i></a>
 
                </form>
             </div>

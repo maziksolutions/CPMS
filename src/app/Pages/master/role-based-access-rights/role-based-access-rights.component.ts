@@ -19,6 +19,9 @@ export class RoleBasedAccessRightsComponent implements OnInit{
   deleteRight: boolean;
   viewRight: boolean;
   importRight: boolean;
+  ShowHiddenDefect: boolean;
+  HideDefect: boolean;
+  EditDefectComment: boolean;
   userPositionId:any;
   pageCategoryId:any;
   positionRoles:any;
@@ -117,6 +120,18 @@ export class RoleBasedAccessRightsComponent implements OnInit{
           this.postponeRequest = event.target.checked;
           this.addRight =  this.ammendRight = this.deleteRight = this.viewRight=this.importRight=this.postponeApproval = false;
           break;
+          case "ShowHiddenDefect":
+          this.ShowHiddenDefect = event.target.checked;
+          this.addRight =  this.ammendRight = this.deleteRight = this.viewRight=this.importRight=this.postponeApproval = this.postponeRequest=false;
+          break;
+          case "HideDefect":
+            this.HideDefect = event.target.checked;
+            this.addRight =  this.ammendRight = this.deleteRight = this.viewRight=this.importRight=this.postponeApproval = this.postponeRequest=this.ShowHiddenDefect = false;
+            break;
+            case "EditDefectComment":
+              this.EditDefectComment = event.target.checked;
+              this.addRight =  this.ammendRight = this.deleteRight = this.viewRight=this.importRight=this.postponeApproval = this.postponeRequest=this.ShowHiddenDefect =this.HideDefect=false;
+              break;
     }
  
     var jsonObj = {
@@ -130,7 +145,10 @@ export class RoleBasedAccessRightsComponent implements OnInit{
       importRight:this.importRight,
       postponeApproval:this.postponeApproval,
       postponeRequest:this.postponeRequest,
-      userPositionId:this.userPositionId
+      userPositionId:this.userPositionId,
+      showHiddenDefect:this.ShowHiddenDefect,
+      hideDefect:this.HideDefect,
+      editDefectComment:this.EditDefectComment,
     };
 this.unitmasterService.addRights(jsonObj).subscribe((response)=>{
 },(error)=>{
@@ -174,6 +192,9 @@ console.log(error);
         viewRight:true,
         importRight:true, postponeApproval:true,
         postponeRequest:true,
+        showHiddenDefect:true,
+        hideDefect:true,
+        editDefectComment:true,
         userPositionId:this.userPositionId
       };
        this.unitmasterService.addRights(jsonObj).subscribe((response)=>{
