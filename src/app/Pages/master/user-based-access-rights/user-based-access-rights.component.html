@@ -28,12 +28,13 @@
             <div class="col-md-3">
                 <div class="list-group list-group-flush">
                     <li class="list-group-item bg-light text-bold-600 text-dark">Select User</li>
+                    <div style="max-height: 60vh!important; overflow-y: scroll;">
                     <button type="button" class="list-group-item list-group-item-action" aria-current="true"
                       *ngFor="let item of users" (click)="loadUserBasedRights(item.userId)"
-                      [ngClass]="{ 'active-node': userId === item.userId }" >
+                      [ngClass]="{ 'active-node': userId === item.userId }">
                       <span style="font-size: 13px;">{{item.firstName}} {{item.lastName}}</span>
                     </button>
-                    <hr>
+                  </div>                  
                   </div>
             </div>
 
@@ -55,6 +56,10 @@
                                         <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Export" tooltipPosition="bottom"><i class="fa fa-file-export"></i></a></th>
                                         <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Postpone Request" tooltipPosition="bottom"><i class="fa fa-calendar-times" aria-hidden="true"></i></a></th>
                                         <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Postpone Approval" tooltipPosition="bottom"><i class="fas fa-calendar-check"></i></a></th>
+                                        <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Show Hidden Defect" tooltipPosition="bottom"><i class="fa fa-eye" aria-hidden="true" ></i></a></th>
+                                        <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Hide Defect" tooltipPosition="bottom"><i class="fas fa-eye-slash" aria-hidden="true"></i></a></th>
+                                        <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Edit Comment" tooltipPosition="bottom">
+                                          <i class="fas fa-solid fa-comment" aria-hidden="true" ></i></a></th>
                                         <th class="th-sm">&nbsp;</th>
                                       </tr>
                                   </thead>
@@ -94,6 +99,18 @@
                                     <div><input type="checkbox" [value]="item.pageId"
                                                 [checked]="item.postponeApproval" (click)="saveAccessRight($event,'PostponeApproval')"></div>
                                         </td>
+                                        <td *ngIf="item.specialFields==true">
+                                          <div><input type="checkbox" [value]="item.pageId"
+                                                      [checked]="item.showHiddenDefect" (click)="saveAccessRight($event,'ShowHiddenDefect')"></div>
+                                              </td>
+                                              <td *ngIf="item.specialFields==true">
+                                                <div><input type="checkbox" [value]="item.pageId"
+                                                            [checked]="item.hideDefect" (click)="saveAccessRight($event,'HideDefect')"></div>
+                                                    </td>
+                                                    <td *ngIf="item.specialFields==true">
+                                                      <div><input type="checkbox" [value]="item.pageId"
+                                                                  [checked]="item.editDefectComment" (click)="saveAccessRight($event,'EditDefectComment')"></div>
+                                                          </td>
                                     </tr>
                                   </tbody>
                             </table>
@@ -120,12 +137,13 @@
             <div class="col-md-3">
                 <div class="list-group list-group-flush">
                     <li class="list-group-item bg-light text-bold-600 text-dark">Select User</li>
+                    <div style="max-height: 60vh!important; overflow-y: scroll;">
                     <button type="button" class="list-group-item list-group-item-action" aria-current="true"
                       *ngFor="let item of vesselUsers" (click)="loadvesselUserRights(item.userId)"
                       [ngClass]="{ 'active-node': userId === item.userId }" >
                       <span style="font-size: 13px;">{{item.firstName}} {{item.lastName}}</span>
                     </button>
-                    <hr>
+                  </div>
                   </div>
             </div>
 
@@ -147,6 +165,11 @@
                                             <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Export" tooltipPosition="bottom"><i class="fa fa-file-export"></i></a></th>
                                             <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Postpone Request" tooltipPosition="bottom"><i class="fa fa-calendar-times" aria-hidden="true"></i></a></th>
                                             <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Postpone Approval" tooltipPosition="bottom"><i class="fas fa-calendar-check"></i></a></th>
+                                            
+                                            <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Show Hidden Defect" tooltipPosition="bottom"><i class="fa fa-eye" aria-hidden="true" ></i></a></th>
+                                            <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Hide Defect" tooltipPosition="bottom"><i class="fas fa-eye-slash" aria-hidden="true"></i></a></th>
+                                            <th class="th-sm" style="width: 20px;"><a href="javascript:void(0);" style="color: #333;" pTooltip="Edit Comment" tooltipPosition="bottom">
+                                              <i class="fas fa-solid fa-comment" aria-hidden="true" ></i></a></th>
                                             <th class="th-sm">&nbsp;</th>
                                           </tr>
                                       </thead>
@@ -186,6 +209,18 @@
                                         <div><input type="checkbox" [value]="item.pageId"
                                                     [checked]="item.postponeRequest" (click)="saveAccessRight($event,'PostponeRequest')"></div>
                                             </td>
+                                            <td *ngIf="item.specialFields==true">
+                                              <div><input type="checkbox" [value]="item.pageId"
+                                                          [checked]="item.showHiddenDefect" (click)="saveAccessRight($event,'ShowHiddenDefect')"></div>
+                                                  </td>
+                                                  <td *ngIf="item.specialFields==true">
+                                                    <div><input type="checkbox" [value]="item.pageId"
+                                                                [checked]="item.hideDefect" (click)="saveAccessRight($event,'HideDefect')"></div>
+                                                        </td>
+                                                        <td *ngIf="item.specialFields==true">
+                                                          <div><input type="checkbox" [value]="item.pageId"
+                                                                      [checked]="item.editDefectComment" (click)="saveAccessRight($event,'EditDefectComment')"></div>
+                                                              </td>
                                         </tr>
                                       </tbody>
                                 </table>

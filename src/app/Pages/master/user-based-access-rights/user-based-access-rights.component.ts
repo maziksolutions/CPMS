@@ -19,6 +19,9 @@ export class UserBasedAccessRightsComponent implements OnInit{
   vesselRights: any;
   postponeRequest: boolean;
   postponeApproval: boolean;
+  ShowHiddenDefect: boolean;
+ HideDefect: boolean;
+ EditDefectComment: boolean;
   userId: any;
   addRight: boolean;
   ammendRight: boolean;
@@ -75,7 +78,6 @@ export class UserBasedAccessRightsComponent implements OnInit{
       this.unitmasterService.getRightsByUser(userId, "PMS")
         .subscribe((response) => {
           this.rights = response.data;
-  
         }, (error) => {
           console.log(error);
         })
@@ -118,10 +120,22 @@ export class UserBasedAccessRightsComponent implements OnInit{
           this.postponeApproval = event.target.checked;
           this.addRight = this.ammendRight = this.deleteRight = this.viewRight = this.importRight = this.postponeRequest = false;
           break;
-        case "PostponeRequest":
+          case "PostponeRequest":
           this.postponeRequest = event.target.checked;
           this.addRight = this.ammendRight = this.deleteRight = this.viewRight = this.importRight = this.postponeApproval = false;
           break;
+          case "ShowHiddenDefect":
+          this.ShowHiddenDefect = event.target.checked;
+          this.addRight = this.ammendRight = this.deleteRight = this.viewRight = this.importRight = this.postponeRequest  =  this.postponeApproval = false;
+          break;
+          case "HideDefect":
+            this.HideDefect = event.target.checked;
+            this.addRight = this.ammendRight = this.deleteRight = this.viewRight = this.importRight = this.postponeRequest  =  this.postponeApproval = this.ShowHiddenDefect=false;
+            break;
+            case "EditDefectComment":
+              this.EditDefectComment = event.target.checked;
+              this.addRight = this.ammendRight = this.deleteRight = this.viewRight = this.importRight = this.postponeRequest  =  this.postponeApproval = this.ShowHiddenDefect=this.HideDefect=false;
+              break;
       }
   
       var jsonObj = {
@@ -136,6 +150,9 @@ export class UserBasedAccessRightsComponent implements OnInit{
         importRight: this.importRight,
         postponeApproval: this.postponeApproval,
         postponeRequest: this.postponeRequest,
+        showHiddenDefect:this.ShowHiddenDefect,
+        hideDefect:this.HideDefect,
+        editDefectComment:this.EditDefectComment,
         userId: this.userId
       };
       this.unitmasterService.addUserRights(jsonObj).subscribe((response) => {
@@ -157,6 +174,9 @@ export class UserBasedAccessRightsComponent implements OnInit{
           importRight: true,
           postponeApproval: true,
           postponeRequest: true,
+          showHiddenDefect: true,
+          hideDefect: true,
+          editDefectComment: true,
           userId: this.userId,
           firstName: this.firstName,
           lastName: this.lastName,
@@ -176,7 +196,6 @@ export class UserBasedAccessRightsComponent implements OnInit{
           selector.each(function () {
             this.checked = this_.checked ? true : false;
             $(selector.value).prop('checked', this.checked);
-  
           });
         });
       });
