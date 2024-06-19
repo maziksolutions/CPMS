@@ -590,6 +590,7 @@ export class PmsOverviewComponent implements OnInit {
     this.dataSpareSource = [];
     this.attachmentdataSource = [];
     this.pageTotalMaker = 0;
+    this.shipComponentData = [];
     this.sfm.makerId.setValue(id);
     this.dataSource = [];
     this.activeMaker = id;
