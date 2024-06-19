@@ -633,7 +633,7 @@ dataSourcePostponeDefectList:any[];
         $('.nav-tabs a[href="#tab5"]').tab('show');
         $('#tablink5').addClass('active');
         this.activeTab = 'tab5';
-        this.loadDefectData(0);
+        this.loadUserFleetData();
       }
       else {
         //$('#tab1').tab('show');      
@@ -4167,8 +4167,6 @@ dataSourcePostponeDefectList:any[];
 
 
   loadUserFleetData() {
-
-
     this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
       .subscribe(response => {
 
@@ -4183,6 +4181,7 @@ dataSourcePostponeDefectList:any[];
   }
 
   filteredVessels(id) {
+    //alert(id)
     this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
@@ -4220,8 +4219,11 @@ dataSourcePostponeDefectList:any[];
     else if (this.activeTab == 'tab3') {
       this.loadWorkOrder(0);
     }
+else if(this.activeTab == 'tab4'){
+  this.loadJobPostpone(0);
+}
     else {
-      this.loadJobPostpone(0);
+      this.loadDefectData(0);
     }
   }
 
@@ -4709,10 +4711,7 @@ dataSourcePostponeDefectList:any[];
 
 
   generateExcelDefect() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get Defect details.")
-    }
-    else {
+    
       this.selectionDefect = [];
       this.dfm.pageNumber.setValue(this.pageNumberDefect);
       this.dfm.pageSize.setValue(this.rowsDefect);
@@ -4722,7 +4721,7 @@ dataSourcePostponeDefectList:any[];
         this.VesselId = localStorage.getItem('searchVessel');
       }
       if (localStorage.getItem('searchFleet')) {
-
+  
         this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
         this.FleetId = localStorage.getItem('searchFleet');
       }
@@ -4743,11 +4742,10 @@ dataSourcePostponeDefectList:any[];
             this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
 
         });
-    }
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: item.defectNumber,Description:item.defectDescription,
+      VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect==true?item.defectNumber:item.externalCode,Description:item.defectDescription,
       ShipComponent: item.shipComponentName,Category: item.categoryName,DefectType: item.defectType,
       DefectSeverity:item.defectSeverity,IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
       RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),JobAssignedOn:item.jobAssignedType,JobAssignedTo:item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired,Status : item.defectStatus,  

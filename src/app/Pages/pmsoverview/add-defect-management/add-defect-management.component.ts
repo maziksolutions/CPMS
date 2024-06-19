@@ -13,6 +13,8 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import { environment } from 'src/environments/environment';
 import { DialogService } from 'primeng/dynamicdialog';
 import * as moment from 'moment';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
+import { RightsModel } from '../../Models/page-rights';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-defect-management',
@@ -24,7 +26,7 @@ export class AddDefectManagementComponent implements OnInit {
   @ViewChild('Commentattachments') fileInputComment: ElementRef;
   @ViewChild('attachments') fileInput: ElementRef;
   targetDate:any;submitIdentifiedDate:any;
-  currentDate: any; CommentEditButton :boolean=false;
+  currentDate: any; CommentEditButton :boolean=false; rights: RightsModel;
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
   defects: any;IsCommentAttachments: boolean = false;
@@ -120,6 +122,7 @@ export class AddDefectManagementComponent implements OnInit {
       description: ['', [Validators.required]],
       vesselId: [this.VesselId]
     })
+    this.loadRights();
     this.loadCategory();
      this.loadDefectType();
     this.loadDefectSeverity();
@@ -219,7 +222,22 @@ export class AddDefectManagementComponent implements OnInit {
     this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
     this.dfm.targetDate.setValue(this.targetDate);
   }
-
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.maintenanceForecast).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight =this.rights.hideDefect =this.rights.showHiddenDefect= this.rights.viewRight =this.rights.editDefectComment=false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
 
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
