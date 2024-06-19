@@ -2172,8 +2172,13 @@ dataSourcePostponeDefectList:any[];
           this.DuePercentage= this.getPercent(this.AnalysisTotal,this.AnalysisDue);
           this.CritJobsOverdue= this.getPercent(this.AnalysisTotal,this.AnalysisCriOverDue);
           this.CritJobsDue= this.getPercent(this.AnalysisTotal,this.AnalysisCriDue);
-          this.ngxUiLoaderService.stop();
+          
         }
+        else{
+          this.dataDirectJobSource = [];
+          this.directPageTotal = 0;
+        }
+        this.ngxUiLoaderService.stop();
       },
         (error) => {
           console.log(error);
