@@ -445,7 +445,9 @@
                         <h6 class="mb-md-0 mb-lg-2">Jobs Overdue</h6>
                         <span class="badge rounded-pill badge-soft-danger"> {{this.OverduePercentage}}%</span> </div>
                       <div class="col-auto">
-                        <h4 class="fs-3 fw-normal text-700">{{AnalysisOverDue}}</h4>
+                        <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisOverDue}}</h4>
+                        <span *ngIf="this.SimplePagination=='Yes'"class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotal}}</span>
+                        <span *ngIf="this.SearchPagination=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotalSearch}}</span>
                       </div>
                     </div>
                   </div>
@@ -460,7 +462,9 @@
                         <h6 class="mb-md-0 mb-lg-2">Jobs Due</h6>
                         <span class="badge rounded-pill badge-soft-success"> {{this.DuePercentage}}%</span> </div>
                       <div class="col-auto">
-                        <h4 class="fs-3 fw-normal text-700">{{AnalysisDue}}</h4>
+                        <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisDue}}</h4>
+                        <span *ngIf="this.SimplePagination=='Yes'"class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotal}}</span>
+                        <span *ngIf="this.SearchPagination=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotalSearch}}</span>
                       </div>
                     </div>
                   </div>
@@ -475,7 +479,9 @@
                         <h6 class="mb-md-0 mb-lg-2">Critical Jobs Overdue</h6>
                         <span class="badge rounded-pill badge-soft-danger"> {{this.CritJobsOverdue}}%</span> </div>
                       <div class="col-auto">
-                        <h4 class="fs-3 fw-normal text-700">{{AnalysisCriOverDue}}</h4>
+                        <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisCriOverDue}}</h4>
+                        <span *ngIf="this.SimplePagination=='Yes'"class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotal}}</span>
+                        <span *ngIf="this.SearchPagination=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotalSearch}}</span>
                       </div>
                     </div>
                   </div>
@@ -490,7 +496,9 @@
                         <h6 class="mb-md-0 mb-lg-2">Critical Jobs Due</h6>
                         <span class="badge rounded-pill badge-soft-success"> {{this.CritJobsDue}}%</span> </div>
                       <div class="col-auto">
-                        <h4 class="fs-3 fw-normal text-700">{{AnalysisCriDue}}</h4>
+                        <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisCriDue}}</h4>
+                        <span *ngIf="this.SimplePagination=='Yes'"class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotal}}</span>
+                        <span *ngIf="this.SearchPagination=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.directPageTotalSearch}}</span>
                       </div>
                     </div>
                   </div>
@@ -856,7 +864,9 @@
                             <h6 class="mb-md-0 mb-lg-2">Jobs Overdue</h6>
                             <span class="badge rounded-pill badge-soft-danger"> {{this.OverduePercentageMtoP}}%</span> </div>
                           <div class="col-auto">
-                            <h4 class="fs-3 fw-normal text-700">{{AnalysisOverDueMtoP}}</h4>
+                            <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisOverDueMtoP}}</h4>
+                            <span *ngIf="this.PaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanPageTotal}}</span>
+                            <span *ngIf="this.SearchPaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanSearchPageTotal}}</span>
                           </div>
                         </div>
                       </div>
@@ -871,7 +881,9 @@
                             <h6 class="mb-md-0 mb-lg-2">Jobs Due</h6>
                             <span class="badge rounded-pill badge-soft-success"> {{this.DuePercentageMtoP}}%</span> </div>
                           <div class="col-auto">
-                            <h4 class="fs-3 fw-normal text-700">{{AnalysisDueMtoP}}</h4>
+                            <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisDueMtoP}}</h4>
+                            <span *ngIf="this.PaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanPageTotal}}</span>
+                            <span *ngIf="this.SearchPaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanSearchPageTotal}}</span>
                           </div>
                         </div>
                       </div>
@@ -886,7 +898,9 @@
                             <h6 class="mb-md-0 mb-lg-2">Critical Jobs Overdue</h6>
                             <span class="badge rounded-pill badge-soft-danger"> {{this.CritOverduePercentageMtoP}}%</span> </div>
                           <div class="col-auto">
-                            <h4 class="fs-3 fw-normal text-700">{{AnalysisCriOverDueMtoP}}</h4>
+                            <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisCriOverDueMtoP}}</h4>
+                            <span *ngIf="this.PaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanPageTotal}}</span>
+                            <span *ngIf="this.SearchPaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanSearchPageTotal}}</span>
                           </div>
                         </div>
                       </div>
@@ -901,7 +915,9 @@
                             <h6 class="mb-md-0 mb-lg-2">Critical Jobs Due</h6>
                             <span class="badge rounded-pill badge-soft-success"> {{this.CritDuePercentageMtoP}}%</span> </div>
                           <div class="col-auto">
-                            <h4 class="fs-3 fw-normal text-700">{{AnalysisCriDueMtoP}}</h4>
+                            <h4 class="fs-3 fw-normal text-700" style="text-align: right;">{{AnalysisCriDueMtoP}}</h4>
+                            <span *ngIf="this.PaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanPageTotal}}</span>
+                            <span *ngIf="this.SearchPaginationMtoP=='Yes'" class="badge rounded-pill badge-soft-info mb-lg-2">{{this.mToPlanSearchPageTotal}}</span>
                           </div>
                         </div>
                       </div>
