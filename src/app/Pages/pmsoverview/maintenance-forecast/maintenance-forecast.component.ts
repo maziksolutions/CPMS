@@ -1034,9 +1034,10 @@ dataSourcePostponeDefectList:any[];
     }
     else {
       this.selectionDefect = [];
-      this.loadDefectData(0);
       this.loadReasonMasterofDefect();
       this.loadUsers();
+      this.loadDefectData(0);
+      
     }
 
   }

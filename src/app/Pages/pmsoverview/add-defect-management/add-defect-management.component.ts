@@ -48,12 +48,14 @@ export class AddDefectManagementComponent implements OnInit {
   DefectStatus: any;
   RectifiedDate: any;
   IsDeleted: any;
+  targetVesselId: any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
     $('#maintenanceForecast').addClass('active');
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
+    this.targetVesselId = environment.vesselId;
     this.DefectId = this.route.snapshot.paramMap.get('id');
     this.VesselId = this.route.snapshot.paramMap.get('vesselId');
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
@@ -128,7 +130,9 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
-
+if(this.targetLoc=='Vessel'){ 
+  this.defectForm.controls.vesselId.setValue(this.targetVesselId);
+}
     if (parseInt(this.DefectId) > 0) {
       // this.cancelEditComponent();
       this.defectForm.controls.others.disable();
@@ -306,7 +310,8 @@ if(response.data.shipComponentId!=null){
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
-          this.vessels = response.data;
+          if(this.targetLoc=='Vessel')this.vessels = response.data.filter(x=>x.vesselId==this.targetVesselId);
+           else this.vessels = response.data;
         } else {
           this.vessels = [];
         }
@@ -367,7 +372,6 @@ if(response.data.shipComponentId!=null){
 
 
   onSubmit() {
-
   if (this.defectForm.invalid) {
     this.swal.error("Please enter all mandatory fields.")
     return;
@@ -387,8 +391,7 @@ return;
   // this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
   // this.dfm.targetDate.setValue(this.targetDate);
 
-  this.targetLoc = environment.location;
-  if (this.targetLoc == 'Vessel' || this.VesselSelect == true) {
+  if (this.targetLoc == 'Vessel') {
     this.defectForm.controls.site.setValue('Vessel');
   }
   else {

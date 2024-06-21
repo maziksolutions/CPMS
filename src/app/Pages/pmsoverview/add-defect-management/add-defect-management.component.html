@@ -52,7 +52,7 @@
         <div class="row g-3 mb-3">	
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-2">Vessels</h6>
-            <select class="form-control form-small form-select" formControlName="vesselId" required>
+            <select class="form-control form-small form-select" id="vesselIdd" formControlName="vesselId" required>
                 <option value="" disabled>Select Vessel</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
