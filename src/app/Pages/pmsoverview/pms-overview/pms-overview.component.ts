@@ -110,6 +110,7 @@ export class PmsOverviewComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
     if (environment.location == 'Vessel')
       this.vesselName = environment.vesselname;

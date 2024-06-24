@@ -90,6 +90,7 @@ export class InventoryExplorerComponent {
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
+    $('#maintenanceForecast').removeClass('active');
     this.purchaseUrl=environment.purl; 
     this.userId = localStorage.getItem(Keys.userId);;
     const userSession = localStorage.getItem(Keys.token);

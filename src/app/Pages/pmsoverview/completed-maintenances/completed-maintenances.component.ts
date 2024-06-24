@@ -33,6 +33,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,
     private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService) { }
     ngOnInit(): void {
+      $('#maintenanceForecast').removeClass('active');
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {

@@ -49,6 +49,7 @@ export class AddDefectManagementComponent implements OnInit {
   RectifiedDate: any;
   IsDeleted: any;
   targetVesselId: any;
+  patchVesselId: any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -187,7 +188,6 @@ if(this.targetLoc=='Vessel'){
     this.CheckCategory();
     this.CheckDefectType();
     this.CheckDefectSeverity();
-    
   }
 
   editComponent() {
@@ -203,6 +203,9 @@ if(this.targetLoc=='Vessel'){
     // this.CheckStatus();
     $("#btnBack").attr("disabled", false);
 
+    if(this.DefectId>0){
+    $("#vesselIdd").attr("disabled", true);
+  }
     // if (this.JobEditForm.controls.asRequired.value == true) {
     //   this.JobEditForm.controls.frequencyType.disable();
     //   this.JobEditForm.controls.frequencyType.reset();
@@ -265,6 +268,7 @@ if(response.data.shipComponentId!=null){
           this.IsDeleted = response.data.isDeleted;
           this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
+          this.patchVesselId = response.data.vesselId;
           this.CheckCategory();
           this.CheckDefectType();
           this.CheckDefectSeverity();
@@ -403,7 +407,9 @@ return;
   const formData = new FormData();
   if (this.DefectId > 0) {
     this.defectForm.controls.defectId.setValue(this.DefectId);
+    this.defectForm.controls.vesselId.setValue(this.patchVesselId);
   }
+  
   formData.append('data', JSON.stringify(this.defectForm.value));
   this.shipmasterService.AddDefectData(formData)
     .subscribe(data => {

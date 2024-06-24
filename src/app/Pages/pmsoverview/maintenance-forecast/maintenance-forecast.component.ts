@@ -570,6 +570,8 @@ dataSourcePostponeDefectList:any[];
     }
     this.loadRights();
     this.loadFleetVessels();
+    this.loadUsers();
+    this.loadReasonMasterofDefect();
     this.targetLoc = environment.location;
     if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
@@ -4986,7 +4988,43 @@ HideDefects() {
   }
 }
 
+UnHideDefects() {
+  var message = ""
+  var title = "";
 
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+    message = "Defect Unhide successfully.";
+    title = "you want to Unhide defect."
+
+  // }
+  const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+console.log(numSelected)
+  if (numSelected.length > 0) {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.UnHideDefects(numSelected).subscribe(result => {
+          this.selectionDefect=[];
+          this.swal.success(message);
+          this.loadDefectData(0);
+        })
+      }
+    })
+
+  } else {
+    this.swal.info('Select at least one row')
+  }
+}
 
 //#endregion
 }

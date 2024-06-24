@@ -57,6 +57,7 @@ export class CounterUpdateComponent implements OnInit {
   }
   ngOnInit(): void {
     $('#counterUpdate').addClass('active');
+    $('#maintenanceForecast').removeClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")

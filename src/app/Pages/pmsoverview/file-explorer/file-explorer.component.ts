@@ -11,7 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { environment } from 'src/environments/environment';
 import { TreeNode } from 'primeng/api';
-
+let $:any;
 @Component({
   selector: 'app-file-explorer',
   templateUrl: './file-explorer.component.html',
@@ -34,6 +34,7 @@ export class FileExplorerComponent implements OnInit{
   ) { }
 
   ngOnInit(): void {
+    $('#maintenanceForecast').removeClass('active');
     const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {

@@ -559,7 +559,9 @@ GetDefectPostponeList(defectId):Observable<any>{
 HideDefects(hideDefects: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}hideDefect/`, hideDefects, httpOptions);  
 } 
-
+UnHideDefects(hideDefects: any[]): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}unHideDefects/`, hideDefects, httpOptions);  
+} 
 
 loadShipSpareAssemblyautodata(query:string,vesselId) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchShipSpareAssembly/${query}/${vesselId}`, httpOptions);
