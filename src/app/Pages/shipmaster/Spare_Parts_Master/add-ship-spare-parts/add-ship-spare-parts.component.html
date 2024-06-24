@@ -84,7 +84,7 @@
                                     <label for="" class="m-b-5">Spare Assembly</label>
                                     <!-- <h6 class="text-900 mb-1">Spare Assembly</h6> -->
                                     <fieldset class="form-group mb-0">
-                                      <p-autoComplete field="spareAssembly" [minLength]="3" formControlName="spareAssembly"
+                                      <p-autoComplete field="spareAssembly" [minLength]="3" formControlName="spareAssemblyName"
                                       styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchSpareAssembly($event)"
                                       (onSelect)="getEngPosts($event.value)">
                                       <ng-template let-selected pTemplate="item">

@@ -95,7 +95,7 @@ export class AddShipSparePartsComponent implements OnInit{
       ppe: [''],
       autoReOrder: [''],
       partPositionNumber:[''],
-      spareAssembly:[''],
+      spareAssemblyName:[''],
     });
     this.otherfrm = this.fb.group({
       shipSpareId: [0],
@@ -236,7 +236,7 @@ console.log(error);
           this.shipSparePartsForm.patchValue(response.data);
           this.pkey = response.data.shipSpareId;
           this.otherfrm.patchValue(response.data);
-          this.fm.spareAssembly.setValue(response.data.spareAssembly.spareAssembly);
+          this.fm.spareAssemblyName.setValue(response.data.spareAssembly.spareAssembly);
           this.cancelEditComponent();
         }
       },
@@ -292,7 +292,6 @@ console.log(error);
 //   this.swal.error('Please select the vessel from list page then click om add button')
 //   return;
 // }
-
     formData.append('data', JSON.stringify(this.shipSparePartsForm.value));
     this.shipmasterService.AddShipSpareParts(formData)
       .subscribe(data => {
@@ -601,16 +600,17 @@ searchSpareAssembly($event: any) {
     this.swal.error('Please select vessel');
     return;
   }
-
   this.shipmasterService.loadShipSpareAssemblyautodata($event.query, this.fm.vesselId.value).subscribe(
     (response) => {
       this.selected = response;
+      console.log(this.selected)
     }
   );
 }
 
 getEngPosts(event) {
-  this.fm.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
+  this.fm.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId );
+  this.shipSparePartsForm.controls.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
   this.shipSparePartsForm.controls.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
 }
 }
