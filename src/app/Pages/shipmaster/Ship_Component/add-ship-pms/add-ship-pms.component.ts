@@ -278,12 +278,9 @@ export class AddShipPmsComponent implements OnInit{
       this.loadStoragePositions();
      // this.loadSpareAssembly();
       this.loadCategory();
-      if (parseInt(this.ShipCompId) > 0) {
-        
-        
+      if (parseInt(this.ShipCompId) > 0) { 
         this.loadResponsibility();
-        this.UpdateComponentData(this.ShipCompId);
-        this.cancelEditComponent();
+        this.UpdateComponentData(this.ShipCompId);       
               
       } else
         this.editComponent();     
@@ -762,10 +759,9 @@ this.slfm.isSimilar.setValue(false);
     this.shipmasterService.GetShipPmsComponentyId(id)
       .subscribe((response) => {
         if (response.status) {
-          this.shipComponentForm.patchValue(response.data);
-          this.cancelEditComponent();
+          this.shipComponentForm.patchValue(response.data);         
           this.componentName = this.shipComponentForm.controls.shipComponentName.value;
-          
+          this.cancelEditComponent();          
         }
       },
         (error) => {

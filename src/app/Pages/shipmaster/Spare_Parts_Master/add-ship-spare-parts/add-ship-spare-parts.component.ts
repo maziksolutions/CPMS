@@ -136,7 +136,7 @@ this.componentSearchForm= this.fb.group({
     if(this.ShipSpareId>0)
     {
     this.getdataById(this.ShipSpareId);
-    this.cancelEditComponent();
+    //this.cancelEditComponent();
     }
   }
   get fm() { return this.shipSparePartsForm.controls };
