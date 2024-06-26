@@ -603,7 +603,6 @@ searchSpareAssembly($event: any) {
   this.shipmasterService.loadShipSpareAssemblyautodata($event.query, this.fm.vesselId.value).subscribe(
     (response) => {
       this.selected = response;
-      console.log(this.selected)
     }
   );
 }
