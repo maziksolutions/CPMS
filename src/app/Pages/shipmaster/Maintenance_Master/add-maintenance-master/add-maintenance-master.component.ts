@@ -242,7 +242,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       this.loadmaintenanceJobLink(0);
       if (parseInt(this.ShipMaintenanceId) > 0) {
         this.getdatabymaintenance(this.ShipMaintenanceId);
-        this.cancelEditComponent();
+        //this.cancelEditComponent();
       }
       else {
         this.loadReference();
@@ -341,8 +341,8 @@ export class AddMaintenanceMasterComponent  implements OnInit {
               this.loadEditReference(documentReference,procedureReference);
               this.loadEditProcedure(safetyProcedure,operationalProcedure);
               this.loadEditShipProcedure(operationalProcedure);
-  this.loadEditShipReference(procedureReference);
-  this.cancelEditComponent();
+              this.loadEditShipReference(procedureReference);
+              this.cancelEditComponent();
             if (response.data.manualWindow == true) {
               $("#windowStart").attr("readonly", false);
               $("#windowEnd").attr("readonly", false);
@@ -536,8 +536,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
             this.swal.success('Added successfully.');
             //  this.ComponentId = data.componentId;
             this.cancelEditComponent();
-          }
-  
+          }  
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
             //  this.ComponentId = data.componentId;

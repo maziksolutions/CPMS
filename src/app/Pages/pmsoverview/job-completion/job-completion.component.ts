@@ -396,7 +396,7 @@ export class JobCompletionComponent implements OnInit{
    // this.swal.error('Please select the Completion Date.');
    // return;
  }
- if(this.fm.currentCounterValue.value==''|| this.fm.currentCounterValue.value==null){
+ if(this.isCounterBased > 0 && (this.fm.currentCounterValue.value==''|| this.fm.currentCounterValue.value==null)){
    $("#currentCounterValue").addClass('ng-invalid');
    message += '-Please enter the current counter reading.\n';
    // this.swal.error('Please enter the Current Counter Reading.');

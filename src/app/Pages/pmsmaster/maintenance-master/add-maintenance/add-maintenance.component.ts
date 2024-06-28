@@ -1249,8 +1249,9 @@ editComponent() {
    this.maintenancefrm.controls.alternateFrequency.reset();
  }
 }
-cancelEditComponent() {  
+cancelEditComponent() {    
   this.isMultiSelectDisable=true;
+
   $("#tab1 :input").attr("disabled", true);
   $("#tab3 :input").attr("disabled", true); 
 

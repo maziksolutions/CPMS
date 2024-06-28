@@ -142,11 +142,11 @@
                           <p-dropdown 
                           [options]="componentTypes"
                           optionLabel="componentType"
-                          dataKey="componentTypeId" 
+                           dataKey="componentTypeId" 
+                          [disabled]="isMultiSelectDisable"
                            optionValue="componentTypeId"
                           formControlName="componentTypeId"
-                          [filter]="true"
-                          [disabled]="isMultiSelectDisable"
+                          [filter]="true"                         
                           filterBy="componentType"
                           [showClear]="true"
                           placeholder="Select Component Type">
