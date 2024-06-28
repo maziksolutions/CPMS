@@ -121,7 +121,6 @@ this.componentSearchForm= this.fb.group({
       keyword: [''],
       shipSpareId:[this.ShipSpareId]
 });
-
     
     this.loadRights();
     this.getVesselDetails();
