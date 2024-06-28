@@ -759,9 +759,11 @@ this.slfm.isSimilar.setValue(false);
     this.shipmasterService.GetShipPmsComponentyId(id)
       .subscribe((response) => {
         if (response.status) {
-          this.shipComponentForm.patchValue(response.data);         
+          this.shipComponentForm.patchValue(response.data); 
           this.componentName = this.shipComponentForm.controls.shipComponentName.value;
-          
+          if(response.data.componentId !=null || response.data.componentId >0){
+            this.shipComponentForm.controls.componentCode.setValue(response.data.componentMaster.componentCode)
+          }
         }
       },
         (error) => {
