@@ -90,7 +90,7 @@
                             {{item.componentCode | titlecase}} &nbsp;({{item.componentName}})
                           </option>
                         </select> -->
-                        <div class="dropdownwithset">
+                        <!-- <div class="dropdownwithset">
                           <p-dropdown 
                           [options]="components"
                           optionLabel="componentCode"
@@ -113,7 +113,18 @@
                           </div>
                       </ng-template>        
                         </p-dropdown>
-                      </div>
+                      </div> -->
+                      <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="componentCode"
+         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchComponents($event)"
+         (onSelect)="getEngPostsComp($event.value)">
+         <ng-template let-selected pTemplate="item">
+             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                 <div>
+                   {{selected.componentCode}}
+                 </div>
+             </div>
+         </ng-template>
+     </p-autoComplete>
                       </fieldset>
                     </div>
     

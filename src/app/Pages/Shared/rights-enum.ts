@@ -25,7 +25,9 @@ export enum registerNavEnum {
     reasonMaster = 'reasonMaster',
     cause = 'cause',
     defectType = 'defectType',
-    defectSeverity='defectSeverity'
+    defectSeverity='defectSeverity',
+    flagState = 'flagState',
+    vesselCertificate = 'vesselCertificate'
   }
   export enum unitMasterNavEnum {
   

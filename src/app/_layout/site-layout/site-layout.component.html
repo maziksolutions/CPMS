@@ -143,6 +143,12 @@
                     </div>
                   </a>
                 </li>
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/certificateScheduler"
+                  aria-expanded="false">
+                  <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Scheduler</span>
+                  </div>
+                </a>
+              </li>
                 </ul>
   
   
@@ -243,7 +249,12 @@
                     </div>
                   </a>
                 </li>
-                  
+                <li routerLinkActive="active" *ngIf="rights[17]?.viewRight" class="nav-item"><a class="nav-link"
+                  routerLink="/master/flagState" aria-expanded="false">
+                  <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Settings</span>
+                  </div>
+                </a>
+              </li>
 
 
                 </ul>

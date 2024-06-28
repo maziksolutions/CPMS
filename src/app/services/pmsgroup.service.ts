@@ -659,6 +659,9 @@ UnArchiveattachmentLinking(attachmentLinkings: any): Observable < string > {
 
 
 //#endregion
+loadComponentautodata(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchShipComponents/${query}`, httpOptions);
+}
 GetStoreByShipId(id):Observable<any>{
   return this.httpClient.get<any>(this.linkurl + 'StoreLinkedGroups/' + id,httpOptions)
   .pipe(catchError(this.handleError));

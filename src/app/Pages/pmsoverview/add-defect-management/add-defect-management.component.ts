@@ -50,6 +50,7 @@ export class AddDefectManagementComponent implements OnInit {
   IsDeleted: any;
   targetVesselId: any;
   patchVesselId: any;
+  checkCommentsData:any;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -131,6 +132,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
+    
 if(this.targetLoc=='Vessel'){ 
   this.defectForm.controls.vesselId.setValue(this.targetVesselId);
 }
@@ -272,7 +274,7 @@ if(response.data.shipComponentId!=null){
           this.CheckCategory();
           this.CheckDefectType();
           this.CheckDefectSeverity();
-
+          this.loadComments();
           // this.dfm.JobAssignedTo.setValue(response.data.JobAssignedTo)
           
         }
@@ -366,6 +368,8 @@ if(response.data.shipComponentId!=null){
         this.defectNumberData = response;
         this.dfm.defectNumber.setValue(response[0].defectNumber);
         this.UserRoleId = response[0].userRoleId;
+        this.DefectStatus= response[0].defectStatus;
+        this.IsDeleted= response[0].isDeleted;
       },
         (error) => {
           console.log(error);
@@ -417,7 +421,7 @@ return;
         this.swal.success('Added successfully.');
         this.DefectId = data.defectId;
         this.cancelEditComponent();
-        this.getDefectNumber(data.defectId)
+        this.getDefectNumber(data.defectId);
         this.loadComments();
       }
 
@@ -569,7 +573,7 @@ else if(data.message =="not found"){
                 'slow');
             $("#scroll").animate({ scrollTop: $('#scroll').prop("scrollHeight")}, 1000);
 
-    this.loadComments();
+    
     this.fillattachmenttype();
      this.loadattachment(0);
     // this.loadAllCommentsattachment(0);
@@ -579,12 +583,34 @@ else if(data.message =="not found"){
     // if (localStorage.getItem('searchVessel')) {
     //   this.VesselId = localStorage.getItem('searchVessel');
     // }
+    if(this.patchVesselId>0){
+      this.dfm.vesselId.setValue(this.patchVesselId)
+    }
+    else{
+      this.dfm.vesselId.setValue(this.dfm.vesselId.value)
+    }
     this.shipmasterService.GetDefectComments(this.dfm.vesselId.value, this.DefectId)
       .subscribe(response => {
+        if (response.status) {
         this.dataSourceComments = response.data;
+        this.checkCommentsData = 'Data';
+        }
+        else {
+          this.dataSourceComments = [];
+          this.checkCommentsData = 'null';
+        }
       });
   }
   OpenCloseDefectModal(){
+if(this.dfm.actionToRectify.value=='' || this.dfm.actionToRectify.value==null){
+  this.swal.info('Please fill the Action Taken to Rectify Defect input');
+  return;
+}
+if(this.DefectId>0 && this.checkCommentsData == 'null'){
+  this.swal.info('Please enter the comment before close defect.');
+  return;
+}
+
     $("#CloseDefectModal").modal('show');
     this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
     $('#remarks123').val('');

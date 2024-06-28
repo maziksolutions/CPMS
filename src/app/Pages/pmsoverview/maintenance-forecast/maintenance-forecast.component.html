@@ -2341,7 +2341,7 @@
                     <td>
                       <select class="m-l-5 form-control form-small form-select"
                         id='{{"maintenanceCause"+planCrew.shipComponentJobLinkId}}'>
-                        <option value="0" disabled>Select Cause</option>
+                        <option value="0" disabled selected>Select Cause</option>
                         <option *ngFor="let item of cause" value="{{item.maintenanceCauseId}}">
                           {{item.maintenanceCause | titlecase}}
                         </option>

@@ -1,0 +1,630 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { DialogService } from 'primeng/dynamicdialog';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { Keys } from '../../Shared/localKeys';
+import { Router } from '@angular/router';
+import { ShipmasterService } from 'src/app/services/shipmaster.service';
+declare let Swal, $: any;
+@Component({
+  selector: 'app-certificate-scheduler',
+  templateUrl: './certificate-scheduler.component.html',
+  styleUrls: ['./certificate-scheduler.component.css'],
+  providers: [DialogService]
+})
+export class CertificateSchedulerComponent implements OnInit{
+  index: any = null;
+  lastIndex = -1;
+
+  certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];
+  rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
+  certificateLinkForm:FormGroup;dataSourceFilterCertificates:any[]; selectionFilterCertificates:any[];
+  dataSourceGroups:any[];dataSourcelinkedCertificates:any[];
+  HasIntermediateData:boolean=false;
+  IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;
+  GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
+  selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;
+  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService) { }
+
+  ngOnInit(): void {
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined)
+    {
+     this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    }   
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+    this.certificateGroupForm = this.fb.group({
+      certificateGroupId: [0],
+      groupName: ['', [Validators.required]]
+    });
+    this.certificateLinkForm = this.fb.group({
+      certificateGroupLinkId: [0],
+      certificateId: ['', [Validators.required]],
+      certificateGroupId: ['', [Validators.required]],
+      certificateIds:['']
+    });
+    this.certificateScheduleForm = this.fb.group({
+      certificateScheduleId: [0],
+      certificateId: ['', [Validators.required]],
+      CertificateName: ['', [Validators.required]],
+      certificateGroupLinkId:[''],
+      flagStateId:['', [Validators.required]],
+      isPortSpecific:[''],
+      portId:[''],
+      isEquipment:[''],
+      isCertificate:[''],
+      renewal:[''],
+      renewalPeriod:[''],
+      renewalStart:['', [Validators.required]],
+      renewalEnd:['', [Validators.required]],
+      hasAnnual:[''],
+      hasAnnualPeriod:['', [Validators.required]],
+      hasAnnualStart:['', [Validators.required]],
+      hasAnnualEnd:['', [Validators.required]],
+      hasIntermediate:[''],
+      hasIntermediatePeriod:['', [Validators.required]],
+      hasIntermediateStart:['', [Validators.required]],
+      hasIntermediateEnd:['', [Validators.required]],
+      isFlagStateDrop:[''],
+      isFlagStateSpecific:[''],
+      locationName:[''],
+    });
+//this.loadCertificateGroups(0);
+this.loadLinkedCertificates(0);
+this.loadFlagData();
+$("#renewalMonth1").attr("disabled", true);
+$("#renewalMonth2").attr("disabled", true);
+$("#renewalMonth3").attr("disabled", true);
+$("#renewalMonth4").attr("disabled", true);
+$("#renewalMonth5").attr("disabled", true);
+$("#renewalMonth6").attr("disabled", true);
+this.ResetCertificateScheduleForm();
+this.disableInputs();
+  }
+
+  get cgfm() { return this.certificateGroupForm.controls };
+  get sfm() { return this.searchForm.controls };
+  get clfm() { return this.certificateLinkForm.controls };
+  get csfm() { return this.certificateScheduleForm.controls };
+  
+  loadCertificateGroups(status: number){
+
+    if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
+    this.selectionCertificateGroup=[];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.shipmasterService.getCertificateGroupsPagination(this.searchForm.value)
+      .subscribe(response => {
+        this.flagCertificateGroup = status;
+        //this.certificateGroupDataSource = response.data;
+        this.certificateGroupDataSource=response.data;
+        
+        // this.dataSource.paginator = this.paginator;
+        this.PageTotalCertificateGroup = response.total;
+      });
+    }
+    else{
+      this.loadLinkedCertificates(0);
+    }
+  }
+
+loadGroups(){
+  this.shipmasterService.getCertificateGroups(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.dataSourceGroups = response.data;
+    } else {
+      this.dataSourceGroups = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+  onPageChangeCertificateGroup(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loadCertificateGroups(this.flagCertificateGroup);
+    }
+}
+
+onSubmit(form: any) {
+  this.shipmasterService.addCertificateGroups(form.value)
+    .subscribe(data => {
+
+      if (data.message == "data added") {
+        this.swal.success('Added successfully.');
+        this.clear();
+        this.loadCertificateGroups(0);
+      }
+      else if (data.message == "updated") {
+        this.swal.success('Data has been updated successfully.');
+        this.clear();
+        this.loadCertificateGroups(0);
+      }
+      else if (data.message == "duplicate") {
+        this.swal.info('Data already exist. Please enter new data');
+        this.loadCertificateGroups(0);
+      }
+      else if (data.message == "not found") {
+        this.swal.info('Data exist not exist');
+        this.loadCertificateGroups(0);
+      }
+      else {
+
+      }
+    });
+}
+clear() {
+  this.certificateGroupForm.reset();
+  this.certificateGroupForm.controls.certificateGroupId.setValue(0);
+  (document.getElementById('abc') as HTMLElement).focus();
+}
+close() {
+  this.certificateGroupForm.reset();
+  this.certificateGroupForm.controls.certificateGroupId.setValue(0);
+  (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+}
+Updatedata(id) {
+  this.selectedIndex = id;
+  (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
+  (document.getElementById('collapse3') as HTMLElement).classList.add("show");
+  this.shipmasterService.getCertificateGroupById(id)
+    .subscribe((response) => {
+      if (response.status) {
+        $("html, body").animate({ scrollTop: 0  }, "fast");
+        this.certificateGroupForm.patchValue(response.data);
+        this.pkey = response.data.certificateGroupId;
+
+      }
+    },
+      (error) => {
+
+      });
+}
+UnArchiveData(){
+  var message = ""
+  var title = "";
+  // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+  // }
+  // else {
+  //   message = "Archived successfully.";
+  //   title = "you want to archive data."
+
+  // }
+  // const numSelected = this.selection.selected;
+  const numSelected = this.certificateGroupDataSource.filter((val) => this.selectionCertificateGroup?.includes(val));
+  if (numSelected.length > 0) {
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.UnarchiveCertificateGroup(numSelected).subscribe(result => {
+          this.selectionCertificateGroup=[];
+          this.swal.success(message);
+          this.loadCertificateGroups(this.flagCertificateGroup);
+        })
+
+      }
+    })
+
+  } else {
+    this.swal.info('Select at least one row')
+  }
+
+
+}
+DeleteData() {
+  var message = ""
+  var title = "";
+
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+  // }
+  const numSelected = this.certificateGroupDataSource.filter((val) => this.selectionCertificateGroup?.includes(val));
+  if (numSelected.length > 0) {
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.archiveCertificateGroup(numSelected).subscribe(result => {
+          this.selectionCertificateGroup=[];
+          this.swal.success(message);
+          this.loadCertificateGroups(this.flagCertificateGroup);
+        })
+
+      }
+    })
+
+  } else {
+    this.swal.info('Select at least one row')
+  }
+}
+applyFilter() {
+  this.page = 1; this.pageNumber = 0;
+  this.loadLinkedCertificates(0);
+  // this.onPageChange(event);
+}
+
+clearSearchInput() {
+  this.sfm.keyword.setValue('');
+  this.applyFilter()
+}
+
+//#region  Certificate Linking
+
+CloseCertificateLinkingParts() {
+  //this.spareLinkForm.reset();
+  //this.slfm.componentSpareId.setValue(0);
+  //this.selectionAss=[];
+  // this.spareParts=[];   
+  this.selectionFilterCertificates=[];
+  this.clfm.certificateGroupId.setValue('');
+  $("#certificateLinkingModal").modal('hide');
+ 
+}
+
+openCertificateLinkingModal(){
+  $("#certificateLinkingModal").modal('show');
+  this.loadGroups();
+  this.loadCertificateLinking();
+}
+
+onCertificateLinkAdd(){
+  const numSelected = this.dataSourceFilterCertificates.filter((val) => this.selectionFilterCertificates?.includes(val));
+  if (numSelected.length <= 0) {
+    this.swal.error('There is no certificate selected');
+    return;
+  }
+  const formData = new FormData();
+if(this.GroupId>0){
+  this.certificateLinkForm.controls.certificateGroupId.setValue(this.GroupId);
+}
+else{
+  this.swal.error('Please select the group');
+  return;
+}
+this.certificateLinkForm.controls.certificateIds.setValue(numSelected.map(x => x.certificateId
+).join(','));
+formData.append('data', JSON.stringify(this.certificateLinkForm.value));
+this.shipmasterService.AddGroupCertificateLinking(formData)
+.subscribe(data => {
+  if (data.message == "data added") {
+    this.swal.success('Added successfully.');
+    this.clear();
+    //this.closeModal();
+    this.CloseCertificateLinkingParts();
+    this.loadLinkedCertificates(0);
+  }
+  else if (data.message == "updated") {
+    this.swal.success('Data has been updated successfully.');
+    this.clear();
+    //this.closeModal();
+    this.CloseCertificateLinkingParts();
+    this.loadLinkedCertificates(0);
+  }
+  else if (data.message == "duplicate") {
+    this.swal.info('Data already exist. Please enter new data');
+    this.CloseCertificateLinkingParts();
+  }
+  else if (data.message == "not found") {
+    this.swal.info('Data exist not exist');
+    this.CloseCertificateLinkingParts();
+  }
+  else {
+
+  }
+});
+}
+onSelectGroup(group){
+  this.GroupId = group;
+}
+loadCertificateLinking(){
+  this.shipmasterService.getLinkingCertificates(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.dataSourceFilterCertificates = response.data;
+    } else {
+      this.dataSourceFilterCertificates = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+loadLinkedCertificates(groupId){
+  //this.index = this.lastIndex--;
+this.selectedGroup=groupId;
+  //(document.getElementById('collapse9') as HTMLElement).classList.remove("show");
+  this.shipmasterService.getLinkingCertificatesById(groupId,this.sfm.keyword.value?this.sfm.keyword.value:'null')
+  .subscribe((response) => {
+    if (response.status) {
+      this.dataSourcelinkedCertificates = response.data;
+    } else {
+      this.dataSourcelinkedCertificates = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+//#endregion
+
+
+//#region Certificate Schedule
+
+fillScheduleData(certificateGroupLinkId){
+  this.ResetCertificateScheduleForm();
+  this.shipmasterService.getScheduleData(certificateGroupLinkId)
+  .subscribe((response) => {
+    if (response.status) {
+      //this.dataSourcelinkedCertificates = response.data;
+      //this.certificateScheduleForm.patchValue(response.data);
+      this.csfm.certificateId.setValue(response.data.certificateId);
+      this.csfm.CertificateName.setValue(response.data.certificateName);
+      this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
+      this.IsFlagStateSpecific=false;
+      this.IsPortSpecific=false;
+      this.RenewalPeriodData=false;
+      this.HasAnnualData=false;
+      this.HasIntermediateData=false;
+      
+      //this.loadCertificateSchedule(certificateGroupLinkId);
+    } else {
+      //this.dataSourcelinkedCertificates = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+onSubmitCertificateSchedule(form: any){
+  this.shipmasterService.addCertificateSchedule(form.value)
+  .subscribe(data => {
+
+    if (data.message == "data added") {
+      this.swal.success('Added successfully.');
+      this.clear();
+    }
+    else if (data.message == "updated") {
+      this.swal.success('Data has been updated successfully.');
+      this.clear();
+    }
+    else if (data.message == "duplicate") {
+      this.swal.info('Data already exist. Please enter new data');
+    }
+    else if (data.message == "not found") {
+      this.swal.info('Data exist not exist');
+    }
+    else {
+
+    }
+  });
+}
+RenewalBoxChange(){
+  if(this.RenewalPeriodData==false){
+    $("#renewalPeriod").attr("readOnly", true);
+    $("#renewalStart").attr("readOnly", true);
+    $("#renewalEnd").attr("readOnly", true);
+  }
+  else{
+    $("#renewalPeriod").attr("readOnly", false);
+  $("#renewalStart").attr("readOnly", false);
+  $("#renewalEnd").attr("readOnly", false);
+  }
+  
+}
+HasAnnualBoxChange(){
+  if(this.HasAnnualData==false){
+    $("#hasAnnualPeriod").attr("readOnly", true);
+    $("#hasAnnualStart").attr("readOnly", true);
+    $("#hasAnnualEnd").attr("readOnly", true);
+ }
+ else{
+   $("#hasAnnualPeriod").attr("readOnly", false);
+$("#hasAnnualStart").attr("readOnly", false);
+$("#hasAnnualEnd").attr("readOnly", false);
+ }
+}
+HasIntermediateBoxChange(){
+  if(this.HasIntermediateData==false){
+    $("#hasIntermediatePeriod").attr("readOnly", true);
+  $("#hasIntermediateStart").attr("readOnly", true);
+  $("#hasIntermediateEnd").attr("readOnly", true);
+ }
+ else{
+  $("#hasIntermediatePeriod").attr("readOnly", false);
+$("#hasIntermediateStart").attr("readOnly", false);
+$("#hasIntermediateEnd").attr("readOnly", false);
+ }
+}
+
+loadCertificateSchedule(certificateGroupLinkId){
+  this.shipmasterService.getCertificateSchedule(certificateGroupLinkId)
+  .subscribe((response) => {
+    if (response.status) {
+      this.certificateScheduleForm.patchValue(response.data);
+      this.csfm.certificateId.setValue(response.data.certificateId);
+      this.csfm.CertificateName.setValue(response.data.certificateName);
+      this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
+
+      if(response.data.portId!=null){
+        this.csfm.locationName.setValue(response.data.codeList?.locationName);
+      }
+      if(response.data.hasIntermediate==true){
+        this.HasIntermediateData = true;       
+      }
+      else{
+        this.HasIntermediateData = false;        
+      }
+      if(response.data.hasAnnual==true){
+        this.HasAnnualData = true;       
+      }
+      else{
+        this.HasAnnualData = false;      
+      }
+      if(response.data.renewal==true){
+        this.RenewalPeriodData = true;       
+      }
+      else{
+        this.RenewalPeriodData = false;        
+      }
+      this.disableInputs();
+    }
+    else{
+      this.fillScheduleData(certificateGroupLinkId);
+    } 
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+ResetCertificateScheduleForm(){
+  this.IsFlagStateSpecific=false;
+  this.IsPortSpecific=false;
+  this.RenewalPeriodData=false;
+  this.HasAnnualData=false;
+  this.HasIntermediateData=false;
+  this.certificateScheduleForm.reset();
+// this.csfm.certificateScheduleId.setValue(0);
+// this.csfm.flagStateId.setValue('');
+// this.csfm.isPortSpecific.setValue('');
+// this.csfm.portId.setValue('');
+// this.csfm.isEquipment.setValue('');
+// this.csfm.isCertificate.setValue('');
+// // this.csfm.renewal.setValue('');
+// this.csfm.renewalPeriod.setValue('');
+// this.csfm.renewalStart.setValue('');
+// this.csfm.renewalEnd.setValue('');
+// // this.csfm.hasAnnual.setValue('');
+// this.csfm.hasAnnualPeriod.setValue('');
+// this.csfm.hasAnnualStart.setValue('');
+// this.csfm.hasAnnualEnd.setValue('');
+// // this.csfm.hasIntermediate.setValue('');
+// this.csfm.hasIntermediatePeriod.setValue('');
+// this.csfm.hasIntermediateStart.setValue('');
+// this.csfm.hasIntermediateEnd.setValue('');
+// this.csfm.isFlagStateDrop.setValue('');
+// this.csfm.isFlagStateSpecific.setValue('');
+// this.csfm.locationName.setValue('');
+
+}
+IsFlagStateSpecificDrop(){
+if(this.IsFlagStateSpecific==true){
+  
+}
+else{
+}
+}
+IsPortSpecificDrop(){
+  if(this.IsPortSpecific==true){
+    //this.loadFlagData();
+  }
+  else{
+    
+  }
+}
+loadFlagData(){
+  this.shipmasterService.getFlagStates(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.flags = response.data;
+    } else {
+      this.flags = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+searchPorts($event: any) {
+  this.shipmasterService.loadPortsautodata($event.query,).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+
+getEngPosts(event) {
+  this.csfm.portId.setValue(event.locationId);
+  this.csfm.locationName.setValue(event.locationName);
+}
+
+
+disableInputs(){
+  if( this.HasIntermediateData == false){
+    $("#hasIntermediatePeriod").attr("readOnly", true);
+    $("#hasIntermediateStart").attr("readOnly", true);
+    $("#hasIntermediateEnd").attr("readOnly", true);
+  }
+ 
+  if(this.HasAnnualData==false){
+    $("#hasAnnualPeriod").attr("readOnly", true);
+        $("#hasAnnualStart").attr("readOnly", true);
+        $("#hasAnnualEnd").attr("readOnly", true);
+  }
+  if(this.RenewalPeriodData == false){
+    $("#renewalPeriod").attr("readOnly", true);
+    $("#renewalStart").attr("readOnly", true);
+    $("#renewalEnd").attr("readOnly", true);
+  }
+
+
+  if( this.HasIntermediateData == true){
+    $("#hasIntermediatePeriod").attr("readOnly", false);
+    $("#hasIntermediateStart").attr("readOnly", false);
+    $("#hasIntermediateEnd").attr("readOnly", false);
+  }
+ if(this.HasAnnualData==true){
+    $("#hasAnnualPeriod").attr("readOnly", false);
+        $("#hasAnnualStart").attr("readOnly", false);
+        $("#hasAnnualEnd").attr("readOnly", false);
+  }
+  if(this.RenewalPeriodData == true){
+    $("#renewalPeriod").attr("readOnly", false);
+    $("#renewalStart").attr("readOnly", false);
+    $("#renewalEnd").attr("readOnly", false);
+  }
+
+}
+//#endregion
+
+}

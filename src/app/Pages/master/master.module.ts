@@ -43,6 +43,10 @@ import { LogsComponent } from './logs/logs.component';
 import { DefectTypeComponent } from './defect-type/defect-type.component';
 import { DefectSeverityComponent } from './defect-severity/defect-severity.component';
 import { CategoryMasterMenuComponent } from './category-master-menu/category-master-menu.component';
+import { FlagStateComponent } from './flag-state/flag-state.component';
+import { CertificateSettingsMenuComponent } from './certificate-settings-menu/certificate-settings-menu.component';
+import { VesselCertificateComponent } from './vessel-certificate/vessel-certificate.component';
+import { CertificateSchedulerComponent } from './certificate-scheduler/certificate-scheduler.component';
 
 @NgModule({
   declarations: [
@@ -74,6 +78,10 @@ import { CategoryMasterMenuComponent } from './category-master-menu/category-mas
     DefectTypeComponent,
     DefectSeverityComponent,
     CategoryMasterMenuComponent,
+    FlagStateComponent,
+    CertificateSettingsMenuComponent,
+    VesselCertificateComponent,
+    CertificateSchedulerComponent
   ],
   imports: [
     CommonModule,

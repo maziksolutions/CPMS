@@ -29,6 +29,9 @@ import { FileExplorerComponent } from './file-explorer/file-explorer.component';
 import { LogsComponent } from './logs/logs.component';
 import { DefectTypeComponent } from './defect-type/defect-type.component';
 import { DefectSeverityComponent } from './defect-severity/defect-severity.component';
+import { FlagStateComponent } from './flag-state/flag-state.component';
+import { VesselCertificateComponent } from './vessel-certificate/vessel-certificate.component';
+import { CertificateSchedulerComponent } from './certificate-scheduler/certificate-scheduler.component';
 
 const routes: Routes = [
   {
@@ -59,7 +62,10 @@ const routes: Routes = [
       {path: 'FileExplorer',component: FileExplorerComponent,canActivate:[Guard]},
       {path: 'logs',component: LogsComponent,canActivate:[Guard]},
       {path: 'defectType',component: DefectTypeComponent,canActivate:[Guard]},
-      {path: 'defectClassification',component: DefectSeverityComponent,canActivate:[Guard]},      
+      {path: 'defectClassification',component: DefectSeverityComponent,canActivate:[Guard]}, 
+      {path: 'flagState',component: FlagStateComponent,canActivate:[Guard]}, 
+      {path: 'vesselCertificate',component: VesselCertificateComponent,canActivate:[Guard]},  
+      { path: 'certificateScheduler', component: CertificateSchedulerComponent,canActivate:[Guard]},  
 ]}
 ];
 

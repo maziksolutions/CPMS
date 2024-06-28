@@ -581,7 +581,7 @@ AddCloseDefectSubmit(formData): Observable<any> {
   return this.httpClient.post<any[]>(`${this.linkurl}CloseDefectSubmit?DefectId=${formData.defectId}&RectifiedDate=${formData.rectifiedDate}&Remarks=${formData.remarks}&Site=${formData.site}`, httpOptions);
 }
 
-GetDefectComments(vesselId,defectId):Observable<any>{  
+GetDefectComments(vesselId,defectId):Observable<any>{ 
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectComments/'+vesselId+'/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
 }
@@ -1013,6 +1013,121 @@ GetCartItemsInfo(status): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterCartItemsInfo/${status}`, httpOptions);
 }
 
+
+//#region  Certificate Management
+
+
+//#region  Flag-State
+
+getFlagStates(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}flagStates/${status}`, httpOptions);
+}
+getFlagStatePagination(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}flagStatePagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+
+addFlageState(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addFlagState', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+getFlagStateById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'flagState/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+UnarchiveFlagState(flagStates: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveFlagState/`, flagStates, httpOptions);  
+}
+archiveFlagState(flagStates: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveFlagState/`, flagStates, httpOptions);  
+}  
+//#endregion
+
+//#region  Vessel-Certificate
+getCertificates(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificates/${status}`, httpOptions);
+}
+getCertificatePagination(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}CertificatePagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+addCertificate(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addCertificate', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+getCertificateById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'certificate/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+UnarchiveCertificate(certificates: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}unarchiveCertificate/`, certificates, httpOptions);  
+}
+archiveCertificate(flagStates: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveCertificate/`, flagStates, httpOptions);  
+}  
+//#endregion
+
+
+//#region  Certificate Groups
+
+getCertificateGroups(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateGroups/${status}`, httpOptions);
+}
+
+getCertificateGroupsPagination(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateGroupsPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+addCertificateGroups(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addCertificateGroup', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+getCertificateGroupById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'certificateGroup/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+UnarchiveCertificateGroup(flagStates: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveCertificateGroup/`, flagStates, httpOptions);  
+}
+archiveCertificateGroup(flagStates: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveCertificateGroup/`, flagStates, httpOptions);  
+} 
+
+//#endregion
+
+//#region  Certificate Linking
+
+getLinkingCertificates(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}linkingCertificates/${status}`, httpOptions);
+}
+
+AddGroupCertificateLinking(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addGroupCertificateLinking', formData)
+  .pipe(catchError(this.handleError));
+}
+
+getLinkingCertificatesById(groupId,keyword): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}linkingCertificatesById/${groupId}/${keyword}`, httpOptions);
+}
+
+//#endregion
+
+//#region  Certificate Schedule
+getCertificateSchedule(certificateGroupLinkId): Observable<any> {  
+  return this.httpClient.get<any>(this.linkurl+'certificateSchedule/'+certificateGroupLinkId, httpOptions);
+}
+
+getScheduleData(certificateGroupLinkId): Observable<any> {  
+  return this.httpClient.get<any>(this.linkurl +'getScheduleData/'+certificateGroupLinkId, httpOptions).pipe(catchError(this.handleError));
+}
+addCertificateSchedule(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addCertificateSchedule', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+loadPortsautodata(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchPorts/${query}`, httpOptions);
+}
+//#endregion
 
 private handleError(error: HttpErrorResponse) { 
   if (error.error instanceof ErrorEvent) {

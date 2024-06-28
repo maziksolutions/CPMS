@@ -150,7 +150,8 @@ export class AddShipPmsComponent implements OnInit{
         workLocationId: [''],
         status: [''],
         accountCode: [''],
-        departmentId: ['']
+        departmentId: [''],
+        componentCode: [''],
       });
       this.attachmentfrm = this.fb.group({
         shipAttachmentId: [0],
@@ -292,7 +293,6 @@ export class AddShipPmsComponent implements OnInit{
   
     get slfm() { return this.spareLinkForm.controls };
     get fm() { return this.shipComponentForm.controls };
-    get sfm() { return this.shipComponentForm.controls };
     get ssfm() { return this.searchSapreForm.controls };
     get msfm() { return this.MaintenanceSearchForm.controls };
     get csfm() { return this.componentSearchForm.controls };
@@ -765,7 +765,9 @@ this.slfm.isSimilar.setValue(false);
           this.shipComponentForm.patchValue(response.data);
           this.cancelEditComponent();
           this.componentName = this.shipComponentForm.controls.shipComponentName.value;
-          
+          if(response.data.componentId!=null){
+            this.fm.componentCode.setValue(response.data.componentMaster?.componentCode);
+          }
         }
       },
         (error) => {
@@ -1718,7 +1720,20 @@ applyFilterLinkMaintenance() {
   this.page = 1; this.pageNumber = 0;
   this.loadjobList();
 }
-
+searchComponents($event: any) {
+  this.pmsService.loadComponentautodata($event.query).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+getEngPostsComp(event) {
+  this.fm.componentId.setValue(event.componentId);
+  this.shipComponentForm.controls.componentId.setValue(event.componentId);
+  this.shipComponentForm.controls.componentCode.setValue(event.componentCode);
+  
+  // this.shipComponentForm.controls.componentCode.setValue(event.componentCode);
+}
 // clearSearchInput() {
 //   this.ssfm.keyword.setValue('');
 //   this.applyFilter()
