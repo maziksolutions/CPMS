@@ -565,7 +565,7 @@ this.csfm.hasIntermediateEnd.setValue('');
 this.csfm.isFlagStateDrop.setValue('');
 this.csfm.isFlagStateSpecific.setValue('');
 this.csfm.locationName.setValue('');
-
+this.disableInputs();
 }
 IsFlagStateSpecificDrop(){
 if(this.IsFlagStateSpecific==true){
