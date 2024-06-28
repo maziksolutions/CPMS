@@ -27,9 +27,12 @@
               <input type="text" class="form-control me-2" placeholder="Search" formControlName="keyword"  (keydown.enter)="applyFilter()"> 
                   </div>
       <div class="col-auto">
-               <a class="accordion-btn collapsed px-2 m-r-1" (click)="clearSearchInput()"  type="button" pTooltip="Clear Search" tooltipPosition="bottom"> <i class="fas fa-sync-alt me-2"></i> </a>
-               <a href="#addGroupsModal" data-bs-toggle="modal" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
-               <a href="#certificateLinkingModal" data-bs-toggle="modal" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Certificate Linking" tooltipPosition="bottom" aria-expanded="false" (click)="openCertificateLinkingModal()"> <i class="fas fa-solid fa-link"></i></a>
+        <button class="btn btn-primary form-small m-r-5"
+                        type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+               <!-- <a class="accordion-btn collapsed m-r-5" (click)="clearSearchInput()"  type="button" pTooltip="Clear Search" tooltipPosition="bottom"> <i class="fas fa-sync-alt me-2"></i> </a> -->
+               <a href="#addGroupsModal" data-bs-toggle="modal" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Add" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
+               <a href="#certificateLinkingModal" data-bs-toggle="modal" class="accordion-btn collapsed text-warning" type="button" pTooltip="Certificate Linking" tooltipPosition="bottom" aria-expanded="false" (click)="openCertificateLinkingModal()"> <i class="fas fa-solid fa-link"></i></a>
       </div>
               </div>		  
             </form>

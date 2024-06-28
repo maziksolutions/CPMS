@@ -416,6 +416,27 @@ fillScheduleData(certificateGroupLinkId){
 }
 
 onSubmitCertificateSchedule(form: any){
+  if(this.IsFlagStateSpecific==true && (this.csfm.flagStateId.value==null || this.csfm.flagStateId.value==''))
+{
+  this.swal.info('Please select the Flag State');
+  return;
+}
+if(this.IsPortSpecific==true && (this.csfm.locationName.value==null || this.csfm.locationName.value=='')){
+  this.swal.info('Please enter the port');
+  return;
+}
+if(this.RenewalPeriodData==true && (this.csfm.renewalPeriod.value=='' || this.csfm.renewalStart.value==''|| this.csfm.renewalEnd.value=='')){
+  this.swal.info('Please enter the Renewal Detail');
+  return;
+}
+if(this.HasAnnualData==true && (this.csfm.hasAnnualPeriod.value=='' || this.csfm.hasAnnualStart.value==''|| this.csfm.hasAnnualEnd.value=='')){
+  this.swal.info('Please enter the Annual Detail');
+  return;
+}
+if(this.HasIntermediateData==true && (this.csfm.hasIntermediatePeriod.value=='' || this.csfm.hasIntermediateStart.value==''|| this.csfm.hasIntermediateEnd.value=='')){
+  this.swal.info('Please enter the Intermediate Detail');
+  return;
+}
   this.shipmasterService.addCertificateSchedule(form.value)
   .subscribe(data => {
 
@@ -522,28 +543,28 @@ ResetCertificateScheduleForm(){
   this.RenewalPeriodData=false;
   this.HasAnnualData=false;
   this.HasIntermediateData=false;
-  this.certificateScheduleForm.reset();
-// this.csfm.certificateScheduleId.setValue(0);
-// this.csfm.flagStateId.setValue('');
-// this.csfm.isPortSpecific.setValue('');
-// this.csfm.portId.setValue('');
-// this.csfm.isEquipment.setValue('');
-// this.csfm.isCertificate.setValue('');
-// // this.csfm.renewal.setValue('');
-// this.csfm.renewalPeriod.setValue('');
-// this.csfm.renewalStart.setValue('');
-// this.csfm.renewalEnd.setValue('');
-// // this.csfm.hasAnnual.setValue('');
-// this.csfm.hasAnnualPeriod.setValue('');
-// this.csfm.hasAnnualStart.setValue('');
-// this.csfm.hasAnnualEnd.setValue('');
-// // this.csfm.hasIntermediate.setValue('');
-// this.csfm.hasIntermediatePeriod.setValue('');
-// this.csfm.hasIntermediateStart.setValue('');
-// this.csfm.hasIntermediateEnd.setValue('');
-// this.csfm.isFlagStateDrop.setValue('');
-// this.csfm.isFlagStateSpecific.setValue('');
-// this.csfm.locationName.setValue('');
+  //this.certificateScheduleForm.reset();
+this.csfm.certificateScheduleId.setValue(0);
+this.csfm.flagStateId.setValue('');
+this.csfm.isPortSpecific.setValue('');
+this.csfm.portId.setValue('');
+this.csfm.isEquipment.setValue('');
+this.csfm.isCertificate.setValue('');
+// this.csfm.renewal.setValue('');
+this.csfm.renewalPeriod.setValue('');
+this.csfm.renewalStart.setValue('');
+this.csfm.renewalEnd.setValue('');
+// this.csfm.hasAnnual.setValue('');
+this.csfm.hasAnnualPeriod.setValue('');
+this.csfm.hasAnnualStart.setValue('');
+this.csfm.hasAnnualEnd.setValue('');
+// this.csfm.hasIntermediate.setValue('');
+this.csfm.hasIntermediatePeriod.setValue('');
+this.csfm.hasIntermediateStart.setValue('');
+this.csfm.hasIntermediateEnd.setValue('');
+this.csfm.isFlagStateDrop.setValue('');
+this.csfm.isFlagStateSpecific.setValue('');
+this.csfm.locationName.setValue('');
 
 }
 IsFlagStateSpecificDrop(){
