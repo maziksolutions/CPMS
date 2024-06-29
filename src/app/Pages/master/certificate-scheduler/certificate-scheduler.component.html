@@ -16,7 +16,7 @@
         
   </div>
 
-  <div class="card mb-3">
+  <div class="card mb-3 " >
     <div class="card-body p-3">
       <div class="row g-3 mb-3">
         <div class="col-md-3">
@@ -37,8 +37,8 @@
               </div>		  
             </form>
             </div>
-            <div class="border"  style="border-bottom: 0 !important;">
-                  <p-accordion *ngFor="let item of dataSourcelinkedCertificates">
+            <div class="border"  style="border-bottom: 0 !important;" style="overflow-y: scroll; max-height: 60vh !important;">
+                  <p-accordion *ngFor="let item of dataSourcelinkedCertificates" >
                     <p-accordionTab header="{{item.groupName}}">
                        <span *ngFor="let x of item.groupCertificates"> 
                         <div class="card-body p-0" id="statutory-survey">
