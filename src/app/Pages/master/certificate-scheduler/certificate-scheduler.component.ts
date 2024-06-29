@@ -171,16 +171,17 @@ loadGroups(){
 onSubmit(form: any) {
   this.shipmasterService.addCertificateGroups(form.value)
     .subscribe(data => {
-
       if (data.message == "data added") {
         this.swal.success('Added successfully.');
         this.clear();
         this.loadCertificateGroups(0);
+        this.loadLinkedCertificates(0);
       }
       else if (data.message == "updated") {
         this.swal.success('Data has been updated successfully.');
         this.clear();
         this.loadCertificateGroups(0);
+        this.loadLinkedCertificates(0);
       }
       else if (data.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
@@ -599,9 +600,15 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.disableInputs();
     }
     else{
+      this.IsFlagStateSpecific=false;
+      this.IsPortSpecific=false;
+      this.RenewalPeriodData=false;
+      this.HasAnnualData=false;
+      this.HasIntermediateData=false;
       this.CertificateScheduleData = false;
-      this.fillScheduleData(certificateGroupLinkId);
-      this.loadLinkedVesselData(certificateGroupLinkId,this.linkedVesselFlag);
+      this.CertificateGroupLinkId = certificateGroupLinkId;
+      this.fillScheduleData(this.CertificateGroupLinkId);
+      this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
     } 
   },
     (error) => {
@@ -617,6 +624,15 @@ ResetCertificateScheduleForm(){
       this.RenewalPeriodData=false;
       this.HasAnnualData=false;
       this.HasIntermediateData=false;
+      $("#renewalPeriod").attr("readOnly", true);
+      $("#renewalStart").attr("readOnly", true);
+      $("#renewalEnd").attr("readOnly", true);
+      $("#hasAnnualPeriod").attr("readOnly", true);
+    $("#hasAnnualStart").attr("readOnly", true);
+    $("#hasAnnualEnd").attr("readOnly", true);
+    $("#hasIntermediatePeriod").attr("readOnly", true);
+    $("#hasIntermediateStart").attr("readOnly", true);
+    $("#hasIntermediateEnd").attr("readOnly", true);
 }
 else{
   this.loadCertificateSchedule(this.CertificateGroupLinkId)
