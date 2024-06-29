@@ -2157,6 +2157,7 @@ dataSourcePostponeDefectList:any[];
 
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
+        console.log(response.data)
         if (response.status == true) {
           this.flagDirect = status;
           this.SimplePagination = 'Yes';
