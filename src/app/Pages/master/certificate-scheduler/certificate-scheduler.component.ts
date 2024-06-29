@@ -5,6 +5,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
+import { VesselManagementService } from 'src/app/services/vessel-management.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-scheduler',
@@ -16,15 +17,20 @@ export class CertificateSchedulerComponent implements OnInit{
   index: any = null;
   lastIndex = -1;
 
-  certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];
+  certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];VesselCertificateForm:FormGroup;
   rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
   certificateLinkForm:FormGroup;dataSourceFilterCertificates:any[]; selectionFilterCertificates:any[];
-  dataSourceGroups:any[];dataSourcelinkedCertificates:any[];
-  HasIntermediateData:boolean=false;
+  dataSourceGroups:any[];dataSourcelinkedCertificates:any[];linkedVessels:any[];
+  HasIntermediateData:boolean=false;vessels:any[];selectionVessels:any[];
   IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;
   GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService) { }
+  CertificateScheduleId: any;LinkedVesselPageTotal: number=0;
+  CertificateGroupLinkId: any;
+  linkedVesselRows: number = 20;linkedVesselFlag;
+  linkedVesselPageNumber: number = 0;
+
+  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private vesselManagementService: VesselManagementService,) { }
 
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
@@ -38,7 +44,8 @@ export class CertificateSchedulerComponent implements OnInit{
       pageSize: [this.rows],
       status: ['0'],
       keyword: [''],
-      excel: ['']
+      excel: [''],
+      certificateGroupLinkId: [''],
     });
     this.certificateGroupForm = this.fb.group({
       certificateGroupId: [0],
@@ -76,9 +83,30 @@ export class CertificateSchedulerComponent implements OnInit{
       isFlagStateSpecific:[''],
       locationName:[''],
     });
+    this.VesselCertificateForm = this.fb.group({
+      vesselCertificateId: [0],
+      certificateId:[0],
+         vesselId:[0],
+         certificateGroupLinkId:[0],
+         certificateScheduleId:[0],
+         certificateNumber:[''],
+         issueDate:[''],
+         expiryDate:[''],
+         lastAnnual:[''],
+         nextAnnual:[''],
+         lastIntermediate:[''],
+         nextIntermediate:[''],
+         isOnboard:[''],
+         isInOffice:[''],
+         initial:[''],
+         shipComponentId:[''],
+         vesselIds:[''],
+    });
+
 //this.loadCertificateGroups(0);
 this.loadLinkedCertificates(0);
 this.loadFlagData();
+this.loadCertificateGroups(0);
 $("#renewalMonth1").attr("disabled", true);
 $("#renewalMonth2").attr("disabled", true);
 $("#renewalMonth3").attr("disabled", true);
@@ -93,9 +121,8 @@ this.disableInputs();
   get sfm() { return this.searchForm.controls };
   get clfm() { return this.certificateLinkForm.controls };
   get csfm() { return this.certificateScheduleForm.controls };
-  
+  get vcfm() { return this.VesselCertificateForm.controls };
   loadCertificateGroups(status: number){
-
     if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
     this.selectionCertificateGroup=[];
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -180,7 +207,6 @@ close() {
   (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
 }
 Updatedata(id) {
-  this.selectedIndex = id;
   (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
   (document.getElementById('collapse3') as HTMLElement).classList.add("show");
   this.shipmasterService.getCertificateGroupById(id)
@@ -368,9 +394,6 @@ loadCertificateLinking(){
 }
 
 loadLinkedCertificates(groupId){
-  //this.index = this.lastIndex--;
-this.selectedGroup=groupId;
-  //(document.getElementById('collapse9') as HTMLElement).classList.remove("show");
   this.shipmasterService.getLinkingCertificatesById(groupId,this.sfm.keyword.value?this.sfm.keyword.value:'null')
   .subscribe((response) => {
     if (response.status) {
@@ -384,18 +407,60 @@ this.selectedGroup=groupId;
     })
 }
 
+
+DelinkGroupCertificate(certificateGroupLinkId){
+  this.shipmasterService.DelinkGroupCertificate(certificateGroupLinkId)
+  .subscribe(data => {
+    if (data.message == "data added") {
+      this.swal.success('Delink successfully.');
+      this.loadLinkedCertificates(0);
+      this.ResetCertificateScheduleForm();
+      this.csfm.CertificateName.setValue('');
+      this.linkedVessels = [];
+    }
+    else if (data.message == "linked Vessel") {
+      this.swal.info('This certificate is already linked with vessels. You cannot delink/delete this certificate.');
+      this.clear();
+      // this.loadLinkedCertificates(0);
+      // this.ResetCertificateScheduleForm();
+    }
+    else if (data.message == "updated") {
+      this.swal.success('Data has been updated successfully.');
+      this.clear();
+      this.loadLinkedCertificates(0);
+      this.ResetCertificateScheduleForm();
+      this.linkedVessels = [];
+    }
+    else if (data.message == "duplicate") {
+      this.swal.info('Cerificate scheduler details not added.');
+      this.CloseCertificateLinkingParts();
+      this.ResetCertificateScheduleForm();
+    }
+    else if (data.message == "not found") {
+      this.swal.info('Data exist not exist');
+      this.CloseCertificateLinkingParts();
+      this.ResetCertificateScheduleForm();
+    }
+    else {
+  
+    }
+  });
+
+
+}
+
+
 //#endregion
 
 
 //#region Certificate Schedule
 
 fillScheduleData(certificateGroupLinkId){
+  this.certificateScheduleForm.reset();
   this.ResetCertificateScheduleForm();
   this.shipmasterService.getScheduleData(certificateGroupLinkId)
   .subscribe((response) => {
     if (response.status) {
-      //this.dataSourcelinkedCertificates = response.data;
-      //this.certificateScheduleForm.patchValue(response.data);
       this.csfm.certificateId.setValue(response.data.certificateId);
       this.csfm.CertificateName.setValue(response.data.certificateName);
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
@@ -404,10 +469,7 @@ fillScheduleData(certificateGroupLinkId){
       this.RenewalPeriodData=false;
       this.HasAnnualData=false;
       this.HasIntermediateData=false;
-      
-      //this.loadCertificateSchedule(certificateGroupLinkId);
     } else {
-      //this.dataSourcelinkedCertificates = [];
     }
   },
     (error) => {
@@ -439,13 +501,14 @@ if(this.HasIntermediateData==true && (this.csfm.hasIntermediatePeriod.value=='' 
 }
   this.shipmasterService.addCertificateSchedule(form.value)
   .subscribe(data => {
-
     if (data.message == "data added") {
       this.swal.success('Added successfully.');
+      this.CertificateScheduleId = data.certificateScheduleId;
       this.clear();
     }
     else if (data.message == "updated") {
       this.swal.success('Data has been updated successfully.');
+      this.CertificateScheduleId = data.certificateScheduleId;
       this.clear();
     }
     else if (data.message == "duplicate") {
@@ -498,6 +561,7 @@ $("#hasIntermediateEnd").attr("readOnly", false);
 }
 
 loadCertificateSchedule(certificateGroupLinkId){
+  this.selectedIndex = certificateGroupLinkId;
   this.shipmasterService.getCertificateSchedule(certificateGroupLinkId)
   .subscribe((response) => {
     if (response.status) {
@@ -505,10 +569,12 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.csfm.certificateId.setValue(response.data.certificateId);
       this.csfm.CertificateName.setValue(response.data.certificateName);
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
-
+      this.CertificateScheduleId = response.data.certificateScheduleId;
+      this.CertificateGroupLinkId = certificateGroupLinkId;
       if(response.data.portId!=null){
         this.csfm.locationName.setValue(response.data.codeList?.locationName);
       }
+      this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
       if(response.data.hasIntermediate==true){
         this.HasIntermediateData = true;       
       }
@@ -530,7 +596,9 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.disableInputs();
     }
     else{
+      this.CertificateScheduleId = '';
       this.fillScheduleData(certificateGroupLinkId);
+      this.loadLinkedVesselData(certificateGroupLinkId,this.linkedVesselFlag);
     } 
   },
     (error) => {
@@ -543,28 +611,28 @@ ResetCertificateScheduleForm(){
   this.RenewalPeriodData=false;
   this.HasAnnualData=false;
   this.HasIntermediateData=false;
+  //this.loadCertificateSchedule(this.CertificateGroupLinkId);
   //this.certificateScheduleForm.reset();
-this.csfm.certificateScheduleId.setValue(0);
-this.csfm.flagStateId.setValue('');
-this.csfm.isPortSpecific.setValue('');
-this.csfm.portId.setValue('');
-this.csfm.isEquipment.setValue('');
-this.csfm.isCertificate.setValue('');
-// this.csfm.renewal.setValue('');
-this.csfm.renewalPeriod.setValue('');
-this.csfm.renewalStart.setValue('');
-this.csfm.renewalEnd.setValue('');
-// this.csfm.hasAnnual.setValue('');
-this.csfm.hasAnnualPeriod.setValue('');
-this.csfm.hasAnnualStart.setValue('');
-this.csfm.hasAnnualEnd.setValue('');
-// this.csfm.hasIntermediate.setValue('');
-this.csfm.hasIntermediatePeriod.setValue('');
-this.csfm.hasIntermediateStart.setValue('');
-this.csfm.hasIntermediateEnd.setValue('');
-this.csfm.isFlagStateDrop.setValue('');
-this.csfm.isFlagStateSpecific.setValue('');
-this.csfm.locationName.setValue('');
+// this.csfm.certificateScheduleId.setValue(0);
+// this.csfm.flagStateId.setValue('');
+// this.csfm.isPortSpecific.setValue('');
+// this.csfm.portId.setValue('');
+// this.csfm.isEquipment.setValue('');
+// this.csfm.isCertificate.setValue('');
+// // this.csfm.renewal.setValue('');
+// this.csfm.renewalPeriod.setValue('');
+// this.csfm.renewalStart.setValue('');
+// this.csfm.renewalEnd.setValue('');
+// // this.csfm.hasAnnual.setValue('');
+// this.csfm.hasAnnualPeriod.setValue('');
+// this.csfm.hasAnnualStart.setValue('');
+// this.csfm.hasAnnualEnd.setValue('');
+// // this.csfm.hasIntermediate.setValue('');
+// this.csfm.hasIntermediatePeriod.setValue('');
+// this.csfm.hasIntermediateStart.setValue('');
+// this.csfm.hasIntermediateEnd.setValue('');
+// this.csfm.isFlagStateDrop.setValue('');
+// this.csfm.isFlagStateSpecific.setValue('');
 this.disableInputs();
 }
 IsFlagStateSpecificDrop(){
@@ -647,5 +715,129 @@ disableInputs(){
 
 }
 //#endregion
+
+
+//#region  Link Vessel
+
+loadVessel(){
+  this.shipmasterService.getVesselsforCertificateLink(this.CertificateGroupLinkId)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data;
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+}
+
+openLinkVesselPopup(){
+if(this.CertificateScheduleId>0){
+  this.loadVessel();
+  $("#linkVesselModal").modal('show');
+}
+else{
+  this.swal.info('Please configure certificate scheduler before linking to vessels.');
+  return;
+}
+  
+}
+
+onVesselLinkAdd(){
+  const formData = new FormData();
+  const numSelected = this.vessels.filter((val) => this.selectionVessels?.includes(val));
+this.vcfm.certificateId.setValue(this.csfm.certificateId.value);
+this.vcfm.certificateGroupLinkId.setValue(this.csfm.certificateGroupLinkId.value);
+this.vcfm.certificateScheduleId.setValue(this.CertificateScheduleId);
+  this.VesselCertificateForm.controls.vesselIds.setValue(numSelected.map(x => x.vesselId
+  ).join(','));
+  formData.append('data', JSON.stringify(this.VesselCertificateForm.value));
+  if (numSelected.length > 0) {
+    this.shipmasterService.LinkVesselCertificate(formData)
+    .subscribe(data => {
+      if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.clear();
+          //this.closeModal();
+          this.CloseVesselLinkModal();
+          this.loadLinkedCertificates(0);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clear();
+          //this.closeModal();
+          this.CloseVesselLinkModal();
+          this.loadLinkedCertificates(0);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.CloseVesselLinkModal();
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.CloseVesselLinkModal();
+        }
+        else {
+      
+        }
+      });
+//       this.shipmasterService.LinkVesselCertificate(numSelected).subscribe(result => {
+//         this.selectionVessels=[];
+//         this.swal.success('Linked Vessels Successfully');
+//         this.CloseVesselLinkModal();
+//       })
+  }else {
+  this.swal.info('Select at least one row')
+}
+}
+CloseVesselLinkModal() {
+  this.selectionVessels=[];
+   this.vcfm.vesselCertificateId.setValue(0);
+   this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
+  $("#linkVesselModal").modal('hide');
+ 
+}
+
+
+loadLinkedVesselData(certificateGroupLinkId,status: number) {
+  this.sfm.pageNumber.setValue(this.linkedVesselPageNumber);
+  this.sfm.pageSize.setValue(this.linkedVesselRows);
+  this.sfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
+  this.shipmasterService.getCertificateLinkedVessels(this.searchForm.value)
+    .subscribe(response => {
+      if (response.status) {
+      this.linkedVesselFlag = status;
+      this.linkedVessels = response.data;
+      this.LinkedVesselPageTotal = response.total;
+      } else {
+        this.linkedVessels = [];
+        this.LinkedVesselPageTotal = 0;
+      }
+    });
+}
+
+ArchiveLinkedVessels(vesselCertificateId){
+  this.shipmasterService.ArchiveLinkedVessels(vesselCertificateId)
+  .subscribe(data => {
+    if (data.message == "data added") {
+      this.swal.success('Delink successfully.');
+      this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
+    }
+});
+}
+UnArchiveLinkedVessels(vesselCertificateId){
+  this.shipmasterService.UnArchiveLinkedVessels(vesselCertificateId)
+  .subscribe(data => {
+    if (data.message == "data added") {
+      this.swal.success('Vessel Linked successfully.');
+      this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
+    }
+});
+}
+//#endregion
+
+
 
 }

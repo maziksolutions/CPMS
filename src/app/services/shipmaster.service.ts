@@ -1109,7 +1109,9 @@ AddGroupCertificateLinking(formData): Observable<any> {
 getLinkingCertificatesById(groupId,keyword): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}linkingCertificatesById/${groupId}/${keyword}`, httpOptions);
 }
-
+DelinkGroupCertificate(certificateGroupLinkId): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}delinkGroupCertificate/${certificateGroupLinkId}`, httpOptions);  
+} 
 //#endregion
 
 //#region  Certificate Schedule
@@ -1128,6 +1130,34 @@ loadPortsautodata(query:string) {
   return this.httpClient.get<any[]>(`${this.linkurl}searchPorts/${query}`, httpOptions);
 }
 //#endregion
+
+
+//#region  Certificate Link Vessels
+
+LinkVesselCertificate(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'linkVesselCertificate', formData)
+  .pipe(catchError(this.handleError));
+}
+
+getVesselsforCertificateLink(certificateGroupLinkId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}vessels/${certificateGroupLinkId}`, httpOptions);
+}
+getCertificateLinkedVessels(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateLinkedVessels?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&CertificateGroupLinkId=${formData.certificateGroupLinkId}`, httpOptions);
+}
+
+ArchiveLinkedVessels(vesselCertificateId): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}archiveLinkedVessel/${vesselCertificateId}`, httpOptions);  
+} 
+UnArchiveLinkedVessels(vesselCertificateId): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}unArchiveLinkedVessel/${vesselCertificateId}`, httpOptions);  
+} 
+//#endregion
+
+
+//#endregion
+
 
 private handleError(error: HttpErrorResponse) { 
   if (error.error instanceof ErrorEvent) {

@@ -31,48 +31,22 @@
                         type="button" data-bs-toggle="tooltip"
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                <!-- <a class="accordion-btn collapsed m-r-5" (click)="clearSearchInput()"  type="button" pTooltip="Clear Search" tooltipPosition="bottom"> <i class="fas fa-sync-alt me-2"></i> </a> -->
-               <a href="#addGroupsModal" data-bs-toggle="modal" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Add" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
+               <a href="#addGroupsModal" data-bs-toggle="modal" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Add Groups" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
                <a href="#certificateLinkingModal" data-bs-toggle="modal" class="accordion-btn collapsed text-warning" type="button" pTooltip="Certificate Linking" tooltipPosition="bottom" aria-expanded="false" (click)="openCertificateLinkingModal()"> <i class="fas fa-solid fa-link"></i></a>
       </div>
               </div>		  
             </form>
             </div>
-            <div class="border">
-										
-              <!-- <div class="card-body text-center p-2"> -->
-                    <!-- <div class="row flex-between-center">
-                    <div class="col-auto align-self-center">
-                      
-                  <p class="m-0 fw-medium fs--1 text-primary">All Groups</p>
-                      </div>
-          <div class="col-auto ms-auto">
-                    <p class="m-0 fw-medium fs--2"><i class="fas fa-expand-alt"></i> Expand All
-                      <a type="button" class="accordion-btn collapsed" pTooltip="Certificate Linking" tooltipPosition="bottom" href="#certificateLinkingModal" (click)="openCertificateLinkingModal()" data-bs-toggle="modal"
-                      aria-expanded="false"><i class="fas fa-solid fa-link"></i></a></p>
-                    
-          </div>
-                    
-                  </div> -->
-                
-              <!-- </div> -->
-              <!-- <span *ngFor="let item of certificateGroupDataSource"> -->
-              <!-- <div class="card-header bg-light border-top p-2">
-                <div class="row">
-                      <div class="col-md-12" type="button" (click)="loadLinkedCertificates(item.certificateGroupId)"  data-bs-toggle="collapse" data-bs-target="#statutory-survey" aria-expanded="true">
-                          <h5 class="fs--1"><span class="fas fa-caret-right accordion-icon me-3" id='{{"icon"+item.certificateGroupId}}'></span>{{item.groupName}}</h5>
-                      </div>
-               </div>
-                  </div> -->
-                  <p-accordion *ngFor="let item of dataSourcelinkedCertificates
-;let i=index" [activeIndex]="index">
+            <div class="border"  style="border-bottom: 0 !important;">
+                  <p-accordion *ngFor="let item of dataSourcelinkedCertificates">
                     <p-accordionTab header="{{item.groupName}}">
                        <span *ngFor="let x of item.groupCertificates"> 
                         <div class="card-body p-0" id="statutory-survey">
-                          <a class="border-bottom-0 notification rounded-0 border-x-0 py-2 fs--2"(click)="loadCertificateSchedule(x.certificateGroupLinkId)" href="javascript:void(0)">
-                            <div>               
-                          {{x.certificateName}}
-                            </div>
-                              </a>
+                          <h5 [ngClass]="{'highlight': (x.certificateGroupLinkId==selectedIndex)}" class="border-bottom py-2 px-4" style="margin-bottom: 0 !important; font-size: 12px !important; cursor: pointer;color: #2c7be5;">
+                            <span  (click)="loadCertificateSchedule(x.certificateGroupLinkId)">                                      
+                          {{x.certificateName}}</span>                   
+                          <a class="float-end text-danger" style="text-align: right; cursor: pointer;" (click)="DelinkGroupCertificate(x.certificateGroupLinkId)"><i class="fas fa-unlink"></i></a>
+                            </h5>   
                         </div>
                        </span> 
                     </p-accordionTab>
@@ -90,12 +64,16 @@
                 </div>
     <div class="col-auto">
       <a class="accordion-btn collapsed px-2 m-r-1" pTooltip="Reset Values" tooltipPosition="bottom" type="button" (click)="this.ResetCertificateScheduleForm()"><i class="fas fa-sync-alt me-2"></i></a> 
-      <button *ngIf="this.csfm.certificateId.value>0" class="btn btn-primary btn-sm" type="submit" >Save</button>
+      <button *ngIf="this.csfm.certificateId.value>0" type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="certificateScheduleForm.invalid || !certificateScheduleForm.dirty"><i
+        class="fas fa-save"></i></button>
+
+
+      <!-- <button *ngIf="this.csfm.certificateId.value>0" class="btn btn-primary btn-sm" type="submit" >Save</button> -->
     </div>
               
             </div>
           </div>
-          <div class="card-body border p-2">
+          <div class="card-body border p-2" style="overflow-y: scroll; max-height: 60vh !important;">
             
             <h6 class="text-900 fs--2 mb-0">Name</h6>
                           <input type="text" formControlName="CertificateName" class="form-control form-small mb-2">
@@ -318,140 +296,78 @@
           <p class="m-0 fw-medium fs--1">Vessel</p>
               </div>
             <div class="col-md">
-              <select class="form-control form-select ps-2 pe-4">
+              <form [formGroup]="searchForm" >
+              <!-- <select class="form-control form-select ps-2 pe-4">
                             <option>Show Active Vessels Only</option> 
-                </select>
+                </select> -->
+                <select class="form-control form-small form-select" formControlName="status" #docStatusVessel (change)="loadLinkedVesselData(this.CertificateGroupLinkId,$any($event.target).value)">
+                  <option selected="" value="0">Show Active Vessels Only</option>
+                  <option value="2">Show All Linked Vessels</option>
+              </select>
+            </form>
   </div>
   <div class="col-auto ms-auto">
-            <p class="m-0 fw-medium fs--2">Deselect All</p>
+            <p class="m-0 fw-medium fs--2">
+              <a data-bs-toggle="modal" class="accordion-btn collapsed m-r-5" type="button" aria-expanded="false"(click)="openLinkVesselPopup()" >Link Vessel</a>
+            </p>
   </div>
             
           </div>
         </div>
         <div class="card-body border p-0">
-          <div class="table-responsive scrollbar">
-            <table class="table table-hover table-striped table-sm small table-bordered overflow-hidden">
-              <thead>
-                <tr>
-        <th>Vessel</th>
-          <th>Flag State</th>
-        <th>Type</th>
-                  </tr>
-              </thead>
-              <tbody>
-                <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                      
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        <tr>
-        <td>-----</td>
-        <td>-----</td>
-        <td>-----</td>                     
-                  </tr>
-        </tbody>
-            </table>
-          </div>
+          <p-table #dt1 [value]="linkedVessels"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            >
+            <ng-template pTemplate="header">
+              <tr >
+                <th pSortableColumn="vesselName" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Vessel
+                    <p-sortIcon field="vesselName"></p-sortIcon>
+                  </div>      
+                </th>
+                <th pSortableColumn="flagStateName" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Flag State
+                    <p-sortIcon field="flagStateName"></p-sortIcon>
+                  </div>      
+                </th>
+                <th pSortableColumn="Type" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                  
+                  </div>      
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>   
+                 <span [ngClass]="{'red':data.isDeleted==true}"> {{data.vesselName}}   </span>         
+              </td>
+              <td>
+                <span [ngClass]="{'red':data.isDeleted==true}"> {{data.flagStateName}}   </span>
+              </td>
+              <td>
+                <a *ngIf=" docStatusVessel.value=='0' || docStatusVessel.value=='2' && data.isDeleted==false" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="ArchiveLinkedVessels(data.vesselCertificateId)"
+                        data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash text-danger"></i></a>
+
+                            <a *ngIf=" docStatusVessel.value=='2' && data.isDeleted==true" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveLinkedVessels(data.vesselCertificateId)"
+                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                class="fas fa-trash-restore text-primary"></i></a>
+              </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+          <!-- <div class="flex justify-content-center">
+            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+        </div> -->
         </div>
       </div>
       <div class="col-md-3">
@@ -467,7 +383,8 @@
             
           </div>
         </div>
-        <div class="card-body border p-3">
+        <div class="card-body border p-3 " style="overflow-y: scroll;
+        max-height: 60vh !important;">
           <div class="card overflow-hidden mb-3 border shadow-none" style="min-width: 12rem">
             <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-2.png);">
             </div>
@@ -750,3 +667,72 @@
     </div>
   </div>
   </div>
+
+
+
+  <div class="modal fade" id="linkVesselModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl mt-6" role="document">
+    <div class="modal-content border-0" >
+      <form [formGroup]="VesselCertificateForm" (ngSubmit)="onVesselLinkAdd()">
+        <div class="modal-header">
+          <div class="col-xl-8 col-lg-12">
+            <h5 class="modal-title font-medium-1" id="changePassLabel">Link Vessels
+            </h5>
+            </div>
+            <div class="col-xl-4 col-lg-12">
+              <div class="float-end">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" type="submit"
+           aria-label=""><i class="fas fa-save"></i></button>                               
+          
+          <button type="button" pTooltip="Cancel" tooltipPosition="bottom" class="btn btn-danger form-small m-r-5" (click)="CloseVesselLinkModal()" data-mdb-dismiss="modal">
+            <i class="fas fa-ban"></i>
+          </button>
+              </div>
+            </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="row mb-2">
+              <p-table #dt1 [value]="vessels"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="vesselId" [resizableColumns]="true" [rows]="20"
+                responsiveLayout="stack"
+                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                 [(selection)]="selectionVessels" 
+                >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th style="width:50px !important;">
+                      <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+                  </th>
+                  <th pSortableColumn="vesselName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Vessel Name
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                    <td>
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                  </td>
+                  <td>
+                    {{data.vesselName}}
+                  </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
