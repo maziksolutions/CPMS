@@ -607,6 +607,15 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.HasIntermediateData=false;
       this.CertificateScheduleData = false;
       this.CertificateGroupLinkId = certificateGroupLinkId;
+      $("#renewalPeriod").attr("readOnly", true);
+      $("#renewalStart").attr("readOnly", true);
+      $("#renewalEnd").attr("readOnly", true);
+      $("#hasAnnualPeriod").attr("readOnly", true);
+    $("#hasAnnualStart").attr("readOnly", true);
+    $("#hasAnnualEnd").attr("readOnly", true);
+    $("#hasIntermediatePeriod").attr("readOnly", true);
+    $("#hasIntermediateStart").attr("readOnly", true);
+    $("#hasIntermediateEnd").attr("readOnly", true);
       this.fillScheduleData(this.CertificateGroupLinkId);
       this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
     } 
