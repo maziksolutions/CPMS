@@ -21,7 +21,7 @@ export class CertificateSchedulerComponent implements OnInit{
   rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
   certificateLinkForm:FormGroup;dataSourceFilterCertificates:any[]; selectionFilterCertificates:any[];
   dataSourceGroups:any[];dataSourcelinkedCertificates:any[];linkedVessels:any[];
-  HasIntermediateData:boolean=false;vessels:any[];selectionVessels:any[];
+  HasIntermediateData:boolean=false;vessels:any[];selectionVessels:any[];CertificateScheduleData:boolean=false;
   IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;
   GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;
@@ -457,7 +457,7 @@ DelinkGroupCertificate(certificateGroupLinkId){
 
 fillScheduleData(certificateGroupLinkId){
   this.certificateScheduleForm.reset();
-  this.ResetCertificateScheduleForm();
+  //this.ResetCertificateScheduleForm();
   this.shipmasterService.getScheduleData(certificateGroupLinkId)
   .subscribe((response) => {
     if (response.status) {
@@ -565,6 +565,7 @@ loadCertificateSchedule(certificateGroupLinkId){
   this.shipmasterService.getCertificateSchedule(certificateGroupLinkId)
   .subscribe((response) => {
     if (response.status) {
+      this.CertificateScheduleData = true;
       this.certificateScheduleForm.patchValue(response.data);
       this.csfm.certificateId.setValue(response.data.certificateId);
       this.csfm.CertificateName.setValue(response.data.certificateName);
@@ -596,7 +597,7 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.disableInputs();
     }
     else{
-      this.CertificateScheduleId = '';
+      this.CertificateScheduleData = false;
       this.fillScheduleData(certificateGroupLinkId);
       this.loadLinkedVesselData(certificateGroupLinkId,this.linkedVesselFlag);
     } 
@@ -606,13 +607,18 @@ loadCertificateSchedule(certificateGroupLinkId){
     })
 }
 ResetCertificateScheduleForm(){
-  this.IsFlagStateSpecific=false;
-  this.IsPortSpecific=false;
-  this.RenewalPeriodData=false;
-  this.HasAnnualData=false;
-  this.HasIntermediateData=false;
   //this.loadCertificateSchedule(this.CertificateGroupLinkId);
-  //this.certificateScheduleForm.reset();
+  if(this.CertificateScheduleData = false){
+  this.certificateScheduleForm.reset();
+  this.IsFlagStateSpecific=false;
+      this.IsPortSpecific=false;
+      this.RenewalPeriodData=false;
+      this.HasAnnualData=false;
+      this.HasIntermediateData=false;
+}
+else{
+  this.loadCertificateSchedule(this.CertificateGroupLinkId)
+}
 // this.csfm.certificateScheduleId.setValue(0);
 // this.csfm.flagStateId.setValue('');
 // this.csfm.isPortSpecific.setValue('');
