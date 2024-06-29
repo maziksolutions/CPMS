@@ -477,6 +477,11 @@ th {
     background-color:#8cb6fa !important;
     outline: none;
   }
+  .highlight {
+    /* background-color: var(--pms-gray-300)  !important; */
+    background-color:#8cb6fa !important;
+    outline: none;
+  }
   .modal-content{
     border: 2px solid !important;
   }
