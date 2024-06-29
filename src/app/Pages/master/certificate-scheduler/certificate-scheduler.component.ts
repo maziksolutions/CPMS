@@ -505,11 +505,13 @@ if(this.HasIntermediateData==true && (this.csfm.hasIntermediatePeriod.value=='' 
       this.swal.success('Added successfully.');
       this.CertificateScheduleId = data.certificateScheduleId;
       this.clear();
+      this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
     }
     else if (data.message == "updated") {
       this.swal.success('Data has been updated successfully.');
       this.CertificateScheduleId = data.certificateScheduleId;
       this.clear();
+      this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
     }
     else if (data.message == "duplicate") {
       this.swal.info('Data already exist. Please enter new data');
