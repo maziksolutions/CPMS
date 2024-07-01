@@ -31,7 +31,7 @@
                         type="button" data-bs-toggle="tooltip"
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                <!-- <a class="accordion-btn collapsed m-r-5" (click)="clearSearchInput()"  type="button" pTooltip="Clear Search" tooltipPosition="bottom"> <i class="fas fa-sync-alt me-2"></i> </a> -->
-               <a href="#addGroupsModal" data-bs-toggle="modal" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Add Groups" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
+               <a data-bs-toggle="modal" (click)="openGroupModal()" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Add Groups" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
                <a href="#certificateLinkingModal" data-bs-toggle="modal" class="accordion-btn collapsed text-warning" type="button" pTooltip="Certificate Linking" tooltipPosition="bottom" aria-expanded="false" (click)="openCertificateLinkingModal()"> <i class="fas fa-solid fa-link"></i></a>
       </div>
               </div>		  
@@ -156,7 +156,7 @@
               </div>
               <div class="row g-2">
               <div class="col-md-2">
-              <input type="number" class="form-control form-small mb-2 px-1 periodBig"  formControlName="renewalPeriod" placeholder="0" id="renewalPeriod">
+              <input type="number" class="form-control form-small mb-2 px-1 periodBig"  formControlName="renewalPeriod" placeholder="0" id="renewalPeriod" min="0">
                 </div>
               
               <div class="col-md">
@@ -172,11 +172,11 @@
               <h6 class="text-900 fs--2 mb-0">Time Window -/+</h6>
               <div class="row g-2">
             <div class="col-md-6">
-            <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="renewalStart" id="renewalStart"> 
+            <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="renewalStart" id="renewalStart" min="0"> 
                 </div>
                 <div class="col-md-6">
               <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0"
-              formControlName="renewalEnd"  id="renewalEnd">
+              formControlName="renewalEnd"  id="renewalEnd" min="0">
               </div>
                 </div>
               </div>
@@ -203,7 +203,7 @@
             </div>
             <div class="row g-2">
               <div class="col-md-2">
-              <input type="number" class="form-control form-small mb-2 px-1 periodBig" placeholder="0" formControlName="hasAnnualPeriod" id="hasAnnualPeriod">
+              <input type="number" class="form-control form-small mb-2 px-1 periodBig" placeholder="0" formControlName="hasAnnualPeriod" id="hasAnnualPeriod" min="0">
                 </div>
             
               <div class="col-md">
@@ -219,10 +219,10 @@
               <h6 class="text-900 fs--2 mb-0">Time Window -/+</h6>
               <div class="row g-2">
             <div class="col-md-6">
-            <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasAnnualStart" id="hasAnnualStart"> 
+            <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasAnnualStart" id="hasAnnualStart" min="0"> 
                 </div>
                 <div class="col-md-6">
-              <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasAnnualEnd" id="hasAnnualEnd">
+              <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasAnnualEnd" id="hasAnnualEnd" min="0">
               </div>
                 </div>
               </div>
@@ -248,7 +248,7 @@
             </div>
             <div class="row g-2">
               <div class="col-md-2">
-              <input type="number" class="form-control form-small mb-2 px-1 periodBig" placeholder="0" formControlName="hasIntermediatePeriod" id="hasIntermediatePeriod">
+              <input type="number" class="form-control form-small mb-2 px-1 periodBig" placeholder="0" formControlName="hasIntermediatePeriod" id="hasIntermediatePeriod" min="0">
                 </div>
             
               <div class="col-md">
@@ -264,10 +264,10 @@
               <h6 class="text-900 fs--2 mb-0">Time Window -/+</h6>
               <div class="row g-2">
             <div class="col-md-6">
-            <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasIntermediateStart" id="hasIntermediateStart"> 
+            <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasIntermediateStart" id="hasIntermediateStart" min="0"> 
                 </div>
                 <div class="col-md-6">
-              <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasIntermediateEnd" id="hasIntermediateEnd">
+              <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="hasIntermediateEnd" id="hasIntermediateEnd" min="0">
               </div>
                 </div>
               </div>
@@ -473,7 +473,7 @@
                         <option value="2">All Data</option>
                       </select>
                       <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                      <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
+                      <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" (click)="clear()"
                         aria-controls="collapse3"><i class="fas fa-plus text-primary"></i></a>
                         <a *ngIf="docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
                         data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
@@ -484,6 +484,9 @@
                             <a *ngIf="docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>  
+                                <!-- <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="collapse" (click)="close()" 
+                            data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-ban"></i></button> -->
           </div>
 
       </div>

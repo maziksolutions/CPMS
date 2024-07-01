@@ -103,10 +103,8 @@ export class CertificateSchedulerComponent implements OnInit{
          vesselIds:[''],
     });
 
-//this.loadCertificateGroups(0);
 this.loadLinkedCertificates(0);
 this.loadFlagData();
-this.loadCertificateGroups(0);
 $("#renewalMonth1").attr("disabled", true);
 $("#renewalMonth2").attr("disabled", true);
 $("#renewalMonth3").attr("disabled", true);
@@ -136,13 +134,19 @@ this.disableInputs();
         
         // this.dataSource.paginator = this.paginator;
         this.PageTotalCertificateGroup = response.total;
+        this.clear();
       });
     }
     else{
       this.loadLinkedCertificates(0);
     }
   }
-
+  openGroupModal(){
+    $("#addGroupsModal").modal('show');
+    this.sfm.status.setValue(0);
+    this.loadCertificateGroups(0);
+    
+  }
 loadGroups(){
   this.shipmasterService.getCertificateGroups(0)
   .subscribe((response) => {
@@ -204,8 +208,8 @@ clear() {
 close() {
   this.certificateGroupForm.reset();
   this.certificateGroupForm.controls.certificateGroupId.setValue(0);
-  (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
-  (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+  (document.getElementById('addGroupsModal') as HTMLElement).classList.add("collapse");
+  (document.getElementById('addGroupsModal') as HTMLElement).classList.remove("show");
 }
 Updatedata(id) {
   (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
@@ -216,6 +220,7 @@ Updatedata(id) {
         $("html, body").animate({ scrollTop: 0  }, "fast");
         this.certificateGroupForm.patchValue(response.data);
         this.pkey = response.data.certificateGroupId;
+        this.loadLinkedCertificates(0);
 
       }
     },
@@ -252,6 +257,7 @@ UnArchiveData(){
           this.selectionCertificateGroup=[];
           this.swal.success(message);
           this.loadCertificateGroups(this.flagCertificateGroup);
+          this.loadLinkedCertificates(0);
         })
 
       }
@@ -292,6 +298,7 @@ DeleteData() {
           this.selectionCertificateGroup=[];
           this.swal.success(message);
           this.loadCertificateGroups(this.flagCertificateGroup);
+          this.loadLinkedCertificates(0);
         })
 
       }
@@ -500,6 +507,7 @@ if(this.HasIntermediateData==true && (this.csfm.hasIntermediatePeriod.value=='' 
   this.swal.info('Please enter the Intermediate Detail');
   return;
 }
+
   this.shipmasterService.addCertificateSchedule(form.value)
   .subscribe(data => {
     if (data.message == "data added") {
