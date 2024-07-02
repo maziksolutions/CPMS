@@ -365,6 +365,10 @@ this.CalculateDates();
 
 
     onSubmitRenewal(){
+      if(this.fm.certificateNumber.value==this.rfm.certificateNumber.value){
+        this.swal.info('Please enter new Certificate number');
+        return;
+      }
       const fmdata = new FormData();
       if (this.fileToUpload != null) {
         this.myFiles.forEach((f) => this.rfm.attachment.value);
