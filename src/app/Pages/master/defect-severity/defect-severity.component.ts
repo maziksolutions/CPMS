@@ -18,7 +18,7 @@ declare let Swal, $: any;
     styleUrls: ['./defect-severity.component.css'],
     providers: [DialogService]
   })
-  export class DefectSeverityComponent {
+  export class DefectSeverityComponent implements OnInit{
 
   @ViewChild('searchInput') searchInput: ElementRef;
   defectForm: FormGroup; flag; pkey: number = 0;

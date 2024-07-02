@@ -1,0 +1,200 @@
+<div class="card px-3 py-2 mb-3">
+    <!--/.bg-holder-->
+
+    <div class="position-relative">
+      <div class="row">
+      <div class="col-lg-3">
+          <h5 class="mb-0">Certificate Explorer</h5>
+            <span class="btn-sm ps-0 text-primary fw-bold">Configuration<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
+            <span class="btn-sm p-0">Certificate Explorer</span>
+        </div>
+        <div class="col-lg-9">
+            <form [formGroup]="searchForm" >
+              <div class="form-inline float-end mt-2">
+                <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilter()"
+                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                        <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5"
+                        type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+              </div>
+            </form>
+        </div>
+      </div>
+    </div>
+        
+  </div>
+  <div class="card mb-3">
+    <div class="card-body">
+      <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
+            responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+             [(selection)]="selection" 
+            >
+              <ng-template pTemplate="header">
+                <tr >
+                  <th style="width:50px !important;">
+                    <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+                </th>
+      
+                  <th pSortableColumn="vesselName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Vessel
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="groupName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Group
+                      <p-columnFilter type="text" field="groupName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="groupName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="certificateName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Name
+                      <p-columnFilter type="text" field="certificateName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="certificateName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="certificateNumber" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Code
+                      <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="certificateNumber"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="issueDate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Issue date
+                      <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="issueDate"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="lastAnnual" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Last Annual
+                      <p-columnFilter type="text" field="lastAnnual" display="menu"></p-columnFilter>
+                      <p-sortIcon field="lastAnnual"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="nextAnnual" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Next Annual
+                      <p-columnFilter type="text" field="nextAnnual" display="menu"></p-columnFilter>
+                      <p-sortIcon field="nextAnnual"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="lastIntermediate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Last Intermediate
+                      <p-columnFilter type="text" field="lastIntermediate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="lastIntermediate"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="nextIntermediate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Next Intermediate
+                      <p-columnFilter type="text" field="nextIntermediate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="nextIntermediate"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="isOnboard" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Is on Board	
+                      <p-columnFilter type="text" field="isOnboard" display="menu"></p-columnFilter>
+                      <p-sortIcon field="isOnboard"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="isInOffice" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Is in the Office
+                      <p-columnFilter type="text" field="isInOffice" display="menu"></p-columnFilter>
+                      <p-sortIcon field="isInOffice"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="expiryDate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Expiry Date	
+                      <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="expiryDate"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="Status" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Status	
+                      <p-columnFilter type="text" field="Status" display="menu"></p-columnFilter>
+                      <p-sortIcon field="Status"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="Status" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                    </div>      
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}">
+                  <td>
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
+                </td>
+      
+                <td>
+                    {{data.vesselName}}    
+                </td>
+                <td>
+                  {{data.groupName}}    
+              </td>
+              <td>
+                {{data.certificateName}}    
+            </td>
+            <td>
+              {{data.certificateNumber}}    
+          </td>
+          <td>
+            {{data.issueDate |date:'dd-MMM-yyyy'}}    
+        </td>
+        <td>
+          {{data.lastAnnual |date:'dd-MMM-yyyy'}}    
+      </td>
+      <td>
+        {{data.nextAnnual |date:'dd-MMM-yyyy'}}    
+    </td>
+    <td>
+      {{data.lastIntermediate}}    
+  </td>
+  <td>
+    {{data.nextIntermediate}}    
+</td>
+<td>
+  {{data.isOnboard==true?'Yes':'No'}}    
+</td> 
+<td>
+  {{data.isInOffice==true?'Yes':'No'}}    
+</td>
+<td>
+  {{data.expiryDate |date:'dd-MMM-yyyy'}}    
+</td>
+<td>
+ -
+</td>
+<td>
+  <a routerLink="/master/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom"><i class="fa fa-eye" aria-hidden="true"></i></a>  
+</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            <div class="flex justify-content-center">
+              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+          </div>
+    </div>
+  </div>

@@ -47,6 +47,8 @@ import { FlagStateComponent } from './flag-state/flag-state.component';
 import { CertificateSettingsMenuComponent } from './certificate-settings-menu/certificate-settings-menu.component';
 import { VesselCertificateComponent } from './vessel-certificate/vessel-certificate.component';
 import { CertificateSchedulerComponent } from './certificate-scheduler/certificate-scheduler.component';
+import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
+import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
 
 @NgModule({
   declarations: [
@@ -81,7 +83,9 @@ import { CertificateSchedulerComponent } from './certificate-scheduler/certifica
     FlagStateComponent,
     CertificateSettingsMenuComponent,
     VesselCertificateComponent,
-    CertificateSchedulerComponent
+    CertificateSchedulerComponent,
+    CertificateExplorerComponent,
+    CertificateDetailComponent
   ],
   imports: [
     CommonModule,

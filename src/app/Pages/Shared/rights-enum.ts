@@ -27,7 +27,8 @@ export enum registerNavEnum {
     defectType = 'defectType',
     defectSeverity='defectSeverity',
     flagState = 'flagState',
-    vesselCertificate = 'vesselCertificate'
+    vesselCertificate = 'vesselCertificate',
+    certificateScheduler= 'certificateScheduler',
   }
   export enum unitMasterNavEnum {
   

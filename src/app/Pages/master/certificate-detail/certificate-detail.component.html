@@ -1,0 +1,286 @@
+
+<div class="card px-3 py-2 mb-3">
+    <!--/.bg-holder-->
+
+    <div class="position-relative">
+      <div class="row flex-between-center">
+        <div class="col-auto align-self-center">
+          <h5 class="mb-0">Certificate Detail</h5>
+            <span class="btn-sm ps-0 text-primary fw-bold">Certificate Management<span class="fas fa-chevron-right ms-1 fs--2"></span></span> <span class="btn-sm p-0">Certificate Detail</span>
+        </div>
+          <div class="col-auto ms-auto">
+          <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" (click)="onSubmit()" aria-label=""><i class="fas fa-save text-primary"></i></a> -->
+                  
+                  <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a> 
+                       
+                       <a class="px-1 m-r-5" pTooltip="Refresh Page" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" data-bs-placement="top" (click)="UpdateCertificateData(this.VesselCertificateId)" aria-label=""><i class="fas fa-sync-alt text-primary"></i></a>
+                       <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                [routerLink]="['/master/certificateExplorer']" data-bs-placement="top"
+               pTooltip="Go to Certificate Explorer page" tooltipPosition="bottom" aria-label=""
+                style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button> 
+                
+        </div>
+      </div>
+    </div>
+        
+  </div>
+  <div class="card mb-3">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <form [formGroup]="certificateReadOnlyForm">
+                <div class="card-header bg-light border">
+                    <div class="row flex-between-center">
+                        <div class="col-auto align-self-center">
+                            
+<h5 class="m-0 me-2 fw-medium fs--1">{{this.CertificateName}}
+ 
+  <a type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openModal()" tooltipPosition="bottom"
+   
+   ><i
+    class="fas fa-plus text-primary"></i></a>
+    <a type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Edit" (click)="openEditModal()" tooltipPosition="bottom"
+   
+    ><i
+     class="fas fa-edit text-primary"></i></a>
+
+</h5>
+
+                            </div>
+    <div class="col-auto ms-auto">
+  
+    </div>
+  
+</div>
+</div>
+<div class="card-body border">
+    <div class="row">
+						
+        <div class="col-md-6 mb-3">
+                 <h6 class="text-900 mb-2">Issue Date</h6>
+                 <input type="date" class="form-control form-small" formControlName="issueDate" readonly>
+                 </div>
+        
+        <div class="col-md-6 mb-3">
+                 <h6 class="text-900 mb-2">Expiry Date</h6>
+                 <input type="date" class="form-control form-small" formControlName="expiryDate" readonly>
+                 </div>
+        
+        
+        <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
+                 <h6 class="text-900 mb-2">Last Annual</h6>
+                 <input type="date" class="form-control form-small" formControlName="lastAnnual" readonly>
+                 </div>
+        
+        
+        <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
+                 <h6 class="text-900 mb-2">Next Annual</h6>
+                 <input type="date" class="form-control form-small" formControlName="nextAnnual" readonly>
+                 </div>
+                 <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
+                  <h6 class="text-900 mb-2">Last Intermediate</h6>
+                  <input type="date" class="form-control form-small" formControlName="lastIntermediate" readonly>
+                  </div>
+         
+         
+         <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
+                  <h6 class="text-900 mb-2">Next Intermediate</h6>
+                  <input type="date" class="form-control form-small" formControlName="nextIntermediate" readonly>
+                  </div>
+        
+        </div>
+        <div class="row">
+          <div class="col-md">
+              <div class="form-check form-check-inline">
+      <input class="form-check-input" id="" type="checkbox" formControlName="initial" readonly>
+      <label class="form-check-label" for="">Initial</label>
+    </div>
+              <div class="form-check form-check-inline">
+      <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard" readonly>
+      <label class="form-check-label" for="">Certificate is on board</label>
+    </div>
+              <div class="form-check form-check-inline">
+      <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice" readonly>
+      <label class="form-check-label" for="">Certificate is in the office</label>
+    </div>
+              </div>
+          </div>
+          
+      
+</div>
+</form>
+            </div>
+        
+            <div class="col-md-4">
+                <div class="card-header bg-light border">
+                    <div class="row flex-between-center">
+                        <div class="col-auto align-self-center">
+                            
+<h5 class="m-0 me-2 fw-medium fs--1">Renewal History</h5>
+                            </div>
+    <div class="col-auto ms-auto">
+  
+    </div>
+  
+</div>
+</div>
+<div class="card-body text-center border">
+    <ul class="list-group">
+<li class="list-group-item d-flex justify-content-between align-items-center">25 Apr 2022<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
+<li class="list-group-item d-flex justify-content-between align-items-center">03 May 2020<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
+<li class="list-group-item d-flex justify-content-between align-items-center">25 Apr 2017<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
+<li class="list-group-item d-flex justify-content-between align-items-center">03 May 2012<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
+</ul>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+
+  <div class="modal fade" id="openAddModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Add Certificate Detail
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+              <div class="form-inline float-end">
+                      <button type="button"  (click)="CloseModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                      <button type="submit" (click)="onSubmit()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
+              </div>
+             
+
+          </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <form [formGroup]="certificateForm">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h6 class="text-900 mb-2">Certificate Number</h6>
+            <input type="text" class="form-control form-small" formControlName="certificateNumber">
+            </div>
+            <div *ngIf="this.IsEquipment==true" class="col-md-6 mb-3">
+              <h6 class="text-900 mb-2">Ship Component</h6>
+              <fieldset class="form-group mb-0">
+                <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+                styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchComponents($event)"
+                (onSelect)="getEngPosts($event.value)">
+                <ng-template let-selected pTemplate="item">
+                    <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                        <div>
+                          {{selected.shipComponentDetails}}
+                        </div>
+                    </div>
+                </ng-template>
+            </p-autoComplete>
+       
+       
+       </fieldset>
+              </div>
+          </div>
+            <div class="row">
+          <div class="col-md-6 mb-3">
+                   <h6 class="text-900 mb-2">Issue Date</h6>
+                   <input type="date" class="form-control form-small" formControlName="issueDate">
+                   </div>
+          
+          <div class="col-md-6 mb-3">
+                   <h6 class="text-900 mb-2">Expiry Date</h6>
+                   <input type="date" class="form-control form-small" formControlName="expiryDate">
+                   </div>
+          
+          
+          <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
+                   <h6 class="text-900 mb-2">Last Annual</h6>
+                   <input type="date" class="form-control form-small" formControlName="lastAnnual">
+                   </div>
+          
+          
+          <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
+                   <h6 class="text-900 mb-2">Next Annual</h6>
+                   <input type="date" class="form-control form-small" formControlName="nextAnnual">
+                   </div>
+                   <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
+                    <h6 class="text-900 mb-2">Last Intermediate</h6>
+                    <input type="date" class="form-control form-small" formControlName="lastIntermediate" readonly>
+                    </div>
+           
+           
+           <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
+                    <h6 class="text-900 mb-2">Next Intermediate</h6>
+                    <input type="date" class="form-control form-small" formControlName="nextIntermediate" readonly>
+                    </div>
+          
+          </div>
+          <div class="row">
+              <div class="col-md">
+                  <div class="form-check form-check-inline">
+          <input class="form-check-input" id="" type="checkbox" formControlName="initial">
+          <label class="form-check-label" for="">Initial</label>
+        </div>
+                  <div class="form-check form-check-inline">
+          <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard">
+          <label class="form-check-label" for="">Certificate is on board</label>
+        </div>
+                  <div class="form-check form-check-inline">
+          <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice">
+          <label class="form-check-label" for="">Certificate is in the office</label>
+        </div>
+                  </div>
+              </div>
+              <div class="row">
+                <div class="col-md">
+                  <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                    Select File</a>
+                  <input style="display: none" accept = "application/pdf" #attachments type="file" (change)="FileSelect($event)" #fileInput />
+                </div>
+                <div class="col-md">
+                  
+                </div>
+              </div>
+            </form>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="openEditModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Edit Certificate Detail
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+              <div class="form-inline float-end">
+                      <button type="button"  (click)="CloseEditModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                      <button type="submit" (click)="onSubmit()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
+              </div>
+             
+
+          </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <form [formGroup]="certificateForm">
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

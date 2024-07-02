@@ -29,7 +29,7 @@ export class CertificateSchedulerComponent implements OnInit{
   CertificateGroupLinkId: any;
   linkedVesselRows: number = 20;linkedVesselFlag;
   linkedVesselPageNumber: number = 0;
-
+  filterCertificateTotal:number=0;
   constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private vesselManagementService: VesselManagementService,) { }
 
   ngOnInit(): void {
@@ -392,6 +392,7 @@ loadCertificateLinking(){
   .subscribe((response) => {
     if (response.status) {
       this.dataSourceFilterCertificates = response.data;
+      this.filterCertificateTotal = response.total;
     } else {
       this.dataSourceFilterCertificates = [];
     }

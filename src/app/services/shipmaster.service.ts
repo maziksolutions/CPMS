@@ -1155,6 +1155,28 @@ UnArchiveLinkedVessels(vesselCertificateId): Observable < any > {
 } 
 //#endregion
 
+//#region  Certificate Explorer
+getCertificateExplorers(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+//#endregion
+
+
+//#region Certificate Detail
+
+GetCertificateId(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getCertificateId/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+AddVesselCertificate(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addVesselCertificate', formData)
+  .pipe(catchError(this.handleError));
+}
+
+//#endregion
+
 
 //#endregion
 

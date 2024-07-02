@@ -565,7 +565,7 @@
 
   <div class="modal fade" id="certificateLinkingModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true">
-  <div class="modal-dialog modal-xl mt-6" role="document">
+  <div class="modal-dialog modal-xl mt-6" role="document" >
     <div class="modal-content border-0" >
       <form [formGroup]="certificateLinkForm" (ngSubmit)="onCertificateLinkAdd()">
 
@@ -623,7 +623,7 @@
           </div>
           <div class="row mb-2">
             <div class="col">
-              <label>Certificates
+              <label>Certificates ({{filterCertificateTotal}})
               </label><br>
               <p-table #dt1 [value]="dataSourceFilterCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="certificateName" [resizableColumns]="true" [rows]="20"
                 responsiveLayout="stack"

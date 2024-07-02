@@ -19,7 +19,7 @@ declare let Swal, $: any;
   
   providers: [DialogService]
 })
-export class DefectTypeComponent {
+export class DefectTypeComponent implements OnInit{
   @ViewChild('searchInput') searchInput: ElementRef;
   defectForm: FormGroup; flag; pkey: number = 0;
 
