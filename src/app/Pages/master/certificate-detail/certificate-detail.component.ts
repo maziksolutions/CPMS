@@ -93,7 +93,7 @@ export class CertificateDetailComponent  implements OnInit{
         certificateNumber: ['', [Validators.required]],
         issueDate: [''],
         expiryDate: [''],
-        type:[''],
+        type:['', [Validators.required]],
         attachment:[''],
       });
       this.UpdateCertificateData(this.VesselCertificateId);

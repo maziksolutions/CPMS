@@ -269,7 +269,7 @@
                       <button type="button"  (click)="CloseEditModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                         <i class="fas fa-ban"></i>
                       </button>
-                      <button type="submit" (click)="onSubmitRenewal()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                      <button type="submit" (click)="onSubmitRenewal()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="renewCertificateForm.invalid || !renewCertificateForm.dirty"
                 id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
               </div>
              
