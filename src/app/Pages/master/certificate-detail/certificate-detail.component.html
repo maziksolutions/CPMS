@@ -269,7 +269,7 @@
                       <button type="button"  (click)="CloseEditModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                         <i class="fas fa-ban"></i>
                       </button>
-                      <button type="submit" (click)="onSubmit()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                      <button type="submit" (click)="onSubmitRenewal()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
                 id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
               </div>
              
@@ -277,8 +277,40 @@
           </div>
       </div>
       <div class="modal-body" style="font-weight: 400;">
-        <form [formGroup]="certificateForm">
+        <form [formGroup]="renewCertificateForm">
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <h6 class="text-900 mb-2">Select Type</h6>
+  <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)" formControlName="type">
+                          <option value="" disabled selected>Select Type</option>
+                          <option *ngIf="this.HasAnnual==true" value="Has Annual">Has Annual</option>
+                          <option *ngIf="this.Renewal==true" value="Renewal">Renewal</option>
+                          <option *ngIf="this.HasIntermediate==true" value="Has Intermediate">Has Intermediate</option>
+                        </select>
+</div>
+<div class="col-md-6 mb-3">
+  <h6 class="text-900 mb-2">Certificate Number</h6>
+  <input type="text" class="form-control form-small" formControlName="certificateNumber">
+  </div>
+</div>
+<div class="row">
+<div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+  <h6 class="text-900 mb-2">Issue Date</h6>
+  <input type="date" class="form-control form-small" formControlName="issueDate">
+  </div>
+  <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+    <h6 class="text-900 mb-2">Expiry Date</h6>
+    <input type="date" class="form-control form-small" formControlName="expiryDate">
+    </div>
+</div>
 
+  <div class="row">
+    <div class="col-md">
+      <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+        Select File</a>
+      <input style="display: none" accept = "application/pdf" #attachments type="file" (change)="FileSelect($event)" #fileInput />
+    </div>
+  </div>
         </form>
       </div>
     </div>

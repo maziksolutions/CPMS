@@ -6,6 +6,7 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import * as moment from 'moment';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-detail',
@@ -14,12 +15,12 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class CertificateDetailComponent  implements OnInit{
-  certificateForm: FormGroup;VesselCertificateId:any;certificateReadOnlyForm: FormGroup;
+  certificateForm: FormGroup;VesselCertificateId:any;certificateReadOnlyForm: FormGroup;renewCertificateForm: FormGroup;
   HasAnnual:boolean=false;HasIntermediate:boolean=false;fileToUpload: File;
-  CertificateName: any;IsEquipment:boolean=false;selected: any[];@ViewChild('attachments') fileInput: ElementRef;
+  CertificateName: any;IsEquipment:boolean=false;selected: any[];@ViewChild('attachments') fileInput: ElementRef;RenewalType:boolean=false; HasIntermediateType:boolean=false; HasAnnualType:boolean=false;
   VesselId: any;myFiles:string [] = []; fileList: File[] = [];attachmentfrm : FormGroup;
-  FileName: string = "Choose file";listOfFiles: any[] = [];
-  splitFileName: string[];
+  FileName: string = "Choose file";listOfFiles: any[] = [];newExpiryDate:any;
+  splitFileName: string[];Renewal:boolean=false;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,private unitmasterService: UnitmasterService,) { }
     ngOnDestroy() {
@@ -53,7 +54,14 @@ export class CertificateDetailComponent  implements OnInit{
         isInOffice: [''],
         initial: [''],
         shipComponentId: [''],
-        shipComponentName:['']
+        shipComponentName:[''],
+        renewalPeriod:[''],
+        renewalExpiryDate:[''],
+        editExpiryDate:[''],
+        editLastAnnual:[''],
+        hasAnnualPeriod:[''],
+        type:[''],
+        hasIntermediatePeriod:[''],
       });
       this.certificateReadOnlyForm = this.fb.group({
         vesselCertificateId: [''],
@@ -78,10 +86,21 @@ export class CertificateDetailComponent  implements OnInit{
         attachment: [''],   
         vesselId:['']  
       });
+
+      this.renewCertificateForm = this.fb.group({
+        vesselCertificateId: [''],
+        vesselId: [''],
+        certificateNumber: ['', [Validators.required]],
+        issueDate: [''],
+        expiryDate: [''],
+        type:[''],
+        attachment:[''],
+      });
       this.UpdateCertificateData(this.VesselCertificateId);
     }
     get fm() { return this.certificateForm.controls };
     get afm() { return this.attachmentfrm.controls };
+    get rfm() { return this.renewCertificateForm.controls };
     UpdateCertificateData(id) {
       this.shipmasterService.GetCertificateId(id)
         .subscribe((response) => {
@@ -105,9 +124,16 @@ export class CertificateDetailComponent  implements OnInit{
               this.certificateForm.controls.lastAnnual.setValue(response.data.lastAnnual.split("T")[0]);
             if (response.data.nextAnnual != null && response.data.nextAnnual != undefined)
               this.certificateForm.controls.nextAnnual.setValue(response.data.nextAnnual.split("T")[0]);
+            if (response.data.certificateSchedule?.renewalPeriod != null)
+              this.certificateForm.controls.renewalPeriod.setValue(response.data.certificateSchedule.renewalPeriod);
+            if (response.data.certificateSchedule?.hasAnnualPeriod != null)
+              this.certificateForm.controls.hasAnnualPeriod.setValue(response.data.certificateSchedule.hasAnnualPeriod);
+            if (response.data.certificateSchedule?.hasIntermediatePeriod != null)
+              this.certificateForm.controls.hasIntermediatePeriod.setValue(response.data.certificateSchedule.hasIntermediatePeriod);
             if(response.data.shipComponentId!=null){
               this.fm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
             }
+
             this.VesselId = response.data.vesselId;
             if(response.data.certificateSchedule?.hasAnnual==true){
               this.HasAnnual = true;
@@ -128,6 +154,15 @@ export class CertificateDetailComponent  implements OnInit{
                   else{
                     this.IsEquipment = false;
                   }
+                  if(response.data.certificateSchedule?.renewal==true){
+                    this.Renewal = true;
+                    
+                    }
+                    else{
+                      this.Renewal = false;
+                    }
+
+                  
 this.CertificateName = response.data.certificateSchedule?.certificateName;
 
           }
@@ -137,6 +172,32 @@ this.CertificateName = response.data.certificateSchedule?.certificateName;
   
           });
     }
+
+    CalculateDates(){
+if(this.fm.renewalPeriod.value!=null && this.RenewalType==true){
+  this.rfm.issueDate.setValue(this.fm.expiryDate.value);
+  this.newExpiryDate = new Date(this.fm.expiryDate.value);
+   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.renewalPeriod.value));
+     this.newExpiryDate= moment(new Date(newDate)).format("YYYY-MM-DD");
+     this.rfm.expiryDate.setValue(this.newExpiryDate);
+}
+
+if(this.fm.hasAnnualPeriod.value!=null && this.HasAnnualType==true){
+  this.rfm.issueDate.setValue(this.fm.nextAnnual.value);
+  this.newExpiryDate = new Date(this.fm.nextAnnual.value);
+   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.hasAnnualPeriod.value));
+     this.newExpiryDate= moment(new Date(newDate)).format("YYYY-MM-DD");
+     this.rfm.expiryDate.setValue(this.newExpiryDate);
+}
+if(this.fm.hasIntermediatePeriod.value!=null && this.HasIntermediateType==true){
+  this.rfm.issueDate.setValue(this.fm.nextIntermediate.value);
+  this.newExpiryDate = new Date(this.fm.nextIntermediate.value);
+   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.hasIntermediatePeriod.value));
+     this.newExpiryDate= moment(new Date(newDate)).format("YYYY-MM-DD");
+     this.rfm.expiryDate.setValue(this.newExpiryDate);
+}
+    }
+
     onSubmit(){
 
 if(this.HasAnnual==true && (this.fm.lastAnnual.value=='' || this.fm.lastAnnual.value==null)){
@@ -280,4 +341,67 @@ if(splitFileName.length>0)
         this.FileName = "Choose file";
       }
     }
+    TypeDropdown(drop){
+if(drop=='Has Annual'){
+  this.rfm.type.setValue('Has Annual');
+  this.HasAnnualType = true;
+}else{
+  this.HasAnnualType = false;
+}
+if(drop=='Has Intermediate'){
+  this.HasIntermediateType = true;
+  this.rfm.type.setValue('Has Intermediate');
+}else{
+  this.HasIntermediateType = false;
+}
+if(drop=='Renewal'){
+  this.RenewalType = true;
+  this.rfm.type.setValue('Renewal');
+}    else{
+  this.RenewalType = false;
+}
+this.CalculateDates();
+    }
+
+
+    onSubmitRenewal(){
+      const fmdata = new FormData();
+      if (this.fileToUpload != null) {
+        this.myFiles.forEach((f) => this.rfm.attachment.value);
+        //this.rfm.attachment.setValue(this.myFiles);
+      }
+      this.certificateForm.controls.vesselCertificateId.setValue(this.VesselCertificateId);
+      fmdata.append('data', JSON.stringify(this.renewCertificateForm.value));
+      this.shipmasterService.RenewalCertificate(fmdata)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.VesselCertificateId = data.vesselCertificateId;
+          this.UpdateCertificateData(this.VesselCertificateId);
+          this.CloseModal();
+        }
+
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.VesselCertificateId = data.vesselCertificateId;
+          this.UpdateCertificateData(this.VesselCertificateId);
+          this.CloseModal();
+        }
+        else if (data.message == "duplicateCode") {
+          this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+        }
+        else {
+        }
+      });
+
+
+    }
+
+
 }
