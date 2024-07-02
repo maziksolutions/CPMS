@@ -133,7 +133,7 @@ export class CertificateDetailComponent  implements OnInit{
             if(response.data.shipComponentId!=null){
               this.fm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
             }
-
+            this.rfm.certificateNumber.setValue(response.data.certificateNumber);
             this.VesselId = response.data.vesselId;
             if(response.data.certificateSchedule?.hasAnnual==true){
               this.HasAnnual = true;
@@ -378,14 +378,14 @@ this.CalculateDates();
           this.swal.success('Added successfully.');
           this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
-          this.CloseModal();
+          this.CloseEditModal();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
           this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
-          this.CloseModal();
+          this.CloseEditModal();
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
