@@ -21,6 +21,9 @@ export class CertificateDetailComponent  implements OnInit{
   VesselId: any;myFiles:string [] = []; fileList: File[] = [];attachmentfrm : FormGroup;
   FileName: string = "Choose file";listOfFiles: any[] = [];newExpiryDate:any;
   splitFileName: string[];Renewal:boolean=false;VesselName:any;
+  CertificateNumber: any;
+  dataSourceRenewalHistory:any[];dataSourceAnnual:any[];dataSourceIntermediate:any[];
+
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,private unitmasterService: UnitmasterService,) { }
     ngOnDestroy() {
@@ -115,7 +118,6 @@ export class CertificateDetailComponent  implements OnInit{
               this.certificateReadOnlyForm.controls.lastAnnual.setValue(response.data.lastAnnual.split("T")[0]);
             if (response.data.nextAnnual != null && response.data.nextAnnual != undefined)
               this.certificateReadOnlyForm.controls.nextAnnual.setValue(response.data.nextAnnual.split("T")[0]);
-
             if (response.data.issueDate != null && response.data.issueDate != undefined)
               this.certificateForm.controls.issueDate.setValue(response.data.issueDate.split("T")[0]);
             if (response.data.expiryDate != null && response.data.expiryDate != undefined)
@@ -132,6 +134,9 @@ export class CertificateDetailComponent  implements OnInit{
               this.certificateForm.controls.hasIntermediatePeriod.setValue(response.data.certificateSchedule.hasIntermediatePeriod);
             if(response.data.shipComponentId!=null){
               this.fm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
+            }
+            if(response.data.certificateNumber!=null){
+              this.CertificateNumber = response.data.certificateNumber;
             }
             if(response.data.vesselId!=null){
               this.VesselName = response.data.vessel?.vesselName;
@@ -152,24 +157,18 @@ export class CertificateDetailComponent  implements OnInit{
                 }
                 if(response.data.certificateSchedule?.isEquipment==true){
                   this.IsEquipment = true;
-                  
                   }
                   else{
                     this.IsEquipment = false;
                   }
                   if(response.data.certificateSchedule?.renewal==true){
                     this.Renewal = true;
-                    
                     }
                     else{
                       this.Renewal = false;
                     }
-
-                  
-this.CertificateName = response.data.certificateSchedule?.certificateName;
-
+                  this.CertificateName = response.data.certificateSchedule?.certificateName;
           }
-
         },
           (error) => {
   
@@ -295,6 +294,14 @@ this.shipmasterService.addattachment(fmdata)
     }
 
     openModal(){
+      if(this.CertificateNumber!=null){
+        $('#issueDate').attr("readonly", true);
+        $('#expiryDate').attr("readonly", true);
+        $('#lastAnnual').attr("readonly", true);
+        $('#nextAnnual').attr("readonly", true);
+        $('#lastIntermediate').attr("readonly", true);
+        $('#nextIntermediate').attr("readonly", true);
+      }
       $("#openAddModal").modal('show');
     }
     CloseModal() {
@@ -378,10 +385,7 @@ this.CalculateDates();
       }
       const fmdata = new FormData();
       if (this.fileToUpload != null) {
-        
         this.rfm.attachment.setValue(this.myFiles);
-        //this.myFiles.forEach((f) => this.rfm.attachment.value);
-        //this.rfm.attachment.setValue(this.myFiles);
       }
       this.certificateForm.controls.vesselCertificateId.setValue(this.VesselCertificateId);
       fmdata.append('data', JSON.stringify(this.renewCertificateForm.value));
@@ -393,7 +397,6 @@ this.CalculateDates();
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
         }
-
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
           this.VesselCertificateId = data.vesselCertificateId;
@@ -415,6 +418,23 @@ this.CalculateDates();
 
 
     }
+
+
+//#region  Renewal History
+
+loadRenewalHistory(){
+  this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
+  .subscribe(response => {
+    if(response.status){
+    this.dataSourceRenewalHistory = response.data;
+  }
+  else{
+    this.dataSourceRenewalHistory = [];
+  }
+  });
+}
+
+//#endregion
 
 
 }

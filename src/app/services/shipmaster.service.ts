@@ -1175,9 +1175,17 @@ AddVesselCertificate(formData): Observable<any> {
   .pipe(catchError(this.handleError));
 }
 RenewalCertificate(formData): Observable<any> {
-  return this.httpClient.post<any>(this.linkurl + 'addVesselCertificate', formData)
+  return this.httpClient.post<any>(this.linkurl + 'renewVesselCertificate', formData)
   .pipe(catchError(this.handleError));
 }
+
+getRenewalHistory(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getCertHistory/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+
+
 //#endregion
 
 
