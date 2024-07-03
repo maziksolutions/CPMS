@@ -100,6 +100,7 @@ export class CertificateDetailComponent  implements OnInit{
         attachment:[''],
       });
       this.UpdateCertificateData(this.VesselCertificateId);
+      this.loadRenewalHistory();
     }
     get fm() { return this.certificateForm.controls };
     get afm() { return this.attachmentfrm.controls };
@@ -394,15 +395,17 @@ this.CalculateDates();
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
-          this.VesselCertificateId = data.vesselCertificateId;
+         // this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
+          this.loadRenewalHistory();
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          this.VesselCertificateId = data.vesselCertificateId;
+          //this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
+          this.loadRenewalHistory();
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -427,10 +430,18 @@ loadRenewalHistory(){
   this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
   .subscribe(response => {
     if(response.status){
-    this.dataSourceRenewalHistory = response.data;
+      this.dataSourceRenewalHistory = [];
+    this.dataSourceAnnual = [];
+    this.dataSourceIntermediate = [];
+    
+    this.dataSourceRenewalHistory = response.data.filter(x=>x.actionType=='Renewal');
+    this.dataSourceAnnual = response.data.filter(x=>x.actionType=='Annual');
+    this.dataSourceIntermediate = response.data.filter(x=>x.actionType=='Intermediate');
   }
   else{
     this.dataSourceRenewalHistory = [];
+    this.dataSourceAnnual = [];
+    this.dataSourceIntermediate = [];
   }
   });
 }

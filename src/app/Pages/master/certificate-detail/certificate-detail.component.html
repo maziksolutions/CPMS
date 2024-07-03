@@ -150,7 +150,7 @@
   </ul>
   <div class="tab-content border-top py-2" id="myTabContent">
     <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-      <p-table #dt1 [value]="dataSourceRenewalHistory"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="certificateNumber" [resizableColumns]="true" [rows]="20"
+      <p-table #dt1 [value]="dataSourceRenewalHistory"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             >
@@ -164,15 +164,15 @@
                     <p-sortIcon field="certificateNumber"></p-sortIcon>
                   </div>      
                 </th>
-                <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                <th pSortableColumn="expiryDate" pResizableColumn >
                   
                   <div class="p-d-flex p-jc-between p-ai-center">
                       Date
-                    <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
-                    <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                    <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="expiryDate"></p-sortIcon>
                   </div>      
                 </th>
-                <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                <th pSortableColumn="atachmentURL" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                       &nbsp;
                   </div>      
@@ -182,11 +182,11 @@
             <ng-template pTemplate="body" let-data>
               <tr >
                 <td>   
-                  -           
+                 {{data.certificateNumber}}         
               </td>
     
               <td>
-               -    
+                {{data.expiryDate | date:'dd-MMM-yyyy'}}   
               </td>
               <td>
                 <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
@@ -201,7 +201,7 @@
           </p-table>
     </div>
     <div class="tab-pane fade" id="tab2" role="tabpanel">
-      <p-table #dt1 [value]="dataSourceAnnual"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="20"
+      <p-table #dt1 [value]="dataSourceAnnual"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="certificateNumber" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             >
@@ -215,15 +215,15 @@
                     <p-sortIcon field="certificateNumber"></p-sortIcon>
                   </div>      
                 </th>
-                <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                <th pSortableColumn="expiryDate" pResizableColumn >
                   
                   <div class="p-d-flex p-jc-between p-ai-center">
                       Date
-                    <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
-                    <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                    <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="expiryDate"></p-sortIcon>
                   </div>      
                 </th>
-                <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                <th pSortableColumn="atachmentURL" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                       &nbsp;
                   </div>      
@@ -233,11 +233,11 @@
             <ng-template pTemplate="body" let-data>
               <tr >
                 <td>   
-                  -           
+                  {{data.certificateNumber}}           
               </td>
     
               <td>
-               -    
+                {{data.expiryDate | date:'dd-MMM-yyyy'}}   
               </td>
               <td>
                 <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
@@ -252,7 +252,7 @@
       </p-table>
     </div>
     <div class="tab-pane fade" id="tab3" role="tabpanel">
-      <p-table #dt1 [value]="dataSourceIntermediate"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="20"
+      <p-table #dt1 [value]="dataSourceIntermediate"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="atachmentURL" [resizableColumns]="true" [rows]="20"
       responsiveLayout="stack"
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
       >
@@ -266,15 +266,15 @@
               <p-sortIcon field="certificateNumber"></p-sortIcon>
             </div>      
           </th>
-          <th pSortableColumn="attachmentTypeName" pResizableColumn >
+          <th pSortableColumn="expiryDate" pResizableColumn >
             
             <div class="p-d-flex p-jc-between p-ai-center">
                 Date
-              <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
-              <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+              <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+              <p-sortIcon field="expiryDate"></p-sortIcon>
             </div>      
           </th>
-          <th pSortableColumn="attachmentTypeName" pResizableColumn >
+          <th pSortableColumn="atachmentURL" pResizableColumn >
             <div class="p-d-flex p-jc-between p-ai-center">
                 &nbsp;
             </div>      
@@ -284,11 +284,11 @@
       <ng-template pTemplate="body" let-data>
         <tr >
           <td>   
-            -           
+            {{data.certificateNumber}}            
         </td>
 
         <td>
-         -    
+          {{data.expiryDate | date:'dd-MMM-yyyy'}}    
         </td>
         <td>
           <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
