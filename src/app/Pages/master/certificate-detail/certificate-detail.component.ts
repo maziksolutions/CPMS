@@ -369,6 +369,10 @@ this.CalculateDates();
         this.swal.info('Please enter new Certificate number');
         return;
       }
+      if(this.rfm.issueDate.value>this.rfm.expiryDate.value){
+        this.swal.info('Please enter expiry date greater then issue date.');
+        return;
+      }
       const fmdata = new FormData();
       if (this.fileToUpload != null) {
         this.myFiles.forEach((f) => this.rfm.attachment.value);
