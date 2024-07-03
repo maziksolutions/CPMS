@@ -457,11 +457,11 @@
 <div class="row">
   <div class="col-md-6 mb-3">
     <h6 class="text-900 mb-2">Select Type</h6>
-  <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)" formControlName="type">
+  <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)" formControlName="actionType">
                           <option value="" disabled selected>Select Type</option>
-                          <option *ngIf="this.HasAnnual==true" value="Has Annual">Has Annual</option>
+                          <option *ngIf="this.HasAnnual==true" value="Annual">Annual</option>
                           <option *ngIf="this.Renewal==true" value="Renewal">Renewal</option>
-                          <option *ngIf="this.HasIntermediate==true" value="Has Intermediate">Has Intermediate</option>
+                          <option *ngIf="this.HasIntermediate==true" value="Intermediate">Intermediate</option>
                         </select>
 </div>
 <div class="col-md-6 mb-3">

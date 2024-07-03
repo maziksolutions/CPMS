@@ -91,12 +91,12 @@ export class CertificateDetailComponent  implements OnInit{
       });
 
       this.renewCertificateForm = this.fb.group({
-        vesselCertificateId: [0],
+        vesselCertificateId: [this.VesselCertificateId],
         vesselId: [''],
         certificateNumber: ['', [Validators.required]],
         issueDate: [''],
         expiryDate: [''],
-        type:['', [Validators.required]],
+        actionType:['', [Validators.required]],
         attachment:[''],
       });
       this.UpdateCertificateData(this.VesselCertificateId);
@@ -352,21 +352,21 @@ if(splitFileName.length>0)
       }
     }
     TypeDropdown(drop){
-if(drop=='Has Annual'){
-  this.rfm.type.setValue('Has Annual');
+if(drop=='Annual'){
+  this.rfm.actionType.setValue('Annual');
   this.HasAnnualType = true;
 }else{
   this.HasAnnualType = false;
 }
-if(drop=='Has Intermediate'){
+if(drop=='Intermediate'){
   this.HasIntermediateType = true;
-  this.rfm.type.setValue('Has Intermediate');
+  this.rfm.actionType.setValue('Intermediate');
 }else{
   this.HasIntermediateType = false;
 }
 if(drop=='Renewal'){
   this.RenewalType = true;
-  this.rfm.type.setValue('Renewal');
+  this.rfm.actionType.setValue('Renewal');
 }    else{
   this.RenewalType = false;
 }
@@ -387,7 +387,8 @@ this.CalculateDates();
       if (this.fileToUpload != null) {
         this.rfm.attachment.setValue(this.myFiles);
       }
-      this.certificateForm.controls.vesselCertificateId.setValue(this.VesselCertificateId);
+      this.rfm.vesselId.setValue(this.VesselId);
+      this.rfm.vesselCertificateId.setValue(this.VesselCertificateId);
       fmdata.append('data', JSON.stringify(this.renewCertificateForm.value));
       this.shipmasterService.RenewalCertificate(fmdata)
       .subscribe(data => {
