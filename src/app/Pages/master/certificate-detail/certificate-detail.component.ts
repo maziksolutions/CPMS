@@ -20,7 +20,7 @@ export class CertificateDetailComponent  implements OnInit{
   CertificateName: any;IsEquipment:boolean=false;selected: any[];@ViewChild('attachments') fileInput: ElementRef;RenewalType:boolean=false; HasIntermediateType:boolean=false; HasAnnualType:boolean=false;
   VesselId: any;myFiles:string [] = []; fileList: File[] = [];attachmentfrm : FormGroup;
   FileName: string = "Choose file";listOfFiles: any[] = [];newExpiryDate:any;
-  splitFileName: string[];Renewal:boolean=false;
+  splitFileName: string[];Renewal:boolean=false;VesselName:any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,private unitmasterService: UnitmasterService,) { }
     ngOnDestroy() {
@@ -88,7 +88,7 @@ export class CertificateDetailComponent  implements OnInit{
       });
 
       this.renewCertificateForm = this.fb.group({
-        vesselCertificateId: [''],
+        vesselCertificateId: [0],
         vesselId: [''],
         certificateNumber: ['', [Validators.required]],
         issueDate: [''],
@@ -132,6 +132,9 @@ export class CertificateDetailComponent  implements OnInit{
               this.certificateForm.controls.hasIntermediatePeriod.setValue(response.data.certificateSchedule.hasIntermediatePeriod);
             if(response.data.shipComponentId!=null){
               this.fm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
+            }
+            if(response.data.vesselId!=null){
+              this.VesselName = response.data.vessel?.vesselName;
             }
             this.rfm.certificateNumber.setValue(response.data.certificateNumber);
             this.VesselId = response.data.vesselId;
@@ -375,7 +378,9 @@ this.CalculateDates();
       }
       const fmdata = new FormData();
       if (this.fileToUpload != null) {
-        this.myFiles.forEach((f) => this.rfm.attachment.value);
+        
+        this.rfm.attachment.setValue(this.myFiles);
+        //this.myFiles.forEach((f) => this.rfm.attachment.value);
         //this.rfm.attachment.setValue(this.myFiles);
       }
       this.certificateForm.controls.vesselCertificateId.setValue(this.VesselCertificateId);
