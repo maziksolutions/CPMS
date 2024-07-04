@@ -242,11 +242,6 @@ if(this.HasIntermediate==true && (this.fm.nextIntermediate.value=='' || this.fm.
   this.swal.info('Please enter next intermediate date.');
   return;
 }
-// console.log(this.fileToUpload);
-// if (this.fileToUpload == null) {
-//   this.swal.error('Firstly please add attachment ');
-//   return;
-// }
       const formData = new FormData();
 this.fm.vesselId.setValue(this.VesselId);
       if (this.fileToUpload != null){
@@ -257,7 +252,6 @@ this.fm.vesselId.setValue(this.VesselId);
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
-          //this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseModal();
           this.loadRenewalHistory();
@@ -265,7 +259,6 @@ this.fm.vesselId.setValue(this.VesselId);
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          //this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseModal();
           this.loadRenewalHistory();
@@ -326,33 +319,10 @@ this.fm.vesselId.setValue(this.VesselId);
       $("#openEditModal").modal('show');
     }
     CloseEditModal() {
+      this.rfm.actionType.setValue('');
       $("#openEditModal").modal('hide');
     }
-    FileSelect(event) {
-      if (event.target.files.length > 0) {
-        this.myFiles.length === 0; 
-        this.myFiles=[]; 
-        const file = event.target.files[0];
-        this.fileToUpload = file;
-        this.FileName = file.name;
-        var splitFileName = this.FileName.split(".");
-if(splitFileName.length>0)  
-  if(splitFileName[splitFileName.length-1]!='pdf'){
-    this.swal.info('please attach the pdf file only');
-    return;
-  }
-        for (var i = 0; i <= event.target.files.length - 1; i++) {
-          this.myFiles.push(event.target.files[i]);
-          var selectedFile = event.target.files[i];
-          if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
-            this.fileList.push(selectedFile);
-            this.listOfFiles.push(selectedFile);
-          }
-        }
-      } else {
-        this.FileName = "Choose file";
-      }
-    }
+
     TypeDropdown(drop){
 if(drop=='Annual'){
   this.rfm.actionType.setValue('Annual');
@@ -396,7 +366,6 @@ if(drop=='Renewal'){
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
-         // this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
           this.loadRenewalHistory();
@@ -404,7 +373,6 @@ if(drop=='Renewal'){
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          //this.VesselCertificateId = data.vesselCertificateId;
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
           this.loadRenewalHistory();
@@ -438,7 +406,6 @@ loadRenewalHistory(){
       this.dataSourceRenewalHistory = [];
     this.dataSourceAnnual = [];
     this.dataSourceIntermediate = [];
-
     this.dataSourceRenewalHistory = response.data.filter(x=>x.actionType=='Renewal');
     this.dataSourceAnnual = response.data.filter(x=>x.actionType=='Annual');
     this.dataSourceIntermediate = response.data.filter(x=>x.actionType=='Intermediate');
@@ -453,11 +420,11 @@ loadRenewalHistory(){
 
 viewPDF(url)
 { 
-
 this.urlSafe= this.sanitizer.bypassSecurityTrustResourceUrl(environment.url+url);
-
 }
-
+tabSelect(){
+  this.viewPDF(null);
+}
 //#endregion
 
 
