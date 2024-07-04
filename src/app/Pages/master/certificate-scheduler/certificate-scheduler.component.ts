@@ -585,7 +585,8 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.CertificateScheduleId = response.data.certificateScheduleId;
       this.CertificateGroupLinkId = certificateGroupLinkId;
       if(response.data.portId!=null){
-        this.csfm.locationName.setValue(response.data.codeList?.locationName);
+        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster.countryName
+        );
       }
       this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
       if(response.data.hasIntermediate==true){

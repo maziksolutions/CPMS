@@ -327,12 +327,6 @@
                     <p-sortIcon field="vesselName"></p-sortIcon>
                   </div>      
                 </th>
-                <th pSortableColumn="flagStateName" pResizableColumn >
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    Flag State
-                    <p-sortIcon field="flagStateName"></p-sortIcon>
-                  </div>      
-                </th>
                 <th pSortableColumn="Type" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                   
@@ -344,9 +338,6 @@
               <tr>
                 <td>   
                  <span [ngClass]="{'red':data.isDeleted==true}"> {{data.vesselName}}   </span>         
-              </td>
-              <td>
-                <span [ngClass]="{'red':data.isDeleted==true}"> {{data.flagStateName}}   </span>
               </td>
               <td>
                 <a *ngIf=" docStatusVessel.value=='0' || docStatusVessel.value=='2' && data.isDeleted==false" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="ArchiveLinkedVessels(data.vesselCertificateId)"

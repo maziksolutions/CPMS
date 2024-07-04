@@ -26,52 +26,47 @@
   </div>
   <div class="card mb-3">
     <div class="card-body">
+      <div class="row">
+        <div class="col-md-7">
         <div class="row g-3">
-            <div class="col-md-7">
+            <div class="col-md-12">
                 <form [formGroup]="certificateReadOnlyForm">
-                <div class="card-header bg-light border">
-                    <div class="row flex-between-center">
-                        <div class="col-auto align-self-center">
-                            
-<h5 class="m-0 me-2 fw-medium fs--1">{{this.CertificateName}} <span *ngIf="this.CertificateNumber!=null">-
+                <div class="card-header bg-light border">                            
+<h4 class="m-0 me-2 fw-medium fs--1">{{this.CertificateName}} 
+  <span *ngIf="this.CertificateNumber!=null">-
   {{this.CertificateNumber}}</span>
-  <span style="color: #0066d9; font-weight: 800; margin-left: 305px;">
+  <span style="color: #0066d9; font-weight: 800; float: right;">
     <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{this.VesselName}}
-    </span>
+    
     <a type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openModal()" tooltipPosition="bottom"
    
-   ><i
-    class="fas fa-plus text-primary"></i></a>
+   ><i class="fas fa-plus text-primary"></i></a>
     <a *ngIf="this.CertificateNumber!=null" type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Edit" (click)="openEditModal()" tooltipPosition="bottom"
    
     ><i
-     class="fas fa-edit text-primary"></i></a>
-   
-
-
-</h5>
-
-                            </div>
-    <div class="col-auto ms-auto">
-  
-    </div>
-  
-</div>
+     class="fas fa-edit text-primary"></i></a></span>
+</h4>                            
 </div>
 <div class="card-body border">
     <div class="row">
 						
-        <div class="col-md-6 mb-3">
+        <div *ngIf="this.Initial!=true"class="col-md-6 mb-3">
                  <h6 class="text-900 mb-2">Issue Date</h6>
                  <input type="date" class="form-control form-small" formControlName="issueDate" readonly>
                  </div>
         
-        <div class="col-md-6 mb-3">
+        <div *ngIf="this.Initial!=true" class="col-md-6 mb-3">
                  <h6 class="text-900 mb-2">Expiry Date</h6>
                  <input type="date" class="form-control form-small" formControlName="expiryDate" readonly>
                  </div>
-        
-        
+                 <div *ngIf="this.Initial==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Initial Issue Date</h6>
+                  <input type="date" class="form-control form-small" formControlName="initialIssueDate" readonly>
+                  </div>
+                  <div *ngIf="this.Initial==true" class="col-md-6 mb-3">
+                    <h6 class="text-900 mb-2">Initial Expiry Date</h6>
+                    <input type="date" class="form-control form-small" formControlName="initialExpiryDate" readonly>
+                    </div>
         <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
                  <h6 class="text-900 mb-2">Last Annual</h6>
                  <input type="date" class="form-control form-small" formControlName="lastAnnual" readonly>
@@ -115,200 +110,207 @@
 </div>
 </form>
             </div>
-        
-            <div class="col-md-5">
-                <div class="card-header bg-light border">
-                    <div class="row flex-between-center">
-                        <div class="col-auto align-self-center">
-                            
-<h5 class="me-2 fw-medium fs--1" style="margin-left: 160px !important;">History</h5>
-                            </div>
-    <div class="col-auto ms-auto">
-  
-    </div>
-  
+        </div>
+        <div class="row g-3 mt-3">
+          <div class="col-md-12">
+            <div class="card-header bg-light border">
+                <div class="row flex-between-center">
+                    <div class="col-auto align-self-center">
+                        
+<h5 class="me-2 fw-medium fs--1" style="margin-left: 255px !important;">History</h5>
+                        </div>
+<div class="col-auto ms-auto">
+
+</div>
+
 </div>
 </div>
 <div class="card-body text-center border abc">
-    <!-- <ul class="list-group">
+<!-- <ul class="list-group">
 <li class="list-group-item d-flex justify-content-between align-items-center">25 Apr 2022<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
 <li class="list-group-item d-flex justify-content-between align-items-center">03 May 2020<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
 <li class="list-group-item d-flex justify-content-between align-items-center">25 Apr 2017<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
 <li class="list-group-item d-flex justify-content-between align-items-center">03 May 2012<span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span></li>
 </ul> -->
- <!-- Renewal annual intermediat -->
+<!-- Renewal annual intermediat -->
 <div class="tab-content">
-  <div class="tab-pane preview-tab-pane active" role="tabpanel"
-  aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
-  <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
-    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
-      aria-selected="true">Renewal</a></li>
-      <li class="nav-item" ><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
-        aria-selected="false">Annual</a></li>
-        <li class="nav-item" ><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
-          aria-selected="false">Intermediate</a></li>
-  </ul>
-  <div class="tab-content border-top py-2" id="myTabContent">
-    <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-      <p-table #dt1 [value]="dataSourceRenewalHistory"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true" [rows]="20"
-            responsiveLayout="stack"
-            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-            >
-            <ng-template pTemplate="header">
-              <tr >
-                <th pSortableColumn="certificateNumber" pResizableColumn >
-                  
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    Certificate Number
-                    <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
-                    <p-sortIcon field="certificateNumber"></p-sortIcon>
-                  </div>      
-                </th>
-                <th pSortableColumn="expiryDate" pResizableColumn >
-                  
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                      Date
-                    <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-                    <p-sortIcon field="expiryDate"></p-sortIcon>
-                  </div>      
-                </th>
-                <th pSortableColumn="atachmentURL" pResizableColumn >
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                      &nbsp;
-                  </div>      
-                </th>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="body" let-data>
-              <tr >
-                <td>   
-                 {{data.certificateNumber}}         
-              </td>
-    
-              <td>
-                {{data.expiryDate | date:'dd-MMM-yyyy'}}   
-              </td>
-              <td>
-                <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
-              </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="7" style="text-align: center;">No Data found.</td>
-              </tr>
-            </ng-template>
-          </p-table>
-    </div>
-    <div class="tab-pane fade" id="tab2" role="tabpanel">
-      <p-table #dt1 [value]="dataSourceAnnual"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="certificateNumber" [resizableColumns]="true" [rows]="20"
-            responsiveLayout="stack"
-            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-            >
-            <ng-template pTemplate="header">
-              <tr >
-                <th pSortableColumn="certificateNumber" pResizableColumn >
-                  
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    Certificate Number
-                    <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
-                    <p-sortIcon field="certificateNumber"></p-sortIcon>
-                  </div>      
-                </th>
-                <th pSortableColumn="expiryDate" pResizableColumn >
-                  
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                      Date
-                    <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-                    <p-sortIcon field="expiryDate"></p-sortIcon>
-                  </div>      
-                </th>
-                <th pSortableColumn="atachmentURL" pResizableColumn >
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                      &nbsp;
-                  </div>      
-                </th>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="body" let-data>
-              <tr >
-                <td>   
-                  {{data.certificateNumber}}           
-              </td>
-    
-              <td>
-                {{data.expiryDate | date:'dd-MMM-yyyy'}}   
-              </td>
-              <td>
-                <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
-              </td>
-              </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-              <tr>
-                <td colspan="7" style="text-align: center;">No Data found.</td>
-              </tr>
-            </ng-template>
-      </p-table>
-    </div>
-    <div class="tab-pane fade" id="tab3" role="tabpanel">
-      <p-table #dt1 [value]="dataSourceIntermediate"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="atachmentURL" [resizableColumns]="true" [rows]="20"
-      responsiveLayout="stack"
-      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-      >
-      <ng-template pTemplate="header">
-        <tr >
-          <th pSortableColumn="certificateNumber" pResizableColumn >
-            
-            <div class="p-d-flex p-jc-between p-ai-center">
-              Certificate Number
-              <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
-              <p-sortIcon field="certificateNumber"></p-sortIcon>
-            </div>      
-          </th>
-          <th pSortableColumn="expiryDate" pResizableColumn >
-            
-            <div class="p-d-flex p-jc-between p-ai-center">
-                Date
-              <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-              <p-sortIcon field="expiryDate"></p-sortIcon>
-            </div>      
-          </th>
-          <th pSortableColumn="atachmentURL" pResizableColumn >
-            <div class="p-d-flex p-jc-between p-ai-center">
-                &nbsp;
-            </div>      
-          </th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-data>
-        <tr >
-          <td>   
-            {{data.certificateNumber}}            
-        </td>
+<div class="tab-pane preview-tab-pane active" role="tabpanel"
+aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+<ul class="nav nav-tabs paginate" id="myTab" role="tablist">
+<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+  aria-selected="true">Renewal</a></li>
+  <li class="nav-item" ><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+    aria-selected="false">Annual</a></li>
+    <li class="nav-item" ><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
+      aria-selected="false">Intermediate</a></li>
+</ul>
+<div class="tab-content border-top py-2" id="myTabContent">
+<div class="tab-pane fade active show" id="tab1" role="tabpanel">
+  <p-table #dt1 [value]="dataSourceRenewalHistory"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true" [rows]="20"
+        responsiveLayout="stack"
+        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+        >
+        <ng-template pTemplate="header">
+          <tr >
+            <th pSortableColumn="certificateNumber" pResizableColumn >
+              
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Certificate Number
+                <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
+                <p-sortIcon field="certificateNumber"></p-sortIcon>
+              </div>      
+            </th>
+            <th pSortableColumn="expiryDate" pResizableColumn >
+              
+              <div class="p-d-flex p-jc-between p-ai-center">
+                  Date
+                <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                <p-sortIcon field="expiryDate"></p-sortIcon>
+              </div>      
+            </th>
+            <th pSortableColumn="atachmentURL" pResizableColumn >
+              <div class="p-d-flex p-jc-between p-ai-center">
+                  &nbsp;
+              </div>      
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data>
+          <tr (click)="viewPDF(data.atachmentURL)">
+            <td>   
+             {{data.certificateNumber}}         
+          </td>
 
-        <td>
-          {{data.expiryDate | date:'dd-MMM-yyyy'}}    
-        </td>
-        <td>
-          <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
-        </td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        <tr>
-          <td colspan="7" style="text-align: center;">No Data found.</td>
-        </tr>
-      </ng-template>
+          <td>
+            {{data.expiryDate | date:'dd-MMM-yyyy'}}   
+          </td>
+          <td>
+            <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
+          </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+</div>
+<div class="tab-pane fade" id="tab2" role="tabpanel">
+  <p-table #dt1 [value]="dataSourceAnnual"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="certificateNumber" [resizableColumns]="true" [rows]="20"
+        responsiveLayout="stack"
+        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+        >
+        <ng-template pTemplate="header">
+          <tr >
+            <th pSortableColumn="certificateNumber" pResizableColumn >
+              
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Certificate Number
+                <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
+                <p-sortIcon field="certificateNumber"></p-sortIcon>
+              </div>      
+            </th>
+            <th pSortableColumn="expiryDate" pResizableColumn >
+              
+              <div class="p-d-flex p-jc-between p-ai-center">
+                  Date
+                <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                <p-sortIcon field="expiryDate"></p-sortIcon>
+              </div>      
+            </th>
+            <th pSortableColumn="atachmentURL" pResizableColumn >
+              <div class="p-d-flex p-jc-between p-ai-center">
+                  &nbsp;
+              </div>      
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data>
+          <tr >
+            <td>   
+              {{data.certificateNumber}}           
+          </td>
+
+          <td>
+            {{data.expiryDate | date:'dd-MMM-yyyy'}}   
+          </td>
+          <td>
+            <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
+          </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+  </p-table>
+</div>
+<div class="tab-pane fade" id="tab3" role="tabpanel">
+  <p-table #dt1 [value]="dataSourceIntermediate"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="atachmentURL" [resizableColumns]="true" [rows]="20"
+  responsiveLayout="stack"
+  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+  >
+  <ng-template pTemplate="header">
+    <tr >
+      <th pSortableColumn="certificateNumber" pResizableColumn >
+        
+        <div class="p-d-flex p-jc-between p-ai-center">
+          Certificate Number
+          <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
+          <p-sortIcon field="certificateNumber"></p-sortIcon>
+        </div>      
+      </th>
+      <th pSortableColumn="expiryDate" pResizableColumn >
+        
+        <div class="p-d-flex p-jc-between p-ai-center">
+            Date
+          <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+          <p-sortIcon field="expiryDate"></p-sortIcon>
+        </div>      
+      </th>
+      <th pSortableColumn="atachmentURL" pResizableColumn >
+        <div class="p-d-flex p-jc-between p-ai-center">
+            &nbsp;
+        </div>      
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-data>
+    <tr >
+      <td>   
+        {{data.certificateNumber}}            
+    </td>
+
+    <td>
+      {{data.expiryDate | date:'dd-MMM-yyyy'}}    
+    </td>
+    <td>
+      <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
+    </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="7" style="text-align: center;">No Data found.</td>
+    </tr>
+  </ng-template>
 </p-table>
-    </div>
-  </div>
-  </div>
+</div>
+</div>
+</div>
 </div>
 
 
-              </div>
-            </div>
+          </div>
+        </div>
+        </div>        
+        </div>
+        <div class="col-md-5">
+          <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
+
+          </div>
         </div>
     </div>
   </div>
@@ -362,17 +364,41 @@
        </fieldset>
               </div>
           </div>
+          <div class="row">
+            <div class="col-md">
+                <div class="form-check form-check-inline">
+        <input class="form-check-input" id="" type="checkbox" formControlName="initial">
+        <label class="form-check-label" for="">Initial</label>
+      </div>
+                <div class="form-check form-check-inline">
+        <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard">
+        <label class="form-check-label" for="">Certificate is on board</label>
+      </div>
+                <div class="form-check form-check-inline">
+        <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice">
+        <label class="form-check-label" for="">Certificate is in the office</label>
+      </div>
+                </div>
+            </div>
             <div class="row">
-          <div class="col-md-6 mb-3">
+          <div *ngIf="this.fm.initial.value!=true" class="col-md-6 mb-3">
                    <h6 class="text-900 mb-2">Issue Date</h6>
-                   <input type="date" class="form-control form-small" id="issueDate" formControlName="issueDate">
+                   <input type="date" class="form-control form-small" id="issueDate" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
                    </div>
           
-          <div class="col-md-6 mb-3">
+          <div *ngIf="this.fm.initial.value!=true" class="col-md-6 mb-3">
                    <h6 class="text-900 mb-2">Expiry Date</h6>
                    <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
                    </div>
-          
+                   <div *ngIf="this.fm.initial.value==true" class="col-md-6 mb-3">
+                    <h6 class="text-900 mb-2">Initial Issue Date</h6>
+                    <input type="date" class="form-control form-small" id="initialIssueDate" formControlName="initialIssueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                    </div>
+           
+           <div *ngIf="this.fm.initial.value==true" class="col-md-6 mb-3">
+                    <h6 class="text-900 mb-2">Initial Expiry Date</h6>
+                    <input type="date" class="form-control form-small" id="initialExpiryDate" formControlName="initialExpiryDate">
+                    </div>
           
           <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
                    <h6 class="text-900 mb-2">Last Annual</h6>
@@ -396,27 +422,12 @@
                     </div>
           
           </div>
-          <div class="row">
-              <div class="col-md">
-                  <div class="form-check form-check-inline">
-          <input class="form-check-input" id="" type="checkbox" formControlName="initial">
-          <label class="form-check-label" for="">Initial</label>
-        </div>
-                  <div class="form-check form-check-inline">
-          <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard">
-          <label class="form-check-label" for="">Certificate is on board</label>
-        </div>
-                  <div class="form-check form-check-inline">
-          <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice">
-          <label class="form-check-label" for="">Certificate is in the office</label>
-        </div>
-                  </div>
-              </div>
+         
               <div class="row">
                 <div class="col-md">
                   <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
                     Select File</a>
-                  <input style="display: none" accept = "application/pdf" #attachments type="file" (change)="FileSelect($event)" #fileInput />
+                  <input style="display: none" accept = "application/pdf" #attachments type="file" (change)="handleFileInput($event)" #fileInput />
                 </div>
                 <div class="col-md">
                   
@@ -424,7 +435,7 @@
               </div>
             </form>
       </div>
-      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+      <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
       </div>
     </div>
   </div>
@@ -437,8 +448,8 @@
     <div class="modal-content border-0">
       <div class="modal-header">
         <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Edit Certificate Detail
-          </h5>
+          <h6 class="modal-title"><b>Update Detail (Renewal/Annual/Intermediate)</b>
+          </h6>
           </div>
           <div class="col-xl-6 col-lg-12">
               <div class="form-inline float-end">
@@ -471,11 +482,16 @@
 </div>
 <div class="row">
 <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-  <h6 class="text-900 mb-2">Issue Date</h6>
-  <input type="date" class="form-control form-small" formControlName="issueDate">
+  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Renewal Date</h6>
+  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
+  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
+  <input type="date" class="form-control form-small" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
   </div>
   <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-    <h6 class="text-900 mb-2">Expiry Date</h6>
+    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Renewal Date</h6>
+    <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
+    <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
+    <!-- <h6 class="text-900 mb-2">Expiry Date</h6> -->
     <input type="date" class="form-control form-small" formControlName="expiryDate">
     </div>
 </div>
@@ -484,7 +500,7 @@
     <div class="col-md">
       <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
         Select File</a>
-      <input style="display: none" accept = "application/pdf" #attachments type="file" (change)="FileSelect($event)" #fileInput />
+      <input style="display: none" accept = "application/pdf" #attachments type="file" (change)="handleFileInput($event)" #fileInput />
     </div>
   </div>
         </form>
