@@ -327,12 +327,6 @@
                     <p-sortIcon field="vesselName"></p-sortIcon>
                   </div>      
                 </th>
-                <th pSortableColumn="flagStateName" pResizableColumn >
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    Flag State
-                    <p-sortIcon field="flagStateName"></p-sortIcon>
-                  </div>      
-                </th>
                 <th pSortableColumn="Type" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                   
@@ -344,9 +338,6 @@
               <tr>
                 <td>   
                  <span [ngClass]="{'red':data.isDeleted==true}"> {{data.vesselName}}   </span>         
-              </td>
-              <td>
-                <span [ngClass]="{'red':data.isDeleted==true}"> {{data.flagStateName}}   </span>
               </td>
               <td>
                 <a *ngIf=" docStatusVessel.value=='0' || docStatusVessel.value=='2' && data.isDeleted==false" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="ArchiveLinkedVessels(data.vesselCertificateId)"
@@ -378,7 +369,10 @@
           <p class="m-0 fw-medium fs--1">Notifications</p>
               </div>
   <div class="col-auto ms-auto">
-            <i class="fas fa-copy me-2"></i> <i class="fas fa-edit me-2"></i> <i class="fas fa-trash me-2"></i> <a type="button" data-bs-toggle="modal" data-bs-target="#notification" aria-label=""><i class="fas fa-plus"></i></a>
+            <i class="fas fa-copy me-2"></i> <i class="fas fa-edit me-2"></i> <i class="fas fa-trash me-2"></i> 
+            <a type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openNotificationModal()" tooltipPosition="bottom"
+   
+            ><i class="fas fa-plus text-primary"></i></a>
   </div>
             
           </div>
@@ -738,4 +732,92 @@
       </form>
     </div>
   </div>
+</div>
+
+
+<div class="modal fade" id="openAddNotificationModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+aria-hidden="true">
+<div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+  <div class="modal-content border-0">
+    <div class="modal-header">
+      <div class="col-xl-6 col-lg-12">
+        <h5 class="modal-title">Notification
+        </h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+            <div class="form-inline float-end">
+                    <button type="button"  (click)="CloseNotificationModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                      <i class="fas fa-ban"></i>
+                    </button>
+                    <button type="submit"  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+              id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-body" style="font-weight: 400;">
+      <form [formGroup]="notificationForm">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-check form-check-inline">
+    <input class="form-check-input" id="" type="checkbox" formControlName="isAlert">
+    <label class="form-check-label" for="">Alert</label>
+  </div>
+            <div class="form-check form-check-inline">
+    <input class="form-check-input" id="" type="checkbox" formControlName="isNotification">
+    <label class="form-check-label" for="">Notification</label>
+  </div>
+            <div class="form-check form-check-inline">
+    <input class="form-check-input" id="" type="checkbox" formControlName="isActive">
+    <label class="form-check-label" for="">Active</label>
+  </div>
+            </div>
+          <div class="col-md-6 mb-3">
+            <h6 class="text-900 mb-2">Applies to (Office / Vessel Roles)</h6>
+          <select class="form-control form-small form-select"  formControlName="appliesTo">
+                                  <option value="" disabled selected>Select</option>
+                                  <option value="-">-</option>
+                                  <option  value="-">-</option>
+                                  <option value="-">-</option>
+                                </select>
+        </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h6 class="text-900 mb-2">Start</h6>
+          <input type="text" class="form-control form-small" placeholder="Days"  formControlName="startBefore">
+        </div>
+        <div class="col-md-6 mb-3">
+          <h6 class="text-900 mb-2">When</h6>
+        <select class="form-control form-small form-select"  formControlName="triggerWhen">
+                                <option value="" disabled selected>Select</option>
+                                <option value="-">-</option>
+                                <option  value="-">-</option>
+                                <option value="-">-</option>
+                              </select>
+      </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h6 class="text-900 mb-2">Send e-Mail frequency</h6>
+          <select class="form-control form-small form-select"  formControlName="emailFrequency">
+                                  <option value="" disabled selected>Select</option>
+                                  <option value="-">-</option>
+                                  <option  value="-">-</option>
+                                  <option value="-">-</option>
+                                </select>
+        </div>
+        <div class="col-md-6 mb-3">
+          <h6 class="text-900 mb-2">Until</h6>
+        <select class="form-control form-small form-select"  formControlName="until">
+                                <option value="" disabled selected>Select</option>
+                                <option value="-">-</option>
+                                <option  value="-">-</option>
+                                <option value="-">-</option>
+                              </select>
+      </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 </div>

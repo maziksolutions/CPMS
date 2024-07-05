@@ -16,7 +16,7 @@ declare let Swal, $: any;
 export class CertificateSchedulerComponent implements OnInit{
   index: any = null;
   lastIndex = -1;
-
+  notificationForm:FormGroup;
   certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];VesselCertificateForm:FormGroup;
   rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
   certificateLinkForm:FormGroup;dataSourceFilterCertificates:any[]; selectionFilterCertificates:any[];
@@ -57,6 +57,21 @@ export class CertificateSchedulerComponent implements OnInit{
       certificateGroupId: ['', [Validators.required]],
       certificateIds:['']
     });
+    this.notificationForm = this.fb.group({
+      certificateAlertId: [0],
+      certificateGroupLinkId: [''],
+      isAlert: [''],
+      isActive:[''],
+      isNotification:[''],
+      site:[''],
+      appliesTo:[''],
+      startBefore:[''],
+      triggerWhen:[''],
+      emailFrequency:[''],
+      until:[''],
+    });
+    
+
     this.certificateScheduleForm = this.fb.group({
       certificateScheduleId: [0],
       certificateId: ['', [Validators.required]],
@@ -120,6 +135,8 @@ this.disableInputs();
   get clfm() { return this.certificateLinkForm.controls };
   get csfm() { return this.certificateScheduleForm.controls };
   get vcfm() { return this.VesselCertificateForm.controls };
+  get nfm() { return this.notificationForm.controls };
+  
   loadCertificateGroups(status: number){
     if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
     this.selectionCertificateGroup=[];
@@ -585,7 +602,8 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.CertificateScheduleId = response.data.certificateScheduleId;
       this.CertificateGroupLinkId = certificateGroupLinkId;
       if(response.data.portId!=null){
-        this.csfm.locationName.setValue(response.data.codeList?.locationName);
+        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster.countryName
+        );
       }
       this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
       if(response.data.hasIntermediate==true){
@@ -880,6 +898,14 @@ UnArchiveLinkedVessels(vesselCertificateId){
 }
 //#endregion
 
+//#region Notification
 
+openNotificationModal(){
+  $("#openAddNotificationModal").modal('show');
+}
+CloseNotificationModal(){
+  $("#openAddNotificationModal").modal('hide');
+}
+//#endregion
 
 }

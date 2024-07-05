@@ -27,8 +27,7 @@ export enum registerNavEnum {
     defectType = 'defectType',
     defectSeverity='defectSeverity',
     flagState = 'flagState',
-    vesselCertificate = 'vesselCertificate',
-    certificateScheduler= 'certificateScheduler',
+
   }
   export enum unitMasterNavEnum {
   
@@ -96,7 +95,9 @@ export enum registerNavEnum {
     pages = 'pages',
     roleBasedAccessRights = 'roleBasedAccessRights',
     userBasedAccessRights = 'userBasedAccessRights',
-    FileExplorer = 'FileExplorer'
+    FileExplorer = 'FileExplorer',
+    vesselCertificate = 'vesselCertificate',
+    certificateScheduler= 'certificateScheduler',
   }
   export enum pmsOverviewEnum {
     maintenanceForecast = 'maintenanceForecast',
