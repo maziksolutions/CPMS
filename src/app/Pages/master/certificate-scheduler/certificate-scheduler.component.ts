@@ -5,7 +5,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
-import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-scheduler',
@@ -15,7 +15,7 @@ declare let Swal, $: any;
 })
 export class CertificateSchedulerComponent implements OnInit{
   index: any = null;
-  lastIndex = -1;
+  lastIndex = -1;positions:any[];
   notificationForm:FormGroup;
   certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];VesselCertificateForm:FormGroup;
   rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
@@ -28,9 +28,10 @@ export class CertificateSchedulerComponent implements OnInit{
   CertificateScheduleId: any;LinkedVesselPageTotal: number=0;
   CertificateGroupLinkId: any;
   linkedVesselRows: number = 20;linkedVesselFlag;
-  linkedVesselPageNumber: number = 0;
-  filterCertificateTotal:number=0;
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private vesselManagementService: VesselManagementService,) { }
+  linkedVesselPageNumber: number = 0;selectApplies: string[] = [];
+  filterCertificateTotal:number=0;selectedApplies: string[] = [];
+  dropdownAppliesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
 
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
@@ -59,16 +60,16 @@ export class CertificateSchedulerComponent implements OnInit{
     });
     this.notificationForm = this.fb.group({
       certificateAlertId: [0],
-      certificateGroupLinkId: [''],
+      certificateGroupLinkId: [0],
       isAlert: [''],
       isActive:[''],
       isNotification:[''],
-      site:[''],
-      appliesTo:[''],
-      startBefore:[''],
-      triggerWhen:[''],
-      emailFrequency:[''],
-      until:[''],
+      site:['', [Validators.required]],
+      appliesTo:['', [Validators.required]],
+      startBefore:['', [Validators.required]],
+      triggerWhen:['', [Validators.required]],
+      emailFrequency:['', [Validators.required]],
+      until:['', [Validators.required]],
     });
     
 
@@ -117,7 +118,15 @@ export class CertificateSchedulerComponent implements OnInit{
          shipComponentId:[''],
          vesselIds:[''],
     });
-
+    this.dropdownAppliesSetting = {
+      singleSelection: false,
+      idField: 'userPositionId',
+      textField: 'positionName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
 this.loadLinkedCertificates(0);
 this.loadFlagData();
 $("#renewalMonth1").attr("disabled", true);
@@ -146,10 +155,7 @@ this.disableInputs();
     this.shipmasterService.getCertificateGroupsPagination(this.searchForm.value)
       .subscribe(response => {
         this.flagCertificateGroup = status;
-        //this.certificateGroupDataSource = response.data;
         this.certificateGroupDataSource=response.data;
-        
-        // this.dataSource.paginator = this.paginator;
         this.PageTotalCertificateGroup = response.total;
         this.clear();
       });
@@ -602,8 +608,7 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.CertificateScheduleId = response.data.certificateScheduleId;
       this.CertificateGroupLinkId = certificateGroupLinkId;
       if(response.data.portId!=null){
-        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster.countryName
-        );
+        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster?.countryName);
       }
       this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
       if(response.data.hasIntermediate==true){
@@ -901,10 +906,80 @@ UnArchiveLinkedVessels(vesselCertificateId){
 //#region Notification
 
 openNotificationModal(){
+  this.loadUserPositions();
+  if(this.CertificateGroupLinkId>0){
   $("#openAddNotificationModal").modal('show');
+}
+else{
+  this.swal.info('Please select Certificate.');
+}
 }
 CloseNotificationModal(){
   $("#openAddNotificationModal").modal('hide');
+}
+
+loadUserPositions(){
+  this.userManagementService.getUserPostions(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.positions = response.data;
+    } else {
+      this.positions = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+onAppliesSelect(event: any) {
+  let isSelect = event.userPositionId;
+  if (isSelect) {
+    this.selectedApplies.push(event.userPositionId);
+  }
+}
+onAppliesSelectAll(event: any) {
+  if (event)
+    this.selectedApplies = event.map((x: { userPositionId: any; }) => x.userPositionId);
+}
+onAppliesDeSelect(event: any) {
+  let rindex = this.selectedApplies.findIndex(userPositionId => userPositionId == event.userPositionId);
+  if (rindex != -1) {
+    this.selectedApplies.splice(rindex, 1)
+  }
+}
+onAppliesDeSelectAll(event: any) {
+  this.selectedApplies.length = 0;
+}
+onsubmitNotification(){
+  this.nfm.certificateGroupLinkId.setValue(this.CertificateGroupLinkId);
+  let formValues = this.notificationForm.value;
+  formValues.appliesTo = this.selectedApplies.join(',');
+  const fmdata = new FormData();
+  fmdata.append('data', JSON.stringify(formValues));  
+   this.shipmasterService.AddCertificateNotification(fmdata)
+   .subscribe(data => {
+   // this.componentName = this.fm.jobName.value;
+    if (data.message == "data added") {
+      // this.ShipMaintenanceId = data.componentId;
+      this.swal.success('Added successfully.');
+      //  this.ComponentId = data.componentId;
+      this.CloseNotificationModal();
+    }  
+    else if (data.message == "updated") {
+      this.swal.success('Data has been updated successfully.');
+      //  this.ComponentId = data.componentId;
+      this.CloseNotificationModal();
+    }
+    else if (data.message == "duplicate") {
+      this.swal.info('Data already exist. Please enter new data');
+    }
+    else if (data.message == "not found") {
+      this.swal.info('Data exist not exist');
+    }
+    else {
+    }
+  });
+
 }
 //#endregion
 

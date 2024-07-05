@@ -291,10 +291,10 @@
       <div class="col-md-3">
         <div class="card-header bg-light border p-2">
           <div class="row g-2 flex-between-center">
-            <div class="col-auto align-self-center">
+            <!-- <div class="col-auto align-self-center">
               
           <p class="m-0 fw-medium fs--1">Vessel</p>
-              </div>
+              </div> -->
             <div class="col-md">
               <form [formGroup]="searchForm" >
               <!-- <select class="form-control form-select ps-2 pe-4">
@@ -387,10 +387,10 @@
             <div class="card-body position-relative p-3">
   
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fa-solid fa-wifi"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-solid fa-wifi"></i></span>
     </div>
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-circle fs--2"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-regular fa-circle fs--2"></i></span>
   </div>
   
               <h6 class="mt-2">Technical Superintendent, Master, Marine Superintendent</h6>
@@ -405,10 +405,10 @@
             <div class="card-body position-relative p-3">
   
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fa-solid fa-wifi"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-solid fa-wifi"></i></span>
     </div>
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fa-regular fa-circle fs--2"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="far fa-circle fs--2"></i></span>
   </div>
   
               <h6 class="mt-2">Technical Superintendent, Master, Marine Superintendent</h6>
@@ -424,10 +424,10 @@
             <div class="card-body position-relative p-3">
   
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fa-solid fa-wifi"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-solid fa-wifi"></i></span>
     </div>
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fa-regular fa-circle fs--2"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="far fa-circle fs--2"></i></span>
   </div>
   
               <h6 class="mt-2">Technical Superintendent, Master, Marine Superintendent</h6>
@@ -749,7 +749,7 @@ aria-hidden="true">
                     <button type="button"  (click)="CloseNotificationModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                       <i class="fas fa-ban"></i>
                     </button>
-                    <button type="submit"  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                    <button type="submit" (click)="onsubmitNotification()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="notificationForm.invalid || !notificationForm.dirty"
               id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
             </div>
         </div>
@@ -772,19 +772,21 @@ aria-hidden="true">
   </div>
             </div>
           <div class="col-md-6 mb-3">
-            <h6 class="text-900 mb-2">Applies to (Office / Vessel Roles)</h6>
-          <select class="form-control form-small form-select"  formControlName="appliesTo">
-                                  <option value="" disabled selected>Select</option>
-                                  <option value="-">-</option>
-                                  <option  value="-">-</option>
-                                  <option value="-">-</option>
-                                </select>
+                              <fieldset class="form-group mb-0">
+                                <label for="" class="m-b-5">Applies to (Office / Vessel Roles)</label>
+                               <ng-multiselect-dropdown  placeholder="Select Role" [ngModelOptions]="{standalone: true}"
+                               [(ngModel)]="selectApplies" [data]="positions" class="multiselect-dropdown" [settings]="dropdownAppliesSetting" (onSelect)="onAppliesSelect($event)"
+                               (onSelectAll)="onAppliesSelectAll($event)" 
+                               (onDeSelect)="onAppliesDeSelect($event)"
+                               (onDeSelectAll)="onAppliesDeSelectAll($event)">
+                               </ng-multiselect-dropdown>
+                             </fieldset>
         </div>
         </div>
         <div class="row">
           <div class="col-md-6 mb-3">
             <h6 class="text-900 mb-2">Start</h6>
-          <input type="text" class="form-control form-small" placeholder="Days"  formControlName="startBefore">
+          <input type="number" class="form-control form-small" placeholder="Days" min="0" formControlName="startBefore">
         </div>
         <div class="col-md-6 mb-3">
           <h6 class="text-900 mb-2">When</h6>
@@ -799,7 +801,7 @@ aria-hidden="true">
         <div class="row">
           <div class="col-md-6 mb-3">
             <h6 class="text-900 mb-2">Send e-Mail frequency</h6>
-          <select class="form-control form-small form-select"  formControlName="emailFrequency">
+          <select class="form-control form-small form-select" formControlName="emailFrequency">
                                   <option value="" disabled selected>Select</option>
                                   <option value="-">-</option>
                                   <option  value="-">-</option>
@@ -810,13 +812,14 @@ aria-hidden="true">
           <h6 class="text-900 mb-2">Until</h6>
         <select class="form-control form-small form-select"  formControlName="until">
                                 <option value="" disabled selected>Select</option>
-                                <option value="-">-</option>
-                                <option  value="-">-</option>
-                                <option value="-">-</option>
+                                <option value="Every day">Every day</option>
+                                <option  value="Acknowledged">Acknowledged</option>
                               </select>
       </div>
         </div>
       </form>
+    </div>
+    <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
     </div>
   </div>
 </div>

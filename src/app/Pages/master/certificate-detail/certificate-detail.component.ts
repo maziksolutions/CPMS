@@ -30,7 +30,7 @@ export class CertificateDetailComponent  implements OnInit{
   urlSafe: SafeResourceUrl;
 
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
-    , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,private unitmasterService: UnitmasterService,) { }
+    , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,) { }
     ngOnDestroy() {
       $('#certificateExplorer').removeClass('active');
     }
@@ -163,8 +163,6 @@ export class CertificateDetailComponent  implements OnInit{
               this.VesselName = response.data.vessel?.vesselName;
             }
           
-            
-
             this.rfm.certificateNumber.setValue(response.data.certificateNumber);
             this.VesselId = response.data.vesselId;
             if(response.data.certificateSchedule?.hasAnnual==true){
@@ -222,6 +220,7 @@ if(this.fm.hasIntermediatePeriod.value!=null && this.HasIntermediateType==true){
      this.newExpiryDate= moment(new Date(newDate)).format("YYYY-MM-DD");
      this.rfm.expiryDate.setValue(this.newExpiryDate);
 }
+
     }
 
     onSubmit(){

@@ -1189,6 +1189,15 @@ getRenewalHistory(id):Observable<any>{
 //#endregion
 
 
+//#region  Certificate Notification
+
+AddCertificateNotification(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addCertificateNotification', formData)
+  .pipe(catchError(this.handleError));
+}
+
+//#endregion
+
 //#endregion
 
 
