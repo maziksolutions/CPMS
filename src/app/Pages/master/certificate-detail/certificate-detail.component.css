@@ -4,3 +4,8 @@ input[type="checkbox"][readonly] {
   .card-body .abc{
     padding: 0 !important;
   }
+
+  .card-header
+  {
+    padding: 0.5rem !important;
+  }

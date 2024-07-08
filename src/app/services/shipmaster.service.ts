@@ -1123,6 +1123,7 @@ getScheduleData(certificateGroupLinkId): Observable<any> {
   return this.httpClient.get<any>(this.linkurl +'getScheduleData/'+certificateGroupLinkId, httpOptions).pipe(catchError(this.handleError));
 }
 addCertificateSchedule(formData): Observable<any> {
+  console.log(formData)
   return this.httpClient.post<any>(this.linkurl + 'addCertificateSchedule', formData, httpOptions)
   .pipe(catchError(this.handleError));
 }

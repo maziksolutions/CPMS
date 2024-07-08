@@ -347,6 +347,7 @@ if(response.data.shipComponentId!=null){
             console.log(error);
           })
     }
+
     if (this.VesselSelect == true || this.targetLoc == 'Vessel') {
       this.userManagementService.getDesignationRoleBySite(0, type)
         .subscribe((response) => {
@@ -361,6 +362,7 @@ if(response.data.shipComponentId!=null){
           })
     }
   }
+
   getDefectNumber(defectId) {
     this.defectTT = true;
     this.shipmasterService.getDefectNumber(defectId, 0)
@@ -376,9 +378,6 @@ if(response.data.shipComponentId!=null){
         })
   }
 
-
-
-
   onSubmit() {
   if (this.defectForm.invalid) {
     this.swal.error("Please enter all mandatory fields.")
@@ -390,7 +389,8 @@ if(response.data.shipComponentId!=null){
   this.submitIdentifiedDate= moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
 //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-if(this.dfm.targetDate.value>this.submitIdentifiedDate){
+if(this.dfm.targetDate.value>this.submitIdentifiedDate)
+  {
 this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
 return;
 }
