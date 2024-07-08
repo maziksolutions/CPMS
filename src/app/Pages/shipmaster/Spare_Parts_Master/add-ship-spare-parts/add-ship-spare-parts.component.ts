@@ -539,7 +539,8 @@ cancelEditComponent()
     $("#btnEdit").attr("disabled", false);
     $("#btnEdit").show();
     $("#btnSubmit").hide();
-
+    
+    //$("#attachmentType").attr("disabled", false);
     $("#btnSubmit2").attr("disabled", false);
     $("#btnEdit2").attr("disabled", false);
     $("#btnEdit2").show();
@@ -548,7 +549,8 @@ cancelEditComponent()
   }
   editComponent()
   {
-    this.isMultiSelectDisable=true;
+    
+    this.isMultiSelectDisable=false;
     $("#tab1 :input").attr("disabled", false);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);

@@ -317,13 +317,12 @@ export class GroupMasterComponent implements OnInit{
          this.pmsgroupService.getPMSbyid(id)
            .subscribe((response) => {
              if (response.status) {
-              console.log(response.data)
               $("html, body").animate({ scrollTop: 0  }, "fast");
                this.pmsgroupfrm.patchValue(response.data);
                if (response.data.parentGroupId <= 0)
                  this.pmsgroupfrm.controls.parentGroupId.setValue(this.parentpmsgroupid);
                this.pkey = response.data.pmsGroupId;
-               this.pmsgroupfrm.controls.parentGroupName.setValue(response.data.pmsGroups.groupName);
+               this.pmsgroupfrm.controls.parentGroupName.setValue(response.data.groupName);
                
              }
            },
@@ -384,6 +383,7 @@ if(this.pkey>0){
     this.pmsgroupService.loadGroupsautodata($event.query).subscribe(
       (response) => {
         this.selectedGroup = response;
+        console.log(response)
       }
     );
    }
@@ -392,6 +392,8 @@ if(this.pkey>0){
   getEngPosts(event) {
     this.fm.parentGroupId.setValue(event.pmsGroupId);
     this.pmsgroupfrm.controls.parentGroupId.setValue(event.pmsGroupId);
+    this.pmsgroupfrm.controls.parentGroupName.setValue(event.groupName);
+    
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
