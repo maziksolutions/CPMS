@@ -6,6 +6,8 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
+import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
+import { UserManagementService } from 'src/app/services/user-management.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-explorer',
@@ -23,7 +25,7 @@ export class CertificateExplorerComponent implements OnInit{
   selection: any[]; PageTotal: any;
   selectedIndex: number;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
-    , private router: Router, private shipmasterService: ShipmasterService,) { }
+    , private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
     ngOnDestroy() {
       $('#certificateExplorer').removeClass('active');
     }
@@ -42,9 +44,28 @@ export class CertificateExplorerComponent implements OnInit{
         keyword: [''],
         excel: ['']
       });
+      this.loadRights();
       this.loadData(0);
     }
     get sfm() { return this.searchForm.controls };
+
+    loadRights() {
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsOverviewEnum.certificateExplorer).subscribe((response) => {
+        if (response.status) {
+          this.rights = response.data;
+        } else {
+          this.rights = new RightsModel();
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+        }
+        if (!this.rights.viewRight) {
+          alert('you have no view right')
+          this.router.navigate(['welcome']);
+        }
+      }, (error) => {
+        console.log(error);
+      })
+    }
+
     loadData(status: number) {
       this.selection=[];
       this.sfm.pageNumber.setValue(this.pageNumber);
@@ -62,6 +83,84 @@ export class CertificateExplorerComponent implements OnInit{
       this.page = 1; this.pageNumber = 0;
       this.loadData(this.flag);
       // this.onPageChange(event);
+    }
+    UnArchiveData(){
+      var message = ""
+      var title = "";
+      // if (this.flag == 1) {
+        message = "Un-archived successfully.";
+        title = "you want to un-archive data."
+      // }
+      // else {
+      //   message = "Archived successfully.";
+      //   title = "you want to archive data."
+  
+      // }
+      // const numSelected = this.selection.selected;
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+  
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.shipmasterService.UnarchiveCertificateExplorer(numSelected).subscribe(result => {
+              this.selection=[];
+              this.swal.success(message);
+              this.loadData(this.flag);
+            })
+  
+          }
+        })
+  
+      } else {
+        this.swal.info('Select at least one row')
+      }
+  
+  
+    }
+    DeleteData() {
+      var message = ""
+      var title = "";
+  
+      // if (this.flag == 1) {
+      //   message = "Un-archived successfully.";
+      //   title = "you want to un-archive data."
+      // }
+      // else {
+        message = "Archived successfully.";
+        title = "you want to archive data."
+  
+      // }
+      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+      if (numSelected.length > 0) {
+  
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.shipmasterService.archiveCertificateExplorer(numSelected).subscribe(result => {
+              this.selection=[];
+              this.swal.success(message);
+              this.loadData(this.flag);
+            })
+  
+          }
+        })
+  
+      } else {
+        this.swal.info('Select at least one row')
+      }
     }
     clearSearchInput() {
       this.sfm.keyword.setValue('');

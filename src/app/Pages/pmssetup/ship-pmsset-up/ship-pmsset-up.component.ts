@@ -118,7 +118,16 @@ export class ShipPMSSetUpComponent implements OnInit{
         });
     }
   
+    onPageChange(event: any) {
+      if (event == undefined) {
   
+      }
+      else {
+      this.rows =  event.rows;
+      this.pageNumber =  event.page;
+      this.loaddata(this.flag);
+      }
+  }
     onSubmit() {   
       if(this.vesselId<=0){
         this.swal.error('Please select the Ship.')

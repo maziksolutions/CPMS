@@ -6,6 +6,8 @@ import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { RightsModel } from '../../Models/page-rights';
+import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-scheduler',
@@ -26,7 +28,7 @@ export class CertificateSchedulerComponent implements OnInit{
   GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;
   CertificateScheduleId: any;LinkedVesselPageTotal: number=0;
-  CertificateGroupLinkId: any;
+  CertificateGroupLinkId: any;rights: RightsModel;totalVessels: number=0;
   linkedVesselRows: number = 20;linkedVesselFlag;
   linkedVesselPageNumber: number = 0;selectApplies: string[] = [];
   filterCertificateTotal:number=0;selectedApplies: string[] = [];
@@ -64,11 +66,11 @@ export class CertificateSchedulerComponent implements OnInit{
       isAlert: [''],
       isActive:[''],
       isNotification:[''],
-      site:['', [Validators.required]],
-      appliesTo:['', [Validators.required]],
+      site:[''],
+      appliesTo:[''],
       startBefore:['', [Validators.required]],
-      triggerWhen:['', [Validators.required]],
-      emailFrequency:['', [Validators.required]],
+      triggerWhen:[''],
+      emailFrequency:[''],
       until:['', [Validators.required]],
     });
     
@@ -127,6 +129,7 @@ export class CertificateSchedulerComponent implements OnInit{
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
+    this.loadRights();
 this.loadLinkedCertificates(0);
 this.loadFlagData();
 $("#renewalMonth1").attr("disabled", true);
@@ -145,7 +148,22 @@ this.disableInputs();
   get csfm() { return this.certificateScheduleForm.controls };
   get vcfm() { return this.VesselCertificateForm.controls };
   get nfm() { return this.notificationForm.controls };
-  
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS,configurationEnum.certificateScheduler).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
   loadCertificateGroups(status: number){
     if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
     this.selectionCertificateGroup=[];
@@ -228,11 +246,16 @@ clear() {
   this.certificateGroupForm.controls.certificateGroupId.setValue(0);
   (document.getElementById('abc') as HTMLElement).focus();
 }
+closeModalGroup(){
+  $("#addGroupsModal").modal('hide');
+  (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+}
 close() {
   this.certificateGroupForm.reset();
   this.certificateGroupForm.controls.certificateGroupId.setValue(0);
-  (document.getElementById('addGroupsModal') as HTMLElement).classList.add("collapse");
-  (document.getElementById('addGroupsModal') as HTMLElement).classList.remove("show");
+  (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
 }
 Updatedata(id) {
   (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
@@ -793,8 +816,10 @@ loadVessel(){
       .subscribe((response) => {
         if (response.status) {
           this.vessels = response.data;
+          this.totalVessels = response.total;
         } else {
           this.vessels = [];
+          this.totalVessels = 0;
         }
       },
         (error) => {
@@ -935,6 +960,13 @@ loadUserPositions(){
       console.log(error);
     })
 }
+
+setClass() {
+  if (this.selectedApplies.length > 0) { return 'validField' }
+  else { return 'invalidField' }
+}
+
+
 onAppliesSelect(event: any) {
   let isSelect = event.userPositionId;
   if (isSelect) {

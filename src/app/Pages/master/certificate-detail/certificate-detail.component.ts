@@ -147,6 +147,14 @@ export class CertificateDetailComponent  implements OnInit{
                 this.certificateReadOnlyForm.controls.initialIssueDate.setValue(response.data.initialIssueDate.split("T")[0]);}
               if (response.data.initialExpiryDate != null && response.data.initialExpiryDate != undefined){
                 this.certificateReadOnlyForm.controls.initialExpiryDate.setValue(response.data.initialExpiryDate.split("T")[0]);}
+                if (response.data.lastIntermediate != null && response.data.lastIntermediate != undefined)
+                  this.certificateReadOnlyForm.controls.lastIntermediate.setValue(response.data.lastIntermediate.split("T")[0]);
+                if (response.data.nextIntermediate != null && response.data.nextIntermediate != undefined)
+                  this.certificateReadOnlyForm.controls.nextIntermediate.setValue(response.data.nextIntermediate.split("T")[0]);
+                if (response.data.lastIntermediate != null && response.data.lastIntermediate != undefined)
+                  this.certificateForm.controls.lastIntermediate.setValue(response.data.lastIntermediate.split("T")[0]);
+                if (response.data.nextIntermediate != null && response.data.nextIntermediate != undefined)
+                  this.certificateForm.controls.nextIntermediate.setValue(response.data.nextIntermediate.split("T")[0]);
             if (response.data.certificateSchedule?.renewalPeriod != null)
               this.certificateForm.controls.renewalPeriod.setValue(response.data.certificateSchedule.renewalPeriod);
             if (response.data.certificateSchedule?.hasAnnualPeriod != null)
@@ -198,7 +206,7 @@ export class CertificateDetailComponent  implements OnInit{
     }
 
     CalculateDates(){
-if(this.fm.renewalPeriod.value!=null && this.RenewalType==true){
+if(this.fm.renewalPeriod.value!=null && this.Renewal==true){
   this.rfm.issueDate.setValue(this.rfm.issueDate.value);
   this.newExpiryDate = new Date(this.rfm.issueDate.value);
    var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.renewalPeriod.value));
@@ -292,6 +300,7 @@ this.fm.vesselId.setValue(this.VesselId);
         $('#lastIntermediate').attr("readonly", true);
         $('#nextIntermediate').attr("readonly", true);
       }
+      this.UpdateCertificateData(this.VesselCertificateId);
       $("#openAddModal").modal('show');
     }
     CloseModal() {
@@ -315,6 +324,7 @@ this.fm.vesselId.setValue(this.VesselId);
       this.HasAnnualType = false;
       this.HasIntermediateType = false;
       this.RenewalType = false;
+      this.rfm.certificateNumber.setValue(this.CertificateNumber);
       $("#openEditModal").modal('show');
     }
     CloseEditModal() {

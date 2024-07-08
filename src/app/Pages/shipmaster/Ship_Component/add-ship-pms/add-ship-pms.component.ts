@@ -151,7 +151,7 @@ export class AddShipPmsComponent implements OnInit{
         status: [''],
         accountCode: [''],
         departmentId: [''],
-        componentCode: [''],
+        componentCode: ['', [Validators.required]],
       });
       this.attachmentfrm = this.fb.group({
         shipAttachmentId: [0],
@@ -760,6 +760,7 @@ this.slfm.isSimilar.setValue(false);
       .subscribe((response) => {
         if (response.status) {
           this.shipComponentForm.patchValue(response.data); 
+          this.cancelEditComponent();
           this.componentName = this.shipComponentForm.controls.shipComponentName.value;
           if(response.data.componentId !=null || response.data.componentId >0){
             this.shipComponentForm.controls.componentCode.setValue(response.data.componentMaster.componentCode)

@@ -1123,7 +1123,6 @@ getScheduleData(certificateGroupLinkId): Observable<any> {
   return this.httpClient.get<any>(this.linkurl +'getScheduleData/'+certificateGroupLinkId, httpOptions).pipe(catchError(this.handleError));
 }
 addCertificateSchedule(formData): Observable<any> {
-  console.log(formData)
   return this.httpClient.post<any>(this.linkurl + 'addCertificateSchedule', formData, httpOptions)
   .pipe(catchError(this.handleError));
 }
@@ -1158,9 +1157,17 @@ UnArchiveLinkedVessels(vesselCertificateId): Observable < any > {
 
 //#region  Certificate Explorer
 getCertificateExplorers(formData): Observable<any> {  
-  
   return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
+
+archiveCertificateExplorer(attachmentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveCertificateExplorer/`, attachmentType, httpOptions);  
+}  
+UnarchiveCertificateExplorer(attachmentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveCertificateExplorer/`, attachmentType, httpOptions);  
+}
+
+
 //#endregion
 
 

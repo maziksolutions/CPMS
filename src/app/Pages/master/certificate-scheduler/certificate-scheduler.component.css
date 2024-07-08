@@ -89,3 +89,10 @@ height: 11px !important;
 ::ng-deep li h5{
   font-size: 12px !important;
 }
+
+
+
+.invalidField {  border:1px rgb(255 185 185) solid; display: block; }
+
+/* ::ng-deep .multiselect-dropdown .dropdown-btn {width: -webkit-fill-available !important}
+::ng-deep .multiselect-dropdown .dropdown-btn:focus {outline: none !important} */

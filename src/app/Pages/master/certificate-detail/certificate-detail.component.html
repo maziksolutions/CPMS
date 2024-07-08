@@ -377,7 +377,7 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
             <div class="row">
           <div *ngIf="this.fm.initial.value!=true" class="col-md-6 mb-3">
                    <h6 class="text-900 mb-2">Issue Date</h6>
-                   <input type="date" class="form-control form-small" id="issueDate" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                   <input type="date" (change)="CalculateDates()" class="form-control form-small" id="issueDate" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
                    </div>
           
           <div *ngIf="this.fm.initial.value!=true" class="col-md-6 mb-3">
