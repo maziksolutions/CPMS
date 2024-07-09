@@ -27,9 +27,9 @@ export class CertificateSchedulerComponent implements OnInit{
   IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;
   GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;
-  CertificateScheduleId: any;LinkedVesselPageTotal: number=0;
+  CertificateScheduleId: any;LinkedVesselPageTotal: number=0;MonthlyDrop:boolean=false;WeeklyDrop:boolean=false;
   CertificateGroupLinkId: any;rights: RightsModel;totalVessels: number=0;
-  linkedVesselRows: number = 20;linkedVesselFlag;
+  linkedVesselRows: number = 20;linkedVesselFlag;weeks:any[];ShowDateInput:boolean=false;
   linkedVesselPageNumber: number = 0;selectApplies: string[] = [];
   filterCertificateTotal:number=0;selectedApplies: string[] = [];
   dropdownAppliesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -65,13 +65,16 @@ export class CertificateSchedulerComponent implements OnInit{
       certificateGroupLinkId: [0],
       isAlert: [''],
       isActive:[''],
-      isNotification:[''],
+      isEmail:[''],
       site:[''],
       appliesTo:[''],
       startBefore:['', [Validators.required]],
       triggerWhen:[''],
       emailFrequency:[''],
       until:['', [Validators.required]],
+      whenDays:[''],
+      untilDays:[''],
+      whenWeek:[''],
     });
     
 
@@ -1016,6 +1019,24 @@ onsubmitNotification(){
     }
   });
 
+}
+
+changeWhenDropdown(){
+  if(this.nfm.triggerWhen.value=='Weekly'){
+    this.WeeklyDrop = true;
+    this.MonthlyDrop = false;
+  }
+  if(this.nfm.triggerWhen.value=='Monthly'){
+      this.MonthlyDrop = true;
+      this.WeeklyDrop = false;
+  }
+}
+
+changeUntilDropdown(){
+  if(this.nfm.until.value=='After Due Date'){
+    this.ShowDateInput = true;
+  }
+  
 }
 //#endregion
 

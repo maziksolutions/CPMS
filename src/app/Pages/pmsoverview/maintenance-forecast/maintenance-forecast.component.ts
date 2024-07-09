@@ -2157,7 +2157,6 @@ dataSourcePostponeDefectList:any[];
 
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
       .subscribe((response) => {
-        console.log(response.data)
         if (response.status == true) {
           this.flagDirect = status;
           this.SimplePagination = 'Yes';
@@ -2925,7 +2924,7 @@ dataSourcePostponeDefectList:any[];
       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
       var jobForcastId = $(this).find("b:first").html();
       var maintenanceId = $(this).find("span:first").html();
-
+ 
       if (shipComponentJobLinkId > 0) {
         var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
 

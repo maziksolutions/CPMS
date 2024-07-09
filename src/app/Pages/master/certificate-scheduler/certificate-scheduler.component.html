@@ -770,8 +770,8 @@ aria-hidden="true">
     <label class="form-check-label" for="">Alert</label>
   </div>
             <div class="form-check form-check-inline">
-    <input class="form-check-input" id="" type="checkbox" formControlName="isNotification">
-    <label class="form-check-label" for="">Notification</label>
+    <input class="form-check-input" id="" type="checkbox" formControlName="isEmail">
+    <label class="form-check-label" for="">Email</label>
   </div>
             <div class="form-check form-check-inline">
     <input class="form-check-input" id="" type="checkbox" formControlName="isActive">
@@ -791,37 +791,89 @@ aria-hidden="true">
         </div>
         </div>
         <div class="row">
-          <div class="col-md-6 mb-3">
+          <div class="col mb-3">
             <h6 class="text-900 mb-2">Start</h6>
           <input type="number" class="form-control form-small" placeholder="Days" min="0" formControlName="startBefore">
         </div>
-        <div class="col-md-6 mb-3">
+        <div class="col mb-3">
           <h6 class="text-900 mb-2">When</h6>
-        <select class="form-control form-small form-select"  formControlName="triggerWhen">
+        <select class="form-control form-small form-select"  formControlName="triggerWhen" (change)="changeWhenDropdown()">
                                 <option value="" disabled selected>Select</option>
-                                <option value="-">-</option>
-                                <option  value="-">-</option>
-                                <option value="-">-</option>
+                                <option value="Daily">Daily</option>
+                                <option  value="Weekly">Weekly</option>
+                                <option value="Monthly">Monthly</option>
                               </select>
       </div>
+      <div *ngIf="this.MonthlyDrop==true" class="col mb-3">
+        <h6 class="text-900 mb-2">Days</h6>
+      <select class="form-control form-small form-select"  formControlName="whenDays">
+                              <!-- <option value="" disabled selected>Days</option> -->
+                              <option value="1">1</option>
+                              <option  value="2">2</option>
+                              <option value="3">3</option>
+                              <option value="4">4</option>
+                              <option value="5">5</option>
+                              <option value="6">6</option>
+                              <option value="7">7</option>
+                              <option value="8">8</option>
+                              <option value="9">9</option>
+                              <option value="10">10</option>
+                              <option value="11">11</option>
+                              <option value="12">12</option>
+                              <option value="13">13</option>
+                              <option value="14">14</option>
+                              <option value="15">15</option>
+                              <option value="16">16</option>
+                              <option value="17">17</option>
+                              <option value="18">18</option>
+                              <option value="19">19</option>
+                              <option value="20">20</option>
+                              <option value="21">21</option>
+                              <option value="22">22</option>
+                              <option value="23">23</option>
+                              <option value="24">24</option>
+                              <option value="25">25</option>
+                              <option value="26">26</option>
+                              <option value="27">27</option>
+                              <option value="28">28</option>
+                              <option value="29">29</option>
+                              <option value="30">30</option>
+                            </select>
+    </div>
+    <div *ngIf="this.WeeklyDrop==true" class="col mb-3">
+      <h6 class="text-900 mb-2">Weeks</h6>
+    <select class="form-control form-small form-select"  formControlName="whenWeek">
+                            <!-- <option value="" disabled selected>Days</option> -->
+                            <option value="Monday">Monday</option>
+                            <option  value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                          </select>
+  </div>
         </div>
         <div class="row">
           <div class="col-md-6 mb-3">
-            <h6 class="text-900 mb-2">Send e-Mail frequency</h6>
+            <!-- <h6 class="text-900 mb-2">Send e-Mail frequency</h6>
           <select class="form-control form-small form-select" formControlName="emailFrequency">
                                   <option value="" disabled selected>Select</option>
                                   <option value="-">-</option>
                                   <option  value="-">-</option>
                                   <option value="-">-</option>
-                                </select>
+                                </select> -->
+                                <h6 class="text-900 mb-2">Until</h6>
+                                <select class="form-control form-small form-select"  formControlName="until" (change)="changeUntilDropdown()">
+                                                        <option value="" disabled selected>Select</option>
+                                                        <option value="Until Due Date">Until Due Date</option>
+                                                        <option  value="Until Completed">Until Completed</option>
+                                                        <option  value="After Due Date">After Due Date</option>
+                                                      </select>
         </div>
-        <div class="col-md-6 mb-3">
-          <h6 class="text-900 mb-2">Until</h6>
-        <select class="form-control form-small form-select"  formControlName="until">
-                                <option value="" disabled selected>Select</option>
-                                <option value="Every day">Every day</option>
-                                <option  value="Acknowledged">Acknowledged</option>
-                              </select>
+        <div *ngIf="this.ShowDateInput==true" class="col-md-6 mb-3">
+          <h6 class="text-900 mb-2">Days</h6>
+          <input type="number" class="form-control form-small" placeholder="Days" min="0" formControlName="untilDays">
       </div>
         </div>
       </form>
