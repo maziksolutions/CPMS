@@ -76,7 +76,7 @@
           <div class="card-body border p-2" style="overflow-y: scroll; max-height: 60vh !important;">
             
             <h6 class="text-900 fs--2 mb-0">Name</h6>
-                          <input type="text" formControlName="CertificateName" class="form-control form-small mb-2">
+                          <input type="text" formControlName="certificateName" class="form-control form-small mb-2">
 										
                        <!-- <h6 class="text-900 fs--2 mb-0">Code</h6>
                           <input type="text" class="form-control form-small mb-2"> -->
@@ -369,7 +369,7 @@
           <p class="m-0 fw-medium fs--1">Notifications</p>
               </div>
   <div class="col-auto ms-auto">
-            <i class="fas fa-copy me-2"></i> <i class="fas fa-edit me-2"></i> <i class="fas fa-trash me-2"></i> 
+            <!-- <i class="fas fa-copy me-2"></i> <i class="fas fa-edit me-2"></i> <i class="fas fa-trash me-2"></i>  -->
             <a *ngIf="rights?.addRight" type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openNotificationModal()" tooltipPosition="bottom"
    
             ><i class="fas fa-plus text-primary"></i></a>
@@ -379,10 +379,9 @@
         </div>
         <div class="card-body border p-3 " style="overflow-y: scroll;
         max-height: 60vh !important;">
-          <div class="card overflow-hidden mb-3 border shadow-none" style="min-width: 12rem">
+          <div class="card overflow-hidden mb-3 border shadow-none" style="min-width: 12rem" *ngFor="let item of notifications">
             <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-2.png);">
             </div>
-            <!--/.bg-holder-->
 
             <div class="card-body position-relative p-3">
   
@@ -390,17 +389,23 @@
   <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-solid fa-wifi"></i></span>
     </div>
   <div class="d-inline-block">
-  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fas fa-regular fa-circle fs--2"></i></span>
+  <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2"><i class="fs--2" [ngClass]="item.isActive===true?'fas fa-regular fa-circle  activeAlert ': 'far fa-regular fa-circle'"></i></span>
   </div>
   
-              <h6 class="mt-2">Technical Superintendent, Master, Marine Superintendent</h6>
-  <span class="badge badge-soft-info rounded-pill"><i class="far fa-envelope"></i> Every day until Completed</span>
+    <div class="d-inline-block float-end">
+      <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2" style="cursor: pointer;" (click)="DeleteNotification(item.certificateAlertId)"><i class="fas fa-trash fs--2"></i></span>
+    </div>
+  <div class="d-inline-block float-end">
+    <span class="icon-item icon-item-sm border rounded-3 shadow-none me-2" (click)="EditNotification(item.certificateAlertId)" ><i class="fas fa-edit fs--2"></i></span>
+    </div>
+
+              <h6 class="mt-2" style="font-size: 12px !important; line-height: 18px;">{{item.positionName}}</h6>
+  <span class="badge badge-soft-info rounded-pill" style="font-size: 10px !important;"><i *ngIf="item.isAlert==true"class="fas fa-bell"></i><i *ngIf="item.isEmail==true"class="far fa-envelope"></i> {{item.triggerWhen}} {{item.until}}</span>
   </div>
           </div>
-          <div class="card overflow-hidden mb-3 border shadow-none" style="min-width: 12rem">
+          <!-- <div class="card overflow-hidden mb-3 border shadow-none" style="min-width: 12rem">
             <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);">
             </div>
-            <!--/.bg-holder-->
 
             <div class="card-body position-relative p-3">
   
@@ -419,7 +424,6 @@
           <div class="card overflow-hidden mb-3 border shadow-none" style="min-width: 12rem">
             <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);">
             </div>
-            <!--/.bg-holder-->
 
             <div class="card-body position-relative p-3">
   
@@ -435,7 +439,7 @@
 </span>
             
   </div>
-          </div>
+          </div> -->
 
         </div>
       </div>
@@ -766,11 +770,156 @@ aria-hidden="true">
         <div class="row">
           <div class="col-md-6">
             <div class="form-check form-check-inline">
-    <input class="form-check-input" id="" type="checkbox" formControlName="isAlert">
+    <input class="form-check-input" id="Alert" type="checkbox" formControlName="isAlert" (change)="changeCheckbox('Alert')">
     <label class="form-check-label" for="">Alert</label>
   </div>
             <div class="form-check form-check-inline">
-    <input class="form-check-input" id="" type="checkbox" formControlName="isEmail">
+    <input class="form-check-input" id="Email" type="checkbox" formControlName="isEmail"(change)="changeCheckbox('Email')">
+    <label class="form-check-label" for="">Email</label>
+  </div>
+            <div class="form-check form-check-inline">
+    <input class="form-check-input" id="" type="checkbox" formControlName="isActive">
+    <label class="form-check-label" for="">Active</label>
+  </div>
+            </div>
+          <div class="col-md-6 mb-3">
+                              <fieldset class="form-group mb-0">
+                                <label for="" class="m-b-5">Applies to (Office / Vessel Roles)</label>
+                               <ng-multiselect-dropdown  placeholder="Select Role" [ngModelOptions]="{standalone: true}" [ngClass]='setClass()'
+                               [(ngModel)]="selectApplies" [data]="positions" class="multiselect-dropdown" [settings]="dropdownAppliesSetting" (onSelect)="onAppliesSelect($event)"
+                               (onSelectAll)="onAppliesSelectAll($event)" 
+                               (onDeSelect)="onAppliesDeSelect($event)"
+                               (onDeSelectAll)="onAppliesDeSelectAll($event)">
+                               </ng-multiselect-dropdown>
+                             </fieldset>
+        </div>
+        </div>
+        <div class="row">
+          <div class="col mb-3">
+            <h6 class="text-900 mb-2">Start</h6>
+          <input type="number" class="form-control form-small" placeholder="Days" min="0" formControlName="startBefore">
+        </div>
+        <div class="col mb-3">
+          <h6 class="text-900 mb-2">When</h6>
+        <select class="form-control form-small form-select"  formControlName="triggerWhen" (change)="changeWhenDropdown()">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Daily">Daily</option>
+                                <option  value="Weekly">Weekly</option>
+                                <option value="Monthly">Monthly</option>
+                              </select>
+      </div>
+      <div *ngIf="this.MonthlyDrop==true" class="col mb-3">
+        <h6 class="text-900 mb-2">Days</h6>
+      <select class="form-control form-small form-select"  formControlName="whenDays">
+                              <option value="" disabled selected>Days</option>
+                              <option value="1">1</option>
+                              <option  value="2">2</option>
+                              <option value="3">3</option>
+                              <option value="4">4</option>
+                              <option value="5">5</option>
+                              <option value="6">6</option>
+                              <option value="7">7</option>
+                              <option value="8">8</option>
+                              <option value="9">9</option>
+                              <option value="10">10</option>
+                              <option value="11">11</option>
+                              <option value="12">12</option>
+                              <option value="13">13</option>
+                              <option value="14">14</option>
+                              <option value="15">15</option>
+                              <option value="16">16</option>
+                              <option value="17">17</option>
+                              <option value="18">18</option>
+                              <option value="19">19</option>
+                              <option value="20">20</option>
+                              <option value="21">21</option>
+                              <option value="22">22</option>
+                              <option value="23">23</option>
+                              <option value="24">24</option>
+                              <option value="25">25</option>
+                              <option value="26">26</option>
+                              <option value="27">27</option>
+                              <option value="28">28</option>
+                              <option value="29">29</option>
+                              <option value="30">30</option>
+                            </select>
+    </div>
+    <div *ngIf="this.WeeklyDrop==true" class="col mb-3">
+      <h6 class="text-900 mb-2">Weeks</h6>
+    <select class="form-control form-small form-select"  formControlName="whenWeek">
+                            <option value="" disabled selected>Days</option>
+                            <option value="Monday">Monday</option>
+                            <option  value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                          </select>
+  </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <!-- <h6 class="text-900 mb-2">Send e-Mail frequency</h6>
+          <select class="form-control form-small form-select" formControlName="emailFrequency">
+                                  <option value="" disabled selected>Select</option>
+                                  <option value="-">-</option>
+                                  <option  value="-">-</option>
+                                  <option value="-">-</option>
+                                </select> -->
+                                <h6 class="text-900 mb-2">Until</h6>
+                                <select class="form-control form-small form-select" formControlName="until" (change)="changeUntilDropdown()">
+                                                        <option value="" disabled selected>Select</option>
+                                                        <option value="Until Due Date">Until Due Date</option>
+                                                        <option  value="Until Completed">Until Completed</option>
+                                                        <option  value="After Due Date">After Due Date</option>
+                                                      </select>
+        </div>
+        <div *ngIf="this.ShowDateInput==true" class="col-md-6 mb-3">
+          <h6 class="text-900 mb-2">Days</h6>
+          <input type="number" class="form-control form-small" placeholder="Days" min="0" formControlName="untilDays">
+      </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="modal fade" id="openEditNotificationModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+aria-hidden="true">
+<div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+  <div class="modal-content border-0">
+    <div class="modal-header">
+      <div class="col-xl-6 col-lg-12">
+        <h5 class="modal-title">Notification
+        </h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+            <div class="form-inline float-end">
+                    <button type="button"  (click)="CloseEditNotificationModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                      <i class="fas fa-ban"></i>
+                    </button>
+                    <button type="submit" (click)="onsubmitNotification()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="notificationForm.invalid || !notificationForm.dirty"
+              id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-body" style="font-weight: 400;">
+      <form [formGroup]="notificationForm">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-check form-check-inline">
+    <input class="form-check-input" id="Alert" type="checkbox" formControlName="isAlert" (change)="changeCheckbox('Alert')">
+    <label class="form-check-label" for="">Alert</label>
+  </div>
+            <div class="form-check form-check-inline">
+    <input class="form-check-input" id="Email" type="checkbox" formControlName="isEmail"(change)="changeCheckbox('Email')">
     <label class="form-check-label" for="">Email</label>
   </div>
             <div class="form-check form-check-inline">

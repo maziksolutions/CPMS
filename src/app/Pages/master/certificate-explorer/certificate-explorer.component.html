@@ -47,12 +47,12 @@
     <div class="card-body">
       <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
-            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
              [(selection)]="selection" 
             >
               <ng-template pTemplate="header">
                 <tr >
-                  <th style="width:50px !important;">
+                  <th style="width:50px !important;" pResizableColumn>
                     <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                 </th>
       
@@ -86,7 +86,7 @@
                   </th>
                   <th pSortableColumn="issueDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Issue date
+                      Issue Date
                       <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="issueDate"></p-sortIcon>
                     </div>      
@@ -147,16 +147,17 @@
                       <p-sortIcon field="Status"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="Status" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                    </div>      
-                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}">
                   <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>     
+                    &nbsp;
+                    <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
+                    }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span>
+                    <span *ngIf="data.annualStatus!=''"[ngClass]="{'due': data.annualStatus === 'Due Annual', 'overdue': data.annualStatus === 'Overdue Annual'}"  pTooltip="{{data.annualStatus}}" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5"></i> </span>
+                    <span *ngIf="data.intermediateStatus!=''" [ngClass]="{'due': data.intermediateStatus === 'Due Intermediate', 'overdue': data.intermediateStatus === 'Overdue Intermediate'}" pTooltip="{{data.intermediateStatus}}" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5"></i></span>
                 </td>
       
                 <td>
@@ -165,8 +166,9 @@
                 <td>
                   <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}" tooltipPosition="bottom">{{data.groupName}}</span>
               </td>
-              <td>
+              <td><a *ngIf="rights?.ammendRight" routerLink="/master/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}" tooltipPosition="bottom">{{data.certificateName}}</span>  
+              </a> 
               </td>
                <td>
                 <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">{{data.certificateNumber}}</span>
@@ -196,11 +198,9 @@
   <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>
 </td>
 <td>
- -
+ {{data.expiryStatus}}
 </td>
-<td>
-  <a *ngIf="rights?.ammendRight" routerLink="/master/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom"><i class="fa fa-eye" aria-hidden="true"></i></a>  
-</td>
+
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">

@@ -8,6 +8,7 @@ import { Keys } from '../../Shared/localKeys';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import * as moment from 'moment';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-explorer',
@@ -75,10 +76,12 @@ export class CertificateExplorerComponent implements OnInit{
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
+          console.log(response.data)
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
         });
     }
+
     applyFilter() {
       this.page = 1; this.pageNumber = 0;
       this.loadData(this.flag);

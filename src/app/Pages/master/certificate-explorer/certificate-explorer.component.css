@@ -1,4 +1,14 @@
 .red
 {
-  color:#f54141 !important;
+  color:#fa0505 !important;
+}
+.overdue
+{
+color: #f54141 !important;
+font-weight: 600;
+}
+.due
+{
+  color: orange !important;  
+  font-weight: 600;  
 }

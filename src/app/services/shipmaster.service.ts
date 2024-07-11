@@ -1143,7 +1143,6 @@ getVesselsforCertificateLink(certificateGroupLinkId): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}vessels/${certificateGroupLinkId}`, httpOptions);
 }
 getCertificateLinkedVessels(formData): Observable<any> {  
-  
   return this.httpClient.get<any[]>(`${this.linkurl}certificateLinkedVessels?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&CertificateGroupLinkId=${formData.certificateGroupLinkId}`, httpOptions);
 }
 
@@ -1202,6 +1201,18 @@ getRenewalHistory(id):Observable<any>{
 AddCertificateNotification(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addCertificateNotification', formData)
   .pipe(catchError(this.handleError));
+}
+loadNotifications(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateNotifications?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&CertificateGroupLinkId=${formData.certificateGroupLinkId}`, httpOptions);
+}
+
+getNotificationById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'notification/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+RemoveNotification(certificateAlertId): Observable<any> {  
+  return this.httpClient.delete<any[]>(`${this.linkurl}removeNotification/${certificateAlertId}`, httpOptions);
 }
 
 //#endregion

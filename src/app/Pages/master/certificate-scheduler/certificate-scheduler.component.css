@@ -94,5 +94,8 @@ height: 11px !important;
 
 .invalidField {  border:1px rgb(255 185 185) solid; display: block; }
 
+.activeAlert{
+color: green !important;
+}
 /* ::ng-deep .multiselect-dropdown .dropdown-btn {width: -webkit-fill-available !important}
 ::ng-deep .multiselect-dropdown .dropdown-btn:focus {outline: none !important} */
