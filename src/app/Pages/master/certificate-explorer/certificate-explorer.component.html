@@ -198,7 +198,9 @@
   <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>
 </td>
 <td>
- {{data.expiryStatus}}
+ {{data.expiryStatus?data.expiryStatus:''}}
+ {{data.annualStatus?data.annualStatus:''}}
+ {{data.intermediateStatus?data.intermediateStatus:''}}
 </td>
 
                 </tr>
