@@ -1212,7 +1212,7 @@ getNotificationById(id):Observable<any>{
   .pipe(catchError(this.handleError));
 }
 RemoveNotification(certificateAlertId): Observable<any> {  
-  return this.httpClient.delete<any[]>(`${this.linkurl}removeNotification/${certificateAlertId}`, httpOptions);
+  return this.httpClient.post<any[]>(`${this.linkurl}removeNotification/${certificateAlertId}`, httpOptions);
 }
 
 //#endregion
