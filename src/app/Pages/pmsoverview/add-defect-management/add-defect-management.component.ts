@@ -25,7 +25,7 @@ declare let Swal, $: any;
 export class AddDefectManagementComponent implements OnInit {
   @ViewChild('Commentattachments') fileInputComment: ElementRef;
   @ViewChild('attachments') fileInput: ElementRef;
-  targetDate:any;submitIdentifiedDate:any;
+  targetDate:any;submitIdentifiedDate:any;isMultiSelectDisable: boolean;
   currentDate: any; CommentEditButton :boolean=false; rights: RightsModel;
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
@@ -65,7 +65,7 @@ export class AddDefectManagementComponent implements OnInit {
 
     this.defectForm = this.fb.group({
       defectId: [0],
-      vesselId: [''],
+      vesselId: ['', [Validators.required]],
       defectNumber: [''],
       others: ['', [Validators.required]],
       identifiedDate: ['', [Validators.required]],
@@ -75,7 +75,7 @@ export class AddDefectManagementComponent implements OnInit {
       defectCategoryId: ['', [Validators.required]],
       defectTypeId: ['', [Validators.required]],
       otherTypes: ['', [Validators.required]],
-      userRoleId: [''],
+      userRoleId: ['', [Validators.required]],
       shoreAssistenceRequired: [''],
       orderNumber: [''],
       orderCreatedDate: [''],
@@ -160,6 +160,7 @@ if(this.targetLoc=='Vessel'){
 
   cancelEditComponent() {
     this.CommentEditButton=false;
+    this.isMultiSelectDisable = true;
     $("input").attr("disabled", true);
      $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
@@ -194,6 +195,7 @@ if(this.targetLoc=='Vessel'){
 
   editComponent() {
     this.CommentEditButton=true;
+    this.isMultiSelectDisable = false;
     $("input").attr("disabled", false);
     $("select").attr("disabled", false);
     $("textarea").attr("disabled", false);

@@ -2990,24 +2990,66 @@
     <div class="row g-3 mb-3">
       
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
+        <!-- <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
           <option *ngFor="let item of jobTypes" value="{{item.jobTypeId}}">
             {{item.jobType | titlecase}}
           </option>
-        </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupDirestSelect($event)"  
-          (onSelectAll)="onGroupDirectSelectAll($event)" (onDeSelect)="onGroupDirectDeSelect($event)"
-          (onDeSelectAll)="onGroupDirectDeSelectAll($event)"></ng-multiselect-dropdown> -->
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobTypes"
+          optionLabel="jobType"
+          dataKey="jobTypeId" 
+           optionValue="jobTypeId"
+          formControlName="jobTypeId"
+          [filter]="true"
+          filterBy="jobType"
+          [showClear]="true"
+          placeholder="Select Job Type">
+          <ng-template pTemplate="jobTypes" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobType }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobType }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
+        <!-- <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Maintenance Group</option>
           <option *ngFor="let item of jobGroups" value="{{item.jobGroupId}}">
             {{item.jobGroup | titlecase}}
           </option>
-        </select>
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobGroups"
+          optionLabel="jobGroup"
+          dataKey="jobGroupId" 
+           optionValue="jobGroupId"
+          formControlName="jobGroupId"
+          [filter]="true"
+          filterBy="jobGroup"
+          [showClear]="true"
+          placeholder="Select Maintenance Group">
+          <ng-template pTemplate="jobGroups" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobGroup }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobGroup }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -3043,7 +3085,7 @@
     </div> -->
     
     <div class="col-sm">
-      <fieldset class="form-group mb-0">
+      <!-- <fieldset class="form-group mb-0">
        
         <select class="form-control form-small form-select" formControlName="priorityId">
           <option value="" selected="" disabled>Select Component Priority</option>
@@ -3051,7 +3093,30 @@
             {{item.priorityName | titlecase}}
           </option>
         </select>
-      </fieldset>
+      </fieldset> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="priorities"
+        optionLabel="priorityName"
+        dataKey="priorityId" 
+         optionValue="priorityId"
+        formControlName="priorityId"
+        [filter]="true"
+        filterBy="priorityName"
+        [showClear]="true"
+        placeholder="Select Component Priority">
+        <ng-template pTemplate="priorities" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.priorityName }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.priorityName }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+    </div>
     </div>
     <div class="col-sm"> </div>
     </div>
@@ -3163,24 +3228,66 @@
     <div class="row g-3 mb-3">
       
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
+        <!-- <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
           <option *ngFor="let item of jobTypes" value="{{item.jobTypeId}}">
             {{item.jobType | titlecase}}
           </option>
-        </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupPlanSelect($event)"  
-          (onSelectAll)="onGroupPlanSelectAll($event)" (onDeSelect)="onGroupPlanDeSelect($event)"
-          (onDeSelectAll)="onGroupPlanDeSelectAll($event)"></ng-multiselect-dropdown> -->
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobTypes"
+          optionLabel="jobType"
+          dataKey="jobTypeId" 
+           optionValue="jobTypeId"
+          formControlName="jobTypeId"
+          [filter]="true"
+          filterBy="jobType"
+          [showClear]="true"
+          placeholder="Select Job Type">
+          <ng-template pTemplate="jobTypes" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobType }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobType }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
+        <!-- <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Job Group</option>
           <option *ngFor="let item of jobGroups" value="{{item.jobGroupId}}">
             {{item.jobGroup | titlecase}}
           </option>
-        </select>
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobGroups"
+          optionLabel="jobGroup"
+          dataKey="jobGroupId" 
+           optionValue="jobGroupId"
+          formControlName="jobGroupId"
+          [filter]="true"
+          filterBy="jobGroup"
+          [showClear]="true"
+          placeholder="Select Job Group">
+          <ng-template pTemplate="jobGroups" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobGroup }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobGroup }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -3216,7 +3323,7 @@
     </div> -->
     
     <div class="col-sm">
-      <fieldset class="form-group mb-0">
+      <!-- <fieldset class="form-group mb-0">
        
         <select class="form-control form-small form-select" formControlName="priorityId">
           <option value="" selected="" disabled>Select Priority</option>
@@ -3224,7 +3331,30 @@
             {{item.priorityName | titlecase}}
           </option>
         </select>
-      </fieldset>
+      </fieldset> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="priorities"
+        optionLabel="priorityName"
+        dataKey="priorityId" 
+         optionValue="priorityId"
+        formControlName="priorityId"
+        [filter]="true"
+        filterBy="priorityName"
+        [showClear]="true"
+        placeholder="Select Priority">
+        <ng-template pTemplate="priorities" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.priorityName }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.priorityName }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+    </div>
     </div>
     <div class="col-sm"></div>
     </div>
@@ -3353,24 +3483,66 @@
     <div class="row g-3 mb-3">
       
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
+        <!-- <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
           <option *ngFor="let item of jobTypes" value="{{item.jobTypeId}}">
             {{item.jobType | titlecase}}
           </option>
-        </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupWorkOrderSelect($event)"  
-          (onSelectAll)="onGroupWorkOrderSelectAll($event)" (onDeSelect)="onGroupWorkOrderDeSelect($event)"
-          (onDeSelectAll)="onGroupWorkOrderDeSelectAll($event)"></ng-multiselect-dropdown> -->
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobTypes"
+          optionLabel="jobType"
+          dataKey="jobTypeId" 
+           optionValue="jobTypeId"
+          formControlName="jobTypeId"
+          [filter]="true"
+          filterBy="jobType"
+          [showClear]="true"
+          placeholder="Select Job Type">
+          <ng-template pTemplate="jobTypes" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobType }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobType }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
+        <!-- <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Job Group</option>
           <option *ngFor="let item of jobGroups" value="{{item.jobGroupId}}">
             {{item.jobGroup | titlecase}}
           </option>
-        </select>
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobGroups"
+          optionLabel="jobGroup"
+          dataKey="jobGroupId" 
+           optionValue="jobGroupId"
+          formControlName="jobGroupId"
+          [filter]="true"
+          filterBy="jobGroup"
+          [showClear]="true"
+          placeholder="Select Job Group">
+          <ng-template pTemplate="jobGroups" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobGroup }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobGroup }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -3390,12 +3562,35 @@
       <div class="col">      
         <fieldset class="form-group mb-0">
          
-          <select class="form-control form-small form-select" formControlName="priorityId">
+          <!-- <select class="form-control form-small form-select" formControlName="priorityId">
             <option value="" selected="" disabled>Select Priority</option>
             <option *ngFor="let item of priorities" value="{{item.priorityId}}">
               {{item.priorityName | titlecase}}
             </option>
-          </select>
+          </select> -->
+          <div class="dropdownwithset">
+            <p-dropdown 
+            [options]="priorities"
+            optionLabel="priorityName"
+            dataKey="priorityId" 
+             optionValue="priorityId"
+            formControlName="priorityId"
+            [filter]="true"
+            filterBy="priorityName"
+            [showClear]="true"
+            placeholder="Select Priority">
+            <ng-template pTemplate="priorities" let-selectedOption>
+              <div class="flex align-items-center gap-2">
+                  <div>{{ selectedOption.priorityName }}</div>
+              </div>
+          </ng-template>
+          <ng-template let-country pTemplate="item">
+            <div class="flex align-items-center gap-2">
+                <div>{{ country.priorityName }}</div>
+            </div>
+        </ng-template>        
+          </p-dropdown>
+        </div>
         </fieldset>
       </div>
     </div>
@@ -3522,24 +3717,66 @@
     <div class="row g-3 mb-3">
       
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
+        <!-- <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
           <option selected="" value="" disabled>Select Job Type</option>
           <option *ngFor="let item of jobTypes" value="{{item.jobTypeId}}">
             {{item.jobType | titlecase}}
           </option>
-        </select>
-        <!-- <ng-multiselect-dropdown placeholder="Select Group" [data]="jobGroups" 
-          class="multiselect-dropdown" [settings]="dropdownGroupSetting" (onSelect)="onGroupPostponeSelect($event)"  
-          (onSelectAll)="onGroupPostponeSelectAll($event)" (onDeSelect)="onGroupPostponeDeSelect($event)"
-          (onDeSelectAll)="onGroupPostponeDeSelectAll($event)"></ng-multiselect-dropdown> -->
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobTypes"
+          optionLabel="jobType"
+          dataKey="jobTypeId" 
+           optionValue="jobTypeId"
+          formControlName="jobTypeId"
+          [filter]="true"
+          filterBy="jobType"
+          [showClear]="true"
+          placeholder="Select Job Type">
+          <ng-template pTemplate="jobTypes" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobType }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobType }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
       <div class="col-sm">
-        <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
+        <!-- <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
           <option selected="" value="" disabled>Select Job Group</option>
           <option *ngFor="let item of jobGroups" value="{{item.jobGroupId}}">
             {{item.jobGroup | titlecase}}
           </option>
-        </select>
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="jobGroups"
+          optionLabel="jobGroup"
+          dataKey="jobGroupId" 
+           optionValue="jobGroupId"
+          formControlName="jobGroupId"
+          [filter]="true"
+          filterBy="jobGroup"
+          [showClear]="true"
+          placeholder="Select Job Group">
+          <ng-template pTemplate="jobGroups" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.jobGroup }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.jobGroup }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </div>
     </div>
     <div class="row g-3 mb-3">
@@ -3572,12 +3809,35 @@
     <div class="col">      
       <fieldset class="form-group mb-0">
        
-        <select class="form-control form-small form-select" formControlName="priorityId">
+        <!-- <select class="form-control form-small form-select" formControlName="priorityId">
           <option value="" selected="" disabled>Select Priority</option>
           <option *ngFor="let item of priorities" value="{{item.priorityId}}">
             {{item.priorityName | titlecase}}
           </option>
-        </select>
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="priorities"
+          optionLabel="priorityName"
+          dataKey="priorityId" 
+           optionValue="priorityId"
+          formControlName="priorityId"
+          [filter]="true"
+          filterBy="priorityName"
+          [showClear]="true"
+          placeholder="Select Priority">
+          <ng-template pTemplate="priorities" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.priorityName }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.priorityName }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
       </fieldset>
     </div>
     <div class="col">

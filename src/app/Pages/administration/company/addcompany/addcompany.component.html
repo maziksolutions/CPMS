@@ -46,13 +46,36 @@ id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
                 <div class="col-sm">
                     <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Company Type</label>
-                        <select class="form-control form-small form-select"
+                        <!-- <select class="form-control form-small form-select"
                             formControlName="companyTypeId" required>
                             <option value="" disabled>Select Company Type</option>
                             <option *ngFor="let item of companyType" value="{{item.companyTypeId}}">
                                 {{item.companyTypeName | titlecase}}
                             </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                            <p-dropdown 
+                            [options]="companyType"
+                            optionLabel="companyTypeName"
+                            dataKey="companyTypeId" 
+                             optionValue="companyTypeId"
+                            formControlName="companyTypeId"
+                            [filter]="true"
+                            filterBy="companyTypeName"
+                            [showClear]="true"
+                            placeholder="Select Company Type">
+                            <ng-template pTemplate="companyType" let-selectedOption>
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ selectedOption.companyTypeName }}</div>
+                              </div>
+                          </ng-template>
+                          <ng-template let-country pTemplate="item">
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ country.companyTypeName }}</div>
+                            </div>
+                        </ng-template>        
+                          </p-dropdown>
+                      </div>
                     </fieldset>
                 </div>   
                 <div class="col-sm">
@@ -67,13 +90,36 @@ id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
                 <div class="col-sm">
                     <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Company HOD </label>
-                        <select class="form-control form-small form-select"
+                        <!-- <select class="form-control form-small form-select"
                             formControlName="companyHODID" required>
                             <option value="" disabled>Select Company HOD</option>
                             <option *ngFor="let item of designationRoles" value="{{item.roleId}}">
                                 {{item.roleName | titlecase}}
                             </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                            <p-dropdown 
+                            [options]="designationRoles"
+                            optionLabel="roleName"
+                            dataKey="roleId" 
+                             optionValue="roleId"
+                            formControlName="companyHODID"
+                            [filter]="true"
+                            filterBy="roleName"
+                            [showClear]="true"
+                            placeholder="Select Company HOD">
+                            <ng-template pTemplate="designationRoles" let-selectedOption>
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ selectedOption.roleName }}</div>
+                              </div>
+                          </ng-template>
+                          <ng-template let-country pTemplate="item">
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ country.roleName }}</div>
+                            </div>
+                        </ng-template>        
+                          </p-dropdown>
+                      </div>
                     </fieldset>
                 </div>
                 <div class="col-sm">
@@ -219,25 +265,73 @@ id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
                             <div class="row  mb-3">
                                 <div class="col">
                                     <fieldset class="form-group mb-0">
-                                        <select class="form-control form-small form-select" id="basicSelect"
+                                        <!-- <select class="form-control form-small form-select" id="basicSelect"
                                             formControlName="departmentId">
                                             <option value="0" disabled>Select Department</option>
                                             <option *ngFor="let item of departments"
                                                 value="{{item.departmentId}}">{{item.departmentName |
                                                 titlecase}}</option>
-                                        </select>
+                                        </select> -->
+                                        <div class="dropdownwithset">
+                                            <p-dropdown 
+                                            [options]="departments"
+                                            optionLabel="departmentName"
+                                            dataKey="departmentId" 
+                                             optionValue="departmentId"
+                                             id="basicSelect"
+                                            formControlName="departmentId"
+                                            [filter]="true"
+                                            filterBy="departmentName"
+                                            [showClear]="true"
+                                            placeholder="Select Department">
+                                            <ng-template pTemplate="departments" let-selectedOption>
+                                              <div class="flex align-items-center gap-2">
+                                                  <div>{{ selectedOption.departmentName }}</div>
+                                              </div>
+                                          </ng-template>
+                                          <ng-template let-country pTemplate="item">
+                                            <div class="flex align-items-center gap-2">
+                                                <div>{{ country.departmentName }}</div>
+                                            </div>
+                                        </ng-template>        
+                                          </p-dropdown>
+                                      </div>
                                     </fieldset>
                                 </div>
                 
                                 <div class="col">
                                     <fieldset class="form-group mb-0">
-                                        <select class="form-control form-small form-select" id="basicSelect"
+                                        <!-- <select class="form-control form-small form-select" id="basicSelect"
                                             formControlName="hodRoleId" required>
                                             <option value="" disabled>Select Designation Role</option>
                                             <option *ngFor="let item of designationRoles"
                                                 value="{{item.roleId}}">{{item.roleName | titlecase}}
                                             </option>
-                                        </select>
+                                        </select> -->
+                                        <div class="dropdownwithset">
+                                            <p-dropdown 
+                                            [options]="designationRoles"
+                                            optionLabel="roleName"
+                                            dataKey="roleId" 
+                                             optionValue="roleId"
+                                             id="basicSelect"
+                                            formControlName="hodRoleId"
+                                            [filter]="true"
+                                            filterBy="roleName"
+                                            [showClear]="true"
+                                            placeholder="Select Designation Role">
+                                            <ng-template pTemplate="designationRoles" let-selectedOption>
+                                              <div class="flex align-items-center gap-2">
+                                                  <div>{{ selectedOption.roleName }}</div>
+                                              </div>
+                                          </ng-template>
+                                          <ng-template let-country pTemplate="item">
+                                            <div class="flex align-items-center gap-2">
+                                                <div>{{ country.roleName }}</div>
+                                            </div>
+                                        </ng-template>        
+                                          </p-dropdown>
+                                      </div>
                                     </fieldset>
                                 </div>
                             </div>

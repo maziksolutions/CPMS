@@ -91,12 +91,35 @@
                     </div>
                     <div class="col-4">
                         <fieldset class="form-group mb-0">
-                            <select class="form-control form-small form-select" formControlName="pageCategoryId" required>
+                            <!-- <select class="form-control form-small form-select" formControlName="pageCategoryId" required>
                                 <option value="" disabled>Select page category</option>
                                 <option *ngFor="let item of pageCategory" value="{{item.pageCategoryId}}">
                                     {{item.pageCategory | titlecase}}
                                 </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                                <p-dropdown 
+                                [options]="pageCategory"
+                                optionLabel="pageCategory"
+                                dataKey="pageCategoryId" 
+                                 optionValue="pageCategoryId"
+                                formControlName="pageCategoryId"
+                                [filter]="true"
+                                filterBy="pageCategory"
+                                [showClear]="true"
+                                placeholder="Select page category">
+                                <ng-template pTemplate="pageCategory" let-selectedOption>
+                                  <div class="flex align-items-center gap-2">
+                                      <div>{{ selectedOption.pageCategory }}</div>
+                                  </div>
+                              </ng-template>
+                              <ng-template let-country pTemplate="item">
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ country.pageCategory }}</div>
+                                </div>
+                            </ng-template>        
+                              </p-dropdown>
+                          </div>
                         </fieldset>
                     </div>
                     <div class="row mt-2">

@@ -46,7 +46,7 @@
                             class="fa fa-solid fa-eraser"></i></button>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                    <a class="accordion-btn collapsed px-2 m-r-1"type="button" *ngIf="userName=='superit'"
+                    <a class="accordion-btn collapsed px-2 m-r-1"type="button"
                         data-bs-toggle="collapse" (click)="clear()" data-bs-target="#collapse1" aria-expanded="true"
                         aria-controls="collapse1" pTooltip="Add" tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
 
@@ -92,13 +92,36 @@
                     </div>
                     <div class="col-sm">
                         <fieldset class="form-group mb-0">
-                            <select class="form-control form-small form-select" formControlName="pageCategoryId"
+                            <!-- <select class="form-control form-small form-select" formControlName="pageCategoryId"
                                 required>
                                 <option value="" disabled>Select page category</option>
                                 <option *ngFor="let item of pageCategory" value="{{item.pageCategoryId}}">
                                     {{item.pageCategory | titlecase}}
                                 </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                                <p-dropdown 
+                                [options]="pageCategory"
+                                optionLabel="pageCategory"
+                                dataKey="pageCategoryId" 
+                                 optionValue="pageCategoryId"
+                                formControlName="pageCategoryId"
+                                [filter]="true"
+                                filterBy="pageCategory"
+                                [showClear]="true"
+                                placeholder="Select page category">
+                                <ng-template pTemplate="pageCategory" let-selectedOption>
+                                  <div class="flex align-items-center gap-2">
+                                      <div>{{ selectedOption.pageCategory }}</div>
+                                  </div>
+                              </ng-template>
+                              <ng-template let-country pTemplate="item">
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ country.pageCategory }}</div>
+                                </div>
+                            </ng-template>        
+                              </p-dropdown>
+                          </div>
                         </fieldset>
                     </div>
                     <div class="col-3">

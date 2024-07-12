@@ -123,23 +123,71 @@
 
  <div class="col-4">
                         <fieldset class="form-group mb-0">
-                            <select class="form-control form-small form-select" id="basicSelect" formControlName="engineTypeId" required>
+                            <!-- <select class="form-control form-small form-select" id="basicSelect" formControlName="engineTypeId" required>
                               <option value="" disabled>Engine Types</option>
                               <option *ngFor="let item of engineTypes"value="{{item.engineTypeId}}">
                                 {{item.engineTypeName | titlecase}}
                               </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                              <p-dropdown 
+                              [options]="engineTypes"
+                              optionLabel="engineTypeName"
+                              dataKey="engineTypeId" 
+                              id="basicSelect"
+                               optionValue="engineTypeId"
+                              formControlName="engineTypeId"
+                              [filter]="true"
+                              filterBy="engineTypeName"
+                              [showClear]="true"
+                              placeholder="Engine Types">
+                              <ng-template pTemplate="engineTypes" let-selectedOption>
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ selectedOption.engineTypeName }}</div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-country pTemplate="item">
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ country.engineTypeName }}</div>
+                              </div>
+                          </ng-template>        
+                            </p-dropdown>
+                        </div>
                           </fieldset>
                     </div>
 
                     <div class="col-4">
                         <fieldset class="form-group mb-0">
-                            <select class="form-control form-small form-select" id="basicSelect" formControlName="engineSubTypeId" required>
+                            <!-- <select class="form-control form-small form-select" id="basicSelect" formControlName="engineSubTypeId" required>
                               <option value="" disabled>Engine Sub Types</option>
                               <option *ngFor="let item of engineSubTypes"value="{{item.engineSubTypeId}}">
                                 {{item.subType | titlecase}}
                               </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                              <p-dropdown 
+                              [options]="engineSubTypes"
+                              optionLabel="subType"
+                              dataKey="engineSubTypeId" 
+                               optionValue="engineSubTypeId"
+                               id="basicSelect"
+                              formControlName="engineSubTypeId"
+                              [filter]="true"
+                              filterBy="subType"
+                              [showClear]="true"
+                              placeholder="Engine Sub Types">
+                              <ng-template pTemplate="engineSubTypes" let-selectedOption>
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ selectedOption.subType }}</div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-country pTemplate="item">
+                              <div class="flex align-items-center gap-2">
+                                  <div>{{ country.subType }}</div>
+                              </div>
+                          </ng-template>        
+                            </p-dropdown>
+                        </div>
                           </fieldset>
                     </div>
                 </div>

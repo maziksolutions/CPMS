@@ -62,6 +62,29 @@
                                             {{country.countryName}}</option>
                                             
                                     </select>
+                                    <!-- <div class="dropdownwithset">
+                                        <p-dropdown 
+                                        [options]="countries"
+                                        optionLabel="countryName"
+                                        dataKey="country?.countryId" 
+                                         optionValue="country?.countryId"
+                                        formControlName="flagId"
+                                        [filter]="true"
+                                        filterBy="countryName"
+                                        [showClear]="true"
+                                        placeholder="Select Flag">
+                                        <ng-template pTemplate="countries" let-selectedOption>
+                                          <div class="flex align-items-center gap-2">
+                                              <div>{{ selectedOption.countryName }}</div>
+                                          </div>
+                                      </ng-template>
+                                      <ng-template let-country pTemplate="item">
+                                        <div class="flex align-items-center gap-2">
+                                            <div>{{ country.countryName }}</div>
+                                        </div>
+                                    </ng-template>        
+                                      </p-dropdown>
+                                  </div> -->
                                 </td>
                                 <td>Delivery Date</td>
                                 <td><input class="form-control" formControlName="delivery"

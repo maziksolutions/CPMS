@@ -1669,7 +1669,6 @@ filterSpares(spareAssembly) {
   .subscribe((response) => {
     if (response.status) {
       this.dataSourceAss = response.data;
-      console.log(response.data)
     } else {
       this.dataSourceAss = [];
     }
