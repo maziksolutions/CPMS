@@ -383,7 +383,6 @@ if(this.pkey>0){
     this.pmsgroupService.loadGroupsautodata($event.query).subscribe(
       (response) => {
         this.selectedGroup = response;
-        console.log(response)
       }
     );
    }

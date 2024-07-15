@@ -113,7 +113,6 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
       this.shipmasterService.GetShipMaintenanceProcedure(this.searchForm.getRawValue())
       .subscribe(response => {
         //localStorage.removeItem('searchCompany');
-        console.log(response);
         this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
         // this.CompanyId=0;
         this.flag = status;

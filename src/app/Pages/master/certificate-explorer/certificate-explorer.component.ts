@@ -9,6 +9,7 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import * as moment from 'moment';
+import { environment } from 'src/environments/environment';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-explorer',
@@ -18,13 +19,14 @@ declare let Swal, $: any;
 })
 export class CertificateExplorerComponent implements OnInit{
   @ViewChild('searchInput') searchInput: ElementRef;
-   flag; pkey: number = 0;
-  otherToggle: boolean = false;
+   flag; pkey: number = 0;targetLoc: string;
+  otherToggle: boolean = false;VesselId: any = 0;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   deletetooltip: any; pageNumber: number = 0;
   rows: number = 20; page: number = 1;categories: any[];
   selection: any[]; PageTotal: any;
   selectedIndex: number;
+  FleetId: any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
     ngOnDestroy() {
@@ -43,10 +45,21 @@ export class CertificateExplorerComponent implements OnInit{
         pageSize: [this.rows],
         status: ['0'],
         keyword: [''],
-        excel: ['']
+        excel: [''],
+        fleetId: [''],
+        vesselId: [this.VesselId],
       });
+      if (this.targetLoc == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      }
+     
       this.loadRights();
       this.loadData(0);
+      this.targetLoc = environment.location;
+      if (environment.location == 'Vessel') {
+        this.VesselId = environment.vesselId;
+      }
     }
     get sfm() { return this.searchForm.controls };
 
@@ -72,11 +85,26 @@ export class CertificateExplorerComponent implements OnInit{
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
       this.sfm.excel.setValue('False');
+      if (localStorage.getItem('searchFleet')) {
+        this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      if (this.targetLoc == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.sfm.vesselId.setValue(environment.vesselId);
+      }
+      else {
+        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      }
+      this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      if (localStorage.getItem('searchVessel')) {
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
       this.shipmasterService.getCertificateExplorers(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
-          console.log(response.data)
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
         });
