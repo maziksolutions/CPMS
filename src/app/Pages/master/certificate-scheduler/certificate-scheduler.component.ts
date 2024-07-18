@@ -522,9 +522,10 @@ fillScheduleData(certificateGroupLinkId){
   //this.ResetCertificateScheduleForm();
   this.shipmasterService.getScheduleData(certificateGroupLinkId)
   .subscribe((response) => {
+    console.log(response.data)
     if (response.status) {
       this.csfm.certificateId.setValue(response.data.certificateId);
-      this.csfm.CertificateName.setValue(response.data.certificateName);
+      this.csfm.certificateName.setValue(response.data.certificateName);
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
       this.IsFlagStateSpecific=false;
       this.IsPortSpecific=false;
