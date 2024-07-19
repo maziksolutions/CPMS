@@ -75,7 +75,7 @@ export class AddUserComponent implements OnInit{
       designation: [''],
       accessRights: ['Role Based'],
       token: ['0'],
-      // refreshToken: ['0'],
+      batchName: [''],
       refreshTokenExpiryTime: [''],
     });
 
@@ -134,6 +134,10 @@ console.log(error);
     })
   }  
 
+  generatebatchname()
+  {
+
+  }
 
   loadData(status: number) {
     this.sfm.pageNumber.setValue(this.pageNumber);
