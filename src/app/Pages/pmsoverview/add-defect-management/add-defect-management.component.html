@@ -52,12 +52,37 @@
         <div class="row g-3 mb-3">	
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-2">Vessels</h6>
-            <select class="form-control form-small form-select" id="vesselIdd" formControlName="vesselId" required>
+            <!-- <select class="form-control form-small form-select" id="vesselIdd" formControlName="vesselId" required>
                 <option value="" disabled>Select Vessel</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
-              </select>
+              </select> -->
+              <div class="dropdownwithset">
+                <p-dropdown 
+                [options]="vessels"
+                optionLabel="vesselName"
+                dataKey="vesselId" 
+                id="vesselIdd"
+                 optionValue="vesselId"
+                formControlName="vesselId"
+                [filter]="true"
+                [disabled]="isMultiSelectDisable"
+                filterBy="vesselName"
+                [showClear]="true"
+                placeholder="Select Vessel">
+                <ng-template pTemplate="vessels" let-selectedOption>
+                  <div class="flex align-items-center gap-2">
+                      <div>{{ selectedOption.vesselName }}</div>
+                  </div>
+              </ng-template>
+              <ng-template let-country pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                    <div>{{ country.vesselName }}</div>
+                </div>
+            </ng-template>        
+              </p-dropdown>
+          </div>
             </div>						 
             <div class="col-lg mb-2">
                 <h6 class="text-900 mb-2">Defect Number</h6>
@@ -68,12 +93,37 @@
 
                 <div class="col-lg mb-2">
                   <h6 class="text-900 mb-2">Defect Classfication</h6>
-                  <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectClassificationId" required>
+                  <!-- <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectClassificationId" required>
                       <option value="" disabled>Select defect Classfication</option>
                       <option *ngFor="let item of severities" value="{{item.defectClassificationId}}">
                         {{item.defectClassification | titlecase}}
                       </option>
-                    </select>
+                    </select> -->
+                    <div class="dropdownwithset">
+                      <p-dropdown 
+                      [options]="severities"
+                      optionLabel="defectClassification"
+                      dataKey="defectClassificationId" 
+                      (onChange)="CheckDefectSeverity()"
+                       optionValue="defectClassificationId"
+                       [disabled]="isMultiSelectDisable"
+                      formControlName="defectClassificationId"
+                      [filter]="true"
+                      filterBy="defectClassification"
+                      [showClear]="true"
+                      placeholder="Select defect Classfication">
+                      <ng-template pTemplate="severities" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.defectClassification }}</div>
+                        </div>
+                    </ng-template>
+                    <ng-template let-country pTemplate="item">
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ country.defectClassification }}</div>
+                      </div>
+                  </ng-template>        
+                    </p-dropdown>
+                </div>
                   </div>
                   <div class="col-lg mb-2">
                     <h6 class="text-900 mb-2">If other, please specify</h6>
@@ -87,12 +137,37 @@
 <div class="row g-3 mb-3">
   <div class="col-lg mb-2">
     <h6 class="text-900 mb-2">Defect Category</h6>
-    <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
+    <!-- <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
         <option value="" disabled>Select Category</option>
         <option *ngFor="let item of categories" value="{{item.categoryId}}">
           {{item.categoryName | titlecase}}
         </option>
-      </select>
+      </select> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="categories"
+        optionLabel="categoryName"
+        dataKey="categoryId" 
+        (onChange)="CheckCategory()"
+         optionValue="categoryId"
+        formControlName="defectCategoryId"
+        [disabled]="isMultiSelectDisable"
+        [filter]="true"
+        filterBy="categoryName"
+        [showClear]="true"
+        placeholder="Select Category">
+        <ng-template pTemplate="categories" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.categoryName }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.categoryName }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+  </div>
     </div> 
 <div class="col-lg mb-2">
     <h6 class="text-900 mb-2">If other, please specify</h6>
@@ -102,12 +177,37 @@
     </div>
   <div class="col-lg mb-2">
     <h6 class="text-900 mb-2">Defect Sub Category</h6>
-    <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
+    <!-- <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
         <option value="" disabled>Select defect Sub Category</option>
         <option *ngFor="let item of filterddefects" value="{{item.defectTypeId}}">
           {{item.defectType | titlecase}}
         </option>
-      </select>
+      </select> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="filterddefects"
+        optionLabel="defectType"
+        dataKey="defectTypeId" 
+        (onChange)="CheckDefectType()"
+         optionValue="defectTypeId"
+         [disabled]="isMultiSelectDisable"
+        formControlName="defectTypeId"
+        [filter]="true"
+        filterBy="defectType"
+        [showClear]="true"
+        placeholder="Select defect Sub Category">
+        <ng-template pTemplate="filterddefects" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.defectType }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.defectType }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+  </div>
     </div>
     <div class="col-lg mb-2">
       <h6 class="text-900 mb-2">If other, please specify</h6>
@@ -190,12 +290,36 @@
               <div class="col-lg mb-2">
                 <h6 class="text-900 mb-1">Job Assigned to</h6>    
 
-                <select class="form-control form-small form-select" formControlName="userRoleId" required>
+                <!-- <select class="form-control form-small form-select" formControlName="userRoleId" required>
                   <option value="" disabled>Select</option>
                   <option *ngFor="let item of desiginationRoles" value="{{item.roleId}}">
                     {{item.roleName | titlecase}}
                   </option>
-                </select>
+                </select> -->
+                <div class="dropdownwithset">
+                  <p-dropdown 
+                  [options]="desiginationRoles"
+                  optionLabel="roleName"
+                  dataKey="roleId" 
+                   optionValue="roleId"
+                   [disabled]="isMultiSelectDisable"
+                  formControlName="userRoleId"
+                  [filter]="true"
+                  filterBy="roleName"
+                  [showClear]="true"
+                  placeholder="Select">
+                  <ng-template pTemplate="desiginationRoles" let-selectedOption>
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ selectedOption.roleName }}</div>
+                    </div>
+                </ng-template>
+                <ng-template let-country pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                      <div>{{ country.roleName }}</div>
+                  </div>
+              </ng-template>        
+                </p-dropdown>
+            </div>
               </div>
               <div class="col-lg mb-2">
                 <h6 class="text-900 mb-1">Shore Assistence Required</h6>
@@ -411,12 +535,36 @@
                   <div class="row mb-3">
                     <div class="col-8">
                       <fieldset class="form-group mb-0">
-                        <select class="form-control form-small form-select" id="simpleAttachType" formControlName="attachmentTypeId">
+                        <!-- <select class="form-control form-small form-select" id="simpleAttachType" formControlName="attachmentTypeId">
                           <option value="" disabled>Select Attachment Type</option>
                           <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
                             {{item.attachmentTypeName | titlecase}}
                           </option>
-                        </select>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="attachmenttypelist"
+                          optionLabel="attachmentTypeName"
+                          dataKey="attachmentTypeId" 
+                           optionValue="attachmentTypeId"
+                           [disabled]="isMultiSelectDisable"
+                          formControlName="attachmentTypeId"
+                          [filter]="true"
+                          filterBy="attachmentTypeName"
+                          [showClear]="true"
+                          placeholder="Select Attachment Type">
+                          <ng-template pTemplate="attachmenttypelist" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.attachmentTypeName }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.attachmentTypeName }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                    </div>
                       </fieldset>
                     </div>                    
                     <div class="col-4">

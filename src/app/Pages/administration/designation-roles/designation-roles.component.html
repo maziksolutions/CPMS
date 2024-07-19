@@ -77,12 +77,36 @@
                     </div>   
                     <div class="col-md-3">
                         <fieldset class="form-group mb-0">
-                            <select class="form-control form-small form-select" formControlName="userPositionId" required>
+                            <!-- <select class="form-control form-small form-select" formControlName="userPositionId" required>
                               <option value="" disabled>User Position</option>
                               <option *ngFor="let item of positions"value="{{item.userPositionId}}">
                                 {{item.positionName | titlecase}}
                               </option>
-                            </select>
+                            </select> -->
+                            <div class="dropdownwithset">
+                                <p-dropdown 
+                                [options]="positions"
+                                optionLabel="positionName"
+                                dataKey="userPositionId" 
+                                 optionValue="userPositionId"
+                                 id="basicSelect"
+                                formControlName="userPositionId"
+                                [filter]="true"
+                                filterBy="positionName"
+                                [showClear]="true"
+                                placeholder="User Position">
+                                <ng-template pTemplate="positions" let-selectedOption>
+                                  <div class="flex align-items-center gap-2">
+                                      <div>{{ selectedOption.positionName }}</div>
+                                  </div>
+                              </ng-template>
+                              <ng-template let-country pTemplate="item">
+                                <div class="flex align-items-center gap-2">
+                                    <div>{{ country.positionName }}</div>
+                                </div>
+                            </ng-template>        
+                              </p-dropdown>
+                          </div>
                           </fieldset>
                           </div>   
                         <div class="col-md-3">

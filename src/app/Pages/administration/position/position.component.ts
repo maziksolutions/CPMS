@@ -209,6 +209,7 @@ export class PositionComponent implements OnInit{
     this.positionForm.reset();
     this.positionForm.controls.userPositionId.setValue(0);
     this.positionForm.controls.managementLevel.setValue(0);
+    this.positionForm.controls.siteRole.setValue('');
   }
 
 
@@ -268,6 +269,7 @@ export class PositionComponent implements OnInit{
     this.positionForm.reset();
     this.positionForm.controls.userPositionId.setValue(0);
     this.positionForm.controls.managementLevel.setValue(0);
+    this.positionForm.controls.siteRole.setValue('');
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
   }

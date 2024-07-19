@@ -25,7 +25,7 @@ declare let Swal, $: any;
 export class AddDefectManagementComponent implements OnInit {
   @ViewChild('Commentattachments') fileInputComment: ElementRef;
   @ViewChild('attachments') fileInput: ElementRef;
-  targetDate:any;submitIdentifiedDate:any;
+  targetDate:any;submitIdentifiedDate:any;isMultiSelectDisable: boolean;
   currentDate: any; CommentEditButton :boolean=false; rights: RightsModel;
   listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
@@ -65,7 +65,7 @@ export class AddDefectManagementComponent implements OnInit {
 
     this.defectForm = this.fb.group({
       defectId: [0],
-      vesselId: [''],
+      vesselId: ['', [Validators.required]],
       defectNumber: [''],
       others: ['', [Validators.required]],
       identifiedDate: ['', [Validators.required]],
@@ -75,7 +75,7 @@ export class AddDefectManagementComponent implements OnInit {
       defectCategoryId: ['', [Validators.required]],
       defectTypeId: ['', [Validators.required]],
       otherTypes: ['', [Validators.required]],
-      userRoleId: [''],
+      userRoleId: ['', [Validators.required]],
       shoreAssistenceRequired: [''],
       orderNumber: [''],
       orderCreatedDate: [''],
@@ -160,6 +160,7 @@ if(this.targetLoc=='Vessel'){
 
   cancelEditComponent() {
     this.CommentEditButton=false;
+    this.isMultiSelectDisable = true;
     $("input").attr("disabled", true);
      $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
@@ -194,6 +195,7 @@ if(this.targetLoc=='Vessel'){
 
   editComponent() {
     this.CommentEditButton=true;
+    this.isMultiSelectDisable = false;
     $("input").attr("disabled", false);
     $("select").attr("disabled", false);
     $("textarea").attr("disabled", false);
@@ -347,6 +349,7 @@ if(response.data.shipComponentId!=null){
             console.log(error);
           })
     }
+
     if (this.VesselSelect == true || this.targetLoc == 'Vessel') {
       this.userManagementService.getDesignationRoleBySite(0, type)
         .subscribe((response) => {
@@ -361,6 +364,7 @@ if(response.data.shipComponentId!=null){
           })
     }
   }
+
   getDefectNumber(defectId) {
     this.defectTT = true;
     this.shipmasterService.getDefectNumber(defectId, 0)
@@ -376,9 +380,6 @@ if(response.data.shipComponentId!=null){
         })
   }
 
-
-
-
   onSubmit() {
   if (this.defectForm.invalid) {
     this.swal.error("Please enter all mandatory fields.")
@@ -390,7 +391,8 @@ if(response.data.shipComponentId!=null){
   this.submitIdentifiedDate= moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
 //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-if(this.dfm.targetDate.value>this.submitIdentifiedDate){
+if(this.dfm.targetDate.value>this.submitIdentifiedDate)
+  {
 this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
 return;
 }

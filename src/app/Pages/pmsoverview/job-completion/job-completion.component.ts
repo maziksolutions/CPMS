@@ -1013,7 +1013,6 @@ export class JobCompletionComponent implements OnInit{
       .subscribe(response => {
         this.spareflag = status;
         this.workSparesdataSource = response.data;
-        console.log(response.data)
       })
   }
 

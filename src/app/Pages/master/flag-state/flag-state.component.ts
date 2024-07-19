@@ -55,7 +55,7 @@ export class FlagStateComponent implements OnInit{
     get sfm() { return this.searchForm.controls };
 
     loadRights() {
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.attachmentType).subscribe((response) => {
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.flagState).subscribe((response) => {
         if (response.status) {
           this.rights = response.data;
         } else {

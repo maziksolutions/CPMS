@@ -165,7 +165,6 @@ export class AddpmsTemplateComponent implements OnInit{
     }
     onGroupAdd() {
       const numSelected = this.groups.filter((val) => this.selectionG?.includes(val));
-console.log(numSelected)
       if (numSelected.length <= 0) {
         this.swal.error('There is no group selected');
         return;
@@ -209,7 +208,6 @@ console.log(numSelected)
       this.pmsHierarchyService.getTemplateTree()
         .subscribe((data: TemplateTree[]) => {
           this.dataSourceTree=this.transformData(data);
-          console.log(this.dataSourceTree)
         });
     }
     transformData(data: TemplateTree[]): TreeNode[] {

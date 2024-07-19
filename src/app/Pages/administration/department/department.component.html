@@ -87,12 +87,35 @@
                 
                         <div class="col-4">
                             <fieldset class="form-group mb-0">
-                                <select class="form-control form-small form-select" formControlName="parentDepartmentId">
+                                <!-- <select class="form-control form-small form-select" formControlName="parentDepartmentId">
                                   <option value="" disabled>Select Parent Department</option>
                                   <option *ngFor="let item of departments"value="{{item.departmentId}}">
                                     {{item.departmentName | titlecase}}
                                   </option>
-                                </select>
+                                </select> -->
+                                <div class="dropdownwithset">
+                                    <p-dropdown 
+                                    [options]="departments"
+                                    optionLabel="departmentName"
+                                    dataKey="departmentId" 
+                                     optionValue="departmentId"
+                                    formControlName="parentDepartmentId"
+                                    [filter]="true"
+                                    filterBy="departmentName"
+                                    [showClear]="true"
+                                    placeholder="Select Parent Department">
+                                    <ng-template pTemplate="departments" let-selectedOption>
+                                      <div class="flex align-items-center gap-2">
+                                          <div>{{ selectedOption.departmentName }}</div>
+                                      </div>
+                                  </ng-template>
+                                  <ng-template let-country pTemplate="item">
+                                    <div class="flex align-items-center gap-2">
+                                        <div>{{ country.departmentName }}</div>
+                                    </div>
+                                </ng-template>        
+                                  </p-dropdown>
+                              </div>
                               </fieldset>
                     </div>
                 </div>

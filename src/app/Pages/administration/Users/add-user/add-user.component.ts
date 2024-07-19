@@ -70,8 +70,8 @@ export class AddUserComponent implements OnInit{
       mobileNumber: ['', [Validators.required]],
       photo: [''],
       moduleAccess: [''],    // PMS, Crewlink, Purchase etc. (Comma separate data save)
-      lineManagerId: ['0'],
-      backUpPersonId: ['0'],
+      lineManagerId: [''],
+      backUpPersonId: [''],
       designation: [''],
       accessRights: ['Role Based'],
       token: ['0'],
@@ -441,8 +441,8 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     this.userForm.reset();
     this.userForm.controls.userId.setValue(0);
     this.userForm.controls.companyId.setValue('');
-    this.userForm.controls.lineManagerId.setValue(0);
-    this.userForm.controls.backUpPersonId.setValue(0);
+    this.userForm.controls.lineManagerId.setValue('');
+    this.userForm.controls.backUpPersonId.setValue('');
     this.selectedAccessModules = [];
     this.router.navigateByUrl('/administration/users/'+0);
   }

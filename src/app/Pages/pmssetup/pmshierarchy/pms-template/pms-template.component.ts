@@ -83,7 +83,16 @@ export class PmsTemplateComponent implements OnInit{
           this.PageTotal = response.total;
         });
     }
-
+    onPageChange(event: any) {
+      if (event == undefined) {
+  
+      }
+      else {
+      this.rows =  event.rows;
+      this.pageNumber =  event.page;
+      this.loadData(this.flag);
+      }
+  }
     loadRights(){
       this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsStepEnum.pmsTemplate).subscribe((response)=>{
   if(response.status){

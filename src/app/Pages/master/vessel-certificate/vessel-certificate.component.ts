@@ -54,7 +54,7 @@ export class VesselCertificateComponent implements OnInit {
     get fm() { return this.certificateForm.controls };
     get sfm() { return this.searchForm.controls };
     loadRights() {
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.attachmentType).subscribe((response) => {
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.vesselCertificate).subscribe((response) => {
         if (response.status) {
           this.rights = response.data;
         } else {

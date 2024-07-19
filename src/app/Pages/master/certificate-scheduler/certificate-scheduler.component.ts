@@ -5,7 +5,9 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
-import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { RightsModel } from '../../Models/page-rights';
+import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-scheduler',
@@ -15,8 +17,8 @@ declare let Swal, $: any;
 })
 export class CertificateSchedulerComponent implements OnInit{
   index: any = null;
-  lastIndex = -1;
-
+  lastIndex = -1;positions:any;
+  notificationForm:FormGroup;notifications:any[];notificationRows: number = 20;
   certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];VesselCertificateForm:FormGroup;
   rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
   certificateLinkForm:FormGroup;dataSourceFilterCertificates:any[]; selectionFilterCertificates:any[];
@@ -25,12 +27,14 @@ export class CertificateSchedulerComponent implements OnInit{
   IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;
   GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;
-  CertificateScheduleId: any;LinkedVesselPageTotal: number=0;
-  CertificateGroupLinkId: any;
-  linkedVesselRows: number = 20;linkedVesselFlag;
-  linkedVesselPageNumber: number = 0;
-  filterCertificateTotal:number=0;
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private vesselManagementService: VesselManagementService,) { }
+  CertificateScheduleId: any;LinkedVesselPageTotal: number=0;MonthlyDrop:boolean=false;WeeklyDrop:boolean=false;
+  CertificateGroupLinkId: any;rights: RightsModel;totalVessels: number=0;
+  linkedVesselRows: number = 20;linkedVesselFlag;weeks:any[];ShowDateInput:boolean=false;
+  linkedVesselPageNumber: number = 0;selectApplies: string[] = [];IsAlert:boolean=false;
+  filterCertificateTotal:number=0;selectedApplies: string[] = [];IsEmail:boolean=false;
+  dropdownAppliesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+  CertificateName: any;
+  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
 
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
@@ -39,6 +43,8 @@ export class CertificateSchedulerComponent implements OnInit{
      this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }   
+    this.IsAlert=true;
+    this.IsEmail=true;
     this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
@@ -57,10 +63,29 @@ export class CertificateSchedulerComponent implements OnInit{
       certificateGroupId: ['', [Validators.required]],
       certificateIds:['']
     });
+    this.notificationForm = this.fb.group({
+      certificateAlertId: [0],
+      certificateGroupLinkId: [0],
+      isAlert: [''],
+      isActive:[''],
+      isEmail:[''],
+      site:[''],
+      appliesTo:[''],
+      startBefore:['', [Validators.required]],
+      triggerWhen:[''],
+      emailFrequency:[''],
+      until:['', [Validators.required]],
+      whenDays:[''],
+      untilDays:[''],
+      whenWeek:[''],
+      certificateName:[''],
+    });
+    
+
     this.certificateScheduleForm = this.fb.group({
       certificateScheduleId: [0],
       certificateId: ['', [Validators.required]],
-      CertificateName: ['', [Validators.required]],
+      certificateName: ['', [Validators.required]],
       certificateGroupLinkId:[''],
       flagStateId:[''],
       isPortSpecific:[''],
@@ -102,7 +127,16 @@ export class CertificateSchedulerComponent implements OnInit{
          shipComponentId:[''],
          vesselIds:[''],
     });
-
+    this.dropdownAppliesSetting = {
+      singleSelection: false,
+      idField: 'userPositionId',
+      textField: 'positionName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    this.loadRights();
 this.loadLinkedCertificates(0);
 this.loadFlagData();
 $("#renewalMonth1").attr("disabled", true);
@@ -120,6 +154,23 @@ this.disableInputs();
   get clfm() { return this.certificateLinkForm.controls };
   get csfm() { return this.certificateScheduleForm.controls };
   get vcfm() { return this.VesselCertificateForm.controls };
+  get nfm() { return this.notificationForm.controls };
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS,configurationEnum.certificateScheduler).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
   loadCertificateGroups(status: number){
     if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
     this.selectionCertificateGroup=[];
@@ -129,10 +180,7 @@ this.disableInputs();
     this.shipmasterService.getCertificateGroupsPagination(this.searchForm.value)
       .subscribe(response => {
         this.flagCertificateGroup = status;
-        //this.certificateGroupDataSource = response.data;
         this.certificateGroupDataSource=response.data;
-        
-        // this.dataSource.paginator = this.paginator;
         this.PageTotalCertificateGroup = response.total;
         this.clear();
       });
@@ -205,11 +253,16 @@ clear() {
   this.certificateGroupForm.controls.certificateGroupId.setValue(0);
   (document.getElementById('abc') as HTMLElement).focus();
 }
+closeModalGroup(){
+  $("#addGroupsModal").modal('hide');
+  (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+}
 close() {
   this.certificateGroupForm.reset();
   this.certificateGroupForm.controls.certificateGroupId.setValue(0);
-  (document.getElementById('addGroupsModal') as HTMLElement).classList.add("collapse");
-  (document.getElementById('addGroupsModal') as HTMLElement).classList.remove("show");
+  (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
 }
 Updatedata(id) {
   (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
@@ -469,9 +522,10 @@ fillScheduleData(certificateGroupLinkId){
   //this.ResetCertificateScheduleForm();
   this.shipmasterService.getScheduleData(certificateGroupLinkId)
   .subscribe((response) => {
+    console.log(response.data)
     if (response.status) {
       this.csfm.certificateId.setValue(response.data.certificateId);
-      this.csfm.CertificateName.setValue(response.data.certificateName);
+      this.csfm.certificateName.setValue(response.data.certificateName);
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
       this.IsFlagStateSpecific=false;
       this.IsPortSpecific=false;
@@ -487,6 +541,10 @@ fillScheduleData(certificateGroupLinkId){
 }
 
 onSubmitCertificateSchedule(form: any){
+if(this.csfm.certificateScheduleId.value==null){
+  this.csfm.certificateScheduleId.setValue(0);
+}
+
   if(this.IsFlagStateSpecific==true && (this.csfm.flagStateId.value==null || this.csfm.flagStateId.value==''))
 {
   this.swal.info('Please select the Flag State');
@@ -580,15 +638,17 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.CertificateScheduleData = true;
       this.certificateScheduleForm.patchValue(response.data);
       this.csfm.certificateId.setValue(response.data.certificateId);
-      this.csfm.CertificateName.setValue(response.data.certificateName);
+      this.csfm.certificateName.setValue(response.data.certificateName);
+      this.CertificateName = response.data.certificateName;
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
       this.CertificateScheduleId = response.data.certificateScheduleId;
       this.CertificateGroupLinkId = certificateGroupLinkId;
       if(response.data.portId!=null){
-        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster.countryName
-        );
+        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster?.countryName);
       }
       this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
+      this.loadNotificationData();
+      this.loadUserPositions();
       if(response.data.hasIntermediate==true){
         this.HasIntermediateData = true;       
       }
@@ -628,6 +688,8 @@ loadCertificateSchedule(certificateGroupLinkId){
     $("#hasIntermediateEnd").attr("readOnly", true);
       this.fillScheduleData(this.CertificateGroupLinkId);
       this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
+      this.loadNotificationData();
+      this.loadUserPositions();
     } 
   },
     (error) => {
@@ -767,8 +829,10 @@ loadVessel(){
       .subscribe((response) => {
         if (response.status) {
           this.vessels = response.data;
+          this.totalVessels = response.total;
         } else {
           this.vessels = [];
+          this.totalVessels = 0;
         }
       },
         (error) => {
@@ -881,6 +945,258 @@ UnArchiveLinkedVessels(vesselCertificateId){
 }
 //#endregion
 
+//#region Notification
 
+openNotificationModal(){
+  if(this.CertificateGroupLinkId>0){
+    this.notificationForm.reset();
+    this.selectedApplies=[];
+    this.selectApplies=[];
+    this.nfm.triggerWhen.setValue('');
+    this.nfm.until.setValue('');
+    this.MonthlyDrop = false;
+    this.WeeklyDrop = false;
+    this.ShowDateInput = false;
+  $("#openAddNotificationModal").modal('show');
+}
+else{
+  this.swal.info('Please select Certificate.');
+}
+}
+CloseNotificationModal(){
+  $("#openAddNotificationModal").modal('hide');
+}
+
+loadUserPositions(){
+  this.userManagementService.getUserPostions(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.positions = response.data;
+    } else {
+      this.positions = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+setClass() {
+  if (this.selectedApplies.length > 0) { return 'validField' }
+  else { return 'invalidField' }
+}
+
+
+onAppliesSelect(event: any) {
+  let isSelect = event.userPositionId;
+  if (isSelect) {
+    this.selectedApplies.push(event.userPositionId);
+  }
+}
+onAppliesSelectAll(event: any) {
+  if (event)
+    this.selectedApplies = event.map((x: { userPositionId: any; }) => x.userPositionId);
+}
+onAppliesDeSelect(event: any) {
+  let rindex = this.selectedApplies.findIndex(userPositionId => userPositionId == event.userPositionId);
+  if (rindex != -1) {
+    this.selectedApplies.splice(rindex, 1)
+  }
+}
+onAppliesDeSelectAll(event: any) {
+  this.selectedApplies.length = 0;
+}
+onsubmitNotification(){
+  if(this.nfm.certificateAlertId.value==null){
+    this.nfm.certificateAlertId.setValue(0);
+  }
+  this.nfm.certificateName.setValue(this.CertificateName);
+  
+  this.nfm.certificateGroupLinkId.setValue(this.CertificateGroupLinkId);
+  let formValues = this.notificationForm.value;
+  formValues.appliesTo = this.selectedApplies.join(',');
+  const fmdata = new FormData();
+  fmdata.append('data', JSON.stringify(formValues));  
+   this.shipmasterService.AddCertificateNotification(fmdata,)
+   .subscribe(data => {
+   // this.componentName = this.fm.jobName.value;
+    if (data.message == "data added") {
+      // this.ShipMaintenanceId = data.componentId;
+      this.swal.success('Added successfully.');
+      //  this.ComponentId = data.componentId;
+      this.CloseNotificationModal();
+      this.CloseEditNotificationModal();
+    }  
+    else if (data.message == "updated") {
+      this.swal.success('Data has been updated successfully.');
+      //  this.ComponentId = data.componentId;
+      this.CloseNotificationModal();
+      this.CloseEditNotificationModal();
+    }
+    else if (data.message == "duplicate") {
+      this.swal.info('Data already exist. Please enter new data');
+    }
+    else if (data.message == "not found") {
+      this.swal.info('Data exist not exist');
+    }
+    else {
+    }
+  });
+
+}
+
+changeWhenDropdown(){
+  if(this.nfm.triggerWhen.value=='Weekly'){
+    this.WeeklyDrop = true;
+    this.MonthlyDrop = false;
+    this.nfm.whenWeek.setValue('');
+  }
+  if(this.nfm.triggerWhen.value=='Monthly'){
+      this.MonthlyDrop = true;
+      this.WeeklyDrop = false;
+      this.nfm.whenDays.setValue('');
+  }
+  if(this.nfm.triggerWhen.value=='Daily'){
+    this.MonthlyDrop = false;
+    this.WeeklyDrop = false;
+    this.nfm.whenDays.setValue('');
+}
+}
+
+changeUntilDropdown(){
+  if(this.nfm.until.value=='After Due Date'){
+    this.ShowDateInput = true;
+  }else{
+    this.ShowDateInput = false;
+  }
+  
+}
+
+loadNotificationData(){
+  this.sfm.pageNumber.setValue(this.pageNumber);
+  this.sfm.pageSize.setValue(this.rows);
+  this.sfm.certificateGroupLinkId.setValue(this.CertificateGroupLinkId);
+  this.shipmasterService.loadNotifications(this.searchForm.value)
+  .subscribe((response) => {
+    if (response.status) {
+      this.notifications = response.data;
+    } else {
+      this.notifications = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+
+
+}
+EditNotification(id){
+  var position: any;
+  $("#openEditNotificationModal").modal('show');
+  this.shipmasterService.getNotificationById(id)
+        .subscribe((response) => {
+          if (response.status) {
+
+            if (response.data.appliesTo != '' && response.data.appliesTo != null)
+              position = response.data.appliesTo;
+            else
+            position = null;
+            this.notificationForm.patchValue(response.data);
+            if(response.data.isEmail!= null && response.data.isEmail==true){
+              $('#Alert').attr("readonly", true);
+              this.nfm.isAlert.setValue(false);
+            }
+            if(response.data.isAlert!= null && response.data.isAlert==true)
+            {
+              $('#Email').attr("readonly", true);
+              this.nfm.isEmail.setValue(false);
+            }
+            if(response.data.triggerWhen!= null && response.data.triggerWhen=='Weekly')
+              {
+                this.WeeklyDrop = true;
+              }else{
+                this.WeeklyDrop = false;
+              }
+              if(response.data.triggerWhen!= null && response.data.triggerWhen=='Monthly')
+                {
+                  this.MonthlyDrop  = true;
+                }else{
+                  this.MonthlyDrop = false;
+                }
+                if(response.data.until!= null && response.data.until=='After Due Date')
+                  {
+                    this.ShowDateInput = true;
+                  }else{
+                    this.ShowDateInput = false;
+                  }
+           this.selectApplies = [];
+            var objPosition = [];
+            if (position != '' && position != null) {
+            objPosition = position.split(',')
+            this.selectedApplies = position.split(',');
+            objPosition.forEach((item) => {
+              this.selectApplies.push(this.positions.filter(x => x.userPositionId == item));
+            })
+            const merge1 = this.selectApplies.flat(1);
+            this.selectApplies = merge1;
+          }
+            this.pkey = response.data.certificateAlertId;
+  
+          }
+        },
+          (error) => {
+  
+          });
+}
+CloseEditNotificationModal(){
+  this.loadNotificationData();
+  $("#openEditNotificationModal").modal('hide');
+}
+
+DeleteNotification(id){
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Do you want to remove this notification.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes',
+    cancelButtonText: 'No'
+  }).then((result) => {
+    if (result.value) {
+      this.shipmasterService.RemoveNotification(id)
+        .subscribe((response) => {
+          if (response.status) {
+            this.swal.success('Notification is deleted successfully.');
+            this.loadNotificationData();
+          }
+          else
+            this.swal.error('Error in data.');
+        });
+    }
+  });
+}
+changeCheckbox(value){
+  if(value=='Alert'){
+    this.nfm.isEmail.setValue(false);
+    this.nfm.isAlert.setValue(true);
+    // this.IsAlert =true;
+    // this.IsEmail =false;
+    $('#Email').attr("readonly", true);
+  }
+  else{
+    this.nfm.isAlert.setValue(false);
+  }
+  if(value=='Email'){
+    // this.IsEmail =true;
+    // this.IsAlert =false;
+    this.nfm.isAlert.setValue(false);
+    this.nfm.isEmail.setValue(true);
+    $('#Alert').attr("readonly", true);
+  }
+  else{
+    this.nfm.isEmail.setValue(false);
+  }
+}
+//#endregion
 
 }

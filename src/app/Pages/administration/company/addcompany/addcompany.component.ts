@@ -55,7 +55,7 @@ export class AddcompanyComponent {
       this.companyDepartmentMapForm = this.fb.group({
         companyDepartmentId: [0],
         companyId: ['0'],
-        departmentId: ['0'],
+        departmentId: [''],
         hodRoleId: ['', [Validators.required]]
       });    
       this.searchForm = this.fb.group({
@@ -318,7 +318,7 @@ export class AddcompanyComponent {
     this.companyDepartmentMapForm.reset();
     this.companyDepartmentMapForm.controls.companyDepartmentId.setValue(0);
     this.companyDepartmentMapForm.controls.companyId.setValue(0);
-    this.companyDepartmentMapForm.controls.departmentId.setValue(0);
+    this.companyDepartmentMapForm.controls.departmentId.setValue('');
     this.companyDepartmentMapForm.controls.hodRoleId.setValue('');
     // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     // (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
@@ -328,7 +328,7 @@ export class AddcompanyComponent {
     this.companyDepartmentMapForm.reset();
     this.companyDepartmentMapForm.controls.companyDepartmentId.setValue(0);
     this.companyDepartmentMapForm.controls.companyId.setValue(0);
-    this.companyDepartmentMapForm.controls.departmentId.setValue(0);
+    this.companyDepartmentMapForm.controls.departmentId.setValue('');
     this.companyDepartmentMapForm.controls.hodRoleId.setValue('');
      (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
@@ -338,7 +338,7 @@ export class AddcompanyComponent {
     this.companyDepartmentMapForm.reset();
     this.companyDepartmentMapForm.controls.companyDepartmentId.setValue(0);
     this.companyDepartmentMapForm.controls.companyId.setValue(0);
-    this.companyDepartmentMapForm.controls.departmentId.setValue(0);
+    this.companyDepartmentMapForm.controls.departmentId.setValue('');
     this.companyDepartmentMapForm.controls.hodRoleId.setValue('');
   }
 

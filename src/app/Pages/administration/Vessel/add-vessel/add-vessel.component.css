@@ -38,3 +38,10 @@ visibility: hidden;
 .astrik {
 color: rgb(201, 31, 31) !important;
 }
+::ng-deep .p-icon {
+    width: 0.8rem  !important;
+    height: 0.8rem  !important;
+  }
+  ::ng-deep .p-dropdown-clear-icon {
+  margin-top: -.45rem !important;
+  }

@@ -86,12 +86,36 @@
           <div class="row">
             <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <select class="form-control form-small form-select" id="basicSelect" formControlName="countryId" required>
+                  <!-- <select class="form-control form-small form-select" id="basicSelect" formControlName="countryId" required>
                     <option value="0" disabled>Select Country</option>
                     <option *ngFor="let item of countries" value="{{item.countryId}}">
                       {{item.countryName | titlecase}}
                     </option>
-                  </select>
+                  </select> -->
+                  <div class="dropdownwithset">
+                    <p-dropdown 
+                    [options]="countries"
+                    optionLabel="countryName"
+                    dataKey="countryId" 
+                     optionValue="countryId"
+                     id="basicSelect"
+                    formControlName="countryId"
+                    [filter]="true"
+                    filterBy="countryName"
+                    [showClear]="true"
+                    placeholder="Select Country">
+                    <ng-template pTemplate="countries" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.countryName }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.countryName }}</div>
+                    </div>
+                </ng-template>        
+                  </p-dropdown>
+              </div>
                 </fieldset>
             </div>
             <div class="col-md-2">

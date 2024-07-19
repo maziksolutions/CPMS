@@ -47,7 +47,7 @@ export class CodeListComponent implements OnInit{
       });
       this.codeListfrm = this.fb.group({
         locationId: [0],
-        countryId: ['0', [Validators.required]],
+        countryId: ['', [Validators.required]],
         location: ['', [Validators.required]],
         locationName: ['', [Validators.required]],
         function: [''],
@@ -252,7 +252,7 @@ export class CodeListComponent implements OnInit{
   resetform() {
     this.codeListfrm.reset();
     this.fm.locationId.setValue(0);
-    this.codeListfrm.controls.countryId.setValue(0);
+    this.codeListfrm.controls.countryId.setValue('');
     this.selectedFunctions = [];
   }
 
@@ -294,7 +294,7 @@ export class CodeListComponent implements OnInit{
     this.selectedFunctions = [];
     this.codeListfrm.reset();
     this.codeListfrm.controls.locationId.setValue(0);
-    this.codeListfrm.controls.countryId.setValue(0);
+    this.codeListfrm.controls.countryId.setValue('');
     //this.codeListfrm.controls.function.setValue('');
     (document.getElementById('abc') as HTMLElement).focus();
   }
@@ -303,7 +303,7 @@ export class CodeListComponent implements OnInit{
     this.codeListfrm.reset();
     this.selectedFunctions = [];
     this.codeListfrm.controls.locationId.setValue(0);
-    this.codeListfrm.controls.countryId.setValue(0);
+    this.codeListfrm.controls.countryId.setValue('');
     //this.codeListfrm.controls.function.setValue('');
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");

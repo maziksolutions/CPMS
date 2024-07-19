@@ -11,6 +11,12 @@
         <div class="col-lg-9">
             <form [formGroup]="searchForm" >
               <div class="form-inline float-end mt-2">
+                <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadData($any($event.target).value)">
+                  <option selected="" value="0">Active Data</option>
+                  <option value="1">Archive Data</option>
+                  <option value="2">All Data</option>
+              </select>
+              <span class="p-l-10 p-r-10 mm-t-3">|</span>
                 <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilter()"
                         placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
                         <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
@@ -20,6 +26,16 @@
                         <button class="btn btn-primary form-small m-r-5"
                         type="button" data-bs-toggle="tooltip"
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                        <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                        data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash text-danger"></i></a>
+                            <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                class="fas fa-trash-restore text-primary"></i></a>
+                            <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                class="fas fa-trash-restore text-primary"></i></a>
               </div>
             </form>
         </div>
@@ -31,13 +47,13 @@
     <div class="card-body">
       <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
-            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
              [(selection)]="selection" 
             >
               <ng-template pTemplate="header">
                 <tr >
-                  <th style="width:50px !important;">
-                    <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+                  <th style="width:50px !important;" pResizableColumn>
+                    <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                 </th>
       
                   <th pSortableColumn="vesselName" pResizableColumn >
@@ -70,7 +86,7 @@
                   </th>
                   <th pSortableColumn="issueDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Issue date
+                      Issue Date
                       <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="issueDate"></p-sortIcon>
                     </div>      
@@ -131,60 +147,62 @@
                       <p-sortIcon field="Status"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="Status" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                    </div>      
-                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}">
                   <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>     
+                    &nbsp;
+                    <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
+                    }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span>
+                    <span *ngIf="data.annualStatus!=''"[ngClass]="{'due': data.annualStatus === 'Due Annual', 'overdue': data.annualStatus === 'Overdue Annual'}"  pTooltip="{{data.annualStatus}}" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5"></i> </span>
+                    <span *ngIf="data.intermediateStatus!=''" [ngClass]="{'due': data.intermediateStatus === 'Due Intermediate', 'overdue': data.intermediateStatus === 'Overdue Intermediate'}" pTooltip="{{data.intermediateStatus}}" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5"></i></span>
                 </td>
       
                 <td>
-                    {{data.vesselName}}    
+                  <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>     
                 </td>
                 <td>
-                  {{data.groupName}}    
+                  <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}" tooltipPosition="bottom">{{data.groupName}}</span>
               </td>
-              <td>
-                {{data.certificateName}}    
-            </td>
-            <td>
-              {{data.certificateNumber}}    
-          </td>
-          <td>
-            {{data.issueDate |date:'dd-MMM-yyyy'}}    
-        </td>
-        <td>
-          {{data.lastAnnual |date:'dd-MMM-yyyy'}}    
+              <td><a *ngIf="rights?.ammendRight" routerLink="/master/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom">
+                <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}" tooltipPosition="bottom">{{data.certificateName}}</span>  
+              </a> 
+              </td>
+               <td>
+                <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">{{data.certificateNumber}}</span>
+               </td>
+               <td>
+               <span [ngClass]="{'red':data.isDeleted==true}">{{data.issueDate |date:'dd-MMM-yyyy'}}</span>  
+               </td>
+               <td>
+          <span [ngClass]="{'red':data.isDeleted==true}">{{data.lastAnnual |date:'dd-MMM-yyyy'}}</span>  
       </td>
       <td>
-        {{data.nextAnnual |date:'dd-MMM-yyyy'}}    
+        <span [ngClass]="{'red':data.isDeleted==true}">{{data.nextAnnual |date:'dd-MMM-yyyy'}}</span> 
     </td>
     <td>
-      {{data.lastIntermediate}}    
+      <span [ngClass]="{'red':data.isDeleted==true}">{{data.lastIntermediate |date:'dd-MMM-yyyy'}}</span>
   </td>
   <td>
-    {{data.nextIntermediate}}    
+    <span [ngClass]="{'red':data.isDeleted==true}">{{data.nextIntermediate |date:'dd-MMM-yyyy'}}</span> 
 </td>
 <td>
-  {{data.isOnboard==true?'Yes':'No'}}    
+  <span [ngClass]="{'red':data.isDeleted==true}">{{data.isOnboard==true?'Yes':'No'}}</span>
 </td> 
 <td>
-  {{data.isInOffice==true?'Yes':'No'}}    
+  <span [ngClass]="{'red':data.isDeleted==true}">{{data.isInOffice==true?'Yes':'No'}}</span>  
 </td>
 <td>
-  {{data.expiryDate |date:'dd-MMM-yyyy'}}    
+  <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>
 </td>
 <td>
- -
+ {{data.expiryStatus?data.expiryStatus:''}}
+ {{data.annualStatus?data.annualStatus:''}}
+ {{data.intermediateStatus?data.intermediateStatus:''}}
 </td>
-<td>
-  <a routerLink="/master/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom"><i class="fa fa-eye" aria-hidden="true"></i></a>  
-</td>
+
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">
