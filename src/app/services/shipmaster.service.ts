@@ -1176,6 +1176,7 @@ UnarchiveCertificateExplorer(attachmentType: any[]): Observable < string > {
 GetCertificateId(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'getCertificateId/' + id,httpOptions)
   .pipe(catchError(this.handleError));
+  
 }
 
 AddVesselCertificate(formData): Observable<any> {
@@ -1204,7 +1205,6 @@ AddCertificateNotification(formData): Observable<any> {
   .pipe(catchError(this.handleError));
 }
 loadNotifications(formData): Observable<any> {  
-  
   return this.httpClient.get<any[]>(`${this.linkurl}certificateNotifications?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&CertificateGroupLinkId=${formData.certificateGroupLinkId}`, httpOptions);
 }
 

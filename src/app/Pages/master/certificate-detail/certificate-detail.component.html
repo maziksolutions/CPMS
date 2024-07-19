@@ -51,12 +51,12 @@
     <div class="row">
 						
         <div *ngIf="this.Initial!=true" class="col-md-6 mb-3">
-                 <h6 class="text-900 mb-2">Issue Date</h6>
+                 <h6 class="text-900 mb-2">Definitive Issue Date</h6>
                  <input type="date" class="form-control form-small" formControlName="issueDate" readonly>
                  </div>
         
         <div *ngIf="this.Initial!=true" class="col-md-6 mb-3">
-                 <h6 class="text-900 mb-2">Expiry Date</h6>
+                 <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
                  <input type="date" class="form-control form-small" formControlName="expiryDate" readonly>
                  </div>
                  <div *ngIf="this.Initial==true" class="col-md-6 mb-3">
@@ -103,9 +103,34 @@
       <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice" readonly>
       <label class="form-check-label" for="">Certificate is in the office</label>
     </div>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" id="" type="checkbox" formControlName="interim" readonly>
+      <label class="form-check-label" for="">Interim</label>
+    </div>
               </div>
           </div>
-          
+          <div class="row">
+            <div class="col-md">
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" id="" type="checkbox" formControlName="isFlagStateSpecific" readonly>
+              <label class="form-check-label" for="">Is Flag State Specific</label>
+            <h6 >{{this.flagName}}</h6>
+          </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" id="" type="checkbox" formControlName="isPortSpecific" readonly>
+              <label class="form-check-label" for="">Is Port Specific</label>
+              <h6>{{this.locationName}}</h6>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" id="" type="checkbox" formControlName="isEquipment" readonly>
+              <label class="form-check-label" for="">Is Equipment</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" id="" type="checkbox" formControlName="isCertificate" readonly>
+              <label class="form-check-label" for="">Is Certificate</label>
+            </div>
+          </div>
+          </div>
       
 </div>
 </form>
@@ -246,6 +271,7 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
   <p-table #dt1 [value]="dataSourceIntermediate"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="atachmentURL" [resizableColumns]="true" [rows]="10"
   responsiveLayout="stack" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
   [rowsPerPageOptions]="[10,20,40,60]" [paginator]="true"
+  
   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
   >
   <ng-template pTemplate="header">
@@ -406,17 +432,37 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
                    </div>
                    <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
                     <h6 class="text-900 mb-2">Last Intermediate</h6>
-                    <input type="date" class="form-control form-small" id="lastIntermediate" formControlName="lastIntermediate" readonly>
+                    <input type="date" class="form-control form-small" id="lastIntermediate" formControlName="lastIntermediate">
                     </div>
            
            
            <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
                     <h6 class="text-900 mb-2">Next Intermediate</h6>
-                    <input type="date" class="form-control form-small" id="nextIntermediate" formControlName="nextIntermediate" readonly>
+                    <input type="date" class="form-control form-small" id="nextIntermediate" formControlName="nextIntermediate">
                     </div>
           
           </div>
-         
+         <div class="row">
+          <div *ngIf="this.fm.initial.value!=true" class="col-md-6 mb-3">
+            <h6 class="text-900 mb-2">Renewal Remarks</h6>
+            <textarea class="form-control" style="min-height: 100px;" placeholder="Renewal Remarks" maxlength="5000" formControlName="renewalRemarks"></textarea>
+            <!-- <input type="text"  class="form-control form-small" formControlName="renewalRemarks"> -->
+            </div>
+
+            <div class="col-md-6 mb-3" *ngIf="this.HasAnnual==true">
+              <h6 class="text-900 mb-2">Annual Remarks</h6>
+              <textarea class="form-control" style="min-height: 100px;" placeholder="Annual Remarks" maxlength="5000" formControlName="annualRemarks"></textarea>
+              <!-- <input type="text" class="form-control form-small" formControlName="annualRemarks"> -->
+              </div>
+
+              <div class="col-md-6 mb-3" *ngIf="this.HasIntermediate==true">
+                <h6 class="text-900 mb-2">Intermediate Remarks</h6>
+                <textarea class="form-control" style="min-height: 100px;" placeholder="Intermediate Remarks" maxlength="5000" formControlName="intermediateRemarks"></textarea>
+                <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
+                </div>
+
+
+         </div>
               <div class="row">
                 <div class="col-md">
                   <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
@@ -489,7 +535,15 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
     <input type="date" class="form-control form-small" formControlName="expiryDate">
     </div>
 </div>
-
+<div class="row">
+  <div class="col-md-12 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Renewal Remarks</h6>
+    <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
+    <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
+    <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000" formControlName="remarks"></textarea>
+    <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
+    </div>
+</div>
   <div class="row">
     <div class="col-md">
       <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>

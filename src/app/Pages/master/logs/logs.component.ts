@@ -49,12 +49,10 @@ export class LogsComponent implements OnInit{
       if( this.sfm.fromDate.value!='' &&  this.sfm.toDate.value!=''){
         this.sfm.filterType.setValue('Yes');
       }
-
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
       this.unitmasterService.GetLogs(this.searchForm.value)
         .subscribe(response => {
-          console.log(response.data)
           this.dataSource = response.data;
           this.PageTotal = response.total;
          
@@ -71,7 +69,7 @@ export class LogsComponent implements OnInit{
       this.sfm.fromDate.setValue('');
       this.sfm.toDate.setValue('');
       this.sfm.filterType.setValue('');
-      this.applyFilter()
+      this.applyFilter();
    }
    onPageChange(event: any) {
     if (event == undefined) {

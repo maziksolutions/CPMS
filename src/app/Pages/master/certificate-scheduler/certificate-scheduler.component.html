@@ -45,7 +45,7 @@
                           <h5 [ngClass]="{'highlight': (x.certificateGroupLinkId==selectedIndex)}" class="border-bottom py-2 px-4" style="margin-bottom: 0 !important; font-size: 12px !important; cursor: pointer;color: #2c7be5;">
                             <span  (click)="loadCertificateSchedule(x.certificateGroupLinkId)">                                      
                           {{x.certificateName}}</span>                   
-                          <a *ngIf="rights?.ammendRight" class="float-end text-danger" style="text-align: right; cursor: pointer;" (click)="DelinkGroupCertificate(x.certificateGroupLinkId)"><i class="fas fa-unlink"></i></a>
+                          <a  *ngIf="rights.ammendRight && x.delink!=true" (click)="DelinkGroupCertificate(x.certificateGroupLinkId)" class="float-end text-danger" style="text-align: right; cursor: pointer;"><i class="fas fa-unlink"></i></a>
                             </h5>   
                         </div>
                        </span> 
@@ -138,13 +138,48 @@
 
 
 										<div class="form-check mb-0">
-                    <input class="form-check-input" id="" type="checkbox" formControlName="isEquipment">
+                    <input class="form-check-input" id="" type="checkbox" formControlName="isEquipment" (change)="IsEquipmentDrop()" [(ngModel)]="IsEquipment">
                     <label class="form-check-label mb-0" for="">Is Equipment</label>
                   </div>
                   <div class="form-check mb-3">
-                    <input class="form-check-input" id="" type="checkbox" formControlName="isCertificate">
+                    <input class="form-check-input" id="" type="checkbox" formControlName="isCertificate"
+                    (change)="IsCertificateDrop()" [(ngModel)]="IsCertificate">
                     <label class="form-check-label mb-0" for="">Is Certificate</label>
                   </div>
+                  <div class="border border-400 rounded-2 p-2 position-relative mb-3 bg-200">
+                    <div class="row g-2">
+                      <div class="col-auto">
+                      <div class="form-check mb-2">
+                  <input class="form-check-input" id="" type="checkbox" formControlName="interim" [(ngModel)]="InterimData" (change)="InterimBoxChange()">
+                  <label class="form-check-label mb-0" for="">Interim</label>
+                </div>
+                        </div>
+                      </div>
+                  <div class="row g-2">
+                    <div class="col-md-6">
+                      <h6 class="text-900 fs--2 mb-0">Time Window -/+</h6>
+                      <div class="row g-2">
+                    <div class="col-md-6">
+                    <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="interimStart" id="interimStart" min="0"> 
+                        </div>
+                        <div class="col-md-6">
+                      <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0"
+                      formControlName="interimEnd"  id="interimEnd" min="0">
+                      </div>
+                        </div>
+                      </div>
+                
+                    <div class="col-md-6">
+                      <h6 class="text-900 fs--2 mb-0">Type</h6>
+                    <select class="form-control form-select ps-2 pe-4 mb-2" id="renewalMonth2">
+                                    <option>Month</option> 
+                        </select>
+                      </div>
+                  
+                    
+                </div>
+        
+                  </div>  
           <div class="border border-400 rounded-2 p-2 position-relative mb-3 bg-200">
             <div class="row g-2">
               <div class="col-auto">
@@ -283,7 +318,7 @@
             
         </div>
           </div>
-                            
+                       
                           
         </div>
       </form>
@@ -810,10 +845,19 @@ aria-hidden="true">
       </div>
       <div *ngIf="this.MonthlyDrop==true" class="col mb-3">
         <h6 class="text-900 mb-2">Days</h6>
-      <select class="form-control form-small form-select"  formControlName="whenDays">
+        <fieldset class="form-group mb-0">
+          <!-- <label for="" class="m-b-5">Monthly Days</label> -->
+         <ng-multiselect-dropdown  placeholder="Select Monthly Days" [ngModelOptions]="{standalone: true}" [ngClass]='setClassWhenDays()'
+         [(ngModel)]="selectWhenDays" [data]="days" class="multiselect-dropdown" [settings]="dropdownwhenDaysSetting" (onSelect)="onWhenDaysSelect($event)"
+         (onSelectAll)="onWhenDaysSelectAll($event)" 
+         (onDeSelect)="onWhenDaysDeSelect($event)"
+         (onDeSelectAll)="onWhenDaysDeSelectAll($event)">
+         </ng-multiselect-dropdown>
+       </fieldset>
+      <!-- <select class="form-control form-small form-select"  formControlName="whenDays">
                               <option value="" disabled selected>Days</option>
                               <option value="1">1</option>
-                              <option  value="2">2</option>
+                              <option value="2">2</option>
                               <option value="3">3</option>
                               <option value="4">4</option>
                               <option value="5">5</option>
@@ -842,11 +886,21 @@ aria-hidden="true">
                               <option value="28">28</option>
                               <option value="29">29</option>
                               <option value="30">30</option>
-                            </select>
+                            </select> -->
     </div>
+    
     <div *ngIf="this.WeeklyDrop==true" class="col mb-3">
       <h6 class="text-900 mb-2">Weeks</h6>
-    <select class="form-control form-small form-select"  formControlName="whenWeek">
+      <fieldset class="form-group mb-0">
+        <!-- <label for="" class="m-b-5">Monthly Days</label> -->
+       <ng-multiselect-dropdown  placeholder="Select Week Days" [ngModelOptions]="{standalone: true}" [ngClass]='setClassWhenMonth()'
+       [(ngModel)]="selectWhenWeeks" [data]="weeks" class="multiselect-dropdown" [settings]="dropdownwhenWeeksSetting" (onSelect)="onWhenWeeksSelect($event)"
+       (onSelectAll)="onWhenWeeksSelectAll($event)" 
+       (onDeSelect)="onWhenWeeksDeSelect($event)"
+       (onDeSelectAll)="onWhenWeeksDeSelectAll($event)">
+       </ng-multiselect-dropdown>
+     </fieldset>
+    <!-- <select class="form-control form-small form-select"  formControlName="whenWeek">
                             <option value="" disabled selected>Days</option>
                             <option value="Monday">Monday</option>
                             <option  value="Tuesday">Tuesday</option>
@@ -855,7 +909,7 @@ aria-hidden="true">
                             <option value="Friday">Friday</option>
                             <option value="Saturday">Saturday</option>
                             <option value="Sunday">Sunday</option>
-                          </select>
+                          </select> -->
   </div>
         </div>
         <div class="row">
@@ -955,8 +1009,16 @@ aria-hidden="true">
       </div>
       <div *ngIf="this.MonthlyDrop==true" class="col mb-3">
         <h6 class="text-900 mb-2">Days</h6>
-      <select class="form-control form-small form-select"  formControlName="whenDays">
-                              <!-- <option value="" disabled selected>Days</option> -->
+        <fieldset class="form-group mb-0">
+          <!-- <label for="" class="m-b-5">Monthly Days</label> -->
+         <ng-multiselect-dropdown  placeholder="Select Monthly Days" [ngModelOptions]="{standalone: true}" [ngClass]='setClassWhenDays()'
+         [(ngModel)]="selectWhenDays" [data]="days" class="multiselect-dropdown" [settings]="dropdownwhenDaysSetting" (onSelect)="onWhenDaysSelect($event)"
+         (onSelectAll)="onWhenDaysSelectAll($event)" 
+         (onDeSelect)="onWhenDaysDeSelect($event)"
+         (onDeSelectAll)="onWhenDaysDeSelectAll($event)">
+         </ng-multiselect-dropdown>
+       </fieldset>
+      <!-- <select class="form-control form-small form-select"  formControlName="whenDays">
                               <option value="1">1</option>
                               <option  value="2">2</option>
                               <option value="3">3</option>
@@ -987,12 +1049,11 @@ aria-hidden="true">
                               <option value="28">28</option>
                               <option value="29">29</option>
                               <option value="30">30</option>
-                            </select>
+                            </select> -->
     </div>
     <div *ngIf="this.WeeklyDrop==true" class="col mb-3">
       <h6 class="text-900 mb-2">Weeks</h6>
-    <select class="form-control form-small form-select"  formControlName="whenWeek">
-                            <!-- <option value="" disabled selected>Days</option> -->
+    <!-- <select class="form-control form-small form-select"  formControlName="whenWeek">
                             <option value="Monday">Monday</option>
                             <option  value="Tuesday">Tuesday</option>
                             <option value="Wednesday">Wednesday</option>
@@ -1000,7 +1061,16 @@ aria-hidden="true">
                             <option value="Friday">Friday</option>
                             <option value="Saturday">Saturday</option>
                             <option value="Sunday">Sunday</option>
-                          </select>
+                          </select> -->
+                          <fieldset class="form-group mb-0">
+                            <!-- <label for="" class="m-b-5">Monthly Days</label> -->
+                           <ng-multiselect-dropdown  placeholder="Select Week Days" [ngModelOptions]="{standalone: true}" [ngClass]='setClassWhenMonth()'
+                           [(ngModel)]="selectWhenDays" [data]="weeks" class="multiselect-dropdown" [settings]="dropdownwhenWeeksSetting" (onSelect)="onWhenWeeksSelect($event)"
+                           (onSelectAll)="onWhenWeeksSelectAll($event)" 
+                           (onDeSelect)="onWhenWeeksDeSelect($event)"
+                           (onDeSelectAll)="onWhenWeeksDeSelectAll($event)">
+                           </ng-multiselect-dropdown>
+                         </fieldset>
   </div>
         </div>
         <div class="row">

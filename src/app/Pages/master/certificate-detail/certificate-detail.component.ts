@@ -22,15 +22,19 @@ export class CertificateDetailComponent  implements OnInit{
   CertificateName: any;IsEquipment:boolean=false;selected: any[];@ViewChild('attachments') fileInput: ElementRef;RenewalType:boolean=false; HasIntermediateType:boolean=false; HasAnnualType:boolean=false;
   VesselId: any;myFiles:string [] = []; fileList: File[] = [];attachmentfrm : FormGroup;
   FileName: string = "Choose file";listOfFiles: any[] = [];newExpiryDate:any;
-  splitFileName: string[];Renewal:boolean=false;VesselName:any;
+  splitFileName: string[];Renewal:boolean=false;Interim:boolean=false;VesselName:any;
   CertificateNumber: any;currentDate:any;Initial:boolean=false;
   dataSourceRenewalHistory:any[];dataSourceAnnual:any[];dataSourceIntermediate:any[];
   files: any;
-  
+  FlagStateId: any;flags: any;
   urlSafe: SafeResourceUrl;
-
+  IsFlagStateSpecific:boolean=false;IsPortSpecific:boolean=false;PatchIsEquipment:boolean=false;
+  IsCertificate:boolean=false;
+  flagName: any;
+  codeLists: any;
+  locationName: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
-    , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,) { }
+    , private router: Router, private shipmasterService: ShipmasterService,private route: ActivatedRoute,private unitMaterService: UnitmasterService) { }
     ngOnDestroy() {
       $('#certificateExplorer').removeClass('active');
     }
@@ -72,6 +76,9 @@ export class CertificateDetailComponent  implements OnInit{
         hasIntermediatePeriod:[''],
         initialExpiryDate:[''],
         initialIssueDate:[''],
+        renewalRemarks:[''],
+        annualRemarks:[''],
+        intermediateRemarks:[''],
       });
       this.certificateReadOnlyForm = this.fb.group({
         vesselCertificateId: [''],
@@ -87,6 +94,11 @@ export class CertificateDetailComponent  implements OnInit{
         isInOffice: [''],
         initialExpiryDate:[''],
         initialIssueDate:[''],
+        interim:[''],
+        isFlagStateSpecific:[''],
+        isPortSpecific:[''],
+        isEquipment:[''],
+        isCertificate:[''],
       });
       this.attachmentfrm = this.fb.group({
         shipAttachmentId  : [0],      
@@ -107,9 +119,13 @@ export class CertificateDetailComponent  implements OnInit{
         expiryDate: [''],
         actionType:['', [Validators.required]],
         attachment:[''],
+        remarks:[''],
       });
+      this.loadCodeLists()
+      this.loadFlagData();
       this.UpdateCertificateData(this.VesselCertificateId);
       this.loadRenewalHistory();
+      
     }
     get fm() { return this.certificateForm.controls };
     get afm() { return this.attachmentfrm.controls };
@@ -120,6 +136,7 @@ export class CertificateDetailComponent  implements OnInit{
           if (response.status) {
             this.certificateForm.patchValue(response.data); 
             this.certificateReadOnlyForm.patchValue(response.data);
+            console.log(response.data)
               if(response.data.initial!=null){
               this.Initial = response.data.initial;
             }
@@ -197,6 +214,51 @@ export class CertificateDetailComponent  implements OnInit{
                     else{
                       this.Renewal = false;
                     }
+                    if(response.data.certificateSchedule?.interim==true){
+                      this.Interim = true;
+                      this.certificateReadOnlyForm.controls.interim.setValue(response.data.certificateSchedule?.interim);
+                      }
+                      else{
+                        this.Interim = false;
+                      }
+
+                      if(response.data.certificateSchedule?.isFlagStateSpecific==true){
+                        this.IsFlagStateSpecific = true;
+                       // this.FlagStateId = response.data.certificateSchedule?.flagStateId;
+                        this.getFlagStateName(response.data.certificateSchedule?.flagStateId)
+                        this.certificateReadOnlyForm.controls.isFlagStateSpecific.setValue(response.data.certificateSchedule?.isFlagStateSpecific);
+                        }
+                        else{
+                          this.IsFlagStateSpecific = false;
+                        }
+                        if(response.data.certificateSchedule?.isPortSpecific==true){
+                          this.IsPortSpecific = true;
+                          this.getPortName(response.data.certificateSchedule?.portId
+                          )
+                          this.certificateReadOnlyForm.controls.isPortSpecific.setValue(response.data.certificateSchedule?.isPortSpecific);
+                          }
+                          else{
+                            this.IsPortSpecific = false;
+                          }
+                          if(response.data.certificateSchedule?.isEquipment==true){
+                            this.PatchIsEquipment = true;
+                            this.certificateReadOnlyForm.controls.isEquipment.setValue(response.data.certificateSchedule?.isEquipment);
+                            }
+                            else{
+                              this.PatchIsEquipment = false;
+                            }
+                            if(response.data.certificateSchedule?.isCertificate==true){
+                              this.IsCertificate = true;
+                              this.certificateReadOnlyForm.controls.isCertificate.setValue(response.data.certificateSchedule?.isCertificate);
+                              }
+                              else{
+                                this.IsCertificate = false;
+                              }
+
+
+
+
+
                   this.CertificateName = response.data.certificateSchedule?.certificateName;
           }
         },
@@ -204,7 +266,52 @@ export class CertificateDetailComponent  implements OnInit{
   
           });
     }
-
+    loadFlagData(){
+      this.shipmasterService.getFlagStates(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.flags = response.data;
+        } else {
+          this.flags = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+    }
+    loadCodeLists(){
+      this.unitMaterService.GetCodeLis(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.codeLists = response.data;
+          console.log(response.data)
+        } else {
+          this.codeLists = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+    }
+    
+    getFlagStateName(id){
+      if(id!=null && id!=undefined)
+        {
+      var flagName =  this.flags.filter(x=>x.flagStateId==id);
+      this.flagName =  flagName[0]?.flagStateName;
+        }
+        else
+        return '';
+    }
+    getPortName(id){
+      if(id!=null && id!=undefined)
+        {
+      var locationName =  this.codeLists.filter(x=>x.locationId==id);
+      this.locationName =  locationName[0]?.locationName;
+        }
+        else
+        return '';
+    }
     CalculateDates(){
 if(this.fm.renewalPeriod.value!=null && this.Renewal==true){
   this.rfm.issueDate.setValue(this.rfm.issueDate.value);
@@ -251,8 +358,13 @@ if(this.HasIntermediate==true && (this.fm.nextIntermediate.value=='' || this.fm.
 }
       const formData = new FormData();
 this.fm.vesselId.setValue(this.VesselId);
-      if (this.fileToUpload != null){
+      if (this.fileToUpload != null && this.CertificateNumber==null){
         formData.append('file', this.fileToUpload, this.fileToUpload.name)
+      }
+      else if (this.fileToUpload == null && this.CertificateNumber==null){
+        this.swal.error('Firstly please add attachment ');
+        return;
+      }
       this.certificateForm.controls.vesselCertificateId.setValue(this.VesselCertificateId);
       formData.append('data', JSON.stringify(this.certificateForm.value));
       this.shipmasterService.AddVesselCertificate(formData)
@@ -282,10 +394,6 @@ this.fm.vesselId.setValue(this.VesselId);
         else {
         }
       });
-    }else{
-      this.swal.error('Firstly please add attachment ');
-      return;
-    }
     }
     handleFileInput(file: any) {
       this.files = file.target.files;
@@ -369,7 +477,7 @@ if(drop=='Renewal'){
       this.rfm.vesselId.setValue(this.VesselId);
       this.rfm.vesselCertificateId.setValue(this.VesselCertificateId);
       if (this.fileToUpload != null)
-        fmdata.append('file', this.fileToUpload, this.fileToUpload.name)
+        fmdata.append('file', this.fileToUpload, this.fileToUpload.name);
       fmdata.append('data', JSON.stringify(this.renewCertificateForm.value));
       this.shipmasterService.RenewalCertificate(fmdata)
       .subscribe(data => {
@@ -414,6 +522,7 @@ loadRenewalHistory(){
     if(response.status){
       this.dataSourceRenewalHistory = [];
     this.dataSourceAnnual = [];
+
     this.dataSourceIntermediate = [];
     this.dataSourceRenewalHistory = response.data.filter(x=>x.actionType=='Renewal');
     this.dataSourceAnnual = response.data.filter(x=>x.actionType=='Annual');
