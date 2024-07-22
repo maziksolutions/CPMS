@@ -33,6 +33,7 @@ export class CertificateDetailComponent implements OnInit {
   flagName: any;
   locationName: any;
   shipComponentName: any;
+  VesselCertificateHistoryId: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   ngOnDestroy() {
@@ -491,7 +492,21 @@ export class CertificateDetailComponent implements OnInit {
     }
     //this.CalculateDates();
   }
+  getEditModatData(id){
+    this.VesselCertificateHistoryId = id;
+    this.shipmasterService.getRenewalHistoryById(id)
+    .subscribe((response) => {
+    if (response.status) {
+      console.log(response.data)
+      this.renewCertificateForm.patchValue(response.data);
+      this.rfm.actionType.setValue('');
+      $("#openEditModal").modal('show');
+    }
+  },
+    (error) => {
 
+    });
+  }
 
   onSubmitRenewal() {
     if (this.fm.certificateNumber.value == "") {
@@ -509,7 +524,7 @@ export class CertificateDetailComponent implements OnInit {
       if (this.fileToUpload != null)
         fmdata.append('file', this.fileToUpload, this.fileToUpload.name);
       fmdata.append('data', JSON.stringify(this.renewCertificateForm.value));
-      this.shipmasterService.RenewalCertificate(fmdata)
+      this.shipmasterService.RenewalCertificate(fmdata,this.VesselCertificateHistoryId)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
@@ -517,6 +532,7 @@ export class CertificateDetailComponent implements OnInit {
             this.CloseEditModal();
             this.loadRenewalHistory();
             this.rfm.actionType.setValue('');
+            this.viewPDF(null);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
@@ -524,6 +540,7 @@ export class CertificateDetailComponent implements OnInit {
             this.CloseEditModal();
             this.loadRenewalHistory();
             this.rfm.actionType.setValue('');
+            this.viewPDF(null);
           }
           else if (data.message == "duplicateCode") {
             this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -551,26 +568,32 @@ export class CertificateDetailComponent implements OnInit {
       .subscribe(response => {
         if (response.status) {
           this.dataSourceRenewalHistory = [];
-          this.dataSourceAnnual = [];
 
           this.dataSourceIntermediate = [];
-          this.dataSourceRenewalHistory = response.data.filter(x => x.actionType == 'Renewal');
-          this.dataSourceAnnual = response.data.filter(x => x.actionType == 'Annual');
-          this.dataSourceIntermediate = response.data.filter(x => x.actionType == 'Intermediate');
+          this.dataSourceRenewalHistory = response.data;
+          // this.dataSourceAnnual = response.data.filter(x => x.actionType == 'Annual');
+          // this.dataSourceIntermediate = response.data.filter(x => x.actionType == 'Intermediate');
         }
         else {
           this.dataSourceRenewalHistory = [];
-          this.dataSourceAnnual = [];
-          this.dataSourceIntermediate = [];
         }
       });
   }
-
+  removeRenewalHistory(id){
+    this.shipmasterService.removeRenewalHistory(id)
+    .subscribe(data => {
+      if (data.message == "data added") {
+        this.swal.success('Removed successfully.');
+        this.loadRenewalHistory();
+        this.viewPDF(null);
+      }
+      else {
+    
+      }
+    });
+  }
   viewPDF(url) {
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
-  }
-  tabSelect() {
-    this.viewPDF(null);
   }
   //#endregion
 
