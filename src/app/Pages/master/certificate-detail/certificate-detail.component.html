@@ -41,10 +41,7 @@
     <a type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openModal()" tooltipPosition="bottom"
    
    ><i class="fas fa-plus text-primary"></i></a>
-    <a *ngIf="this.CertificateNumber!=null" type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Edit" (click)="openEditModal()" tooltipPosition="bottom"
-   
-    ><i
-     class="fas fa-edit text-primary"></i></a></span>
+    </span>
 </h4>                            
 </div>
 <div class="card-body border">
@@ -155,19 +152,8 @@
 </div>
 </div>
 <div class="card-body text-center border abc">
-<div class="tab-content">
-<div class="tab-pane preview-tab-pane active" role="tabpanel"
-aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
-<ul class="nav nav-tabs paginate" id="myTab" role="tablist">
-<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" (click)="tabSelect()" href="#tab1" role="tab"
-  aria-selected="true">Renewal</a></li>
-  <li class="nav-item" ><a class="nav-link" data-bs-toggle="tab" (click)="tabSelect()" href="#tab2" role="tab"
-    aria-selected="false">Annual</a></li>
-    <li class="nav-item" ><a class="nav-link" data-bs-toggle="tab" (click)="tabSelect()" href="#tab3" role="tab"
-      aria-selected="false">Intermediate</a></li>
-</ul>
-<div class="tab-content border-top py-2" id="myTabContent">
-<div class="tab-pane fade active show" id="tab1" role="tabpanel">
+
+<div class="card-body">
   <p-table #dt1 [value]="dataSourceRenewalHistory"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true" [rows]="10"
         responsiveLayout="stack" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
         [rowsPerPageOptions]="[10,20,40,60]" responsiveLayout="stack" [paginator]="true"
@@ -183,32 +169,61 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
                 <p-sortIcon field="certificateNumber"></p-sortIcon>
               </div>      
             </th>
+           
+            <th pSortableColumn="issueDate" pResizableColumn >
+              
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Issue Date
+                <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
+                <p-sortIcon field="issueDate"></p-sortIcon>
+              </div>      
+            </th>
             <th pSortableColumn="expiryDate" pResizableColumn >
               
               <div class="p-d-flex p-jc-between p-ai-center">
-                  Date
+                Expiry Date
                 <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
                 <p-sortIcon field="expiryDate"></p-sortIcon>
               </div>      
             </th>
+            <th pSortableColumn="actionType" pResizableColumn >
+              
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Type
+                <p-columnFilter type="text" field="actionType" display="menu"></p-columnFilter>
+                <p-sortIcon field="actionType"></p-sortIcon>
+              </div>      
+            </th>
             <th pSortableColumn="atachmentURL" pResizableColumn >
               <div class="p-d-flex p-jc-between p-ai-center">
-                  &nbsp;
+                  Actions
               </div>      
             </th>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data>
-          <tr (click)="viewPDF(data.atachmentURL)">
+          <tr >
             <td>   
              {{data.certificateNumber}}         
           </td>
-
+          <td>
+            {{data.issueDate | date:'dd-MMM-yyyy'}}   
+          </td>
           <td>
             {{data.expiryDate | date:'dd-MMM-yyyy'}}   
           </td>
           <td>
-            <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
+            {{data.actionType}}   
+          </td>
+          <td>
+            <span class="badge badge-soft-primary rounded-pill" (click)="viewPDF(data.atachmentURL)"><i class="fas fa-paperclip"></i></span>
+            <a *ngIf="this.CertificateNumber!=null" type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Edit" (click)="getEditModatData(data.vesselCertificateHistoryId)" tooltipPosition="bottom"
+   
+    ><i
+     class="fas fa-edit text-primary"></i></a>
+     <a class="accordion-btn px-2 m-r-1" type="button" (click)="removeRenewalHistory(data.vesselCertificateHistoryId)"><i
+      class="fas fa-trash text-danger"></i></a>
+     
           </td>
           </tr>
         </ng-template>
@@ -217,115 +232,7 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
             <td colspan="7" style="text-align: center;">No Data found.</td>
           </tr>
         </ng-template>
-      </p-table>
-</div>
-<div class="tab-pane fade" id="tab2" role="tabpanel">
-  <p-table #dt1 [value]="dataSourceAnnual"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="certificateNumber" [resizableColumns]="true" [rows]="10"
-  responsiveLayout="stack" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-  [rowsPerPageOptions]="[10,20,40,60]" [paginator]="true"
-        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-        >
-        <ng-template pTemplate="header">
-          <tr >
-            <th pSortableColumn="certificateNumber" pResizableColumn >
-              
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Certificate Number
-                <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
-                <p-sortIcon field="certificateNumber"></p-sortIcon>
-              </div>      
-            </th>
-            <th pSortableColumn="expiryDate" pResizableColumn >
-              
-              <div class="p-d-flex p-jc-between p-ai-center">
-                  Date
-                <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-                <p-sortIcon field="expiryDate"></p-sortIcon>
-              </div>      
-            </th>
-            <th pSortableColumn="atachmentURL" pResizableColumn >
-              <div class="p-d-flex p-jc-between p-ai-center">
-                  &nbsp;
-              </div>      
-            </th>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-data>
-          <tr (click)="viewPDF(data.atachmentURL)">
-            <td>   
-              {{data.certificateNumber}}           
-          </td>
-
-          <td>
-            {{data.expiryDate | date:'dd-MMM-yyyy'}}   
-          </td>
-          <td>
-            <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
-          </td>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage">
-          <tr>
-            <td colspan="7" style="text-align: center;">No Data found.</td>
-          </tr>
-        </ng-template>
-  </p-table>
-</div>
-<div class="tab-pane fade" id="tab3" role="tabpanel">
-  <p-table #dt1 [value]="dataSourceIntermediate"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="atachmentURL" [resizableColumns]="true" [rows]="10"
-  responsiveLayout="stack" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-  [rowsPerPageOptions]="[10,20,40,60]" [paginator]="true"
-  
-  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-  >
-  <ng-template pTemplate="header">
-    <tr >
-      <th pSortableColumn="certificateNumber" pResizableColumn >
-        
-        <div class="p-d-flex p-jc-between p-ai-center">
-          Certificate Number
-          <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
-          <p-sortIcon field="certificateNumber"></p-sortIcon>
-        </div>      
-      </th>
-      <th pSortableColumn="expiryDate" pResizableColumn >
-        
-        <div class="p-d-flex p-jc-between p-ai-center">
-            Date
-          <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-          <p-sortIcon field="expiryDate"></p-sortIcon>
-        </div>      
-      </th>
-      <th pSortableColumn="atachmentURL" pResizableColumn >
-        <div class="p-d-flex p-jc-between p-ai-center">
-            &nbsp;
-        </div>      
-      </th>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="body" let-data>
-    <tr (click)="viewPDF(data.atachmentURL)">
-      <td>   
-        {{data.certificateNumber}}            
-    </td>
-
-    <td>
-      {{data.expiryDate | date:'dd-MMM-yyyy'}}    
-    </td>
-    <td>
-      <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
-    </td>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="emptymessage">
-    <tr>
-      <td colspan="7" style="text-align: center;">No Data found.</td>
-    </tr>
-  </ng-template>
-</p-table>
-</div>
-</div>
-</div>
+      </p-table>  
 </div>
 
 

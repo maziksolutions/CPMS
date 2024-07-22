@@ -1183,11 +1183,15 @@ AddVesselCertificate(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addVesselCertificate', formData)
   .pipe(catchError(this.handleError));
 }
-RenewalCertificate(formData): Observable<any> {
-  return this.httpClient.post<any>(this.linkurl + 'renewVesselCertificate', formData)
+RenewalCertificate(formData,vesselCertificateHistoryId): Observable<any> {
+  // return this.httpClient.post<any>(this.linkurl + 'renewVesselCertificate', formData)
+  // .pipe(catchError(this.handleError));
+  return this.httpClient.post<any> (`${this.linkurl}renewVesselCertificate/${vesselCertificateHistoryId}`, formData);
+}
+getRenewalHistoryById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'renewalHistoryById/' + id,httpOptions)
   .pipe(catchError(this.handleError));
 }
-
 getRenewalHistory(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'getCertHistory/' + id,httpOptions)
   .pipe(catchError(this.handleError));
@@ -1215,7 +1219,9 @@ getNotificationById(id):Observable<any>{
 RemoveNotification(certificateAlertId): Observable<any> {  
   return this.httpClient.post<any[]>(`${this.linkurl}removeNotification/${certificateAlertId}`, httpOptions);
 }
-
+removeRenewalHistory(vesselCertificateHistoryId): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}removeRenewalHistory/${vesselCertificateHistoryId}`, httpOptions);  
+}
 //#endregion
 
 //#endregion
