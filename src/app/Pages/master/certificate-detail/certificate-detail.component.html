@@ -190,7 +190,7 @@
                 <p-sortIcon field="actionType"></p-sortIcon>
               </div>      
             </th>
-            <th pSortableColumn="atachmentURL" pResizableColumn >
+            <th pSortableColumn="atachmentURL" pResizableColumn style="min-width: 100px !important;">
               <div class="p-d-flex p-jc-between p-ai-center">
                   Actions
               </div>      
@@ -198,7 +198,7 @@
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data>
-          <tr >
+          <tr (click)="viewPDF(data.atachmentURL)">
             <td>   
              {{data.certificateNumber}}         
           </td>
@@ -212,7 +212,7 @@
             {{data.actionType}}   
           </td>
           <td>
-            <span class="badge badge-soft-primary rounded-pill" (click)="viewPDF(data.atachmentURL)"><i class="fas fa-paperclip"></i></span>
+            <span class="badge badge-soft-primary rounded-pill"><i class="fas fa-paperclip"></i></span>
             <a *ngIf="this.CertificateNumber!=null" type="button" class="accordion-btn collapsed px-2 m-r-1"  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Edit" (click)="getEditModatData(data.vesselCertificateHistoryId)" tooltipPosition="bottom"
    
     ><i
