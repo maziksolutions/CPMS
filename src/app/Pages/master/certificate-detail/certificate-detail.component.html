@@ -10,8 +10,8 @@
         </div>
           <div class="col-auto ms-auto">
           <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" (click)="onSubmit()" aria-label=""><i class="fas fa-save text-primary"></i></a> -->
-            <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a> 
-             <a class="px-1 m-r-5" pTooltip="Refresh Page" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" data-bs-placement="top" (click)="UpdateCertificateData(this.VesselCertificateId)" aria-label=""><i class="fas fa-sync-alt text-primary"></i></a>
+            <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a> 
+             <a class="px-1 m-r-5" pTooltip="Refresh Page" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" data-bs-placement="top" (click)="UpdateCertificateData(this.VesselCertificateId)" aria-label=""><i class="fas fa-sync-alt text-primary"></i></a> -->
                        <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
                 [routerLink]="['/master/certificateExplorer']" data-bs-placement="top"
                pTooltip="Go to Certificate Explorer page" tooltipPosition="bottom" aria-label=""
@@ -23,10 +23,8 @@
         
   </div>
   <div class="card mb-3">
-    <div class="card-body">
-      <div class="row">
-        <div class="col-md-7">
-        <div class="row g-3" style="max-height: 40vh !important; overflow-y: scroll;">
+    <div class="card-body">      
+        <div class="row g-3">
             <div class="col-md-12">
 <form [formGroup]="certificateReadOnlyForm">
  <div class="card-header bg-light border">                            
@@ -42,89 +40,87 @@
     </span>
 </h4>                            
 </div>
-<div class="card-body border">
+<div class="card-body border" style="padding-bottom: 0 !important;">
     <div class="row">
-
-      <div class="col-md-6 mb-3" *ngIf="Initial==true">
+      <div class="col-md-3 mb-1" *ngIf="Initial==true">
         <h6 class="text-900 mb-2">Interim Issue Date</h6>
         <input type="date" class="form-control form-small" formControlName="initialIssueDate" readonly>
         </div>
-        <div class="col-md-6 mb-3" *ngIf="Initial==true">
+        <div class="col-md-3 mb-1" *ngIf="Initial==true">
           <h6 class="text-900 mb-2">Interim Expiry Date</h6>
           <input type="date" class="form-control form-small" formControlName="initialExpiryDate" readonly>
           </div>
 
-        <div class="col-md-6 mb-3" *ngIf="Initial!=true">
+        <div class="col-md-3 mb-1" *ngIf="Initial!=true">
                  <h6 class="text-900 mb-2">Definitive Issue Date</h6>
                  <input type="date" class="form-control form-small" formControlName="issueDate" readonly>
                  </div>        
                 
 
-        <div class="col-md-6 mb-3"  *ngIf="Initial!=true">
+        <div class="col-md-3 mb-1"  *ngIf="Initial!=true">
                  <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
                  <input type="date" class="form-control form-small" formControlName="expiryDate" readonly>
                  </div>
                  
-        <div class="col-md-6 mb-3" *ngIf="HasAnnual==true">
+        <div class="col-md-3 mb-1" *ngIf="HasAnnual==true">
                  <h6 class="text-900 mb-2">Last Annual</h6>
                  <input type="date" class="form-control form-small" formControlName="lastAnnual" readonly>
                  </div>
         
         
-        <div class="col-md-6 mb-3" *ngIf="HasAnnual==true">
+        <div class="col-md-3 mb-1" *ngIf="HasAnnual==true">
                  <h6 class="text-900 mb-2">Next Annual</h6>
                  <input type="date" class="form-control form-small" formControlName="nextAnnual" readonly>
                  </div>
-                 <div class="col-md-6 mb-3" *ngIf="HasIntermediate==true">
+                 <div class="col-md-3 mb-1" *ngIf="HasIntermediate==true">
                   <h6 class="text-900 mb-2">Last Intermediate</h6>
                   <input type="date" class="form-control form-small" formControlName="lastIntermediate" readonly>
                   </div>
          
          
-         <div class="col-md-6 mb-3" *ngIf="HasIntermediate==true">
+         <div class="col-md-3 mb-1" *ngIf="HasIntermediate==true">
                   <h6 class="text-900 mb-2">Next Intermediate</h6>
                   <input type="date" class="form-control form-small" formControlName="nextIntermediate" readonly>
-                  </div>
-        
-        </div>
-        <div class="row">
-          <div class="col-md">              
+                  </div>     
+       
+       
+          <div class="col-md-3 mb-1">  
+            <h6 class="text-900 mb-2">&nbsp;</h6>            
       <div class="form-check form-check-inline">
       <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard" readonly>
       <label class="form-check-label" for="">Certificate is on board</label>
     </div>
   </div>
-    <div class="col-md">       
+    <div class="col-md-3 mb-1">  
+      <h6 class="text-900">&nbsp;</h6>       
               <div class="form-check form-check-inline">
       <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice" readonly>
       <label class="form-check-label" for="">Certificate is in the office</label>
     </div>
      </div>  
-
-          </div>
-          <div class="row">
-            <div class="col-md">
+</div>
+     <div class="row">
+            <div class="col-md-3 mb-1">           
             <div class="form-check form-check-inline">
               <input class="form-check-input" id="" type="checkbox" formControlName="isFlagStateSpecific" readonly>
-              <label class="form-check-label" for="">Is Flag State Specific    {{this.flagName?'('+this.flagName+')':''}}</label>
+              <label class="form-check-label" for="">Is Flag State Specific   <b> {{this.flagName?'('+this.flagName+')':''}}</b></label>
          
           </div></div>
-          <div class="col-md">
+          <div class="col-md-3 mb-1">           
             <div class="form-check form-check-inline">
               <input class="form-check-input" id="" type="checkbox" formControlName="isPortSpecific" readonly>
-              <label class="form-check-label" for="">Is Port Specific {{this.locationName?'('+this.locationName+')':''}}</label>
+              <label class="form-check-label" for="">Is Port Specific <b>{{this.locationName?'('+this.locationName+')':''}}</b></label>
               
             </div>
             </div>
-            </div>
-            <div class="row">
-              <div class="col-md">
+           
+              <div class="col-md-3 mb-1">              
             <div class="form-check form-check-inline">
               <input class="form-check-input" id="" type="checkbox" formControlName="isEquipment" readonly>
-              <label class="form-check-label" for="">Is Equipment  {{this.shipComponentName?'('+this.shipComponentName+')':''}}</label>
+              <label class="form-check-label" for="">Is Equipment  <b>{{this.shipComponentName?'('+this.shipComponentName+')':''}}</b></label>
              
             </div></div>
-            <div class="col-md">
+            <div class="col-md-3 mb-1">             
             <div class="form-check form-check-inline">
               <input class="form-check-input" id="" type="checkbox" formControlName="isCertificate" readonly>
               <label class="form-check-label" for="">Is Certificate</label>
@@ -135,6 +131,9 @@
 </form>
             </div>
         </div>
+
+        <div class="row">
+          <div class="col-md-7">
         <div class="row g-3 mt-3">
           <div class="col-md-12">
             <div class="card-header bg-light border">
@@ -151,7 +150,6 @@
 </div>
 <div class="card-body text-center border abc">
 
-<div class="card-body">
   <p-table #dt1 [value]="dataSourceRenewalHistory"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true" [rows]="10"
         responsiveLayout="stack" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
         [rowsPerPageOptions]="[10,20,40,60]" responsiveLayout="stack" [paginator]="true"
@@ -231,7 +229,6 @@
           </tr>
         </ng-template>
       </p-table>  
-</div>
 
 
           </div>
@@ -272,12 +269,12 @@
         <div class="row">
           <div class="col-md-4 mb-3">
             <h6 class="text-900 mb-2">Action Type</h6>
-          <select class="form-control form-small form-select" #drop1 (change)="TypeDropdown(drop1.value)" formControlName="actionType" required>
+          <select class="form-control form-small form-select" #drop1 (change)="TypeDropdown(drop1.value)" formControlName="actionType">
             <option value="" disabled selected>Select Type</option>
-            <option *ngIf="this.Initial==true" value="Interim">Interim</option>
-            <option *ngIf="this.Renewal==true" value="Renewal">Renewal/Definitive</option>
-            <option *ngIf="this.HasAnnual==true" value="Annual">Annual</option>          
-            <option *ngIf="this.HasIntermediate==true" value="Intermediate">Intermediate</option>
+            <option *ngIf="this.Initial==true && this.interimExists==false" value="Interim"> Interim</option>
+            <option *ngIf="this.Renewal==true && this.renewalExists==false" value="Renewal">Definitive</option>
+            <option *ngIf="this.HasAnnual==true && this.annuallExists==false" value="Annual">Annual</option>          
+            <option *ngIf="this.HasIntermediate==true && this.interExists==false" value="Intermediate">Intermediate</option>
           </select>
 </div>
 
@@ -381,7 +378,7 @@
 
 
          </div>
-              <div class="row">
+              <div class="row" *ngIf="this.fm.actionType.value!=''">
                 <div class="col-md">
                   <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
                     Select File</a>

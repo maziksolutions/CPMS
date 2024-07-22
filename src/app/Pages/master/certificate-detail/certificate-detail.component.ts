@@ -34,6 +34,10 @@ export class CertificateDetailComponent implements OnInit {
   locationName: any;
   shipComponentName: any;
   VesselCertificateHistoryId: any;
+  interimExists: boolean;
+  renewalExists: boolean;
+  annuallExists: boolean;
+  interExists: boolean;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   ngOnDestroy() {
@@ -79,7 +83,7 @@ export class CertificateDetailComponent implements OnInit {
       renewalRemarks: [''],
       annualRemarks: [''],
       intermediateRemarks: [''],
-      actionType:['', [Validators.required]]
+      actionType:['']
     });
     this.certificateReadOnlyForm = this.fb.group({
       vesselCertificateId: [''],
@@ -196,6 +200,15 @@ export class CertificateDetailComponent implements OnInit {
 
           this.rfm.certificateNumber.setValue(response.data.certificateNumber);
           this.VesselId = response.data.vesselId;
+          
+
+//Check Already added Issue/Annual/Intermediate
+if(response.data.initialIssueDate==null) this.interimExists=false; else this.interimExists=true;
+if(response.data.issueDate==null) this.renewalExists=false; else this.renewalExists=true;
+if(response.data.lastAnnual==null) this.annuallExists=false; else this.annuallExists=true;
+if(response.data.lastIntermediate==null) this.interExists=false; else this.interExists=true;
+
+          
           if (response.data.certificateSchedule?.interim == true && (response.data.issueDate == null || response.data.issueDate == undefined)) {
             this.Initial = true;
           }
@@ -221,12 +234,14 @@ export class CertificateDetailComponent implements OnInit {
           else {
             this.IsEquipment = false;
           }
-          if (response.data.certificateSchedule?.renewal == true) {
+          if (response.data.certificateSchedule?.renewal == true ) {
             this.Renewal = true;
           }
           else {
             this.Renewal = false;
           }
+
+
           if (response.data.certificateSchedule?.interim == true) {
             this.Interim = true;
             this.certificateReadOnlyForm.controls.interim.setValue(response.data.certificateSchedule?.interim);
@@ -342,11 +357,11 @@ export class CertificateDetailComponent implements OnInit {
   }
 
   onSubmit() {
-    if(this.fm.actionType.value=='' || this.fm.actionType.value==null)
-    {
-      this.swal.info('Please select action type.');
-    }
-    else{
+    // if(this.fm.actionType.value=='' || this.fm.actionType.value==null)
+    // {
+    //   this.swal.info('Please select action type.');
+    // }
+    // else{
       if(this.fm.certificateNumber.value=='' || this.fm.certificateNumber.value==null)
         {
           this.swal.info('Please enter certificate number.');
@@ -388,7 +403,7 @@ export class CertificateDetailComponent implements OnInit {
     }
     const formData = new FormData();
     this.fm.vesselId.setValue(this.VesselId);
-    if (this.fileToUpload != null && this.CertificateNumber == null) {
+    if (this.fileToUpload != null) {
       formData.append('file', this.fileToUpload, this.fileToUpload.name)
     }
     // else if (this.fileToUpload == null && this.CertificateNumber == null) {
@@ -424,7 +439,7 @@ export class CertificateDetailComponent implements OnInit {
         else {
         }
       });
-    }
+    //}
   }
   handleFileInput(file: any) {
     this.files = file.target.files;
@@ -443,6 +458,7 @@ export class CertificateDetailComponent implements OnInit {
     $("#openAddModal").modal('show');
   }
   CloseModal() {
+    this.certificateForm.reset();
     $("#openAddModal").modal('hide');
   }
   searchComponents($event: any) {
