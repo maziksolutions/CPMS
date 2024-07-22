@@ -414,12 +414,12 @@ aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-
             <div class="row">         
 
           <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
-                   <h6 class="text-900 mb-2">Issue Date</h6>
+                   <h6 class="text-900 mb-2">Definitive Issue Date</h6>
                    <input type="date" (change)="CalculateDates()" class="form-control form-small" id="issueDate" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
                    </div>
           
           <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
-                   <h6 class="text-900 mb-2">Expiry Date</h6>
+                   <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
                    <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
                    </div>
 

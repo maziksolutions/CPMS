@@ -55,7 +55,7 @@ export class CertificateDetailComponent implements OnInit {
       certificateGroupLinkId: [''],
       certificateScheduleId: [''],
       certificateNumber: ['', [Validators.required]],
-      issueDate: ['', [Validators.required]],
+      issueDate: [''],
       expiryDate: [''],
       lastAnnual: [''],
       nextAnnual: [''],
@@ -346,6 +346,11 @@ export class CertificateDetailComponent implements OnInit {
       this.swal.info('Please select action type.');
     }
     else{
+      if(this.fm.certificateNumber.value=='' || this.fm.certificateNumber.value==null)
+        {
+          this.swal.info('Please enter certificate number.');
+        }
+
       if (this.fm.actionType.value=='Interim' && (this.fm.initialIssueDate.value == '' || this.fm.initialIssueDate.value == null)) {
         this.swal.info('Please enter interim issue date.');
         return;
@@ -489,10 +494,10 @@ export class CertificateDetailComponent implements OnInit {
 
 
   onSubmitRenewal() {
-    // if (this.fm.certificateNumber.value == this.rfm.certificateNumber.value) {
-    //   this.swal.info('Please enter new Certificate number');
-    //   return;
-    // }
+    if (this.fm.certificateNumber.value == "") {
+      this.swal.info('Please enter certificate number');
+      return;
+    }
     if (this.rfm.issueDate.value > this.rfm.expiryDate.value) {
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
