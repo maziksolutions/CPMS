@@ -29,11 +29,11 @@ export class CertificateExplorerComponent implements OnInit{
   FleetId: any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
-    ngOnDestroy() {
-      $('#certificateExplorer').removeClass('active');
-    }
+    // ngOnDestroy() {
+    //   $('#certificateExplorer').removeClass('active');
+    // }
     ngOnInit(): void {
-      $('#certificateExplorer').addClass('active');
+      // $('#certificateExplorer').addClass('active');
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {

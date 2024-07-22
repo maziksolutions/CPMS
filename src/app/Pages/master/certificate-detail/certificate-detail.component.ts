@@ -36,9 +36,9 @@ export class CertificateDetailComponent implements OnInit {
   VesselCertificateHistoryId: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
-  ngOnDestroy() {
-    $('#certificateExplorer').removeClass('active');
-  }
+  // ngOnDestroy() {
+  //   $('#certificateExplorer').removeClass('active');
+  // }
 
   ngOnInit(): void {
     $('#certificateExplorer').addClass('active');
