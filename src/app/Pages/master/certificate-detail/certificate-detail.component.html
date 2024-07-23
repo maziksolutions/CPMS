@@ -488,7 +488,7 @@
     <div class="modal-content border-0">
       <div class="modal-header">
         <div class="col-xl-6 col-lg-12">
-          <h6 class="modal-title fw-bold">Update Detail ({{this.TypeName}})
+          <h6 class="modal-title fw-bold">Update Detail
           </h6>
           </div>
           <div class="col-xl-6 col-lg-12">
@@ -496,7 +496,7 @@
                       <button type="button"  (click)="CloseHistoryModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                         <i class="fas fa-ban"></i>
                       </button>
-                      <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="renewCertificateForm.invalid || !renewCertificateForm.dirty"
+                      <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid || !CertificateHistory.dirty"
                 id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
               </div>
              
@@ -504,7 +504,7 @@
           </div>
       </div>
       <div class="modal-body" style="font-weight: 400;">
-        <form [formGroup]="renewCertificateForm">
+        <form [formGroup]="CertificateHistory">
 <div class="row">
   <!-- <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)" formControlName="actionType" >
                           <option value="" disabled selected>Select Type</option>
