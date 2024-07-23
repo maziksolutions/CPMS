@@ -234,7 +234,7 @@ export class CertificateDetailComponent implements OnInit {
           if (response.data.lastIntermediate == null) this.interExists = false; else this.interExists = true;
          
           
-          if (response.data.certificateSchedule?.interim == true && ((response.data.certificateSchedule?.interimStart != null || response.data.certificateSchedule?.interimStart != undefined)
+          if (response.data.certificateSchedule?.interim == true && response.data.issueDate==null && ((response.data.certificateSchedule?.interimStart != null || response.data.certificateSchedule?.interimStart != undefined)
           ||(response.data.certificateSchedule?.interimEnd != null || response.data.certificateSchedule?.interimEnd != undefined))) {
             this.Initial = true;
             this.fm.interimStart.setValue(response.data.certificateSchedule?.interimStart);
@@ -316,17 +316,13 @@ export class CertificateDetailComponent implements OnInit {
 
           this.CertificateName = response.data.certificateSchedule?.certificateName;
 
-
+console.log(this.interimExists , this.Initial,this.renewalExists  , this.Renewal,this.annuallExists ,this.HasAnnual,this.interExists , this.HasIntermediate)
           if ((this.interimExists == true  ||  this.Initial==false) && (this.renewalExists == true || this.Renewal==false) && (this.annuallExists == true || this.HasAnnual==false) && (this.interExists == true || this.HasIntermediate==false)) {
             this.ShowAddButton = false;
           }
           else{
             this.ShowAddButton = true;
           }
-
-
-
-
         }
       },
         (error) => {
@@ -762,20 +758,14 @@ else{
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
-          this.dataSourceRenewalHistory = response.data;
-          this.topRow = response.data[0]['vesselCertificateHistoryId'];
-          this.topType = response.data[0]['actionType'];
-          this.checkTopType(this.topRow);
+          this.dataSourceRenewalHistory = response.data;         
         }
         else {
           this.dataSourceRenewalHistory = [];
         }
       });
   }
-  checkTopType(id) {
-    this.topTypes = this.dataSourceRenewalHistory.filter(x => x.vesselCertificateHistoryId != id)[0]['actionType'];
-    this.getlatestActionType = this.dataSourceRenewalHistory.filter(x => x.vesselCertificateHistoryId != id && this.topTypes != this.topType)[0]['vesselCertificateHistoryId'];
-  }
+ 
   removeRenewalHistory(id) {
     this.shipmasterService.removeRenewalHistory(id)
       .subscribe(data => {
