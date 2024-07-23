@@ -17,7 +17,7 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class CertificateDetailComponent implements OnInit {
-  certificateForm: FormGroup; VesselCertificateId: any; certificateReadOnlyForm: FormGroup; renewCertificateForm: FormGroup;
+  certificateForm: FormGroup; VesselCertificateId: any; certificateReadOnlyForm: FormGroup; renewCertificateForm: FormGroup;IsOnboard: boolean = false;isInOffice: boolean = false;
   HasAnnual: boolean = false; HasIntermediate: boolean = false; fileToUpload: File;
   CertificateName: any; IsEquipment: boolean = false; selected: any[]; @ViewChild('attachments') fileInput: ElementRef; RenewalType: boolean = false; HasIntermediateType: boolean = false; HasAnnualType: boolean = false;
   VesselId: any; myFiles: string[] = []; fileList: File[] = []; attachmentfrm: FormGroup;
@@ -34,7 +34,7 @@ export class CertificateDetailComponent implements OnInit {
   locationName: any;
   shipComponentName: any;
   VesselCertificateHistoryId: any;
-  interimExists: boolean;
+  interimExists: boolean;ShowAddButton: boolean=false;
   renewalExists: boolean;
   annuallExists: boolean;
   interExists: boolean;
@@ -157,6 +157,7 @@ export class CertificateDetailComponent implements OnInit {
   get afm() { return this.attachmentfrm.controls };
   get rfm() { return this.renewCertificateForm.controls };
   get chfm() { return this.CertificateHistory.controls };
+  get crfm() { return this.certificateReadOnlyForm.controls };
 
   UpdateCertificateData(id) {
     this.shipmasterService.GetCertificateId(id)
@@ -168,7 +169,6 @@ export class CertificateDetailComponent implements OnInit {
           //   if(response.data.initial!=null){
           //   this.Initial = response.data.initial;
           // }
-          console.log(response.data)
           if (response.data.issueDate != null && response.data.issueDate != undefined)
             this.certificateReadOnlyForm.controls.issueDate.setValue(response.data.issueDate.split("T")[0]);
           if (response.data.expiryDate != null && response.data.expiryDate != undefined)
@@ -232,8 +232,8 @@ export class CertificateDetailComponent implements OnInit {
           if (response.data.issueDate == null) this.renewalExists = false; else this.renewalExists = true;
           if (response.data.lastAnnual == null) this.annuallExists = false; else this.annuallExists = true;
           if (response.data.lastIntermediate == null) this.interExists = false; else this.interExists = true;
-
-
+         
+          
           if (response.data.certificateSchedule?.interim == true && ((response.data.certificateSchedule?.interimStart != null || response.data.certificateSchedule?.interimStart != undefined)
           ||(response.data.certificateSchedule?.interimEnd != null || response.data.certificateSchedule?.interimEnd != undefined))) {
             this.Initial = true;
@@ -315,12 +315,48 @@ export class CertificateDetailComponent implements OnInit {
           }
 
           this.CertificateName = response.data.certificateSchedule?.certificateName;
+
+
+          if ((this.interimExists == true  ||  this.Initial==false) && (this.renewalExists == true || this.Renewal==false) && (this.annuallExists == true || this.HasAnnual==false) && (this.interExists == true || this.HasIntermediate==false)) {
+            this.ShowAddButton = false;
+          }
+          else{
+            this.ShowAddButton = true;
+          }
+
+
+
+
         }
       },
         (error) => {
 
         });
   }
+  CertificateCheckboxChange(value){
+// alert(this.isInOffice)
+// alert(this.IsOnboard)
+if(this.IsOnboard==true && value=='IsOnboard'){
+  this.fm.isOnboard.setValue(true);
+  this.fm.isInOffice.setValue(false);
+  this.isInOffice=false;
+}
+else{
+
+}
+//alert(this.isInOffice)
+if(this.isInOffice==true && value=='isInOffice'){
+  this.fm.isInOffice.setValue(true);
+  this.fm.isOnboard.setValue(false);
+  this.IsOnboard=false;
+}
+else{
+
+}
+  }
+
+
+
   loadFlagData() {
     this.shipmasterService.getFlagStates(0)
       .subscribe((response) => {
