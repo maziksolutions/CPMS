@@ -89,7 +89,10 @@ export class CertificateDetailComponent implements OnInit {
       renewalRemarks: [''],
       annualRemarks: [''],
       intermediateRemarks: [''],
-      actionType: ['']
+      actionType: [''],
+      interim: [''],
+      interimStart: [''],
+      interimEnd: [''],
     });
     this.certificateReadOnlyForm = this.fb.group({
       vesselCertificateId: [''],
@@ -165,6 +168,7 @@ export class CertificateDetailComponent implements OnInit {
           //   if(response.data.initial!=null){
           //   this.Initial = response.data.initial;
           // }
+          console.log(response.data)
           if (response.data.issueDate != null && response.data.issueDate != undefined)
             this.certificateReadOnlyForm.controls.issueDate.setValue(response.data.issueDate.split("T")[0]);
           if (response.data.expiryDate != null && response.data.expiryDate != undefined)
@@ -230,8 +234,11 @@ export class CertificateDetailComponent implements OnInit {
           if (response.data.lastIntermediate == null) this.interExists = false; else this.interExists = true;
 
 
-          if (response.data.certificateSchedule?.interim == true && (response.data.issueDate == null || response.data.issueDate == undefined)) {
+          if (response.data.certificateSchedule?.interim == true && ((response.data.certificateSchedule?.interimStart != null || response.data.certificateSchedule?.interimStart != undefined)
+          ||(response.data.certificateSchedule?.interimEnd != null || response.data.certificateSchedule?.interimEnd != undefined))) {
             this.Initial = true;
+            this.fm.interimStart.setValue(response.data.certificateSchedule?.interimStart);
+            this.fm.interimEnd.setValue(response.data.certificateSchedule?.interimEnd);
           }
           else {
             this.Initial = false;
@@ -376,9 +383,37 @@ export class CertificateDetailComponent implements OnInit {
       this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
       this.rfm.expiryDate.setValue(this.newExpiryDate);
     }
-
   }
-
+  CalculateAddDates(){
+    if (this.fm.renewalPeriod.value != null && this.Renewal == true) {
+      this.fm.issueDate.setValue(this.fm.issueDate.value);
+      this.newExpiryDate = new Date(this.fm.issueDate.value);
+      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.renewalPeriod.value));
+      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+      this.fm.expiryDate.setValue(this.newExpiryDate);
+    }
+    if ((this.fm.interimStart.value != null || this.fm.interimEnd.value != null )&& this.Initial == true) {
+      this.fm.initialIssueDate.setValue(this.fm.initialIssueDate.value);
+      this.newExpiryDate = new Date(this.fm.initialIssueDate.value);
+      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.interimStart.value +this.fm.interimEnd.value));
+      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+      this.fm.initialExpiryDate.setValue(this.newExpiryDate);
+    }
+    if (this.fm.hasAnnualPeriod.value != null && this.HasAnnual == true) {
+      this.fm.lastAnnual.setValue(this.fm.lastAnnual.value);
+      this.newExpiryDate = new Date(this.fm.lastAnnual.value);
+      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.hasAnnualPeriod.value));
+      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+      this.fm.nextAnnual.setValue(this.newExpiryDate);
+    }
+    if (this.fm.hasIntermediatePeriod.value != null && this.HasIntermediate == true) {
+      this.fm.lastIntermediate.setValue(this.fm.lastIntermediate.value);
+      this.newExpiryDate = new Date(this.fm.lastIntermediate.value);
+      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.hasIntermediatePeriod.value));
+      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+      this.fm.nextIntermediate.setValue(this.newExpiryDate);
+    }
+  }
   onSubmit() {
     // if(this.fm.actionType.value=='' || this.fm.actionType.value==null)
     // {
@@ -476,11 +511,12 @@ export class CertificateDetailComponent implements OnInit {
       $('#lastIntermediate').attr("readonly", true);
       $('#nextIntermediate').attr("readonly", true);
     }
+    this.fm.actionType.setValue('');
     this.UpdateCertificateData(this.VesselCertificateId);
     $("#openAddModal").modal('show');
   }
   CloseModal() {
-    this.certificateForm.reset();
+    //this.certificateForm.reset();
     $("#openAddModal").modal('hide');
   }
   searchComponents($event: any) {
@@ -531,6 +567,13 @@ export class CertificateDetailComponent implements OnInit {
     //this.CalculateDates();
   }
   getEditModalData() {
+    this.rfm.actionType.setValue('');
+    this.rfm.issueDate.setValue('');
+    this.rfm.expiryDate.setValue('');
+    this.fileToUpload==null;
+    this.HasAnnualType = false;
+		this.HasIntermediateType = false;
+		this.RenewalType = false;
     $("#openEditModal").modal('show');
   }
   onSubmitHistory() {
@@ -632,7 +675,7 @@ export class CertificateDetailComponent implements OnInit {
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
     }
-    //if (this.fileToUpload != null) {
+    // if (this.fileToUpload != null) {
     const fmdata = new FormData();
     this.rfm.vesselId.setValue(this.VesselId);
     this.rfm.vesselCertificateId.setValue(this.VesselCertificateId);
@@ -669,7 +712,7 @@ export class CertificateDetailComponent implements OnInit {
         else {
         }
       });
-    // //} else {
+    // } else {
     //   this.swal.error('Firstly please add attachment ');
     //   return;
     // }

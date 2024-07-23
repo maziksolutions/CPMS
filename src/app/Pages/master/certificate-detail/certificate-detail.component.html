@@ -324,7 +324,7 @@
 
           <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
                    <h6 class="text-900 mb-2">Definitive Issue Date</h6>
-                   <input type="date" (change)="CalculateDates()" class="form-control form-small" id="issueDate" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                   <input type="date" (change)="CalculateAddDates()" class="form-control form-small" id="issueDate" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
                    </div>
           
           <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
@@ -334,7 +334,7 @@
 
                    <div *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true" class="col-md-6 mb-3">
                     <h6 class="text-900 mb-2">Interim Issue Date</h6>
-                    <input type="date" class="form-control form-small" id="initialIssueDate" formControlName="initialIssueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                    <input type="date" class="form-control form-small" id="initialIssueDate" formControlName="initialIssueDate" (change)="CalculateAddDates()"[max]="currentDate | date:'yyyy-MM-dd'">
                     </div>
            
            <div *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true" class="col-md-6 mb-3">
@@ -344,7 +344,7 @@
           
           <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
                    <h6 class="text-900 mb-2">Last Annual</h6>
-                   <input type="date" class="form-control form-small" id="lastAnnual" formControlName="lastAnnual">
+                   <input type="date" class="form-control form-small" id="lastAnnual" formControlName="lastAnnual"(change)="CalculateAddDates()">
                    </div>
           
           
@@ -354,7 +354,7 @@
                    </div>
                    <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
                     <h6 class="text-900 mb-2">Last Intermediate</h6>
-                    <input type="date" class="form-control form-small" id="lastIntermediate" formControlName="lastIntermediate">
+                    <input type="date" class="form-control form-small" id="lastIntermediate" formControlName="lastIntermediate" (change)="CalculateAddDates()">
                     </div>
            
            
