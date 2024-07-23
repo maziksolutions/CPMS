@@ -392,13 +392,13 @@ export class CertificateDetailComponent implements OnInit {
       this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
       this.fm.expiryDate.setValue(this.newExpiryDate);
     }
-    if ((this.fm.interimStart.value != null || this.fm.interimEnd.value != null )&& this.Initial == true) {
-      this.fm.initialIssueDate.setValue(this.fm.initialIssueDate.value);
-      this.newExpiryDate = new Date(this.fm.initialIssueDate.value);
-      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.interimStart.value +this.fm.interimEnd.value));
-      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
-      this.fm.initialExpiryDate.setValue(this.newExpiryDate);
-    }
+    // if ((this.fm.interimStart.value != null || this.fm.interimEnd.value != null )&& this.Initial == true) {
+    //   this.fm.initialIssueDate.setValue(this.fm.initialIssueDate.value);
+    //   this.newExpiryDate = new Date(this.fm.initialIssueDate.value);
+    //   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.interimStart.value +this.fm.interimEnd.value));
+    //   this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+    //   this.fm.initialExpiryDate.setValue(this.newExpiryDate);
+    // }
     if (this.fm.hasAnnualPeriod.value != null && this.HasAnnual == true) {
       this.fm.lastAnnual.setValue(this.fm.lastAnnual.value);
       this.newExpiryDate = new Date(this.fm.lastAnnual.value);
