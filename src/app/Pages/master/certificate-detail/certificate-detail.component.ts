@@ -627,6 +627,7 @@ export class CertificateDetailComponent implements OnInit {
   }
   getEditModatData(id) {
     this.VesselCertificateHistoryId = id;
+    this.fileToUpload==null;
     this.shipmasterService.getRenewalHistoryById(id)
       .subscribe((response) => {
         if (response.status) {
