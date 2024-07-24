@@ -27,7 +27,7 @@
                                 <td width="25%">Vessel Name</td>
                                 <td width="25%"><input type="text" class="form-control"
                                         formControlName="vesselName" placeholder="" noWhiteSpace required maxlength="100" id="abc" [ngClass]="{ 'is-invalid': submitted && fm.vesselName.errors }"></td>
-                                <td width="25%">Hull No.</td>
+                                <td width="25%">Hull Number</td>
                                 <td width="25%"><input type="text" class="form-control"
                                         formControlName="hullNo" maxlength="10" required noWhiteSpace></td>
                             </tr>
@@ -42,7 +42,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>IMO No.</td>
+                                <td>IMO Number</td>
                                 <td><input class="form-control" type="number"
                                         formControlName="imo" placeholder="" required  maxlength="10" [ngClass]="{ 'is-invalid': submitted && fm.imo.errors }"></td>
                                 <td>Launch Date</td>
@@ -124,7 +124,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>Official No.</td>
+                                <td>Official Number</td>
                                 <td> <input type="text" class="form-control" formControlName="official"
                                         placeholder=""></td>
                                 <!-- <td>Takeover Port </td>
@@ -138,7 +138,7 @@
                             </tr>
                 
                             <tr>
-                                <td>MMSI No.</td>
+                                <td>MMSI Number</td>
                                 <td><input type="text" class="form-control" formControlName="mmsi"
                                         placeholder="" ></td>
                                 <td>Handover Date </td>
@@ -233,21 +233,21 @@
                                             formControlName="email" >
                                 </td>
                            
-                                <td width="25%">Phone No. 1</td>
+                                <td width="25%">Phone Number 1</td>
                                 <td><input type="text" class="form-control" placeholder=" "
                                         type="number"  min="0" formControlName="satBPhone"></td>
                             </tr>
                             <tr>
-                                <td>Phone No. 2</td>
+                                <td>Phone Number 2</td>
                                 <td> <input type="text" class="form-control" placeholder=" "
                                         type="number"  min="0" formControlName="fleet77Phone"></td>
                            
-                                <td>Phone No. 3</td>
+                                <td>Phone Number 3</td>
                                 <td> <input type="text" class="form-control" placeholder=" "
                                         type="number"  min="0" formControlName="vsatPhone"></td>
                             </tr>
                             <tr>
-                                <td>Mobile No.</td>
+                                <td>Mobile Number</td>
                                 <td>
                                     <input type="text" class="form-control" placeholder=" Mobile No 1"
                                         type="number"  min="0" formControlName="mobileNo1">
@@ -346,7 +346,7 @@
                                             {{classficat.classificationName}}</option>
                                     </select></td>
                            
-                                <td width="25%">Class No.</td>
+                                <td width="25%">Class Number</td>
                                 <td width="25%"> <input type="text" class="form-control" formControlName="classNo"
                                         placeholder=""></td>
                             </tr>
@@ -489,7 +489,7 @@
                                 <td width="25%"> <input type="text" class="form-control"
                                         formControlName="kw" placeholder=""></td>
                            
-                                <td width="25%">No. of Main Engines</td>
+                                <td width="25%">Number of Main Engines</td>
                                 <td width="25%"><input type="number"  min="0" class="form-control"
                                         formControlName="mainEngineCount" placeholder=""></td>
                             </tr>
@@ -510,9 +510,9 @@
                             </tr>       
                             <tr>
                                 <th>&nbsp;</th>
-                                <th>No. 1</th>
-                                <th>No. 2</th>
-                                <th>No. 3</th>
+                                <th>Number 1</th>
+                                <th>Number 2</th>
+                                <th>Number 3</th>
                             </tr>
                             <tr>
                                 <td>Make</td>
@@ -576,10 +576,10 @@
                                 <td>&nbsp;</td>
                             </tr>
                             <tr>
-                                <td>No. of Tanks</td>
+                                <td>Number of Tanks</td>
                                 <td><input type="number"  min="0" class="form-control"
                                         formControlName="cargoTanks" placeholder="" ></td>
-                                <td>No. of Holds</td>
+                                <td>Number of Holds</td>
                                 <td><input type="number"  min="0" class="form-control"
                                         formControlName="cargoHolds" placeholder="" ></td>
                             </tr>
@@ -629,7 +629,7 @@
                             <tr>
                                 <td>&nbsp;</td>
                                 <td>&nbsp;</td>
-                                <td>No. of Cranes</td>
+                                <td>Number of Cranes</td>
                                 <td><input type="number"  min="0" class="form-control"
                                         formControlName="cranesNumber" placeholder="" ></td>
                             </tr>
@@ -646,7 +646,7 @@
                                 <td></td>
                             </tr>
                             <tr>
-                                <td>No. of Pumps</td>
+                                <td>Number of Pumps</td>
                                 <td><input type="number"  min="0" class="form-control"
                                         formControlName="ballastPump" placeholder=""></td>
                                 <td>Make</td>
@@ -668,7 +668,7 @@
                                         <option value="No">No</option>
                                         <option value="NA">NA</option>
                                     </select> </td>
-                                <td>No. of Grabs</td>
+                                <td>Number of Grabs</td>
                                 <td><input type="number"  min="0" class="form-control"
                                         formControlName="grabsNumber" placeholder=""></td>
                             </tr>
@@ -757,7 +757,7 @@
                                         formControlName="propulsion" placeholder=""></td>
                             </tr>
                             <tr>
-                                <td>No. of Life Boats</td>
+                                <td>Number of Life Boats</td>
                                 <td>
                                     <input type="number"  min="0" class="form-control" formControlName="lifeBoat"
                                         placeholder="" >
