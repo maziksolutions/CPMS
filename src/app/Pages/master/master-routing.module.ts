@@ -32,8 +32,8 @@ import { DefectSeverityComponent } from './defect-severity/defect-severity.compo
 import { FlagStateComponent } from './flag-state/flag-state.component';
 import { VesselCertificateComponent } from './vessel-certificate/vessel-certificate.component';
 import { CertificateSchedulerComponent } from './certificate-scheduler/certificate-scheduler.component';
-import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
-import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
+import { CertificateExplorerComponent } from '../pmsoverview/certificate-explorer/certificate-explorer.component';
+import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
 
 const routes: Routes = [
   {
@@ -68,8 +68,8 @@ const routes: Routes = [
       {path: 'flagState',component: FlagStateComponent,canActivate:[Guard]}, 
       {path: 'vesselCertificate',component: VesselCertificateComponent,canActivate:[Guard]},  
       { path: 'certificateScheduler', component: CertificateSchedulerComponent,canActivate:[Guard]}, 
-      { path: 'certificateExplorer', component: CertificateExplorerComponent,canActivate:[Guard]}, 
-      { path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
+      //{ path: 'certificateExplorer', component: CertificateExplorerComponent,canActivate:[Guard]}, 
+      //{ path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
       
       
 ]}

@@ -166,7 +166,7 @@
                 <td>
                   <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}" tooltipPosition="bottom">{{data.groupName}}</span>
               </td>
-              <td><a *ngIf="rights?.ammendRight" routerLink="/master/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom">
+              <td><a *ngIf="rights?.ammendRight" routerLink="/pmsOverview/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}" tooltipPosition="bottom">{{data.certificateName}}</span>  
               </a> 
               </td>

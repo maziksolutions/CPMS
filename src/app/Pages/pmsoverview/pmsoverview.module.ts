@@ -33,6 +33,8 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
 import { AddDefectManagementComponent } from './add-defect-management/add-defect-management.component';
+import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
+import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -43,7 +45,9 @@ import { AddDefectManagementComponent } from './add-defect-management/add-defect
     InventoryExplorerComponent,
     JobCompletionComponent,
     PmsOverviewComponent,
-    AddDefectManagementComponent
+    AddDefectManagementComponent,
+    CertificateExplorerComponent,
+    CertificateDetailComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
