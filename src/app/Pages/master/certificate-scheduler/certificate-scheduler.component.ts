@@ -36,11 +36,52 @@ export class CertificateSchedulerComponent implements OnInit{
   dropdownwhenDaysSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectWhenWeeks: string[] = [];
   dropdownwhenWeeksSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   CertificateName: any;
-  days: any = [1, 2, 3, 4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30];
-  weeks:any;
+  days: any = [
+    { dayId: 1, day: '1'},
+    { dayId: 2, day: '2'},
+    { dayId: 3, day: '3'},
+    { dayId: 4, day: '4'},
+    { dayId: 5, day: '5'},
+    { dayId: 6, day: '6'},
+    { dayId: 7, day: '7'},
+    { dayId: 8, day: '8'},
+    { dayId: 9, day: '9'},
+    { dayId: 10, day: '10'},
+    { dayId: 11, day: '11'},
+    { dayId: 12, day: '12'},
+    { dayId: 13, day: '13'},
+    { dayId: 14, day: '14'},
+    { dayId: 15, day: '15'},
+    { dayId: 16, day: '16'},
+    { dayId: 17, day: '17'},
+    { dayId: 18, day: '18'},
+    { dayId: 19, day: '19'},
+    { dayId: 20, day: '20'},
+    { dayId: 21, day: '21'},
+    { dayId: 22, day: '22'},
+    { dayId: 23, day: '23'},
+    { dayId: 24, day: '24'},
+    { dayId: 25, day: '25'},
+    { dayId: 26, day: '26'},
+    { dayId: 27, day: '27'},
+    { dayId: 28, day: '28'},
+    { dayId: 29, day: '29'},
+    { dayId: 30, day: '30'},
+
+  ];
+  weeks:any = [
+    { dayId: 1, day: 'Monday'},
+    { dayId: 2, day: 'Tuesday' },
+    { dayId: 3, day: 'Wednesday' },
+    { dayId: 4, day: 'Thursday' },
+    { dayId: 5, day: 'Friday' },
+    { dayId: 6, day: 'Saturday' },
+    { dayId: 7, day: 'Sunday' },
+  ];
   constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
 
   ngOnInit(): void {
+  
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined)
     {
@@ -85,7 +126,6 @@ export class CertificateSchedulerComponent implements OnInit{
       certificateName:[''],
     });
     
-
     this.certificateScheduleForm = this.fb.group({
       certificateScheduleId: [0],
       certificateId: ['', [Validators.required]],
@@ -145,13 +185,13 @@ export class CertificateSchedulerComponent implements OnInit{
     };
     this.dropdownwhenDaysSetting = {
       singleSelection: false,
-      idField: '',
-      textField: '',
+      idField: 'dayId',
+      textField: 'day',
       selectAllText: 'Select All',
       unSelectAllText: 'UnSelect All',
       itemsShowLimit: 1,
       allowSearchFilter: true
-    };
+    };    
     this.dropdownwhenWeeksSetting = {
       singleSelection: false,
       idField: 'dayId',
@@ -162,7 +202,7 @@ export class CertificateSchedulerComponent implements OnInit{
       allowSearchFilter: true
     };
     
-    this.loadRights();
+this.loadRights();
 this.loadLinkedCertificates(0);
 this.loadFlagData();
 $("#renewalMonth1").attr("disabled", true);
@@ -173,7 +213,7 @@ $("#renewalMonth5").attr("disabled", true);
 $("#renewalMonth6").attr("disabled", true);
 this.ResetCertificateScheduleForm();
 this.disableInputs();
-this.getYears();
+
   }
 
   get cgfm() { return this.certificateGroupForm.controls };
@@ -183,18 +223,18 @@ this.getYears();
   get vcfm() { return this.VesselCertificateForm.controls };
   get nfm() { return this.notificationForm.controls };
 
-  getYears() {
-    this.weeks = [
-      { dayId: 1, day: 'Monday'},
-      { dayId: 2, day: 'Tuesday' },
-      { dayId: 3, day: 'Wednesday' },
-      { dayId: 4, day: 'Thursday' },
-      { dayId: 5, day: 'Friday' },
-      { dayId: 6, day: 'Saturday' },
-      { dayId: 7, day: 'Sunday' },
-    ];
-    return this.weeks;
-  }
+  // getYears() {
+  //   this.weeks = [
+  //     { dayId: 1, day: 'Monday'},
+  //     { dayId: 2, day: 'Tuesday' },
+  //     { dayId: 3, day: 'Wednesday' },
+  //     { dayId: 4, day: 'Thursday' },
+  //     { dayId: 5, day: 'Friday' },
+  //     { dayId: 6, day: 'Saturday' },
+  //     { dayId: 7, day: 'Sunday' },
+  //   ];
+  //  return this.weeks;
+  // }
 
 
   loadRights() {
@@ -564,7 +604,6 @@ fillScheduleData(certificateGroupLinkId){
   //this.ResetCertificateScheduleForm();
   this.shipmasterService.getScheduleData(certificateGroupLinkId)
   .subscribe((response) => {
-    console.log(response.data)
     if (response.status) {
       this.csfm.certificateId.setValue(response.data.certificateId);
       this.csfm.certificateName.setValue(response.data.certificateName);
@@ -754,6 +793,7 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
       this.loadNotificationData();
       this.loadUserPositions();
+     // this.getYears();
     } 
   },
     (error) => {
@@ -1132,17 +1172,17 @@ onAppliesDeSelectAll(event: any) {
 }
 
 onWhenDaysSelect(event: any) {
-  let isSelect = event;
+  let isSelect = event.dayId;
   if (isSelect) {
-    this.selectedWhenDays.push(event);
+    this.selectedWhenDays.push(event.dayId);
   }
 }
 onWhenDaysSelectAll(event: any) {
   if (event)
-    this.selectedWhenDays = event.map((x: { event: any; }) => x.event);
+    this.selectedWhenDays = event.map((x: { dayId: any; }) => x.dayId);
 }
 onWhenDaysDeSelect(event: any) {
-  let rindex = this.selectedWhenDays.findIndex(event => event == event);
+  let rindex = this.selectedWhenDays.findIndex(dayId => dayId == event.dayId);
   if (rindex != -1) {
     this.selectedWhenDays.splice(rindex, 1)
   }
@@ -1159,10 +1199,10 @@ onWhenWeeksSelect(event: any) {
 }
 onWhenWeeksSelectAll(event: any) {
   if (event)
-    this.selectedWhenWeeks = event.map((x: { event: any; }) => x.event);
+    this.selectedWhenWeeks = event.map((x: { dayId: any; }) => x.dayId);
 }
 onWhenWeeksDeSelect(event: any) {
-  let rindex = this.selectedWhenWeeks.findIndex(event => event == event);
+  let rindex = this.selectedWhenWeeks.findIndex(dayId => dayId == event.dayId);
   if (rindex != -1) {
     this.selectedWhenWeeks.splice(rindex, 1)
   }
@@ -1215,17 +1255,26 @@ changeWhenDropdown(){
   if(this.nfm.triggerWhen.value=='Weekly'){
     this.WeeklyDrop = true;
     this.MonthlyDrop = false;
-    this.nfm.whenWeek.setValue('');
+    this.nfm.whenDays.setValue('');
+    this.selectWhenDays =[];
+    this.selectedWhenDays=[];
   }
   if(this.nfm.triggerWhen.value=='Monthly'){
       this.MonthlyDrop = true;
       this.WeeklyDrop = false;
-      this.nfm.whenDays.setValue('');
+      this.nfm.whenWeek.setValue('');
+      this.selectWhenWeeks=[];
+      this.selectedWhenWeeks=[];
   }
   if(this.nfm.triggerWhen.value=='Daily'){
     this.MonthlyDrop = false;
     this.WeeklyDrop = false;
     this.nfm.whenDays.setValue('');
+    this.nfm.whenWeek.setValue('');
+      this.selectWhenWeeks=[];
+      this.selectWhenDays =[];
+      this.selectedWhenDays=[];
+      this.selectedWhenWeeks=[];
 }
 }
 
@@ -1260,12 +1309,11 @@ EditNotification(id){
   var position: any;
   var whenDays: any;
   var whenWeek: any;
- 
+  //this.getYears();
   $("#openEditNotificationModal").modal('show');
   this.shipmasterService.getNotificationById(id)
         .subscribe((response) => {
           if (response.status) {
-//console.log(response.data)
             if (response.data.appliesTo != '' && response.data.appliesTo != null)
               position = response.data.appliesTo;
             else
@@ -1328,7 +1376,7 @@ EditNotification(id){
             objWhenDays = whenDays.split(',')
           this.selectedWhenDays = whenDays.split(',');
           objWhenDays.forEach((item) => {
-            this.selectWhenDays.push(item);
+            this.selectWhenDays.push(this.days.filter(x => x.dayId == item));
           })
           const merge1 = this.selectWhenDays.flat(1);
           this.selectWhenDays = merge1;
@@ -1342,12 +1390,10 @@ this.selectWhenWeeks = [];
             objWhenWeeks = whenWeek.split(',')
           this.selectedWhenWeeks = whenWeek.split(',');
           objWhenWeeks.forEach((item) => {
-           this.selectWhenWeeks.push(this.weeks.filter(x => x.day == item));
+           this.selectWhenWeeks.push(this.weeks.filter(x => x.dayId == item));
           })
           const merge1 = this.selectWhenWeeks.flat(1);
           this.selectWhenWeeks = merge1;
-          console.log(this.selectWhenWeeks)
-//console.log(this.selectWhenWeeks)
         }
 
 

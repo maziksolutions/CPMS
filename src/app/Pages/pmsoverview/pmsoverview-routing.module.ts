@@ -11,6 +11,8 @@ import { InventoryExplorerComponent } from './inventory-explorer/inventory-explo
 import { JobCompletionComponent } from './job-completion/job-completion.component';
 import { PmsOverviewComponent } from './pms-overview/pms-overview.component';
 import { AddDefectManagementComponent } from './add-defect-management/add-defect-management.component';
+import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
+import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
 
 const routes: Routes = [
   {
@@ -25,6 +27,8 @@ children:[
   { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent,canActivate:[Guard]},
   { path: 'pmsOverview', component: PmsOverviewComponent,canActivate:[Guard]},
   { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent,canActivate:[Guard]},
+  { path: 'certificateExplorer', component: CertificateExplorerComponent,canActivate:[Guard]},
+  { path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
 ]
   }
 ];
