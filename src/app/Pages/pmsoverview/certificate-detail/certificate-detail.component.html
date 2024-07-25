@@ -628,7 +628,7 @@
               <h6 class="text-900 mb-2">Certificate Number</h6>
               <input type="text" class="form-control form-small" formControlName="certificateNumber">
             </div>
-            <div class="col-md-6 mb-3">
+            <!-- <div class="col-md-6 mb-3">
               <h6 class="text-900 mb-2">Type</h6>
               <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)"
                 formControlName="type">
@@ -637,22 +637,24 @@
                 <option *ngIf="this.Definitive==true" value="Definitive">Definitive</option>
                 <option *ngIf="this.Shortterm==true" value="ShortTerm">Short Term</option>
               </select>
-            </div>
+            </div> -->
           </div>
           <div class="row">
             <div class="col-md-6 mb-3"
-              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true || this.ShorttermType==true">
               <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Date</h6>
               <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
               <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
+              <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Shortterm Date</h6>
               <input type="date" class="form-control form-small" formControlName="issueDate"
                 [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
             </div>
             <div class="col-md-6 mb-3"
-              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true|| this.ShorttermType==true">
               <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Definitive Date</h6>
               <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
               <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
+              <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Next Shortterm Date</h6>
               <!-- <h6 class="text-900 mb-2">Expiry Date</h6> -->
               <input type="date" class="form-control form-small" formControlName="expiryDate">
             </div>

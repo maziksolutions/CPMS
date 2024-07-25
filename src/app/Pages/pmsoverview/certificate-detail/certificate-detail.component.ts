@@ -791,6 +791,12 @@ loadIssuedBy(){
           else {
             this.HasAnnualType = false;
           }
+          if (response.data.actionType == 'Shortterm') {
+            this.ShorttermType = true;
+          }
+          else {
+            this.ShorttermType = false;
+          }
           $("#openEditHistoryModal").modal('show');
         }
       },
@@ -871,18 +877,35 @@ loadIssuedBy(){
   }
  
   removeRenewalHistory(id) {
-    this.shipmasterService.removeRenewalHistory(id)
-      .subscribe(data => {
-        if (data.message == "data added") {
-          this.swal.success('Removed successfully.');
-          this.loadRenewalHistory();
-          this.viewPDF(null);
-        }
-        else {
-
+    var message = ""
+    var title = "";
+ message = "Archived successfully.";
+        title = "you want to remove certificate."
+        if (id > 0) {
+          Swal.fire({
+            title: 'Are you sure?',
+            text: title,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+          }).then((result) => {
+            if (result.value) {
+              this.shipmasterService.removeRenewalHistory(id)
+              .subscribe(data => {
+                if (data.message == "data added") {
+                  this.swal.success('Removed successfully.');
+                  this.loadRenewalHistory();
+                  this.viewPDF(null);
+                }
+                else {
+        
+                }
+            })
         }
       });
   }
+}
   viewPDF(url) {
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
   }
