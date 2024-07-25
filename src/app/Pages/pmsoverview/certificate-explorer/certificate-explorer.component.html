@@ -45,7 +45,7 @@
   </div>
   <div class="card mb-3">
     <div class="card-body">
-      <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
+      <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 150px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
             responsiveLayout="stack"
             styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
              [(selection)]="selection" 
@@ -93,7 +93,7 @@
                   </th>
                   <th pSortableColumn="issueDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Issue date
+                      Done date
                       <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="issueDate"></p-sortIcon>
                     </div>      
@@ -101,7 +101,7 @@
 
                   <th pSortableColumn="expiryDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Expiry date
+                      Due date
                       <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="expiryDate"></p-sortIcon>
                     </div>      
@@ -125,7 +125,7 @@
                  
                   <th pSortableColumn="location" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                     Certificate Location
+                     Location
                       <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
                       <p-sortIcon field="location"></p-sortIcon>
                     </div>      

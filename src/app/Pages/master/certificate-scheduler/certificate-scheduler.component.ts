@@ -762,8 +762,8 @@ $("#hasIntermediateStart").attr("readOnly", false);
 $("#hasIntermediateEnd").attr("readOnly", false);
  }
 }
-loadCertificateSchedule(certificateGroupLinkId){
-  
+loadCertificateSchedule(certificateGroupLinkId){  
+
   this.selectedIndex = certificateGroupLinkId;
   this.shipmasterService.getCertificateSchedule(certificateGroupLinkId)
   .subscribe((response) => {
@@ -783,10 +783,9 @@ loadCertificateSchedule(certificateGroupLinkId){
         // this.csfm.locationName.setValue(this.ConvenientPortsList[0].fullName);
         // console.log(this.ConvenientPortsList)
       }
-      response.data.portId = this.ConvenientPortsList;
-      
 
-      
+      response.data.portId = this.ConvenientPortsList;   
+    
       this.CertificateScheduleData = true;
       this.certificateScheduleForm.patchValue(response.data);
       this.csfm.certificateId.setValue(response.data.certificateId);
@@ -795,10 +794,13 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
       this.CertificateScheduleId = response.data.certificateScheduleId;
       this.CertificateGroupLinkId = certificateGroupLinkId;
-
+      this.certificateScheduleForm.controls.portId.patchValue(this.ConvenientPortsList);
+      
+      
       this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
       this.loadNotificationData();
       this.loadUserPositions();
+      this.certificateScheduleForm.controls.portId.patchValue(this.ConvenientPortsList);
       if(response.data.hasIntermediate==true){
         this.HasIntermediateData = true;       
       }
@@ -830,6 +832,8 @@ loadCertificateSchedule(certificateGroupLinkId){
         this.ShorttermData = false;        
       }
       this.disableInputs();
+    //this.certificateScheduleForm.controls.isPortSpecific.patchValue(true);
+    this.certificateScheduleForm.controls.portId.patchValue(this.ConvenientPortsList);
     }
     else{
       this.IsFlagStateSpecific=false;
@@ -1050,9 +1054,7 @@ disableInputs(){
 }
 //#endregion
 
-
 //#region  Link Vessel
-
 loadVessel(){
   this.shipmasterService.getVesselsforCertificateLink(this.CertificateGroupLinkId)
       .subscribe((response) => {
