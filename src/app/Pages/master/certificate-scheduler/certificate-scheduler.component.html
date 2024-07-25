@@ -31,7 +31,7 @@
                         type="button" data-bs-toggle="tooltip"
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                <!-- <a class="accordion-btn collapsed m-r-5" (click)="clearSearchInput()"  type="button" pTooltip="Clear Search" tooltipPosition="bottom"> <i class="fas fa-sync-alt me-2"></i> </a> -->
-               <a *ngIf="rights?.addRight" data-bs-toggle="modal" (click)="openGroupModal()" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Add Groups" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-plus"></i></a>
+               <a *ngIf="rights?.addRight" data-bs-toggle="modal" (click)="openGroupModal()" class="accordion-btn collapsed m-r-5" type="button" pTooltip="Manage Certificate Groups" tooltipPosition="bottom" aria-expanded="false"> <i class="fas fa-regular fa-layer-group"></i></a>
                <a *ngIf="rights?.addRight" href="#certificateLinkingModal" data-bs-toggle="modal" class="accordion-btn collapsed text-warning" type="button" pTooltip="Certificate Linking" tooltipPosition="bottom" aria-expanded="false" (click)="openCertificateLinkingModal()"> <i class="fas fa-solid fa-link"></i></a>
       </div>
               </div>		  
@@ -119,11 +119,11 @@
                     <input class="form-check-input" id="" type="checkbox" formControlName="isPortSpecific" (change)="IsPortSpecificDrop()" [(ngModel)]="IsPortSpecific">
                     <label class="form-check-label mb-0" for="">Is Port Specific</label>
                   </div>
-                  <h6 *ngIf="this.IsPortSpecific==true" class="text-900 fs--2 mb-0 mt-2">Ports</h6>
+                  <!-- <h6 *ngIf="this.IsPortSpecific==true" class="text-900 fs--2 mb-0 mt-2">Ports</h6> -->
                   <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
-                    <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
+                    <!-- <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
                     styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"
-                    (onSelect)="getEngPosts($event.value)">
+                    >
                     <ng-template let-selected pTemplate="item">
                         <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
                             <div>
@@ -131,8 +131,12 @@
                             </div>
                         </div>
                     </ng-template>
+                </p-autoComplete> -->
+                <p-autoComplete [(ngModel)]="selectedLocationPort"  
+                [suggestions]="filteredCountries"  [minLength]="3" formControlName="portId"
+                     (completeMethod)="filterCountry($event)" placeholder="Search Port Served" 
+                field="fullName" [multiple]="true"> 
                 </p-autoComplete>
-           
            
            </fieldset>
 
@@ -179,13 +183,47 @@
                     
                 </div>
         
+                  </div>
+                  <div class="border border-400 rounded-2 p-2 position-relative mb-3 bg-200">
+                    <div class="row g-2">
+                      <div class="col-auto">
+                      <div class="form-check mb-2">
+                  <input class="form-check-input" id="" type="checkbox" formControlName="shortterm" [(ngModel)]="ShorttermData" (change)="shorttermBoxChange()">
+                  <label class="form-check-label mb-0" for="">Short Term</label>
+                </div>
+                        </div>
+                      </div>
+                  <div class="row g-2">
+                    <div class="col-md-6">
+                      <h6 class="text-900 fs--2 mb-0">Time Window -/+</h6>
+                      <div class="row g-2">
+                    <div class="col-md-6">
+                    <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0" formControlName="shorttermStart" id="shorttermStart" min="0"> 
+                        </div>
+                        <div class="col-md-6">
+                      <input type="number" class="form-control form-small mb-2 px-1 smallInput" placeholder="0"
+                      formControlName="shorttermEnd"  id="shorttermEnd" min="0">
+                      </div>
+                        </div>
+                      </div>
+                
+                    <div class="col-md-6">
+                      <h6 class="text-900 fs--2 mb-0">Type</h6>
+                    <select class="form-control form-select ps-2 pe-4 mb-2" id="renewalMonth2">
+                                    <option>Month</option> 
+                        </select>
+                      </div>
+                  
+                    
+                </div>
+        
                   </div>  
           <div class="border border-400 rounded-2 p-2 position-relative mb-3 bg-200">
             <div class="row g-2">
               <div class="col-auto">
               <div class="form-check mb-2">
           <input class="form-check-input" id="" type="checkbox" formControlName="renewal" [(ngModel)]="RenewalPeriodData" (change)="RenewalBoxChange()">
-          <label class="form-check-label mb-0" for="">Renewal</label>
+          <label class="form-check-label mb-0" for="">Definitive</label>
         </div>
                 </div>
               </div>

@@ -47,6 +47,7 @@ export class SiteLayoutComponent implements OnInit {
   currentRoute: string; searchForm: FormGroup;
   routeUrl: any;
   abUrl: string;
+  crUrl: string;
   selectVessel: string[] = [];
   dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   vesselss: any;

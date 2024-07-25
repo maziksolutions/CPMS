@@ -1,0 +1,283 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { DialogService } from 'primeng/dynamicdialog';
+import { RightsModel } from '../../Models/page-rights';
+import { Router } from '@angular/router';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { ShipmasterService } from 'src/app/services/shipmaster.service';
+import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { Keys } from '../../Shared/localKeys';
+import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+declare let Swal, $: any;
+@Component({
+  selector: 'app-issued-by',
+  templateUrl: './issued-by.component.html',
+  styleUrls: ['./issued-by.component.css'],
+  providers: [DialogService]
+})
+export class IssuedByComponent implements OnInit{
+  issuedByForm: FormGroup; flag; pkey: number = 0; 
+  dataSource:any[];rights: RightsModel; searchForm: FormGroup;
+  rows: number = 20; pageNumber: number = 0;
+  selection:any[];page: number = 1;
+  selectedIndex: any;
+  PageTotal: number;
+  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService) { }  
+
+    ngOnInit(): void {
+      $('#flagState').addClass('active');
+      const userSession = localStorage.getItem(Keys.token);
+      if (userSession == null || userSession == '' || userSession == undefined)
+      {
+       this.swal.infoPopUp("Your session has expired. please log in again to continue")
+        this.router.navigateByUrl('/login');
+      }
+      this.searchForm = this.fb.group({
+        pageNumber: [''],
+        pageSize: [this.rows],
+        status: ['0'],
+        keyword: [''],
+        excel: ['']
+      });
+      this.issuedByForm = this.fb.group({
+        issuedById: [0],
+        issuedByName: ['', [Validators.required]],
+      });
+      this.loadRights();
+      this.loadData(0);
+    }
+    get fm() { return this.issuedByForm.controls };
+    get sfm() { return this.searchForm.controls };
+    loadRights() {
+      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.issuedBy).subscribe((response) => {
+        if (response.status) {
+          this.rights = response.data;
+        } else {
+          this.rights = new RightsModel();
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+        }
+        if (!this.rights.viewRight) {
+          alert('you have no view right')
+          this.router.navigate(['welcome']);
+        }
+      }, (error) => {
+        console.log(error);
+      })
+    }
+
+    loadData(status: number) {
+      this.selection=[];
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('False');
+      this.shipmasterService.getIssuedByPagination(this.searchForm.value)
+        .subscribe(response => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        });
+    }
+    onPageChange(event: any) {
+      if (event == undefined) {
+  
+      }
+      else {
+      this.rows =  event.rows;
+      this.pageNumber =  event.page;
+      this.loadData(this.flag);
+      }
+  }
+  onSubmit(form: any) {
+    this.shipmasterService.addIssuedBy(form.value)
+      .subscribe(data => {
+
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loadData(0);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loadData(0);
+        }
+        else {
+
+        }
+      });
+  }
+  clear() {
+    this.issuedByForm.reset();
+    this.issuedByForm.controls.issuedById.setValue(0);
+    (document.getElementById('abc') as HTMLElement).focus();
+  }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data: { modalTitle: "Import IssuedBy", tablename: "tblIssuedBy", columname: "IssuedByName" },
+    });
+    dialogRef.onClose.subscribe(result => {
+          if (result === 'success') {
+            this.loadData(this.flag);
+          }
+        });
+  }
+  close() {
+    this.issuedByForm.reset();
+    this.issuedByForm.controls.issuedById.setValue(0);
+    (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+  }
+  Updatedata(id) {
+    this.selectedIndex = id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.shipmasterService.getIssuedById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          $("html, body").animate({ scrollTop: 0  }, "fast");
+          this.issuedByForm.patchValue(response.data);
+          this.pkey = response.data.issuedById;
+
+        }
+      },
+        (error) => {
+
+        });
+  }
+  UnArchiveData(){
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+      message = "Un-archived successfully.";
+      title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    // const numSelected = this.selection.selected;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.UnarchiveIssuedBy(numSelected).subscribe(result => {
+            this.selection=[];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+  DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+      message = "Archived successfully.";
+      title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.archiveIssuedBy(numSelected).subscribe(result => {
+            this.selection=[];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+  }
+  applyFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadData(this.flag);
+    // this.onPageChange(event);
+  }
+
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
+  generateExcel() {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('True');
+    this.shipmasterService.getIssuedByPagination(this.searchForm.value)
+    .subscribe((response) => {
+      if (response.data.length == 0)
+      this.swal.info('No data to Export');
+    else
+    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+    });
+  }
+  exportAsXLSX(data: any[]): void {
+    data.forEach((item) => {
+      delete item.issuedById,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'IssuedBy', 'IssuedBy');
+  }
+  exportLoadSheet() {
+    var data;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      data = numSelected;
+      data.forEach((item) => {
+        delete item.issuedById,
+          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      })
+    }
+    else
+      data = [{ IssuedByName: '' }];
+    this.exportExcelService.LoadSheet(data, 'IssuedByLoadSheet', 'IssuedBy Load Sheet', 1);
+  }
+}

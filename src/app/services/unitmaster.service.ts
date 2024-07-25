@@ -385,6 +385,10 @@ getCodeListbyid(id):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'getCodeListbyid/' + id,httpOptions)
   .pipe(catchError(this.handleError));
 }
+getCodeListbyids(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getCodeListbyids/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 
 // End CodeList Master
 

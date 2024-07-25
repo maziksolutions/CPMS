@@ -165,7 +165,7 @@ export class CertificateDetailComponent implements OnInit {
         if (response.status) {
           this.certificateForm.patchValue(response.data);
           this.certificateReadOnlyForm.patchValue(response.data);
-
+console.log(response.data)
           //   if(response.data.initial!=null){
           //   this.Initial = response.data.initial;
           // }
@@ -377,13 +377,30 @@ else{
   }
   getPortName(id) {
     if (id != null && id != undefined) {
-      this.unitMaterService.getCodeListbyid(id)
+      this.unitMaterService.getCodeListbyids(id)
         .subscribe((response) => {
-          if (response.status) {
-            this.locationName = response.data.locationName;
-          } else {
-            this.locationName = "";
-          }
+console.log(response.message)
+          if (response.message!='Delete') 
+            {
+              this.locationName= response.message;
+           return;
+            }
+            else if(response.message=='Delete')
+            {
+              this.locationName ="";
+            }
+
+
+
+
+  //         if (response.status) {
+  //           this.locationName = response.data;
+  //           console.log(response.data)
+  //           //var UserName =  this.locationName.filter(x=>x.locationId==id);
+
+  // } else {
+  //           this.locationName = "";
+  //         }
         },
           (error) => {
             console.log(error);

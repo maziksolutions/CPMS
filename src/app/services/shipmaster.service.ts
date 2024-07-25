@@ -1016,6 +1016,30 @@ GetCartItemsInfo(status): Observable<any> {
 
 //#region  Certificate Management
 
+//#region  IssuedBy
+
+getIssuedBy(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}IssuedBys/${status}`, httpOptions);
+}
+getIssuedByPagination(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}issuedByPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+addIssuedBy(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addIssuedBy', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+getIssuedById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'IssuedBy/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+UnarchiveIssuedBy(issuedBys: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveIssuedBy/`, issuedBys, httpOptions);  
+}
+archiveIssuedBy(issuedBys: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveIssuedBy/`, issuedBys, httpOptions);  
+} 
+//#endregion
 
 //#region  Flag-State
 
@@ -1089,8 +1113,8 @@ getCertificateGroupById(id):Observable<any>{
 UnarchiveCertificateGroup(flagStates: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}UnarchiveCertificateGroup/`, flagStates, httpOptions);  
 }
-archiveCertificateGroup(flagStates: any[]): Observable < string > {   
-  return this.httpClient.post<string> (`${this.linkurl}archiveCertificateGroup/`, flagStates, httpOptions);  
+archiveCertificateGroup(flagStates: any[]): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}archiveCertificateGroup/`, flagStates, httpOptions);  
 } 
 
 //#endregion
@@ -1226,7 +1250,9 @@ removeRenewalHistory(vesselCertificateHistoryId): Observable < any > {
 
 //#endregion
 
-
+GetPortList(status): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}filterPortInfo/${status}`, httpOptions);
+}
 private handleError(error: HttpErrorResponse) { 
   if (error.error instanceof ErrorEvent) {
     console.error('An error occurred:', error.error.message);

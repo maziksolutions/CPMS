@@ -107,7 +107,7 @@
          
           </div>
         </div>
-          <div *ngIf="this.crfm.isPortSpecific.value==true" class="col-md-3 mb-1">   
+          <div *ngIf="this.crfm.isPortSpecific.value==true" class="col-md-6 mb-1">   
             <h6 class="text-900 mb-2">&nbsp;</h6>            
             <div class="form-check form-check-inline">
               <input class="form-check-input" id="" type="checkbox" formControlName="isPortSpecific" readonly>
@@ -368,8 +368,8 @@
           </div>
          <div class="row">
           <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
-            <h6 class="text-900 mb-2">Renewal Remarks</h6>
-            <textarea class="form-control" style="min-height: 100px;" placeholder="Renewal Remarks" maxlength="5000" formControlName="renewalRemarks"></textarea>
+            <h6 class="text-900 mb-2">Definitive Remarks</h6>
+            <textarea class="form-control" style="min-height: 100px;" placeholder="Definitive Remarks" maxlength="5000" formControlName="renewalRemarks"></textarea>
             <!-- <input type="text"  class="form-control form-small" formControlName="renewalRemarks"> -->
             </div>
 
@@ -412,7 +412,7 @@
     <div class="modal-content border-0">
       <div class="modal-header">
         <div class="col-xl-6 col-lg-12">
-          <h6 class="modal-title fw-bold">Update Detail (Renewal/Annual/Intermediate)
+          <h6 class="modal-title fw-bold">Update Detail (Definitive/Annual/Intermediate)
           </h6>
           </div>
           <div class="col-xl-6 col-lg-12">
@@ -435,7 +435,7 @@
   <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)" formControlName="actionType" >
                           <option value="" disabled selected>Select Type</option>
                           <option  *ngIf="this.HasAnnual==true" value="Annual">Annual</option>
-                          <option  *ngIf="this.Renewal==true" value="Renewal">Renewal</option>
+                          <option  *ngIf="this.Renewal==true" value="Renewal">Definitive</option>
                           <option  *ngIf="this.HasIntermediate==true" value="Intermediate">Intermediate</option>
                         </select>
 </div>
@@ -446,13 +446,13 @@
 </div>
 <div class="row">
 <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Renewal Date</h6>
+  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Date</h6>
   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
   <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
   <input type="date" class="form-control form-small" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
   </div>
   <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Renewal Date</h6>
+    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Definitive Date</h6>
     <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
     <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
     <!-- <h6 class="text-900 mb-2">Expiry Date</h6> -->
@@ -461,7 +461,7 @@
 </div>
 <div class="row">
   <div class="col-md-12 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Renewal Remarks</h6>
+    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
     <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
     <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
     <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000" formControlName="remarks"></textarea>
@@ -521,13 +521,13 @@
 </div>
 <div class="row">
 <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Renewal Date</h6>
+  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Date</h6>
   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
   <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
   <input type="date" class="form-control form-small" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
   </div>
   <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Renewal Date</h6>
+    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Definitive Date</h6>
     <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
     <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
     <!-- <h6 class="text-900 mb-2">Expiry Date</h6> -->
@@ -536,7 +536,7 @@
 </div>
 <div class="row">
   <div class="col-md-12 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Renewal Remarks</h6>
+    <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
     <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
     <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
     <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000" formControlName="remarks"></textarea>

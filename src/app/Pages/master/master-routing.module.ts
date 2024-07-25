@@ -34,6 +34,7 @@ import { VesselCertificateComponent } from './vessel-certificate/vessel-certific
 import { CertificateSchedulerComponent } from './certificate-scheduler/certificate-scheduler.component';
 import { CertificateExplorerComponent } from '../pmsoverview/certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
+import { IssuedByComponent } from './issued-by/issued-by.component';
 
 const routes: Routes = [
   {
@@ -68,7 +69,7 @@ const routes: Routes = [
       {path: 'flagState',component: FlagStateComponent,canActivate:[Guard]}, 
       {path: 'vesselCertificate',component: VesselCertificateComponent,canActivate:[Guard]},  
       { path: 'certificateScheduler', component: CertificateSchedulerComponent,canActivate:[Guard]}, 
-      //{ path: 'certificateExplorer', component: CertificateExplorerComponent,canActivate:[Guard]}, 
+      { path: 'issuedBy', component: IssuedByComponent,canActivate:[Guard]}, 
       //{ path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
       
       

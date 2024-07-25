@@ -49,6 +49,7 @@ import { VesselCertificateComponent } from './vessel-certificate/vessel-certific
 import { CertificateSchedulerComponent } from './certificate-scheduler/certificate-scheduler.component';
 import { CertificateExplorerComponent } from '../pmsoverview/certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
+import { IssuedByComponent } from './issued-by/issued-by.component';
 
 @NgModule({
   declarations: [
@@ -84,6 +85,7 @@ import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/ce
     CertificateSettingsMenuComponent,
     VesselCertificateComponent,
     CertificateSchedulerComponent,
+    IssuedByComponent,
     
   ],
   imports: [

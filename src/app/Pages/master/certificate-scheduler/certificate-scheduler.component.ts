@@ -16,8 +16,9 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class CertificateSchedulerComponent implements OnInit{
-  index: any = null;
-  lastIndex = -1;positions:any;
+  index: any = null;filteredCountries: any[];   LocationPortList: any[] = [];
+  ConvenientPortsList: { locationId: number, fullName: string }[] = [];
+  lastIndex = -1;positions:any;selectedLocationPort: { locationId: number, fullName: string }[] = [];
   notificationForm:FormGroup;notifications:any[];notificationRows: number = 20;
   certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];VesselCertificateForm:FormGroup;
   rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
@@ -25,7 +26,7 @@ export class CertificateSchedulerComponent implements OnInit{
   dataSourceGroups:any[];dataSourcelinkedCertificates:any[];linkedVessels:any[];
   HasIntermediateData:boolean=false;vessels:any[];selectionVessels:any[];CertificateScheduleData:boolean=false;
   IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;InterimData:boolean=false;
-  GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;
+  GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;ShorttermData:boolean=false;
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;IsEquipment:boolean=false;IsCertificate:boolean=false;
   CertificateScheduleId: any;LinkedVesselPageTotal: number=0;MonthlyDrop:boolean=false;WeeklyDrop:boolean=false;
   CertificateGroupLinkId: any;rights: RightsModel;totalVessels: number=0;
@@ -81,7 +82,6 @@ export class CertificateSchedulerComponent implements OnInit{
   constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
 
   ngOnInit(): void {
-  
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined)
     {
@@ -154,6 +154,9 @@ export class CertificateSchedulerComponent implements OnInit{
       interim:[''],
       interimStart:[''],
       interimEnd:[''],
+      shortterm:[''],
+      shorttermStart:[''],
+      shorttermEnd:[''],
     });
     this.VesselCertificateForm = this.fb.group({
       vesselCertificateId: [0],
@@ -205,6 +208,7 @@ export class CertificateSchedulerComponent implements OnInit{
 this.loadRights();
 this.loadLinkedCertificates(0);
 this.loadFlagData();
+
 $("#renewalMonth1").attr("disabled", true);
 $("#renewalMonth2").attr("disabled", true);
 $("#renewalMonth3").attr("disabled", true);
@@ -213,7 +217,7 @@ $("#renewalMonth5").attr("disabled", true);
 $("#renewalMonth6").attr("disabled", true);
 this.ResetCertificateScheduleForm();
 this.disableInputs();
-
+this.loadPortList();
   }
 
   get cgfm() { return this.certificateGroupForm.controls };
@@ -430,10 +434,26 @@ DeleteData() {
     }).then((result) => {
       if (result.value) {
         this.shipmasterService.archiveCertificateGroup(numSelected).subscribe(result => {
-          this.selectionCertificateGroup=[];
-          this.swal.success(message);
-          this.loadCertificateGroups(this.flagCertificateGroup);
+          if (result.message!='Delete') 
+            {
+               this.swal.error('Warning: '+result.message+' already linked with certificate.You cannot archive this group.');
+               this.selectionCertificateGroup=[];
+               this.loadCertificateGroups(this.flagCertificateGroup);
+               this.loadLinkedCertificates(0);
+           return;
+            }
+            else if(result.message=='Delete')
+              {
+                this.swal.success(message);
+               this.selectionCertificateGroup=[];
+               this.loadCertificateGroups(this.flagCertificateGroup);
           this.loadLinkedCertificates(0);
+              }
+
+          // this.selectionCertificateGroup=[];
+          // this.swal.success(message);
+          // this.loadCertificateGroups(this.flagCertificateGroup);
+          // this.loadLinkedCertificates(0);
         })
 
       }
@@ -631,7 +651,7 @@ if(this.csfm.certificateScheduleId.value==null){
   this.swal.info('Please select the Flag State');
   return;
 }
-if(this.IsPortSpecific==true && (this.csfm.locationName.value==null || this.csfm.locationName.value=='')){
+if(this.IsPortSpecific==true && (this.csfm.portId.value==null || this.csfm.portId.value=='')){
   this.swal.info('Please enter the port');
   return;
 }
@@ -651,6 +671,12 @@ if(this.InterimData==true && (this.csfm.interimStart.value=='' || this.csfm.inte
   this.swal.info('Please enter the Interim Detail');
   return;
 }
+if(this.ShorttermData==true && (this.csfm.shorttermStart.value=='' || this.csfm.shorttermEnd.value=='')){
+  this.swal.info('Please enter the Shortterm Detail');
+  return;
+}
+form.value.portId = this.selectedLocationPort.filter(item => item.locationId).map(item => item.locationId).join(',')
+
   this.shipmasterService.addCertificateSchedule(form.value)
   .subscribe(data => {
     if (data.message == "data added") {
@@ -701,7 +727,17 @@ InterimBoxChange(){
   }
   
 }
-
+shorttermBoxChange(){
+  if(this.ShorttermData==false){
+    $("#shorttermStart").attr("readOnly", true);
+    $("#shorttermEnd").attr("readOnly", true);
+  }
+  else{
+  $("#shorttermStart").attr("readOnly", false);
+  $("#shorttermEnd").attr("readOnly", false);
+  }
+  
+}
 HasAnnualBoxChange(){
   if(this.HasAnnualData==false){
     $("#hasAnnualPeriod").attr("readOnly", true);
@@ -726,12 +762,31 @@ $("#hasIntermediateStart").attr("readOnly", false);
 $("#hasIntermediateEnd").attr("readOnly", false);
  }
 }
-
 loadCertificateSchedule(certificateGroupLinkId){
+  
   this.selectedIndex = certificateGroupLinkId;
   this.shipmasterService.getCertificateSchedule(certificateGroupLinkId)
   .subscribe((response) => {
     if (response.status) {
+      // if(response.data.portId!=null){
+      //   this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster?.countryName);
+      // }
+      //debugger
+      this.ConvenientPortsList = [];
+      if (response.data.portId != '' && response.data.portId != null) {
+        const objProcR = response.data.portId.split(',');
+        this.ConvenientPortsList = objProcR.map(item => {
+          return this.LocationPortList.find(x => x.locationId == item);
+        });
+        const merge4 = this.ConvenientPortsList.flat(1);
+        this.ConvenientPortsList = merge4;
+        // this.csfm.locationName.setValue(this.ConvenientPortsList[0].fullName);
+        // console.log(this.ConvenientPortsList)
+      }
+      response.data.portId = this.ConvenientPortsList;
+      
+
+      
       this.CertificateScheduleData = true;
       this.certificateScheduleForm.patchValue(response.data);
       this.csfm.certificateId.setValue(response.data.certificateId);
@@ -740,9 +795,7 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.csfm.certificateGroupLinkId.setValue(certificateGroupLinkId);
       this.CertificateScheduleId = response.data.certificateScheduleId;
       this.CertificateGroupLinkId = certificateGroupLinkId;
-      if(response.data.portId!=null){
-        this.csfm.locationName.setValue(response.data.codeList?.locationName +'-'+response.data.codeList?.countryMaster?.countryName);
-      }
+
       this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
       this.loadNotificationData();
       this.loadUserPositions();
@@ -770,6 +823,12 @@ loadCertificateSchedule(certificateGroupLinkId){
       else{
         this.InterimData = false;        
       }
+      if(response.data.shortterm==true){
+        this.ShorttermData = true;       
+      }
+      else{
+        this.ShorttermData = false;        
+      }
       this.disableInputs();
     }
     else{
@@ -779,6 +838,7 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.HasAnnualData=false;
       this.HasIntermediateData=false;
       this.CertificateScheduleData = false;
+      this.ShorttermData= false;
       this.CertificateGroupLinkId = certificateGroupLinkId;
       $("#renewalPeriod").attr("readOnly", true);
       $("#renewalStart").attr("readOnly", true);
@@ -789,6 +849,8 @@ loadCertificateSchedule(certificateGroupLinkId){
     $("#hasIntermediatePeriod").attr("readOnly", true);
     $("#hasIntermediateStart").attr("readOnly", true);
     $("#hasIntermediateEnd").attr("readOnly", true);
+    $("#shorttermStart").attr("readOnly", true);
+    $("#shorttermEnd").attr("readOnly", true);
       this.fillScheduleData(this.CertificateGroupLinkId);
       this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
       this.loadNotificationData();
@@ -920,6 +982,10 @@ searchPorts($event: any) {
   this.shipmasterService.loadPortsautodata($event.query,).subscribe(
     (response) => {
       this.selected = response;
+      response.map(item => ({
+                locationId: item.locationId,
+                locationName: item.locationName,
+              }));
     }
   );
 }
@@ -952,13 +1018,19 @@ disableInputs(){
     $("#interimEnd").attr("readOnly", true);
   }
 
-
-
   if( this.InterimData == true){
     $("#interimStart").attr("readOnly", false);
     $("#interimEnd").attr("readOnly", false);
   }
+  if(this.ShorttermData == false){
+    $("#shorttermStart").attr("readOnly", true);
+    $("#shorttermEnd").attr("readOnly", true);
+  }
 
+  if( this.ShorttermData == true){
+    $("#shorttermStart").attr("readOnly", false);
+    $("#shorttermEnd").attr("readOnly", false);
+  }
   if( this.HasIntermediateData == true){
     $("#hasIntermediatePeriod").attr("readOnly", false);
     $("#hasIntermediateStart").attr("readOnly", false);
@@ -1456,5 +1528,27 @@ changeCheckbox(value){
   }
 }
 //#endregion
+filterCountry(event) { 
+    let filtered: any[] = []; 
+    let query = event.query; 
+    for (let i = 0; i < this.LocationPortList.length; i++) { 
+        let country = this.LocationPortList[i]; 
+        if (country.fullName.toLowerCase() 
+            .indexOf(query.toLowerCase()) == 0) { 
+            filtered.push(country); 
+            //this.selectedLocationPort.push(country.locationId);
+        } 
+    } 
+    this.filteredCountries = filtered; 
+  }
+  loadPortList() {
+    this.shipmasterService.GetPortList(0)
+      .subscribe(response => {
+        this.LocationPortList = response.data.map(item => ({
+          locationId: item.locationId,
+          fullName: `${item.locationName} - ${item.countryName}`,
+        }));
 
+      });
+  }
 }
