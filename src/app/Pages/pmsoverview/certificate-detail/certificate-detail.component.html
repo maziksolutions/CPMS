@@ -41,24 +41,15 @@
             </h4>
           </div>
           <div class="card-body border" style="padding-bottom: 0 !important;">
-            <div class="row">
-              <div class="col-md-3 mb-1" *ngIf="this.Initial==true">
-                <h6 class="text-900 mb-2">Interim Issue Date</h6>
-                <input type="date" class="form-control form-small" formControlName="initialIssueDate" readonly>
-              </div>
-              <div class="col-md-3 mb-1" *ngIf="this.Initial==true">
-                <h6 class="text-900 mb-2">Interim Expiry Date </h6>
-                <input type="date" class="form-control form-small" formControlName="initialExpiryDate" readonly>
-              </div>
+            <div class="row"> 
 
-              <div class="col-md-3 mb-1" *ngIf="this.Initial!=true">
-                <h6 class="text-900 mb-2">Definitive Issue Date</h6>
+              <div class="col-md-3 mb-1">
+                <h6 class="text-900 mb-2">{{IssueType}} Issue Date</h6>
                 <input type="date" class="form-control form-small" formControlName="issueDate" readonly>
               </div>
 
-
-              <div class="col-md-3 mb-1" *ngIf="this.Initial!=true">
-                <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
+              <div class="col-md-3 mb-1">
+                <h6 class="text-900 mb-2">{{IssueType}} Expiry Date</h6>
                 <input type="date" class="form-control form-small" formControlName="expiryDate" readonly>
               </div>
 
@@ -108,11 +99,11 @@
 
                 </div>
               </div>
-              <div *ngIf="this.crfm.isPortSpecific.value==true" class="col-md-6 mb-1">
+              <div *ngIf="this.crfm.isPortSpecific.value==true" class="col-md-3 mb-1">
                 <h6 class="text-900 mb-2">&nbsp;</h6>
                 <div class="form-check form-check-inline">
                   <input class="form-check-input" id="" type="checkbox" formControlName="isPortSpecific" readonly>
-                  <label class="form-check-label" for="">Is Port Specific
+                  <label class="form-check-label" for="">Is Port Specific<br>
                     <b>{{this.locationName?'('+this.locationName+')':''}}</b></label>
 
                 </div>
@@ -278,7 +269,7 @@
           </div>
         </div>
       </div>
-      <div class="col-md-5">
+      <div class="col-md-5" style="min-height: 70vh !important">
         <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
 
       </div>
@@ -320,7 +311,7 @@
                 <option *ngIf="this.Initial==true && this.interimExists==false" value="Interim">Interim</option>
                 <option *ngIf="this.Shortterm==true && this.ShorttermExists==false" value="Shortterm">Short Term
                 </option>
-                <option *ngIf="this.Renewal==true && this.renewalExists==false" value="Renewal">Definitive</option>
+                <option *ngIf="this.Definitive==true && this.definitiveExists==false" value="Definitive">Definitive</option>
                 <option *ngIf="this.HasAnnual==true && this.annuallExists==false" value="Annual">Annual</option>
                 <option *ngIf="this.HasIntermediate==true && this.interExists==false" value="Intermediate">Intermediate
                 </option>
@@ -389,13 +380,13 @@
           </div>
           <div class="row">
 
-            <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
+            <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
               <h6 class="text-900 mb-2">Definitive Issue Date</h6>
               <input type="date" (change)="CalculateAddDates()" class="form-control form-small" id="issueDate"
                 formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
             </div>
 
-            <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
+            <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
               <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
               <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
             </div>
@@ -446,7 +437,7 @@
 
           </div>
           <div class="row">
-            <div *ngIf="this.fm.actionType.value=='Renewal' && this.Renewal==true" class="col-md-6 mb-3">
+            <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
               <h6 class="text-900 mb-2">Definitive Remarks</h6>
               <textarea class="form-control" style="min-height: 100px;" placeholder="Definitive Remarks"
                 maxlength="5000" formControlName="renewalRemarks"></textarea>
@@ -643,7 +634,7 @@
                 formControlName="type">
                 <option value="" disabled selected>Select Type</option>
                 <option *ngIf="this.Interim==true" value="Interim">Interim</option>
-                <option *ngIf="this.Renewal==true" value="Renewal">Definitive</option>
+                <option *ngIf="this.Definitive==true" value="Definitive">Definitive</option>
                 <option *ngIf="this.Shortterm==true" value="ShortTerm">Short Term</option>
               </select>
             </div>

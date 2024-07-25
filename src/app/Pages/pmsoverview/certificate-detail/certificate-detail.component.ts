@@ -22,7 +22,7 @@ export class CertificateDetailComponent implements OnInit {
   CertificateName: any; IsEquipment: boolean = false; selected: any[]; @ViewChild('attachments') fileInput: ElementRef; RenewalType: boolean = false; HasIntermediateType: boolean = false; HasAnnualType: boolean = false;
   VesselId: any; myFiles: string[] = []; fileList: File[] = []; attachmentfrm: FormGroup;InterimType: boolean = false;ShorttermType: boolean = false;
   FileName: string = "Choose file"; listOfFiles: any[] = []; newExpiryDate: any;
-  splitFileName: string[]; Renewal: boolean = false; Interim: boolean = false; VesselName: any;
+  splitFileName: string[]; Definitive: boolean = false; Interim: boolean = false; VesselName: any;
   CertificateNumber: any; currentDate: any; Initial: boolean = false;
   dataSourceRenewalHistory: any[]; dataSourceAnnual: any[]; dataSourceIntermediate: any[];
   files: any; CertificateHistory: FormGroup; dataSourceRenewal: any[];
@@ -31,11 +31,11 @@ export class CertificateDetailComponent implements OnInit {
   IsFlagStateSpecific: boolean = false; IsPortSpecific: boolean = false; PatchIsEquipment: boolean = false;
   IsCertificate: boolean = false;
   flagName: any;
-  locationName: any;Shortterm: boolean = false;
+  locationName: any='';Shortterm: boolean = false;
   shipComponentName: any;
   VesselCertificateHistoryId: any;
   interimExists: boolean;ShowAddButton: boolean=false;
-  renewalExists: boolean;
+  definitiveExists: boolean;
   annuallExists: boolean;
   interExists: boolean;
   ShorttermExists: boolean;
@@ -46,6 +46,7 @@ export class CertificateDetailComponent implements OnInit {
   topTypess: any;
   getlatestActionType: any;
   historyEditActionType: any;
+  IssueType: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   // ngOnDestroy() {
@@ -237,18 +238,23 @@ this.loadIssuedBy();
 
 
           //Check Already added Issue/Annual/Intermediate
-          if (response.data.initialIssueDate == null) this.interimExists = false; else this.interimExists = true;
-          if (response.data.issueDate == null) this.renewalExists = false; else this.renewalExists = true;
+          if (response.data.issueDate == null) this.interimExists = false; else this.interimExists = true;
+          if (response.data.issueDate == null) this.definitiveExists = false; else this.definitiveExists = true;
+          
           if (response.data.lastAnnual == null) this.annuallExists = false; else this.annuallExists = true;
           if (response.data.lastIntermediate == null) this.interExists = false; else this.interExists = true;
-          if (response.data.shorttermEnd == null) this.ShorttermExists = false; else this.ShorttermExists = true;
+          if (response.data.issueDate == null) this.ShorttermExists = false; else this.ShorttermExists = true;
          
+          if (response.data.issueDate==null) {
+            this.IssueType = "Definitive";          
+          }
+          else
+          {
+            this.IssueType = response.data.type; 
+          }
           
-          if (response.data.certificateSchedule?.interim == true && response.data.issueDate==null && ((response.data.certificateSchedule?.interimStart != null || response.data.certificateSchedule?.interimStart != undefined)
-          ||(response.data.certificateSchedule?.interimEnd != null || response.data.certificateSchedule?.interimEnd != undefined))) {
-            this.Initial = true;
-            this.fm.interimStart.setValue(response.data.certificateSchedule?.interimStart);
-            this.fm.interimEnd.setValue(response.data.certificateSchedule?.interimEnd);
+          if (response.data.certificateSchedule?.interim == true && response.data.issueDate==null) {
+            this.Initial = true;          
           }
           else {
             this.Initial = false;
@@ -282,11 +288,11 @@ this.loadIssuedBy();
             this.IsEquipment = false;
           }
           if (response.data.certificateSchedule?.renewal == true) {
-            this.Renewal = true;
+            this.Definitive = true;
             this.TypeName = 'Renewal';
           }
           else {
-            this.Renewal = false;
+            this.Definitive = false;
           }
 
 
@@ -334,7 +340,7 @@ this.loadIssuedBy();
          
 
           this.CertificateName = response.data.certificateSchedule?.certificateName;
-          if ((this.interimExists == true  ||  this.Initial==false) && (this.renewalExists == true || this.Renewal==false) && (this.annuallExists == true || this.HasAnnual==false) && (this.interExists == true || this.HasIntermediate==false)) {
+          if ((this.interimExists == true  ||  this.Initial==false) && (this.definitiveExists == true || this.Definitive==false) && (this.annuallExists == true || this.HasAnnual==false) && (this.interExists == true || this.HasIntermediate==false)) {
             this.ShowAddButton = false;
           }
           else{
@@ -438,7 +444,7 @@ loadIssuedBy(){
       return '';
   }
   CalculateDates() {
-    if (this.fm.renewalPeriod.value != null && this.Renewal == true) {
+    if (this.fm.renewalPeriod.value != null && this.Definitive == true) {
       this.rfm.issueDate.setValue(this.rfm.issueDate.value);
       this.newExpiryDate = new Date(this.rfm.issueDate.value);
       var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.renewalPeriod.value));
@@ -511,41 +517,45 @@ loadIssuedBy(){
       this.swal.info('Please enter certificate number.');
     }
 
-    if (this.fm.actionType.value == 'Interim' && (this.fm.initialIssueDate.value == '' || this.fm.initialIssueDate.value == null)) {
+    if (this.fm.actionType.value == 'Interim' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
       this.swal.info('Please enter interim issue date.');
       return;
     }
-    if (this.fm.actionType.value == 'Interim' && (this.fm.initialExpiryDate.value == '' || this.fm.initialExpiryDate.value == null)) {
-      this.swal.info('Please enter interim expiry date.');
+    if (this.fm.actionType.value == 'Shortterm' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
+      this.swal.info('Please enter short term issue date.');
       return;
     }
+    // if (this.fm.actionType.value == 'Interim' && (this.fm.expiryDate.value == '' || this.fm.expiryDate.value == null)) {
+    //   this.swal.info('Please enter interim expiry date.');
+    //   return;
+    // }
 
-    if (this.fm.actionType.value == 'Renewal' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
+    if (this.fm.actionType.value == 'Definitive' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
       this.swal.info('Please enter definitive issue date.');
       return;
     }
-    if (this.fm.actionType.value == 'Renewal' && (this.fm.expiryDate.value == '' || this.fm.expiryDate.value == null)) {
-      this.swal.info('Please enter definitive expiry date.');
-      return;
-    }
+    // if (this.fm.actionType.value == 'Definitive' && (this.fm.expiryDate.value == '' || this.fm.expiryDate.value == null)) {
+    //   this.swal.info('Please enter definitive expiry date.');
+    //   return;
+    // }
 
     if (this.fm.actionType.value == 'Annual' && (this.fm.lastAnnual.value == '' || this.fm.lastAnnual.value == null)) {
       this.swal.info('Please enter last annual date.');
       return;
     }
-    if (this.fm.actionType.value == 'Annual' && (this.fm.nextAnnual.value == '' || this.fm.nextAnnual.value == null)) {
-      this.swal.info('Please enter annual expiry date.');
-      return;
-    }
-    if(this.fm.nextAnnual.value == '')
+    // if (this.fm.actionType.value == 'Annual' && (this.fm.nextAnnual.value == '' || this.fm.nextAnnual.value == null)) {
+    //   this.swal.info('Please enter annual expiry date.');
+    //   return;
+    // }
+   
     if (this.fm.actionType.value == 'Intermediate' && (this.fm.lastIntermediate.value == '' || this.fm.lastIntermediate.value == null)) {
       this.swal.info('Please enter last intermediate date.');
       return;
     }
-    if (this.fm.actionType.value == 'Intermediate' && (this.fm.nextIntermediate.value == '' || this.fm.nextIntermediate.value == null)) {
-      this.swal.info('Please enter intermediate expiry date.');
-      return;
-    }
+    // if (this.fm.actionType.value == 'Intermediate' && (this.fm.nextIntermediate.value == '' || this.fm.nextIntermediate.value == null)) {
+    //   this.swal.info('Please enter intermediate expiry date.');
+    //   return;
+    // }
     const formData = new FormData();
     this.fm.vesselId.setValue(this.VesselId);
     if (this.fileToUpload != null) {
