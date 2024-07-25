@@ -1478,12 +1478,8 @@ if(this.ssfm.makerId.value>0)
           else
             this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)), exceltype, this.VesselId);
         });
-
     }
-
   }
-
-
 
   exportAsXLSXData(data: any[], exceltype, seletedvesselidexcel): void {
     var vesselSelected = this.vessels.filter(x => x.vesselId == seletedvesselidexcel)[0].vesselName;
