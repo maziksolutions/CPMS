@@ -47,6 +47,7 @@ export class CertificateDetailComponent implements OnInit {
   getlatestActionType: any;
   historyEditActionType: any;
   IssueType: any;
+  remarkstoShow: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   // ngOnDestroy() {
@@ -737,14 +738,14 @@ loadIssuedBy(){
           this.CloseHistoryModal();
           this.loadRenewalHistory();
           this.UpdateCertificateData(this.VesselCertificateId);
-          this.viewPDF(null);
+          this.viewPDF(null,null);
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
           this.CloseHistoryModal();
           this.loadRenewalHistory();
           this.UpdateCertificateData(this.VesselCertificateId);
-          this.viewPDF(null);
+          this.viewPDF(null,null);
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -827,7 +828,7 @@ loadIssuedBy(){
           this.CloseEditModal();
           this.loadRenewalHistory();
           this.rfm.actionType.setValue('');
-          this.viewPDF(null);
+          this.viewPDF(null,null);
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
@@ -835,7 +836,7 @@ loadIssuedBy(){
           this.CloseEditModal();
           this.loadRenewalHistory();
           this.rfm.actionType.setValue('');
-          this.viewPDF(null);
+          this.viewPDF(null,null);
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -876,14 +877,15 @@ loadIssuedBy(){
         if (data.message == "data added") {
           this.swal.success('Removed successfully.');
           this.loadRenewalHistory();
-          this.viewPDF(null);
+          this.viewPDF(null,null);
         }
         else {
 
         }
       });
   }
-  viewPDF(url) {
+  viewPDF(url, remarks) {    
+    this.remarkstoShow=remarks;
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
   }
   //#endregion

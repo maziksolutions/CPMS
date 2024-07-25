@@ -41,7 +41,7 @@
             </h4>
           </div>
           <div class="card-body border" style="padding-bottom: 0 !important;">
-            <div class="row"> 
+            <div class="row">
 
               <div class="col-md-3 mb-1">
                 <h6 class="text-900 mb-2">{{IssueType}} Issue Date</h6>
@@ -151,8 +151,7 @@
             <div class="card-body text-center border abc">
 
               <p-table #dt1 [value]="dataSourceRenewalHistory" [rowHover]="true" [scrollable]="true"
-                scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" 
-                [resizableColumns]="true"
+                scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true"
                 [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
                 currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
                 [rowsPerPageOptions]="[10,20,40,60]" responsiveLayout="stack" [paginator]="true"
@@ -200,7 +199,7 @@
                   </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
-                  <tr (click)="viewPDF(data.atachmentURL)">
+                  <tr (click)="viewPDF(data.atachmentURL, data.remarks)">
                     <td>
                       {{data.certificateNumber}}
                     </td>
@@ -214,18 +213,18 @@
                       {{data.actionType}}
                     </td>
                     <td>
-                      <button *ngIf="data.isEditable==true"  class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-pms-primary"
+                      <button *ngIf="data.isEditable==true"
+                        class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-pms-primary"
                         type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true"
                         aria-expanded="false"><i class="fas fa-ellipsis-h"></i></button>
 
                       <div class="dropdown-menu dropdown-menu-end border py-2" aria-labelledby="">
-                        
-                  
 
-                        <a type="button"
-                        class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
-                        data-bs-placement="top" aria-label="" pTooltip="View Certificate"
-                        tooltipPosition="bottom"><i class="fas fa-paperclip me-2"></i>View Certificate</a>     
+
+
+                        <a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
+                          data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="View Certificate"
+                          tooltipPosition="bottom"><i class="fas fa-paperclip me-2"></i>View Certificate</a>
 
 
 
@@ -234,12 +233,12 @@
                           pTooltip="Edit" (click)="getEditModatData(data.vesselCertificateHistoryId)"
                           tooltipPosition="bottom"><i class="fas fa-edit text-primary"></i> Edit Certificate</a>
 
-                          <a *ngIf="this.CertificateNumber!=null && data.isEditable==true" type="button"
+                        <a *ngIf="this.CertificateNumber!=null && data.isEditable==true" type="button"
                           class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
                           data-bs-placement="top" aria-label="" pTooltip="Remove Certificate"
-                          (click)="removeRenewalHistory(data.vesselCertificateHistoryId)"
-                          tooltipPosition="bottom"><i class="fas fa-trash text-danger me-2"></i>Remove Certificate</a>                        
-                            
+                          (click)="removeRenewalHistory(data.vesselCertificateHistoryId)" tooltipPosition="bottom"><i
+                            class="fas fa-trash text-danger me-2"></i>Remove Certificate</a>
+
                         <a *ngIf="this.CertificateNumber!=null && data.isEditable==true" type="button"
                           class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
                           data-bs-placement="top" aria-label="" pTooltip="Renew Certificate"
@@ -269,415 +268,443 @@
           </div>
         </div>
       </div>
-      <div class="col-md-5" style="min-height: 70vh !important">
-        <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
-
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-<div class="modal fade" id="openAddModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
-  <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
-    <div class="modal-content border-0">
-      <div class="modal-header">
-        <div class="col-xl-6 col-lg-12">
-          <h5 class="modal-title">Add Certificate Detail
-          </h5>
-        </div>
-        <div class="col-xl-6 col-lg-12">
-          <div class="form-inline float-end">
-            <button type="button" (click)="CloseModal()" class="btn btn-danger form-small m-r-5"
-              data-mdb-dismiss="modal">
-              <i class="fas fa-ban"></i>
-            </button>
-            <button type="submit" (click)="onSubmit()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
-              id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
-                class="fas fa-save"></i></button>
-          </div>
-        </div>
-      </div>
-      <div class="modal-body" style="font-weight: 400;">
-        <form [formGroup]="certificateForm">
-          <div class="row">
-            <div class="col-md-4 mb-3">
-              <h6 class="text-900 mb-2">Action Type</h6>
-              <select class="form-control form-small form-select" #drop1 (change)="TypeDropdown(drop1.value)"
-                formControlName="actionType">
-                <option value="" disabled selected>Select Type</option>
-                <option *ngIf="this.Initial==true && this.interimExists==false" value="Interim">Interim</option>
-                <option *ngIf="this.Shortterm==true && this.ShorttermExists==false" value="Shortterm">Short Term
-                </option>
-                <option *ngIf="this.Definitive==true && this.definitiveExists==false" value="Definitive">Definitive</option>
-                <option *ngIf="this.HasAnnual==true && this.annuallExists==false" value="Annual">Annual</option>
-                <option *ngIf="this.HasIntermediate==true && this.interExists==false" value="Intermediate">Intermediate
-                </option>
-              </select>
-            </div>
-
-            <div class="col-md-4 mb-3">
-              <h6 class="text-900 mb-2">Certificate Number</h6>
-              <input type="text" class="form-control form-small" formControlName="certificateNumber">
-            </div>
-            <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
-              <h6 class="text-900 mb-2">Ship Component</h6>
-              <fieldset class="form-group mb-0">
-                <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
-                  styleClass="d-block dropdownwithset" [suggestions]="selected"
-                  (completeMethod)="searchComponents($event)" (onSelect)="getEngPosts($event.value)">
-                  <ng-template let-selected pTemplate="item">
-                    <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-                      <div>
-                        {{selected.shipComponentDetails}}
-                      </div>
-                    </div>
-                  </ng-template>
-                </p-autoComplete>
-
-
-              </fieldset>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4 mb-3">
-              <fieldset class="form-group mb-0">
-                <label for="" class="m-b-5">Issued By</label>
-                <div class="dropdownwithset">
-                  <p-dropdown [options]="issuedBys" optionLabel="issuedByName" dataKey="issuedById"
-                    optionValue="issuedById" formControlName="issuedById" [filter]="true" filterBy="issuedByName"
-                    [showClear]="true" placeholder="Select Issued By">
-                    <ng-template pTemplate="issuedBys" let-selectedOption>
-                      <div class="flex align-items-center gap-2">
-                        <div>{{ selectedOption.issuedByName }}</div>
-                      </div>
-                    </ng-template>
-                    <ng-template let-country pTemplate="item">
-                      <div class="flex align-items-center gap-2">
-                        <div>{{ country.issuedByName }}</div>
-                      </div>
-                    </ng-template>
-                  </p-dropdown>
+      <div class="col-md-5" >
+        <div class="row g-3 mt-3">
+          <div class="col-md-12">
+            <div class="card-header bg-light border">
+              <div class="row flex-between-center">
+                <div class="col-auto align-self-center">
+                  <h5 class="me-2 fs--1 fw-bold">Certificate Preview
+                  </h5>
                 </div>
-              </fieldset>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md">
-              <div class="form-check form-check-inline">
-                <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard"
-                  (change)="CertificateCheckboxChange('IsOnboard')" [(ngModel)]="IsOnboard">
-                <label class="form-check-label" for="">Certificate is on board</label>
+                <div class="col-auto ms-auto">
+
+                </div>
               </div>
-              <div class="form-check form-check-inline">
-                <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice"
-                  (change)="CertificateCheckboxChange('isInOffice')" [(ngModel)]="isInOffice">
-                <label class="form-check-label" for="">Certificate is in the office</label>
+            </div>
+            <div class="card-body text-center border abc">             
+              <p style="text-align: left; font-size: 12px;">Remarks: {{remarkstoShow}}</p>
+               
+              <div class="row g-3 mt-3" style="min-height: 70vh !important">
+                <div class="col-md-12">
+                  <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
+                </div>
               </div>
             </div>
           </div>
-          <div class="row">
-
-            <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Definitive Issue Date</h6>
-              <input type="date" (change)="CalculateAddDates()" class="form-control form-small" id="issueDate"
-                formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
-            </div>
-
-            <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
-              <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
-            </div>
-
-            <div *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Interim Issue Date</h6>
-              <input type="date" class="form-control form-small" (change)="CalculateAddDates()" id="issueDate"
-                formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
-            </div>
-
-            <div *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Interim Expiry Date</h6>
-              <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
-            </div>
-            <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Shortterm Issue Date</h6>
-              <input type="date" class="form-control form-small" (change)="CalculateAddDates()" id="issueDate"
-                formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
-            </div>
-
-            <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Shortterm Expiry Date</h6>
-              <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
-            </div>
-            <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
-              <h6 class="text-900 mb-2">Last Annual</h6>
-              <input type="date" class="form-control form-small" id="lastAnnual" formControlName="lastAnnual"
-                (change)="CalculateAddDates()">
-            </div>
-
-
-            <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
-              <h6 class="text-900 mb-2">Annual Expiry</h6>
-              <input type="date" class="form-control form-small" id="nextAnnual" formControlName="nextAnnual">
-            </div>
-            <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
-              <h6 class="text-900 mb-2">Last Intermediate</h6>
-              <input type="date" class="form-control form-small" id="lastIntermediate"
-                formControlName="lastIntermediate" (change)="CalculateAddDates()">
-            </div>
-
-
-            <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
-              <h6 class="text-900 mb-2">Intermediate Expiry</h6>
-              <input type="date" class="form-control form-small" id="nextIntermediate"
-                formControlName="nextIntermediate">
-            </div>
-
-          </div>
-          <div class="row">
-            <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Definitive Remarks</h6>
-              <textarea class="form-control" style="min-height: 100px;" placeholder="Definitive Remarks"
-                maxlength="5000" formControlName="renewalRemarks"></textarea>
-              <!-- <input type="text"  class="form-control form-small" formControlName="renewalRemarks"> -->
-            </div>
-
-            <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
-              <h6 class="text-900 mb-2">Annual Remarks</h6>
-              <textarea class="form-control" style="min-height: 100px;" placeholder="Annual Remarks" maxlength="5000"
-                formControlName="annualRemarks"></textarea>
-              <!-- <input type="text" class="form-control form-small" formControlName="annualRemarks"> -->
-            </div>
-
-            <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
-              <h6 class="text-900 mb-2">Intermediate Remarks</h6>
-              <textarea class="form-control" style="min-height: 100px;" placeholder="Intermediate Remarks"
-                maxlength="5000" formControlName="intermediateRemarks"></textarea>
-              <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
-            </div>
-
-
-          </div>
-          <div class="row" *ngIf="this.fm.actionType.value!=''">
-            <div class="col-md">
-              <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
-                Select File</a>
-              <input style="display: none" accept="application/pdf" #attachments type="file"
-                (change)="handleFileInput($event)" #fileInput />
-            </div>
-            <div class="col-md">
-
-            </div>
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
 
-<div class="modal fade" id="openEditModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
-  <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
-    <div class="modal-content border-0">
-      <div class="modal-header">
-        <div class="col-xl-6 col-lg-12">
-          <h6 class="modal-title fw-bold">Update Detail (Definitive/Annual/Intermediate)
-          </h6>
-        </div>
-        <div class="col-xl-6 col-lg-12">
-          <div class="form-inline float-end">
-            <button type="button" (click)="CloseEditModal()" class="btn btn-danger form-small m-r-5"
-              data-mdb-dismiss="modal">
-              <i class="fas fa-ban"></i>
-            </button>
-            <button type="submit" (click)="onSubmitRenewal()" class="btn btn-primary form-small m-r-5"
-              data-bs-toggle="tooltip" [disabled]="renewCertificateForm.invalid || !renewCertificateForm.dirty"
-              id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
-                class="fas fa-save"></i></button>
+
+    <div class="modal fade" id="openAddModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+      aria-hidden="true">
+      <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <div class="col-xl-6 col-lg-12">
+              <h5 class="modal-title">Add Certificate Detail
+              </h5>
+            </div>
+            <div class="col-xl-6 col-lg-12">
+              <div class="form-inline float-end">
+                <button type="button" (click)="CloseModal()" class="btn btn-danger form-small m-r-5"
+                  data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+                <button type="submit" (click)="onSubmit()" class="btn btn-primary form-small m-r-5"
+                  data-bs-toggle="tooltip" id="btnSubmit" data-bs-placement="top" pTooltip="Save"
+                  tooltipPosition="bottom" aria-label=""><i class="fas fa-save"></i></button>
+              </div>
+            </div>
           </div>
+          <div class="modal-body" style="font-weight: 400;">
+            <form [formGroup]="certificateForm">
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Action Type</h6>
+                  <select class="form-control form-small form-select" #drop1 (change)="TypeDropdown(drop1.value)"
+                    formControlName="actionType">
+                    <option value="" disabled selected>Select Type</option>
+                    <option *ngIf="this.Initial==true && this.interimExists==false" value="Interim">Interim</option>
+                    <option *ngIf="this.Shortterm==true && this.ShorttermExists==false" value="Shortterm">Short Term
+                    </option>
+                    <option *ngIf="this.Definitive==true && this.definitiveExists==false" value="Definitive">Definitive
+                    </option>
+                    <option *ngIf="this.HasAnnual==true && this.annuallExists==false" value="Annual">Annual</option>
+                    <option *ngIf="this.HasIntermediate==true && this.interExists==false" value="Intermediate">
+                      Intermediate
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Certificate Number</h6>
+                  <input type="text" class="form-control form-small" formControlName="certificateNumber">
+                </div>
+                <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Ship Component</h6>
+                  <fieldset class="form-group mb-0">
+                    <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+                      styleClass="d-block dropdownwithset" [suggestions]="selected"
+                      (completeMethod)="searchComponents($event)" (onSelect)="getEngPosts($event.value)">
+                      <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                          <div>
+                            {{selected.shipComponentDetails}}
+                          </div>
+                        </div>
+                      </ng-template>
+                    </p-autoComplete>
 
 
+                  </fieldset>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Issued By</label>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="issuedBys" optionLabel="issuedByName" dataKey="issuedById"
+                        optionValue="issuedById" formControlName="issuedById" [filter]="true" filterBy="issuedByName"
+                        [showClear]="true" placeholder="Select Issued By">
+                        <ng-template pTemplate="issuedBys" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.issuedByName }}</div>
+                          </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ country.issuedByName }}</div>
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" id="" type="checkbox" formControlName="isOnboard"
+                      (change)="CertificateCheckboxChange('IsOnboard')" [(ngModel)]="IsOnboard">
+                    <label class="form-check-label" for="">Certificate is on board</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" id="" type="checkbox" formControlName="isInOffice"
+                      (change)="CertificateCheckboxChange('isInOffice')" [(ngModel)]="isInOffice">
+                    <label class="form-check-label" for="">Certificate is in the office</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+
+                <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Definitive Issue Date</h6>
+                  <input type="date" (change)="CalculateAddDates()" class="form-control form-small" id="issueDate"
+                    formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                </div>
+
+                <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Definitive Expiry Date</h6>
+                  <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
+                </div>
+
+                <div *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Interim Issue Date</h6>
+                  <input type="date" class="form-control form-small" (change)="CalculateAddDates()" id="issueDate"
+                    formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                </div>
+
+                <div *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Interim Expiry Date</h6>
+                  <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
+                </div>
+                <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Shortterm Issue Date</h6>
+                  <input type="date" class="form-control form-small" (change)="CalculateAddDates()" id="issueDate"
+                    formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                </div>
+
+                <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Shortterm Expiry Date</h6>
+                  <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
+                </div>
+                <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
+                  <h6 class="text-900 mb-2">Last Annual</h6>
+                  <input type="date" class="form-control form-small" id="lastAnnual" formControlName="lastAnnual"
+                    (change)="CalculateAddDates()">
+                </div>
+
+
+                <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
+                  <h6 class="text-900 mb-2">Annual Expiry</h6>
+                  <input type="date" class="form-control form-small" id="nextAnnual" formControlName="nextAnnual">
+                </div>
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
+                  <h6 class="text-900 mb-2">Last Intermediate</h6>
+                  <input type="date" class="form-control form-small" id="lastIntermediate"
+                    formControlName="lastIntermediate" (change)="CalculateAddDates()">
+                </div>
+
+
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
+                  <h6 class="text-900 mb-2">Intermediate Expiry</h6>
+                  <input type="date" class="form-control form-small" id="nextIntermediate"
+                    formControlName="nextIntermediate">
+                </div>
+
+              </div>
+              <div class="row">
+                <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Definitive Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Definitive Remarks"
+                    maxlength="5000" formControlName="renewalRemarks"></textarea>
+                  <!-- <input type="text"  class="form-control form-small" formControlName="renewalRemarks"> -->
+                </div>
+
+                <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
+                  <h6 class="text-900 mb-2">Annual Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Annual Remarks"
+                    maxlength="5000" formControlName="annualRemarks"></textarea>
+                  <!-- <input type="text" class="form-control form-small" formControlName="annualRemarks"> -->
+                </div>
+
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
+                  <h6 class="text-900 mb-2">Intermediate Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Intermediate Remarks"
+                    maxlength="5000" formControlName="intermediateRemarks"></textarea>
+                  <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
+                </div>
+
+
+              </div>
+              <div class="row" *ngIf="this.fm.actionType.value!=''">
+                <div class="col-md">
+                  <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                    Select File</a>
+                  <input style="display: none" accept="application/pdf" #attachments type="file"
+                    (change)="handleFileInput($event)" #fileInput />
+                </div>
+                <div class="col-md">
+
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
+          </div>
         </div>
       </div>
-      <div class="modal-body" style="font-weight: 400;">
-        <form [formGroup]="renewCertificateForm">
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Select Type</h6>
-              <select class="form-control form-small form-select" formControlName="actionType">
-                <option value="" disabled selected>Select Type</option>
-                <option
-                  *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Shortterm' || this.historyEditActionType=='Definitive'"
-                  value="Shortterm">Short Term</option>
-                <option
-                  *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Shortterm' || this.historyEditActionType=='Definitive'"
-                  value="Definitive">Definitive</option>
-                <option *ngIf="this.historyEditActionType=='Annual'" value="Annual">Annual</option>
-                <option *ngIf="this.historyEditActionType=='Intermediate'" value="Intermediate">Intermediate</option>
-              </select>
+    </div>
+
+
+    <div class="modal fade" id="openEditModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+      aria-hidden="true">
+      <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <div class="col-xl-6 col-lg-12">
+              <h6 class="modal-title fw-bold">Update Detail (Definitive/Annual/Intermediate)
+              </h6>
             </div>
-            <div class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Certificate Number</h6>
-              <input type="text" class="form-control form-small" formControlName="certificateNumber">
+            <div class="col-xl-6 col-lg-12">
+              <div class="form-inline float-end">
+                <button type="button" (click)="CloseEditModal()" class="btn btn-danger form-small m-r-5"
+                  data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+                <button type="submit" (click)="onSubmitRenewal()" class="btn btn-primary form-small m-r-5"
+                  data-bs-toggle="tooltip" [disabled]="renewCertificateForm.invalid || !renewCertificateForm.dirty"
+                  id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
+                    class="fas fa-save"></i></button>
+              </div>
+
+
             </div>
           </div>
-          <div class="row">
-            <div *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Shortterm'"
-              class="col-md-6 mb-3">
-              <h6 *ngIf="this.rfm.actionType.value=='Definitive'" class="text-900 mb-2">Definitive Date</h6>
-              <h6 *ngIf="this.rfm.actionType.value=='Shortterm'" class="text-900 mb-2">Shortterm Date</h6>
-              <input type="date" class="form-control form-small" formControlName="issueDate"
-                [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
-            </div>
-            <div class="col-md-6 mb-3"
-              *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Shortterm'">
-              <h6 *ngIf="this.rfm.actionType.value=='Definitive'" class="text-900 mb-2">Next Definitive Date</h6>
-              <h6 *ngIf="this.rfm.actionType.value=='Shortterm'" class="text-900 mb-2">Next Shortterm Date</h6>
-              <h6 *ngIf="this.rfm.actionType.value=='Annual'" class="text-900 mb-2">Next Annual Date</h6>
-              <input type="date" class="form-control form-small" formControlName="expiryDate">
-            </div>
-            <div *ngIf="this.rfm.actionType.value=='Annual' || this.rfm.actionType.value=='Intermediate'"
-              class="col-md-6 mb-3">
-              <h6 *ngIf="this.rfm.actionType.value=='Annual'" class="text-900 mb-2">Annual Carried Date</h6>
-              <h6 *ngIf="this.rfm.actionType.value=='Intermediate'" class="text-900 mb-2">Intermediate Carried Date</h6>
-              <input type="date" class="form-control form-small" formControlName="issueDate"
-                [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
-            </div>
-            <div *ngIf="this.rfm.actionType.value=='Annual'|| this.rfm.actionType.value=='Intermediate'"
-              class="col-md-6 mb-3">
-              <h6 *ngIf="this.rfm.actionType.value=='Annual'" class="text-900 mb-2">Next Annual Date</h6>
-              <h6 *ngIf="this.rfm.actionType.value=='Intermediate'" class="text-900 mb-2">Next Intermediate Date</h6>
-              <input type="date" class="form-control form-small" formControlName="expiryDate">
-            </div>
+          <div class="modal-body" style="font-weight: 400;">
+            <form [formGroup]="renewCertificateForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Select Type</h6>
+                  <select class="form-control form-small form-select" formControlName="actionType">
+                    <option value="" disabled selected>Select Type</option>
+                    <option
+                      *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Shortterm' || this.historyEditActionType=='Definitive'"
+                      value="Shortterm">Short Term</option>
+                    <option
+                      *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Shortterm' || this.historyEditActionType=='Definitive'"
+                      value="Definitive">Definitive</option>
+                    <option *ngIf="this.historyEditActionType=='Annual'" value="Annual">Annual</option>
+                    <option *ngIf="this.historyEditActionType=='Intermediate'" value="Intermediate">Intermediate
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Certificate Number</h6>
+                  <input type="text" class="form-control form-small" formControlName="certificateNumber">
+                </div>
+              </div>
+              <div class="row">
+                <div *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Shortterm'"
+                  class="col-md-6 mb-3">
+                  <h6 *ngIf="this.rfm.actionType.value=='Definitive'" class="text-900 mb-2">Definitive Date</h6>
+                  <h6 *ngIf="this.rfm.actionType.value=='Shortterm'" class="text-900 mb-2">Shortterm Date</h6>
+                  <input type="date" class="form-control form-small" formControlName="issueDate"
+                    [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
+                </div>
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Shortterm'">
+                  <h6 *ngIf="this.rfm.actionType.value=='Definitive'" class="text-900 mb-2">Next Definitive Date</h6>
+                  <h6 *ngIf="this.rfm.actionType.value=='Shortterm'" class="text-900 mb-2">Next Shortterm Date</h6>
+                  <h6 *ngIf="this.rfm.actionType.value=='Annual'" class="text-900 mb-2">Next Annual Date</h6>
+                  <input type="date" class="form-control form-small" formControlName="expiryDate">
+                </div>
+                <div *ngIf="this.rfm.actionType.value=='Annual' || this.rfm.actionType.value=='Intermediate'"
+                  class="col-md-6 mb-3">
+                  <h6 *ngIf="this.rfm.actionType.value=='Annual'" class="text-900 mb-2">Annual Carried Date</h6>
+                  <h6 *ngIf="this.rfm.actionType.value=='Intermediate'" class="text-900 mb-2">Intermediate Carried Date
+                  </h6>
+                  <input type="date" class="form-control form-small" formControlName="issueDate"
+                    [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
+                </div>
+                <div *ngIf="this.rfm.actionType.value=='Annual'|| this.rfm.actionType.value=='Intermediate'"
+                  class="col-md-6 mb-3">
+                  <h6 *ngIf="this.rfm.actionType.value=='Annual'" class="text-900 mb-2">Next Annual Date</h6>
+                  <h6 *ngIf="this.rfm.actionType.value=='Intermediate'" class="text-900 mb-2">Next Intermediate Date
+                  </h6>
+                  <input type="date" class="form-control form-small" formControlName="expiryDate">
+                </div>
 
-            <!-- <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+                <!-- <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
   <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Date</h6>
   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
   <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
   <input type="date" class="form-control form-small" formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
   </div> -->
-            <!-- <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+                <!-- <div class="col-md-6 mb-3" *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
     <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Definitive Date</h6>
     <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
     <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
     <input type="date" class="form-control form-small" formControlName="expiryDate">
     </div> -->
+              </div>
+              <div class="row">
+                <div class="col-md-12 mb-3"
+                  *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+                  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
+                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
+                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
+                    formControlName="remarks"></textarea>
+                  <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md">
+                  <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                    Select File</a>
+                  <input style="display: none" accept="application/pdf" #attachments type="file"
+                    (change)="handleFileInput($event)" #fileInput />
+                </div>
+              </div>
+            </form>
           </div>
-          <div class="row">
-            <div class="col-md-12 mb-3"
-              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-              <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
-              <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
-              <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
-              <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
-                formControlName="remarks"></textarea>
-              <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md">
-              <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
-                Select File</a>
-              <input style="display: none" accept="application/pdf" #attachments type="file"
-                (change)="handleFileInput($event)" #fileInput />
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-
-<div class="modal fade" id="openEditHistoryModal" tabindex="-1" role="dialog"
-  aria-labelledby="authentication-modal-label" aria-hidden="true">
-  <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
-    <div class="modal-content border-0">
-      <div class="modal-header">
-        <div class="col-xl-6 col-lg-12">
-          <h6 class="modal-title fw-bold">Update Detail
-          </h6>
-        </div>
-        <div class="col-xl-6 col-lg-12">
-          <div class="form-inline float-end">
-            <button type="button" (click)="CloseHistoryModal()" class="btn btn-danger form-small m-r-5"
-              data-mdb-dismiss="modal">
-              <i class="fas fa-ban"></i>
-            </button>
-            <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5"
-              data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid || !CertificateHistory.dirty"
-              id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
-                class="fas fa-save"></i></button>
-          </div>
-
-
         </div>
       </div>
-      <div class="modal-body" style="font-weight: 400;">
-        <form [formGroup]="CertificateHistory">
-          <div class="row">
+    </div>
 
-            <div class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Certificate Number</h6>
-              <input type="text" class="form-control form-small" formControlName="certificateNumber">
+
+
+
+    <div class="modal fade" id="openEditHistoryModal" tabindex="-1" role="dialog"
+      aria-labelledby="authentication-modal-label" aria-hidden="true">
+      <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <div class="col-xl-6 col-lg-12">
+              <h6 class="modal-title fw-bold">Update Detail
+              </h6>
             </div>
-            <div class="col-md-6 mb-3">
-              <h6 class="text-900 mb-2">Type</h6>
-              <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)"
-                formControlName="type">
-                <option value="" disabled selected>Select Type</option>
-                <option *ngIf="this.Interim==true" value="Interim">Interim</option>
-                <option *ngIf="this.Definitive==true" value="Definitive">Definitive</option>
-                <option *ngIf="this.Shortterm==true" value="ShortTerm">Short Term</option>
-              </select>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-6 mb-3"
-              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-              <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Date</h6>
-              <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
-              <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
-              <input type="date" class="form-control form-small" formControlName="issueDate"
-                [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
-            </div>
-            <div class="col-md-6 mb-3"
-              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-              <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Definitive Date</h6>
-              <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
-              <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
-              <!-- <h6 class="text-900 mb-2">Expiry Date</h6> -->
-              <input type="date" class="form-control form-small" formControlName="expiryDate">
+            <div class="col-xl-6 col-lg-12">
+              <div class="form-inline float-end">
+                <button type="button" (click)="CloseHistoryModal()" class="btn btn-danger form-small m-r-5"
+                  data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+                <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5"
+                  data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid || !CertificateHistory.dirty"
+                  id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
+                    class="fas fa-save"></i></button>
+              </div>
+
+
             </div>
           </div>
-          <div class="row">
-            <div class="col-md-12 mb-3"
-              *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-              <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
-              <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
-              <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
-              <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
-                formControlName="remarks"></textarea>
-              <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
-            </div>
+          <div class="modal-body" style="font-weight: 400;">
+            <form [formGroup]="CertificateHistory">
+              <div class="row">
+
+                <div class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Certificate Number</h6>
+                  <input type="text" class="form-control form-small" formControlName="certificateNumber">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Type</h6>
+                  <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)"
+                    formControlName="type">
+                    <option value="" disabled selected>Select Type</option>
+                    <option *ngIf="this.Interim==true" value="Interim">Interim</option>
+                    <option *ngIf="this.Definitive==true" value="Definitive">Definitive</option>
+                    <option *ngIf="this.Shortterm==true" value="ShortTerm">Short Term</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+                  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Date</h6>
+                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Carried Date</h6>
+                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Carried Date</h6>
+                  <input type="date" class="form-control form-small" formControlName="issueDate"
+                    [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
+                </div>
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+                  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Next Definitive Date</h6>
+                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Next Intermediate Date</h6>
+                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Next Annual Date</h6>
+                  <!-- <h6 class="text-900 mb-2">Expiry Date</h6> -->
+                  <input type="date" class="form-control form-small" formControlName="expiryDate">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12 mb-3"
+                  *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
+                  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
+                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
+                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
+                    formControlName="remarks"></textarea>
+                  <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md">
+                  <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                    Select File</a>
+                  <input style="display: none" accept="application/pdf" #attachments type="file"
+                    (change)="handleFileInput($event)" #fileInput />
+                </div>
+              </div>
+            </form>
           </div>
-          <div class="row">
-            <div class="col-md">
-              <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
-                Select File</a>
-              <input style="display: none" accept="application/pdf" #attachments type="file"
-                (change)="handleFileInput($event)" #fileInput />
-            </div>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
-  </div>
-</div>
