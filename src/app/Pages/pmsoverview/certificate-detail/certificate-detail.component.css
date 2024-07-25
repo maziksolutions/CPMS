@@ -16,3 +16,7 @@ input[type="checkbox"][readonly] {
 ::ng-deep .p-dropdown-clear-icon {
   margin-top: -.45rem !important;
 }
+
+::ng-deep .minHeight .p-datatable-wrapper {
+  min-height: 300px !important;
+}

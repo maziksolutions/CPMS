@@ -1,188 +1,198 @@
 <div class="card px-3 py-2 mb-3">
-    <!--/.bg-holder-->
+  <!--/.bg-holder-->
 
-    <div class="position-relative">
-      <div class="row">
+  <div class="position-relative">
+    <div class="row">
       <div class="col-lg-3">
-          <h5 class="mb-0">Certificate Explorer</h5>
-            <span class="btn-sm ps-0 text-primary fw-bold">Configuration<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
-            <span class="btn-sm p-0">Certificate Explorer</span>
-        </div>
-        <div class="col-lg-9">
-            <form [formGroup]="searchForm" >
-              <div class="form-inline float-end mt-2">
-                <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadData($any($event.target).value)">
-                  <option selected="" value="0">Active Data</option>
-                  <option value="1">Archive Data</option>
-                  <option value="2">All Data</option>
-              </select>
-              <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilter()"
-                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                        <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
-                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                        data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
-                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-                        <button class="btn btn-primary form-small m-r-5"
-                        type="button" data-bs-toggle="tooltip"
-                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                        <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
-                        data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
-                            class="fas fa-trash text-danger"></i></a>
-                            <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
-                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
-                                class="fas fa-trash-restore text-primary"></i></a>
-                            <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
-                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
-                                class="fas fa-trash-restore text-primary"></i></a>
-              </div>
-            </form>
-        </div>
+        <h5 class="mb-0">Certificate Explorer</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold">Configuration<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span>
+        <span class="btn-sm p-0">Certificate Explorer</span>
+      </div>
+      <div class="col-lg-9">
+        <form [formGroup]="searchForm">
+          <div class="form-inline float-end mt-2">
+            <select class="form-control form-small form-select" formControlName="status" #docStatus
+              (change)="loadData($any($event.target).value)">
+              <option selected="" value="0">Active Data</option>
+              <option value="1">Archive Data</option>
+              <option value="2">All Data</option>
+            </select>
+            <span class="p-l-10 p-r-10 mm-t-3">|</span>
+            <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
+              placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+            <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+              data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom" aria-label=""><i
+                class="fa fa-search" aria-hidden="true"></i></button>
+            <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+              data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+              (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            <span class="p-l-10 p-r-10 mm-t-3">|</span>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1"
+              type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button"
+              data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button"
+              data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+          </div>
+        </form>
       </div>
     </div>
-        
   </div>
-  <div class="card mb-3">
-    <div class="card-body">
-      <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 150px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20"
-            responsiveLayout="stack"
-            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-             [(selection)]="selection" 
-            >
-              <ng-template pTemplate="header">
-                <tr >
-                  <th style="width:50px !important;" pResizableColumn>
-                    <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
-                </th>
-      
-                  <th pSortableColumn="vesselName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Vessel
-                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="vesselName"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="groupName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Group
-                      <p-columnFilter type="text" field="groupName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="groupName"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="certificateName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Name
-                      <p-columnFilter type="text" field="certificateName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="certificateName"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="type" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Type
-                      <p-columnFilter type="text" field="type" display="menu"></p-columnFilter>
-                      <p-sortIcon field="type"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="certificateNumber" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Number
-                      <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
-                      <p-sortIcon field="certificateNumber"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="issueDate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Done date
-                      <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="issueDate"></p-sortIcon>
-                    </div>      
-                  </th>
 
-                  <th pSortableColumn="expiryDate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Due date
-                      <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="expiryDate"></p-sortIcon>
-                    </div>      
-                  </th>
+</div>
+<div class="card mb-3">
+  <div class="card-body">
+    <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 150px)"
+      dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:50px !important;" pResizableColumn>
+            <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+          </th>
 
-                  <th pSortableColumn="dueEnd" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Due Period
-                      <p-columnFilter type="text" field="dueEnd" display="menu"></p-columnFilter>
-                      <p-sortIcon field="dueEnd"></p-sortIcon>
-                    </div>      
-                  </th>
+          <th pSortableColumn="vesselName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Vessel
+              <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+              <p-sortIcon field="vesselName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="groupName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Group
+              <p-columnFilter type="text" field="groupName" display="menu"></p-columnFilter>
+              <p-sortIcon field="groupName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="certificateName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Name
+              <p-columnFilter type="text" field="certificateName" display="menu"></p-columnFilter>
+              <p-sortIcon field="certificateName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="type" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Type
+              <p-columnFilter type="text" field="type" display="menu"></p-columnFilter>
+              <p-sortIcon field="type"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="certificateNumber" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Number
+              <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
+              <p-sortIcon field="certificateNumber"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="issueDate" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Done date
+              <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
+              <p-sortIcon field="issueDate"></p-sortIcon>
+            </div>
+          </th>
 
-                  <!-- <th pSortableColumn="expiryDate" pResizableColumn >
+          <th pSortableColumn="expiryDate" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Due date
+              <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+              <p-sortIcon field="expiryDate"></p-sortIcon>
+            </div>
+          </th>
+
+          <th pSortableColumn="dueEnd" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Due Period
+              <p-columnFilter type="text" field="dueEnd" display="menu"></p-columnFilter>
+              <p-sortIcon field="dueEnd"></p-sortIcon>
+            </div>
+          </th>
+
+          <!-- <th pSortableColumn="expiryDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Expiry Status
                       <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="expiryDate"></p-sortIcon>
                     </div>      
                   </th> -->
-                 
-                  <th pSortableColumn="location" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                     Location
-                      <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
-                      <p-sortIcon field="location"></p-sortIcon>
-                    </div>      
-                  </th>                 
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="body" let-data>
-                <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}" [ngClass]="{'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
-                  <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>     
-                    <!-- &nbsp;
+
+          <th pSortableColumn="location" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Location
+              <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
+              <p-sortIcon field="location"></p-sortIcon>
+            </div>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-data>
+        <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}"
+          [ngClass]="{'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
+          <td>
+            <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            <!-- &nbsp;
                     <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
                     }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span> -->
-                </td>
-      
-                <td>
-                  <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>     
-                </td>
-                <td>
-                  <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}" tooltipPosition="bottom">{{data.groupName}}</span>
-              </td>
-              <td><a *ngIf="rights?.ammendRight" routerLink="/pmsOverview/certificateDetail/{{data.vesselCertificateId}}"  pTooltip="Detail" tooltipPosition="bottom">
-                <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}" tooltipPosition="bottom">{{data.certificateName}}</span>  
-              </a> 
-              </td>
-              <td>
-                <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type}}" tooltipPosition="bottom">{{data.type}}</span>
-               </td>
-               <td>
-                <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">{{data.certificateNumber}}</span>
-               </td>
-               <td>
-               <span [ngClass]="{'red':data.isDeleted==true}">{{data.issueDate |date:'dd-MMM-yyyy'}} </span>  
-               </td>
-               <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>  
-                </td>
-               <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.dueStart |date:'dd-MMM-yyyy'}} - {{data.dueEnd |date:'dd-MMM-yyyy'}}</span>  
-                </td>  
-                <!-- <td>
+          </td>
+
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}"
+              tooltipPosition="bottom">{{data.groupName}}</span>
+          </td>
+          <td><a *ngIf="rights?.ammendRight" routerLink="/pmsOverview/certificateDetail/{{data.vesselCertificateId}}"
+              pTooltip="Detail" tooltipPosition="bottom">
+              <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}"
+                tooltipPosition="bottom">{{data.certificateName}}</span>
+            </a>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type}}"
+              tooltipPosition="bottom">{{data.type}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}"
+              tooltipPosition="bottom">{{data.certificateNumber}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.issueDate |date:'dd-MMM-yyyy'}} </span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.dueStart |date:'dd-MMM-yyyy'}} - {{data.dueEnd
+              |date:'dd-MMM-yyyy'}}</span>
+          </td>
+          <!-- <td>
                   <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryStatus}}</span>  
                 </td> -->
-<td>
-  <span [ngClass]="{'red':data.isDeleted==true}">{{data.location}}</span>  
-</td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.location}}</span>
+          </td>
 
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage">
-                <tr>
-                  <td colspan="7" style="text-align: center;">No Data found.</td>
-                </tr>
-              </ng-template>
-            </p-table>
-            <div class="flex justify-content-center">
-              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-          </div>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" style="text-align: center;">No Data found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    <div class="flex justify-content-center">
+      <p-paginator [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries"
+        (onPageChange)="onPageChange($event)" [rows]="rows" [totalRecords]="this.PageTotal"
+        [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
     </div>
   </div>
+</div>
