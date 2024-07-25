@@ -77,87 +77,68 @@
                       <p-sortIcon field="certificateName"></p-sortIcon>
                     </div>      
                   </th>
+                  <th pSortableColumn="type" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Type
+                      <p-columnFilter type="text" field="type" display="menu"></p-columnFilter>
+                      <p-sortIcon field="type"></p-sortIcon>
+                    </div>      
+                  </th>
                   <th pSortableColumn="certificateNumber" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Code
+                      Number
                       <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
                       <p-sortIcon field="certificateNumber"></p-sortIcon>
                     </div>      
                   </th>
                   <th pSortableColumn="issueDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Issue Date
+                      Issue date
                       <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="issueDate"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="lastAnnual" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Last Annual
-                      <p-columnFilter type="text" field="lastAnnual" display="menu"></p-columnFilter>
-                      <p-sortIcon field="lastAnnual"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="nextAnnual" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Next Annual
-                      <p-columnFilter type="text" field="nextAnnual" display="menu"></p-columnFilter>
-                      <p-sortIcon field="nextAnnual"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="lastIntermediate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Last Intermediate
-                      <p-columnFilter type="text" field="lastIntermediate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="lastIntermediate"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="nextIntermediate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Next Intermediate
-                      <p-columnFilter type="text" field="nextIntermediate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="nextIntermediate"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="isOnboard" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Is on Board	
-                      <p-columnFilter type="text" field="isOnboard" display="menu"></p-columnFilter>
-                      <p-sortIcon field="isOnboard"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="isInOffice" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Is in the Office
-                      <p-columnFilter type="text" field="isInOffice" display="menu"></p-columnFilter>
-                      <p-sortIcon field="isInOffice"></p-sortIcon>
-                    </div>      
-                  </th>
+
                   <th pSortableColumn="expiryDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Expiry Date	
+                      Expiry date
                       <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
                       <p-sortIcon field="expiryDate"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="Status" pResizableColumn >
+
+                  <th pSortableColumn="dueEnd" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                      Status	
-                      <p-columnFilter type="text" field="Status" display="menu"></p-columnFilter>
-                      <p-sortIcon field="Status"></p-sortIcon>
+                      Due Period
+                      <p-columnFilter type="text" field="dueEnd" display="menu"></p-columnFilter>
+                      <p-sortIcon field="dueEnd"></p-sortIcon>
                     </div>      
                   </th>
+
+                  <!-- <th pSortableColumn="expiryDate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Expiry Status
+                      <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="expiryDate"></p-sortIcon>
+                    </div>      
+                  </th> -->
+                 
+                  <th pSortableColumn="location" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                     Certificate Location
+                      <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
+                      <p-sortIcon field="location"></p-sortIcon>
+                    </div>      
+                  </th>                 
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
-                <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}">
+                <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}" [ngClass]="{'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
                   <td>
                     <p-tableCheckbox [value]="data"></p-tableCheckbox>     
-                    &nbsp;
+                    <!-- &nbsp;
                     <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
-                    }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span>
-                    <span *ngIf="data.annualStatus!=''"[ngClass]="{'due': data.annualStatus === 'Due Annual', 'overdue': data.annualStatus === 'Overdue Annual'}"  pTooltip="{{data.annualStatus}}" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5"></i> </span>
-                    <span *ngIf="data.intermediateStatus!=''" [ngClass]="{'due': data.intermediateStatus === 'Due Intermediate', 'overdue': data.intermediateStatus === 'Overdue Intermediate'}" pTooltip="{{data.intermediateStatus}}" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5"></i></span>
+                    }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span> -->
                 </td>
       
                 <td>
@@ -170,37 +151,26 @@
                 <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}" tooltipPosition="bottom">{{data.certificateName}}</span>  
               </a> 
               </td>
+              <td>
+                <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type}}" tooltipPosition="bottom">{{data.type}}</span>
+               </td>
                <td>
                 <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">{{data.certificateNumber}}</span>
                </td>
                <td>
-               <span [ngClass]="{'red':data.isDeleted==true}">{{data.issueDate |date:'dd-MMM-yyyy'}}</span>  
+               <span [ngClass]="{'red':data.isDeleted==true}">{{data.issueDate |date:'dd-MMM-yyyy'}} </span>  
                </td>
                <td>
-          <span [ngClass]="{'red':data.isDeleted==true}">{{data.lastAnnual |date:'dd-MMM-yyyy'}}</span>  
-      </td>
-      <td>
-        <span [ngClass]="{'red':data.isDeleted==true}">{{data.nextAnnual |date:'dd-MMM-yyyy'}}</span> 
-    </td>
-    <td>
-      <span [ngClass]="{'red':data.isDeleted==true}">{{data.lastIntermediate |date:'dd-MMM-yyyy'}}</span>
-  </td>
-  <td>
-    <span [ngClass]="{'red':data.isDeleted==true}">{{data.nextIntermediate |date:'dd-MMM-yyyy'}}</span> 
-</td>
+                <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>  
+                </td>
+               <td>
+                <span [ngClass]="{'red':data.isDeleted==true}">{{data.dueStart |date:'dd-MMM-yyyy'}} - {{data.dueEnd |date:'dd-MMM-yyyy'}}</span>  
+                </td>  
+                <!-- <td>
+                  <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryStatus}}</span>  
+                </td> -->
 <td>
-  <span [ngClass]="{'red':data.isDeleted==true}">{{data.isOnboard==true?'Yes':'No'}}</span>
-</td> 
-<td>
-  <span [ngClass]="{'red':data.isDeleted==true}">{{data.isInOffice==true?'Yes':'No'}}</span>  
-</td>
-<td>
-  <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>
-</td>
-<td>
- {{data.expiryStatus?data.expiryStatus:''}}
- {{data.annualStatus?data.annualStatus:''}}
- {{data.intermediateStatus?data.intermediateStatus:''}}
+  <span [ngClass]="{'red':data.isDeleted==true}">{{data.location}}</span>  
 </td>
 
                 </tr>

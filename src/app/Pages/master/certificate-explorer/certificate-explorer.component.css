@@ -2,12 +2,12 @@
 {
   color:#fa0505 !important;
 }
-.overdue
+.overdue td>span
 {
 color: #f54141 !important;
 font-weight: 600;
 }
-.due
+.due td>span
 {
   color: orange !important;  
   font-weight: 600;  
