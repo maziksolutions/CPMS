@@ -48,6 +48,7 @@ export class CertificateDetailComponent implements OnInit {
   historyEditActionType: any;
   IssueType: any;
   remarkstoShow: any;
+  urlToOpen: any="";
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   // ngOnDestroy() {
@@ -684,7 +685,7 @@ loadIssuedBy(){
     } else {
       this.HasIntermediateType = false;
     }
-    if (drop == 'Renewal') {
+    if (drop == 'Definitive') {
       this.RenewalType = true;
       this.rfm.actionType.setValue('Definitive');
       this.fm.lastAnnual.setValue('');
@@ -763,7 +764,7 @@ loadIssuedBy(){
 
 
   }
-  getEditModatData(id) {
+  getEditModalHistory(id) {
     this.VesselCertificateHistoryId = id;
     this.fileToUpload==null;
     this.shipmasterService.getRenewalHistoryById(id)
@@ -780,7 +781,7 @@ loadIssuedBy(){
           else {
             this.HasIntermediateType = false;
           }
-          if (response.data.actionType == 'Renewal' || response.data.actionType == 'Definitive') {
+          if (response.data.actionType == 'Definitive') {
             this.RenewalType = true;
           }
           else {
@@ -797,6 +798,12 @@ loadIssuedBy(){
           }
           else {
             this.ShorttermType = false;
+          }
+          if (response.data.actionType == 'Interim') {
+            this.InterimType = true;
+          }
+          else {
+            this.InterimType = false;
           }
           $("#openEditHistoryModal").modal('show');
         }
@@ -880,7 +887,7 @@ loadIssuedBy(){
   removeRenewalHistory(id) {
     var message = ""
     var title = "";
- message = "Archived successfully.";
+    message = "Archived successfully.";
         title = "you want to remove certificate."
         if (id > 0) {
           Swal.fire({
@@ -897,6 +904,7 @@ loadIssuedBy(){
                 if (data.message == "data added") {
                   this.swal.success('Removed successfully.');
                   this.loadRenewalHistory();
+                  this.UpdateCertificateData(this.VesselCertificateId);
                   this.viewPDF(null, null);
                 }
                 else {
@@ -907,8 +915,9 @@ loadIssuedBy(){
       });
   }
 }
-viewPDF(url, remarks) {    
-  this.remarkstoShow=remarks;
+viewPDF(url, remarks) { 
+    this.urlToOpen=environment.url + url;   
+    this.remarkstoShow=remarks;
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
   }
   //#endregion
