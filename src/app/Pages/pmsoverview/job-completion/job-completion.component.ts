@@ -402,11 +402,11 @@ export class JobCompletionComponent implements OnInit{
    // this.swal.error('Please enter the Current Counter Reading.');
    // return;
  }
- if(this.fm.currentCounterValue.value!='' && this.fm.currentCounterValue.value!=null && this.fm.currentCounterValue.value<=this.fm.lastCounterValue.value){
-   message += '-Please enter the current counter reading greater then last counter reading.\n';
-   // this.swal.error('Please enter the current counter reading greater then last counter reading.');
-   // return;
- }
+//  if(this.fm.currentCounterValue.value!='' && this.fm.currentCounterValue.value!=null && this.fm.currentCounterValue.value<=this.fm.lastCounterValue.value){
+//    message += '-Please enter the current counter reading greater then last counter reading.\n';
+//    // this.swal.error('Please enter the current counter reading greater then last counter reading.');
+//    // return;
+//  }
  if(this.fm.maintenanceCause.value==''){
    $("#maintenanceCause").addClass('ng-invalid');
    message += '-Please select the maintenance cause.\n';
