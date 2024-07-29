@@ -423,13 +423,13 @@
                   <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
                 </div>
                 <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
-                  <h6 class="text-900 mb-2">Shortterm Issue Date</h6>
+                  <h6 class="text-900 mb-2">Short Term Issue Date</h6>
                   <input type="date" class="form-control form-small" (change)="CalculateAddDates()" id="issueDate"
                     formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
                 </div>
 
                 <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
-                  <h6 class="text-900 mb-2">Shortterm Expiry Date</h6>
+                  <h6 class="text-900 mb-2">Short Term Expiry Date</h6>
                   <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
                 </div>
                 <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
@@ -481,6 +481,20 @@
                     maxlength="5000" formControlName="intermediateRemarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
                 </div>
+                <div class="col-md-6 mb-3"
+                  *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true">
+                  <h6 class="text-900 mb-2">Interim Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Interim Remarks"
+                    maxlength="5000" formControlName="renewalRemarks"></textarea>
+                  <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
+                </div>
+                <div class="col-md-6 mb-3"
+                *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true">
+                <h6 class="text-900 mb-2">Short Term Remarks</h6>
+                <textarea class="form-control" style="min-height: 100px;" placeholder="Short Term Remarks"
+                  maxlength="5000" formControlName="renewalRemarks"></textarea>
+                <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
+              </div>
 
 
               </div>
@@ -671,7 +685,7 @@
                   *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true || this.ShorttermType==true || this.InterimType==true">
                   <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
                   <h6 *ngIf="this.InterimType==true" class="text-900 mb-2">Interim Remarkse</h6>
-                  <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Short Remarks</h6>
+                  <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Short Term Remarks</h6>
                   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
                   <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
