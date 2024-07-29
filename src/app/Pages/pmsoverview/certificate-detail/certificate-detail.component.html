@@ -44,12 +44,12 @@
             <div class="row">
 
               <div class="col-md-3 mb-1">
-                <h6 class="text-900 mb-2">{{IssueType}} Issue Date</h6>
+                <h6 class="text-900 mb-2">{{IssueType==null?'Definitive':IssueType}} Issue Date</h6>
                 <input type="date" class="form-control form-small" formControlName="issueDate" readonly>
               </div>
 
               <div class="col-md-3 mb-1">
-                <h6 class="text-900 mb-2">{{IssueType}} Expiry Date</h6>
+                <h6 class="text-900 mb-2">{{IssueType==null?'Definitive':IssueType}} Expiry Date</h6>
                 <input type="date" class="form-control form-small" formControlName="expiryDate" readonly>
               </div>
 
@@ -278,7 +278,7 @@
                   </h5>
                 </div>
                 <div class="col-auto ms-auto">
-<a class="fs--2" *ngIf="urlToOpen!=''" href="{{urlToOpen}}" target="_blank">Open in New tab </a>
+<a class="fs--2" *ngIf="urlToOpen!=null" href="{{urlToOpen}}" target="_blank">Open in New tab </a>
                 </div>
               </div>
             </div>
@@ -295,7 +295,6 @@
         </div>
       </div>
     </div>
-
 
 
     <div class="modal fade" id="openAddModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
@@ -332,8 +331,8 @@
                     </option>
                     <option *ngIf="this.Definitive==true && this.definitiveExists==false" value="Definitive">Definitive
                     </option>
-                    <option *ngIf="this.HasAnnual==true && this.annuallExists==false" value="Annual">Annual</option>
-                    <option *ngIf="this.HasIntermediate==true && this.interExists==false" value="Intermediate">
+                    <option *ngIf="this.HasAnnual==true && this.annuallExists==false && this.IssueType!=null" value="Annual">Annual</option>
+                    <option *ngIf="this.HasIntermediate==true && this.interExists==false && this.IssueType!=null" value="Intermediate">
                       Intermediate
                     </option>
                   </select>
@@ -460,35 +459,35 @@
 
               </div>
               <div class="row">
-                <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-6 mb-3">
+                <div *ngIf="this.fm.actionType.value=='Definitive' && this.Definitive==true" class="col-md-12 mb-3">
                   <h6 class="text-900 mb-2">Definitive Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Definitive Remarks"
                     maxlength="5000" formControlName="renewalRemarks"></textarea>
                   <!-- <input type="text"  class="form-control form-small" formControlName="renewalRemarks"> -->
                 </div>
 
-                <div class="col-md-6 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
+                <div class="col-md-12 mb-3" *ngIf="this.fm.actionType.value=='Annual' && this.HasAnnual==true">
                   <h6 class="text-900 mb-2">Annual Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Annual Remarks"
                     maxlength="5000" formControlName="annualRemarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="annualRemarks"> -->
                 </div>
 
-                <div class="col-md-6 mb-3"
+                <div class="col-md-12 mb-3"
                   *ngIf="this.fm.actionType.value=='Intermediate' && this.HasIntermediate==true">
                   <h6 class="text-900 mb-2">Intermediate Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Intermediate Remarks"
                     maxlength="5000" formControlName="intermediateRemarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
                 </div>
-                <div class="col-md-6 mb-3"
+                <div class="col-md-12 mb-3"
                   *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true">
                   <h6 class="text-900 mb-2">Interim Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Interim Remarks"
                     maxlength="5000" formControlName="renewalRemarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
                 </div>
-                <div class="col-md-6 mb-3"
+                <div class="col-md-12 mb-3"
                 *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true">
                 <h6 class="text-900 mb-2">Short Term Remarks</h6>
                 <textarea class="form-control" style="min-height: 100px;" placeholder="Short Term Remarks"
@@ -590,15 +589,15 @@
                 </div>
               </div>
               <div class="row">
-                <div class="col-md-12 mb-3"
-                  *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true">
-                  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
-                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
-                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
+                <div class="col-md-12 mb-3">
+                  <!-- <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
+                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6> -->
+                  <h6 class="text-900 mb-2">Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
                     formControlName="remarks"></textarea>                 
                 </div>
               </div>
+
               <div class="row">
                 <div class="col-md">
                   <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
@@ -630,7 +629,7 @@
                   <i class="fas fa-ban"></i>
                 </button>
                 <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5"
-                  data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid || !CertificateHistory.dirty"
+                  data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid"
                   id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
                     class="fas fa-save"></i></button>
               </div>
@@ -681,22 +680,26 @@
                 </div>
               </div>
               <div class="row">
-                <div class="col-md-12 mb-3"
-                  *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true || this.ShorttermType==true || this.InterimType==true">
-                  <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
+                <div class="col-md-12 mb-3">
+                  <!-- *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true || this.ShorttermType==true || this.InterimType==true"> -->
+                  <!-- <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
                   <h6 *ngIf="this.InterimType==true" class="text-900 mb-2">Interim Remarkse</h6>
                   <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Short Term Remarks</h6>
                   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
-                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6>
+                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6> -->
+                  <h6 class="text-900 mb-2">Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
                     formControlName="remarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
                 </div>
               </div>
               <div class="row">
+                <div class="col-md" *ngIf="urlToEdit!=null">
+                  <h6 class="text-900 mb-2">Current Attached:</h6> <a href="{{urlToEdit}}" target="_blank" class="btn btn-primary form-small m-r-5"><i class="fas fa-file-pdf"></i></a>  <a class="btn btn-danger form-small" (click)="deleteAttachment(this.CertificateHistory.controls.vesselCertificateHistoryId.value)"> <i class="fas fa-trash"></i></a>
+                </div>
                 <div class="col-md">
                   <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
-                    Select File</a>
+                    Select New File</a>
                   <input style="display: none" accept="application/pdf" #attachments type="file"
                     (change)="handleFileInput($event)" #fileInput />
                 </div>

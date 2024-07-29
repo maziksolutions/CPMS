@@ -1246,6 +1246,9 @@ RemoveNotification(certificateAlertId): Observable<any> {
 removeRenewalHistory(vesselCertificateHistoryId): Observable < any > {   
   return this.httpClient.post<any> (`${this.linkurl}removeRenewalHistory/${vesselCertificateHistoryId}`, httpOptions);  
 }
+removeCertAttachment(vesselCertificateHistoryId): Observable < any > {   
+  return this.httpClient.post<any> (`${this.linkurl}removeCertAttachment/${vesselCertificateHistoryId}`, httpOptions);  
+}
 //#endregion
 
 //#endregion

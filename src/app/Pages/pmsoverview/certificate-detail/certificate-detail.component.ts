@@ -49,6 +49,7 @@ export class CertificateDetailComponent implements OnInit {
   IssueType: any;
   remarkstoShow: any;
   urlToOpen: any="";
+  urlToEdit: string | null;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   // ngOnDestroy() {
@@ -161,7 +162,7 @@ export class CertificateDetailComponent implements OnInit {
     this.loadFlagData();
     this.UpdateCertificateData(this.VesselCertificateId);
     this.loadRenewalHistory();
-this.loadIssuedBy();
+    this.loadIssuedBy();
   }
   get fm() { return this.certificateForm.controls };
   get afm() { return this.attachmentfrm.controls };
@@ -247,13 +248,8 @@ this.loadIssuedBy();
           if (response.data.lastIntermediate == null) this.interExists = false; else this.interExists = true;
           if (response.data.issueDate == null) this.ShorttermExists = false; else this.ShorttermExists = true;
          
-          if (response.data.issueDate==null) {
-            this.IssueType = "Definitive";          
-          }
-          else
-          {
-            this.IssueType = response.data.type; 
-          }
+          this.IssueType = response.data.type; 
+         
           
           if (response.data.certificateSchedule?.interim == true && response.data.issueDate==null) {
             this.Initial = true;          
@@ -517,6 +513,7 @@ loadIssuedBy(){
     
     if (this.fm.certificateNumber.value == '' || this.fm.certificateNumber.value == null) {
       this.swal.info('Please enter certificate number.');
+      return;
     }
 
     if (this.fm.actionType.value == 'Interim' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
@@ -725,7 +722,8 @@ loadIssuedBy(){
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
     }
-
+    
+    console.log(this.fileToUpload)
     const fmdata = new FormData();
     this.chfm.vesselId.setValue(this.VesselId);
     this.chfm.vesselCertificateId.setValue(this.VesselCertificateId);
@@ -735,6 +733,7 @@ loadIssuedBy(){
     this.shipmasterService.EditCertificateHistory(fmdata, this.VesselCertificateHistoryId)
       .subscribe(data => {
         if (data.message == "data added") {
+          this.fileInput.nativeElement.value = "";
           this.swal.success('Edit successfully.');
           this.CloseHistoryModal();
           this.loadRenewalHistory();
@@ -770,7 +769,10 @@ loadIssuedBy(){
     this.shipmasterService.getRenewalHistoryById(id)
       .subscribe((response) => {
         if (response.status) {
-          this.CertificateHistory.patchValue(response.data);
+          this.CertificateHistory.patchValue(response.data);  
+          
+          this.urlToEdit=(response.data.atachmentURL==null?null:(environment.url + response.data.atachmentURL));   
+          
           if (response.data.issueDate != null && response.data.issueDate != undefined)
             this.CertificateHistory.controls.issueDate.setValue(response.data.issueDate.split("T")[0]);
           if (response.data.expiryDate != null && response.data.expiryDate != undefined)
@@ -805,6 +807,9 @@ loadIssuedBy(){
           else {
             this.InterimType = false;
           }
+
+
+
           $("#openEditHistoryModal").modal('show');
         }
       },
@@ -814,7 +819,9 @@ loadIssuedBy(){
   }
   CloseHistoryModal() {
     this.rfm.actionType.setValue('');
+    this.urlToEdit='';
     $("#openEditHistoryModal").modal('hide');
+    this.loadRenewalHistory(); 
   }
   onSubmitRenewal() {
     if (this.fm.certificateNumber.value == "") {
@@ -916,11 +923,40 @@ loadIssuedBy(){
   }
 }
 viewPDF(url, remarks) { 
-    this.urlToOpen=environment.url + url;   
+    this.urlToOpen=url==null?null:(environment.url + url);   
     this.remarkstoShow=remarks;
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
   }
   //#endregion
-
+  deleteAttachment(id)
+  {
+    var message = ""
+    var title = "";
+    message = "Archived successfully.";
+        title = "you want to remove attachment."
+        if (id > 0) {
+          Swal.fire({
+            title: 'Are you sure?',
+            text: title,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+          }).then((result) => {
+            if (result.value) {
+              this.shipmasterService.removeCertAttachment(id)
+              .subscribe(data => {
+                if (data.message == "success") {
+                  this.urlToEdit=null;                  
+                  this.swal.success('Removed successfully.'); 
+                }
+                else {
+        
+                }
+            })
+        }
+      });
+  }
+  }
 
 }
