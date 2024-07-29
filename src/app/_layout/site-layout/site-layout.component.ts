@@ -106,8 +106,7 @@ export class SiteLayoutComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    this.loadVesselss();
-    this.loadRights();
+    this.loadVesselss();    
     this.loadModules();
     this.loadName();
     this.loadDesignation();
@@ -115,6 +114,7 @@ export class SiteLayoutComponent implements OnInit {
     this.loadRightsPms();
     this.loadRightsSetUp();
     this.loadUserFleetDatas();
+    this.loadRights();
   }
   get fm() { return this.changePassForm.controls };
   get sfm() { return this.searchForm.controls };
@@ -214,7 +214,8 @@ export class SiteLayoutComponent implements OnInit {
         })
   }
   loadRights() {
-    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.masterMenus.join(',')).subscribe((response) => {
+    var masterUrls=this.masterMenus.join(',');    
+    this.userManagementService.registerAccess().subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
 
