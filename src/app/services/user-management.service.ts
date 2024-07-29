@@ -48,6 +48,18 @@ checkAccessRightByUrlList(module,urls){
   .pipe(catchError(this.handleError));
 }
 
+registerAccess(){
+
+  const token=localStorage.getItem(Keys.token);
+  let userId=0;
+  if(!!token){
+    userId= parseInt(this.jwtHelper.decodeToken(token).userId);     
+  }
+  return this.httpClient.get<response>(this.linkurl + 'registerAccess/' + userId, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+
 //#endregion
 
 
