@@ -20,3 +20,9 @@ font-weight: 600;
 {
   width: 100% !important;
 }
+
+
+::ng-deep .py-22{
+  padding-top: 0.5rem !important;
+    padding-bottom: 1.5rem !important;
+}
