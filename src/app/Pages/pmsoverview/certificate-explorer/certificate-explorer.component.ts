@@ -47,6 +47,7 @@ export class CertificateExplorerComponent implements OnInit{
         keyword: [''],
         excel: [''],
         fleetId: [''],
+        type: [''],
         vesselId: [this.VesselId],
       });
       this.CertificateExplorerSearchForm = this.fb.group({
@@ -124,10 +125,17 @@ loadCertificateExplorer(){
     })
 }
 
+loadView(type: any)
+{
+  this.sfm.type.setValue(type);
+this.loadData(this.flag);
+}
+
     loadData(status: number) {
       this.selection=[];
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
+
       this.sfm.excel.setValue('False');
       if (localStorage.getItem('searchFleet')) {
         this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
@@ -145,6 +153,8 @@ loadCertificateExplorer(){
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
+
+    
       this.shipmasterService.getCertificateExplorers(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
@@ -197,6 +207,7 @@ loadCertificateExplorer(){
       // this.shipComponentData = [];
       // this.activeMaker = null;
       // this.activeNode=null;
+      this.searchForm.controls.type.setValue('');
       this.loadData(0);
     }
 
@@ -217,6 +228,7 @@ loadCertificateExplorer(){
 
 
     applyFilter() {
+      this.searchForm.controls.type.setValue('');
       this.page = 1; this.pageNumber = 0;
       this.loadData(this.flag);
       // this.onPageChange(event);

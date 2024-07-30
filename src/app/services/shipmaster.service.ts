@@ -1181,7 +1181,7 @@ UnArchiveLinkedVessels(vesselCertificateId): Observable < any > {
 //#region  Certificate Explorer
 getCertificateExplorers(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
-  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}`, httpOptions);
 }
 getCertificateExplorersStatus(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorersStatus/${status}`, httpOptions);
