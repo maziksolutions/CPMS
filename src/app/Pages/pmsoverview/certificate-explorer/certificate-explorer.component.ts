@@ -18,15 +18,15 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class CertificateExplorerComponent implements OnInit{
-  @ViewChild('searchInput') searchInput: ElementRef;
-   flag; pkey: number = 0;targetLoc: string;
-  otherToggle: boolean = false;VesselId: any = 0;
-  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
-  deletetooltip: any; pageNumber: number = 0;
-  rows: number = 20; page: number = 1;categories: any[];
-  selection: any[]; PageTotal: any;
-  selectedIndex: number;
-  FleetId: any;
+  @ViewChild('searchInput') searchInput: ElementRef;SearchPagination: string;
+   flag; pkey: number = 0;targetLoc: string;InNext: boolean = false;
+  otherToggle: boolean = false;VesselId: any = 0;isSearch: boolean = false;
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;pageSizeS = 20;
+  deletetooltip: any; pageNumber: number = 0;CertificateExplorerSearchForm: FormGroup;
+  rows: number = 20; page: number = 1;categories: any[]; pageTotal: number = 0;pageSize = 20;
+  selection: any[]; PageTotal: any;OverDue: boolean = false;currentPageS = 0;
+  selectedIndex: number;certificateGroups: any[]; Due: boolean = false;
+  FleetId: any;FilterToggle: string = '9';certificateExplorers: any[];ShowDate: boolean = false;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
     // ngOnDestroy() {
@@ -49,6 +49,19 @@ export class CertificateExplorerComponent implements OnInit{
         fleetId: [''],
         vesselId: [this.VesselId],
       });
+      this.CertificateExplorerSearchForm = this.fb.group({
+        filterType: [''],
+        certificateGroupId: [''],
+        certificateScheduleId: [''],
+        type: [''],
+        location: [''],
+        vessel: [''],
+        vesselId: [''],
+        fleetId: [''],
+        pageNumber: [''],
+        pageSize: [this.pageSizeS],
+      });
+
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -56,12 +69,15 @@ export class CertificateExplorerComponent implements OnInit{
      
       this.loadRights();
       this.loadData(0);
+      this.loadGroups();
+      this.loadCertificateExplorer();
       this.targetLoc = environment.location;
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
       }
     }
     get sfm() { return this.searchForm.controls };
+    get scefm() { return this.CertificateExplorerSearchForm.controls };
 
     loadRights() {
       this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsOverviewEnum.certificateExplorer).subscribe((response) => {
@@ -79,6 +95,34 @@ export class CertificateExplorerComponent implements OnInit{
         console.log(error);
       })
     }
+
+loadGroups(){
+  this.shipmasterService.getCertificateGroups(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.certificateGroups = response.data;
+    } else {
+      this.certificateGroups = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
+
+loadCertificateExplorer(){
+  this.shipmasterService.getCertificateExplorersStatus(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.certificateExplorers = response.data;
+    } else {
+      this.certificateExplorers = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
 
     loadData(status: number) {
       this.selection=[];
@@ -104,11 +148,73 @@ export class CertificateExplorerComponent implements OnInit{
       this.shipmasterService.getCertificateExplorers(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
+          this.SearchPagination = "No";
           this.dataSource = response.data;
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
         });
     }
+    SearchSubmit(){
+      this.isSearch = true;
+      if (this.isSearch == true) {
+        this.scefm.pageNumber.setValue(this.currentPageS);
+      this.scefm.pageSize.setValue(this.pageSizeS);
+      if(localStorage.getItem('searchVessel')){
+        this.scefm.vessel.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (environment.location == 'Vessel'){
+        this.VesselId=environment.vesselId;
+        this.scefm.vesselId.setValue(environment.vesselId)
+      }
+
+      if (localStorage.getItem('searchFleet')) {
+        this.scefm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      this.scefm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.scefm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
+      .subscribe((response) => {
+        this.SearchPagination = 'Yes';
+        this.dataSource = response.data;
+        this.pageTotal = response.total;
+      })
+      }
+    }
+
+    SearchReset() {
+      if (!localStorage.getItem('searchVessel')) {
+        this.scefm.vesselId.setValue('');
+      }
+      this.scefm.certificateGroupId.setValue('');
+      this.scefm.certificateScheduleId.setValue('');
+      this.scefm.type.setValue('');
+      this.scefm.location.setValue('');
+      this.scefm.filterType.setValue(9);
+      // this.ComponentCritical = false;
+      // this.selectComponentCategory = [];
+      // this.shipComponentData = [];
+      // this.activeMaker = null;
+      // this.activeNode=null;
+      this.loadData(0);
+    }
+
+    onPageChangeSearch(event: any) {
+      if (event == undefined) {
+  
+      }
+      else {
+  
+  
+        this.pageSizeS = event.rows;
+        this.currentPageS = event.page;
+        this.SearchSubmit();
+      }
+    }
+
+
+
 
     applyFilter() {
       this.page = 1; this.pageNumber = 0;
@@ -206,5 +312,49 @@ export class CertificateExplorerComponent implements OnInit{
       this.pageNumber =  event.page;
       this.loadData(this.flag);
       }
+  }
+
+  RemoveDateInput() {
+    if ($('#OverDues').is(':checked')) {
+      this.OverDue = true;
+    }
+    else {
+      this.OverDue = false;
+    }
+
+  }
+
+  ShowDropdown() {
+    if ($('#DueJobs').is(':checked')) {
+      this.Due = true;
+      //this.sdpfm.dateType.setValue('DueJobs');
+    }
+    else {
+      this.Due = false;
+    }
+    this.ShowDate = false;
+    this.InNext = false;
+  }
+  ShowDateInput() {
+    if ($('#DateRange').is(':checked')) {
+      this.ShowDate = true;
+      //this.sdpfm.dateTypeInput.setValue(0);
+    }
+    else {
+      this.ShowDate = false;
+    }
+    this.InNext = false;
+    this.InNext = false;
+    $("#InNext").attr("checked", false);
+  }
+  ShowInput() {
+    if ($('#InNext').is(':checked')) {
+      this.InNext = true;
+    }
+    else {
+      this.InNext = false;
+    }
+    this.ShowDate = false;
+    $("#DateRange").attr("checked", false);
   }
 }

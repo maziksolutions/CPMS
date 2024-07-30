@@ -12,3 +12,11 @@ font-weight: 600;
   color: orange !important;  
   font-weight: 600;  
 }
+.settings-panel
+{
+  max-width: 34vw !important;
+}
+.offcanvas-end
+{
+  width: 100% !important;
+}
