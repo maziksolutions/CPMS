@@ -61,6 +61,10 @@ export class CertificateExplorerComponent implements OnInit{
         fleetId: [''],
         pageNumber: [''],
         pageSize: [this.pageSizeS],
+        dateType: [''],
+        dateTypeInput: [0],
+        fromDate: [''],
+        toDate: [''],
       });
 
       if (this.targetLoc == 'Vessel') {
@@ -169,6 +173,42 @@ this.loadData(this.flag);
       if (this.isSearch == true) {
         this.scefm.pageNumber.setValue(this.currentPageS);
       this.scefm.pageSize.setValue(this.pageSizeS);
+
+      if (this.scefm.dateType.value == undefined || this.scefm.dateType.value == false) {
+        this.scefm.dateType.setValue(0);
+      }
+      if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
+        this.scefm.dateType.setValue('OverDue');
+      }
+      if (this.Due == true && this.OverDue == true) {
+        this.scefm.dateType.setValue('OverDue');
+      }
+      if (this.Due == true && this.OverDue == false) {
+        this.scefm.dateType.setValue('Due');
+      }
+      else if (this.OverDue == true && this.InNext == true) {
+        this.scefm.dateType.setValue('OverMonth');
+        this.scefm.dateTypeInput.setValue(this.scefm.dateTypeInput.value);
+      }
+      else if (this.OverDue == true && this.ShowDate == true) {
+        this.scefm.dateType.setValue('OverDate');
+        this.scefm.dateTypeInput.setValue(0);
+      }
+      else if (this.OverDue == false) {
+        if (this.ShowDate == true) {
+          this.scefm.dateType.setValue('Date');
+          this.scefm.dateTypeInput.setValue(0);
+        }
+        
+        else if (this.InNext == true) {
+          {
+            this.scefm.dateType.setValue('Month');
+            this.scefm.dateTypeInput.setValue(this.scefm.dateTypeInput.value);
+          }
+       }
+      }
+
+
       if(localStorage.getItem('searchVessel')){
         this.scefm.vessel.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
@@ -202,11 +242,20 @@ this.loadData(this.flag);
       this.scefm.type.setValue('');
       this.scefm.location.setValue('');
       this.scefm.filterType.setValue(9);
+      this.scefm.dateTypeInput.setValue(0);
+      this.scefm.dateType.setValue('');
       // this.ComponentCritical = false;
       // this.selectComponentCategory = [];
       // this.shipComponentData = [];
       // this.activeMaker = null;
       // this.activeNode=null;
+      this.OverDue = false;
+      this.ShowDate= false;
+      this.Due= false;
+      this.InNext= false;
+      $("#DateRange").attr("checked", false);
+      $("#OverDues").attr("checked", false);
+      $("#DueJobs").attr("checked", false);
       this.searchForm.controls.type.setValue('');
       this.loadData(0);
     }

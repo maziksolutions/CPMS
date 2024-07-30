@@ -306,22 +306,16 @@
     </div>
   </div>
   <hr>
-  <div class="py-2 px-3 bg-light border mb-2">
+  <div class="py-22 px-3 bg-light border mb-2">
     <div class="row g-3 mb-0">
-      <div class="col-sm">        
+      <div class="col-9">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (change)="RemoveDateInput()" [(ngModel)]="OverDue"> 
         <label class="form-check-label text-bold-600 " for="">Over Due Jobs</label> 
         &nbsp;&nbsp;&nbsp;
         <input class="form-check-input float-none m-l-0 m-r-5" id="DueJobs" type="checkbox" (click)="ShowDropdown()" [(ngModel)]="Due" >
         <label class="form-check-label text-bold-600 " for="">Due Jobs</label> 
       </div>
-      <div *ngIf="this.Due==true" class="col-sm">        
-        <input class="form-check-input float-none m-l-0 m-r-5" id="DateRange" type="checkbox" (click)="ShowDateInput()" [(ngModel)]="ShowDate">
-        <label class="form-check-label text-bold-600 " for="">Date Range</label> 
-        &nbsp;&nbsp;&nbsp;
-        <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
-        <label class="form-check-label text-bold-600 " for="">In Next</label> 
-      </div>
+      <div class="col-3"></div>
       <!-- <div class="col-sm">
         <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
           <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due</mat-radio-button>
@@ -331,6 +325,15 @@
           <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
         </mat-radio-group>
       </div> -->
+    </div>
+    <div class="row g-3 mb-0">
+      <div *ngIf="this.Due==true" class="col-sm">        
+        <input class="form-check-input float-none m-l-0 m-r-5" id="DateRange" type="checkbox" (click)="ShowDateInput()" [(ngModel)]="ShowDate">
+        <label class="form-check-label text-bold-600 " for="">Date Range</label> 
+        &nbsp;&nbsp;&nbsp;
+        <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
+        <label class="form-check-label text-bold-600 " for="">In Next</label> 
+      </div>
     </div>
     
     <div *ngIf="this.InNext==true" class="row g-3 mb-1">
