@@ -112,8 +112,7 @@ export class SiteLayoutComponent implements OnInit {
     this.loadDesignation();
     this.loadNotifications();
     this.loadRightsPms();
-    this.loadRightsSetUp();
-    this.loadUserFleetDatas();
+    this.loadRightsSetUp();    
     this.loadRights();
   }
   get fm() { return this.changePassForm.controls };
@@ -129,6 +128,8 @@ export class SiteLayoutComponent implements OnInit {
       localStorage.setItem('searchVessel',environment.vesselId.toString());
     }
     else {
+      this.loadUserFleetDatas();
+
       if (localStorage.getItem('searchVessel')) {
         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
         this.VesselId = localStorage.getItem('searchVessel');

@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
@@ -93,7 +94,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
   flagAttach: number;
   constructor(private fb: FormBuilder, private router: Router, private route: ActivatedRoute, private unitmasterService: UnitmasterService,
     private pmsService: PmsgroupService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,
-    public typemasterservice: TypemasterService, private swal: SwalToastService, private shipmasterService: ShipmasterService) { }
+    public typemasterservice: TypemasterService, private swal: SwalToastService, private shipmasterService: ShipmasterService,private ngxUiLoaderService: NgxUiLoaderService) { }
 
     ngOnDestroy() {
       $('#maintenanceMasterList').removeClass('active');
@@ -304,6 +305,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
     }
   
     getdatabymaintenance(id) {
+      this.ngxUiLoaderService.start();
       var safetyProcedure: any;
       var operationalProcedure: any;
       var procedureReference: any;
@@ -350,6 +352,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
             //this.shipMaintenanceForm.patchValue(response.data);         
   
           }
+          this.ngxUiLoaderService.stop();
         },
           (error) => {
   
