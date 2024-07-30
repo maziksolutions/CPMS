@@ -44,7 +44,7 @@ export class MaintenanceForecastComponent implements OnInit {
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
   viewDate: Date = new Date();
-  directCardPageTotal:number=0;
+  directCardPageTotal: number = 0;
   postponePageTotalSearch: number;
   viewDate1: Date = new Date();
   directPageTotalSearch: number = 0;
@@ -53,9 +53,9 @@ export class MaintenanceForecastComponent implements OnInit {
     action: string;
     event: CalendarEvent;
   };
-  MtoPtilesType:any;
+  MtoPtilesType: any;
   datasourceCalMtoP: any[];
-  directTilesType:string;
+  directTilesType: string;
   refresh = new Subject<void>();
   activeDayIsOpen: boolean;
   @ViewChild('attachments') fileInput: ElementRef;
@@ -63,13 +63,13 @@ export class MaintenanceForecastComponent implements OnInit {
   flagMtoPlan; flagDirect; dataJobSource: any[]; currentCalenPOPage = 0;
   MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
-  pkey: number = 0;currentCardPage = 0;
+  pkey: number = 0; currentCardPage = 0;
   SearchPaginationWO: string;
   PostponeJobSearchForm: FormGroup;
   postponeDataSource: any[];
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
-  dataWorkOrder: any[];PageTotalDefectList :number=0;
+  dataWorkOrder: any[]; PageTotalDefectList: number = 0;
   datasourceCala: any[];
   dataMtoPCalender: any[];
   dataWOrderCalender: any[];
@@ -94,7 +94,7 @@ export class MaintenanceForecastComponent implements OnInit {
   ProcedureReferenceData: any;
   CriticalToggle: any;
   nowDate: any;
-  reasons: any;defectReasons: any;
+  reasons: any; defectReasons: any;
   users: any;
   date: any;
   jobTypes: any;
@@ -131,7 +131,7 @@ export class MaintenanceForecastComponent implements OnInit {
   activeTab: any;
   workOrderVessel: any;
   cause: any;
-  directPageTotal: number; mToPlanPageTotalTiles: number; 
+  directPageTotal: number; mToPlanPageTotalTiles: number;
   mToPlanPageTotal: number; mToPlanSearchPageTotal: number; MtPCalPageTotal: number; WOCalPageTotal: number; POCalPageTotal: number;
   workOrderPageTotal: number; workOrderPageTotalSearch: number;
   postponePageTotal: number;
@@ -222,9 +222,9 @@ export class MaintenanceForecastComponent implements OnInit {
   DueCounts: any;
   ClickDate: any;
   JobForecastId: any; pageNumberDefect: number = 0;
-  pageNumber: number = 0; pageNumberMtoP: number = 0;pageNumberMtoPTiles: number = 0; pageNumberWO: number = 0; pageNumberPostpone: number = 0;
-  rowsMtoPlan: number = 20; rowsMtoPTiles: number = 20;rowsMtoPlanSearch: number = 20;
-  rowsDirect: number = 20;rowsDirectCard: number = 20;
+  pageNumber: number = 0; pageNumberMtoP: number = 0; pageNumberMtoPTiles: number = 0; pageNumberWO: number = 0; pageNumberPostpone: number = 0;
+  rowsMtoPlan: number = 20; rowsMtoPTiles: number = 20; rowsMtoPlanSearch: number = 20;
+  rowsDirect: number = 20; rowsDirectCard: number = 20;
   rowsDirectSearch: number = 20;
   rowsDirectCal: number = 20;
   rowsMtoPCal: number = 20; rowsWOCal: number = 20; rowsPOCal: number = 20;
@@ -233,7 +233,7 @@ export class MaintenanceForecastComponent implements OnInit {
   rowsWorkOrder: number = 20;
   WOVesselId: any; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
   dueJOobs: any;
-dataSourcePostponeDefectList:any[];
+  dataSourcePostponeDefectList: any[];
   //1.5.2024
   groupedSimilarEvents: CalendarEvent[] = [];
   lenthGreen: string;
@@ -257,15 +257,15 @@ dataSourcePostponeDefectList:any[];
   AnalysisDue: any;
   AnalysisCriOverDue: any;
   AnalysisCriDue: any;
-  AnalysisTotal: any;UserId:any;
+  AnalysisTotal: any; UserId: any;
   OverduePercentage: any;
   DuePercentage: any;
   CritJobsOverdue: any;
   CritJobsDue: any;
-  AnalysisTotalMtoP: any; AnalysisOverDueMtoP: any;AnalysisDueMtoP: any;AnalysisCriOverDueMtoP: any;
- AnalysisCriDueMtoP: any;OverduePercentageMtoP: any;DuePercentageMtoP: any;CritOverduePercentageMtoP: any;
- CritDuePercentageMtoP: any;
- defectPostponeForm: FormGroup; 
+  AnalysisTotalMtoP: any; AnalysisOverDueMtoP: any; AnalysisDueMtoP: any; AnalysisCriOverDueMtoP: any;
+  AnalysisCriDueMtoP: any; OverduePercentageMtoP: any; DuePercentageMtoP: any; CritOverduePercentageMtoP: any;
+  CritDuePercentageMtoP: any;
+  defectPostponeForm: FormGroup;
   UnReadCount: any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
@@ -289,7 +289,6 @@ dataSourcePostponeDefectList:any[];
 
 
   ngOnInit(): void {
-
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -421,7 +420,7 @@ dataSourcePostponeDefectList:any[];
       componentMTs: [''],
       responsibilityIds: [''],
       fleetId: [''],
-      excel:['']
+      excel: ['']
     });
     this.WorkOrderSearchForm = this.fb.group({
       vesselWO: [''],
@@ -445,7 +444,7 @@ dataSourcePostponeDefectList:any[];
       componentWs: [''],
       responsibilityIds: [''],
       fleetId: [''],
-      excel:['']
+      excel: ['']
     });
     this.PostponeJobSearchForm = this.fb.group({
       vesselPO: [''],
@@ -471,7 +470,7 @@ dataSourcePostponeDefectList:any[];
       responsibilityIds: [''],
       dryDock: [''],
       fleetId: [''],
-      excel:['']
+      excel: ['']
     });
 
     this.JobPlanForm = this.fb.group({
@@ -534,7 +533,7 @@ dataSourcePostponeDefectList:any[];
       vesselId: [''],
       assigneTo: [''],
     });
-    
+
     this.dropdownComponentSetting = {
       singleSelection: false,
       idField: 'componentId',
@@ -593,7 +592,7 @@ dataSourcePostponeDefectList:any[];
       vesselId: [this.VesselId],
       fleetId: [''],
       excel: [''],
-      rights:['']
+      rights: ['']
     });
     this.isMultiSelectDisable = false;
     //this.loadVessels();
@@ -632,28 +631,24 @@ dataSourcePostponeDefectList:any[];
       this.isMultiSelectDisable = true;
     }
     else {
-
       if (localStorage.getItem('JC') == 'True') {
         $('.nav-tabs a[href="#tab3"]').tab('show');
         $('#tablink3').addClass('active');
         this.activeTab = 'tab3';
-        this.loadUserFleetData();
       }
       else if (localStorage.getItem('Def') == 'True') {
         $('.nav-tabs a[href="#tab5"]').tab('show');
         $('#tablink5').addClass('active');
         this.activeTab = 'tab5';
-        this.loadUserFleetData();
       }
       else {
         //$('#tab1').tab('show');      
         $('.nav-tabs a[href="#tab1"]').tab('show');
         $('#tablink1').addClass('active');
         this.activeTab = 'tab1';
-        this.loadUserFleetData();
 
       }
-
+      this.loadUserFleetData();
       localStorage.setItem('JC', 'False');
       localStorage.setItem('Def', 'False');
     }
@@ -841,13 +836,13 @@ dataSourcePostponeDefectList:any[];
         this.sdpfm.dateType.setValue('Date');
         this.sdpfm.dateTypeInput.setValue(0);
       }
-      
+
       else if (this.InNext == true) {
         {
           this.sdpfm.dateType.setValue('Month');
           this.sdpfm.dateTypeInput.setValue(this.sdpfm.dateTypeInput.value);
         }
-     }
+      }
     }
     if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
@@ -887,15 +882,15 @@ dataSourcePostponeDefectList:any[];
         this.dataDirectJobSource = response.data;
         this.directPageTotalSearch = response.total.total;
 
-        this.AnalysisTotal= response.total.total;
+        this.AnalysisTotal = response.total.total;
         this.AnalysisOverDue = response.total.overdue;
         this.AnalysisDue = response.total.criticalDue;
         this.AnalysisCriOverDue = response.total.criticalOverdue;
         this.AnalysisCriDue = response.total.due;
-        this.OverduePercentage = this.getPercent(this.AnalysisTotal,this.AnalysisOverDue);
-        this.DuePercentage= this.getPercent(this.AnalysisTotal,this.AnalysisDue);
-        this.CritJobsOverdue= this.getPercent(this.AnalysisTotal,this.AnalysisCriOverDue);
-        this.CritJobsDue= this.getPercent(this.AnalysisTotal,this.AnalysisCriDue);
+        this.OverduePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisOverDue);
+        this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
+        this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
+        this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
       })
   }
 
@@ -1047,7 +1042,7 @@ dataSourcePostponeDefectList:any[];
       this.loadReasonMasterofDefect();
       this.loadUsers();
       this.loadDefectData(0);
-      
+
     }
 
   }
@@ -1149,9 +1144,7 @@ dataSourcePostponeDefectList:any[];
       this.selectVessel = [];
       this.selectVessel.length = 0;
     }
-
     this.loadComponentJobLink(0);
-
   }
 
 
@@ -1161,7 +1154,7 @@ dataSourcePostponeDefectList:any[];
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();
-        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight =this.rights.hideDefect =this.rights.showHiddenDefect= this.rights.viewRight = false;
+        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.hideDefect = this.rights.showHiddenDefect = this.rights.viewRight = false;
       }
       if (!this.rights.viewRight) {
         alert('you have no view right')
@@ -1193,7 +1186,7 @@ dataSourcePostponeDefectList:any[];
       this.ssfm.dateType.setValue('OverDate');
       this.ssfm.dateTypeInput.setValue(0);
     }
-    
+
     else if (this.OverDue == false) {
       if (this.ShowDate == true) {
         this.ssfm.dateType.setValue('Date');
@@ -1242,15 +1235,15 @@ dataSourcePostponeDefectList:any[];
         this.dataJobSource = response.data;
         this.mToPlanSearchPageTotal = response.total.total;
 
-        this.AnalysisTotalMtoP= response.total.total;
+        this.AnalysisTotalMtoP = response.total.total;
         this.AnalysisOverDueMtoP = response.total.overdue;
-       this.AnalysisDueMtoP = response.total.due;
-       this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
-       this.AnalysisCriDueMtoP = response.total.criticalDue;
-       this.OverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisOverDueMtoP);
-       this.DuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisDueMtoP);
-       this.CritOverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriOverDueMtoP);
-       this.CritDuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriDueMtoP);
+        this.AnalysisDueMtoP = response.total.due;
+        this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
+        this.AnalysisCriDueMtoP = response.total.criticalDue;
+        this.OverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisOverDueMtoP);
+        this.DuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisDueMtoP);
+        this.CritOverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriOverDueMtoP);
+        this.CritDuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriDueMtoP);
 
 
       })
@@ -1545,7 +1538,7 @@ dataSourcePostponeDefectList:any[];
           console.log(error);
         })
   }
-  loadReasonMasterofDefect(){
+  loadReasonMasterofDefect() {
     this.typemasterService.getReasonForcastMasters(0)
       .subscribe((response) => {
         if (response.status) {
@@ -1576,7 +1569,7 @@ dataSourcePostponeDefectList:any[];
     this.userManagementService.getUserPostions(0)
       .subscribe((response) => {
         if (response.status) {
-          this.responsibilities = response.data.filter(x=>x.siteRole=='Vessel');
+          this.responsibilities = response.data.filter(x => x.siteRole == 'Vessel');
         } else {
           this.responsibilities = [];
         }
@@ -1907,10 +1900,9 @@ dataSourcePostponeDefectList:any[];
       })
   }
 
-  loadMtoPbyTiles(status: number,type)
-{
-  this.MtoPtilesType = type;
-  this.nowDate = new Date();
+  loadMtoPbyTiles(status: number, type) {
+    this.MtoPtilesType = type;
+    this.nowDate = new Date();
     this.date = new Date();
     (document.getElementById('calenderMtoP') as HTMLElement).classList.remove("show");
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
@@ -1943,24 +1935,24 @@ dataSourcePostponeDefectList:any[];
     this.shipmasterService.GetmaintenanceForecastByTiles(this.searchForm.value)
       .subscribe((response) => {
         if (response.status == true) {
-        this.flagMtoPlan = status;
-        this.SearchPaginationMtoP = 'No';
-        this.PaginationMtoP = 'No';
-        this.PaginationMtoPTile = 'Yes';
-        this.CalendarPaginationMtoP = 'No';
-        this.dataJobSource = response.data;
-        this.mToPlanPageTotalTiles = response.total.total;
+          this.flagMtoPlan = status;
+          this.SearchPaginationMtoP = 'No';
+          this.PaginationMtoP = 'No';
+          this.PaginationMtoPTile = 'Yes';
+          this.CalendarPaginationMtoP = 'No';
+          this.dataJobSource = response.data;
+          this.mToPlanPageTotalTiles = response.total.total;
 
-         this.AnalysisTotalMtoP= response.total.total;
+          this.AnalysisTotalMtoP = response.total.total;
         }
-        else{
+        else {
           this.flagMtoPlan = 0;
           this.SearchPaginationMtoP = 'No';
-        this.PaginationMtoP = 'No';
-        this.PaginationMtoPTile = 'Yes';
-        this.CalendarPaginationMtoP = 'No';
-        this.dataJobSource = [];
-        this.mToPlanPageTotalTiles = 0;
+          this.PaginationMtoP = 'No';
+          this.PaginationMtoPTile = 'Yes';
+          this.CalendarPaginationMtoP = 'No';
+          this.dataJobSource = [];
+          this.mToPlanPageTotalTiles = 0;
         }
         //  if (response.status == true) {
         //   this.ngxUiLoaderService.start();
@@ -1983,12 +1975,12 @@ dataSourcePostponeDefectList:any[];
         //   this.directCardPageTotal = 0;
         // }
 
-         
+
       },
         (error) => {
           console.log(error);
         })
-}
+  }
   //  maintenance.isCritical
   loadComponentJobLink(status: number) {
     this.nowDate = new Date();
@@ -2031,15 +2023,15 @@ dataSourcePostponeDefectList:any[];
         this.dataJobSource = response.data;
         this.mToPlanPageTotal = response.total.total;
 
-         this.AnalysisTotalMtoP= response.total.total;
-         this.AnalysisOverDueMtoP = response.total.overdue;
+        this.AnalysisTotalMtoP = response.total.total;
+        this.AnalysisOverDueMtoP = response.total.overdue;
         this.AnalysisDueMtoP = response.total.due;
         this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
         this.AnalysisCriDueMtoP = response.total.criticalDue;
-        this.OverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisOverDueMtoP);
-        this.DuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisDueMtoP);
-        this.CritOverduePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriOverDueMtoP);
-        this.CritDuePercentageMtoP= this.getPercent(this.AnalysisTotalMtoP,this.AnalysisCriDueMtoP);
+        this.OverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisOverDueMtoP);
+        this.DuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisDueMtoP);
+        this.CritOverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriOverDueMtoP);
+        this.CritDuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriDueMtoP);
         this.ngxUiLoaderService.stop();
       },
         (error) => {
@@ -2082,7 +2074,7 @@ dataSourcePostponeDefectList:any[];
   //     this.loadJobPostpone(0);
   //   }
   // }
-  overDueCartClickDirect(status: number,type){
+  overDueCartClickDirect(status: number, type) {
 
 
     this.directTilesType = type;
@@ -2120,13 +2112,13 @@ dataSourcePostponeDefectList:any[];
           this.directCardPageTotal = response.total.total;
           this.ngxUiLoaderService.stop();
         }
-        else{
+        else {
           this.flagDirect = 0;
           this.SimplePaginationByCard = 'Yes';
           this.SearchPagination = 'No';
           this.CalendarPagination = 'No';
           this.SimplePagination = 'No';
-          this.dataDirectJobSource =[];
+          this.dataDirectJobSource = [];
           this.directCardPageTotal = 0;
         }
       },
@@ -2152,7 +2144,7 @@ dataSourcePostponeDefectList:any[];
     this.nowDate = new Date();
     this.date = new Date();
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
-    
+
     // this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);
     // this.sfm.pageNumber.setValue(this.currentPage);
     // this.sfm.pageSize.setValue(this.pageDirectSize);
@@ -2174,18 +2166,18 @@ dataSourcePostponeDefectList:any[];
           this.dataDirectJobSource = response.data;
           this.directPageTotal = response.total.total;
 
-          this.AnalysisTotal= response.total.total;
+          this.AnalysisTotal = response.total.total;
           this.AnalysisOverDue = response.total.overdue;
           this.AnalysisDue = response.total.due;
           this.AnalysisCriOverDue = response.total.criticalOverdue;
           this.AnalysisCriDue = response.total.criticalDue;
-          this.OverduePercentage = this.getPercent(this.AnalysisTotal,this.AnalysisOverDue);
-          this.DuePercentage= this.getPercent(this.AnalysisTotal,this.AnalysisDue);
-          this.CritJobsOverdue= this.getPercent(this.AnalysisTotal,this.AnalysisCriOverDue);
-          this.CritJobsDue= this.getPercent(this.AnalysisTotal,this.AnalysisCriDue);
-          
+          this.OverduePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisOverDue);
+          this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
+          this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
+          this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
+
         }
-        else{
+        else {
           this.dataDirectJobSource = [];
           this.directPageTotal = 0;
         }
@@ -2280,7 +2272,7 @@ dataSourcePostponeDefectList:any[];
             this.dataDirectJobSource = response.data;
             this.directPageCalenTotal = response.total.total;
 
-            this.AnalysisTotal= response.total.total;
+            this.AnalysisTotal = response.total.total;
             this.AnalysisOverDue = response.total.overdue;
             this.AnalysisDue = response.total.criticalDue;
             this.AnalysisCriOverDue = response.total.criticalOverdue;
@@ -2374,7 +2366,7 @@ dataSourcePostponeDefectList:any[];
           (error) => {
             console.log(error);
           })
-          this.ngxUiLoaderService.stop();
+      this.ngxUiLoaderService.stop();
     }
   }
 
@@ -2932,7 +2924,7 @@ dataSourcePostponeDefectList:any[];
       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
       var jobForcastId = $(this).find("b:first").html();
       var maintenanceId = $(this).find("span:first").html();
- 
+
       if (shipComponentJobLinkId > 0) {
         var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
 
@@ -4191,10 +4183,8 @@ dataSourcePostponeDefectList:any[];
   loadUserFleetData() {
     this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
       .subscribe(response => {
-
         this.myFleet = response.data;
         if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
-
           var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
           this.searchForm.controls.fleetId.setValue(defaultFleetId);
           this.filteredVessels(localStorage.getItem('searchFleet'));
@@ -4231,9 +4221,7 @@ dataSourcePostponeDefectList:any[];
     // this.FleetId = id;;
     this.page = 1; this.currentPage = 0;
     if (this.activeTab == 'tab1') {
-
       this.loadDirectComponentJobLink(0);
-
     }
     else if (this.activeTab == 'tab2') {
       this.loadComponentJobLink(0);
@@ -4241,9 +4229,9 @@ dataSourcePostponeDefectList:any[];
     else if (this.activeTab == 'tab3') {
       this.loadWorkOrder(0);
     }
-else if(this.activeTab == 'tab4'){
-  this.loadJobPostpone(0);
-}
+    else if (this.activeTab == 'tab4') {
+      this.loadJobPostpone(0);
+    }
     else {
       this.loadDefectData(0);
     }
@@ -4270,35 +4258,35 @@ else if(this.activeTab == 'tab4'){
       this.sfm.excel.setValue('True');
       this.sdpfm.excel.setValue('True');
       this.cdfm.excel.setValue('True');
-      if(this.SimplePagination=='Yes'){
-      this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
-        .subscribe((response) => {
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      if (this.SimplePagination == 'Yes') {
+        this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
+          .subscribe((response) => {
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-        });
+          });
       }
-      else if(this.SearchPagination=='Yes'){
+      else if (this.SearchPagination == 'Yes') {
         this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
-        .subscribe((response) => {
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+          .subscribe((response) => {
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-        });
+          });
       }
-      else if(this.CalendarPagination=='Yes'){
+      else if (this.CalendarPagination == 'Yes') {
         this.shipmasterService.GetmaintenanceDirectByCalender(this.CalendarDirectForm.value)
-        .subscribe((response) => {
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+          .subscribe((response) => {
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-        });
+          });
       }
     }
   }
@@ -4342,35 +4330,35 @@ else if(this.activeTab == 'tab4'){
       this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
       this.sfm.excel.setValue('True');
 
-if(this.PaginationMtoP=='Yes'){
-  this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
-  .subscribe((response) => {
-    if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-      this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
-  });
-}
-else if(this.CalendarPaginationMtoP=='Yes'){
-  this.cmtpfm.excel.setValue('True');
-      this.shipmasterService.GetMtoPByCalender(this.CalendarMtoPForm.value)
-.subscribe((response) => {
-  if (response.data.length == 0)
-    this.swal.info('No data to Export');
-  else
-    this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
-});  
-}
-else if(this.SearchPaginationMtoP=='Yes'){
-  this.ssfm.excel.setValue('True');
-  this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
-.subscribe((response) => {
-  if (response.data.length == 0)
-    this.swal.info('No data to Export');
-  else
-    this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
-});  
-}
+      if (this.PaginationMtoP == 'Yes') {
+        this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
+          .subscribe((response) => {
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+          });
+      }
+      else if (this.CalendarPaginationMtoP == 'Yes') {
+        this.cmtpfm.excel.setValue('True');
+        this.shipmasterService.GetMtoPByCalender(this.CalendarMtoPForm.value)
+          .subscribe((response) => {
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+          });
+      }
+      else if (this.SearchPaginationMtoP == 'Yes') {
+        this.ssfm.excel.setValue('True');
+        this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
+          .subscribe((response) => {
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+          });
+      }
     }
   }
   onPageChangeDirect(event: any) {
@@ -4400,7 +4388,7 @@ else if(this.SearchPaginationMtoP=='Yes'){
     else {
       this.rowsDirectCard = event.rows;
       this.currentCardPage = event.page;
-      this.overDueCartClickDirect(0,this.directTilesType);
+      this.overDueCartClickDirect(0, this.directTilesType);
     }
   }
   onPageChangeMtoPCalendar(event: any) {
@@ -4420,7 +4408,7 @@ else if(this.SearchPaginationMtoP=='Yes'){
     else {
       this.rowsMtoPTiles = event.rows;
       this.pageNumberMtoPTiles = event.page;
-      this.loadMtoPbyTiles(0,this.MtoPtilesType);
+      this.loadMtoPbyTiles(0, this.MtoPtilesType);
     }
   }
   onPageChangeWOCalendar(event: any) {
@@ -4540,38 +4528,38 @@ else if(this.SearchPaginationMtoP=='Yes'){
   generateExcelWorkOrder() {
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    
-if(this.SearchPaginationWO == 'Yes'){
-  this.sfm.excel.setValue('True');
-    this.shipmasterService.GetWorkOrderList(this.searchForm.value)
-      .subscribe((response) => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
-      });
-    }
-    if(this.SearchPaginationSearchWO == 'Yes'){
-      this.swofm.excel.setValue('True');
 
-    this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
+    if (this.SearchPaginationWO == 'Yes') {
+      this.sfm.excel.setValue('True');
+      this.shipmasterService.GetWorkOrderList(this.searchForm.value)
         .subscribe((response) => {
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
             this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
         });
-      }
-      if(this.CalendarPaginationWO == 'Yes'){
-        this.cWOfm.excel.setValue('True');
-        this.shipmasterService.GetWOByCalender(this.CalendarWOForm.value)
-          .subscribe((response) => {
-            if (response.data.length == 0)
-              this.swal.info('No data to Export');
-            else
-              this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
-          });
-        }
+    }
+    if (this.SearchPaginationSearchWO == 'Yes') {
+      this.swofm.excel.setValue('True');
+
+      this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
+        });
+    }
+    if (this.CalendarPaginationWO == 'Yes') {
+      this.cWOfm.excel.setValue('True');
+      this.shipmasterService.GetWOByCalender(this.CalendarWOForm.value)
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
+        });
+    }
   }
   exportAsXLSXWorkOrder(data: any[]): void {
     data = data.map(item => ({
@@ -4602,17 +4590,17 @@ if(this.SearchPaginationWO == 'Yes'){
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
-    if(this.PaginationPO=='Yes'){
-    this.sfm.excel.setValue('True');
-    this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
-      .subscribe((response) => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
-      });
+    if (this.PaginationPO == 'Yes') {
+      this.sfm.excel.setValue('True');
+      this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
+        });
     }
-    if(this.SearchPaginationPO=='Yes'){
+    if (this.SearchPaginationPO == 'Yes') {
       this.spofm.excel.setValue('True');
       this.shipmasterService.PostponeSearch(this.PostponeJobSearchForm.value)
         .subscribe((response) => {
@@ -4621,17 +4609,17 @@ if(this.SearchPaginationWO == 'Yes'){
           else
             this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
         });
-      }
-      if(this.CalendarPaginationPO=='Yes'){
-        this.cPOfm.excel.setValue('True');
+    }
+    if (this.CalendarPaginationPO == 'Yes') {
+      this.cPOfm.excel.setValue('True');
       this.shipmasterService.GetPostponeByCalender(this.CalendarPostponeForm.value)
-          .subscribe((response) => {
-            if (response.data.length == 0)
-              this.swal.info('No data to Export');
-            else
-              this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
-          });
-        }
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXPostponeJob(JSON.parse(JSON.stringify(response.data)));
+        });
+    }
   }
 
 
@@ -4655,25 +4643,25 @@ if(this.SearchPaginationWO == 'Yes'){
     if (DateStart.getTime() == Datdte.getTime())
       return true;
   }
-  compareDateWorkOrder(targetDate){
-    if(this.currentDate?.split('T')[0].toString()>targetDate?.split('T')[0].toString()){
-      return  true;
+  compareDateWorkOrder(targetDate) {
+    if (this.currentDate?.split('T')[0].toString() > targetDate?.split('T')[0].toString()) {
+      return true;
     }
   }
-  compareDateWorkOrderDue(targetDate){
-    if(this.currentDate?.split('T')[0].toString()==targetDate?.split('T')[0].toString()){
-      return  true;
+  compareDateWorkOrderDue(targetDate) {
+    if (this.currentDate?.split('T')[0].toString() == targetDate?.split('T')[0].toString()) {
+      return true;
     }
   }
 
-  postPoneDue(postponeDate){
-    if(this.currentDate?.split('T')[0].toString()==postponeDate?.split('T')[0].toString()){
-      return  true;
+  postPoneDue(postponeDate) {
+    if (this.currentDate?.split('T')[0].toString() == postponeDate?.split('T')[0].toString()) {
+      return true;
     }
   }
-  postPoneOverDue(postponeDate){
-    if(this.currentDate?.split('T')[0].toString()>postponeDate?.split('T')[0].toString()){
-      return  true;
+  postPoneOverDue(postponeDate) {
+    if (this.currentDate?.split('T')[0].toString() > postponeDate?.split('T')[0].toString()) {
+      return true;
     }
   }
   //#region  Defect
@@ -4706,9 +4694,9 @@ if(this.SearchPaginationWO == 'Yes'){
       .subscribe(response => {
         this.defectFlag = status;
         this.dataSourceDefect = response.data;
-       this.UnReadCount =  response.data.filter(x=>x.isRead==false);
-      //  alert(this.UnReadCount)
-      this.PageTotalDefectList = response.total
+        this.UnReadCount = response.data.filter(x => x.isRead == false);
+        //  alert(this.UnReadCount)
+        this.PageTotalDefectList = response.total
         this.PageTotalDefect = this.UnReadCount.length;
       });
   }
@@ -4825,52 +4813,52 @@ if(this.SearchPaginationWO == 'Yes'){
 
 
   generateExcelDefect() {
-    
-      this.selectionDefect = [];
-      this.dfm.pageNumber.setValue(this.pageNumberDefect);
-      this.dfm.pageSize.setValue(this.rowsDefect);
-      if (localStorage.getItem('searchVessel')) {
-        this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-        this.VesselId = localStorage.getItem('searchVessel');
-      }
-      if (localStorage.getItem('searchFleet')) {
-  
-        this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-        this.FleetId = localStorage.getItem('searchFleet');
-      }
-      if (this.targetLoc == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.dfm.vesselId.setValue(environment.vesselId);
-      }
-      else {
-        this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      }
-      this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.dfm.excel.setValue('False');
-      this.shipmasterService.getDefectList(this.defectForm.value)
-        .subscribe((response) => {
-          if (response.data.length == 0)
-            this.swal.info('No data to Export');
-          else
-            this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
 
-        });
+    this.selectionDefect = [];
+    this.dfm.pageNumber.setValue(this.pageNumberDefect);
+    this.dfm.pageSize.setValue(this.rowsDefect);
+    if (localStorage.getItem('searchVessel')) {
+      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.dfm.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    }
+    this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.dfm.excel.setValue('False');
+    this.shipmasterService.getDefectList(this.defectForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
+
+      });
   }
   exportAsXLSXDefect(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect==true?item.defectNumber:item.externalCode,Description:item.defectDescription,
-      ShipComponent: item.shipComponentName,Category: item.categoryName,DefectType: item.defectType,
-      DefectSeverity:item.defectSeverity,IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),JobAssignedOn:item.jobAssignedType,JobAssignedTo:item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired,Status : item.defectStatus,  
-     
-     
+      VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
+      ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
+      DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"), JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
+
+
     }))
     data.forEach((item) => {
       delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
     this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
-     this.ngxUiLoaderService.stop();
+    this.ngxUiLoaderService.stop();
   }
 
   //#endregion
@@ -4917,7 +4905,7 @@ if(this.SearchPaginationWO == 'Yes'){
           alert(flag)
           return;
         }
-    
+
         else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
           flag = 'Reason Missing';
           alert(flag)
@@ -4925,8 +4913,8 @@ if(this.SearchPaginationWO == 'Yes'){
         }
         else {
           if ($('#defectPostponeDate' + defectId).val() != undefined || $('#defectPostponeDate' + defectId).val() != null) {
-          defectPostpone.push({
-              defectId: defectId, 
+            defectPostpone.push({
+              defectId: defectId,
               vesselId: vesselId,
               oldTargetDate: tagetDate,
               postponeDate: $('#defectPostponeDate' + defectId).val(),
@@ -4981,7 +4969,7 @@ if(this.SearchPaginationWO == 'Yes'){
     this.selectionDefect = [];
   }
 
-  openDefectPostponeList(defectId){
+  openDefectPostponeList(defectId) {
     $("#openModalDefectPostponeList").modal('show');
     this.shipmasterService.GetDefectPostponeList(defectId)
       .subscribe(response => {
@@ -5053,83 +5041,83 @@ if(this.SearchPaginationWO == 'Yes'){
   //#endregion
 
 
-//#region  Hide Defects
+  //#region  Hide Defects
 
-HideDefects() {
-  var message = ""
-  var title = "";
+  HideDefects() {
+    var message = ""
+    var title = "";
 
-  // if (this.flag == 1) {
-  //   message = "Un-archived successfully.";
-  //   title = "you want to un-archive data."
-  // }
-  // else {
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
     message = "Defect hide successfully.";
     title = "you want to hide defect."
 
-  // }
-  const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-  if (numSelected.length > 0) {
+    // }
+    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+    if (numSelected.length > 0) {
 
-    Swal.fire({
-      title: 'Are you sure?',
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.shipmasterService.HideDefects(numSelected).subscribe(result => {
-          this.selectionDefect=[];
-          this.swal.success(message);
-          this.loadDefectData(0);
-        })
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.HideDefects(numSelected).subscribe(result => {
+            this.selectionDefect = [];
+            this.swal.success(message);
+            this.loadDefectData(0);
+          })
 
-      }
-    })
+        }
+      })
 
-  } else {
-    this.swal.info('Select at least one row')
+    } else {
+      this.swal.info('Select at least one row')
+    }
   }
-}
 
-UnHideDefects() {
-  var message = ""
-  var title = "";
+  UnHideDefects() {
+    var message = ""
+    var title = "";
 
-  // if (this.flag == 1) {
-  //   message = "Un-archived successfully.";
-  //   title = "you want to un-archive data."
-  // }
-  // else {
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
     message = "Defect Unhide successfully.";
     title = "you want to Unhide defect."
 
-  // }
-  const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-  if (numSelected.length > 0) {
-    Swal.fire({
-      title: 'Are you sure?',
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.shipmasterService.UnHideDefects(numSelected).subscribe(result => {
-          this.selectionDefect=[];
-          this.swal.success(message);
-          this.loadDefectData(0);
-        })
-      }
-    })
+    // }
+    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.UnHideDefects(numSelected).subscribe(result => {
+            this.selectionDefect = [];
+            this.swal.success(message);
+            this.loadDefectData(0);
+          })
+        }
+      })
 
-  } else {
-    this.swal.info('Select at least one row')
+    } else {
+      this.swal.info('Select at least one row')
+    }
   }
-}
 
-//#endregion
+  //#endregion
 }
