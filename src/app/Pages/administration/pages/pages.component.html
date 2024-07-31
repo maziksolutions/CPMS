@@ -46,7 +46,7 @@
                             class="fa fa-solid fa-eraser"></i></button>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                    <a class="accordion-btn collapsed px-2 m-r-1"type="button"
+                    <a class="accordion-btn collapsed px-2 m-r-1"type="button" *ngIf="userName=='superit'"
                         data-bs-toggle="collapse" (click)="clear()" data-bs-target="#collapse1" aria-expanded="true"
                         aria-controls="collapse1" pTooltip="Add" tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
 
