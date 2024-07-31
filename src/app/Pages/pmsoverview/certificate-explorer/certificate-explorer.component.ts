@@ -183,7 +183,10 @@ this.loadData(this.flag);
       if (this.Due == true && this.OverDue == true) {
         this.scefm.dateType.setValue('OverDue');
       }
-      if (this.Due == true && this.OverDue == false) {
+      if (this.Due == true && this.OverDue == true && this.ShowDate==false && this.InNext==false ) {
+        this.scefm.dateType.setValue('DueOverDue');
+      }
+      if (this.Due == true && this.OverDue == false && this.ShowDate == false) {
         this.scefm.dateType.setValue('Due');
       }
       else if (this.OverDue == true && this.InNext == true) {
@@ -225,7 +228,7 @@ this.loadData(this.flag);
       this.scefm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.scefm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
       this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
-      .subscribe((response) => { 
+      .subscribe((response) => {
         this.SearchPagination = 'Yes';
         this.dataSource = response.data;
         this.pageTotal = response.total;
@@ -244,6 +247,8 @@ this.loadData(this.flag);
       this.scefm.filterType.setValue(9);
       this.scefm.dateTypeInput.setValue(0);
       this.scefm.dateType.setValue('');
+      this.scefm.fromDate.setValue('');
+      this.scefm.toDate.setValue('');
       // this.ComponentCritical = false;
       // this.selectComponentCategory = [];
       // this.shipComponentData = [];
