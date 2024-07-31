@@ -573,6 +573,7 @@ loadIssuedBy(){
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseModal();
           this.loadRenewalHistory();
+          this.fileToUpload= new File([],'');
         }
 
         else if (data.message == "updated") {
@@ -580,6 +581,7 @@ loadIssuedBy(){
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseModal();
           this.loadRenewalHistory();
+          this.fileToUpload= new File([],'');
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -608,6 +610,7 @@ loadIssuedBy(){
       $('#lastIntermediate').attr("readonly", true);
       $('#nextIntermediate').attr("readonly", true);
     }
+   this.fileToUpload= new File([],'');
     this.fm.actionType.setValue('');
     this.fm.issuedById.setValue('');
     this.UpdateCertificateData(this.VesselCertificateId);
@@ -722,8 +725,6 @@ loadIssuedBy(){
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
     }
-    
-    console.log(this.fileToUpload)
     const fmdata = new FormData();
     this.chfm.vesselId.setValue(this.VesselId);
     this.chfm.vesselCertificateId.setValue(this.VesselCertificateId);
@@ -734,6 +735,7 @@ loadIssuedBy(){
       .subscribe(data => {
         if (data.message == "data added") {
           this.fileInput.nativeElement.value = "";
+          this.fileToUpload= new File([],'');
           this.swal.success('Edit successfully.');
           this.CloseHistoryModal();
           this.loadRenewalHistory();
@@ -947,8 +949,10 @@ viewPDF(url, remarks) {
               this.shipmasterService.removeCertAttachment(id)
               .subscribe(data => {
                 if (data.message == "success") {
-                  this.urlToEdit=null;                  
-                  this.swal.success('Removed successfully.'); 
+                  this.urlToEdit=null;     
+                  this.fileToUpload= new File([],'');             
+                  this.swal.success('Removed successfully.');
+                   
                 }
                 else {
         
