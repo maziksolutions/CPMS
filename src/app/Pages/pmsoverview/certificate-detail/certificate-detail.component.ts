@@ -834,6 +834,10 @@ loadIssuedBy(){
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
     }
+    if (this.rfm.issueDate.value=='' || this.rfm.expiryDate.value=='') {
+      this.swal.info('Please enter expiry date and issue date.');
+      return;
+    }
     // if (this.fileToUpload != null) {
     const fmdata = new FormData();
     this.rfm.vesselId.setValue(this.VesselId);
