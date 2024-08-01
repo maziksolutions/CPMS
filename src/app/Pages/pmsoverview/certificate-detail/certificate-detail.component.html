@@ -210,7 +210,7 @@
                       {{data.expiryDate | date:'dd-MMM-yyyy'}}
                     </td>
                     <td>
-                      {{data.actionType}}
+                      {{data.actionType=='Shortterm'?'Short Term':data.actionType}}
                     </td>
                     <td>
                       <button *ngIf="data.isEditable==true"

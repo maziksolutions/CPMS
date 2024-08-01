@@ -183,8 +183,9 @@
             </a>
           </td>
           <td *ngIf="isColumnVisible('Type')">
-            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type}}"
-              tooltipPosition="bottom">{{data.type}}</span>
+            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type=='Shortterm'?'Short Term':data.type}}"
+              tooltipPosition="bottom">
+              {{data.type=='Shortterm'?'Short Term':data.type}}</span>
           </td>
           <td *ngIf="isColumnVisible('CertificateNumber')">
             <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}"
@@ -458,7 +459,7 @@
 
             <ng-template pTemplate="body" let-data>
                 <tr>
-                    <td  pTooltip="{{data.columnName}}"  tooltipPosition="left">
+                    <td>
                         <p-cellEditor>
                             <ng-template pTemplate="input">
                                 <input pInputText type="text" [(ngModel)]="data.columnName">
