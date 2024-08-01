@@ -13,6 +13,8 @@ import { environment } from 'src/environments/environment';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 declare let Swal, $: any;
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 @Component({
   selector: 'app-certificate-explorer',
   templateUrl: './certificate-explorer.component.html',
@@ -45,7 +47,7 @@ export class CertificateExplorerComponent implements OnInit{
     { typeId: 5, typeName: 'Definitive' }
   ];
 
-  constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
+  constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
     , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,) { }
     // ngOnDestroy() {
     //   $('#certificateExplorer').removeClass('active');
@@ -219,11 +221,24 @@ this.loadData(this.flag);
         this.VesselId = localStorage.getItem('searchVessel');
       }
 if(this.ClickPdf==true){
+  this.ngxUiLoaderService.start();
   this.sfm.pdfType.setValue('Yes');
+  this.shipmasterService.CertificatePDF(this.searchForm.value)
+  .subscribe(response => {   
+   
+   let filename = "VesselCertificateStatus" + moment(new Date()).format("DDMMYYhhmmss").toString();  
+    let a = document.createElement("a");
+    document.body.appendChild(a);
+    a.href = environment.url+ response.data[0].filePath;
+    a.download = filename;
+    a.click();
+    document.body.removeChild(a);
+
+    this.ngxUiLoaderService.stop();
+  });
 }
 else{
   this.sfm.pdfType.setValue('No');
-}
       this.shipmasterService.getCertificateExplorers(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
@@ -233,6 +248,7 @@ else{
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
         });
+      }
     }
     showAttachment(id){
       this.shipmasterService.GetattachmentByVesselCertificateId(id)
@@ -300,12 +316,7 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
           }
        }
       }
-      if(this.ClickPdf!=true){
-        this.scefm.pdfType.setValue('No');
-      }
-      else{
-        this.scefm.pdfType.setValue('Yes');
-      }
+     
       this.scefm.certificateGroups.setValue(this.selectCertificateGroup.join(','));
       this.scefm.certificateExplorers.setValue(this.selectCertificateExplorer.join(','));
       this.scefm.types.setValue(this.selectType.join(','));
@@ -324,6 +335,27 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
       }
       this.scefm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.scefm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+     
+      if(this.ClickPdf==true){
+        this.ClickPdf=false;
+        this.ngxUiLoaderService.start();
+        this.sfm.pdfType.setValue('Yes');
+        this.shipmasterService.CertificateSearchPDF(this.CertificateExplorerSearchForm.value)
+        .subscribe(response => {   
+         
+         let filename = "VesselCertificateStatus" + moment(new Date()).format("DDMMYYhhmmss").toString();  
+          let a = document.createElement("a");
+          document.body.appendChild(a);
+          a.href = environment.url+ response.data[0].filePath;
+          a.download = filename;
+          a.click();
+          document.body.removeChild(a);
+      
+          this.ngxUiLoaderService.stop();
+        });
+      }
+      else{        
+        this.scefm.pdfType.setValue('No');     
       this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
       .subscribe((response) => {
         this.SearchPagination = 'Yes';
@@ -332,6 +364,7 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
         this.pageTotal = response.total;
       })
       }
+    }
     }
 
     SearchReset() {

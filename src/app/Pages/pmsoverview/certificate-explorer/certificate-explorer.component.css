@@ -67,3 +67,8 @@ font-weight: 600;
   width: 11px !important;
   height: 11px !important;
   }
+
+  :host ::ng-deep li
+  {
+    font-size: 12px !important;
+  }
