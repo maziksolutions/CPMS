@@ -458,7 +458,7 @@
 
             <ng-template pTemplate="body" let-data>
                 <tr>
-                    <td  pTooltip="{{data.columnName}}"  tooltipPosition="left">
+                    <td>
                         <p-cellEditor>
                             <ng-template pTemplate="input">
                                 <input pInputText type="text" [(ngModel)]="data.columnName">
