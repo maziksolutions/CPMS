@@ -63,7 +63,12 @@
           <th style="width:50px !important;" pResizableColumn>
             <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
           </th>
-
+          <th pSortableColumn="" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              &nbsp;
+              <p-sortIcon field=""></p-sortIcon>
+            </div>
+          </th>
           <th pSortableColumn="vesselName" pResizableColumn>
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel
@@ -138,6 +143,14 @@
               <p-sortIcon field="location"></p-sortIcon>
             </div>
           </th>
+          <th pSortableColumn="remarks" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Remarks
+              <p-columnFilter type="text" field="remarks" display="menu"></p-columnFilter>
+              <p-sortIcon field="remarks"></p-sortIcon>
+            </div>
+          </th>
+          
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
@@ -149,7 +162,7 @@
                     <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
                     }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span> -->
           </td>
-
+          <td><a href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a></td>
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>
           </td>
@@ -187,7 +200,11 @@
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.location}}</span>
           </td>
-
+          <td>
+            <span  [ngClass]="{'red':data.isDeleted==true}">{{data.remarks}}</span>
+            
+          </td>
+          
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
@@ -232,7 +249,7 @@
   <hr>
   <div class="row g-3 mb-3" >
     <div class="col-sm">
-      <div class="dropdownwithset">
+      <!-- <div class="dropdownwithset">
         <p-dropdown 
         [options]="certificateGroups"
         optionLabel="groupName"
@@ -254,10 +271,14 @@
         </div>
     </ng-template>        
       </p-dropdown>
-    </div>
+    </div> -->
+    <ng-multiselect-dropdown placeholder="Select Group" formControlName="certificateGroupss" [data]="certificateGroups" 
+            class="multiselect-dropdown" [settings]="dropdowncertificateGroupsSetting" (onSelect)="onCertificateGroupSelect($event)" 
+            (onSelectAll)="onCertificateGroupSelectAll($event)" (onDeSelect)="onCertificateGroupDeSelect($event)"
+            (onDeSelectAll)="onCertificateGroupDeSelectAll($event)"></ng-multiselect-dropdown>
     </div>
     <div class="col-sm">
-      <div class="dropdownwithset">
+      <!-- <div class="dropdownwithset">
         <p-dropdown 
         [options]="certificateExplorers"
         optionLabel="certificateName"
@@ -279,12 +300,16 @@
         </div>
     </ng-template>        
       </p-dropdown>
-    </div>
+    </div> -->
+    <ng-multiselect-dropdown placeholder="Select Certificate Name" formControlName="certificateExplorerss" [data]="certificateExplorers" 
+            class="multiselect-dropdown" [settings]="dropdowncertificateExplorerSetting" (onSelect)="onCertificateExplorerSelect($event)" 
+            (onSelectAll)="onCertificateExplorerSelectAll($event)" (onDeSelect)="onCertificateExplorerDeSelect($event)"
+            (onDeSelectAll)="onCertificateExplorerDeSelectAll($event)"></ng-multiselect-dropdown>
     </div>
   </div>
   <div class="row g-3">
     <div class="col-sm">
-      <fieldset class="form-group mb-0">        
+      <!-- <fieldset class="form-group mb-0">        
         <select class="form-control form-small form-select" formControlName="type">
           <option value="" selected="" disabled>Select Type</option>
           <option value="Interim">Interim</option>
@@ -293,7 +318,11 @@
           <option value="Intermediate">Intermediate</option>
           <option value="Definitive">Definitive</option>
         </select>
-      </fieldset>
+      </fieldset> -->
+      <ng-multiselect-dropdown placeholder="Select Type" formControlName="typess" [settings]="dropdownTypesSetting" [data]="types" 
+            class="multiselect-dropdown"  (onSelect)="onTypeSelect($event)" 
+            (onSelectAll)="onTypeSelectAll($event)" (onDeSelect)="onTypeDeSelect($event)"
+            (onDeSelectAll)="onTypeDeSelectAll($event)" ></ng-multiselect-dropdown>
     </div>
     <div class="col-sm">
       <fieldset class="form-group mb-0">        
@@ -310,10 +339,10 @@
     <div class="row g-3 mb-0">
       <div class="col-9">        
         <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (change)="RemoveDateInput()" [(ngModel)]="OverDue"> 
-        <label class="form-check-label text-bold-600 " for="">Over Due Jobs</label> 
+        <label class="form-check-label text-bold-600 " for="">Over Due</label> 
         &nbsp;&nbsp;&nbsp;
         <input class="form-check-input float-none m-l-0 m-r-5" id="DueJobs" type="checkbox" (click)="ShowDropdown()" [(ngModel)]="Due" >
-        <label class="form-check-label text-bold-600 " for="">Due Jobs</label> 
+        <label class="form-check-label text-bold-600 " for="">Due</label> 
       </div>
       <div class="col-3"></div>
     </div>
@@ -373,3 +402,33 @@
     </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
   </div>
 </a>
+
+
+
+<div class="modal fade" id="openAttachmentModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+      aria-hidden="true">
+      <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <div class="col-xl-6 col-lg-12"></div>
+            <div class="col-xl-6 col-lg-12">
+              <div class="form-inline float-end">
+                <button type="button" (click)="CloseModal()" class="btn btn-danger form-small m-r-5"
+                  data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-body" style="font-weight: 400;">
+            <div class="row g-3 mt-3" style="min-height: 70vh !important">
+              <div class="col-md-12">
+                <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer" style="background:#F5F5F5;padding:0.5rem;">
+          </div>
+        </div>
+      </div>
+    </div>
