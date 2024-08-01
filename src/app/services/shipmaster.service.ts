@@ -1180,7 +1180,7 @@ UnArchiveLinkedVessels(vesselCertificateId): Observable < any > {
 //#region  Certificate Explorer
 getCertificateExplorers(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
-  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}`, httpOptions);
 }
 getCertificateExplorersStatus(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorersStatus/${status}`, httpOptions);
@@ -1194,12 +1194,24 @@ UnarchiveCertificateExplorer(attachmentType: any[]): Observable < string > {
 
 CertificateExplorerSearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
-  return this.httpClient.get<any[]>(`${this.linkurl}CertificateExplorerSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FilterType=${formData.filterType}&type=${formData.type}&Location=${formData.location}&FleetId=${formData.fleetId}&DateType=${formData.dateType}&DateTypeInput=${formData.dateTypeInput}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&CertificateGroups=${formData.certificateGroups}&CertificateExplorers=${formData.certificateExplorers}&Types=${formData.types}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}CertificateExplorerSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FilterType=${formData.filterType}&type=${formData.type}&Location=${formData.location}&FleetId=${formData.fleetId}&DateType=${formData.dateType}&DateTypeInput=${formData.dateTypeInput}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&CertificateGroups=${formData.certificateGroups}&CertificateExplorers=${formData.certificateExplorers}&Types=${formData.types}&PdfType=${formData.pdfType}`, httpOptions);
 }
 GetattachmentByVesselCertificateId(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'getattachmentByVesselCertificateId/' + id,httpOptions)
   .pipe(catchError(this.handleError));
 }
+
+CertificateExplorerModifyColumn(userId, tableName, HeaderName): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}GetCertificateExplorerModifyColumn/${userId}/${tableName}`,
+    { headers: new HttpHeaders().set('HeaderName', JSON.stringify(HeaderName)) });
+}
+
+updateCertificateExplorerModifyColumn(VendorColumn: any[]): Observable<string> {
+  return this.httpClient.post<string>(`${this.linkurl}updateCertificateExplorerModifyColumn/`, VendorColumn, httpOptions);
+}
+
+
+
 //#endregion
 
 

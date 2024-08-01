@@ -11,6 +11,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import * as moment from 'moment';
 import { environment } from 'src/environments/environment';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-explorer',
@@ -19,6 +20,7 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class CertificateExplorerComponent implements OnInit{
+  HeaderName: string[] = ['VesselName', 'GroupName', 'CertificateName', 'Type','DoneDate','DueDate','DuePeriod', 'CertificateNumber', 'Location', 'Remarks'];displayDialog: boolean = false;
   @ViewChild('searchInput') searchInput: ElementRef;SearchPagination: string;
    flag; pkey: number = 0;targetLoc: string;InNext: boolean = false;urlSafe: SafeResourceUrl;
   otherToggle: boolean = false;VesselId: any = 0;isSearch: boolean = false;
@@ -34,7 +36,7 @@ export class CertificateExplorerComponent implements OnInit{
   selectCertificateGroup: string[] = [];
   selectCertificateExplorer: string[] = [];
   selectType: string[] = [];
-
+  modifiycolumnList:any[];ClickPdf:boolean=false;
   types:any = [
     { typeId: 1, typeName: 'Interim'},
     { typeId: 2, typeName: 'Shortterm' },
@@ -44,7 +46,7 @@ export class CertificateExplorerComponent implements OnInit{
   ];
 
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService
-    , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
+    , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,) { }
     // ngOnDestroy() {
     //   $('#certificateExplorer').removeClass('active');
     // }
@@ -65,6 +67,7 @@ export class CertificateExplorerComponent implements OnInit{
         fleetId: [''],
         type: [''],
         vesselId: [this.VesselId],
+        pdfType:['']
       });
       this.CertificateExplorerSearchForm = this.fb.group({
         filterType: [''],
@@ -84,6 +87,7 @@ export class CertificateExplorerComponent implements OnInit{
         certificateGroupss: [''],
         certificateExplorerss: [''],
         typess: [''],
+        pdfType: [''],
       });
       this.dropdowncertificateGroupsSetting = {
         singleSelection: false,
@@ -120,6 +124,7 @@ export class CertificateExplorerComponent implements OnInit{
      
       this.loadRights();
       this.loadData(0);
+      this.loadCertificateExplorerModifyColumn();
       this.loadGroups();
       this.loadCertificateExplorer();
       this.targetLoc = environment.location;
@@ -160,7 +165,17 @@ loadGroups(){
       console.log(error);
     })
 }
-
+genratePDF(){
+  this.ClickPdf = true;
+  if(this.SearchPagination=='No'){
+    this.sfm.pdfType.setValue('Yes');
+    this.loadData(0);
+  }
+if(this.SearchPagination=='Yes'){
+  this.scefm.pdfType.setValue('Yes');
+    this.SearchSubmit();
+}
+}
 loadCertificateExplorer(){
   this.shipmasterService.getCertificateExplorersStatus(0)
   .subscribe((response) => {
@@ -203,12 +218,18 @@ this.loadData(this.flag);
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
-
-    
+if(this.ClickPdf==true){
+  this.sfm.pdfType.setValue('Yes');
+}
+else{
+  this.sfm.pdfType.setValue('No');
+}
+    alert(this.sfm.pdfType.value)
       this.shipmasterService.getCertificateExplorers(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
           this.SearchPagination = "No";
+          this.ClickPdf==false;
           this.dataSource = response.data;
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
@@ -280,6 +301,13 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
           }
        }
       }
+      if(this.ClickPdf!=true){
+        this.scefm.pdfType.setValue('No');
+      }
+      else{
+        this.scefm.pdfType.setValue('Yes');
+      }
+      alert(this.scefm.pdfType.value)
       this.scefm.certificateGroups.setValue(this.selectCertificateGroup.join(','));
       this.scefm.certificateExplorers.setValue(this.selectCertificateExplorer.join(','));
       this.scefm.types.setValue(this.selectType.join(','));
@@ -301,6 +329,7 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
       this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
       .subscribe((response) => {
         this.SearchPagination = 'Yes';
+        this.ClickPdf==false;
         this.dataSource = response.data;
         this.pageTotal = response.total;
       })
@@ -569,5 +598,45 @@ onTypeDeSelectAll(event: any) {
   // this.selectedCountries.splice(0, this.selectedCountries.length);
 }
 //#endregion
+
+//#region Customize Column
+
+showDialog() {
+  let tableName = 'tblVesselCertificate';
+  let HeaderName = this.HeaderName;
+  this.shipmasterService.CertificateExplorerModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
+    .subscribe(response => {
+       this.modifiycolumnList = response.data;
+       this.displayDialog = true
+    });
+}
+
+updateSave() {
+
+  this.shipmasterService.updateCertificateExplorerModifyColumn(this.modifiycolumnList).subscribe(result => {
+
+    this.swal.success('Data has been updated successfully.');
+    this.displayDialog = false
+    this.loadCertificateExplorerModifyColumn();
+    // this.loadFleetVessels();
+  })
+}
+
+loadCertificateExplorerModifyColumn() {
+  let tableName = 'tblVesselCertificate';
+  let HeaderName = this.HeaderName;
+  this.shipmasterService.CertificateExplorerModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
+    .subscribe(response => {
+      this.modifiycolumnList = response.data;
+    });
+
+}
+
+isColumnVisible(columnName: string): boolean {
+  const column = this.modifiycolumnList?.find(column => column.columnName === columnName && column.visible == true);
+  return !!column;
+}
+//#endregion
+
 
 }

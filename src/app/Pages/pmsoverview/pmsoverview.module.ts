@@ -35,6 +35,7 @@ import { NgbPopoverModule } from '@ng-bootstrap/ng-bootstrap';
 import { AddDefectManagementComponent } from './add-defect-management/add-defect-management.component';
 import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
+import { ButtonModule } from 'primeng/button';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -53,7 +54,7 @@ import { CertificateDetailComponent } from './certificate-detail/certificate-det
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
     TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
       FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
-    ReactiveFormsModule,DirectivesModule,RadioButtonModule ,
+    ReactiveFormsModule,DirectivesModule,RadioButtonModule ,ButtonModule,
     NgbPopoverModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
