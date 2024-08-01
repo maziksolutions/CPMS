@@ -224,7 +224,6 @@ if(this.ClickPdf==true){
 else{
   this.sfm.pdfType.setValue('No');
 }
-    alert(this.sfm.pdfType.value)
       this.shipmasterService.getCertificateExplorers(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
@@ -307,7 +306,6 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
       else{
         this.scefm.pdfType.setValue('Yes');
       }
-      alert(this.scefm.pdfType.value)
       this.scefm.certificateGroups.setValue(this.selectCertificateGroup.join(','));
       this.scefm.certificateExplorers.setValue(this.selectCertificateExplorer.join(','));
       this.scefm.types.setValue(this.selectType.join(','));
