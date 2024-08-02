@@ -309,7 +309,7 @@ export class CertificateDetailComponent implements OnInit {
           if (response.data.certificateSchedule?.isFlagStateSpecific == true) {
             this.IsFlagStateSpecific = true;
             // this.FlagStateId = response.data.certificateSchedule?.flagStateId;
-            this.getFlagStateName(response.data.certificateSchedule?.flagStateId)
+            //this.getFlagStateName(response.data.certificateSchedule?.flagStateId)
             this.certificateReadOnlyForm.controls.isFlagStateSpecific.setValue(response.data.certificateSchedule?.isFlagStateSpecific);
           }
           else {
@@ -319,7 +319,7 @@ export class CertificateDetailComponent implements OnInit {
             this.IsPortSpecific = true;
             this.certificateReadOnlyForm.controls.isPortSpecific.setValue(response.data.certificateSchedule?.isPortSpecific);
 
-            this.getPortName(response.data.certificateSchedule?.portId)
+            //this.getPortName(response.data.certificateSchedule?.portId)
           }
           else {
             this.IsPortSpecific = false;
@@ -893,10 +893,49 @@ loadIssuedBy(){
   //#region  Renewal History
 
   loadRenewalHistory() {
+    this.locationName="";
+    this.flagName="";
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
-          this.dataSourceRenewalHistory = response.data;     
+          this.dataSourceRenewalHistory = response.data;   
+          
+          if(this.IsFlagStateSpecific){
+          var defnitFlag=this.dataSourceRenewalHistory.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isRenewed==false && c.flagStateId>0);
+
+          var annualFlag=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.flagStateId>0);
+
+          var IntFlag=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.flagStateId>0);
+
+          if(defnitFlag.length>0)
+            this.flagName+=defnitFlag[0].actionType+":"+defnitFlag[0].flagStateName+",";
+
+          if(annualFlag.length>0)
+          this.flagName+=annualFlag[0].actionType+":"+annualFlag[0].flagStateName+",";
+
+          if(IntFlag.length>0)
+            this.flagName+=IntFlag[0].actionType+":"+IntFlag[0].flagStateName+",";
+
+          }
+
+          if(this.IsPortSpecific){
+            var defnitPort=this.dataSourceRenewalHistory.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isRenewed==false && c.portId>0);
+  
+            var annualPort=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.portId>0);
+  
+            var IntPort=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.portId>0);
+  
+            if(defnitPort.length>0)
+              this.locationName+=defnitPort[0].actionType+":"+defnitPort[0].locationName+",";
+  
+            if(annualPort.length>0)
+            this.locationName+=annualPort[0].actionType+":"+annualPort[0].locationName+",";
+  
+            if(IntPort.length>0)
+              this.locationName+=IntPort[0].actionType+":"+IntPort[0].locationName+",";
+  
+            }
+
         }
         else {
           this.dataSourceRenewalHistory = [];
