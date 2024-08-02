@@ -783,7 +783,7 @@ loadCertificateSchedule(certificateGroupLinkId){
         // this.csfm.locationName.setValue(this.ConvenientPortsList[0].fullName);
         // console.log(this.ConvenientPortsList)
       }
-      this.loadCertificateSchedule(this.selectedIndex)
+
       response.data.portId = this.ConvenientPortsList;   
     
       this.CertificateScheduleData = true;
