@@ -102,6 +102,9 @@ export class CertificateDetailComponent implements OnInit {
       issuedById: [''],
       shorttermStart: [''],
       shorttermEnd: [''],
+      flagStateId: [''],
+      locationName:[''],
+      portId:[''],
     });
     this.certificateReadOnlyForm = this.fb.group({
       vesselCertificateId: [''],
@@ -156,7 +159,9 @@ export class CertificateDetailComponent implements OnInit {
       remarks: [''],
       vesselCertificateId: [this.VesselCertificateId],
       type: [''],
-
+      flagStateId: [''],
+      portId: [''],
+      locationName: [''],
     });
 
     this.loadFlagData();
@@ -301,8 +306,6 @@ export class CertificateDetailComponent implements OnInit {
           else {
             this.Interim = false;
           }
-          
-          
           if (response.data.certificateSchedule?.isFlagStateSpecific == true) {
             this.IsFlagStateSpecific = true;
             // this.FlagStateId = response.data.certificateSchedule?.flagStateId;
@@ -602,6 +605,7 @@ loadIssuedBy(){
     this.fileToUpload = this.files.item(0);
   }
   openModal() {
+    this.chfm.flagStateId.setValue('');
     if (this.CertificateNumber != null) {
       $('#issueDate').attr("readonly", true);
       $('#expiryDate').attr("readonly", true);
@@ -768,11 +772,11 @@ loadIssuedBy(){
   getEditModalHistory(id) {
     this.VesselCertificateHistoryId = id;
     this.fileToUpload==null;
+    this.chfm.flagStateId.setValue('');
     this.shipmasterService.getRenewalHistoryById(id)
       .subscribe((response) => {
         if (response.status) {
           this.CertificateHistory.patchValue(response.data);  
-          
           this.urlToEdit=(response.data.atachmentURL==null?null:(environment.url + response.data.atachmentURL));   
           
           if (response.data.issueDate != null && response.data.issueDate != undefined)
@@ -809,8 +813,13 @@ loadIssuedBy(){
           else {
             this.InterimType = false;
           }
-
-
+          // if(response.data.flagStateId !=null || response.data.flagStateId >0){
+          //   this.CertificateHistory.controls.flagStateId.setValue(response.data.flagStateId)
+          // }
+          if(response.data.portId !=null || response.data.portId >0){
+            this.CertificateHistory.controls.locationName.setValue(response.data.locationName)
+          }
+         
 
           $("#openEditHistoryModal").modal('show');
         }
@@ -966,5 +975,22 @@ viewPDF(url, remarks) {
       });
   }
   }
-
+  searchPorts($event: any) {
+    this.shipmasterService.loadPortsautodata($event.query,).subscribe(
+      (response) => {
+        this.selected = response;
+        response.map(item => ({
+                  locationId: item.locationId,
+                  locationName: item.locationName,
+                }));
+      }
+    );
+  }
+  getEngPostss(event) {
+    this.fm.portId.setValue(event.locationId);
+    this.fm.locationName.setValue(event.locationName);
+    this.chfm.locationName.setValue(event.locationName);
+    this.chfm.portId.setValue(event.locationId);
+    
+  }
 }

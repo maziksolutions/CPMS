@@ -360,6 +360,50 @@
 
                   </fieldset>
                 </div>
+                <div  *ngIf="this.IsFlagStateSpecific==true" class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Flag</h6>
+                  <fieldset class="form-group mb-0">
+                    <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                    formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
+                    placeholder="Select Flag State Type">
+                    <ng-template pTemplate="flags" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                        <div>{{ selectedOption.flagStateName }}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-component pTemplate="item">
+                      <div class="flex align-items-center gap-2">
+                        <div>{{ component.flagStateName }}</div>
+                      </div>
+                    </ng-template>
+                  </p-dropdown>
+
+                  </fieldset>
+                </div>
+
+                <div  *ngIf="this.IsPortSpecific==true" class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Port</h6>
+
+                  <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
+                    <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
+                         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
+                         >
+                         <ng-template let-selected pTemplate="item">
+                             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                                 <div>
+                                   {{selected.locationName}}
+                                 </div>
+                             </div>
+                         </ng-template>
+                     </p-autoComplete> 
+     
+                 </fieldset>
+
+
+                </div>
+
+
+
               </div>
               <div class="row">
                 <div class="col-md-4 mb-3">
@@ -645,16 +689,38 @@
                   <h6 class="text-900 mb-2">Certificate Number</h6>
                   <input type="text" class="form-control form-small" formControlName="certificateNumber">
                 </div>
-                <!-- <div class="col-md-6 mb-3">
-                  <h6 class="text-900 mb-2">Type</h6>
-                  <select class="form-control form-small form-select" #drop (change)="TypeDropdown(drop.value)"
-                    formControlName="type">
-                    <option value="" disabled selected>Select Type</option>
-                    <option *ngIf="this.Interim==true" value="Interim">Interim</option>
-                    <option *ngIf="this.Definitive==true" value="Definitive">Definitive</option>
-                    <option *ngIf="this.Shortterm==true" value="ShortTerm">Short Term</option>
-                  </select>
-                </div> -->
+                <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
+                    <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                    formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
+                    placeholder="Select Flag State Type">
+                    <ng-template pTemplate="flags" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                        <div>{{ selectedOption.flagStateName }}</div>
+                      </div>
+                    </ng-template>
+                    <ng-template let-component pTemplate="item">
+                      <div class="flex align-items-center gap-2">
+                        <div>{{ component.flagStateName }}</div>
+                      </div>
+                    </ng-template>
+                  </p-dropdown>
+                </div>
+                <div *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
+                  <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
+                    <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
+                         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
+                         >
+                         <ng-template let-selected pTemplate="item">
+                             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                                 <div>
+                                   {{selected.locationName}}
+                                 </div>
+                             </div>
+                         </ng-template>
+                     </p-autoComplete> 
+     
+                 </fieldset>
+                </div>
               </div>
               <div class="row">
                 <div class="col-md-6 mb-3"
@@ -681,16 +747,9 @@
               </div>
               <div class="row">
                 <div class="col-md-12 mb-3">
-                  <!-- *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true || this.ShorttermType==true || this.InterimType==true"> -->
-                  <!-- <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
-                  <h6 *ngIf="this.InterimType==true" class="text-900 mb-2">Interim Remarkse</h6>
-                  <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Short Term Remarks</h6>
-                  <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6>
-                  <h6 *ngIf="this.HasAnnualType==true" class="text-900 mb-2">Annual Remarks</h6> -->
                   <h6 class="text-900 mb-2">Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
                     formControlName="remarks"></textarea>
-                  <!-- <input type="text" class="form-control form-small" formControlName="remarks"> -->
                 </div>
               </div>
               <div class="row">

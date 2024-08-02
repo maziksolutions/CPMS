@@ -102,8 +102,7 @@
                 [(ngModel)]="IsFlagStateSpecific" type="checkbox" (change)="IsFlagStateSpecificDrop()">
               <label class="form-check-label mb-0" for="">Is Flag State Specific</label>
             </div>
-            <h6 *ngIf="this.IsFlagStateSpecific==true" class="text-900 fs--2 mb-0 mt-2">Flag State</h6>
-            <div *ngIf="this.IsFlagStateSpecific==true" class="dropdownwithset">
+            <!-- <div *ngIf="this.IsFlagStateSpecific==true" class="dropdownwithset">
               <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
                 formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
                 placeholder="Select Flag State Type">
@@ -118,7 +117,7 @@
                   </div>
                 </ng-template>
               </p-dropdown>
-            </div>
+            </div> -->
 
 
             <!-- <select *ngIf="this.showDrop=='show'" class="form-control form-select ps-2 pe-4 mb-2" formControlName="flagStateId">
@@ -131,8 +130,8 @@
               <label class="form-check-label mb-0" for="">Is Port Specific</label>
             </div>
             <!-- <h6 *ngIf="this.IsPortSpecific==true" class="text-900 fs--2 mb-0 mt-2">Ports</h6> -->
-            <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
-              <!-- <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
+            <!--<fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
+               <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
                     styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"
                     >
                     <ng-template let-selected pTemplate="item">
@@ -142,13 +141,13 @@
                             </div>
                         </div>
                     </ng-template>
-                </p-autoComplete> -->
+                </p-autoComplete> 
               <p-autoComplete [(ngModel)]="selectedLocationPort" [suggestions]="filteredCountries" [minLength]="3"
                 formControlName="portId" (completeMethod)="filterCountry($event)" placeholder="Search Port Served"
                 field="fullName" [multiple]="true">
               </p-autoComplete>
 
-            </fieldset>
+            </fieldset>-->
 
 
             <div class="form-check mb-0">

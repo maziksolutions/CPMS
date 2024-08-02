@@ -645,16 +645,6 @@ onSubmitCertificateSchedule(form: any){
 if(this.csfm.certificateScheduleId.value==null){
   this.csfm.certificateScheduleId.setValue(0);
 }
-
-  if(this.IsFlagStateSpecific==true && (this.csfm.flagStateId.value==null || this.csfm.flagStateId.value==''))
-{
-  this.swal.info('Please select the Flag State');
-  return;
-}
-if(this.IsPortSpecific==true && (this.csfm.portId.value==null || this.csfm.portId.value=='')){
-  this.swal.info('Please enter the port');
-  return;
-}
 if(this.RenewalPeriodData==true && (this.csfm.renewalPeriod.value=='' || this.csfm.renewalStart.value==''|| this.csfm.renewalEnd.value=='')){
   this.swal.info('Please enter the Renewal Detail');
   return;
