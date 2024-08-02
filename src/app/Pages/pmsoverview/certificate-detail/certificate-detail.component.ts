@@ -743,19 +743,21 @@ loadIssuedBy(){
     this.shipmasterService.EditCertificateHistory(fmdata, this.VesselCertificateHistoryId)
       .subscribe(data => {
         if (data.message == "data added") {
+          this.locationName='';
           this.fileInput.nativeElement.value = "";
           this.fileToUpload= new File([],'');
-          this.swal.success('Edit successfully.');
-          this.CloseHistoryModal();
-          this.loadRenewalHistory();
+          this.swal.success('Updated successfully.');
+          this.CloseHistoryModal();         
           this.UpdateCertificateData(this.VesselCertificateId);
+          this.loadRenewalHistory();
           this.viewPDF(null,null);
         }
         else if (data.message == "updated") {
+          this.locationName='';
           this.swal.success('Data has been updated successfully.');
-          this.CloseHistoryModal();
-          this.loadRenewalHistory();
+          this.CloseHistoryModal();        
           this.UpdateCertificateData(this.VesselCertificateId);
+          this.loadRenewalHistory();
           this.viewPDF(null,null);
         }
         else if (data.message == "duplicateCode") {
@@ -900,6 +902,7 @@ loadIssuedBy(){
   loadRenewalHistory() {
     this.locationName="";
     this.flagName="";
+
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
