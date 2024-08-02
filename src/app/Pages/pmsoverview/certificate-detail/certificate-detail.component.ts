@@ -714,6 +714,8 @@ loadIssuedBy(){
     this.HasAnnualType = false;
 		this.HasIntermediateType = false;
 		this.RenewalType = false;
+    this.rfm.portId.setValue('');
+    this.rfm.locationName.setValue('');
     this.historyEditActionType = actionType;
     this.VesselCertificateHistoryId=vesselCertificateHistoryId;
     if(actionType=='Annual'){
@@ -783,7 +785,7 @@ loadIssuedBy(){
     this.shipmasterService.getRenewalHistoryById(id)
       .subscribe((response) => {
         if (response.status) {
-          this.CertificateHistory.patchValue(response.data);  
+          this.CertificateHistory.patchValue(response.data);
           this.urlToEdit=(response.data.atachmentURL==null?null:(environment.url + response.data.atachmentURL));   
           
           if (response.data.issueDate != null && response.data.issueDate != undefined)
@@ -908,12 +910,10 @@ loadIssuedBy(){
         if (response.status) {
           var currentdata=response.data
           this.dataSourceRenewalHistory = response.data;   
-          console.log(currentdata)
           if(this.IsFlagStateSpecific){
             
           var defnitFlag=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.flagStateName!=null);
 
-          console.log(defnitFlag)
 
           var annualFlag=currentdata.filter(c=>c.actionType=="Annual"  && c.isEditable==true && c.flagStateName!=null);
 
@@ -1040,6 +1040,7 @@ viewPDF(url, remarks) {
     this.fm.locationName.setValue(event.locationName);
     this.chfm.locationName.setValue(event.locationName);
     this.chfm.portId.setValue(event.locationId);
-    
+    this.rfm.portId.setValue(event.locationId);
+    this.rfm.locationName.setValue(event.locationName);
   }
 }
