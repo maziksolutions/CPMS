@@ -168,7 +168,7 @@
                     <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
                     }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span> -->
           </td>
-          <td><a href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a></td>
+          <td><a *ngIf="data.isAttached==true" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a></td>
           <td *ngIf="isColumnVisible('VesselName')">
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>
           </td>
@@ -414,9 +414,9 @@
 
 <div class="modal fade" id="openAttachmentModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
       aria-hidden="true">
-      <div class="modal-dialog mt-6 modal-xl" role="document" style="max-width: 760px;">
+      <div class="modal-dialog mt-1 modal-xl" role="document" style="min-width: 80vw !important;">
         <div class="modal-content border-0">
-          <div class="modal-header">
+          <div class="modal-header" style="padding: 0.3rem !important;">
             <div class="col-xl-6 col-lg-12"></div>
             <div class="col-xl-6 col-lg-12">
               <div class="form-inline float-end">
@@ -428,7 +428,7 @@
             </div>
           </div>
           <div class="modal-body" style="font-weight: 400;">
-            <div class="row g-3 mt-3" style="min-height: 70vh !important">
+            <div class="row g-3" style="min-height: 85vh !important; min-width: 80vw !important;">
               <div class="col-md-12">
                 <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
               </div>
