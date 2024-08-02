@@ -40,11 +40,13 @@ export class CertificateExplorerComponent implements OnInit{
   selectType: string[] = [];
   modifiycolumnList:any[];ClickPdf:boolean=false;
   types:any = [
-    { typeId: 1, typeName: 'Interim'},
-    { typeId: 2, typeName: 'Shortterm' },
     { typeId: 3, typeName: 'Annual' },
+    { typeId: 5, typeName: 'Definitive' },
     { typeId: 4, typeName: 'Intermediate' },
-    { typeId: 5, typeName: 'Definitive' }
+    { typeId: 1, typeName: 'Interim'},
+    { typeId: 2, typeName: 'Shortterm' }
+    
+    
   ];
 
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
