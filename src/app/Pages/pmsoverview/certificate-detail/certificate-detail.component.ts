@@ -898,14 +898,18 @@ loadIssuedBy(){
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
+          var currentdata=response.data
           this.dataSourceRenewalHistory = response.data;   
-          
+          console.log(currentdata)
           if(this.IsFlagStateSpecific){
-          var defnitFlag=this.dataSourceRenewalHistory.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isRenewed==false && c.flagStateId>0);
+            
+          var defnitFlag=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.flagStateName!=null);
 
-          var annualFlag=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.flagStateId>0);
+          console.log(defnitFlag)
 
-          var IntFlag=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.flagStateId>0);
+          var annualFlag=currentdata.filter(c=>c.actionType=="Annual"  && c.isEditable==true && c.flagStateName!=null);
+
+          var IntFlag=currentdata.filter(c=>c.actionType=="Intermediate"  && c.isEditable==true && c.flagStateName!=null);
 
           if(defnitFlag.length>0)
             this.flagName+=defnitFlag[0].actionType+":"+defnitFlag[0].flagStateName+",";
@@ -919,11 +923,11 @@ loadIssuedBy(){
           }
 
           if(this.IsPortSpecific){
-            var defnitPort=this.dataSourceRenewalHistory.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isRenewed==false && c.portId>0);
+            var defnitPort=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.locationName!=null);
   
-            var annualPort=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.portId>0);
+            var annualPort=currentdata.filter(c=>c.actionType=="Annual"  && c.isEditable==true && c.locationName!=null);
   
-            var IntPort=this.dataSourceRenewalHistory.filter(c=>c.actionType=="Annual"  && c.isRenewed==false && c.portId>0);
+            var IntPort=currentdata.filter(c=>c.actionType=="Intermediate"  && c.isEditable==true && c.locationName!=null);
   
             if(defnitPort.length>0)
               this.locationName+=defnitPort[0].actionType+":"+defnitPort[0].locationName+",";
