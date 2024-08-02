@@ -300,8 +300,7 @@ export class CertificateDetailComponent implements OnInit {
           }
           else {
             this.Interim = false;
-          }
-          
+          }          
           
           if (response.data.certificateSchedule?.isFlagStateSpecific == true) {
             this.IsFlagStateSpecific = true;
@@ -881,15 +880,13 @@ loadIssuedBy(){
     //   return;
     // }
   }
-
-
   //#region  Renewal History
 
   loadRenewalHistory() {
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
-          this.dataSourceRenewalHistory = response.data;         
+          this.dataSourceRenewalHistory = response.data;     
         }
         else {
           this.dataSourceRenewalHistory = [];
