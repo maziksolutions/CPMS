@@ -147,6 +147,9 @@ export class CertificateDetailComponent implements OnInit {
       actionType: ['', [Validators.required]],
       attachment: [''],
       remarks: [''],
+      flagStateId: [''],
+      portId: [''],
+      locationName: [''],
     });
 
     this.CertificateHistory = this.fb.group({
@@ -617,6 +620,8 @@ loadIssuedBy(){
    this.fileToUpload= new File([],'');
     this.fm.actionType.setValue('');
     this.fm.issuedById.setValue('');
+    this.fm.locationName.setValue('');
+    this.fm.portId.setValue('');
     this.UpdateCertificateData(this.VesselCertificateId);
     $("#openAddModal").modal('show');
   }

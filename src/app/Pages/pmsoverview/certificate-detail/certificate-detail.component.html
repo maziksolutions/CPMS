@@ -633,6 +633,42 @@
                 </div>
               </div>
               <div class="row">
+                <div *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
+                  <fieldset  class="form-group mb-0">
+                    <h6 class="text-900 mb-2">Port</h6>
+                    <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
+                         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
+                         >
+                         <ng-template let-selected pTemplate="item">
+                             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                                 <div>
+                                   {{selected.locationName}}
+                                 </div>
+                             </div>
+                         </ng-template>
+                     </p-autoComplete> 
+     
+                 </fieldset>
+                </div>
+                <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Flag State</h6>
+                  <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                  formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
+                  placeholder="Select Flag State Type">
+                  <ng-template pTemplate="flags" let-selectedOption>
+                    <div class="flex align-items-center gap-2">
+                      <div>{{ selectedOption.flagStateName }}</div>
+                    </div>
+                  </ng-template>
+                  <ng-template let-component pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                      <div>{{ component.flagStateName }}</div>
+                    </div>
+                  </ng-template>
+                </p-dropdown>
+                </div>
+              </div>
+              <div class="row">
                 <div class="col-md-12 mb-3">
                   <!-- <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Remarks</h6>
                   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6> -->
@@ -690,6 +726,7 @@
                   <input type="text" class="form-control form-small" formControlName="certificateNumber">
                 </div>
                 <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
+                  <h6 class="text-900 mb-2">Flag State</h6>
                     <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
                     formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
                     placeholder="Select Flag State Type">
@@ -707,6 +744,7 @@
                 </div>
                 <div *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
                   <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
+                    <h6 class="text-900 mb-2">Port</h6>
                     <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
                          styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
                          >
