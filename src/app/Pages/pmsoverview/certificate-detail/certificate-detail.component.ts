@@ -267,7 +267,7 @@ export class CertificateDetailComponent implements OnInit {
           }
           if (response.data.certificateSchedule?.shortterm == true) {
             this.Shortterm = true;
-            this.TypeName = 'Shortterm';
+            this.TypeName = 'Short Term';
           }
           else {
             this.Shortterm = false;
@@ -520,7 +520,7 @@ loadIssuedBy(){
       this.swal.info('Please enter interim issue date.');
       return;
     }
-    if (this.fm.actionType.value == 'Shortterm' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
+    if (this.fm.actionType.value == 'Short Term' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
       this.swal.info('Please enter short term issue date.');
       return;
     }
@@ -667,8 +667,8 @@ loadIssuedBy(){
     } else {
       this.InterimType = false;
     }
-    if (drop == 'Shortterm') {
-      this.rfm.actionType.setValue('Shortterm');
+    if (drop == 'Short Term') {
+      this.rfm.actionType.setValue('Short Term');
       this.ShorttermType = true;
       this.fm.lastAnnual.setValue('');
       this.fm.nextAnnual.setValue('');
@@ -797,7 +797,7 @@ loadIssuedBy(){
           else {
             this.HasAnnualType = false;
           }
-          if (response.data.actionType == 'Shortterm') {
+          if (response.data.actionType == 'Short Term') {
             this.ShorttermType = true;
           }
           else {

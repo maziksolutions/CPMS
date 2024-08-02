@@ -210,7 +210,7 @@
                       {{data.expiryDate | date:'dd-MMM-yyyy'}}
                     </td>
                     <td>
-                      {{data.actionType=='Shortterm'?'Short Term':data.actionType}}
+                      {{data.actionType}}
                     </td>
                     <td>
                       <button *ngIf="data.isEditable==true"
@@ -327,7 +327,7 @@
                     formControlName="actionType">
                     <option value="" disabled selected>Select Type</option>
                     <option *ngIf="this.Initial==true && this.interimExists==false" value="Interim">Interim</option>
-                    <option *ngIf="this.Shortterm==true && this.ShorttermExists==false" value="Shortterm">Short Term
+                    <option *ngIf="this.Shortterm==true && this.ShorttermExists==false" value="Short Term">Short Term
                     </option>
                     <option *ngIf="this.Definitive==true && this.definitiveExists==false" value="Definitive">Definitive
                     </option>
@@ -421,13 +421,13 @@
                   <h6 class="text-900 mb-2">Interim Expiry Date</h6>
                   <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
                 </div>
-                <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
+                <div *ngIf="this.fm.actionType.value=='Short Term' && this.Shortterm==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Short Term Issue Date</h6>
                   <input type="date" class="form-control form-small" (change)="CalculateAddDates()" id="issueDate"
                     formControlName="issueDate" [max]="currentDate | date:'yyyy-MM-dd'">
                 </div>
 
-                <div *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true" class="col-md-6 mb-3">
+                <div *ngIf="this.fm.actionType.value=='Short Term' && this.Shortterm==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Short Term Expiry Date</h6>
                   <input type="date" class="form-control form-small" id="expiryDate" formControlName="expiryDate">
                 </div>
@@ -488,7 +488,7 @@
                   <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
                 </div>
                 <div class="col-md-12 mb-3"
-                *ngIf="this.fm.actionType.value=='Shortterm' && this.Shortterm==true">
+                *ngIf="this.fm.actionType.value=='Short Term' && this.Shortterm==true">
                 <h6 class="text-900 mb-2">Short Term Remarks</h6>
                 <textarea class="form-control" style="min-height: 100px;" placeholder="Short Term Remarks"
                   maxlength="5000" formControlName="renewalRemarks"></textarea>
@@ -549,10 +549,10 @@
                   <select class="form-control form-small form-select" formControlName="actionType">
                     <option value="" disabled selected>Select Type</option>
                     <option
-                      *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Shortterm' || this.historyEditActionType=='Definitive'"
-                      value="Shortterm">Short Term</option>
+                      *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Short Term' || this.historyEditActionType=='Definitive'"
+                      value="Short Term">Short Term</option>
                     <option
-                      *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Shortterm' || this.historyEditActionType=='Definitive'"
+                      *ngIf="this.historyEditActionType=='Interim' || this.historyEditActionType=='Short Term' || this.historyEditActionType=='Definitive'"
                       value="Definitive">Definitive</option>
                     <option *ngIf="this.historyEditActionType=='Annual'" value="Annual">Annual</option>
                     <option *ngIf="this.historyEditActionType=='Intermediate'" value="Intermediate">Intermediate
@@ -565,14 +565,14 @@
                 </div>
               </div>
               <div class="row">
-                <div *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Shortterm'"
+                <div *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Short Term'"
                   class="col-md-6 mb-3">                
                   <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Issue Date</h6>
                   <input type="date" class="form-control form-small" formControlName="issueDate"
                     [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
                 </div>
                 <div class="col-md-6 mb-3"
-                  *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Shortterm'">
+                  *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Short Term'">
                   <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Expiry Date</h6>  
                   <input type="date" class="form-control form-small" formControlName="expiryDate">
                 </div>

@@ -183,9 +183,9 @@
             </a>
           </td>
           <td *ngIf="isColumnVisible('Type')">
-            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type=='Shortterm'?'Short Term':data.type}}"
+            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type}}"
               tooltipPosition="bottom">
-              {{data.type=='Shortterm'?'Short Term':data.type}}</span>
+              {{data.type}}</span>
           </td>
           <td *ngIf="isColumnVisible('CertificateNumber')">
             <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}"

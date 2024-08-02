@@ -44,7 +44,7 @@ export class CertificateExplorerComponent implements OnInit{
     { typeId: 5, typeName: 'Definitive' },
     { typeId: 4, typeName: 'Intermediate' },
     { typeId: 1, typeName: 'Interim'},
-    { typeId: 2, typeName: 'Shortterm' }
+    { typeId: 2, typeName: 'Short Term' }
     
     
   ];
