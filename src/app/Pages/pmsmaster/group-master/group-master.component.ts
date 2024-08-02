@@ -425,7 +425,7 @@ if(this.pkey>0){
       })
     }
     else
-      data = [{ groupCode: '', groupName: '', parentGroup: '', inventoryType: '', consumables: '', accountCode: '', }];
+      data = [{ groupCode: '', groupName: '', parentGroup: '', inventoryType: '', accountCode: '', }];
     this.exportExcelService.LoadSheet(data, 'PMSGroupLoadSheet', 'PMS Group Load Sheet', 3);
   }
 
