@@ -731,8 +731,8 @@ loadIssuedBy(){
       this.swal.info('Please enter certificate number');
       return;
     }
-   
-    if (this.chfm.issueDate.value > this.chfm.expiryDate.value) {
+   console.log(this.chfm.expiryDate.value)
+    if ( this.chfm.expiryDate.value !=null && this.chfm.expiryDate.value !='' &&  this.chfm.issueDate.value > this.chfm.expiryDate.value) {
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
     }
@@ -910,6 +910,8 @@ loadIssuedBy(){
         if (response.status) {
           var currentdata=response.data
           this.dataSourceRenewalHistory = response.data;   
+console.log(response.data);
+
           if(this.IsFlagStateSpecific){
             
           var defnitFlag=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.flagStateName!=null);
