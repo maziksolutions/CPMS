@@ -27,7 +27,7 @@ export class CertificateSchedulerComponent implements OnInit{
   HasIntermediateData:boolean=false;vessels:any[];selectionVessels:any[];CertificateScheduleData:boolean=false;
   IsFlagStateSpecific:boolean=false; showDrop:any;IsPortSpecific:boolean=false;InterimData:boolean=false;
   GroupId: any;certificateScheduleForm:FormGroup; RenewalPeriodData:boolean=false;HasAnnualData:boolean=false;ShorttermData:boolean=false;
-  selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;IsEquipment:boolean=false;IsCertificate:boolean=false;
+  selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;IsEquipment:boolean=false;IsCertificate:boolean=false;IsSurvey:boolean=false;
   CertificateScheduleId: any;LinkedVesselPageTotal: number=0;MonthlyDrop:boolean=false;WeeklyDrop:boolean=false;
   CertificateGroupLinkId: any;rights: RightsModel;totalVessels: number=0;
   linkedVesselRows: number = 20;linkedVesselFlag;ShowDateInput:boolean=false;
@@ -157,6 +157,7 @@ export class CertificateSchedulerComponent implements OnInit{
       shortterm:[''],
       shorttermStart:[''],
       shorttermEnd:[''],
+      isSurvey:[''],
     });
     this.VesselCertificateForm = this.fb.group({
       vesselCertificateId: [0],
@@ -865,6 +866,7 @@ ResetCertificateScheduleForm(){
       this.RenewalPeriodData=false;
       this.HasAnnualData=false;
       this.HasIntermediateData=false;
+      this.IsSurvey=false;
       $("#renewalPeriod").attr("readOnly", true);
       $("#renewalStart").attr("readOnly", true);
       $("#renewalEnd").attr("readOnly", true);
@@ -905,6 +907,7 @@ if(this.IsFlagStateSpecific==true){
   this.IsPortSpecific=false;
   this.IsEquipment=false;
   this.IsCertificate=false;
+  this.IsSurvey=false;
   this.csfm.isCertificate.setValue('');
   this.csfm.isPortSpecific.setValue('');
   this.csfm.locationName.setValue('');
@@ -918,6 +921,7 @@ IsPortSpecificDrop(){
     this.IsFlagStateSpecific=false;
     this.IsEquipment=false;
     this.IsCertificate=false;
+    this.IsSurvey=false;
     this.csfm.isCertificate.setValue('');
     this.csfm.isFlagStateSpecific.setValue('');
     this.csfm.flagStateId.setValue('');
@@ -934,6 +938,7 @@ IsEquipmentDrop(){
     this.IsPortSpecific=false;
     this.IsFlagStateSpecific=false;
     this.IsCertificate=false;
+    this.IsSurvey=false;
     this.csfm.isCertificate.setValue('');
     this.csfm.isFlagStateSpecific.setValue('');
     this.csfm.flagStateId.setValue('');
@@ -949,6 +954,22 @@ IsCertificateDrop(){
     this.IsEquipment=false;
     this.IsFlagStateSpecific=false;
     this.IsPortSpecific=false;
+    this.IsSurvey=false;
+    this.csfm.isFlagStateSpecific.setValue('');
+    this.csfm.flagStateId.setValue('');
+    this.csfm.isPortSpecific.setValue('');
+    this.csfm.locationName.setValue('');
+  }
+  else{
+    
+  }
+}
+IsSurveyDrop(){
+  if(this.IsSurvey==true){
+    this.IsEquipment=false;
+    this.IsFlagStateSpecific=false;
+    this.IsPortSpecific=false;
+    this.IsCertificate=false;
     this.csfm.isFlagStateSpecific.setValue('');
     this.csfm.flagStateId.setValue('');
     this.csfm.isPortSpecific.setValue('');
