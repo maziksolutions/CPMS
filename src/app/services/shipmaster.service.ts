@@ -1242,6 +1242,10 @@ AddVesselCertificate(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addVesselCertificate', formData)
   .pipe(catchError(this.handleError));
 }
+getRenewaldataById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getRenewaldataById/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 RenewalCertificate(formData): Observable<any> {
   return this.httpClient.post<any> (`${this.linkurl}renewVesselCertificate`, formData);
 }

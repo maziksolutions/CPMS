@@ -26,10 +26,10 @@ export class CertificateDetailComponent implements OnInit {
   CertificateNumber: any; currentDate: any; Initial: boolean = false;
   dataSourceRenewalHistory: any[]; dataSourceAnnual: any[]; dataSourceIntermediate: any[];
   files: any; CertificateHistory: FormGroup; dataSourceRenewal: any[];
-  FlagStateId: any; flags: any;
+  FlagStateId: any; flags: any;portData: any[];flagData: any[];
   urlSafe: SafeResourceUrl;issuedBys: any[];
   IsFlagStateSpecific: boolean = false; IsPortSpecific: boolean = false; PatchIsEquipment: boolean = false;
-  IsCertificate: boolean = false;
+  IsCertificate: boolean = false;IsSurvey: boolean = false; 
   flagName: any;
   locationName: any='';Shortterm: boolean = false;
   shipComponentName: any;
@@ -50,6 +50,7 @@ export class CertificateDetailComponent implements OnInit {
   remarkstoShow: any;
   urlToOpen: any="";
   urlToEdit: string | null;
+  IssueDate: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   // ngOnDestroy() {
@@ -125,6 +126,7 @@ export class CertificateDetailComponent implements OnInit {
       isPortSpecific: [''],
       isEquipment: [''],
       isCertificate: [''],
+      isSurvey: [''],
     });
     this.attachmentfrm = this.fb.group({
       shipAttachmentId: [0],
@@ -318,6 +320,15 @@ export class CertificateDetailComponent implements OnInit {
           else {
             this.IsFlagStateSpecific = false;
           }
+          if (response.data.certificateSchedule?.isSurvey == true) {
+            this.IsSurvey = true;
+            // this.FlagStateId = response.data.certificateSchedule?.flagStateId;
+            //this.getFlagStateName(response.data.certificateSchedule?.flagStateId)
+            this.certificateReadOnlyForm.controls.isSurvey.setValue(response.data.certificateSchedule?.isSurvey);
+          }
+          else {
+            this.IsSurvey = false;
+          }
           if (response.data.certificateSchedule?.isPortSpecific == true) {
             this.IsPortSpecific = true;
             this.certificateReadOnlyForm.controls.isPortSpecific.setValue(response.data.certificateSchedule?.isPortSpecific);
@@ -427,18 +438,6 @@ loadIssuedBy(){
             {
               this.locationName ="";
             }
-
-
-
-
-  //         if (response.status) {
-  //           this.locationName = response.data;
-  //           console.log(response.data)
-  //           //var UserName =  this.locationName.filter(x=>x.locationId==id);
-
-  // } else {
-  //           this.locationName = "";
-  //         }
         },
           (error) => {
             console.log(error);
@@ -724,6 +723,7 @@ loadIssuedBy(){
     if(actionType=='Intermediate'){
       this.rfm.actionType.setValue('Intermediate');
     }
+    this.getRenewaldata(vesselCertificateHistoryId)
     $("#openEditModal").modal('show');
   }
   onSubmitHistory() {
@@ -731,7 +731,6 @@ loadIssuedBy(){
       this.swal.info('Please enter certificate number');
       return;
     }
-   console.log(this.chfm.expiryDate.value)
     if ( this.chfm.expiryDate.value !=null && this.chfm.expiryDate.value !='' &&  this.chfm.issueDate.value > this.chfm.expiryDate.value) {
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
@@ -843,17 +842,41 @@ loadIssuedBy(){
     $("#openEditHistoryModal").modal('hide');
     this.loadRenewalHistory(); 
   }
+
+  getRenewaldata(vesselCertificateHistoryId) {
+    this.shipmasterService.getRenewaldataById(vesselCertificateHistoryId)
+      .subscribe((response) => {
+        if (response.status) {
+          this.IssueDate = response.data.issueDate;
+          // this.attachmentTypeForm.patchValue(response.data);
+          // this.pkey = response.data.attachmentTypeId;
+
+        }
+      },
+        (error) => {
+
+        });
+  }
+
+
   onSubmitRenewal() {
     if (this.fm.certificateNumber.value == "") {
       this.swal.info('Please enter certificate number');
       return;
     }
-    if (this.rfm.issueDate.value > this.rfm.expiryDate.value) {
-      this.swal.info('Please enter expiry date greater then issue date.');
+    if (this.rfm.issueDate.value=='') {
+      this.swal.info('Please enter expiry date and issue date.');
       return;
     }
-    if (this.rfm.issueDate.value=='' || this.rfm.expiryDate.value=='') {
-      this.swal.info('Please enter expiry date and issue date.');
+    
+
+    if (this.rfm.expiryDate.value!=null && this.rfm.expiryDate.value!='' &&  this.rfm.issueDate.value > this.rfm.expiryDate.value) {
+      this.swal.info('Please enter expiry date greater than issue date.');
+      return;
+    }
+    
+    if (this.IssueDate.split("T")[0]>this.rfm.issueDate.value) {
+      this.swal.info('Please enter renewal date greater than previous issue date.');
       return;
     }
     // if (this.fileToUpload != null) {
@@ -908,9 +931,10 @@ loadIssuedBy(){
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
-          var currentdata=response.data
-          this.dataSourceRenewalHistory = response.data;   
-console.log(response.data);
+          var currentdata=response.data;
+          this.portData = currentdata.filter(x=>x.locationName!=null && x.isEditable==true);
+          this.flagData = currentdata.filter(x=>x.flagStateName!=null && x.isEditable==true);
+          this.dataSourceRenewalHistory = response.data;  
 
           if(this.IsFlagStateSpecific){
             
@@ -933,6 +957,10 @@ console.log(response.data);
           }
 
           if(this.IsPortSpecific){
+
+
+
+
             var defnitPort=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.locationName!=null);
   
             var annualPort=currentdata.filter(c=>c.actionType=="Annual"  && c.isEditable==true && c.locationName!=null);
@@ -940,6 +968,7 @@ console.log(response.data);
             var IntPort=currentdata.filter(c=>c.actionType=="Intermediate"  && c.isEditable==true && c.locationName!=null);
   
             if(defnitPort.length>0)
+              //console.log(annualPort)
               this.locationName+=defnitPort[0].actionType+":"+defnitPort[0].locationName+",";
   
             if(annualPort.length>0)
