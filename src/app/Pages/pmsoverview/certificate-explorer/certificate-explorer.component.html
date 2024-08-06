@@ -75,14 +75,8 @@
       styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
       <ng-template pTemplate="header">
         <tr>
-          <th style="width:50px !important;" pResizableColumn>
+          <th style="width:60px !important;" pResizableColumn>
             <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
-          </th>
-          <th pSortableColumn="" pResizableColumn>
-            <div class="p-d-flex p-jc-between p-ai-center">
-              &nbsp;
-              <p-sortIcon field=""></p-sortIcon>
-            </div>
           </th>
           <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
             <div class="p-d-flex p-jc-between p-ai-center">
@@ -172,11 +166,9 @@
         <tr [ngClass]="{'highlight': (data.vesselCertificateId==Id),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
           <td>
             <p-tableCheckbox [value]="data"></p-tableCheckbox>
-            <!-- &nbsp;
-                    <span *ngIf="data.expiryStatus!=''" [ngClass]="{'due': data.expiryStatus === 'Due', 'overdue': data.expiryStatus === 'Overdue' 
-                    }" pTooltip="{{data.expiryStatus}}" tooltipPosition="bottom"><i class="fas fa-clock font-13 m-r-5"></i> </span> -->
+             &nbsp;
+             <a *ngIf="data.isAttached==true" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
           </td>
-          <td><a *ngIf="data.isAttached==true" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a></td>
           <td *ngIf="isColumnVisible('VesselName')">
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>
           </td>
