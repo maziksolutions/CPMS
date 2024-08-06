@@ -541,6 +541,9 @@ GetDefectDataId(id):Observable<any>{
 loadComponentautodata(query:string,vesselId) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchShipComponents/${query}/${vesselId}`, httpOptions);
 }
+loadComponentautodataWithoutVessel(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}SearchShipComponentsWithoutVessel/${query}`, httpOptions);
+}
 getDefectNumber(defectId, status):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'getDefectNumber/'+defectId+'/'+status,httpOptions)
   .pipe(catchError(this.handleError));
@@ -1207,7 +1210,7 @@ CertificateSearchPDF(formData): Observable<any> {
 
 CertificateExplorerSearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
-  return this.httpClient.get<any[]>(`${this.linkurl}CertificateExplorerSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FilterType=${formData.filterType}&type=${formData.type}&Location=${formData.location}&FleetId=${formData.fleetId}&DateType=${formData.dateType}&DateTypeInput=${formData.dateTypeInput}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&CertificateGroups=${formData.certificateGroups}&CertificateExplorers=${formData.certificateExplorers}&Types=${formData.types}&PdfType=${formData.pdfType}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}CertificateExplorerSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FilterType=${formData.filterType}&type=${formData.type}&Location=${formData.location}&FleetId=${formData.fleetId}&DateType=${formData.dateType}&DateTypeInput=${formData.dateTypeInput}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&CertificateGroups=${formData.certificateGroups}&CertificateExplorers=${formData.certificateExplorers}&Types=${formData.types}&PdfType=${formData.pdfType}&PortId=${formData.portId}&ShipComponentId=${formData.shipComponentId}&FlagStates=${formData.flagStates}&CertType=${formData.certType}`, httpOptions);
 }
 
 
@@ -1291,7 +1294,6 @@ removeCertAttachment(vesselCertificateHistoryId): Observable < any > {
 //#endregion
 
 //#endregion
-
 GetPortList(status): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterPortInfo/${status}`, httpOptions);
 }

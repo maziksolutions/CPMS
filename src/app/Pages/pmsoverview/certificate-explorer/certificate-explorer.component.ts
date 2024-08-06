@@ -26,19 +26,20 @@ export class CertificateExplorerComponent implements OnInit{
   @ViewChild('searchInput') searchInput: ElementRef;SearchPagination: string;
    flag; pkey: number = 0;targetLoc: string;InNext: boolean = false;urlSafe: SafeResourceUrl;
   otherToggle: boolean = false;VesselId: any = 0;isSearch: boolean = false;
-  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;pageSizeS = 20;
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;pageSizeS = 20;filteredCountries: any[];
   deletetooltip: any; pageNumber: number = 0;CertificateExplorerSearchForm: FormGroup;remarkstoShow: any;
-  rows: number = 20; page: number = 1;categories: any[]; pageTotal: number = 0;pageSize = 20;
+  rows: number = 20; page: number = 1;categories: any[]; pageTotal: number = 0;pageSize = 20;selected: any[];
   selection: any[]; PageTotal: any;OverDue: boolean = false;currentPageS = 0;urlToOpen: any="";
   selectedIndex: number;certificateGroups: any[]; Due: boolean = false;attachmentData:any[];
   FleetId: any;FilterToggle: string = '9';certificateExplorers: any[];ShowDate: boolean = false;
   dropdowncertificateGroupsSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdowncertificateExplorerSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownTypesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
-  selectCertificateGroup: string[] = [];
-  selectCertificateExplorer: string[] = [];
-  selectType: string[] = [];
-  modifiycolumnList:any[];ClickPdf:boolean=false;
+  dropdownFlagsSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+  selectCertificateGroup: string[] = [];ShowPortDropdown:boolean = false;
+  selectCertificateExplorer: string[] = [];ShowFlagDropdown:boolean = false;ShowComponentDropdown:boolean = false;selectComponent: string[] = [];components:any[];flags:any[]; selectFlag: string[] = [];
+  selectType: string[] = [];selectedLocationPort: { locationId: number, fullName: string }[] = [];
+  modifiycolumnList:any[];ClickPdf:boolean=false;LocationPortList: any[] = [];
   types:any = [
     { typeId: 3, typeName: 'Annual' },
     { typeId: 5, typeName: 'Definitive' },
@@ -93,6 +94,14 @@ export class CertificateExplorerComponent implements OnInit{
         certificateExplorerss: [''],
         typess: [''],
         pdfType: [''],
+        certType: [''],
+        portId: [''],
+        portIds: [''],
+        shipComponentName: [''],
+        shipComponentId: [''],
+        flagStates: [''],
+        flagStatess: [''],
+        components: [''],
       });
       this.dropdowncertificateGroupsSetting = {
         singleSelection: false,
@@ -121,7 +130,15 @@ export class CertificateExplorerComponent implements OnInit{
         itemsShowLimit: 1,
         allowSearchFilter: true
       };
-      
+      this.dropdownFlagsSetting = {
+        singleSelection: false,
+        idField: 'flagStateId',
+        textField: 'flagStateName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 1,
+        allowSearchFilter: true
+      };
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -132,6 +149,8 @@ export class CertificateExplorerComponent implements OnInit{
       this.loadCertificateExplorerModifyColumn();
       this.loadGroups();
       this.loadCertificateExplorer();
+      this.loadPortList();
+      this.loadFlagData();
       this.targetLoc = environment.location;
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
@@ -327,10 +346,14 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
           }
        }
       }
-     
       this.scefm.certificateGroups.setValue(this.selectCertificateGroup.join(','));
       this.scefm.certificateExplorers.setValue(this.selectCertificateExplorer.join(','));
       this.scefm.types.setValue(this.selectType.join(','));
+      //this.scefm.components.setValue(this.selectComponent.join(','));
+      this.scefm.flagStates.setValue(this.selectFlag.join(','));
+      if(this.selectedLocationPort.length>0){
+        this.scefm.portId.setValue(this.selectedLocationPort.filter(item => item.locationId).map(item => item.locationId).join(',')) 
+      }
       if(localStorage.getItem('searchVessel')){
         this.scefm.vessel.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
@@ -366,7 +389,7 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
         });
       }
       else{        
-        this.scefm.pdfType.setValue('No');     
+        this.scefm.pdfType.setValue('No'); 
       this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
       .subscribe((response) => {
         this.SearchPagination = 'Yes';
@@ -377,7 +400,40 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
       }
     }
     }
-
+    onChangeCertificate(val){
+      if(val=='Port'){
+      this.ShowPortDropdown = true;
+      this.ShowFlagDropdown = false;
+      this.ShowComponentDropdown = false;
+      this.selectComponent.length = 0;
+      this.scefm.certType.setValue('');
+    }
+    if(val=='Flag'){
+      this.ShowFlagDropdown = true;
+      this.ShowPortDropdown = false;
+      this.ShowComponentDropdown = false;
+      this.selectedLocationPort=[];
+      this.scefm.portId.setValue('');
+      this.selectComponent.length = 0;
+      this.scefm.certType.setValue('');
+    }
+    if(val=='Equipment'){
+      this.ShowComponentDropdown = true;
+      this.ShowFlagDropdown = false;
+      this.ShowPortDropdown = false;
+      this.selectedLocationPort=[];
+      this.scefm.portId.setValue('');
+    }
+    if(val!='Port' && val!='Flag' && val!='Equipment'){
+      this.ShowComponentDropdown = false;
+      this.ShowFlagDropdown = false;
+      this.ShowPortDropdown = false;
+      this.selectedLocationPort=[];
+      this.scefm.portId.setValue('');
+      this.selectComponent.length = 0;
+      this.scefm.certType.setValue('');
+    }
+    }
     SearchReset() {
       if (!localStorage.getItem('searchVessel')) {
         this.scefm.vesselId.setValue('');
@@ -391,6 +447,10 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
       this.scefm.dateType.setValue('');
       this.scefm.fromDate.setValue('');
       this.scefm.toDate.setValue('');
+      this.scefm.certType.setValue('');
+      this.ShowPortDropdown = false;
+      this.ShowComponentDropdown = false;
+      this.ShowFlagDropdown = false;
       this.selectCertificateGroup = [];
       this.selectCertificateExplorer = [];
       this.selectType = [];
@@ -398,6 +458,10 @@ this.openAttachmentPopup(this.attachmentData[0]?.atachmentURL);
       this.ShowDate= false;
       this.Due= false;
       this.InNext= false;
+      this.scefm.shipComponentId.setValue('');
+      this.scefm.shipComponentName.setValue('');
+      this.scefm.flagStatess.setValue('');
+      
       $("#DateRange").attr("checked", false);
       $("#OverDues").attr("checked", false);
       $("#DueJobs").attr("checked", false);
@@ -616,7 +680,6 @@ onCertificateExplorerDeSelectAll(event: any) {
 }
 
 
-
 onTypeSelect(event: any) {
   let isSelect = event.typeName;
   if (isSelect) {
@@ -640,6 +703,33 @@ onTypeDeSelectAll(event: any) {
   // this.selectedCountries.splice(0, this.selectedCountries.length);
 }
 //#endregion
+
+
+//#region  Flag MultiSelect Dropdown
+onFlagSelect(event: any) {
+  let isSelect = event.flagStateId;
+  if (isSelect) {
+
+    this.selectFlag.push(event.flagStateId);
+
+  }
+}
+
+onFlagSelectAll(event: any) {
+  if (event)
+    this.selectFlag = event.map((x: { flagStateId: any; }) => x.flagStateId);
+}
+onFlagDeSelect(event: any) {
+  let rindex = this.selectFlag.findIndex(flagStateId => flagStateId == event.flagStateId);
+  if (rindex != -1) {
+    this.selectFlag.splice(rindex, 1)
+  }
+}
+onFlagDeSelectAll(event: any) {
+  this.selectFlag.length = 0;
+}
+//#endregion
+
 
 //#region Customize Column
 
@@ -679,6 +769,66 @@ isColumnVisible(columnName: string): boolean {
   return !!column;
 }
 //#endregion
+
+searchPorts($event: any) {
+  this.shipmasterService.loadPortsautodata($event.query,).subscribe(
+    (response) => {
+      this.selected = response;
+      response.map(item => ({
+                locationId: item.locationId,
+                locationName: item.locationName,
+              }));
+    }
+  );
+}
+filterCountry(event) { 
+  let filtered: any[] = []; 
+  let query = event.query; 
+  for (let i = 0; i < this.LocationPortList.length; i++) { 
+      let country = this.LocationPortList[i]; 
+      if (country.fullName.toLowerCase() 
+          .indexOf(query.toLowerCase()) == 0) { 
+          filtered.push(country); 
+          //this.selectedLocationPort.push(country.locationId);
+      } 
+  } 
+  this.filteredCountries = filtered; 
+}
+loadPortList() {
+  this.shipmasterService.GetPortList(0)
+    .subscribe(response => {
+      this.LocationPortList = response.data.map(item => ({
+        locationId: item.locationId,
+        fullName: `${item.locationName} - ${item.countryName}`,
+      }));
+
+    });
+}
+searchComponents($event: any) {
+  this.shipmasterService.loadComponentautodataWithoutVessel($event.query).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+getEngPosts(event) {
+  this.scefm.shipComponentId.setValue(event.shipComponentId);
+  this.CertificateExplorerSearchForm.controls.shipComponentId.setValue(event.shipComponentId);
+}
+
+loadFlagData(){
+  this.shipmasterService.getFlagStates(0)
+  .subscribe((response) => {
+    if (response.status) {
+      this.flags = response.data;
+    } else {
+      this.flags = [];
+    }
+  },
+    (error) => {
+      console.log(error);
+    })
+}
 
 
 }

@@ -266,58 +266,12 @@
   <hr>
   <div class="row g-3 mb-3" >
     <div class="col-sm">
-      <!-- <div class="dropdownwithset">
-        <p-dropdown 
-        [options]="certificateGroups"
-        optionLabel="groupName"
-        dataKey="certificateGroupId" 
-         optionValue="certificateGroupId"
-        formControlName="certificateGroupId"
-        [filter]="true"
-        filterBy="groupName"
-        [showClear]="true"
-        placeholder="Select Group">
-        <ng-template pTemplate="certificateGroups" let-selectedOption>
-          <div class="flex align-items-center gap-2">
-              <div>{{ selectedOption.groupName }}</div>
-          </div>
-      </ng-template>
-      <ng-template let-country pTemplate="item">
-        <div class="flex align-items-center gap-2">
-            <div>{{ country.groupName }}</div>
-        </div>
-    </ng-template>        
-      </p-dropdown>
-    </div> -->
     <ng-multiselect-dropdown placeholder="Select Group" formControlName="certificateGroupss" [data]="certificateGroups" 
             class="multiselect-dropdown" [settings]="dropdowncertificateGroupsSetting" (onSelect)="onCertificateGroupSelect($event)" 
             (onSelectAll)="onCertificateGroupSelectAll($event)" (onDeSelect)="onCertificateGroupDeSelect($event)"
             (onDeSelectAll)="onCertificateGroupDeSelectAll($event)"></ng-multiselect-dropdown>
     </div>
     <div class="col-sm">
-      <!-- <div class="dropdownwithset">
-        <p-dropdown 
-        [options]="certificateExplorers"
-        optionLabel="certificateName"
-        dataKey="certificateScheduleId" 
-         optionValue="certificateScheduleId"
-        formControlName="certificateScheduleId"
-        [filter]="true"
-        filterBy="certificateName"
-        [showClear]="true"
-        placeholder="Select Certificate Name">
-        <ng-template pTemplate="certificateExplorers" let-selectedOption>
-          <div class="flex align-items-center gap-2">
-              <div>{{ selectedOption.certificateName }}</div>
-          </div>
-      </ng-template>
-      <ng-template let-country pTemplate="item">
-        <div class="flex align-items-center gap-2">
-            <div>{{ country.certificateName }}</div>
-        </div>
-    </ng-template>        
-      </p-dropdown>
-    </div> -->
     <ng-multiselect-dropdown placeholder="Select Certificate Name" formControlName="certificateExplorerss" [data]="certificateExplorers" 
             class="multiselect-dropdown" [settings]="dropdowncertificateExplorerSetting" (onSelect)="onCertificateExplorerSelect($event)" 
             (onSelectAll)="onCertificateExplorerSelectAll($event)" (onDeSelect)="onCertificateExplorerDeSelect($event)"
@@ -326,16 +280,7 @@
   </div>
   <div class="row g-3">
     <div class="col-sm">
-      <!-- <fieldset class="form-group mb-0">        
-        <select class="form-control form-small form-select" formControlName="type">
-          <option value="" selected="" disabled>Select Type</option>
-          <option value="Interim">Interim</option>
-          <option value="Shortterm">Short Term</option>
-          <option value="Annual">Annual</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Definitive">Definitive</option>
-        </select>
-      </fieldset> -->
+      
       <ng-multiselect-dropdown placeholder="Select Type" formControlName="typess" [settings]="dropdownTypesSetting" [data]="types" 
             class="multiselect-dropdown"  (onSelect)="onTypeSelect($event)" 
             (onSelectAll)="onTypeSelectAll($event)" (onDeSelect)="onTypeDeSelect($event)"
@@ -349,6 +294,52 @@
           <option value="Office">Office</option>
         </select>
       </fieldset>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">
+      <select class="form-control form-small form-select" #val formControlName="certType" (change)="onChangeCertificate(val.value)">
+        <option selected="" value="">Select Certificate Type</option>
+        <option selected="" value="null">All</option>
+        <option value="Port">Port Specific</option>
+        <option value="Flag">Flag Specific</option>
+        <option value="Certificate">Certificate</option>
+        <option value="Survey">Survey</option>
+        <option value="Equipment">Equipment Specific</option>
+      </select>
+    </fieldset>
+    </div>
+    <div class="col-sm">
+      <fieldset *ngIf="this.ShowPortDropdown==true" class="form-group mb-0">
+        <p-autoComplete [(ngModel)]="selectedLocationPort" [suggestions]="filteredCountries" [minLength]="3"
+        formControlName="portIds" (completeMethod)="filterCountry($event)" placeholder="Search Port Served"
+        field="fullName" [multiple]="true">
+      </p-autoComplete>
+              </fieldset>
+
+                <h6 *ngIf="this.ShowComponentDropdown==true" class="text-900 mb-2">Ship Component</h6>
+                <fieldset *ngIf="this.ShowComponentDropdown==true" class="form-group mb-0">
+                  <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+                    styleClass="d-block dropdownwithset" [suggestions]="selected"
+                    (completeMethod)="searchComponents($event)" (onSelect)="getEngPosts($event.value)">
+                    <ng-template let-selected pTemplate="item">
+                      <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                        <div>
+                          {{selected.shipComponentDetails}}
+                        </div>
+                      </div>
+                    </ng-template>
+                  </p-autoComplete>
+
+
+                </fieldset>
+                <fieldset *ngIf="this.ShowFlagDropdown==true" class="form-group mb-0">
+                <ng-multiselect-dropdown placeholder="Select Flag" formControlName="flagStatess" [settings]="dropdownFlagsSetting" [data]="flags" 
+                class="multiselect-dropdown"  (onSelect)="onFlagSelect($event)" 
+                (onSelectAll)="onFlagSelectAll($event)" (onDeSelect)="onFlagDeSelect($event)"
+                (onDeSelectAll)="onFlagDeSelectAll($event)" ></ng-multiselect-dropdown>
+              </fieldset>
     </div>
   </div>
   <hr>
