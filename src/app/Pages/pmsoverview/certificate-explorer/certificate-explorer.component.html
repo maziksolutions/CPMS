@@ -163,7 +163,7 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
-        <tr [ngClass]="{'highlight': (data.vesselCertificateId==Id),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
+        <tr [ngClass]="{'highlight': (VesselCertificateId ==data.vesselCertificateId),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
           <td>
             <p-tableCheckbox [value]="data"></p-tableCheckbox>
              &nbsp;

@@ -20,7 +20,10 @@ font-weight: 600;
 {
   width: 100% !important;
 }
-
+.highlight{
+  background-color: #8d7c5970 !important;
+  outline: none;
+}
 
 ::ng-deep .py-22{
   padding-top: 0.5rem !important;

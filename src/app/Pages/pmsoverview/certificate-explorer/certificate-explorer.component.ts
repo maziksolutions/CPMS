@@ -30,7 +30,7 @@ export class CertificateExplorerComponent implements OnInit {
   deletetooltip: any; pageNumber: number = 0; CertificateExplorerSearchForm: FormGroup; remarkstoShow: any;
   rows: number = 20; page: number = 1; categories: any[]; pageTotal: number = 0; pageSize = 20;
   selection: any[]; PageTotal: any; OverDue: boolean = false; currentPageS = 0; urlToOpen: any = "";
-  selectedIndex: number; certificateGroups: any[]; Due: boolean = false; attachmentData: any[];
+  certificateGroups: any[]; Due: boolean = false; attachmentData: any[];
   FleetId: any; FilterToggle: string = '9'; certificateExplorers: any[]; ShowDate: boolean = false;
   dropdowncertificateGroupsSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdowncertificateExplorerSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -40,7 +40,7 @@ export class CertificateExplorerComponent implements OnInit {
   selectCertificateExplorer: string[] = [];ShowFlagDropdown:boolean=false;
   selectType: string[] = [];ShowComponentDropdown:boolean=false;
   selectFlag: string[] = [];ShowPortDropdown:boolean=false;
-  modifiycolumnList: any[]; ClickPdf: boolean = false;
+  modifiycolumnList: any[]; ClickPdf: boolean = false;CertificateExplorerId:any;
   types: any = [
     { typeId: 3, typeName: 'Annual' },
     { typeId: 5, typeName: 'Definitive' },
@@ -51,14 +51,17 @@ export class CertificateExplorerComponent implements OnInit {
 
   ];
   Id: any;
-
+  VesselCertificateId: any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
-    , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,) { }
+    , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
     // ngOnDestroy() {
     //   $('#certificateExplorer').removeClass('active');
     // }
     ngOnInit(): void {
       // $('#certificateExplorer').addClass('active');
+      this.VesselCertificateId = this.route.snapshot.paramMap.get('id');
+      this.route.params.subscribe(params => { this.Id = params['id']; });
+      //this.route.params.subscribe(params => { this.Id = params['id']; });
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {
