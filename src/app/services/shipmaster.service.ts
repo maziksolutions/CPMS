@@ -1071,6 +1071,9 @@ archiveFlagState(flagStates: any[]): Observable < string > {
 getCertificates(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}certificates/${status}`, httpOptions);
 }
+certificateSearch(): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateSearch`, httpOptions);
+}
 getCertificatePagination(formData): Observable<any> {  
   
   return this.httpClient.get<any[]>(`${this.linkurl}CertificatePagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);

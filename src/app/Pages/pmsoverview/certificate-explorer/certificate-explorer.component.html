@@ -169,8 +169,7 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
-        <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}"
-          [ngClass]="{'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
+        <tr [ngClass]="{'highlight': (data.vesselCertificateId==Id),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
           <td>
             <p-tableCheckbox [value]="data"></p-tableCheckbox>
             <!-- &nbsp;
@@ -185,7 +184,8 @@
             <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}"
               tooltipPosition="bottom">{{data.groupName}}</span>
           </td>
-          <td *ngIf="isColumnVisible('CertificateName')"><a *ngIf="rights?.ammendRight" routerLink="/pmsOverview/certificateDetail/{{data.vesselCertificateId}}"
+          <td *ngIf="isColumnVisible('CertificateName')"><a *ngIf="rights?.ammendRight" 
+            [routerLink]="['/pmsOverview/certificateDetail',data.vesselCertificateId]" 
               pTooltip="Detail" tooltipPosition="bottom">
               <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}"
                 tooltipPosition="bottom">{{data.certificateName}}</span>
