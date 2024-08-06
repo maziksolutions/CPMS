@@ -425,6 +425,18 @@ export class CertificateExplorerComponent implements OnInit {
     this.scefm.dateType.setValue('');
     this.scefm.fromDate.setValue('');
     this.scefm.toDate.setValue('');
+    this.scefm.certType.setValue('');
+    this.ShowPortDropdown=false;
+    this.ShowComponentDropdown=false;
+    this.ShowFlagDropdown=false;
+    this.scefm.portId.setValue('');
+    this.scefm.flagStates.setValue('');
+    this.scefm.shipComponentName.setValue('');
+    this.scefm.shipComponentId.setValue('');
+    this.scefm.components.setValue('');
+    this.scefm.portIds.setValue('');
+    this.scefm.shipComponentName.setValue('');
+    this.scefm.flagStatess.setValue('');
     this.selectCertificateGroup = [];
     this.selectCertificateExplorer = [];
     this.selectType = [];
