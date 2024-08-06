@@ -269,7 +269,7 @@
             (onDeSelectAll)="onCertificateExplorerDeSelectAll($event)"></ng-multiselect-dropdown>
     </div>
   </div>
-  <div class="row g-3">
+  <div class="row g-3 mb-3">
     <div class="col-sm">
       
       <ng-multiselect-dropdown placeholder="Select Type" formControlName="typess" [settings]="dropdownTypesSetting" [data]="types" 
@@ -287,7 +287,7 @@
       </fieldset>
     </div>
   </div>
-  <div class="row mt-2">
+  <div class="row g-3">
     <div class="col-sm">
       <fieldset class="form-group mb-0">
       <select class="form-control form-small form-select" #val formControlName="certType" (change)="onChangeCertificate(val.value)">
@@ -303,15 +303,15 @@
     </div>
     <div class="col-sm">
       <fieldset *ngIf="this.ShowPortDropdown==true" class="form-group mb-0">
-        <p-autoComplete [(ngModel)]="selectedLocationPort" [suggestions]="filteredCountries" [minLength]="3"
+        <p-autoComplete [(ngModel)]="selectedLocationPort" styleClass="d-block dropdownwithset" [suggestions]="filteredCountries" [minLength]="3"
         formControlName="portIds" (completeMethod)="filterCountry($event)" placeholder="Search Port Served"
         field="fullName" [multiple]="true">
       </p-autoComplete>
               </fieldset>
 
-                <h6 *ngIf="this.ShowComponentDropdown==true" class="text-900 mb-2">Ship Component</h6>
+                <!-- <h6 *ngIf="this.ShowComponentDropdown==true" class="text-900 mb-2">Ship Component</h6> -->
                 <fieldset *ngIf="this.ShowComponentDropdown==true" class="form-group mb-0">
-                  <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+                  <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName" placeholder="Ship Component"
                     styleClass="d-block dropdownwithset" [suggestions]="selected"
                     (completeMethod)="searchComponents($event)" (onSelect)="getEngPosts($event.value)">
                     <ng-template let-selected pTemplate="item">

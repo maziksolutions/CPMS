@@ -75,3 +75,7 @@ font-weight: 600;
   {
     font-size: 12px !important;
   }
+
+  :host ::ng-deep .offcanvas .p-autocomplete-item {
+    white-space: normal !important;
+ }
