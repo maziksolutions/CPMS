@@ -27,7 +27,7 @@ children:[
   { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent,canActivate:[Guard]},
   { path: 'pmsOverview', component: PmsOverviewComponent,canActivate:[Guard]},
   { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent,canActivate:[Guard]},
-  { path: 'certificateExplorer', component: CertificateExplorerComponent,canActivate:[Guard]},
+  { path: 'certificateExplorer/:id', component: CertificateExplorerComponent,canActivate:[Guard]},
   { path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
 ]
   }

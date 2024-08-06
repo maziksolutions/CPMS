@@ -755,6 +755,9 @@ $("#hasIntermediateEnd").attr("readOnly", false);
 }
 loadCertificateSchedule(certificateGroupLinkId){  
 
+  this.CertificateScheduleId =null;
+  this.CertificateGroupLinkId=null;
+
   this.selectedIndex = certificateGroupLinkId;
   this.shipmasterService.getCertificateSchedule(certificateGroupLinkId)
   .subscribe((response) => {

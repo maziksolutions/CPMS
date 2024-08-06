@@ -18,7 +18,7 @@
             <option value="Overdue">Overdue</option>
             <option value="Due">Due</option>
           </select>
-          <span class="p-l-10 p-r-10 mm-t-3">|</span>
+          <span class="p-l-5 p-r-5 mm-t-3">|</span>
           <select class="form-control form-small form-select" formControlName="certType" (change)="loadType($any($event.target).value)">
             <option selected="" value="">Select Type</option>
             <option selected="" value="null">All</option>
@@ -28,7 +28,7 @@
             <option value="Survey">Survey</option>
             <option value="Equipment">Equipment Specific</option>
           </select>
-          <span class="p-l-10 p-r-10 mm-t-3">|</span>
+          <span class="p-l-5 p-r-5 mm-t-3">|</span>
 
             <select class="form-control form-small form-select" formControlName="status" #docStatus
               (change)="loadData($any($event.target).value)">
@@ -36,7 +36,7 @@
               <option value="1">Archive Data</option>
               <option value="2">All Data</option>
             </select>
-            <span class="p-l-10 p-r-10 mm-t-3">|</span>
+            <span class="p-l-5 p-r-5 mm-t-3">|</span>
             <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
               placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
             <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
@@ -46,21 +46,20 @@
             <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
               (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-            <span class="p-l-10 p-r-10 mm-t-3">|</span>
-            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1"
-              type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
+            <span class="p-l-5 p-r-5 mm-t-3">|</span>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-1 m-r-1" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
-            <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button"
+            <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-1 m-r-1" 
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
-            <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button"
+            <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-1 m-r-1" 
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
-              <a  class="px-2 m-r-1" type="button" (click)="genratePDF()"
+              <a  class="px-1 m-r-1" (click)="genratePDF()"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Pdf"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-solid fa-file-pdf"></i></a>
               
-              <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column"style="color: #1c4978;"
+              <a class="px-1 m-r-1" tooltipPosition="bottom" pTooltip="Modify Column"style="color: #1c4978;"
            (click)="showDialog()"><i class="fas fa-columns"></i></a>
           </div>
         </form>
@@ -170,8 +169,7 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
-        <tr [ngClass]="{'highlight': (data.vesselCertificateId==selectedIndex)}"
-          [ngClass]="{'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
+        <tr [ngClass]="{'highlight': (data.vesselCertificateId==Id),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
           <td>
             <p-tableCheckbox [value]="data"></p-tableCheckbox>
             <!-- &nbsp;
@@ -186,7 +184,8 @@
             <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}"
               tooltipPosition="bottom">{{data.groupName}}</span>
           </td>
-          <td *ngIf="isColumnVisible('CertificateName')"><a *ngIf="rights?.ammendRight" routerLink="/pmsOverview/certificateDetail/{{data.vesselCertificateId}}"
+          <td *ngIf="isColumnVisible('CertificateName')"><a *ngIf="rights?.ammendRight" 
+            [routerLink]="['/pmsOverview/certificateDetail',data.vesselCertificateId]" 
               pTooltip="Detail" tooltipPosition="bottom">
               <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}"
                 tooltipPosition="bottom">{{data.certificateName}}</span>
