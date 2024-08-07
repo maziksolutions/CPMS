@@ -13,7 +13,7 @@
         <form [formGroup]="searchForm">
           <div class="form-inline float-end mt-2">
             <select class="form-control form-small form-select" formControlName="type" (change)="loadView($any($event.target).value)">
-            <option selected="" value="">Select View</option>
+            <!-- <option selected="" value="">Select View</option> -->
             <option value="Default">Default</option>
             <option value="Overdue">Overdue</option>
             <option value="Due">Due</option>
