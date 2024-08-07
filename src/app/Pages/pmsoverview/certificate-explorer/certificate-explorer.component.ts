@@ -75,7 +75,7 @@ export class CertificateExplorerComponent implements OnInit {
         keyword: [''],
         excel: [''],
         fleetId: [''],
-        type: [''],
+        type: ['Default'],
         certType: [''],
         vesselId: [this.VesselId],
         pdfType:['']
@@ -403,6 +403,7 @@ export class CertificateExplorerComponent implements OnInit {
           });
       }
       else {
+        this.ngxUiLoaderService.start();
         this.scefm.pdfType.setValue('No');
         this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
           .subscribe((response) => {
@@ -410,6 +411,7 @@ export class CertificateExplorerComponent implements OnInit {
             this.ClickPdf == false;
             this.dataSource = response.data;
             this.pageTotal = response.total;
+            this.ngxUiLoaderService.stop();
           })
       }
     }
