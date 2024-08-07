@@ -27,7 +27,7 @@ export class CertificateDetailComponent implements OnInit {
   dataSourceRenewalHistory: any[]; dataSourceAnnual: any[]; dataSourceIntermediate: any[];
   files: any; CertificateHistory: FormGroup; dataSourceRenewal: any[];
   FlagStateId: any; flags: any;portData: any[];flagData: any[];
-  urlSafe: SafeResourceUrl;issuedBys: any[];
+  urlSafe: SafeResourceUrl;issuedBys: any[];  selectedIndex: any;
   IsFlagStateSpecific: boolean = false; IsPortSpecific: boolean = false; PatchIsEquipment: boolean = false;
   IsCertificate: boolean = false;IsSurvey: boolean = false; 
   flagName: any;
@@ -751,7 +751,7 @@ loadIssuedBy(){
           this.CloseHistoryModal();         
           this.UpdateCertificateData(this.VesselCertificateId);
           this.loadRenewalHistory();
-          this.viewPDF(null,null);
+          this.viewPDF(null,null,null);
         }
         else if (data.message == "updated") {
           this.locationName='';
@@ -759,7 +759,7 @@ loadIssuedBy(){
           this.CloseHistoryModal();        
           this.UpdateCertificateData(this.VesselCertificateId);
           this.loadRenewalHistory();
-          this.viewPDF(null,null);
+          this.viewPDF(null,null,null);
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -895,7 +895,7 @@ loadIssuedBy(){
           this.CloseEditModal();
           this.loadRenewalHistory();
           this.rfm.actionType.setValue('');
-          this.viewPDF(null,null);
+          this.viewPDF(null,null,null);
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
@@ -903,7 +903,7 @@ loadIssuedBy(){
           this.CloseEditModal();
           this.loadRenewalHistory();
           this.rfm.actionType.setValue('');
-          this.viewPDF(null,null);
+          this.viewPDF(null,null,null);
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Certificate Number already exist. Please enter a unique number for this certificate.');
@@ -935,7 +935,7 @@ loadIssuedBy(){
           this.portData = currentdata.filter(x=>x.locationName!=null && x.isEditable==true);
           this.flagData = currentdata.filter(x=>x.flagStateName!=null && x.isEditable==true);
           this.dataSourceRenewalHistory = response.data;  
-
+console.log(response.data)
           if(this.IsFlagStateSpecific){
             
           var defnitFlag=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.flagStateName!=null);
@@ -1007,7 +1007,7 @@ loadIssuedBy(){
                   this.swal.success('Removed successfully.');
                   this.loadRenewalHistory();
                   this.UpdateCertificateData(this.VesselCertificateId);
-                  this.viewPDF(null, null);
+                  this.viewPDF(null, null,null);
                 }
                 else {
         
@@ -1017,7 +1017,8 @@ loadIssuedBy(){
       });
   }
 }
-viewPDF(url, remarks) { 
+viewPDF(url, remarks,id) { 
+  this.selectedIndex = id;
     this.urlToOpen=url==null?null:(environment.url + url);   
     this.remarkstoShow=remarks;
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);

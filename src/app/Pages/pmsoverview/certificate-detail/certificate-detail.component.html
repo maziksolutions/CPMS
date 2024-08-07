@@ -298,7 +298,8 @@
                   </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
-                  <tr (click)="viewPDF(data.atachmentURL, data.remarks)">
+                  <tr [ngClass]="{'highlight': (data.vesselCertificateHistoryId==selectedIndex)}"(click)="viewPDF(data.atachmentURL, data.remarks,data.vesselCertificateHistoryId)"
+                  >
                     <td>
                       {{data.certificateNumber}}
                     </td>
