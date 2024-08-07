@@ -33,8 +33,11 @@ declare let Swal, $: any;
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private userManagementService: UserManagementService) { }
+    ngOnDestroy() {
+      $('#defectSeverity').removeClass('active');
+    }
   ngOnInit(): void {
-    $('#jobType').addClass('active'); 
+    $('#defectSeverity').addClass('active'); 
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
