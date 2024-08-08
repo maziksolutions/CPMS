@@ -147,7 +147,7 @@ OpenModal(){
 }
 
   getVesselDetails() {
-    this.vesselManagementService.getVesselById(this.route.snapshot.paramMap.get('vesselId'))
+    this.vesselManagementService.getVesselById(atob(this.route.snapshot.paramMap.get('vesselId')!))
       .subscribe((response) => {
         if (response.status) {
           this.VesselName = response.data["vesselName"];
