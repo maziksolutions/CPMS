@@ -560,7 +560,7 @@ GetDefectPostponeList(defectId):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeList/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
 }
-//#endregion
+
 
 HideDefects(hideDefects: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}hideDefect/`, hideDefects, httpOptions);  
@@ -572,6 +572,19 @@ UnHideDefects(hideDefects: any[]): Observable < any > {
 loadShipSpareAssemblyautodata(query:string,vesselId) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchShipSpareAssembly/${query}/${vesselId}`, httpOptions);
 }
+//#endregion
+
+//#region  Defect Postpone
+
+GetPostPoneDefects(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}postponeDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+}
+
+
+//#endregion
+
+
+
 //#region Defect Comments
 
 AddDefectComments(formData): Observable<any> {

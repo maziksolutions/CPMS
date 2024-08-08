@@ -66,7 +66,7 @@ export class MaintenanceForecastComponent implements OnInit {
   pkey: number = 0; currentCardPage = 0;
   SearchPaginationWO: string;
   PostponeJobSearchForm: FormGroup;
-  postponeDataSource: any[];
+  postponeDataSource: any[];postponeDefectsDataSource: any[];
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
   dataWorkOrder: any[]; PageTotalDefectList: number = 0;
@@ -79,7 +79,7 @@ export class MaintenanceForecastComponent implements OnInit {
   pagePostOptions: number[] = [20, 40, 60, 100];
   flagWorkOrder; flagAttac;
   selection: any[];
-  selectionPostpone: any[];
+  selectionPostpone: any[];selectionDefectPostpone: any[];
   selectionDir: any[];
   selectionPost: any[];
   safetyProcedureData: any; operationalProcData: any;
@@ -100,6 +100,7 @@ export class MaintenanceForecastComponent implements OnInit {
   jobTypes: any;
   componentData: any;
   flagPostpone;
+  flagDefectPostpone;
   attachmentfrm: FormGroup;
   //#region  Select Component
 
@@ -134,12 +135,12 @@ export class MaintenanceForecastComponent implements OnInit {
   directPageTotal: number; mToPlanPageTotalTiles: number;
   mToPlanPageTotal: number; mToPlanSearchPageTotal: number; MtPCalPageTotal: number; WOCalPageTotal: number; POCalPageTotal: number;
   workOrderPageTotal: number; workOrderPageTotalSearch: number;
-  postponePageTotal: number;
+  postponePageTotal: number;postponeDefectPageTotal: number;
   pageTotal: number; procedureReferenceData: any; documentReferenceData: any;
   dataDefectPostpone: any[];
   dataJobPlanSource: any[];
   dataJobPlanSource1: any[];
-  dataPostponeApprove: any[];
+  dataPostponeApprove: any[]; 
   dataDefectPostponeApprove: any[];
   jsaId: any;
   responsibilities: any;
@@ -196,7 +197,7 @@ export class MaintenanceForecastComponent implements OnInit {
   attachmentdataSource: any[];
   JobPostponeId: any;
   myFiles: string[] = [];
-  listOfFiles: any[] = []; SearchPaginationPO: string;
+  listOfFiles: any[] = []; SearchPaginationPO: string;SearchPaginationDefectPO: string;
   FileName: string = "Choose file";
   fileList: File[] = [];
   attachmenttypelist: any;
@@ -226,9 +227,9 @@ export class MaintenanceForecastComponent implements OnInit {
   rowsMtoPlan: number = 20; rowsMtoPTiles: number = 20; rowsMtoPlanSearch: number = 20;
   rowsDirect: number = 20; rowsDirectCard: number = 20;
   rowsDirectSearch: number = 20;
-  rowsDirectCal: number = 20;
+  rowsDirectCal: number = 20;pageNumberDefectPostpone: number = 0;
   rowsMtoPCal: number = 20; rowsWOCal: number = 20; rowsPOCal: number = 20;
-  rowsPostpone: number = 20;
+  rowsPostpone: number = 20; rowsDefectPostpone: number = 20;
   rows: number = 20; rowsDefect: number = 20;
   rowsWorkOrder: number = 20;
   WOVesselId: any; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
@@ -249,7 +250,7 @@ export class MaintenanceForecastComponent implements OnInit {
   CalendarPaginationPO: string;
   SearchPaginationSearchWO: string;
   CalTypePostpone: any;
-  PaginationPO: string;
+  PaginationPO: string; PaginationDefectPO: string;
   DefectId: any; Id: any;
   calenderFilterType: any;
 
@@ -1037,11 +1038,15 @@ export class MaintenanceForecastComponent implements OnInit {
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
     }
-    else {
+    if(tab == 'tab5'){
       this.selectionDefect = [];
       this.loadReasonMasterofDefect();
       this.loadUsers();
       this.loadDefectData(0);
+    }
+    else {
+      this.selectionDefectPostpone = [];
+      this.loadDefectPostpone(0);
 
     }
 
@@ -4918,7 +4923,7 @@ export class MaintenanceForecastComponent implements OnInit {
               vesselId: vesselId,
               oldTargetDate: tagetDate,
               postponeDate: $('#defectPostponeDate' + defectId).val(),
-              assigneTo: $('#defectAssigneTo' + defectId).val(),
+              firstApprover: $('#defectAssigneTo' + defectId).val(),
               reasonId: $('#defectPostponeReason' + defectId).val(),
               remarks: $('#defectPostponeRemarks' + defectId).val(),
               // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
@@ -4969,13 +4974,13 @@ export class MaintenanceForecastComponent implements OnInit {
     this.selectionDefect = [];
   }
 
-  openDefectPostponeList(defectId) {
-    $("#openModalDefectPostponeList").modal('show');
-    this.shipmasterService.GetDefectPostponeList(defectId)
-      .subscribe(response => {
-        this.dataSourcePostponeDefectList = response.data;
-      });
-  }
+  // openDefectPostponeList(defectId) {
+  //   $("#openModalDefectPostponeList").modal('show');
+  //   this.shipmasterService.GetDefectPostponeList(defectId)
+  //     .subscribe(response => {
+  //       this.dataSourcePostponeDefectList = response.data;
+  //     });
+  // }
 
   closeModalDefectpostponeList() {
     $("#openModalDefectPostponeList").modal('hide');
@@ -4983,19 +4988,47 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
 
-  closeDefectPostponeApprove() {
-    this.selectionDefect = [];
-    $("#openDefectPostPoneApprove").modal('hide');
-  }
+  ApproveDefectPostponeToSecond() {
+    var flag;
+    let defJson: any[] = [];
+    $("#tblPostponeApproveDefect tr").each(function () {
+      var defectPostponeId = $(this).find("label:first").attr('id');
+      var defectId = $(this).find("span:first").html();
+      if (defectPostponeId > 0) {
 
-  openPostPoneDefectApprove() {
-    if (this.selectionDefect.length > 0) {
-      $("#openDefectPostPoneApprove").modal('show');
-      this.dataDefectPostponeApprove = this.selectionDefect;
+        if ($('#Remarks' + defectPostponeId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
+        }
+        else {
+          defJson.push({
+            defectPostponeId: defectPostponeId,
+            defectId:defectId,
+            postponeStatus: $('#Action' + defectPostponeId).val(),
+            approvalRemarks: $('#Remarks' + defectPostponeId).val(),
+            secondApprover: $('#defectAssigneTo' + defectPostponeId).val(),         
+            
+          })
+        }
+      }
+    })
+    if (flag == 'Remarks Missing') {
+      this.swal.error('Remarks is missing. Please enter remarks');
+      flag = '';
     }
-
-    else
-      this.swal.error('Please select defect to approve postpone.')
+    else {
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(defJson));
+      this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
+        if (data.message) {
+          this.swal.success('Postpone status update successfully.')
+          this.selectionPost = [];
+          this.closeDefectsPostponeApprove();
+          this.loadDefectData(0);
+          this.loadDefectPostpone(0);
+        }
+      })
+    }
   }
 
 
@@ -5016,7 +5049,7 @@ export class MaintenanceForecastComponent implements OnInit {
           defJson.push({
             defectId: defectId,
             postponeStatus: $('#Action' + defectId).val(),
-            ApprovalRemarks: $('#Remarks' + defectId).val(),
+            approvalRemarks: $('#Remarks' + defectId).val(),
           })
         }
       }
@@ -5123,4 +5156,108 @@ export class MaintenanceForecastComponent implements OnInit {
   getLink(Id) {
     return `${btoa(Id)}`;
   }
+
+
+//#region Defect Postpone
+
+loadDefectPostpone(status: number) {
+  if (localStorage.getItem('searchVessel')) {
+    this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+    this.VesselId = localStorage.getItem('searchVessel');
+  }
+  if (localStorage.getItem('searchFleet')) {
+
+    this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    this.FleetId = localStorage.getItem('searchFleet');
+  }
+  this.sfm.pageNumber.setValue(this.pageNumberDefectPostpone);
+  this.sfm.pageSize.setValue(this.rowsDefectPostpone);
+  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+  this.sfm.excel.setValue('False');
+  this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
+    .subscribe((response) => {
+      this.flagDefectPostpone = status;
+      this.PaginationDefectPO = 'Yes';
+      this.postponeDefectsDataSource = response.data;
+      this.postponeDefectPageTotal = response.total;
+      //this.JobPostponeId = response.data.jobPostponeId;
+    },
+
+
+
+
+
+      (error) => {
+        console.log(error);
+      })
+}
+
+applyFilterDefctPostpone() {
+  this.page = 1; this.pageNumber = 0;
+  this.loadDefectPostpone(0);
+}
+
+clearSearchInputDefectPostpone() {
+  this.sfm.keyword.setValue('');
+  this.loadDefectPostpone(0)
+}
+
+generateExcelPostponeDefect() {
+  this.sfm.pageNumber.setValue(this.pageNumberDefectPostpone);
+  this.sfm.pageSize.setValue(this.rowsDefectPostpone)
+  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+
+  if (this.PaginationDefectPO == 'Yes') {
+    this.sfm.excel.setValue('True');
+    this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXPostponeDefect(JSON.parse(JSON.stringify(response.data)));
+      });
+  }
+}
+
+exportAsXLSXPostponeDefect(data: any[]): void {
+  data = data.map(item => ({
+    VesselName: item.vesselName, DefectNumber: item.defectNumber, PostponeStatus: item.postponeStatus, Component: item.shipComponentName, TargetDate: moment(new Date(item.oldTargetDate)).format("DD-MMM-YYYY"), AssignTo: item.userName,
+    PostponeDate:  moment(new Date(item.postponeDate)).format("DD-MMM-YYYY")
+  }))
+  data.forEach((item) => {
+    delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+  })
+  this.exportExcelService.exportAsExcelFile(data, 'Postpone Defects', 'Postpone Defects');
+}
+
+
+closeDefectsPostponeApprove() {
+  this.selectionDefectPostpone = [];
+  $("#openDefectPostPoneApprove").modal('hide');
+}
+
+openPostPoneDefectsApprove() {
+  if (this.selectionDefectPostpone.length > 0) {
+    $("#openDefectPostPoneApprove").modal('show');
+    this.dataDefectPostponeApprove = this.selectionDefectPostpone;
+  }
+  else
+    this.swal.error('Please select defect to approve postpone.')
+}
+
+
+onPageChangeDefectPostpone(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+    this.rowsDefectPostpone = event.rows;
+    this.pageNumberDefectPostpone = event.page;
+    this.loadDefectPostpone(this.flagDefectPostpone);
+  }
+}
+//#endregion
+
 }
