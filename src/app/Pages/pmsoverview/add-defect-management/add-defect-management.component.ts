@@ -527,11 +527,15 @@ else if(data.message =="not found"){
     else {
       this.cfm.site.setValue('Vessel');
     }
+if(this.cfm.remarksDate.value>this.currentDate){
+    this.swal.info('Please enter remarks date less than today.');
+    return;
+  }
     this.cfm.vesselId.setValue(this.dfm.vesselId.value)
     this.cfm.userRoleId.setValue(this.UserRoleId);
     if (this.DefectRemarkId > 0) {
       this.commentsForm.controls.defectRemarkId.setValue(this.DefectRemarkId);
-      this.commentsForm.controls.remarksDate.setValue(this.RemarksDate);
+      //this.commentsForm.controls.remarksDate.setValue(this.RemarksDate);
     }
     formData.append('data', JSON.stringify(this.commentsForm.value));
     this.shipmasterService.AddDefectComments(formData)
@@ -618,7 +622,6 @@ if(this.DefectId>0 && this.checkCommentsData == 'null'){
     $('#remarks123').val('');
   }
   editComment(defectRemarkId, remarks, remarksDate) {
-
 if(this.DefectStatus=='Closed'){
   $("#openEditCommentModal").modal('hide');
 }else{
@@ -626,6 +629,8 @@ if(this.DefectStatus=='Closed'){
     $("#openEditCommentModal").modal('show');
 
     this.cfm.remarks.setValue(remarks);
+    this.cfm.remarksDate.setValue(remarksDate);
+    this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
 
     $('#remarks').val('');
     this.RemarksDate = formatDate(remarksDate, 'MM-dd-yyyy');

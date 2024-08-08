@@ -1026,9 +1026,12 @@
           <div class="col-xl-6 col-lg-12">
             <!-- <div class="float-end">   -->
               <div class="form-inline float-end">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"
+         aria-label=""  type="submit" (click)="onSubmitComments()"><i class="fas fa-save"></i></button> 
                       <button type="button"  (click)="CloseComment()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                         <i class="fas fa-ban"></i>
                       </button>
+                      
               </div>
              
 
@@ -1037,15 +1040,24 @@
       </div>
       <div class="modal-body" style="font-weight: 400;">
         <div class="form">
-          <form (ngSubmit)="onSubmitComments()" [formGroup]="commentsForm" class="chat-editor-area">
-            <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
+          <form [formGroup]="commentsForm">
+            <div class="row mb-3">
+              <div class="col">
+                  <fieldset class="form-group mb-0">
+                    <textarea class="form-control" id="basic-form-textarea" rows="5" placeholder="" formControlName="remarks" placeholder="Comments"></textarea>
+                  </fieldset>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col">
+                <input type="date" class="form-control form-small" placeholder="Comment Date" id="abc"
+                  formControlName="remarksDate"  maxlength="10" required noWhiteSpace >
+              </div>
+            </div>
+            
+<!-- <input type="text" class="emojiarea-editor outline-none border-0" id="remarks12" formControlName="remarks" placeholder="Type your message"> -->
 
-            </div> -->
-<input type="text" class="emojiarea-editor outline-none border-0" id="remarks12" formControlName="remarks" placeholder="Type your message">
-
-            <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
-            <span class="me-2">|</span><button class="btn btn-sm btn-send text-primary" type="submit">Send</button>
-          <!-- </form> -->
+            <!-- <span class="me-2">|</span><button class="btn btn-sm btn-send text-primary" type="submit">Send</button> -->
         </form>
         </div>
       </div>
