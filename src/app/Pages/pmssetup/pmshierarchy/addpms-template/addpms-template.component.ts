@@ -45,7 +45,7 @@ export class AddpmsTemplateComponent implements OnInit{
         this.router.navigateByUrl('/login');
       }
       $('#pmsHierarchy').addClass('active'); 
-      this.TemplateId = this.route.snapshot.paramMap.get('id');
+      this.TemplateId = atob(this.route.snapshot.paramMap.get('id')!);
   
       this.pmsTemplateForm = this.fb.group({
         templateId: [0],

@@ -60,7 +60,7 @@ export class AddStoreComponent implements OnInit{
       this.router.navigateByUrl('/login');
     }
       $('#stores').addClass('active');
-      this.StoreId = this.route.snapshot.paramMap.get('id');
+      this.StoreId = atob(this.route.snapshot.paramMap.get('id')!);
       this.storeForm = this.fb.group({       
         storeId: [0],
         inventoryCode: ['', [Validators.required]],
@@ -561,6 +561,8 @@ getEngPosts(event) {
   this.fm.groupId.setValue(event.pmsGroupId);
   this.storeForm.controls.groupId.setValue(event.pmsGroupId);
 }
-
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
 
 }

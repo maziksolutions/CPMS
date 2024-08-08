@@ -49,8 +49,8 @@ export class CounterMasterComponent implements OnInit{
 
       this.targetLoc=environment.location; 
     $('#counterMaster').addClass('active');
-    this.CounterId =this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => {this.Id = params['id']; });
+    this.CounterId =atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id =atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId =this.route.snapshot.paramMap.get('vesselId');
     this.route.params.subscribe(params => {this.Id = params['vesselId']; });
  
@@ -120,7 +120,7 @@ Updatedata(id) {
     this.swal.error('Please select the Ship then click on add button')
     return;
   }
-  this.router.navigateByUrl('/shipmaster/addCounterMaster'+'/'+0+'/'+this.sfm.vesselId.value)
+  this.router.navigateByUrl('/shipmaster/addCounterMaster'+'/'+btoa('0')+'/'+btoa(this.sfm.vesselId.value))
 }
 
 loadRights(){
@@ -308,4 +308,8 @@ onPageChange(event: any) {
   this.loaddata(this.flag);
   }
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }

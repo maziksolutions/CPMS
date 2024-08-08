@@ -34,9 +34,10 @@ export class AddShipMaintenanceProcedureComponent implements OnInit{
   }
   ngOnInit(): void {
     $('#shipMaintenanceProcedure').addClass('active');
-    this.ProcedureId = this.route.snapshot.paramMap.get('id');
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    this.VesselName = this.route.snapshot.paramMap.get('vesselName');
+    this.ProcedureId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+    //this.VesselName = atob(this.route.snapshot.paramMap.get('vesselName')!);
+
       this.shipMaintenanceProcedureForm = this.fb.group({
       shipProcedureId: [0],
       procedure: ['', [Validators.required]],
@@ -394,6 +395,9 @@ onPageChange(event: any) {
   this.pageNumber =  event.page;
   this.loadattachment(this.flag);
   }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 
 }

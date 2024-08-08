@@ -43,7 +43,7 @@ export class StoreMasterComponent implements OnInit{
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
-      this.StoreId = this.route.snapshot.paramMap.get('id');
+      this.StoreId = atob(this.route.snapshot.paramMap.get('id')!);
       this.route.params.subscribe(params => { this.Id = params['id']; });
   
       this.searchForm = this.fb.group({
@@ -76,25 +76,19 @@ export class StoreMasterComponent implements OnInit{
     }
 
     loadData(status: number) {    
+      
       this.selection=[];
-      if (this.Id > 0) {
+      if (this.Id !='0') {
         this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
         this.pageNumber = this.sfm.pageNumber.value;
         this.rows = this.sfm.pageSize.value;
-        this.sfm.excel.setValue('False');
-        this.pmsService.GetStores(this.searchForm.value)
-          .subscribe(response => {
-            this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-            // this.CompanyId=0;
-            this.flag = status;
-            this.dataSource = response.data;   
-            this.PageTotal = response.total;
-          });
+        this.Id !='0'
       }
       else {
   
         this.sfm.pageNumber.setValue(this.pageNumber);
         this.sfm.pageSize.setValue(this.rows);
+      }
         this.sfm.excel.setValue('False');
         localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
         this.pmsService.GetStores(this.searchForm.value)
@@ -104,7 +98,7 @@ export class StoreMasterComponent implements OnInit{
             this.PageTotal = response.total;
           });
       }
-    }
+    
     DeleteData() {
       var message = ""
       var title = "";
@@ -370,5 +364,8 @@ let headerRow = worksheet.addRow(header);
     this.pageNumber =  event.page;
     this.loadData(this.flag);
     }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

@@ -27,7 +27,7 @@
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
           <span class="p-l-10 p-r-10 mm-t-3">|</span>
           <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse"
-            data-bs-target="#collapse1" aria-expanded="true" pTooltip="Add" tooltipPosition="bottom" aria-controls="collapse1" [routerLink]="['/PMSmaster/addSpareAssembly',0]" href=""><i
+            data-bs-target="#collapse1" aria-expanded="true" pTooltip="Add" tooltipPosition="bottom" aria-controls="collapse1" [routerLink]="['/PMSmaster/addSpareAssembly/'+getLink(0)]" href=""><i
               class="fas fa-plus text-primary"></i></a>
 
               <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
@@ -93,7 +93,7 @@
               <p-tableCheckbox [value]="data"></p-tableCheckbox>
           </td>
           <td>
-            <a  [routerLink]="['/PMSmaster/addSpareAssembly',data.spareAssemblyId]" [ngClass]="{'red':data.isDeleted==true}"> 
+            <a  [routerLink]="['/PMSmaster/addSpareAssembly/'+getLink(data.spareAssemblyId)]" [ngClass]="{'red':data.isDeleted==true}"> 
                 <span>{{data.spareAssembly | titlecase}}</span></a>    
           </td>
           <td pTooltip="{{data.description}}" tooltipPosition="bottom">

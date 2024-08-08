@@ -122,7 +122,7 @@ export class AddComponentComponent implements OnInit{
     };
 
     $('#component').addClass('active');
-    this.ComponentId = this.route.snapshot.paramMap.get('id');
+    this.ComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.componentForm = this.fb.group({
       componentId: [0],
       componentName: ['', [Validators.required]],
@@ -1487,5 +1487,8 @@ onPageChangeAchment(event: any) {
   this.pageNumber =  event.page;
   this.loadattachment(this.jobFlag);
   }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

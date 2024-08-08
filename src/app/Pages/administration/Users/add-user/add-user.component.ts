@@ -53,7 +53,7 @@ export class AddUserComponent implements OnInit{
   }
   ngOnInit(): void {
     $('#users').addClass('active');
-    this.UserId = this.route.snapshot.paramMap.get('id');
+    this.UserId = atob(this.route.snapshot.paramMap.get('id')!);
     // backUpPersons.sort((a, b) => a.firstName.localeCompare(b.firstName));
     this.userForm = this.fb.group({
       userId: [0],

@@ -46,7 +46,8 @@ ngOnInit(): void {
    this.swal.infoPopUp("Your session has expired. please log in again to continue")
     this.router.navigateByUrl('/login');
   }
-  this.SpareAssemblyId = this.route.snapshot.paramMap.get('id');
+  this.SpareAssemblyId =atob(this.route.snapshot.paramMap.get('id')!);
+
   $('#spareAssembly').addClass('active');
   this.spareAssemblyForm = this.fb.group({
     spareAssemblyId: [0],
@@ -471,5 +472,9 @@ onPageChangeSpare(event: any) {
   this.pageNumber =  event.page;
   this.loadLinkedSpare();
   }
+}
+getLink(Id)
+{
+  return `${btoa(Id)}`; 
 }
 }

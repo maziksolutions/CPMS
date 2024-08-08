@@ -58,8 +58,8 @@ export class AddDefectManagementComponent implements OnInit {
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
     this.targetVesselId = environment.vesselId;
-    this.DefectId = this.route.snapshot.paramMap.get('id');
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
+    this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     localStorage.setItem('Def', 'True');
 

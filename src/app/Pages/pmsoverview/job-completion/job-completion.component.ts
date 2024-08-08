@@ -79,8 +79,8 @@ export class JobCompletionComponent implements OnInit{
   ngOnInit(): void {
     $('#maintenanceForecast').addClass('active');
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
-    this.WorkOrderId = this.route.snapshot.paramMap.get('id');
-    this.ShipComponentJobLinkId = this.route.snapshot.paramMap.get('forcastId');
+    this.WorkOrderId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.ShipComponentJobLinkId = atob(this.route.snapshot.paramMap.get('forcastId')!);
     this.workOrderForm = this.fb.group({
       workOrderId: [0],
       shipMaintenanceId: [0],

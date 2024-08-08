@@ -68,14 +68,14 @@ export class CounterUpdateComponent implements OnInit {
     this.targetLoc = environment.location;
     if (environment.location == 'Vessel')
       this.SiteVesselName = environment.vesselname;
-    this.currentDate = moment(new Date()).format('YYYY-MM-DD');
-    this.CounterId = this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => { this.Id = params['id']; });
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    this.route.params.subscribe(params => { this.Id = params['vesselId']; });
-    this.VesselGroupId = this.route.snapshot.paramMap.get('vesselGroupId');
-    // this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    // this.route.params.subscribe(params => { this.Id = params['vesselId']; });
+    this.currentDate = moment(new Date()).format('YYYY-MM-DD'); 
+
+    this.CounterId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id= atob(this.route.snapshot.paramMap.get('id')!); 
+
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);  
+    this.VesselGroupId = atob(this.route.snapshot.paramMap.get('vesselGroupId')!);
+   
     this.searchForm = this.fb.group({
       pageNumber: [''],
       status: ['0'],
@@ -183,11 +183,23 @@ export class CounterUpdateComponent implements OnInit {
   }
 
   loaddata(status: number) {
+    
+    if (this.Id!='0') {    
+      
+      this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
+      this.pageNumber = this.sfm.pageNumber.value;
+      this.rows = this.sfm.pageSize.value;
+      this.Id='0';
+    }
+    else{
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
+    }
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.sfm.fleetId.value);
     this.sfm.excel.setValue('False');
+
+    localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()));
     this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
       .subscribe(response => {
         if (response.status) {
@@ -413,4 +425,8 @@ export class CounterUpdateComponent implements OnInit {
       this.loaddata(0);
     }
   }
+  getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 }

@@ -42,7 +42,8 @@ export class AddMaintenanceProcedureComponent implements OnInit{
      this.swal.infoPopUp("Your session has expired. please log in again to continue");
       this.router.navigateByUrl('/login');
     }
-    this.ProcedureId = this.route.snapshot.paramMap.get('id');
+    this.ProcedureId =atob(this.route.snapshot.paramMap.get('id')!);
+
     this.maintenanceProcedureForm = this.fb.group({
       procedureId: [0],
       procedure: ['', [Validators.required]],
@@ -389,4 +390,8 @@ console.log(error);
       this.loadattachment(this.flag);
       }
   }
+ getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 }

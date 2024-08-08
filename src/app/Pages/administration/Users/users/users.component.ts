@@ -28,8 +28,8 @@ export class UsersComponent implements OnInit {
     private swal: SwalToastService ,private router:Router) { }
 
     ngOnInit(): void {
-      this.userId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+      this.userId =atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id =atob(this.route.snapshot.paramMap.get('id')!);
       this.searchForm = this.fb.group({
         pageNumber: [''],
         pageSize: [this.rows],

@@ -22,7 +22,7 @@
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                 <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>             
 
-                <a *ngIf="rights?.addRight"  [routerLink]="['/PMSmaster/addmaintenance',0]" class="px-2" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Add" tooltipPosition="bottom" aria-label=""><i class="fas fa-plus text-primary"></i></a>                                            
+                <a *ngIf="rights?.addRight"  [routerLink]="['/PMSmaster/addmaintenance/'+getLink(0)]" class="px-2" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Add" tooltipPosition="bottom" aria-label=""><i class="fas fa-plus text-primary"></i></a>                                            
                 <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
               data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                   class="fas fa-trash text-danger"></i></a>
@@ -115,7 +115,7 @@
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
                     <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
-                        <a [routerLink]="['/PMSmaster/addmaintenance',data.maintenanceId]" [ngClass]="{'red':data.isDeleted==true}" ><span>{{data.jobName | titlecase}}</span></a>
+                        <a [routerLink]="['/PMSmaster/addmaintenance/'+getLink(data.maintenanceId)]" [ngClass]="{'red':data.isDeleted==true}" ><span>{{data.jobName | titlecase}}</span></a>
                     </td>
                     <td pTooltip="{{data.jobCategory}}" tooltipPosition="bottom">
                         <span [ngClass]="{'red':data.isDeleted==true}" >  {{data.jobCategory}}</span>

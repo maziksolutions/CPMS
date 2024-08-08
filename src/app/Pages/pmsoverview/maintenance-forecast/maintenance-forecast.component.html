@@ -1869,7 +1869,7 @@
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     
                             </td>
                             <td >
-                              <a  [routerLink]="['/pmsOverview/addDefectManagement',data.defectId,data.vesselId]" [ngClass]="{'red':data.isDeleted==true}">
+                              <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">
                                 {{rights.showHiddenDefect==true?data.defectNumber:data.externalCode
                                 }}
                               </a>

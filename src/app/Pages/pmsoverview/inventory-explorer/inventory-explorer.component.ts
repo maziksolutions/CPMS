@@ -105,11 +105,11 @@ export class InventoryExplorerComponent {
 
 
     this.selectedIndex = -1;
-    this.ShipSpareAssemblyId = this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => { this.Id = params['id']; });
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    this.route.params.subscribe(params => { this.Id = params['vesselId']; });
-
+    this.ShipSpareAssemblyId =atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id =atob(this.route.snapshot.paramMap.get('id')!);
+   
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+   
     this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.pageSize],

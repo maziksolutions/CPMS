@@ -60,7 +60,7 @@ errorMsg:any;
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
-      this.ShipId = this.route.snapshot.paramMap.get('id');
+      this.ShipId = atob(this.route.snapshot.paramMap.get('id')!);
       this.searchForm = this.fb.group({
         pageNumber: [''],
         pageSize: [this.pageSize],

@@ -80,7 +80,8 @@ export class AddMaintenanceComponent implements OnInit{
         }
     
         $('#listmaintenance').addClass('active');
-        var mid:any=this.route.snapshot.paramMap.get('id');
+        var mid:any= atob(this.route.snapshot.paramMap.get('id')!);
+       
         this.MaintenanceId = mid;
         this.maintenancefrm = this.fb.group({
           maintenanceId: [0],
@@ -1414,5 +1415,8 @@ onPageChangeJob(event: any) {
   this.pageNumber =  event.page;
   this.loadmaintenanceJobLink(this.flagm);
   }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

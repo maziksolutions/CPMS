@@ -35,7 +35,7 @@
                   class="fas fa-plus text-primary"></i></button>
                   &nbsp; -->
               <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-                [routerLink]="['/PMSmaster/listmaintenance',MaintenanceId]" pTooltip="Go to Maintenance Master page" tooltipPosition="bottom"
+                [routerLink]="['/PMSmaster/listmaintenance/'+getLink(MaintenanceId)]" pTooltip="Go to Maintenance Master page" tooltipPosition="bottom"
                 aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                   class="fas fa-arrow-left"></i></button></li>
           </ul>

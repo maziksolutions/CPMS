@@ -143,7 +143,7 @@
                 <p-tableCheckbox [value]="data"></p-tableCheckbox>
             </td>
             <td pTooltip="{{data.inventoryName | titlecase}}" tooltipPosition="bottom">
-                <a [routerLink]="['/shipmaster/addShipSpareParts',data.shipSpareId,data.vesselId]" [ngClass]="{'red':data.isDeleted==true}"> {{data.inventoryName | titlecase}}</a>   
+                <a [routerLink]="['/shipmaster/addShipSpareParts/'+getLink(data.shipSpareId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}"> {{data.inventoryName | titlecase}}</a>   
             </td>
             <td pTooltip="{{data.inventoryCode | titlecase}}" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.inventoryCode | titlecase}}</span>

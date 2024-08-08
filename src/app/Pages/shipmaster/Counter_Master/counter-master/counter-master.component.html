@@ -126,7 +126,7 @@
                         <span [ngClass]="{'red':data.isDeleted==true}">{{data.counterCode}}</span>
                     </td>
                     <td pTooltip="{{data.counterName | titlecase}}" tooltipPosition="bottom">
-                        <a [routerLink]="['/shipmaster/addCounterMaster',data.counterId,data.vesselId]"><span [ngClass]="{'red':data.isDeleted==true}">{{data.counterName | titlecase}} </span> </a> 
+                        <a [routerLink]="['/shipmaster/addCounterMaster/'+getLink(data.counterId)+'/'+getLink(data.vesselId)]"><span [ngClass]="{'red':data.isDeleted==true}">{{data.counterName | titlecase}} </span> </a> 
                     </td>
                     <td>
                         <span [ngClass]="{'red':data.isDeleted==true}">{{data.startupAverage }}</span>

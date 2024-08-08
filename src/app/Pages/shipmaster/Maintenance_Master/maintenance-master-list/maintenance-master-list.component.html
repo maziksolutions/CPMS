@@ -105,7 +105,7 @@
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
                     <td pTooltip="{{data.shipJobName | titlecase}}" tooltipPosition="bottom">
-                        <a [routerLink]="['/shipmaster/addMaintenanceMaster',data.shipMaintenanceId,data.vesselId]" [ngClass]="{'red':data.isDeleted==true}"> <span> {{data.shipJobName | titlecase}}</span></a> 
+                        <a [routerLink]="['/shipmaster/addMaintenanceMaster/'+getLink(data.shipMaintenanceId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}"> <span> {{data.shipJobName | titlecase}}</span></a> 
                     </td>
                     <td pTooltip="{{data.jobGroup | titlecase}}" tooltipPosition="bottom">
                         <span [ngClass]="{'red':data.isDeleted==true}"> {{data.jobGroup | titlecase}}       </span>

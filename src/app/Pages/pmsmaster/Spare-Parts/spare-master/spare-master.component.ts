@@ -46,8 +46,8 @@ export class SpareMasterComponent implements OnInit {
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }   
-      this.SpareId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+      this.SpareId =atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id =atob(this.route.snapshot.paramMap.get('id')!);
       
     this.searchForm = this.fb.group({
       pageNumber:[''],
@@ -79,9 +79,21 @@ export class SpareMasterComponent implements OnInit {
       } 
       loadData(status: number) {
         this.selection=[];
-        this.sfm.pageNumber.setValue(this.pageNumber);
-        this.sfm.pageSize.setValue(this.rows );
+
+        if (this.Id !='0') {
+          this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
+          this.pageNumber = this.sfm.pageNumber.value;
+          this.rows = this.sfm.pageSize.value;
+          this.Id !='0'
+        }
+        else {
+          this.sfm.pageNumber.setValue(this.pageNumber);
+          this.sfm.pageSize.setValue(this.rows );
+        }
+
+
         this.sfm.excel.setValue('False');
+        localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
         this.pmsService.GetSpares(this.searchForm.value)
           .subscribe(response => {
             this.dataSource = response.data;
@@ -378,5 +390,8 @@ onPageChange(event: any) {
   this.pageNumber =  event.page;
   this.loadData(this.flag);
   }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

@@ -94,9 +94,10 @@ export class AddShipPmsComponent implements OnInit{
     ngOnInit(): void {
       $('#listShipPms').addClass('active');
       
-      this.ShipCompId = this.route.snapshot.paramMap.get('id');
-      this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-      this.VesselName = this.route.snapshot.paramMap.get('vesselName');
+      this.ShipCompId = atob(this.route.snapshot.paramMap.get('id')!);
+      this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+      //this.VesselName = this.route.snapshot.paramMap.get('vesselName');
+
       this.shipComponentForm = this.fb.group({
         shipComponentId: [0],
         shipComponentName: ['', [Validators.required]],
@@ -349,7 +350,7 @@ export class AddShipPmsComponent implements OnInit{
     }
   
     getVesselDetails() {
-      this.vesselManagementService.getVesselById(this.route.snapshot.paramMap.get('vesselId'))
+      this.vesselManagementService.getVesselById(atob(this.route.snapshot.paramMap.get('vesselId')!))
         .subscribe((response) => {
           if (response.status) {
             this.VesselName = response.data["vesselName"];
@@ -1734,5 +1735,9 @@ getEngPostsComp(event) {
 //   this.ssfm.keyword.setValue('');
 //   this.applyFilter()
 // }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }
 

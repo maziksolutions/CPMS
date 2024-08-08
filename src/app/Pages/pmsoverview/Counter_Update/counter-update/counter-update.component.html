@@ -77,7 +77,7 @@
                 <h6>{{item.counterName}} <a class="float-end" pTooltip="Add" tooltipPosition="bottom" href="javascript:void(0)" type="button" *ngIf="rights?.addRight"
                     (click)="openModal(item.counterId, item.runningHours,item.counterName,item.vesselName,item.vesselId)"
                     data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-plus text-primary"></i></a>&nbsp; <a
-                    [routerLink]="['/pmsOverview/addCounterUpdate',item.counterId,item.vesselId,this.VesselGroupId]" class="float-end m-r-10" pTooltip="View Counter Details" tooltipPosition="bottom"><i class="fas fa-eye"></i></a></h6>
+                    [routerLink]="['/pmsOverview/addCounterUpdate/'+getLink(item.counterId)+'/'+getLink(item.vesselId)+'/'+getLink(this.VesselGroupId)]" class="float-end m-r-10" pTooltip="View Counter Details" tooltipPosition="bottom"><i class="fas fa-eye"></i></a></h6>
   
                 <div class="font-medium-1 fw-normal font-sans-serif" style="color: #ff830f;">
                   {{item.currentCounter>0?item.currentCounter:(item.runHours>0?item.runHours:'-')}}</div>
@@ -189,7 +189,7 @@
                     (click)="openModal(data.counterId, data.runningHours,data.counterName,data.vesselName,data.vesselId)"
                     data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-plus text-primary"></i></a>
                   &nbsp;
-                  <a [routerLink]="['/pmsOverview/addCounterUpdate',data.counterId,data.vesselId,this.VesselGroupId]" pTooltip="View Counter Details" tooltipPosition="bottom"><i
+                  <a [routerLink]="['/pmsOverview/addCounterUpdate/'+getLink(data.counterId)+'/'+getLink(data.vesselId)+'/'+getLink(this.VesselGroupId)]" pTooltip="View Counter Details" tooltipPosition="bottom"><i
                       class="fas fa-eye"></i></a>
               </td>
               </tr>

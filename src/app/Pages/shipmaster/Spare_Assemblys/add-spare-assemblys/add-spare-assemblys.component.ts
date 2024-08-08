@@ -50,9 +50,9 @@ constructor(private route: ActivatedRoute,private fb: FormBuilder,private shipma
     
     $('#spareAssemblysList').addClass('active');    
 
-    this.ShipSpareAssemblyId = this.route.snapshot.paramMap.get('id');
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    this.VesselName = this.route.snapshot.paramMap.get('vesselName');
+    this.ShipSpareAssemblyId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+    //this.VesselName = this.route.snapshot.paramMap.get('vesselName');
 
     this.spareAssemblyForm = this.fb.group({
       shipSpareAssemblyId: [0],
@@ -483,6 +483,9 @@ onPageChangeSpare(event: any) {
   this.pageNumber =  event.page;
   this.loadLinkedSpare();
   }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 
 }

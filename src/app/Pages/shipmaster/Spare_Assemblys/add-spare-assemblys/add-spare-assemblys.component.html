@@ -41,7 +41,7 @@
 
                           
                           <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-                  [routerLink]="['/shipmaster/spareAssemblysList',0,VesselId]" data-bs-placement="top" pTooltip="Go to Spare Assembly page" tooltipPosition="bottom"
+                  [routerLink]="['/shipmaster/spareAssemblysList/'+getLink(0)+'/'+getLink(VesselId)]" data-bs-placement="top" pTooltip="Go to Spare Assembly page" tooltipPosition="bottom"
                   aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                     class="fas fa-arrow-left"></i></button>
                     </div>

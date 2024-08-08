@@ -57,7 +57,7 @@
                     </a>
                   </li>
                   <li routerLinkActive="active" class="nav-item" id="counterUpdate"><a class="nav-link"
-                      routerLink="/pmsOverview/counterUpdate/0/0/0" aria-expanded="false">
+                    [routerLink]="['/pmsOverview/counterUpdate/'+getLink(0)+'/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counter Update</span>
                       </div>
                     </a>
@@ -69,7 +69,7 @@
                     </a>
                   </li>
                   <li routerLinkActive="active" id="InventoryExplorerMaster" class="nav-item"><a class="nav-link"
-                      routerLink="/pmsOverview/InventoryExplorer/0/0" aria-expanded="false">
+                    [routerLink]="['/pmsOverview/InventoryExplorer/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Inventory Explorer
                         </span>
                       </div>
@@ -229,14 +229,14 @@
                     </a>
                   </li>
                   <li routerLinkActive="active" *ngIf="rights[10]?.viewRight" id="maintenanceReference" class="nav-item">
-                    <a class="nav-link" routerLink="/master/maintenanceReference/0" aria-expanded="false">
+                    <a class="nav-link" [routerLink]="['/master/maintenanceReference/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Schedule Maintenance Reference</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" *ngIf="rights[11]?.viewRight" id="maintenanceProcedure" class="nav-item">
-                    <a class="nav-link" routerLink="/master/maintenanceProcedure/0" aria-expanded="false">
+                    <a class="nav-link" [routerLink]="['/master/maintenanceProcedure/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center">
                         <span class="nav-link-text ps-1">Safety Maintenance Procedure</span>
                       </div>
@@ -273,7 +273,7 @@
                 </a>
                 <ul class="nav collapse" id="master" [ngClass]="{'show': routeUrl=='PMSmaster'}">
                   <li routerLinkActive="active" *ngIf="pmsMasterRights[0]?.viewRight" id="spareAssembly" class="nav-item"><a class="nav-link"
-                      routerLink="/PMSmaster/spareAssembly/0" aria-expanded="false">
+                    [routerLink]="['/PMSmaster/spareAssembly/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
                       </div>
                     </a>
@@ -291,25 +291,25 @@
                     </a>
                   </li>
                   <li routerLinkActive="active" *ngIf="pmsMasterRights[3]?.viewRight" id="listmaintenance" class="nav-item"><a class="nav-link"
-                      routerLink="/PMSmaster/listmaintenance/0" aria-expanded="false">
+                    [routerLink]="['/PMSmaster/listmaintenance/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Master</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" *ngIf="pmsMasterRights[4]?.viewRight" id="component" class="nav-item"><a class="nav-link"
-                      routerLink="/PMSmaster/component/0" aria-expanded="false">
+                    [routerLink]="['/PMSmaster/component/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Master</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" *ngIf="pmsMasterRights[5]?.viewRight" id="spareparts" class="nav-item"><a class="nav-link"
-                      routerLink="/PMSmaster/spareparts/0" aria-expanded="false">
+                    [routerLink]="['/PMSmaster/spareparts/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Parts Master</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" *ngIf="pmsMasterRights[6]?.viewRight" id="stores" class="nav-item"><a class="nav-link"
-                      routerLink="/PMSmaster/stores/0" aria-expanded="false">
+                    [routerLink]="['/PMSmaster/stores/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Store & Consumable</span>
                       </div>
                     </a>
@@ -349,45 +349,45 @@
   
   
                   <li routerLinkActive="active" id="spareAssemblysList" class="nav-item"><a class="nav-link"
-                      routerLink="/shipmaster/spareAssemblysList/0/0" aria-expanded="false">
+                    [routerLink]="['/shipmaster/spareAssemblysList/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" id="listShipPms" class="nav-item"><a class="nav-link"
-                      routerLink="/shipmaster/listShipPms/0/0" aria-expanded="false">
+                    [routerLink]="['/shipmaster/listShipPms/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Components</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" id="counterMaster" class="nav-item"><a class="nav-link"
-                      routerLink="/shipmaster/counterMaster/0/0" aria-expanded="false">
+                    [routerLink]="['/shipmaster/counterMaster/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counter Master</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" id="maintenanceMasterList" class="nav-item"><a class="nav-link"
-                      routerLink="/shipmaster/maintenanceMasterList/0/0" aria-expanded="false">
+                    [routerLink]="['/shipmaster/maintenanceMasterList/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Master</span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" id="sparePartsMaster" class="nav-item"><a class="nav-link"
-                      routerLink="/shipmaster/sparePartsMaster/0/0" aria-expanded="false">
+                    [routerLink]="['/shipmaster/sparePartsMaster/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                       <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Parts Master
                         </span>
                       </div>
                     </a>
                   </li>
                   <li routerLinkActive="active" id="shipMaintenanceProcedure" class="nav-item"><a class="nav-link"
-                    routerLink="/shipmaster/shipMaintenanceProcedure/0/0" aria-expanded="false">
+                    [routerLink]="['/shipmaster/shipMaintenanceProcedure/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Operational Maintenance Procedure
                       </span>
                     </div>
                   </a>
                 </li>
                 <li routerLinkActive="active" id="shipMaintenanceReference" class="nav-item"><a class="nav-link"
-                  routerLink="/shipmaster/shipMaintenanceReference/0/0" aria-expanded="false">
+                  [routerLink]="['/shipmaster/shipMaintenanceReference/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                   <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Procedure Maintenance Reference
                     </span>
                   </div>

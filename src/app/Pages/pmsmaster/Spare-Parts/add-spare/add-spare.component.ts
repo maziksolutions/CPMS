@@ -60,7 +60,7 @@ export class AddSpareComponent implements OnInit{
         this.router.navigateByUrl('/login');
       }
       $('#spareparts').addClass('active');
-      this.SpareId = this.route.snapshot.paramMap.get('id');
+      this.SpareId = atob(this.route.snapshot.paramMap.get('id')!);
       this.spareForm = this.fb.group({
         spareId: [0],
         inventoryCode: ['', [Validators.required]],
@@ -568,5 +568,7 @@ onPageChangeAttach(event: any) {
   this.loadattachment(0);
   }
 }
-
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
 }
