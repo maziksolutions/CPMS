@@ -13,7 +13,7 @@
         <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a> 
              <a class="px-1 m-r-5" pTooltip="Refresh Page" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" data-bs-placement="top" (click)="UpdateCertificateData(this.VesselCertificateId)" aria-label=""><i class="fas fa-sync-alt text-primary"></i></a> -->
         <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-          [routerLink]="['/pmsOverview/certificateExplorer',VesselCertificateId]" data-bs-placement="top"
+          [routerLink]="['/pmsOverview/certificateExplorer/'+getLink(VesselCertificateId)]" data-bs-placement="top"
           pTooltip="Go to Certificate Explorer page" tooltipPosition="bottom" aria-label=""
           style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
 

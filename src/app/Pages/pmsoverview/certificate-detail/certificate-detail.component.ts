@@ -59,7 +59,7 @@ export class CertificateDetailComponent implements OnInit {
 
   ngOnInit(): void {
     $('#certificateExplorer').addClass('active');
-    this.VesselCertificateId = this.route.snapshot.paramMap.get('id');
+    this.VesselCertificateId =atob(this.route.snapshot.paramMap.get('id')!);
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -1075,4 +1075,8 @@ viewPDF(url, remarks,id) {
     this.rfm.portId.setValue(event.locationId);
     this.rfm.locationName.setValue(event.locationName);
   }
+getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 }

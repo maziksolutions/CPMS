@@ -57,11 +57,11 @@ export class CertificateExplorerComponent implements OnInit {
     // ngOnDestroy() {
     //   $('#certificateExplorer').removeClass('active');
     // }
-    ngOnInit(): void {
-      // $('#certificateExplorer').addClass('active');
-      this.VesselCertificateId = this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => { this.Id = params['id']; });
-      //this.route.params.subscribe(params => { this.Id = params['id']; });
+    ngOnInit(): void {   
+     
+      this.Id= atob(this.route.snapshot.paramMap.get('id')!); 
+      this.VesselCertificateId= atob(this.route.snapshot.paramMap.get('id')!).toString();
+
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {
@@ -229,15 +229,15 @@ export class CertificateExplorerComponent implements OnInit {
   }
 
   loadData(status: number) {
-    this.selection = [];
-  
-    if (this.Id > 0) {        
+    this.selection = [];  
+    if (this.Id!='0') {    
+      
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
       this.pageNumber = this.sfm.pageNumber.value;
       this.rows = this.sfm.pageSize.value;
       this.sfm.excel.setValue('False');
       this.sfm.pdfType.setValue('No'); 
-      this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
+      this.Id='0';
     }
 
 
@@ -855,9 +855,11 @@ if(value!='Port' && value!='Flag' && value!='Equipment')
   this.scefm.shipComponentName.setValue('');
   this.scefm.shipComponentId.setValue('');
 }
-
-
 }
 
+getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 
 }
