@@ -263,6 +263,30 @@
             </div>
           </div>
         </div>
+        <div *ngIf="this.activeTab=='tab6'" class="col-lg-8">
+          <form [formGroup]="searchForm" >
+            <div class="form-inline float-end m-t-10">
+            <div class="float-end form-inline">
+            <input type="text" class="form-control form-small"  (keydown.enter)="applyFilterDefctPostpone()" formControlName="keyword" 
+                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+            <button class="btn btn-primary form-small m-r-5" (click)="applyFilterDefctPostpone()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                <button class="btn btn-primary form-small m-r-5"
+                 type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputDefectPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelPostponeDefect()"
+                     aria-label=""><i
+                        class="fas fa-file-excel"></i></a>
+            <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneDefectsApprove()"
+            type="button" ><i class="fas fa-check-square"></i></a>
+          </div>
+        </div>
+          </form>
+        </div>
+
+
       </div>
     </div>
   </div>
@@ -279,8 +303,9 @@
                 <li class="nav-item"><a class="nav-link" id="tablink3"  data-bs-toggle="tab" (click)="tabSelect('tab3')"  href="#tab3" role="tab"
                     aria-selected="false">Work Order</a></li>    
                     <li class="nav-item"><a class="nav-link" id="tablink4"  data-bs-toggle="tab" (click)="tabSelect('tab4')" href="#tab4" role="tab"
-                      aria-selected="false">Postpone Job</a></li>
+                      aria-selected="false">Postpone Jobs</a></li>
                       <li class="nav-item"><a class="nav-link" id="tablink5" (click)="tabSelect('tab5')" data-bs-toggle="tab" href="#tab5" role="tab" aria-selected="false">Defects <span *ngIf="this.PageTotalDefect>0" pTooltip="UnRead Defects" tooltipPosition="bottom">({{this.PageTotalDefect}})</span></a></li>
+                      <li class="nav-item"><a class="nav-link" id="tablink6" (click)="tabSelect('tab6')" data-bs-toggle="tab" href="#tab6" role="tab" aria-selected="false">Postpone Defects</a></li>
               </ul>
               <div class="tab-content border-top py-3" id="myTabContent">
 
@@ -1809,7 +1834,7 @@
                               </th>
                               <th pSortableColumn="roleName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
-                                  Job Assigned To
+                                  Assigned To
                                   <p-columnFilter type="text" field="roleName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="roleName"></p-sortIcon>
                                 </div>      
@@ -1854,13 +1879,13 @@
                                 <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
                                 
                                 <a *ngIf="data.isPostpone=='1'" class="text-warning " style="float: center;" href="javascript:void(0)" 
-                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" (click)="openDefectPostponeList(data.defectId)"
+                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
                                 <a *ngIf="data.isPostpone=='3'" class="text-danger " style="float: center;" href="javascript:void(0)" 
-                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" (click)="openDefectPostponeList(data.defectId)"
+                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
                                 <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
-                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" (click)="openDefectPostponeList(data.defectId)"
+                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
                                 <a *ngIf="data.isHidden==true"  href="javascript:void(0);" style="color: #333; float: right;" pTooltip="Hidden Defect" tooltipPosition="bottom">
                                   <i class="fas fa-eye-slash" aria-hidden="true" ></i></a>
@@ -1914,6 +1939,143 @@
                           <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefectList}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="rowsDefect"  [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                   </div>
 
+              </div>
+              <div class="tab-pane fade" id="tab6" role="tabpanel">
+                <p-table #tblDefectPostpone [value]="postponeDefectsDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectPostponeId" [resizableColumns]="true" [rows]="20"
+                responsiveLayout="stack"
+                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                 [(selection)]="selectionDefectPostpone" 
+                >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="min-width:100px !important;" rowspan="2">
+                        <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+                    </th>
+          
+                      <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Vessel Name
+                          <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="vesselName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Defect Number
+                          <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                          <p-sortIcon field="defectNumber"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="postponeStatus" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Postpone Status
+                          <p-columnFilter type="text" field="postponeStatus" display="menu"></p-columnFilter>
+                          <p-sortIcon field="postponeStatus"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Ship Component
+                          <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="shipComponentName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="oldTargetDate" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Target Date
+                          <p-columnFilter type="text" field="oldTargetDate" display="menu"></p-columnFilter>
+                          <p-sortIcon field="oldTargetDate"></p-sortIcon>
+                        </div>      
+                      </th>
+                      
+                      <th pSortableColumn="firstApprover" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom" rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          First Approver
+                          <p-columnFilter type="text" field="firstApprover" display="menu"></p-columnFilter>
+                          <p-sortIcon field="firstApprover"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="secondApprover" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom" rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Second Approver
+                          <p-columnFilter type="text" field="secondApprover" display="menu"></p-columnFilter>
+                          <p-sortIcon field="secondApprover"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="postponeDate" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Postpone Date
+                          <p-columnFilter type="text" field="postponeDate" display="menu"></p-columnFilter>
+                          <p-sortIcon field="postponeDate"></p-sortIcon>
+                        </div>      
+                      </th>
+                      
+                      <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          &nbsp;
+                        </div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr   [ngClass]="{'bold': data.isRead==false}">
+                      <td>
+                        <p-tableCheckbox [value]="data" ></p-tableCheckbox>
+                        &nbsp;
+                        <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
+                        
+                        <a *ngIf="data.isPostpone=='1'" class="text-warning " style="float: center;" href="javascript:void(0)" 
+                        pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                        aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                        <a *ngIf="data.isPostpone=='3'" class="text-danger " style="float: center;" href="javascript:void(0)" 
+                        pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                        aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                        <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
+                        pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                        aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
+                        <a *ngIf="data.isHidden==true"  href="javascript:void(0);" style="color: #333; float: right;" pTooltip="Hidden Defect" tooltipPosition="bottom">
+                          <i class="fas fa-eye-slash" aria-hidden="true" ></i></a>
+                    </td>
+                    <td >
+                         {{data.vesselName}}    
+                    </td>
+                    <td >
+                        {{data.defectNumber}}
+                     
+                    </td>
+                  <td >
+                    {{data.postponeStatus}}
+                </td>
+                    <td>
+                     {{data.shipComponentName}}
+                    </td>
+                      <td  >
+                       {{data.oldTargetDate | date:'dd-MMM-yyyy'}} 
+                    </td>
+                    <td > 
+                      {{data.firstApprover}} 
+                    </td>
+                    <td > 
+                      {{data.secondApprover}} 
+                    </td>
+                    <td>
+                      {{data.postponeDate | date:'dd-MMM-yyyy'}}
+                    </td>
+                    <td >
+                     
+                   </td>
+                    </tr>
+
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+                <div class="flex justify-content-center">
+                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponeDefectPageTotal}} entries" (onPageChange)="onPageChangeDefectPostpone($event)" [rows]="rowsDefect"  [totalRecords]="this.postponeDefectPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+          </div>
               </div>
         </div>
       </div>
@@ -3927,7 +4089,7 @@
 </div>
 
 
-<a class="card setting-toggle" *ngIf="activeTab!='tab5'" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+<a class="card setting-toggle" *ngIf="activeTab!='tab5' && activeTab!='tab6'" href="#settings-offcanvas" data-bs-toggle="offcanvas">
   <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
     <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
       <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
@@ -3969,7 +4131,7 @@
                     <th style="width: 140px;">Ship Component</th>
                     <th style="width: 110px;">Target Date</th>
                     <th style="width: 130px;">Postpone Date</th> 
-                    <th style="width: 130px;">Assign To</th>
+                    <th style="width: 130px;">Assign To First Approver</th>
                     <th style="width: 130px;">Reason</th>
                     <th style="width: 130px;">Remarks</th>
                   </tr>
@@ -4144,9 +4306,9 @@
             <div class="col-xl-6 col-lg-12">
               <div class="float-end">
                 <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
-                data-bs-original-title="Save" aria-label="" (click)="ApproveDefectPostpone()" ><i class="fas fa-save"></i></button>                               
+                data-bs-original-title="Save" aria-label="" (click)="ApproveDefectPostponeToSecond()" ><i class="fas fa-save"></i></button>                               
                 
-                <button type="button"  (click)="closeDefectPostponeApprove()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                <button type="button"  (click)="closeDefectsPostponeApprove()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                   <i class="fas fa-ban"></i>
                 </button>
 
@@ -4157,20 +4319,21 @@
         <div class="modal-body" style="font-weight: 400;">
           <div class="form">
             <div class="table-responsive scrollbar">
-              <table id="tblPostponeApprove"
+              <table id="tblPostponeApproveDefect"
                 class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
                 <tr>
                   <th>Defect Number</th>
                   <th>Defect Category</th>
                   <th>Component</th>
+                  <th style="width: 130px;">Assign To Second Approver</th>
                   <th>Action</th>                  
                   <th>Remarks</th>
                 </tr>
                 <tr *ngFor="let postpone of dataDefectPostponeApprove">
                   <td>
-                    <label id="{{postpone.defectId}}"
+                    <label id="{{postpone.defectPostponeId}}"
                       class="m-l-5">{{postpone.defectNumber}}</label>
-                    <!-- <span hidden>{{postpone.shipMaintenanceId}}</span> -->
+                    <span hidden>{{postpone.defectId}}</span>
                   </td>
                   <td>
                     {{postpone.categoryName}}
@@ -4178,17 +4341,39 @@
                   <td>
                     {{postpone.shipComponentName}}
                   </td>
-                  <td *ngIf="postpone.isPostpone!=1 && postpone.defectStatus!='Closed'">
-                    <select class="form-control form-small form-select" id='{{"Action"+postpone.jobPostponeId}}'>                      
+                  <td >
+                    <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                    ==this.UserId ) &&
+                    postpone.status!='Closed'" class="m-l-5 form-control form-small form-select"
+                      id='{{"defectAssigneTo"+postpone.defectPostponeId}}'>
+                      <option value="" selected disabled>Select User</option>
+                      <option *ngFor="let item of users" value="{{item.userId}}">
+                        {{item.firstName | titlecase}} {{item.lastName | titlecase}}
+                      </option>
+                    </select>
+                  </td> 
+                
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  ==this.UserId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.UserId ) &&
+                  postpone.status!='Closed'">
+                    <select class="form-control form-small form-select" id='{{"Action"+postpone.defectPostponeId}}'>                      
                       <option value="Approved">Approve</option>
                       <option value="Rejected">Reject</option>                    
                     </select>
                   </td>
-                  <td *ngIf="postpone.isPostpone!=1 && postpone.defectStatus!='Closed'">
-                    <textarea class="form-control" id='{{"Remarks"+postpone.jobPostponeId}}' rows="3"></textarea>
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  ==this.UserId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.UserId ) && postpone.status!='Closed'">
+                    <textarea class="form-control" id='{{"Remarks"+postpone.defectPostponeId}}' rows="3"></textarea>
                   
                   </td>
-                  <td style="color: red !important;" colspan="2" *ngIf="postpone.isPostpone==1 || postpone.defectStatus=='Closed'">Postpone approval or reject not allowed for this defect (Either closed or postpone already in progress.).</td>
+                  <td style="color: red !important;" colspan="2" *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  !=this.UserId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  !=this.UserId )  || postpone.status=='Closed'">Postpone approval or reject not allowed for this defect (Either closed or postpone already in progress.).</td>
                 </tr>
               </table>
             </div>
