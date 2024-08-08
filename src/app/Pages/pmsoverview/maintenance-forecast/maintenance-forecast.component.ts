@@ -295,8 +295,8 @@ export class MaintenanceForecastComponent implements OnInit {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     };
-    this.DefectId = this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => { this.Id = params['id']; });
+    this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id= atob(this.route.snapshot.paramMap.get('id')!);
     this.UserId = this.authStatusService.userId();
     // if (localStorage.getItem('JC') == 'True')
     // {
@@ -5153,6 +5153,9 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
   //#endregion
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
 
 
 //#region Defect Postpone

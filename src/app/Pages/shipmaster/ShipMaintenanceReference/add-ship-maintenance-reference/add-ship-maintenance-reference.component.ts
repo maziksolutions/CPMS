@@ -32,9 +32,9 @@ export class AddShipMaintenanceReferenceComponent implements OnInit{
   }
   ngOnInit(): void {
     $('#shipMaintenanceReference').addClass('active');
-    this.ReferenceId = this.route.snapshot.paramMap.get('id');
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    this.VesselName = this.route.snapshot.paramMap.get('vesselName');
+    this.ReferenceId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId =  atob(this.route.snapshot.paramMap.get('vesselId')!);
+    //this.VesselName = this.route.snapshot.paramMap.get('vesselName');
     this.shipMaintenanceReferenceForm = this.fb.group({
       shipReferenceId: [0],
       reference: ['', [Validators.required]],
@@ -393,4 +393,8 @@ console.log(error);
     this.loadattachment(this.flag);
     }
   }
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
+  
 }

@@ -11,7 +11,7 @@
             <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{VesselName}}
             &nbsp;
             <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-              [routerLink]="['/shipmaster/counterMaster',CounterId,VesselId]" data-bs-placement="top"
+              [routerLink]="['/shipmaster/counterMaster/'+getLink(CounterId)+'/'+getLink(VesselId)]" data-bs-placement="top"
               pTooltip="Go to Counter Master page" tooltipPosition="bottom" data-bs-original-title="Cancel" aria-label=""
               style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
           </div>

@@ -39,8 +39,8 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
      this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     } this.targetLoc=environment.location;
-    this.ProcedureId =this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => {this.Id = params['id']; });
+    this.ProcedureId =atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id =atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = this.route.snapshot.paramMap.get('vesselId');
     this.route.params.subscribe(params => { this.Id = params['vesselId']; });
   
@@ -104,27 +104,17 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
   }
   loaddata(status: number) {
     this.selection=[];
-    if(this.Id>0)
+    if(this.Id!='0')
     {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
       this.pageNumber=this.sfm.pageNumber.value;
-      this.rows=this.sfm.pageSize.value;  
-      this.sfm.excel.setValue('False');
-      this.shipmasterService.GetShipMaintenanceProcedure(this.searchForm.getRawValue())
-      .subscribe(response => {
-        //localStorage.removeItem('searchCompany');
-        this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-        // this.CompanyId=0;
-        this.flag = status;
-       
-        this.dataSource = response.data;
-        // this.dataSource.paginator = this.paginator;
-        this.PageTotal = response.total;
-      });
+      this.rows=this.sfm.pageSize.value; 
+      this.Id='0';
     }
     else{
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
+    }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
     this.shipmasterService.GetShipMaintenanceProcedure(this.searchForm.getRawValue())
@@ -134,7 +124,7 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
         this.PageTotal = response.total;
       });
     }
-  }
+  
 
   // loadVessels() {
   //   this.vesselManagementService.getVessels(0)
@@ -165,7 +155,7 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
     this.swal.error('Please select the Ship then click on add button')
     return;
   }
-   this.router.navigateByUrl('/shipmaster/addShipMaintenanceProcedure'+'/'+0+'/'+this.sfm.vesselId.value)
+   this.router.navigateByUrl('/shipmaster/addShipMaintenanceProcedure'+'/'+btoa('0')+'/'+btoa(this.sfm.vesselId.value))
 }
 DeleteData() {
   var message = ""
@@ -301,4 +291,8 @@ onPageChange(event: any) {
   this.loaddata(this.flag);
   }
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }

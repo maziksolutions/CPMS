@@ -1,381 +1,387 @@
 <div class="card px-3 py-2 mb-1">
-    <!--/.bg-holder-->
-  
-    <div class="position-relative">
-      <div class="row">
-        <div class="col-lg-3">
-          <h5 class="mb-0">Counter Update</h5>
-          <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
-          <span class="btn-sm p-0">Counter Update</span>
-        </div>
-        <div class="col-lg-9">
-          <div class="float-end" style="color: #0066d9; font-weight: 800;">
-            <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
+  <!--/.bg-holder-->
+
+  <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-3">
+        <h5 class="mb-0">Counter Update</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
+        <span class="btn-sm p-0">Counter Update</span>
+      </div>
+      <div class="col-lg-9">
+        <div class="float-end" style="color: #0066d9; font-weight: 800;">
+          <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
           &nbsp;
-            <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-              [routerLink]="['/pmsOverview/counterUpdate',CounterId,VesselId,this.VesselGroupId]" data-bs-placement="top" pTooltip="Go to Counter Update page" tooltipPosition="bottom"
-               aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
-                class="fas fa-arrow-left"></i></button>
-          </div>
+          <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+            [routerLink]="['/pmsOverview/counterUpdate/'+getLink(CounterId)+'/'+getLink(CounterId)+'/'+getLink(CounterId)]"
+            data-bs-placement="top" pTooltip="Go to Counter Update page" tooltipPosition="bottom" aria-label=""
+            style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
         </div>
       </div>
     </div>
-  
   </div>
 
-  <div class="card mb-3">
-    <div class="card-body">
-      <div class="tab-content">
-              <form id="tab1" [formGroup]="counterMasterForm">
-  
-  
-                <div class="row g-3 mb-1">
-                  <div class="col-sm">
-                    <fieldset class="form-group mb-0">
-                      <label for="" class="m-b-5">Counter Code</label>
-                      <input type="text" readonly formControlName="counterCode" class="form-control form-small"
-                        placeholder="">
-                    </fieldset>
-                  </div>
-  
-                  <div class="col-sm">
-                    <fieldset class="form-group mb-0">
-                      <label for="" class="m-b-5">Counter Name</label>
-                      <input type="text" readonly formControlName="counterName"  class="form-control form-small">
-                    </fieldset>
-                  </div>
-                  <div class="col-sm">
-                    <fieldset class="form-group mb-0">
-                      <label for="" class="m-b-5">Counter Start-up Date</label>
-                      <input readonly class="form-control datetimepicker form-small" formControlName="counterUpdateDate" type="text">
-                    </fieldset>
-                  </div>
-  
-                  <div class="col-sm">
-                    <fieldset class="form-group mb-0">
-                      <label for="" class="m-b-5">Start-up Counter Value</label>
-                      <input type="text" class="form-control form-small" formControlName="currentCounter" readonly>
-                    </fieldset>
-                  </div>
-  
-                  <div class="col-sm">
-                    <fieldset class="form-group mb-0">
-                      <label for="" class="m-b-5">Start-up Average</label>
-                      <input readonly type="text" formControlName="startupAverage" class="form-control form-small">
-                    </fieldset>
-                  </div>
-  
-  
-                  <div class="col-sm">
-                    <fieldset class="form-group mb-0">
-                      <label for="" class="m-b-5">Entries to calculate running average</label>
-                      <input readonly type="text" formControlName="entriestoCalculateRunningAverage"
-                        class="form-control form-small">
-                    </fieldset>
-                  </div>
-  
-                </div>
-              </form>
-              <div class="row mt-3">
-                <div class="col-xl-6 col-lg-12">
-                  <h5 class="card-title proper-case">History</h5>
-                </div>
-                <div class="col-xl-6 col-lg-12">
-  
-                </div>
-              </div>
-              <hr class="mb-3">
-              <div class="row">
-                <div class="col-xl-12 col-lg-12">
-                <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="counterUpdateId" [resizableColumns]="true" [rows]="20"
-                responsiveLayout="stack"
-                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                 
-                >
-                <ng-template pTemplate="header">
-                  <tr>
-                    <th pSortableColumn="currentCounter" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Counter Value
-                          <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter>
-                          <p-sortIcon field="currentCounter"></p-sortIcon>
-                        </div>      
-                      </th>
-        
-                    <th pSortableColumn="counterUpdateDate" pResizableColumn >
-                      <div class="p-d-flex p-jc-between p-ai-center">
-                        Update Date
-                        <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
-                        <p-sortIcon field="counterUpdateDate"></p-sortIcon>
-                      </div>      
-                    </th>
-                    <th pSortableColumn="runningHours" pResizableColumn >
-                      <div class="p-d-flex p-jc-between p-ai-center">
-                        Run Hours
-                        <p-columnFilter type="text" field="runningHours" display="menu"></p-columnFilter>
-                        <p-sortIcon field="runningHours"></p-sortIcon>
-                      </div>      
-                    </th>
-                    <th pSortableColumn="runningAverage" pResizableColumn >
-                      <div class="p-d-flex p-jc-between p-ai-center">
-                        Running Average
-                        <p-columnFilter type="text" field="runningAverage" display="menu"></p-columnFilter>
-                        <p-sortIcon field="runningAverage"></p-sortIcon>
-                      </div>      
-                    </th>
-                    <th pSortableColumn="cumulativeAverage" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Cumulative Average
-                          <p-columnFilter type="text" field="cumulativeAverage" display="menu"></p-columnFilter>
-                          <p-sortIcon field="cumulativeAverage"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="edit" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                        </div>      
-                      </th>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-data>
-                  <tr>
-                    <td>
-                        {{data.currentCounter}}
-                  </td>
-                  <td>
-                    {{data.counterUpdateDate | date:'dd-MM-yyyy'}}
-                  </td>
-                  <td>
-                    {{data.runningHours}}
-                  </td>
-                  <td>
-                    {{data.runningAverage}}
-                  </td>
-                  <td>
-                    {{data.cumulativeAverage}}
-                  </td>
-                  <td>
-                    <a class="px-2 m-r-1" type="button" (click)="reverseCounter(data.counterUpdateId)" data-bs-toggle="tooltip" data-bs-placement="top"
-                         pTooltip="Reserve" tooltipPosition="bottom" aria-label="" *ngIf="data.counterUpdateId==topRow" ><i
-                          class="fas fa-undo text-primary"></i></a>
-                  </td>
-                  </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                  <tr>
-                    <td colspan="7" style="text-align: center;">No Data found.</td>
-                  </tr>
-                </ng-template>
-              </p-table>
-              <div class="flex justify-content-center">
-                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-            </div>
-                </div>
-              </div>
-              <div class="row mt-3">
-                <div class="col-xl-6 col-lg-12">
-                  <h5 class="card-title proper-case">Linked Components</h5>
-                </div>
-                <div class="col-xl-6 col-lg-12">
-  
-                </div>
-              </div>
-              <hr>
-              <div class="row">
-                <div class="col">
-                <p-table #dt1 [value]="dataSourceComp"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="counterComponentLinkId" [resizableColumns]="true" [rows]="20"
-                  responsiveLayout="stack"
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                    
-                  >
-                  <ng-template pTemplate="header">
-                    <tr>
-                        <th pSortableColumn="shipComponentName" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                                Name
-                              <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="shipComponentName"></p-sortIcon>
-                            </div>      
-                          </th>
-          
-                      <th pSortableColumn="shipComponentCode" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Code
-                          <p-columnFilter type="text" field="shipComponentCode" display="menu"></p-columnFilter>
-                          <p-sortIcon field="shipComponentCode"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="componentType" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Type
-                          <p-columnFilter type="text" field="componentType" display="menu"></p-columnFilter>
-                          <p-sortIcon field="componentType"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="categoryName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Category
-                          <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="categoryName"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="lifeTimeHrs" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Life Time Hrs
-                          <p-columnFilter type="text" field="lifeTimeHrs" display="menu"></p-columnFilter>
-                          <p-sortIcon field="lifeTimeHrs"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="counterUpdateDate" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Counter Update Date
-                          <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
-                          <p-sortIcon field="counterUpdateDate"></p-sortIcon>
-                        </div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-                        <span>    {{data.shipComponentName}}</span>
-                    </td>
-                    <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
-                        <span>     {{data.shipComponentCode}}</span>
-                    </td>
-                    <td pTooltip="{{data.componentType}}" tooltipPosition="bottom">
-                        <span>   {{data.componentType}}</span>
-          
-                    </td>
-                    <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
-                        <span>    {{data.categoryName}}</span>
-                    </td>
-                    <td>
-                        <span> {{data.lifeTimeHrs}}</span>
-                    </td>
-                    <td>
-                        <span> {{data.counterUpdateDate | date:'dd-MMM-yyyy'}}</span>
-                    </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-                <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalComp}} entries" (onPageChange)="onPageChangeComp($event)" [rows]="rows"  [totalRecords]="this.PageTotalComp" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-                </div>
-                </div>
-              </div>
-            <div class="row mt-3">
-              <div class="col-xl-6 col-lg-12">
-                <h5 class="card-title proper-case">Linked Maintenances</h5>
-              </div>
-              <div class="col-xl-6 col-lg-12">
-  
-              </div>
-            </div>
-            <hr>
-            <div class="row">
-              <div class="col-xl-12 col-lg-12">
-                  <p-table #dt1 [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="20"
-                  responsiveLayout="stack"
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                    
-                  >
-                  <ng-template pTemplate="header">
-                    <tr>
-                        <th pSortableColumn="jobName" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                                Name
-                              <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="jobName"></p-sortIcon>
-                            </div>      
-                          </th>
-          
-                      <th pSortableColumn="jobCode" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Code
-                          <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
-                          <p-sortIcon field="jobCode"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="jobType" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Type
-                          <p-columnFilter type="text" field="jobType" display="menu"></p-columnFilter>
-                          <p-sortIcon field="jobType"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="jobGroup" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Group
-                          <p-columnFilter type="text" field="jobGroup" display="menu"></p-columnFilter>
-                          <p-sortIcon field="jobGroup"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="positionName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Responsibility
-                          <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="positionName"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="frequency" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Frequency & Interval
-                          <p-columnFilter type="text" field="frequency" display="menu"></p-columnFilter>
-                          <p-sortIcon field="frequency"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="dueDate" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Due Date
-                          <p-columnFilter type="text" field="dueDate" display="menu"></p-columnFilter>
-                          <p-sortIcon field="dueDate"></p-sortIcon>
-                        </div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
-                        <span>{{data.jobName}}</span>
-                    </td>
-                    <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
-                        <span> {{data.jobCode}}</span>
-                    </td>
-                    <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
-                        <span> {{data.jobType}}</span>
-                    </td>
-                    <td pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">
-                        <span> {{data.jobGroup}}</span>
-                    </td>
-                    <td>
-                        <span> {{data.positionName}}</span>
-                    </td>
-                    <td>
-                        {{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0 && data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}} 
-                    </td>
-                    <td>
-                        {{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency) | date: 'dd-MMM-yyyy'}} 
-                    </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
+</div>
 
-                <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalJob}} entries" (onPageChange)="onPageChangeJob($event)" [rows]="rowsss"  [totalRecords]="this.pageTotalJob" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-                </div>
-              </div>
-  
-            </div>
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="tab-content">
+      <form id="tab1" [formGroup]="counterMasterForm">
+
+
+        <div class="row g-3 mb-1">
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Counter Code</label>
+              <input type="text" readonly formControlName="counterCode" class="form-control form-small" placeholder="">
+            </fieldset>
+          </div>
+
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Counter Name</label>
+              <input type="text" readonly formControlName="counterName" class="form-control form-small">
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Counter Start-up Date</label>
+              <input readonly class="form-control datetimepicker form-small" formControlName="counterUpdateDate"
+                type="text">
+            </fieldset>
+          </div>
+
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Start-up Counter Value</label>
+              <input type="text" class="form-control form-small" formControlName="currentCounter" readonly>
+            </fieldset>
+          </div>
+
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Start-up Average</label>
+              <input readonly type="text" formControlName="startupAverage" class="form-control form-small">
+            </fieldset>
+          </div>
+
+
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Entries to calculate running average</label>
+              <input readonly type="text" formControlName="entriestoCalculateRunningAverage"
+                class="form-control form-small">
+            </fieldset>
+          </div>
+
+        </div>
+      </form>
+      <div class="row mt-3">
+        <div class="col-xl-6 col-lg-12">
+          <h5 class="card-title proper-case">History</h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+
+        </div>
       </div>
-     </div>
+      <hr class="mb-3">
+      <div class="row">
+        <div class="col-xl-12 col-lg-12">
+          <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+            dataKey="counterUpdateId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="currentCounter" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Counter Value
+                    <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter>
+                    <p-sortIcon field="currentCounter"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th pSortableColumn="counterUpdateDate" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Update Date
+                    <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="counterUpdateDate"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="runningHours" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Run Hours
+                    <p-columnFilter type="text" field="runningHours" display="menu"></p-columnFilter>
+                    <p-sortIcon field="runningHours"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="runningAverage" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Running Average
+                    <p-columnFilter type="text" field="runningAverage" display="menu"></p-columnFilter>
+                    <p-sortIcon field="runningAverage"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="cumulativeAverage" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Cumulative Average
+                    <p-columnFilter type="text" field="cumulativeAverage" display="menu"></p-columnFilter>
+                    <p-sortIcon field="cumulativeAverage"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="edit" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                  </div>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{data.currentCounter}}
+                </td>
+                <td>
+                  {{data.counterUpdateDate | date:'dd-MM-yyyy'}}
+                </td>
+                <td>
+                  {{data.runningHours}}
+                </td>
+                <td>
+                  {{data.runningAverage}}
+                </td>
+                <td>
+                  {{data.cumulativeAverage}}
+                </td>
+                <td>
+                  <a class="px-2 m-r-1" type="button" (click)="reverseCounter(data.counterUpdateId)"
+                    data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Reserve" tooltipPosition="bottom"
+                    aria-label="" *ngIf="data.counterUpdateId==topRow"><i class="fas fa-undo text-primary"></i></a>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+          <div class="flex justify-content-center">
+            <p-paginator [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries"
+              (onPageChange)="onPageChange($event)" [rows]="rows" [totalRecords]="this.PageTotal"
+              [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-xl-6 col-lg-12">
+          <h5 class="card-title proper-case">Linked Components</h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+
+        </div>
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col">
+          <p-table #dt1 [value]="dataSourceComp" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+            dataKey="counterComponentLinkId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="shipComponentName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Name
+                    <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="shipComponentName"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th pSortableColumn="shipComponentCode" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Code
+                    <p-columnFilter type="text" field="shipComponentCode" display="menu"></p-columnFilter>
+                    <p-sortIcon field="shipComponentCode"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="componentType" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Type
+                    <p-columnFilter type="text" field="componentType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="componentType"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="categoryName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Category
+                    <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="categoryName"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="lifeTimeHrs" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Life Time Hrs
+                    <p-columnFilter type="text" field="lifeTimeHrs" display="menu"></p-columnFilter>
+                    <p-sortIcon field="lifeTimeHrs"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="counterUpdateDate" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Counter Update Date
+                    <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="counterUpdateDate"></p-sortIcon>
+                  </div>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                  <span> {{data.shipComponentName}}</span>
+                </td>
+                <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
+                  <span> {{data.shipComponentCode}}</span>
+                </td>
+                <td pTooltip="{{data.componentType}}" tooltipPosition="bottom">
+                  <span> {{data.componentType}}</span>
+
+                </td>
+                <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
+                  <span> {{data.categoryName}}</span>
+                </td>
+                <td>
+                  <span> {{data.lifeTimeHrs}}</span>
+                </td>
+                <td>
+                  <span> {{data.counterUpdateDate | date:'dd-MMM-yyyy'}}</span>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+          <div class="flex justify-content-center">
+            <p-paginator [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalComp}} entries"
+              (onPageChange)="onPageChangeComp($event)" [rows]="rows" [totalRecords]="this.PageTotalComp"
+              [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-xl-6 col-lg-12">
+          <h5 class="card-title proper-case">Linked Maintenances</h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+
+        </div>
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col-xl-12 col-lg-12">
+          <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+            dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="jobName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Name
+                    <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobName"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th pSortableColumn="jobCode" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Code
+                    <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobCode"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="jobType" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Type
+                    <p-columnFilter type="text" field="jobType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobType"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="jobGroup" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Group
+                    <p-columnFilter type="text" field="jobGroup" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobGroup"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="positionName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Responsibility
+                    <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="positionName"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="frequency" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Frequency & Interval
+                    <p-columnFilter type="text" field="frequency" display="menu"></p-columnFilter>
+                    <p-sortIcon field="frequency"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="dueDate" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Due Date
+                    <p-columnFilter type="text" field="dueDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="dueDate"></p-sortIcon>
+                  </div>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                  <span>{{data.jobName}}</span>
+                </td>
+                <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                  <span> {{data.jobCode}}</span>
+                </td>
+                <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
+                  <span> {{data.jobType}}</span>
+                </td>
+                <td pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">
+                  <span> {{data.jobGroup}}</span>
+                </td>
+                <td>
+                  <span> {{data.positionName}}</span>
+                </td>
+                <td>
+                  {{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0 &&
+                  data.alternateFrequency>0)?', ':''}}
+                  {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}}
+                </td>
+                <td>
+                  {{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency) | date:
+                  'dd-MMM-yyyy'}}
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+
+          <div class="flex justify-content-center">
+            <p-paginator [showCurrentPageReport]="true"
+              currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalJob}} entries"
+              (onPageChange)="onPageChangeJob($event)" [rows]="rowsss" [totalRecords]="this.pageTotalJob"
+              [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
+</div>

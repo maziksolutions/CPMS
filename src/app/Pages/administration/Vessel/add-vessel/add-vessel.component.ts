@@ -43,7 +43,7 @@ export class AddVesselComponent implements OnInit{
     }
     ngOnInit(): void {
       $('#vesselRegister').addClass('active');
-      this.VesselId = this.route.snapshot.paramMap.get('id');
+      this.VesselId = atob(this.route.snapshot.paramMap.get('id')!);
       this.addVesselForm = this.fb.group({
         vesselId: [0],
         vesselName: ['', [Validators.required]],

@@ -110,7 +110,7 @@
                         <span  [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName | titlecase}}</span>
                     </td>
                     <td pTooltip="{{data.spareAssembly | titlecase}}" tooltipPosition="bottom"> 
-                        <a [routerLink]="['/shipmaster/addSpareAssemblys',data.shipSpareAssemblyId,data.vesselId]">
+                        <a [routerLink]="['/shipmaster/addSpareAssemblys/'+getLink(data.shipSpareAssemblyId)+'/'+getLink(data.vesselId)]">
                             <span [ngClass]="{'red':data.isDeleted==true}"> {{data.spareAssembly | titlecase}} </span>
                             </a>
                     </td>

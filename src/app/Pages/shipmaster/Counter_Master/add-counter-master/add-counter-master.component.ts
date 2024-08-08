@@ -70,7 +70,7 @@ export class AddCounterMasterComponent implements OnInit{
     
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     $('#counterMaster').addClass('active');
-    this.CounterId = this.route.snapshot.paramMap.get('id');
+    this.CounterId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = this.route.snapshot.paramMap.get('vesselId');
 
     this.counterMasterForm = this.fb.group({
@@ -499,4 +499,8 @@ onPageChange(event: any) {
   this.loadComponentCounterLink(this.flag);
   }
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }

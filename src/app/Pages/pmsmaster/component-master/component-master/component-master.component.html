@@ -29,7 +29,7 @@
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
                   
-                    <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" [routerLink]="['/PMSmaster/addComponent',0]" pTooltip="Add" tooltipPosition="bottom" type="button"><i
+                    <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" [routerLink]="['/PMSmaster/addComponent/'+getLink(0)]" pTooltip="Add" tooltipPosition="bottom" type="button"><i
                             class="fas fa-plus text-primary"></i></a>
 
                             <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
@@ -124,7 +124,7 @@
                 <p-tableCheckbox [value]="data"></p-tableCheckbox>
             </td>
             <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
-                <a [routerLink]="['/PMSmaster/addComponent',data.componentId]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
+                <a [routerLink]="['/PMSmaster/addComponent/'+getLink(data.componentId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
                     <span> {{data.componentName | titlecase}}</span></a>   
             </td>
             <td>

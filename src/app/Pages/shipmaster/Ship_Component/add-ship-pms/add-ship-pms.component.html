@@ -35,7 +35,7 @@
                 role="tab" aria-selected="false">Attachments</a></li>
   
             <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-                [routerLink]="['/shipmaster/listShipPms',ShipCompId,VesselId]" data-bs-placement="top"
+                [routerLink]="['/shipmaster/listShipPms/'+getLink(ShipCompId)+'/'+getLink(VesselId)]" data-bs-placement="top"
                pTooltip="Go to Ship PMS Master page" tooltipPosition="bottom" aria-label=""
                 style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button></li>
   

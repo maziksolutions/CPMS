@@ -37,8 +37,8 @@ export class PmsTemplateComponent implements OnInit{
        this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
-      this.TemplateId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+      this.TemplateId =atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id =atob(this.route.snapshot.paramMap.get('id')!);
   
   
       this.pmsTemplateForm = this.fb.group({
@@ -269,5 +269,8 @@ export class PmsTemplateComponent implements OnInit{
   clear() {
     this.pmsTemplateForm.reset();
     this.pmsTemplateForm.controls.templateId.setValue(0);
+  }
+  getLink(Id) {
+    return `${btoa(Id)}`;
   }
 }

@@ -37,7 +37,7 @@ export class AddcompanyComponent {
     }
     ngOnInit(): void {
       $('#company').addClass('active');
-      this.CompanyId =this.route.snapshot.paramMap.get('id');
+      this.CompanyId =atob(this.route.snapshot.paramMap.get('id')!);
       this.companyForm = this.fb.group({
         companyId: [0],
         companyName: ['', [Validators.required]],

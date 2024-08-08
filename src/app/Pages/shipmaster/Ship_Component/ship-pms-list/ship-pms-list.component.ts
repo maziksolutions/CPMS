@@ -45,11 +45,10 @@ export class ShipPmsListComponent implements OnInit{
   
       $('#listShipPms').addClass('active');
   
-      this.ShiPmsId = this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => { this.Id = params['id']; });
-      this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-      this.route.params.subscribe(params => { this.Id = params['vesselId']; });
-  
+      this.ShiPmsId = atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id = atob(this.route.snapshot.paramMap.get('id')!);
+      this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+      
       this.searchForm = this.fb.group({
         pageNumber: [''],
         pageSize: [this.rows],
@@ -133,30 +132,23 @@ export class ShipPmsListComponent implements OnInit{
         this.swal.error('Please select the Ship then click on add button')
         return;
       }
-      this.router.navigateByUrl('/shipmaster/addShipPms' + '/' + 0 + '/' + this.sfm.vesselId.value)
+      this.router.navigateByUrl('/shipmaster/addShipPms' + '/' + btoa('0') + '/' + btoa(this.sfm.vesselId.value))
     }
   
   
     loaddata(status: number) {    
       this.selection=[];
-      if (this.Id > 0) {
+      if (this.Id !='0') {
         
         this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
         this.pageNumber = this.sfm.pageNumber.value;
-        this.rows = this.sfm.pageSize.value;
-        this.sfm.excel.setValue('False');
-        this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
-          .subscribe(response => {
-  
-            this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-            this.flag = status;
-            this.dataSource = response.data;
-            this.PageTotal = response.total;
-          });
+        this.rows = this.sfm.pageSize.value;     
+        this.Id ='0';   
       }
       else {
         this.sfm.pageNumber.setValue(this.pageNumber);
         this.sfm.pageSize.setValue(this.rows);
+      }
         this.sfm.excel.setValue('False');
         localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()))
         this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
@@ -166,7 +158,7 @@ export class ShipPmsListComponent implements OnInit{
             this.PageTotal = response.total;
           });
       }
-    }
+   
 
     filteredData() {
       this.VesselId = this.sfm.vesselId.value;
@@ -613,4 +605,8 @@ export class ShipPmsListComponent implements OnInit{
       this.loaddata(this.flag);
       }
   }
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
+  
 }

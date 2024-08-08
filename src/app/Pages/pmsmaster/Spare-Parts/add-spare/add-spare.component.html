@@ -28,7 +28,7 @@
             <li class="nav-item" *ngIf="this.SpareId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
                 aria-selected="false">Attachments</a></li>
   
-                <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"  [routerLink]="['/PMSmaster/spareparts',SpareId]"
+                <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"  [routerLink]="['/PMSmaster/spareparts/'+getLink(SpareId)]"
                   data-bs-placement="top" pTooltip="Go to Spare Parts page" tooltipPosition="bottom" aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                     class="fas fa-arrow-left" ></i></button></li>
             

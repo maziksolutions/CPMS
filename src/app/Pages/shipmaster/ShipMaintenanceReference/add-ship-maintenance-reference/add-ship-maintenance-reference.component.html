@@ -7,7 +7,7 @@
                 </div>
                 <div class="col-lg-1">
                   <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-                  [routerLink]="['/shipmaster/shipMaintenanceReference',ReferenceId,VesselId]" data-bs-placement="top" pTooltip="Go to Procedure Maintenance Reference Page" tooltipPosition="bottom"
+                  [routerLink]="['/shipmaster/shipMaintenanceReference/'+getLink(ReferenceId)+'/'+getLink(VesselId)]" data-bs-placement="top" pTooltip="Go to Procedure Maintenance Reference Page" tooltipPosition="bottom"
                    aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                     class="fas fa-arrow-left"></i></button>
                 </div>

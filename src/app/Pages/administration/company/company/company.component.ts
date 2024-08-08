@@ -32,8 +32,8 @@ export class CompanyComponent  implements OnInit {
     private swal: SwalToastService) { }
 
     ngOnInit(): void { 
-      this.CompanyId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+      this.CompanyId =atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id =atob(this.route.snapshot.paramMap.get('id')!);
       
       this.searchForm = this.fb.group({
         pageNumber: [''],

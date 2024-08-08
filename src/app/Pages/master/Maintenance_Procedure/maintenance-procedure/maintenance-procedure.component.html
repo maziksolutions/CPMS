@@ -27,7 +27,7 @@
                         data-bs-placement="top"  pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                    <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" [routerLink]="['/master/addmaintenanceProcedure',0]"
+                    <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" [routerLink]="['/master/addmaintenanceProcedure/'+getLink(0)]"
                         aria-expanded="true"><i class="fas fa-plus text-primary"></i></a>
 
                         <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
@@ -109,7 +109,7 @@
                   <p-tableCheckbox [value]="data"></p-tableCheckbox>
               </td>
               <td pTooltip="{{data.procedure}}" tooltipPosition="bottom">
-                <a  [routerLink]="['/master/addmaintenanceProcedure',data.procedureId]"   [ngClass]="{'red':data.isDeleted==true}"  href="javascript:void(0)" class="show px-2 m-r-5" data-bs-toggle="collapse" data-bs-target="#collapse1"   aria-expanded="true" aria-controls="collapse1">
+                <a  [routerLink]="['/master/addmaintenanceProcedure/'+getLink(data.procedureId)]"   [ngClass]="{'red':data.isDeleted==true}"  href="javascript:void(0)" class="show px-2 m-r-5" data-bs-toggle="collapse" data-bs-target="#collapse1"   aria-expanded="true" aria-controls="collapse1">
                 <span> {{data.procedure}}</span></a>    
               </td>
               <td>

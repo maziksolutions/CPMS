@@ -47,7 +47,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
     this.swal.infoPopUp("Your session has expired. please log in again to continue")
      this.router.navigateByUrl('/login');
    }
-      this.ReferenceId = this.route.snapshot.paramMap.get('id');
+      this.ReferenceId =atob(this.route.snapshot.paramMap.get('id')!);
   
       this.maintenanceReferenceForm = this.fb.group({
         referenceId: [0],
@@ -397,4 +397,8 @@ export class AddMaintenanceReferenceComponent implements OnInit{
       this.loadattachment(this.flag);
       }
   }
+  getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 }

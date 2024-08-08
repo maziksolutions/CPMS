@@ -39,8 +39,8 @@ export class MaintenanceProcedureComponent implements OnInit{
         this.router.navigateByUrl('/login');
       }
       // $('#listShipPms').addClass('active');
-      this.procedureId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+      this.procedureId =atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id=atob(this.route.snapshot.paramMap.get('id')!);
       
       this.maintenanceProcedureForm = this.fb.group({
         procedureId: [0],
@@ -78,9 +78,20 @@ export class MaintenanceProcedureComponent implements OnInit{
     } 
     loadData(status: number) {
       this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
+
+      if (this.Id!='0') {    
+      
+        this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
+        this.pageNumber = this.sfm.pageNumber.value;
+        this.rows = this.sfm.pageSize.value;   
+        this.Id='0';
+      }
+      else{
+        this.sfm.pageNumber.setValue(this.pageNumber);
+        this.sfm.pageSize.setValue(this.rows);
+      }      
       this.sfm.excel.setValue('False');
+      localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.unitmasterService.getMaintenanceProceduress(this.searchForm.value)
         .subscribe(response => {
           this.flag = status;
@@ -239,5 +250,9 @@ export class MaintenanceProcedureComponent implements OnInit{
     this.pageNumber =  event.page;
     this.loadData(this.flag);
     }
+}
+getLink(Id)
+{
+  return `${btoa(Id)}`; 
 }
 }

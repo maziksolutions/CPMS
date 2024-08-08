@@ -48,10 +48,10 @@ export class SparePartsMasterListComponent implements OnInit{
       }
       this.targetLoc = environment.location;
       $('#sparePartsMaster').addClass('active');
-      this.ShipSpareId = this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => { this.Id = params['id']; });
-      this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-      this.route.params.subscribe(params => { this.Id = params['vesselId']; });
+      this.ShipSpareId = atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id= atob(this.route.snapshot.paramMap.get('id')!);
+      this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+    
       this.searchForm = this.fb.group({
         pageNumber: [''],
         pageSize: [this.rows],
@@ -128,27 +128,17 @@ export class SparePartsMasterListComponent implements OnInit{
   
     loaddata(status: number) {
       this.selection=[];
-      if (this.Id > 0) {
+      if (this.Id !='0') {
         
         this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
         this.pageNumber = this.sfm.pageNumber.value;
         this.rows = this.sfm.pageSize.value;
-        this.sfm.excel.setValue('False');
-        this.shipmasterService.GetShipSpareslist(this.searchForm.getRawValue())
-        .subscribe(response => {
-          //localStorage.removeItem('searchCompany');
-          
-          this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-          // this.CompanyId=0;
-          this.flag = status;
-          this.dataSource = response.data;
-          // this.dataSource.paginator = this.paginator;
-          this.PageTotal = response.total;
-        });
+        this.Id ='0';
       }
       else{
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
+      }
       this.sfm.excel.setValue('False');
       localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.GetShipSpareslist(this.searchForm.getRawValue())
@@ -157,8 +147,8 @@ export class SparePartsMasterListComponent implements OnInit{
           this.dataSource = response.data;
           this.PageTotal = response.total;
         });
-      }
-    }
+  }
+   
     filteredData() {
       this.VesselId = this.sfm.vesselId.value;
       // localStorage.setItem('searchVessel',this.VesselId)
@@ -174,7 +164,7 @@ export class SparePartsMasterListComponent implements OnInit{
         this.swal.error('Please select the Ship then click on add button')
         return;
       }
-      this.router.navigateByUrl('/shipmaster/addShipSpareParts' + '/' + 0 + '/' + this.sfm.vesselId.value)
+      this.router.navigateByUrl('/shipmaster/addShipSpareParts' + '/' + btoa('0') + '/' +  btoa(this.sfm.vesselId.value))
     }
     clearSearchInput() {
       this.sfm.keyword.setValue('');
@@ -543,4 +533,8 @@ export class SparePartsMasterListComponent implements OnInit{
       this.loaddata(this.flag);
       }
   }
+  
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }  
 }

@@ -551,7 +551,10 @@ export class SiteLayoutComponent implements OnInit {
     this.selectVessel.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
-
+  getLink(Id)
+  {
+    return `${btoa(Id)}`; 
+  }
 
 
   //#endregion

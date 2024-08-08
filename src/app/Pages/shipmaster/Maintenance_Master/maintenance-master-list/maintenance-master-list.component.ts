@@ -49,10 +49,10 @@ export class MaintenanceMasterListComponent implements OnInit {
       this.targetLoc=environment.location;  
 
     $('#maintenanceMasterList').addClass('active');  
-    this.ShipMaintenanceId =this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => {this.Id = params['id']; });
-    this.VesselId =this.route.snapshot.paramMap.get('vesselId');
-    this.route.params.subscribe(params => {this.Id = params['vesselId']; });
+    this.ShipMaintenanceId =atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id =atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId =atob(this.route.snapshot.paramMap.get('vesselId')!);
+ 
     this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
@@ -127,41 +127,32 @@ console.log(error);
   //         console.log(error);
   //       })
   // }
-  Updatedata(id) {
-    this.router.navigateByUrl('/shipmaster/addShipPms?id='+ id)
-   }
+  // Updatedata(id) {
+  //   this.router.navigateByUrl('/shipmaster/addShipPms?id='+ id)
+  //  }
 
    routerLinkAdd(){
     if(this.sfm.vesselId.value==0){
       this.swal.error('Please select the Ship then click on add button')
       return;
     }
-    this.router.navigateByUrl('/shipmaster/addMaintenanceMaster'+'/'+0+'/'+this.sfm.vesselId.value)
+    this.router.navigateByUrl('/shipmaster/addMaintenanceMaster'+'/'+btoa('0')+'/'+btoa(this.sfm.vesselId.value))
   }
 
   loaddata(status: number) {
     this.selection=[];
-    if(this.Id>0)
+    if(this.Id!='0')
     {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
       this.pageNumber=this.sfm.pageNumber.value;
       this.rows=this.sfm.pageSize.value;  
       this.sfm.excel.setValue('False');
-      this.shipmasterService.GetShipMaintenancelist(this.searchForm.getRawValue())
-      .subscribe(response => {
-        //localStorage.removeItem('searchCompany');
-        
-        this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-        // this.CompanyId=0;
-        this.flag = status;
-       
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-      });
+     this.Id='0';
     }
     else{
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
+    }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
     this.shipmasterService.GetShipMaintenancelist(this.searchForm.getRawValue())
@@ -169,8 +160,7 @@ console.log(error);
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
-      });
-    }
+      });    
   }
   filteredData() {
     this.VesselId = this.sfm.vesselId.value;
@@ -764,4 +754,8 @@ onPageChange(event: any) {
   this.loaddata(this.flag);
   }
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }

@@ -57,8 +57,8 @@ export class VesselRegisterComponent implements OnInit{
     return search;
   }
   ngOnInit(): void {  
-    this.VesselId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+    this.VesselId =atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id =atob(this.route.snapshot.paramMap.get('id')!);
     this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],

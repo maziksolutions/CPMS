@@ -60,8 +60,8 @@ export class AddShipSparePartsComponent implements OnInit{
    this.router.navigateByUrl('/login');
  }
     $('#sparePartsMaster').addClass('active');
-    this.ShipSpareId = this.route.snapshot.paramMap.get('id');
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
+    this.ShipSpareId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
     this.shipSparePartsForm = this.fb.group({
       shipSpareId: [0],
       vesselId:[this.VesselId],
@@ -613,4 +613,8 @@ getEngPosts(event) {
   this.shipSparePartsForm.controls.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
   this.shipSparePartsForm.controls.shipSpareAssemblyId.setValue(event.shipSpareAssemblyId);
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }

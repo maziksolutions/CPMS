@@ -42,8 +42,8 @@ export class ComponentMasterComponent implements OnInit{
           this.router.navigateByUrl('/login');
         }
       
-      this.ComponentId =this.route.snapshot.paramMap.get('id');
-      this.route.params.subscribe(params => {this.Id = params['id']; });
+      this.ComponentId = atob(this.route.snapshot.paramMap.get('id')!);
+      this.Id = atob(this.route.snapshot.paramMap.get('id')!);
     
     this.searchForm = this.fb.group({
       pageNumber:[''],
@@ -76,35 +76,26 @@ export class ComponentMasterComponent implements OnInit{
       } 
       loadData(status: number) {
         this.selection=[];
-        if(this.Id>0)
+        if(this.Id!='0')
         {
           this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
           this.pageNumber=this.sfm.pageNumber.value;
           this.rows=this.sfm.pageSize.value;  
-          this.sfm.excel.setValue('False');
-          this.pmsService.GetComponentsByDTO(this.searchForm.value)
-          .subscribe(response => {
-            //localStorage.removeItem('searchCompany');
-            this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-            // this.CompanyId=0;
-            this.flag = status;
-            this.dataSource = response.data;
-            this.PageTotal = response.total;     
-          });
+          this.Id!='0'
         }
         else{
         this.sfm.pageNumber.setValue(this.pageNumber);
         this.sfm.pageSize.setValue(this.rows);
+        }
         this.sfm.excel.setValue('False');
-        localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.value))
-    
+        localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.value));
+           
         this.pmsService.GetComponentsByDTO(this.searchForm.value)
           .subscribe(response => {
             this.flag = status;
             this.dataSource = response.data; 
             this.PageTotal = response.total;       
-          });
-      }
+          });      
     }
     DeleteData() {
       var message = ""
@@ -539,5 +530,8 @@ export class ComponentMasterComponent implements OnInit{
     this.pageNumber =  event.page;
     this.loadData(this.flag);
     }
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

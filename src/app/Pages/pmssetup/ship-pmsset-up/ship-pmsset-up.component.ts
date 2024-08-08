@@ -352,4 +352,7 @@ export class ShipPMSSetUpComponent implements OnInit{
       return;
     }
   }
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
 }

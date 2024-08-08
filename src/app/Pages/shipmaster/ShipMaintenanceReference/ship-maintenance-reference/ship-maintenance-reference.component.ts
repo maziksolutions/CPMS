@@ -38,10 +38,10 @@ export class ShipMaintenanceReferenceComponent implements OnInit{
      this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }this.targetLoc=environment.location;
-    this.ReferenceId =this.route.snapshot.paramMap.get('id');
-    this.route.params.subscribe(params => {this.Id = params['id']; });
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
-    this.route.params.subscribe(params => { this.Id = params['vesselId']; });
+    this.ReferenceId =atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id =atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+    
   this.searchForm = this.fb.group({
     pageNumber: [''],
     pageSize: [this.rows],
@@ -114,33 +114,22 @@ routerLinkAdd(){
     this.swal.error('Please select the Ship then click on add button')
     return;
   }
-    this.router.navigateByUrl('/shipmaster/addShipMaintenanceReference'+'/'+0+'/'+this.sfm.vesselId.value)
+    this.router.navigateByUrl('/shipmaster/addShipMaintenanceReference'+'/'+btoa('0')+'/'+btoa(this.sfm.vesselId.value))
 }
 
 loaddata(status: number) {
   this.selection=[];
-  if(this.Id>0)
+  if(this.Id!='0')
   {
     this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
     this.pageNumber=this.sfm.pageNumber.value;
     this.rows=this.sfm.pageSize.value;  
-    this.sfm.excel.setValue('False');
-    this.shipmasterService.getMaintenanceReferencess(this.searchForm.getRawValue())
-    .subscribe(response => {
-      //localStorage.removeItem('searchCompany');
-      
-      this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-      // this.CompanyId=0;
-      this.flag = status;
-     
-      this.dataSource = response.data;
-      // this.dataSource.paginator = this.paginator;
-      this.PageTotal = response.total;
-    });
+    this.Id='0';
   }
   else{
   this.sfm.pageNumber.setValue(this.pageNumber);
   this.sfm.pageSize.setValue(this.rows);
+  }
   this.sfm.excel.setValue('False');
   localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
   this.shipmasterService.getMaintenanceReferencess(this.searchForm.getRawValue())
@@ -150,7 +139,7 @@ loaddata(status: number) {
       // this.dataSource.paginator = this.paginator;
       this.PageTotal = response.total;
     });
-  }
+  
 }
 // loadVessels() {
 //   this.vesselManagementService.getVessels(0)
@@ -297,4 +286,8 @@ onPageChange(event: any) {
   this.loaddata(this.flag);
   }
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
+
 }
