@@ -177,7 +177,7 @@ console.log(error);
   } 
   getVesselDetails()
   {
-      this.vesselManagementService.getVesselById(this.route.snapshot.paramMap.get('vesselId'))
+      this.vesselManagementService.getVesselById(atob(this.route.snapshot.paramMap.get('vesselId')!))
         .subscribe((response) => {
           if (response.status) {
             this.VesselName = response.data["vesselName"];
@@ -190,7 +190,7 @@ console.log(error);
           })  
   }
   loadPosition() {
-    this.shipmasterService.getVesselPositions(this.route.snapshot.paramMap.get('vesselId'))
+    this.shipmasterService.getVesselPositions(atob(this.route.snapshot.paramMap.get('vesselId')!))
       .subscribe((response) => {
         if (response.status) {
           this.positions = response.data;
