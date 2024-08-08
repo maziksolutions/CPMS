@@ -64,7 +64,7 @@ export class MaintenanceForecastComponent implements OnInit {
   MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0; currentCardPage = 0;
-  SearchPaginationWO: string;
+  SearchPaginationWO: string;  defectAttachmentpkey: number = 0;
   PostponeJobSearchForm: FormGroup;
   postponeDataSource: any[];postponeDefectsDataSource: any[];
   dataDirectJobSource: any[];
@@ -72,12 +72,12 @@ export class MaintenanceForecastComponent implements OnInit {
   dataWorkOrder: any[]; PageTotalDefectList: number = 0;
   datasourceCala: any[];
   dataMtoPCalender: any[];
-  dataWOrderCalender: any[];
+  dataWOrderCalender: any[];DefectPostponeId:any;
   pageDirectOptions: number[] = [20, 40, 60, 100];
   pagePlanOptions: number[] = [20, 40, 60, 100];
   pageWorkOptions: number[] = [20, 40, 60, 100];
   pagePostOptions: number[] = [20, 40, 60, 100];
-  flagWorkOrder; flagAttac;
+  flagWorkOrder; flagAttac;flagDefectAttac;
   selection: any[];
   selectionPostpone: any[];selectionDefectPostpone: any[];
   selectionDir: any[];
@@ -101,7 +101,7 @@ export class MaintenanceForecastComponent implements OnInit {
   componentData: any;
   flagPostpone;
   flagDefectPostpone;
-  attachmentfrm: FormGroup;
+  attachmentfrm: FormGroup;defectAttachmentfrm: FormGroup;
   //#region  Select Component
 
   selectComponent: string[] = [];
@@ -191,15 +191,16 @@ export class MaintenanceForecastComponent implements OnInit {
   dateRange: number;
   MtoPlanVessels: any;
   selectionattachment: any[];
+  selectionDefectAttachment: any[];
   selectionDefect: any[];
   dataSourceDefect: any[];
   deletetooltip: any;
-  attachmentdataSource: any[];
+  attachmentdataSource: any[];defectAttachmentdataSource: any[];
   JobPostponeId: any;
-  myFiles: string[] = [];
+  myFiles: string[] = [];defectmyFiles: string[] = [];
   listOfFiles: any[] = []; SearchPaginationPO: string;SearchPaginationDefectPO: string;
   FileName: string = "Choose file";
-  fileList: File[] = [];
+  fileList: File[] = [];defectlistOfFiles: any[] = [];
   attachmenttypelist: any;
   fileToUpload: File; fileUrl;
   VesselsId: any;
@@ -268,6 +269,7 @@ export class MaintenanceForecastComponent implements OnInit {
   CritDuePercentageMtoP: any;
   defectPostponeForm: FormGroup;
   UnReadCount: any[];
+  DefectVesselId: any;
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -524,6 +526,16 @@ export class MaintenanceForecastComponent implements OnInit {
       description: [''],
       vesselId: []
     });
+    this.defectAttachmentfrm = this.fb.group({
+      shipAttachmentId: [0],
+      attachmentTypeId: ['', [Validators.required]],
+      tableName: ['tblDefectPostpone'],
+      tablePkeyId: [],
+      pageName: ['Defect Postpone'],
+      attachment: [''],
+      description: [''],
+      vesselId: []
+    });
     this.defectPostponeForm = this.fb.group({
       defectPostponeId: [0],
       defectId: [''],
@@ -662,6 +674,8 @@ export class MaintenanceForecastComponent implements OnInit {
   get swofm() { return this.WorkOrderSearchForm.controls };
   get spofm() { return this.PostponeJobSearchForm.controls };
   get atfm() { return this.attachmentfrm.controls };
+  get datfm() { return this.defectAttachmentfrm.controls };
+  
   get cdfm() { return this.CalendarDirectForm.controls };
   get cmtpfm() { return this.CalendarMtoPForm.controls };
   get cWOfm() { return this.CalendarWOForm.controls };
@@ -1047,7 +1061,8 @@ export class MaintenanceForecastComponent implements OnInit {
     else {
       this.selectionDefectPostpone = [];
       this.loadDefectPostpone(0);
-
+this.loadDefectAttachment(0);
+this.fillattachmenttype();
     }
 
   }
@@ -5259,5 +5274,211 @@ onPageChangeDefectPostpone(event: any) {
   }
 }
 //#endregion
+
+//#region Defect Postpone Attachment
+
+openDefectAttachmentPopup(defectPostponeId, vesselId) {
+  $("#openDefectAttachmentModal").modal('show');
+  this.DefectPostponeId = defectPostponeId;
+  this.DefectVesselId = vesselId;
+  this.loadDefectAttachment(0);
+}
+CloseDefectAttachment() {
+  $("#openDefectAttachmentModal").modal('hide');
+}
+
+loadDefectAttachment(status: number) {
+  this.selectionDefectAttachment = [];
+  this.shipmasterService.getmattachment(status, 'Defect Postpone', this.DefectPostponeId)
+    .subscribe(response => {
+      this.flagDefectAttac = status;
+      this.defectAttachmentdataSource = response.data;
+      this.loadUser();
+    });
+}
+clearDefectAttachmentfrm() {
+  this.defectmyFiles = []; this.defectlistOfFiles = [];
+  this.defectAttachmentfrm.controls.attachmentTypeId.setValue('');
+  this.defectAttachmentfrm.controls.description.setValue('');
+  (document.getElementById('collapse10') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
+}
+
+CloseDefectAttachmentFrm() {
+  this.defectmyFiles = []; this.defectlistOfFiles = [];
+  this.defectAttachmentfrm.reset();
+  // this.atfm.attachmentLinkingId.setValue(0);
+  this.datfm.attachmentTypeId.setValue('');
+  this.datfm.description.setValue('');
+  this.datfm.attachment.setValue('');
+  // (document.getElementById('collapse9') as HTMLElement).classList.add("collapse");
+  (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
+}
+
+DefectFileSelect(event) {
+  if (event.target.files.length > 0) {
+    const file = event.target.files[0];
+    this.fileToUpload = file;
+    this.FileName = file.name;
+    for (var i = 0; i <= event.target.files.length - 1; i++) {
+      this.defectmyFiles.push(event.target.files[i]);
+      var selectedFile = event.target.files[i];
+      if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
+        this.fileList.push(selectedFile);
+        this.defectlistOfFiles.push(selectedFile);
+      }
+    }
+  } else {
+    this.FileName = "Choose file";
+  }
+}
+removeSelectedFileDefect(index) {
+  // Delete the item from fileNames list
+  this.defectlistOfFiles.splice(index, 1);
+  // delete file from FileList
+  this.fileList.splice(index, 1);
+}
+UpdateDefectAttachment(id) {
+  (document.getElementById('collapse10') as HTMLElement).classList.remove("collapse");
+  (document.getElementById('collapse10') as HTMLElement).classList.add("show");
+  this.shipmasterService.GetattachmentById(id)
+    .subscribe((response) => {
+      if (response.status) {
+        this.defectAttachmentfrm.patchValue(response.data);
+        this.fileUrl = response.data.filePath;
+        this.defectAttachmentpkey = response.data.shipAttachmentId;
+      }
+    },
+      (error) => {
+
+      });
+}
+
+submitDefectAttachmentfrm(form: any) {
+  if (this.DefectPostponeId == 0) {
+    this.swal.error('Firstly please add (select) the maintenance ');
+    return;
+  }
+  if (this.defectmyFiles.length === 0) {
+    this.swal.error('Firstly please add attachment ');
+    return;
+  }
+  this.datfm.shipAttachmentId.setValue(0);
+  this.datfm.tablePkeyId.setValue(this.DefectPostponeId);
+  this.datfm.tableName.setValue('tblDefectPostpone');
+  this.datfm.pageName.setValue('Defect Postpone');
+  this.datfm.vesselId.setValue(this.DefectVesselId);
+  let formValues = form.value;
+  formValues.defectPostponeId = this.DefectPostponeId;
+  const fmdata = new FormData();
+  fmdata.append('data', JSON.stringify(formValues));
+  if (this.fileToUpload != null) {
+    this.defectmyFiles.forEach((f) => fmdata.append('attachment', f));
+    //fmdata.append('attachment', this.myFiles);
+  }
+  this.shipmasterService.addattachment(fmdata)
+    .subscribe(res => {
+      if (res.message == "data added") {
+        this.swal.success('Added successfully.'); this.CloseDefectAttachmentFrm();
+        (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
+        this.loadDefectAttachment(0);
+        this.defectmyFiles.length === 0;
+        this.fileInput.nativeElement.value = null;
+      }
+      else if (res.message == "updated") {
+        this.swal.success('Data has been updated successfully.');
+        // this.clearattachmentfrm(); 
+        (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
+        this.CloseDefectAttachmentFrm(); this.loadDefectAttachment(0);
+        this.myFiles.length === 0;
+        this.fileInput.nativeElement.value = null;
+      }
+      else if (res.message == "duplicate") {
+        this.swal.info('Data already exist. Please enter new data');
+      }
+      else if (res.message == "not found") {
+        this.swal.info('Data exist not exist');
+      }
+      else {
+
+      }
+    });
+}
+DeleteDefectattachment() {
+  var message = ""
+  var title = "";
+
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+  message = "Archived successfully.";
+  title = "you want to archive data."
+
+  // }
+  const numSelected = this.defectAttachmentdataSource.filter((val) => this.selectionDefectAttachment?.includes(val));
+  if (numSelected.length > 0) {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
+          this.selectionDefectAttachment = [];
+          this.swal.success(message);
+          this.loadDefectAttachment(this.flagDefectAttac);
+        })
+      }
+    })
+  } else {
+    this.swal.info('Select at least one row');
+  }
+}
+UnArchiveDefectDataachment() {
+  var message = ""
+  var title = "";
+  // if (this.flag == 1) {
+  message = "Un-archived successfully.";
+  title = "you want to un-archive data."
+  // }
+  // else {
+  //   message = "Archived successfully.";
+  //   title = "you want to archive data."
+
+  // }
+  const numSelected = this.defectAttachmentdataSource.filter((val) => this.selectionDefectAttachment?.includes(val));
+  if (numSelected.length > 0) {
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
+          this.selectionDefectAttachment = [];
+          this.swal.success(message);
+          this.loadDefectAttachment(this.flagDefectAttac);
+        })
+
+      }
+    })
+
+  } else {
+    this.swal.info('Select at least one row')
+  }
+
+
+}
+//#endregion
+
 
 }
