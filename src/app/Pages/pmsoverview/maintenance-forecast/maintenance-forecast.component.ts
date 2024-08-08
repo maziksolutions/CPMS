@@ -5356,14 +5356,19 @@ UpdateDefectAttachment(id) {
 
 submitDefectAttachmentfrm(form: any) {
   if (this.DefectPostponeId == 0) {
-    this.swal.error('Firstly please add (select) the maintenance ');
+    this.swal.error('Firstly please add (select) the postpone defect');
     return;
   }
   if (this.defectmyFiles.length === 0) {
     this.swal.error('Firstly please add attachment ');
     return;
+  }if(this.defectAttachmentpkey>0 || this.defectAttachmentpkey!=null){
+    this.datfm.shipAttachmentId.setValue(this.defectAttachmentpkey);
   }
-  this.datfm.shipAttachmentId.setValue(0);
+  else{
+    this.datfm.shipAttachmentId.setValue(0);
+  }
+  
   this.datfm.tablePkeyId.setValue(this.DefectPostponeId);
   this.datfm.tableName.setValue('tblDefectPostpone');
   this.datfm.pageName.setValue('Defect Postpone');
