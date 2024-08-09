@@ -322,7 +322,7 @@ export class AddcompanyComponent {
     this.companyDepartmentMapForm.controls.hodRoleId.setValue('');
     // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     // (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-    this.router.navigateByUrl('/administration/company/'+this.CompanyId);
+    this.router.navigateByUrl('/administration/company/'+btoa(this.CompanyId));
   }
   close1(){
     this.companyDepartmentMapForm.reset();
@@ -499,4 +499,8 @@ if(this.fmCompany.manageAccount.value==null || this.fmCompany.manageAccount.valu
       this.loadData(this.flag);
       }
   }
+  getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 }

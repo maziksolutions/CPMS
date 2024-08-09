@@ -379,4 +379,8 @@ onPageChange(event: any) {
   this.loadData(this.flag);
   }
 }
+getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 }

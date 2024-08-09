@@ -294,12 +294,12 @@ export class AddVesselComponent implements OnInit{
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
             this.clear();
-            this.router.navigateByUrl('/administration/vesselRegister/'+this.VesselId);       
+            this.router.navigateByUrl('/administration/vesselRegister/'+btoa(this.VesselId));       
           }
   
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
-            this.router.navigateByUrl('/administration/vesselRegister/'+this.VesselId);
+            this.router.navigateByUrl('/administration/vesselRegister/'+btoa(this.VesselId));
             this.clear();         
           }
           else if (data.message == "duplicate") {
@@ -469,5 +469,8 @@ export class AddVesselComponent implements OnInit{
 
         });
   }
-
+  getLink(Id)
+  {
+    return `${btoa(Id)}`; 
+  }
 }

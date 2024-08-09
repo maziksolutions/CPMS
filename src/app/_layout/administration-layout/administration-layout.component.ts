@@ -402,7 +402,10 @@ onVesselDeSelectAll(event: any) {
 }
 
 
-
+getLink(Id)
+{
+  return `${btoa(Id)}`; 
+}
 //#endregion
 
 

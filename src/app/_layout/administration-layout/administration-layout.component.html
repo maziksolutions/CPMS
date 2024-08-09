@@ -79,7 +79,9 @@
           <ul class="nav collapse show" id="register">
     
             <li *ngIf="rights[0]?.viewRight" id="vesselRegister" class="nav-item" routerLinkActive="active"><a class="nav-link"
-                routerLink="/administration/vesselRegister/0" aria-expanded="false">
+                routerLink="/administration/vesselRegister/0"
+                [routerLink]="['/administration/vesselRegister/'+getLink(0)]"
+                aria-expanded="false">
                 <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Vessel Particulars</span>
                 </div>
               </a>
@@ -116,19 +118,19 @@
               </a>
             </li>
             <li *ngIf="rights[6]?.viewRight" class="nav-item" id="company" routerLinkActive="active"><a class="nav-link"
-                routerLink="/administration/company/0" aria-expanded="false">
+              [routerLink]="['/administration/company/'+getLink(0)]" aria-expanded="false">
                 <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Company</span>
                 </div>
               </a>
             </li>
             <li class="nav-item" routerLinkActive="active" id="users"><a class="nav-link active"
-                routerLink="/administration/users/0" aria-expanded="false">
+                [routerLink]="['/administration/users/'+getLink(0)]" aria-expanded="false">
                 <div class="d-flex align-items-center"><span class="nav-link-text ps-1">User</span>
                 </div>
               </a>
             </li>
             <li class="nav-item" routerLinkActive="active"><a class="nav-link active"
-              routerLink="/administration/log" aria-expanded="false">
+              [routerLink]="['/administration/log/'+getLink(0)]" aria-expanded="false">
               <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Log</span>
               </div>
             </a>

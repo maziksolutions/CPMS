@@ -41,7 +41,8 @@
                           data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                       <span class="p-l-10 p-r-10 mm-t-3">|</span>
   
-                      <a *ngIf="rights?.addRight" [routerLink]="['/administration/addvessel',0]"  (click)="clear()" class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse" (click)="clear()"
+                      <a *ngIf="rights?.addRight"
+                      [routerLink]="['/administration/addvessel/'+getLink(0)]" (click)="clear()" class="accordion-btn collapsed px-2 m-r-1" type="button" data-bs-toggle="collapse" (click)="clear()"
                       pTooltip="Add" tooltipPosition="bottom" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><i
                               class="fas fa-plus text-primary"></i></a>
   
@@ -153,7 +154,7 @@
               <p-tableCheckbox [value]="data"></p-tableCheckbox>
           </td>
           <td pTooltip="{{data.vesselName}}" tooltipPosition="bottom">
-            <a  [routerLink]="['/administration/addvessel',data.vesselId]" [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</a>    
+            <a [routerLink]="['/administration/addvessel/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</a>    
           </td>
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">  {{data.vesselCode}}</span>

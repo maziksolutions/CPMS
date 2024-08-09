@@ -444,7 +444,7 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
     this.userForm.controls.lineManagerId.setValue('');
     this.userForm.controls.backUpPersonId.setValue('');
     this.selectedAccessModules = [];
-    this.router.navigateByUrl('/administration/users/'+0);
+    this.router.navigateByUrl('/administration/users/'+btoa('0'));
   }
 
 

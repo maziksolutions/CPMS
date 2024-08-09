@@ -25,7 +25,7 @@
                 style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
             <span class="p-l-10 p-r-10 mm-t-3">|</span>
-            <a *ngIf="rights?.addRight" [routerLink]="['/administration/addUsers',0]" (click)="clear()" class="px-2 m-r-5" type="button"
+            <a *ngIf="rights?.addRight" [routerLink]="['/administration/addUsers/'+getLink(0)]" (click)="clear()" class="px-2 m-r-5" type="button"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Add" tooltipPosition="bottom" aria-label=""><i
                 class="fas fa-plus text-primary"></i></a>
                 <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
@@ -134,7 +134,7 @@
           </td>
           <td pTooltip="{{data.firstName | titlecase}} {{data.lastName |
             titlecase}}" tooltipPosition="bottom">
-            <a [routerLink]="['/administration/addUsers',data.userId]" [ngClass]="{'red':data.isDeleted==true}">{{data.firstName | titlecase}} {{data.lastName |
+            <a [routerLink]="['/administration/addUsers/'+getLink(data.userId)]" [ngClass]="{'red':data.isDeleted==true}">{{data.firstName | titlecase}} {{data.lastName |
                 titlecase}}</a>
 
           </td>

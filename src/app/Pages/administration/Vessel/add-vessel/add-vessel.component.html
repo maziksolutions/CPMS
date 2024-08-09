@@ -15,7 +15,7 @@
                                             <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
                                                 class="fas fa-ban"></i></button>
                                             <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-                                            [routerLink]="['/administration/vesselRegister',this.VesselId]" data-bs-placement="top" pTooltip="Go to Vessel Page" tooltipPosition="bottom"
+                                            [routerLink]="['/administration/vesselRegister/'+getLink(this.VesselId)]" data-bs-placement="top" pTooltip="Go to Vessel Page" tooltipPosition="bottom"
                                              aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                                               class="fas fa-arrow-left"></i></button></span>
                                     </h5>

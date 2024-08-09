@@ -10,7 +10,7 @@ id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
     <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
     aria-selected="false">Department HOD</a></li>
     <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-        [routerLink]="['/administration/company',this.CompanyId]" pTooltip="Go to Company Master page" tooltipPosition="bottom"
+        [routerLink]="['/administration/company/'+getLink(this.CompanyId)]" pTooltip="Go to Company Master page" tooltipPosition="bottom"
         aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
           class="fas fa-arrow-left"></i></button></li>
     </ul>
