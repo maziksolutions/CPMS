@@ -4750,7 +4750,7 @@ this.fillattachmenttype();
     //   return;
     // }
     // else{
-    this.router.navigate(['/pmsOverview/addDefectManagement/' + 0 + '/' + 0]);
+    this.router.navigate(['/pmsOverview/addDefectManagement/' +btoa('0')  + '/' + btoa('0')]);
   }
 
   // }
