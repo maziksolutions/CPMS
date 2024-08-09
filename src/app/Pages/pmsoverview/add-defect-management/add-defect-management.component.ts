@@ -298,7 +298,9 @@ if(response.data.shipComponentId!=null){
           this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
           this.patchVesselId = response.data.vesselId;
+          if(response.data.defectStatus=='New'){
           this.loadUserRole(this.UserRoleId,id);
+        }
           this.CheckCategory();
           this.CheckDefectType();
           this.CheckDefectSeverity();
