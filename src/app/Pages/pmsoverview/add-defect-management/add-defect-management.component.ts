@@ -50,7 +50,9 @@ export class AddDefectManagementComponent implements OnInit {
   IsDeleted: any;
   targetVesselId: any;
   patchVesselId: any;
-  checkCommentsData:any;
+  checkCommentsData:any;userRole:any[];
+  UserByRoleId: any;
+  OpenStatus: string;
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -141,6 +143,7 @@ if(this.targetLoc=='Vessel'){
       this.defectForm.controls.others.disable();
       this.defectForm.controls.otherTypes.disable();
       this.defectForm.controls.otherSeverities.disable();
+      
       this.UpdateDefectData(this.DefectId);
     }
 
@@ -249,7 +252,29 @@ if(this.targetLoc=='Vessel'){
       console.log(error);
     })
   }
-
+   loadUserRole(userRoleId,id){
+    this.userManagementService.getUserByRoleId(userRoleId)
+    .subscribe((response) => {
+      if (response.status) {
+          this.userRole = response.data;
+          this.UserByRoleId = response.data.userId;
+          if(this.UserByRoleId>0){
+            // this.OpenStatus = 'Open';
+            this.UpdateStatus(id);
+          }
+          else{
+            this.OpenStatus='';
+          }
+      } else {
+        this.userRole = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+    //this.userId
+   }
+  // getUserRole
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
@@ -273,6 +298,7 @@ if(response.data.shipComponentId!=null){
           this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
           this.patchVesselId = response.data.vesselId;
+          this.loadUserRole(this.UserRoleId,id);
           this.CheckCategory();
           this.CheckDefectType();
           this.CheckDefectSeverity();
@@ -284,6 +310,12 @@ if(response.data.shipComponentId!=null){
         (error) => {
 
         });
+  }
+  UpdateStatus(id){
+this.shipmasterService.DefectStatusOpen(id)
+.subscribe((response) => {
+  this.DefectStatus = response.data;
+});
   }
   loadCategory() {
     this.typeService.GetcategoryList(0)

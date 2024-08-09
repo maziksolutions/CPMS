@@ -580,6 +580,10 @@ GetPostPoneDefects(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}postponeDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
 }
 
+DefectStatusOpen(id): Observable<any> {
+  return this.httpClient.post<any>(`${this.linkurl}addDefectStatusOpen/${id}`, httpOptions)
+  .pipe(catchError(this.handleError));
+}
 
 //#endregion
 

@@ -321,6 +321,10 @@ getUserRoleById(id):Observable<any>{
 return  this.httpClient.get<any>(this.linkurl + 'UserRoleById/' + id,httpOptions)
 .pipe(catchError(this.handleError));
 }
+getUserByRoleId(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'UserUserByRoleId/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+  }
 
 archiveUserRole(jobType: any[]): Observable < string > {   
 return this.httpClient.post<string> (`${this.linkurl}archiveUserRole/`, jobType, httpOptions);  
