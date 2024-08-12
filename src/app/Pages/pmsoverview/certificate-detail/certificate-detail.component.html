@@ -282,6 +282,14 @@
                         <p-sortIcon field="expiryDate"></p-sortIcon>
                       </div>
                     </th>
+                    <th pSortableColumn="issuedByName" pResizableColumn>
+
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Issued By
+                        <p-columnFilter type="text" field="issuedByName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="issuedByName"></p-sortIcon>
+                      </div>
+                    </th>
                     <th pSortableColumn="actionType" pResizableColumn>
 
                       <div class="p-d-flex p-jc-between p-ai-center">
@@ -290,6 +298,7 @@
                         <p-sortIcon field="actionType"></p-sortIcon>
                       </div>
                     </th>
+                    
                     <th pSortableColumn="atachmentURL" pResizableColumn style="min-width: 70px !important;">
                       <div class="p-d-flex p-jc-between p-ai-center">
                         Actions
@@ -308,6 +317,9 @@
                     </td>
                     <td>
                       {{data.expiryDate | date:'dd-MMM-yyyy'}}
+                    </td>
+                    <td>
+                      {{data.issuedByName}}
                     </td>
                     <td>
                       {{data.actionType}}
@@ -421,7 +433,7 @@
           <div class="modal-body" style="font-weight: 400;">
             <form [formGroup]="certificateForm">
               <div class="row">
-                <div class="col-md-4 mb-3">
+                <div class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Action Type</h6>
                   <select class="form-control form-small form-select" #drop1 (change)="TypeDropdown(drop1.value)"
                     formControlName="actionType">
@@ -438,11 +450,17 @@
                   </select>
                 </div>
 
-                <div class="col-md-4 mb-3">
+                <div class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Certificate Number</h6>
                   <input type="text" class="form-control form-small" formControlName="certificateNumber">
                 </div>
-                <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
+               
+
+
+
+              </div>
+              <div class="row">
+                <div *ngIf="this.IsEquipment==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Ship Component</h6>
                   <fieldset class="form-group mb-0">
                     <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
@@ -460,7 +478,7 @@
 
                   </fieldset>
                 </div>
-                <div  *ngIf="this.IsFlagStateSpecific==true" class="col-md-4 mb-3">
+                <div  *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag</h6>
                   <fieldset class="form-group mb-0">
                     <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
@@ -481,7 +499,7 @@
                   </fieldset>
                 </div>
 
-                <div  *ngIf="this.IsPortSpecific==true" class="col-md-4 mb-3">
+                <div  *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Port</h6>
 
                   <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
@@ -503,10 +521,7 @@
                 </div>
 
 
-
-              </div>
-              <div class="row">
-                <div class="col-md-4 mb-3">
+                <div class="col-md-6 mb-3">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Issued By</label>
                     <div class="dropdownwithset">
@@ -767,6 +782,24 @@
                   </ng-template>
                 </p-dropdown>
                 </div>
+                <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Ship Component</h6>
+                  <fieldset class="form-group mb-0">
+                    <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+                      styleClass="d-block dropdownwithset" [suggestions]="selected"
+                      (completeMethod)="searchComponents($event)" (onSelect)="getEngPosts($event.value)">
+                      <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                          <div>
+                            {{selected.shipComponentDetails}}
+                          </div>
+                        </div>
+                      </ng-template>
+                    </p-autoComplete>
+
+
+                  </fieldset>
+                </div>
               </div>
               <div class="row">
                 <div class="col-md-12 mb-3">
@@ -805,7 +838,7 @@
             <div class="col-xl-6 col-lg-12">
               <div class="form-inline float-end">
                 <button type="button" (click)="CloseHistoryModal()" class="btn btn-danger form-small m-r-5"
-                  data-mdb-dismiss="modal">
+                  data-mdb-dismiss="modal"> 
                   <i class="fas fa-ban"></i>
                 </button>
                 <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5"
@@ -841,6 +874,24 @@
                       </div>
                     </ng-template>
                   </p-dropdown>
+                </div>
+                <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
+                  <h6 class="text-900 mb-2">Ship Component</h6>
+                  <fieldset class="form-group mb-0">
+                    <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+                      styleClass="d-block dropdownwithset" [suggestions]="selected"
+                      (completeMethod)="searchComponents($event)" (onSelect)="getEngPosts($event.value)">
+                      <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                          <div>
+                            {{selected.shipComponentDetails}}
+                          </div>
+                        </div>
+                      </ng-template>
+                    </p-autoComplete>
+
+
+                  </fieldset>
                 </div>
                 <div *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
                   <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">

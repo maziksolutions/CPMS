@@ -74,7 +74,7 @@ export class CertificateDetailComponent implements OnInit {
       vesselId: [''],
       certificateGroupLinkId: [''],
       certificateScheduleId: [''],
-      certificateNumber: ['', [Validators.required]],
+      certificateNumber: [''],
       issueDate: [''],
       expiryDate: [''],
       lastAnnual: [''],
@@ -154,11 +154,13 @@ export class CertificateDetailComponent implements OnInit {
       flagStateId: [''],
       portId: [''],
       locationName: [''],
+      shipComponentName: [''],
+      shipComponentId: [''],
     });
 
     this.CertificateHistory = this.fb.group({
       vesselCertificateHistoryId: [0],
-      certificateNumber: ['', [Validators.required]],
+      certificateNumber: [''],
       vesselId: [''],
       actionType: [''],
       expiryDate: [''],
@@ -169,6 +171,8 @@ export class CertificateDetailComponent implements OnInit {
       flagStateId: [''],
       portId: [''],
       locationName: [''],
+      shipComponentName:[''],
+      shipComponentId:[''],
     });
 
     this.loadFlagData();
@@ -517,8 +521,19 @@ loadIssuedBy(){
     }
   }
   onSubmit() {
-    
-    if (this.fm.certificateNumber.value == '' || this.fm.certificateNumber.value == null) {
+    if(this.IsFlagStateSpecific == true && this.fm.flagStateId.value==''){
+      this.swal.info('Please select the flag.');
+      return;
+    }
+    if(this.IsPortSpecific == true && this.fm.locationName.value==''){
+      this.swal.info('Please select the port.');
+      return;
+    }
+    if(this.IsEquipment == true && this.fm.shipComponentName.value==''){
+      this.swal.info('Please select the ship component.');
+      return;
+    }
+    if (this.IsCertificate==true &&(this.fm.certificateNumber.value == '' || this.fm.certificateNumber.value == null)) {
       this.swal.info('Please enter certificate number.');
       return;
     }
@@ -531,46 +546,32 @@ loadIssuedBy(){
       this.swal.info('Please enter short term issue date.');
       return;
     }
-    // if (this.fm.actionType.value == 'Interim' && (this.fm.expiryDate.value == '' || this.fm.expiryDate.value == null)) {
-    //   this.swal.info('Please enter interim expiry date.');
-    //   return;
-    // }
+  
 
     if (this.fm.actionType.value == 'Definitive' && (this.fm.issueDate.value == '' || this.fm.issueDate.value == null)) {
       this.swal.info('Please enter definitive issue date.');
       return;
     }
-    // if (this.fm.actionType.value == 'Definitive' && (this.fm.expiryDate.value == '' || this.fm.expiryDate.value == null)) {
-    //   this.swal.info('Please enter definitive expiry date.');
-    //   return;
-    // }
+  
 
     if (this.fm.actionType.value == 'Annual' && (this.fm.lastAnnual.value == '' || this.fm.lastAnnual.value == null)) {
       this.swal.info('Please enter last annual date.');
       return;
     }
-    // if (this.fm.actionType.value == 'Annual' && (this.fm.nextAnnual.value == '' || this.fm.nextAnnual.value == null)) {
-    //   this.swal.info('Please enter annual expiry date.');
-    //   return;
-    // }
+    
    
     if (this.fm.actionType.value == 'Intermediate' && (this.fm.lastIntermediate.value == '' || this.fm.lastIntermediate.value == null)) {
       this.swal.info('Please enter last intermediate date.');
       return;
     }
-    // if (this.fm.actionType.value == 'Intermediate' && (this.fm.nextIntermediate.value == '' || this.fm.nextIntermediate.value == null)) {
-    //   this.swal.info('Please enter intermediate expiry date.');
-    //   return;
-    // }
+   
+    
     const formData = new FormData();
     this.fm.vesselId.setValue(this.VesselId);
     if (this.fileToUpload != null) {
       formData.append('file', this.fileToUpload, this.fileToUpload.name)
     }
-    // else if (this.fileToUpload == null && this.CertificateNumber == null) {
-    //   this.swal.error('Please add attachment ');
-    //   return;
-    // }
+   
     this.certificateForm.controls.vesselCertificateId.setValue(this.VesselCertificateId);
     formData.append('data', JSON.stringify(this.certificateForm.value));
     this.shipmasterService.AddVesselCertificate(formData)
@@ -610,6 +611,7 @@ loadIssuedBy(){
   }
   openModal() {
     this.chfm.flagStateId.setValue('');
+    this.selected = [];
     if (this.CertificateNumber != null) {
       $('#issueDate').attr("readonly", true);
       $('#expiryDate').attr("readonly", true);
@@ -618,11 +620,16 @@ loadIssuedBy(){
       $('#lastIntermediate').attr("readonly", true);
       $('#nextIntermediate').attr("readonly", true);
     }
+    
+    if(this.IsCertificate!=true){
+    this.fm.certificateNumber.setValue('');
+  }
    this.fileToUpload= new File([],'');
     this.fm.actionType.setValue('');
     this.fm.issuedById.setValue('');
     this.fm.locationName.setValue('');
     this.fm.portId.setValue('');
+    this.fm.shipComponentName.setValue('');
     this.UpdateCertificateData(this.VesselCertificateId);
     $("#openAddModal").modal('show');
   }
@@ -640,6 +647,8 @@ loadIssuedBy(){
 
   getEngPosts(event) {
     this.fm.shipComponentId.setValue(event.shipComponentId);
+    this.chfm.shipComponentId.setValue(event.shipComponentId);
+    this.rfm.shipComponentId.setValue(event.shipComponentId);
     this.certificateForm.controls.shipComponentId.setValue(event.shipComponentId);
   }
 
@@ -715,8 +724,8 @@ loadIssuedBy(){
     this.HasAnnualType = false;
 		this.HasIntermediateType = false;
 		this.RenewalType = false;
-    this.rfm.portId.setValue('');
-    this.rfm.locationName.setValue('');
+    // this.rfm.portId.setValue('');
+    // this.rfm.locationName.setValue('');
     this.historyEditActionType = actionType;
     this.VesselCertificateHistoryId=vesselCertificateHistoryId;
     if(actionType=='Annual'){
@@ -729,8 +738,20 @@ loadIssuedBy(){
     $("#openEditModal").modal('show');
   }
   onSubmitHistory() {
-    if (this.chfm.certificateNumber.value == "") {
+    if (this.IsCertificate==true && this.chfm.certificateNumber.value == "") {
       this.swal.info('Please enter certificate number');
+      return;
+    }
+    if(this.IsFlagStateSpecific == true && this.chfm.flagStateId.value==''){
+      this.swal.info('Please select the flag.');
+      return;
+    }
+    if(this.IsPortSpecific == true && this.chfm.locationName.value==''){
+      this.swal.info('Please select the port.');
+      return;
+    }
+    if(this.IsEquipment == true && this.chfm.shipComponentName.value==''){
+      this.swal.info('Please select the ship component.');
       return;
     }
     if ( this.chfm.expiryDate.value !=null && this.chfm.expiryDate.value !='' &&  this.chfm.issueDate.value > this.chfm.expiryDate.value) {
@@ -829,7 +850,9 @@ loadIssuedBy(){
           if(response.data.portId !=null || response.data.portId >0){
             this.CertificateHistory.controls.locationName.setValue(response.data.locationName)
           }
-         
+          if(response.data.shipComponentId !=null || response.data.shipComponentId >0){
+            this.CertificateHistory.controls.shipComponentName.setValue(response.data.shipComponentName)
+          }
 
           $("#openEditHistoryModal").modal('show');
         }
@@ -850,9 +873,17 @@ loadIssuedBy(){
       .subscribe((response) => {
         if (response.status) {
           this.IssueDate = response.data.issueDate;
-          // this.attachmentTypeForm.patchValue(response.data);
+           this.renewCertificateForm.patchValue(response.data);
           // this.pkey = response.data.attachmentTypeId;
-
+          this.rfm.actionType.setValue('');
+          this.rfm.issueDate.setValue(null);
+          this.rfm.expiryDate.setValue(null);
+          if(response.data.portId !=null || response.data.portId >0){
+            this.renewCertificateForm.controls.locationName.setValue(response.data.codeList.locationName)
+          }
+          if(response.data.shipComponentId !=null || response.data.shipComponentId >0){
+            this.renewCertificateForm.controls.shipComponentName.setValue(response.data.shipComponent.shipComponentName)
+          }
         }
       },
         (error) => {
@@ -862,15 +893,30 @@ loadIssuedBy(){
 
 
   onSubmitRenewal() {
-    if (this.fm.certificateNumber.value == "") {
+    if (this.IsCertificate==true && this.rfm.certificateNumber.value == "") {
       this.swal.info('Please enter certificate number');
       return;
     }
-    if (this.rfm.issueDate.value=='') {
-      this.swal.info('Please enter expiry date and issue date.');
+    if(this.IsFlagStateSpecific == true && this.rfm.flagStateId.value==''){
+      this.swal.info('Please select the flag.');
       return;
     }
-    
+    if(this.IsPortSpecific == true && this.rfm.locationName.value==''){
+      this.swal.info('Please select the port.');
+      return;
+    }
+    if(this.IsEquipment == true && this.rfm.shipComponentName.value==''){
+      this.swal.info('Please select the ship component.');
+      return;
+    }
+    if (this.rfm.issueDate.value=='' || this.rfm.issueDate.value==null) {
+      this.swal.info('Please enter issue date.');
+      return;
+    }
+    if (this.rfm.expiryDate.value=='' || this.rfm.expiryDate.value==null) {
+      this.swal.info('Please enter expiry date.');
+      return;
+    }
 
     if (this.rfm.expiryDate.value!=null && this.rfm.expiryDate.value!='' &&  this.rfm.issueDate.value > this.rfm.expiryDate.value) {
       this.swal.info('Please enter expiry date greater than issue date.');
@@ -937,7 +983,6 @@ loadIssuedBy(){
           this.portData = currentdata.filter(x=>x.locationName!=null && x.isEditable==true);
           this.flagData = currentdata.filter(x=>x.flagStateName!=null && x.isEditable==true);
           this.dataSourceRenewalHistory = response.data;  
-console.log(response.data)
           if(this.IsFlagStateSpecific){
             
           var defnitFlag=currentdata.filter(c=>(c.actionType=="Definitive" || c.actionType=="Interim" || c.actionType=="Short Term")  && c.isEditable==true && c.flagStateName!=null);

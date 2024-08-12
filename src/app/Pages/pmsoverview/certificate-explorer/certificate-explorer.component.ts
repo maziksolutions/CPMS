@@ -478,84 +478,68 @@ export class CertificateExplorerComponent implements OnInit {
     this.loadData(this.flag);
     // this.onPageChange(event);
   }
-  UnArchiveData() {
-    var message = ""
-    var title = "";
-    // if (this.flag == 1) {
-    message = "Un-archived successfully.";
-    title = "you want to un-archive data."
-    // }
-    // else {
-    //   message = "Archived successfully.";
-    //   title = "you want to archive data."
+  // UnArchiveData() {
+  //   var message = ""
+  //   var title = "";
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  //   const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+  //   if (numSelected.length > 0) {
 
-    // }
-    // const numSelected = this.selection.selected;
-    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-    if (numSelected.length > 0) {
+  //     Swal.fire({
+  //       title: 'Are you sure?',
+  //       text: title,
+  //       icon: 'warning',
+  //       showCancelButton: true,
+  //       confirmButtonText: 'Yes',
+  //       cancelButtonText: 'No'
+  //     }).then((result) => {
+  //       if (result.value) {
+  //         this.shipmasterService.UnarchiveCertificateExplorer(numSelected).subscribe(result => {
+  //           this.selection = [];
+  //           this.swal.success(message);
+  //           this.loadData(this.flag);
+  //         })
 
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.UnarchiveCertificateExplorer(numSelected).subscribe(result => {
-            this.selection = [];
-            this.swal.success(message);
-            this.loadData(this.flag);
-          })
+  //       }
+  //     })
 
-        }
-      })
-
-    } else {
-      this.swal.info('Select at least one row')
-    }
+  //   } else {
+  //     this.swal.info('Select at least one row')
+  //   }
 
 
-  }
-  DeleteData() {
-    var message = ""
-    var title = "";
+  // }
+  // DeleteData() {
+  //   var message = ""
+  //   var title = "";
+  //   message = "Archived successfully.";
+  //   title = "you want to archive data."
+  //   const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+  //   if (numSelected.length > 0) {
 
-    // if (this.flag == 1) {
-    //   message = "Un-archived successfully.";
-    //   title = "you want to un-archive data."
-    // }
-    // else {
-    message = "Archived successfully.";
-    title = "you want to archive data."
+  //     Swal.fire({
+  //       title: 'Are you sure?',
+  //       text: title,
+  //       icon: 'warning',
+  //       showCancelButton: true,
+  //       confirmButtonText: 'Yes',
+  //       cancelButtonText: 'No'
+  //     }).then((result) => {
+  //       if (result.value) {
+  //         this.shipmasterService.archiveCertificateExplorer(numSelected).subscribe(result => {
+  //           this.selection = [];
+  //           this.swal.success(message);
+  //           this.loadData(this.flag);
+  //         })
 
-    // }
-    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-    if (numSelected.length > 0) {
+  //       }
+  //     })
 
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.archiveCertificateExplorer(numSelected).subscribe(result => {
-            this.selection = [];
-            this.swal.success(message);
-            this.loadData(this.flag);
-          })
-
-        }
-      })
-
-    } else {
-      this.swal.info('Select at least one row')
-    }
-  }
+  //   } else {
+  //     this.swal.info('Select at least one row')
+  //   }
+  // }
   clearSearchInput() {
     this.sfm.keyword.setValue('');
     this.applyFilter()

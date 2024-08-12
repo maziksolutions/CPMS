@@ -28,14 +28,14 @@
             <option value="Survey">Survey</option>
             <option value="Equipment">Equipment Specific</option>
           </select>
-          <span class="p-l-5 p-r-5 mm-t-3">|</span>
+          <!-- <span class="p-l-5 p-r-5 mm-t-3">|</span> -->
 
-            <select class="form-control form-small form-select" formControlName="status" #docStatus
+            <!-- <select class="form-control form-small form-select" formControlName="status" #docStatus
               (change)="loadData($any($event.target).value)">
               <option selected="" value="0">Active Data</option>
               <option value="1">Archive Data</option>
               <option value="2">All Data</option>
-            </select>
+            </select> -->
             <span class="p-l-5 p-r-5 mm-t-3">|</span>
             <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
               placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
@@ -47,14 +47,14 @@
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
               (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
             <span class="p-l-5 p-r-5 mm-t-3">|</span>
-            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-1 m-r-1" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
+            <!-- <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-1 m-r-1" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
             <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-1 m-r-1" 
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
             <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-1 m-r-1" 
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
-              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a> -->
               <a  class="px-1 m-r-1" (click)="genratePDF()"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Pdf"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-solid fa-file-pdf"></i></a>
@@ -76,7 +76,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th style="width:60px !important;" pResizableColumn>
-            <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+            <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
           </th>
           <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
             <div class="p-d-flex p-jc-between p-ai-center">
