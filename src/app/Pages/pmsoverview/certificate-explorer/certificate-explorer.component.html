@@ -76,7 +76,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th style="width:60px !important;" pResizableColumn>
-            <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
+            <!-- <p-tableHeaderCheckbox ></p-tableHeaderCheckbox> -->
           </th>
           <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
             <div class="p-d-flex p-jc-between p-ai-center">
@@ -165,8 +165,8 @@
       <ng-template pTemplate="body" let-data>
         <tr [ngClass]="{'highlight': (VesselCertificateId==data.vesselCertificateId),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
           <td>
-            <p-tableCheckbox [value]="data"></p-tableCheckbox>
-             &nbsp;
+            <!-- <p-tableCheckbox [value]="data"></p-tableCheckbox>
+             &nbsp; -->
              <a *ngIf="data.isAttached==true" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
           </td>
           <td *ngIf="isColumnVisible('VesselName')">
