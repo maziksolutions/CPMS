@@ -50,6 +50,7 @@ import { CertificateSchedulerComponent } from './certificate-scheduler/certifica
 import { CertificateExplorerComponent } from '../pmsoverview/certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
 import { IssuedByComponent } from './issued-by/issued-by.component';
+import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
 
 @NgModule({
   declarations: [
@@ -86,6 +87,7 @@ import { IssuedByComponent } from './issued-by/issued-by.component';
     VesselCertificateComponent,
     CertificateSchedulerComponent,
     IssuedByComponent,
+    OverdueActivityRatioComponent,
     
   ],
   imports: [

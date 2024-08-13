@@ -1317,6 +1317,35 @@ removeCertAttachment(vesselCertificateHistoryId): Observable < any > {
 //#endregion
 
 //#endregion
+
+//#region OverdueActivityRatio
+getOverdueActivityRatios(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}overdueActivityRatios/${status}`, httpOptions);
+}
+getOverdueActivityRatioss(formData): Observable<any> {  
+  
+  return this.httpClient.get<any[]>(`${this.linkurl}OverdueActivityRatioss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+
+addOverdueActivityRatio(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addOverdueActivityRatio', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+getOverdueActivityRatioById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'OverdueActivityRatio/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+UnarchiveOverdueActivityRatio(overdueActivityRatios: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnarchiveOverdueActivityRatio/`, overdueActivityRatios, httpOptions);  
+}
+archiveOverdueActivityRatio(attachmentType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveOverdueActivityRatio/`, attachmentType, httpOptions);  
+} 
+
+//#endregion
+
+
 GetPortList(status): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterPortInfo/${status}`, httpOptions);
 }

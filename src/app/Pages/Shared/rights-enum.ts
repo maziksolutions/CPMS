@@ -29,6 +29,7 @@ export enum registerNavEnum {
     flagState = 'flagState',
     vesselCertificate = 'vesselCertificate',
     issuedBy = 'issuedBy',
+    overdueActivityRatio= 'overdueActivityRatio',
   }
   export enum unitMasterNavEnum {
   

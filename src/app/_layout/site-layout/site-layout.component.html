@@ -262,7 +262,14 @@
                          </div>
                        </a>
                      </li>
-
+                     <li  aria-expanded="false" *ngIf="rights[18]?.viewRight" class="nav-item">
+                      <a class="nav-link"
+                             routerLink="/master/overdueActivityRatio" aria-expanded="false"
+                             >
+                             <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Overdue Activity Ratio</span>
+                             </div>
+                           </a>
+                         </li>
 
                 </ul>
                 <a class="nav-link dropdown-indicator" href="#master" role="button" data-bs-toggle="collapse"
@@ -502,8 +509,7 @@
                   id="dashboards">Modules</a>
                 <div class="dropdown-menu dropdown-menu-card border-0 mt-0" aria-labelledby="dashboards">
                   <div class="bg-white dark__bg-1000 rounded-3 py-2">
-                    <a *ngIf="PMS_View" class="dropdown-item link-600 fw-medium" routerLink="/pmsOverview/pmsOverview">PMS
-                      Link</a>
+                    <a *ngIf="PMS_View" class="dropdown-item link-600 fw-medium" routerLink="/pmsOverview/pmsOverview">PMS Link</a>
                     <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" href="#">QHSE Link</a>                   
                     <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="{{purchaseUrl}}/login?pms={{userId}}" target="_blank">Purchase Link</a>
                            

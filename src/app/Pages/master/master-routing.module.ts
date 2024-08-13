@@ -35,6 +35,7 @@ import { CertificateSchedulerComponent } from './certificate-scheduler/certifica
 import { CertificateExplorerComponent } from '../pmsoverview/certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
 import { IssuedByComponent } from './issued-by/issued-by.component';
+import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
 
 const routes: Routes = [
   {
@@ -70,6 +71,7 @@ const routes: Routes = [
       {path: 'vesselCertificate',component: VesselCertificateComponent,canActivate:[Guard]},  
       { path: 'certificateScheduler', component: CertificateSchedulerComponent,canActivate:[Guard]}, 
       { path: 'issuedBy', component: IssuedByComponent,canActivate:[Guard]}, 
+      { path: 'overdueActivityRatio', component: OverdueActivityRatioComponent,canActivate:[Guard]},
       //{ path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
       
       
