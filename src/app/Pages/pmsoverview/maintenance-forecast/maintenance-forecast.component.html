@@ -726,7 +726,7 @@
                     </div>
                     <!-- <hr class="mb-3"> -->
                     <div class="tab-content">
-                      <div class="accordion-collapse collapse mb-3" id="calenderMtoP" >
+                      <div class="accordion-collapse collapse mb-3" id="calenderMtoP">
                         <div class="row">
                           <div class="col-md-11 mx-auto">
                         <div class="row">
@@ -1878,14 +1878,14 @@
                                 &nbsp;
                                 <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
                                 
-                                <a *ngIf="data.isPostpone=='1'" class="text-warning " style="float: center;" href="javascript:void(0)" 
-                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                                <a *ngIf="data.postponeStatus=='Waiting For First Approval' || data.postponeStatus=='Waiting For Second Approval'" class="text-warning " style="float: center;" href="javascript:void(0)" 
+                                pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
-                                <a *ngIf="data.isPostpone=='3'" class="text-danger " style="float: center;" href="javascript:void(0)" 
-                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                                <a *ngIf="data.postponeStatus=='Rejected'" class="text-danger " style="float: center;" href="javascript:void(0)" 
+                                pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
-                                <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
-                                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                                <a *ngIf="data.postponeStatus=='Approved'" class="text-success " style="float: center;" href="javascript:void(0)" 
+                                pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
                                 <a *ngIf="data.isHidden==true"  href="javascript:void(0);" style="color: #333; float: right;" pTooltip="Hidden Defect" tooltipPosition="bottom">
                                   <i class="fas fa-eye-slash" aria-hidden="true" ></i></a>
