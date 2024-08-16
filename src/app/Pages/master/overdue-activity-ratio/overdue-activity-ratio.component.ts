@@ -31,11 +31,11 @@ export class OverdueActivityRatioComponent {
   constructor(private fb: FormBuilder,
     private shipmasterService: ShipmasterService, private swal: SwalToastService,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService) { }
-    // ngOnDestroy() {
-    //   $('#overdueActivityRatio').removeClass('active');
-    // }
+    ngOnDestroy() {
+      $('#overdueActivityRatio').removeClass('active');
+    }
     ngOnInit(): void {
-      //$('#overdueActivityRatio').addClass('active');
+      $('#overdueActivityRatio').addClass('active');
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {
