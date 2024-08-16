@@ -120,7 +120,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
           if (response.status) {
             this.maintenanceReferenceForm.patchValue(response.data);
             this.pkey = response.data.referenceId;
-  
+            this.cancelEditComponent();
           }
         },
           (error) => {

@@ -125,11 +125,11 @@ console.log(error);
         if (response.status) {
           this.maintenanceProcedureForm.patchValue(response.data);
           this.pkey = response.data.procedureId;
-
+          this.cancelEditComponent();
         }
       },
         (error) => {
-
+          console.log(error);
         });
   }
   loadattachment(status: number) {
@@ -169,7 +169,7 @@ console.log(error);
     editComponent()
     {
       $("#tab1 :input").attr("disabled", false);
-    
+
       $("#btnSubmit").attr("disabled", false);
       $("#btnEdit").attr("disabled", false);
     
