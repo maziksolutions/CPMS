@@ -334,28 +334,27 @@
 
 
 
-                        <a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
-                          data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="View Certificate"
-                          tooltipPosition="bottom"><i class="fas fa-paperclip me-2"></i>View Certificate</a>
+                        <!-- <a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
+                          data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" ><i class="fas fa-paperclip me-2"></i>View Certificate</a> -->
 
 
 
                         <a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
                           data-bs-toggle="tooltip" *ngIf="data.isEditable==true" data-bs-placement="top" aria-label=""
-                          pTooltip="Edit" (click)="getEditModalHistory(data.vesselCertificateHistoryId)"
-                          tooltipPosition="bottom"><i class="fas fa-edit text-primary"></i> Edit Certificate</a>
+                           (click)="getEditModalHistory(data.vesselCertificateHistoryId)"
+                          ><i class="fas fa-edit text-primary"></i> Edit Certificate</a>
 
                         <a *ngIf="this.CertificateNumber!=null && data.isEditable==true" type="button"
                           class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
-                          data-bs-placement="top" aria-label="" pTooltip="Remove Certificate"
-                          (click)="removeRenewalHistory(data.vesselCertificateHistoryId)" tooltipPosition="bottom"><i
+                          data-bs-placement="top" aria-label="" 
+                          (click)="removeRenewalHistory(data.vesselCertificateHistoryId)" ><i
                             class="fas fa-trash text-danger me-2"></i>Remove Certificate</a>
 
                         <a *ngIf="this.CertificateNumber!=null && data.isEditable==true" type="button"
                           class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
-                          data-bs-placement="top" aria-label="" pTooltip="Renew Certificate"
+                          data-bs-placement="top" aria-label="" 
                           (click)="getEditModalData(data.actionType,data.vesselCertificateHistoryId)"
-                          tooltipPosition="bottom"><i class="fas fa-sync-alt me-2"></i>Renew Certificate</a>
+                          ><i class="fas fa-sync-alt me-2"></i>Renew Certificate</a>
                         <!-- <div class="dropdown-divider"></div> -->
                         <!-- <a class="dropdown-item" href="#">Stock Reconciliation</a> -->
                         <!-- <div class="dropdown-divider"></div> -->
