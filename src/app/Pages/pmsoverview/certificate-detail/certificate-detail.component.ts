@@ -521,6 +521,10 @@ loadIssuedBy(){
     }
   }
   onSubmit() {
+    if(this.fm.actionType.value==''){
+      this.swal.info('Please select the action type.');
+      return;
+    }
     if(this.IsFlagStateSpecific == true && this.fm.flagStateId.value==''){
       this.swal.info('Please select the flag.');
       return;

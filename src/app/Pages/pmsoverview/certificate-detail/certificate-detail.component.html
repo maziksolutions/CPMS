@@ -481,21 +481,29 @@
                 <div  *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag</h6>
                   <fieldset class="form-group mb-0">
-                    <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
-                    formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
+                  <div class="dropdownwithset">
+                    <p-dropdown 
+                    [options]="flags"
+                    optionLabel="flagStateName"
+                    dataKey="flagStateId" 
+                     optionValue="flagStateId"
+                    formControlName="flagStateId"
+                    [filter]="true"
+                    filterBy="flagStateName"
+                    [showClear]="true"
                     placeholder="Select Flag State Type">
                     <ng-template pTemplate="flags" let-selectedOption>
                       <div class="flex align-items-center gap-2">
-                        <div>{{ selectedOption.flagStateName }}</div>
+                          <div>{{ selectedOption.flagStateName }}</div>
                       </div>
-                    </ng-template>
-                    <ng-template let-component pTemplate="item">
-                      <div class="flex align-items-center gap-2">
-                        <div>{{ component.flagStateName }}</div>
-                      </div>
-                    </ng-template>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.flagStateName }}</div>
+                    </div>
+                </ng-template>        
                   </p-dropdown>
-
+                </div>
                   </fieldset>
                 </div>
 
@@ -765,9 +773,11 @@
      
                  </fieldset>
                 </div>
+                
                 <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag State</h6>
-                  <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                  <fieldset class="form-group mb-0">
+                  <!-- <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
                   formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
                   placeholder="Select Flag State Type">
                   <ng-template pTemplate="flags" let-selectedOption>
@@ -780,7 +790,31 @@
                       <div>{{ component.flagStateName }}</div>
                     </div>
                   </ng-template>
-                </p-dropdown>
+                </p-dropdown> -->
+                <div class="dropdownwithset">
+                <p-dropdown 
+                    [options]="flags"
+                    optionLabel="flagStateName"
+                    dataKey="flagStateId" 
+                     optionValue="flagStateId"
+                    formControlName="flagStateId"
+                    [filter]="true"
+                    filterBy="flagStateName"
+                    [showClear]="true"
+                    placeholder="Select Flag State Type">
+                    <ng-template pTemplate="flags" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.flagStateName }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.flagStateName }}</div>
+                    </div>
+                </ng-template>    
+                  </p-dropdown>
+                </div> 
+                </fieldset>
                 </div>
                 <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
                   <h6 class="text-900 mb-2">Ship Component</h6>
@@ -860,7 +894,7 @@
                 </div>
                 <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag State</h6>
-                    <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                    <!-- <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
                     formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
                     placeholder="Select Flag State Type">
                     <ng-template pTemplate="flags" let-selectedOption>
@@ -873,7 +907,32 @@
                         <div>{{ component.flagStateName }}</div>
                       </div>
                     </ng-template>
+                  </p-dropdown> -->
+                  <fieldset class="form-group mb-0">
+                    <div class="dropdownwithset">
+                  <p-dropdown 
+                    [options]="flags"
+                    optionLabel="flagStateName"
+                    dataKey="flagStateId" 
+                     optionValue="flagStateId"
+                    formControlName="flagStateId"
+                    [filter]="true"
+                    filterBy="flagStateName"
+                    [showClear]="true"
+                    placeholder="Select Flag State Type">
+                    <ng-template pTemplate="flags" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.flagStateName }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.flagStateName }}</div>
+                    </div>
+                </ng-template>        
                   </p-dropdown>
+                </div>
+                </fieldset>
                 </div>
                 <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
                   <h6 class="text-900 mb-2">Ship Component</h6>

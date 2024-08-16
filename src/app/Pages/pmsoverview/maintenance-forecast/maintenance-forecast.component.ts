@@ -43,7 +43,7 @@ export class MaintenanceForecastComponent implements OnInit {
   view: CalendarView = CalendarView.Month;
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
-  viewDate: Date = new Date();
+  viewDate: Date = new Date();files: any;
   directCardPageTotal: number = 0;
   postponePageTotalSearch: number;
   viewDate1: Date = new Date();
@@ -219,7 +219,8 @@ export class MaintenanceForecastComponent implements OnInit {
   NextScheduleDate: any;
   EstScheduleDate: any;
   AlternateFrequency: any;
-  Frequency: any;
+  Frequency: any;fileName:string;
+  fileSize:any;
   events: CalendarEvent[] = [];
   DueCounts: any;
   ClickDate: any;
@@ -4906,7 +4907,12 @@ this.fillattachmenttype();
     else
       this.swal.error('Please select defect to postpone.')
   }
-
+  handleFileInput(file: any) {
+    this.files = file.target.files;
+    this.fileName = file.target.name;
+    this.fileSize = file.target.size;
+    this.fileToUpload = this.files.item(0);
+  }
   defectpostPone() {
     var flag;
     let defectPostpone: any[] = [];
@@ -4941,6 +4947,7 @@ this.fillattachmenttype();
               firstApprover: $('#defectAssigneTo' + defectId).val(),
               reasonId: $('#defectPostponeReason' + defectId).val(),
               remarks: $('#defectPostponeRemarks' + defectId).val(),
+              attachment: $(defectId+'-'+'#attachment' + defectId).val(),
               // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
               // vesselId: ,  
             })
@@ -4963,10 +4970,15 @@ this.fillattachmenttype();
     else {
       if (defectPostpone.length > 0) {
         const formData = new FormData();
+
+        if (this.fileToUpload != null) {
+          formData.append('file', this.fileToUpload, this.fileToUpload.name)
+        }
+
         formData.append('data', JSON.stringify(defectPostpone));
         this.shipmasterService.defectPostpone(formData).subscribe(data => {
           if (data.message) {
-            this.swal.success('defect postponed successfully.')
+            this.swal.success('defect postponed successfully.');
             this.selectionDefect = [];
             this.closeModalDefectpostpone();
             this.loadDefectData(0);

@@ -10,6 +10,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import * as moment from 'moment';
 declare let Swal ,$: any;
 @Component({
   selector: 'app-overdue-activity-ratio',
@@ -240,10 +241,8 @@ if(this.fm.toDate.value<this.fm.fromDate.value){
                 this.swal.success(message);
                 this.loadData(this.flag);
               })
-    
             }
           })
-    
         } else {
           this.swal.info('Select at least one row')
         }
@@ -271,6 +270,12 @@ if(this.fm.toDate.value<this.fm.fromDate.value){
         });
       }
       exportAsXLSX(data: any[]): void {
+
+        data = data.map(item => ({
+          TMSA: item.tmsa, SocatraTMSA: item.socatraTMSA , FromDate: moment(new Date(item.fromDate)).format("DD-MMM-YYYY"), ToDate: moment(new Date(item.toDate)).format("DD-MMM-YYYY"), 
+    
+        }))
+
         data.forEach((item) => {
           delete item.overdueActivityRatioId,
             delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
