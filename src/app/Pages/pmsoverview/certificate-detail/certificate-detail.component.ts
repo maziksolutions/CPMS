@@ -53,13 +53,12 @@ export class CertificateDetailComponent implements OnInit {
   IssueDate: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
-  // ngOnDestroy() {
-  //   $('#certificateExplorer').removeClass('active');
-  // }
+  ngOnDestroy() {
+    $('#certificateExplorer').removeClass('active');
+  }
 
   ngOnInit(): void {
     $('#certificateExplorer').addClass('active');
-    
     this.VesselCertificateId =atob(this.route.snapshot.paramMap.get('id')!);
 
     const userSession = localStorage.getItem(Keys.token);
@@ -521,6 +520,10 @@ loadIssuedBy(){
     }
   }
   onSubmit() {
+    if(this.fm.actionType.value==''){
+      this.swal.info('Please select the action type.');
+      return;
+    }
     if(this.IsFlagStateSpecific == true && this.fm.flagStateId.value==''){
       this.swal.info('Please select the flag.');
       return;

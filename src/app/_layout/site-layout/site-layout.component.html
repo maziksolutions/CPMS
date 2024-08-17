@@ -110,7 +110,7 @@
                         class="fas fa-cog"></span></span><span class="nav-link-text ps-1">Configuration</span>
                   </div>
                 </a>
-                <ul class="nav collapse" id="config" [ngClass]="{'show': routeUrl=='master'}">
+                <ul class="nav collapse" id="config" [ngClass]="{'show': routeUrl=='config'}">
                   <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/logs"
                     aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Logs</span>
@@ -262,14 +262,12 @@
                          </div>
                        </a>
                      </li>
-                     <li  aria-expanded="false" *ngIf="rights[18]?.viewRight" class="nav-item">
-                      <a class="nav-link"
-                             routerLink="/master/overdueActivityRatio" aria-expanded="false"
-                             >
-                             <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Overdue Activity Ratio</span>
-                             </div>
-                           </a>
-                         </li>
+                         <li routerLinkActive="active" *ngIf="rights[18]?.viewRight" class="nav-item"><a class="nav-link"
+                          routerLink="/master/overdueActivityRatio" aria-expanded="false">
+                          <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Overdue Activity Ratio</span>
+                          </div>
+                        </a>
+                      </li>
 
                 </ul>
                 <a class="nav-link dropdown-indicator" href="#master" role="button" data-bs-toggle="collapse"

@@ -553,9 +553,13 @@ getDefectNumber(defectId, status):Observable<any>{
 }
 
 
-defectPostpone(formData): Observable < any > { 
-  return this.httpClient.post<any> (`${this.linkurl}defectPostpone`, formData);  
-} 
+// defectPostpone(formData): Observable < any > { 
+//   return this.httpClient.post<any> (`${this.linkurl}defectPostpone`, formData);  
+// } 
+defectPostpone(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'defectPostpone', formData)
+  .pipe(catchError(this.handleError));
+}
 GetDefectPostponeList(defectId):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeList/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));

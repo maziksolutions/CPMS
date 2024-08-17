@@ -59,7 +59,6 @@
 
 <div class="card mb-3">
     <div class="card-body">
-        <div class="table-responsive scrollbar">
           <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="storeId" [resizableColumns]="true" [rows]="20"
           responsiveLayout="stack"
           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -158,6 +157,5 @@
         <div class="flex justify-content-center">
             <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
         </div>
-    </div>
     </div>
 </div>
