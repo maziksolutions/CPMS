@@ -4923,18 +4923,18 @@ this.fillattachmenttype();
       if (defectId > 0) {
         if ($('#defectPostponeRemarks' + defectId).val() != null && $('#defectPostponeRemarks' + defectId).val() != undefined && $('#defectPostponeRemarks' + defectId).val() == '') {
           flag = 'Remarks Missing';
-          alert(flag)
+          //alert(flag)
           return;
         }
         else if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
           flag = 'PostponeDate Missing';
-          alert(flag)
+          //alert(flag)
           return;
         }
 
         else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
           flag = 'Reason Missing';
-          alert(flag)
+          //alert(flag)
           return;
         }
         else {
