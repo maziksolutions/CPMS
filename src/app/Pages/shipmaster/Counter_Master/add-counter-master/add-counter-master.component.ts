@@ -71,7 +71,7 @@ export class AddCounterMasterComponent implements OnInit{
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     $('#counterMaster').addClass('active');
     this.CounterId = atob(this.route.snapshot.paramMap.get('id')!);
-    this.VesselId = this.route.snapshot.paramMap.get('vesselId');
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
 
     this.counterMasterForm = this.fb.group({
       counterId: [0],
