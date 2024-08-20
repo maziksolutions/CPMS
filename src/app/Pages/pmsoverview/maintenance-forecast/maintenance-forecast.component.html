@@ -4406,10 +4406,15 @@
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>
                     <td *ngIf="item.isPostpone!=1 && item.defectStatus!='Closed'">
-                      <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                      <!-- <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
                         Select New File</a>
                       <input style="display: none"  #attachments type="file"
-                        (change)="handleFileInput($event)" #fileInput id='{{"attachment"+item.defectId}}'/>
+                        (change)="handleFileInput($event)" #fileInput id='{{"attachment"+item.defectId}}'/> -->
+                        <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                          Select File</a>                
+      
+                        <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostpone($event,item.defectId)" #fileInput
+                          multiple="true" />
                     </td>
                     <td style="color: red !important;" colspan="4" *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Postpone not allowed for this defect (Either closed or postpone already in progress.).</td>
                   </tr>

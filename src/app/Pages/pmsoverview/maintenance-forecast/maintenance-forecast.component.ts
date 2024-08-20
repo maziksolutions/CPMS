@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { CalendarView, CalendarEvent, CalendarMonthViewDay } from 'angular-calendar';
 import { EventColor } from 'calendar-utils';
-import { RightsModel } from '../../Models/page-rights';
+import { RightsModel,files } from '../../Models/page-rights';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -53,6 +53,7 @@ export class MaintenanceForecastComponent implements OnInit {
     action: string;
     event: CalendarEvent;
   };
+  fileDefectId:any;
   MtoPtilesType: any;
   datasourceCalMtoP: any[];
   directTilesType: string;
@@ -202,7 +203,7 @@ export class MaintenanceForecastComponent implements OnInit {
   FileName: string = "Choose file";
   fileList: File[] = [];defectlistOfFiles: any[] = [];
   attachmenttypelist: any;
-  fileToUpload: File; fileUrl;
+  fileToUpload: File; fileUrl;fileListDefectPostpone: files[] = [];
   VesselsId: any;
   targetLoc: string;
   rights: RightsModel;
@@ -548,6 +549,7 @@ export class MaintenanceForecastComponent implements OnInit {
       assigneTo: [''],
     });
 
+
     this.dropdownComponentSetting = {
       singleSelection: false,
       idField: 'componentId',
@@ -585,6 +587,7 @@ export class MaintenanceForecastComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
+    
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -683,6 +686,7 @@ export class MaintenanceForecastComponent implements OnInit {
   get cPOfm() { return this.CalendarPostponeForm.controls };
   get dfm() { return this.defectForm.controls };
   get dpfm() { return this.defectPostponeForm.controls };
+  
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
     this.dataJobPlanSource = this.selection;
@@ -4134,7 +4138,29 @@ this.fillattachmenttype();
       this.FileName = "Choose file";
     }
   }
-
+  FileSelectDefectPostpone(event,defectId) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.fileToUpload = file;
+      this.FileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.myFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+          this.fileList.push(selectedFile);
+          this.listOfFiles.push(selectedFile);
+          this.fileListDefectPostpone.push({
+            id:defectId,
+            file:selectedFile,
+            fileName:""
+                      });
+          this.fileDefectId=defectId;
+        }
+      }
+    } else {
+      this.FileName = "Choose file";
+    }
+  }
 
   removeSelectedFile(index) {
     // Delete the item from fileNames list
@@ -4902,6 +4928,7 @@ this.fillattachmenttype();
     if (this.selectionDefect.length > 0) {
       $("#openModalDefectPostpone").modal('show');
       this.dataDefectPostpone = this.selectionDefect;
+      this.fileListDefectPostpone= [];
     }
 
     else
@@ -4921,12 +4948,12 @@ this.fillattachmenttype();
       var vesselId = $(this).find("span:first").html();
       var tagetDate = $(this).find("b:first").html();
       if (defectId > 0) {
-        if ($('#defectPostponeRemarks' + defectId).val() != null && $('#defectPostponeRemarks' + defectId).val() != undefined && $('#defectPostponeRemarks' + defectId).val() == '') {
-          flag = 'Remarks Missing';
-          alert(flag)
-          return;
-        }
-        else if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
+        // if ($('#defectPostponeRemarks' + defectId).val() != null && $('#defectPostponeRemarks' + defectId).val() != undefined && $('#defectPostponeRemarks' + defectId).val() == '') {
+        //   flag = 'Remarks Missing';
+        //   alert(flag)
+        //   return;
+        // }
+         if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
           flag = 'PostponeDate Missing';
           alert(flag)
           return;
@@ -4947,7 +4974,6 @@ this.fillattachmenttype();
               firstApprover: $('#defectAssigneTo' + defectId).val(),
               reasonId: $('#defectPostponeReason' + defectId).val(),
               remarks: $('#defectPostponeRemarks' + defectId).val(),
-              attachment: $(defectId+'-'+'#attachment' + defectId).val(),
               // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
               // vesselId: ,  
             })
@@ -4969,21 +4995,25 @@ this.fillattachmenttype();
     }
     else {
       if (defectPostpone.length > 0) {
-        const formData = new FormData();
 
-        if (this.fileToUpload != null) {
-          formData.append('file', this.fileToUpload, this.fileToUpload.name)
-        }
-
-        formData.append('data', JSON.stringify(defectPostpone));
-        this.shipmasterService.defectPostpone(formData).subscribe(data => {
-          if (data.message) {
-            this.swal.success('defect postponed successfully.');
-            this.selectionDefect = [];
-            this.closeModalDefectpostpone();
-            this.loadDefectData(0);
-          }
-        })
+        defectPostpone.forEach(element => {
+        
+          const formData = new FormData();  
+          formData.append('data', JSON.stringify(element));
+          if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)
+            {
+           var file=this.fileListDefectPostpone.filter(x=>x.id==element.defectId)[0].file;  
+          formData.append('file', file,file.name);
+            }         
+          this.shipmasterService.defectPostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('defect postponed successfully.');
+              this.selectionDefect = [];
+              this.closeModalDefectpostpone();
+              this.loadDefectData(0);
+            }
+          })  
+});        
       }
       else {
         this.swal.error('Please select valid defects to postpone.');
@@ -4999,6 +5029,7 @@ this.fillattachmenttype();
     this.dpfm.assigneTo.setValue('');
     $("#openModalDefectPostpone").modal('hide');
     this.selectionDefect = [];
+    this.fileListDefectPostpone= [];
   }
 
   // openDefectPostponeList(defectId) {
@@ -5012,6 +5043,7 @@ this.fillattachmenttype();
   closeModalDefectpostponeList() {
     $("#openModalDefectPostponeList").modal('hide');
     this.selectionDefect = [];
+    
   }
 
 
