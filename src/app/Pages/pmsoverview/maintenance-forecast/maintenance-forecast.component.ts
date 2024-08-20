@@ -4955,13 +4955,13 @@ this.fillattachmenttype();
         // }
          if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
           flag = 'PostponeDate Missing';
-          alert(flag)
+          //alert(flag)
           return;
         }
 
         else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
           flag = 'Reason Missing';
-          alert(flag)
+          //alert(flag)
           return;
         }
         else {
