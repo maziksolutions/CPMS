@@ -10,3 +10,9 @@ export class RightsModel{
     showHiddenDefect:boolean;
     editDefectComment:boolean;
     }
+
+    export class files{
+        id:number;
+        file:File;
+        fileName:string;
+    }
