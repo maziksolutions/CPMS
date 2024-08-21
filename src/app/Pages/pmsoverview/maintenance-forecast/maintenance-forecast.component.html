@@ -4563,12 +4563,14 @@
                   <th style="width: 130px;">Assign To Second Approver</th>
                   <th>Action</th>                  
                   <th>Remarks</th>
+                  <th>&nbsp;</th>
                 </tr>
                 <tr *ngFor="let postpone of dataDefectPostponeApprove">
                   <td>
                     <label id="{{postpone.defectPostponeId}}"
                       class="m-l-5">{{postpone.defectNumber}}</label>
                     <span hidden>{{postpone.defectId}}</span>
+                    <b hidden>{{postpone.vesselId}}</b>
                   </td>
                   <td>
                     {{postpone.categoryName}}
@@ -4609,6 +4611,16 @@
                   !=this.UserId ) ||
                   (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
                   !=this.UserId )  || postpone.status=='Closed'">Postpone approval or reject not allowed for this defect (Either closed or postpone already in progress.).</td>
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  ==this.UserId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.UserId ) && postpone.status!='Closed'">
+<a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+  Select File</a>                
+
+<input style="display: none" #attachments type="file" (change)="FileSelectDefectPostponeApproval($event,postpone.defectId)" #fileInput
+  multiple="true" />
+                  </td>
                 </tr>
               </table>
             </div>

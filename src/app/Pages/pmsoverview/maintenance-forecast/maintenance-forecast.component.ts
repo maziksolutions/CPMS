@@ -204,7 +204,7 @@ export class MaintenanceForecastComponent implements OnInit {
   fileList: File[] = [];defectlistOfFiles: any[] = [];
   attachmenttypelist: any;
   fileToUpload: File; fileUrl;fileListDefectPostpone: files[] = [];
-  VesselsId: any;
+  VesselsId: any;fileListDefectPostponeApproval: files[] = [];
   targetLoc: string;
   rights: RightsModel;
   SearchPagination: string;
@@ -533,7 +533,7 @@ export class MaintenanceForecastComponent implements OnInit {
       attachmentTypeId: ['', [Validators.required]],
       tableName: ['tblDefectPostpone'],
       tablePkeyId: [],
-      pageName: ['Defect Postpone'],
+      pageName: ['Defect Postpone Approval'],
       attachment: [''],
       description: [''],
       vesselId: []
@@ -4169,7 +4169,29 @@ this.fillattachmenttype();
     this.fileList.splice(index, 1);
   }
 
-
+  FileSelectDefectPostponeApproval(event,defectId) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.fileToUpload = file;
+      this.FileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.myFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+          this.fileList.push(selectedFile);
+          this.listOfFiles.push(selectedFile);
+          this.fileListDefectPostponeApproval.push({
+            id:defectId,
+            file:selectedFile,
+            fileName:""
+                      });
+          this.fileDefectId=defectId;
+        }
+      }
+    } else {
+      this.FileName = "Choose file";
+    }
+  }
 
   fillattachmenttype() {
     this.typemasterService.getAttachmentTypes(0)
@@ -5053,6 +5075,7 @@ this.fillattachmenttype();
     $("#tblPostponeApproveDefect tr").each(function () {
       var defectPostponeId = $(this).find("label:first").attr('id');
       var defectId = $(this).find("span:first").html();
+      var vesselId = $(this).find("b:first").html();
       if (defectPostponeId > 0) {
 
         if ($('#Remarks' + defectPostponeId).val() == '') {
@@ -5062,6 +5085,7 @@ this.fillattachmenttype();
         else {
           defJson.push({
             defectPostponeId: defectPostponeId,
+            vesselId:vesselId,
             defectId:defectId,
             postponeStatus: $('#Action' + defectPostponeId).val(),
             approvalRemarks: $('#Remarks' + defectPostponeId).val(),
@@ -5076,17 +5100,32 @@ this.fillattachmenttype();
       flag = '';
     }
     else {
-      const formData = new FormData();
-      formData.append('data', JSON.stringify(defJson));
-      this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
-        if (data.message) {
-          this.swal.success('Postpone status update successfully.')
-          this.selectionPost = [];
-          this.closeDefectsPostponeApprove();
-          this.loadDefectData(0);
-          this.loadDefectPostpone(0);
-        }
-      })
+      if (defJson.length > 0) {
+        defJson.forEach(element => {
+          const formData = new FormData();
+          formData.append('data', JSON.stringify(element));
+          if(this.fileListDefectPostponeApproval.filter(x=>x.id==element.defectId).length>0)
+            {
+           var file=this.fileListDefectPostponeApproval.filter(x=>x.id==element.defectId)[0].file;  
+          formData.append('file', file,file.name);
+            }  
+          this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('Postpone status update successfully.')
+              this.selectionPost = [];
+              this.closeDefectsPostponeApprove();
+              this.loadDefectData(0);
+              this.loadDefectPostpone(0);
+            }
+          })
+        });
+      }
+      else {
+        this.swal.error('Please select valid defects to postpone approval.');
+      }
+
+
+     
     }
   }
 
@@ -5333,7 +5372,7 @@ CloseDefectAttachment() {
 
 loadDefectAttachment(status: number) {
   this.selectionDefectAttachment = [];
-  this.shipmasterService.getmattachment(status, 'Defect Postpone', this.DefectPostponeId)
+  this.shipmasterService.getmattachment(status, 'Defect Postpone Approval', this.DefectPostponeId)
     .subscribe(response => {
       this.flagDefectAttac = status;
       this.defectAttachmentdataSource = response.data;
@@ -5415,7 +5454,7 @@ submitDefectAttachmentfrm(form: any) {
   
   this.datfm.tablePkeyId.setValue(this.DefectPostponeId);
   this.datfm.tableName.setValue('tblDefectPostpone');
-  this.datfm.pageName.setValue('Defect Postpone');
+  this.datfm.pageName.setValue('Defect Postpone Approval');
   this.datfm.vesselId.setValue(this.DefectVesselId);
   let formValues = form.value;
   formValues.defectPostponeId = this.DefectPostponeId;

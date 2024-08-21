@@ -44,7 +44,7 @@ export class StoreMasterComponent implements OnInit{
         this.router.navigateByUrl('/login');
       }
       this.StoreId = atob(this.route.snapshot.paramMap.get('id')!);
-      this.route.params.subscribe(params => { this.Id = params['id']; });
+      //this.route.params.subscribe(params => { this.Id = params['id']; });
   
       this.searchForm = this.fb.group({
         pageNumber: [''],
