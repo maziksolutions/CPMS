@@ -51,6 +51,7 @@ export class CertificateDetailComponent implements OnInit {
   urlToOpen: any="";
   urlToEdit: string | null;
   IssueDate: any;
+  targetLoc: string;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   ngOnDestroy() {
@@ -173,7 +174,7 @@ export class CertificateDetailComponent implements OnInit {
       shipComponentName:[''],
       shipComponentId:[''],
     });
-
+    this.targetLoc = environment.location;
     this.loadFlagData();
     this.UpdateCertificateData(this.VesselCertificateId);
     this.loadRenewalHistory();
