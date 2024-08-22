@@ -3726,7 +3726,7 @@ this.loadUser();
       this.swal.info("JSA required. Please complete JSA before job completion.")
     }
     else {
-      this.router.navigate(['/pmsOverview/jobCompletion/' + shipComponentJobLinkId + '/' + workOrderId])
+      this.router.navigate(['/pmsOverview/jobCompletion/' + this.getLink(shipComponentJobLinkId) + '/' + this.getLink(workOrderId)])
       // [routerLink]="['/pmsOverview/jobCompletion',row.shipComponentJobLinkId,row.workOrderId]"
     }
   }

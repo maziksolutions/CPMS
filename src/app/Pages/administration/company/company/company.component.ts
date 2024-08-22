@@ -67,27 +67,18 @@ export class CompanyComponent  implements OnInit {
     }
   
     loadData(status: number) {
-      if(this.Id>0)
-      {
-        
+      if (this.Id !='0') {
         this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
-        this.pageNumber=this.sfm.pageNumber.value;
-        this.rows=this.sfm.pageSize.value;  
-        this.sfm.excel.setValue('False');
-        this.userManagementService.getCompany(this.searchForm.value)
-        .subscribe(response => {
-          //localStorage.removeItem('searchCompany');
-          this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-  
-        });
+        this.pageNumber = this.sfm.pageNumber.value;
+        this.rows = this.sfm.pageSize.value;
+        this.Id ='0'
       }
-      else
-      {
+      else {
         this.sfm.pageNumber.setValue(this.pageNumber);
         this.sfm.pageSize.setValue(this.rows);
+      }
+        // this.sfm.pageNumber.setValue(this.pageNumber);
+        // this.sfm.pageSize.setValue(this.rows);
         this.sfm.excel.setValue('False');
         localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.value))
         this.userManagementService.getCompany(this.searchForm.value)
@@ -98,7 +89,6 @@ export class CompanyComponent  implements OnInit {
   
         });
   
-      }    
     }
   
     loadcompanies() {
