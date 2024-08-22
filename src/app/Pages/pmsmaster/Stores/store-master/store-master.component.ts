@@ -44,7 +44,7 @@ export class StoreMasterComponent implements OnInit{
         this.router.navigateByUrl('/login');
       }
       this.StoreId = atob(this.route.snapshot.paramMap.get('id')!);
-      //this.route.params.subscribe(params => { this.Id = params['id']; });
+      this.Id = atob(this.route.snapshot.paramMap.get('id')!);
   
       this.searchForm = this.fb.group({
         pageNumber: [''],
@@ -82,10 +82,9 @@ export class StoreMasterComponent implements OnInit{
         this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
         this.pageNumber = this.sfm.pageNumber.value;
         this.rows = this.sfm.pageSize.value;
-        this.Id !='0'
+        this.Id ='0'
       }
       else {
-  
         this.sfm.pageNumber.setValue(this.pageNumber);
         this.sfm.pageSize.setValue(this.rows);
       }

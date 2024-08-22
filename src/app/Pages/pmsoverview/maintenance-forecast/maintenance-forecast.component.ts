@@ -1068,6 +1068,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadDefectPostpone(0);
 this.loadDefectAttachment(0);
 this.fillattachmenttype();
+this.loadUser();
     }
 
   }

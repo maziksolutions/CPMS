@@ -84,7 +84,7 @@ export class SpareMasterComponent implements OnInit {
           this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
           this.pageNumber = this.sfm.pageNumber.value;
           this.rows = this.sfm.pageSize.value;
-          this.Id !='0'
+          this.Id ='0'
         }
         else {
           this.sfm.pageNumber.setValue(this.pageNumber);

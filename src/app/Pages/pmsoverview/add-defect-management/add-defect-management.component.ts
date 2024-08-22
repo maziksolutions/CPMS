@@ -14,7 +14,7 @@ import { environment } from 'src/environments/environment';
 import { DialogService } from 'primeng/dynamicdialog';
 import * as moment from 'moment';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
-import { RightsModel } from '../../Models/page-rights';
+import { files, RightsModel } from '../../Models/page-rights';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-defect-management',
@@ -27,9 +27,9 @@ export class AddDefectManagementComponent implements OnInit {
   @ViewChild('attachments') fileInput: ElementRef;
   targetDate:any;submitIdentifiedDate:any;isMultiSelectDisable: boolean;
   currentDate: any; CommentEditButton :boolean=false; rights: RightsModel;
-  listOfFiles: any[] = [];listOfCommentFiles: any[] = [];
+  listOfFiles: any[] = [];listOfCommentFiles: any[] = [];defectStatus:any;
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
-  defects: any;IsCommentAttachments: boolean = false;
+  defects: any;IsCommentAttachments: boolean = false; users: any;defectNumber:any;
   filterddefects: any;closeDefectForm: FormGroup;
   desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[];attachmentCommentdataSource: any[]; fileToUpload: File;commentFileToUpload: File; fileUrl;
   VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
@@ -43,17 +43,18 @@ export class AddDefectManagementComponent implements OnInit {
   CommentUserId: any;attachmentAllCommentsdataSource:any[];
   hash: any;pageNumber: number = 0;pageNumberRemarks: number = 0;
   atttachmentTotalCommentsdata: number=0;
-  flagAttachComments: number;
-  severities: any;
+  flagAttachComments: number;fileListDefectPostpone: files[] = [];
+  severities: any;jobPostponeForm: FormGroup;
   DefectStatus: any;
   RectifiedDate: any;
   IsDeleted: any;
-  targetVesselId: any;
+  targetVesselId: any;defectReasons: any;
   patchVesselId: any;
   checkCommentsData:any;userRole:any[];
   UserByRoleId: any;
-  OpenStatus: string;
-  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
+  OpenStatus: string;shipComponentName:any;
+  isPostponeDefect:any;
+  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private http: HttpClient, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,private typemasterService: TypemasterService,) { }
 
   ngOnInit(): void {
     $('#maintenanceForecast').addClass('active');
@@ -128,13 +129,31 @@ export class AddDefectManagementComponent implements OnInit {
       description: ['', [Validators.required]],
       vesselId: [this.VesselId]
     })
+    this.jobPostponeForm = this.fb.group({
+      JobPostponeId: [''],
+      JobForecastId: [''],
+      PostponeRequest: [''],
+      RequestDate: [''],
+      VesselId: [''],
+      ShipMaintenanceId: [''],
+      ShipComponentJobLinkId: [''],
+      Frequency: [''],
+      CurrentDuedate: [''],
+      PostponeTill: [''],
+      PostponeFrequency: [''],
+      PostponeDate: [''],
+      PostponeReason: [''],
+      PostponeRemarks: [''],
+      RiskAssessment: [''],
+    });
     this.loadRights();
     this.loadCategory();
      this.loadDefectType();
     this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
-    
+    this.loadUsers();
+    this.loadReasonMasterofDefect();
 if(this.targetLoc=='Vessel'){ 
   this.defectForm.controls.vesselId.setValue(this.targetVesselId);
 }
@@ -281,12 +300,19 @@ if(this.targetLoc=='Vessel'){
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);
+          this.isPostponeDefect = response.data.isPostpone;
+          this.defectNumber = response.data.defectNumber;
+          this.defectStatus = response.data.defectStatus;
+          if(response.data.shipComponentId != null){
+          this.shipComponentName = response.data.shipComponentMaster.shipComponentName;
+        }
           this.cancelEditComponent();     
           if (response.data.identifiedDate != null){
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
           }
           if (response.data.targetDate != null){
             this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');}
+            this.targetDate =response.data.targetDate.split('T')[0], 'dd-MM-yyyy';
           if (response.data.rectifiedDate != null){
             this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
             this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
@@ -430,10 +456,6 @@ if(this.dfm.targetDate.value>this.submitIdentifiedDate)
 this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
 return;
 }
-  // this.targetDate = new Date(this.dfm.identifiedDate.value);
-  // this.targetDate.setDate(new Date(this.targetDate.getDate()+90))
-  // this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
-  // this.dfm.targetDate.setValue(this.targetDate);
 
   if (this.targetLoc == 'Vessel') {
     this.defectForm.controls.site.setValue('Vessel');
@@ -1259,6 +1281,144 @@ onPageChangeRemarksAttach(event: any) {
 }
 //#endregion
 
+//#region  Defect postpone
+openModalPostponeDefect() {
+  $(".abcd").attr("disabled", false);
+  $(".defectAssigneTo").attr("disabled", false);
+  $(".defectPostponeReason").attr("disabled", false);
+  $(".defectPostponeRemarks").attr("disabled", false);
+  $(".inputSelect").attr("disabled", false);
+    $("#openModalDefectPostpone").modal('show');
+    // this.fileListDefectPostpone= [];
+  }
 
+
+  defectpostPone() {
+    var flag;
+    let defectPostpone: any[] = [];
+    $("#tblDefectPostpone tr").each(function () {
+      var defectId = $(this).find("label:first").attr('id');
+      var vesselId = $(this).find("span:first").html();
+      var tagetDate = $(this).find("b:first").html();
+      if (defectId > 0) {
+         if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
+          flag = 'PostponeDate Missing';
+          return;
+        }
+        else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
+          flag = 'Reason Missing';
+          return;
+        }
+        else {
+          if ($('#defectPostponeDate' + defectId).val() != undefined || $('#defectPostponeDate' + defectId).val() != null) {
+            defectPostpone.push({
+              defectId: defectId,
+              vesselId: vesselId,
+              oldTargetDate: tagetDate,
+              postponeDate: $('#defectPostponeDate' + defectId).val(),
+              firstApprover: $('#defectAssigneTo' + defectId).val(),
+              reasonId: $('#defectPostponeReason' + defectId).val(),
+              remarks: $('#defectPostponeRemarks' + defectId).val(),
+            })
+          }
+        }
+      }
+    })
+    if (flag == 'PostponeDate Missing') {
+      this.swal.error('Postpone date is missing. Please enter postpone date.');
+      flag = '';
+    }
+    else if (flag == 'Remarks Missing') {
+      this.swal.error('Postpone remarks is missing. Please enter remarks');
+      flag = '';
+    }
+    else if (flag == 'Reason Missing') {
+      this.swal.error('Postpone reason is missing. Please select reason');
+      flag = '';
+    }
+    else {
+      if (defectPostpone.length > 0) {
+
+        defectPostpone.forEach(element => {
+        
+          const formData = new FormData();  
+          formData.append('data', JSON.stringify(element));
+          if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)
+            {
+           var file=this.fileListDefectPostpone.filter(x=>x.id==element.defectId)[0].file;  
+          formData.append('file', file,file.name);
+            }         
+          this.shipmasterService.defectPostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('defect postponed successfully.');
+              this.closeModalDefectpostpone();
+              this.UpdateDefectData(this.DefectId);
+            }
+          })  
+});        
+      }
+      else {
+        this.swal.error('Please select valid defects to postpone.');
+      }
+    }
+  }
+
+  closeModalDefectpostpone() {
+    // this.dpfm.defectPostponeId.setValue(0);
+    // this.dpfm.defectId.setValue('');
+    // this.dpfm.reasonId.setValue('');
+    $("#openModalDefectPostpone").modal('hide');
+    // this.selectionDefect = [];
+    this.fileListDefectPostpone= [];
+  }
+  loadUsers() {
+    this.userManagementService.getUser(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.users = response.data;
+        } else {
+          this.users = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  loadReasonMasterofDefect() {
+    this.typemasterService.getReasonForcastMasters(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.defectReasons = response.data.filter(x => x.reasonType == 'Defect');
+        } else {
+          this.defectReasons = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  FileSelectDefectPostpone(event,defectId) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.fileToUpload = file;
+      this.FileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.myFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+          this.fileList.push(selectedFile);
+          this.listOfFiles.push(selectedFile);
+          this.fileListDefectPostpone.push({
+            id:defectId,
+            file:selectedFile,
+            fileName:""
+                      });
+        }
+      }
+    } else {
+      this.FileName = "Choose file";
+    }
+  }
+//#endregion
 
 }
