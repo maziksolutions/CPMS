@@ -52,7 +52,10 @@ export class OverdueActivityRatioComponent {
       this.overdueActivityRatioForm = this.fb.group({
         overdueActivityRatioId: [0],
         tmsa:['', [Validators.required]],
-        socatraTMSA:['', [Validators.required]],
+        companyTMSA:['', [Validators.required]],
+        category:['', [Validators.required]],
+        statusType:[''],
+        status:[''],
         isActive:[''],
         fromDate:[''],
         toDate:[''],
@@ -90,13 +93,17 @@ export class OverdueActivityRatioComponent {
           this.dataSource = response.data;
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
+          console.log(response.data)
           this.clear();
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
     clear() {
-      this.overdueActivityRatioForm.reset();
+      //this.overdueActivityRatioForm.reset();
       this.overdueActivityRatioForm.controls.overdueActivityRatioId.setValue(0);
+      this.overdueActivityRatioForm.controls.category.setValue('');
+      this.overdueActivityRatioForm.controls.statusType.setValue('');
+      this.overdueActivityRatioForm.controls.status.setValue('');
       this.overdueActivityRatioForm.controls.isActive.setValue(false);
       (document.getElementById('abc') as HTMLElement).focus();
     }
@@ -272,7 +279,7 @@ if(this.fm.toDate.value<this.fm.fromDate.value){
       exportAsXLSX(data: any[]): void {
 
         data = data.map(item => ({
-          TMSA: item.tmsa, SocatraTMSA: item.socatraTMSA , FromDate: moment(new Date(item.fromDate)).format("DD-MMM-YYYY"), ToDate: moment(new Date(item.toDate)).format("DD-MMM-YYYY"), 
+          TMSA: item.tmsa, companyTMSA: item.companyTMSA , FromDate: moment(new Date(item.fromDate)).format("DD-MMM-YYYY"), ToDate: moment(new Date(item.toDate)).format("DD-MMM-YYYY"), 
     
         }))
 

@@ -564,7 +564,10 @@ GetDefectPostponeList(defectId):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeList/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
 }
-
+GetDefectPostponeListByDefectId(defectId):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeListByDefectId/'+defectId,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 
 HideDefects(hideDefects: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}hideDefect/`, hideDefects, httpOptions);  

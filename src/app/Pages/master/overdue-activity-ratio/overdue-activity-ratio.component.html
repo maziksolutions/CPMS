@@ -71,23 +71,56 @@
                       </div>
                       <div class="col-sm">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">Socatra Maximum TMSA KPI level (%)</label>
-                          <input formControlName="socatraTMSA" type="number" class="form-control form-small" required [min]="0">
+                          <label for="" class="m-b-5">Company Maximum TMSA KPI level (%)</label>
+                          <input formControlName="companyTMSA" type="number" class="form-control form-small" required [min]="0">
                         </fieldset>
                       </div>
                       <div class="col-sm">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">From Date</label>
-                          <input formControlName="fromDate" type="date" class="form-control form-small">
+                          <label for="" class="m-b-5">Category</label>
+                          <select class="form-control form-small form-select" formControlName="category" required>
+                                <option value="" disabled>Select Category</option>
+                                <option  value="Maintenance">Maintenance</option>
+                                <option  value="Defect">Defect</option>
+                            </select>
                         </fieldset>
                       </div>
                       <div class="col-sm">
                         <fieldset class="form-group mb-0">
-                          <label for="" class="m-b-5">To Date</label>
-                          <input formControlName="toDate" type="date" class="form-control form-small">
+                          <label for="" class="m-b-5">Status Type</label>
+                          <select class="form-control form-small form-select" formControlName="statusType">
+                                <option value="" disabled>Select Status Type</option>
+                                <option  value="Normal">Normal</option>
+                                <option  value="Critical">Critical</option>
+                            </select>
                         </fieldset>
                       </div>
-                    
+                </div>
+                <div class="row mt-2">
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Status</label>
+                      <select class="form-control form-small form-select" formControlName="status">
+                            <option value="" disabled>Select Status</option>
+                            <option  value="Overdue">Overdue</option>
+                            <option  value="Due">Due</option>
+                            <option  value="NotDue">Not Due</option>
+                        </select>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">From Date</label>
+                      <input formControlName="fromDate" type="date" class="form-control form-small">
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">To Date</label>
+                      <input formControlName="toDate" type="date" class="form-control form-small">
+                    </fieldset>
+                  </div>
+                  <div class="col-sm"></div>
                 </div>
                     <div class="row mt-2">
                     <div class="col-md-2">
@@ -112,11 +145,10 @@
              [(selection)]="selection" 
             >
               <ng-template pTemplate="header">
-                <tr >
+                <tr>
                   <th style="width:50px !important;">
                     <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                 </th>
-      
                   <th pSortableColumn="tmsa" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         TMSA
@@ -124,11 +156,18 @@
                       <p-sortIcon field="tmsa"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="socatraTMSA" pResizableColumn >
+                  <th pSortableColumn="companyTMSA" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                        Socatra TMSA
-                      <p-columnFilter type="text" field="socatraTMSA" display="menu"></p-columnFilter>
-                      <p-sortIcon field="socatraTMSA"></p-sortIcon>
+                        Company TMSA
+                      <p-columnFilter type="text" field="companyTMSA" display="menu"></p-columnFilter>
+                      <p-sortIcon field="companyTMSA"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="category" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Category
+                      <p-columnFilter type="text" field="category" display="menu"></p-columnFilter>
+                      <p-sortIcon field="category"></p-sortIcon>
                     </div>      
                   </th>
                   <th pSortableColumn="fromDate" pResizableColumn >
@@ -156,7 +195,10 @@
                     <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.tmsa}}</a>     
                 </td>
                 <td>
-                  <span [ngClass]="{'red':data.isDeleted==true}"> {{data.socatraTMSA}}</span>     
+                  <span [ngClass]="{'red':data.isDeleted==true}"> {{data.companyTMSA}}</span>     
+                </td>
+                <td>
+                  <span [ngClass]="{'red':data.isDeleted==true}"> {{data.category}}</span>     
                 </td>
                 <td>
                     <span [ngClass]="{'red':data.isDeleted==true}">  {{data.fromDate | date:'dd-MMM-yyyy'}} </span>    

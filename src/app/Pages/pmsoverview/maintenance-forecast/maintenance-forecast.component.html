@@ -2034,14 +2034,15 @@
                         pTooltip="Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
                     </td>
-                    <td >
+                    <td>
                          {{data.vesselName}}    
                     </td>
                     <td >
+                      <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}" (click)="defectPostponePage()">
                         {{data.defectNumber}}
-                     
+                      </a>
                     </td>
-                  <td >
+                  <td>
                     {{data.postponeStatus}}
                 </td>
                     <td>
@@ -4534,21 +4535,18 @@
   <div class="modal-dialog mt-6  modal-xl" role="document">
     <div class="modal-content border-0">      
         <div class="modal-header">
-
           <div class="col-xl-6 col-lg-12" >
             <h5 class="modal-title">Postpone Defect approval
             </h5>
-            </div>
+          </div>
 
             <div class="col-xl-6 col-lg-12">
               <div class="float-end">
                 <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
-                data-bs-original-title="Save" aria-label="" (click)="ApproveDefectPostponeToSecond()" ><i class="fas fa-save"></i></button>                               
-                
+                data-bs-original-title="Save" aria-label="" (click)="ApproveDefectPostponeToSecond()" ><i class="fas fa-save"></i></button>  
                 <button type="button"  (click)="closeDefectsPostponeApprove()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
                   <i class="fas fa-ban"></i>
                 </button>
-
               </div>
             </div>
 
@@ -4563,7 +4561,8 @@
                   <th>Defect Number</th>
                   <th>Defect Category</th>
                   <th>Component</th>
-                  <th style="width: 130px;">Assign To Second Approver</th>
+                  <th>First Approver</th>
+                  <th style="width: 130px;">Second Approver</th>
                   <th>Action</th>                  
                   <th>Remarks</th>
                   <th>&nbsp;</th>
@@ -4583,6 +4582,9 @@
                   <td>
                     {{postpone.shipComponentName}}
                   </td>
+                  <td>
+                    {{getUserName(postpone.firstApproverId)}}
+                  </td>
                   <td >
                     <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
                     ==this.UserId ) ||
@@ -4595,6 +4597,8 @@
                         {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                       </option>
                     </select>
+                    <span *ngIf="postpone.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  !=this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
                   </td> 
                 
                   <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
@@ -4628,12 +4632,9 @@
 
 <td style="color: green !important;" colspan="4" *ngIf="postpone.isPostpone==2">Postpone is approved.</td>
 <td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==3">Postpone is rejected.</td>
-<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==1 && (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
-!=this.UserId )
+<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==1 && (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId!=this.UserId )
 ">The approval is pending with <span>{{getUserName(postpone.firstApproverId)}}</span> to approve.</td>
-<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==4 && 
-(postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
-!=this.UserId )">The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</span> to approve.</td>
+<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==4 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId !=this.UserId )">The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</span> to approve.</td>
 
 
                   <!-- <td style="color: red !important;" colspan="3" *ngIf="postpone.isPostpone==1 ||

@@ -658,6 +658,12 @@ export class MaintenanceForecastComponent implements OnInit {
         $('#tablink5').addClass('active');
         this.activeTab = 'tab5';
       }
+      else if (localStorage.getItem('DefPost') == 'True') {
+        $('.nav-tabs a[href="#tab6"]').tab('show');
+        $('#tablink6').addClass('active');
+        this.activeTab = 'tab6';
+        this.loadDefectPostpone(0);
+      }
       else {
         //$('#tab1').tab('show');      
         $('.nav-tabs a[href="#tab1"]').tab('show');
@@ -668,6 +674,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadUserFleetData();
       localStorage.setItem('JC', 'False');
       localStorage.setItem('Def', 'False');
+      localStorage.setItem('DefPost', 'False');
     }
   }
   get sfm() { return this.searchForm.controls };
@@ -1057,13 +1064,13 @@ export class MaintenanceForecastComponent implements OnInit {
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
     }
-    if(tab == 'tab5'){
+    else if(tab == 'tab5'){
       this.selectionDefect = [];
       this.loadReasonMasterofDefect();
       this.loadUsers();
       this.loadDefectData(0);
     }
-    else {
+    else if(tab == 'tab6'){
       this.selectionDefectPostpone = [];
       this.loadDefectPostpone(0);
 this.loadDefectAttachment(0);
@@ -5569,5 +5576,7 @@ UnArchiveDefectDataachment() {
 }
 //#endregion
 
-
+defectPostponePage(){
+  localStorage.setItem('DefPost', 'True');
+}
 }
