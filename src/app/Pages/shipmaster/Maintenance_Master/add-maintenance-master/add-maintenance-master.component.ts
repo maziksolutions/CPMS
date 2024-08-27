@@ -109,7 +109,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
      
       $('#maintenanceMasterList').addClass('active');
       this.ShipMaintenanceId = atob(this.route.snapshot.paramMap.get('id')!);
-      this.VesselId = this.route.snapshot.paramMap.get('vesselId');
+      this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
       this.shipMaintenanceForm = this.fb.group({
         shipMaintenanceId: [0],
         vesselId: [this.VesselId],
@@ -125,7 +125,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
         jobDescription: ['', [Validators.required]],
         procedure: [''],
         responsibilityId: ['', [Validators.required]],
-        frequencyType: [''],
+        frequencyType: ['', [Validators.required]],
         frequency: [''],
         alternateFrequencyType: [''],
         alternateFrequency: [''],

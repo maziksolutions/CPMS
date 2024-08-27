@@ -336,7 +336,7 @@
                           <label for="" class="m-b-5">Calendar Frequency</label>
                           <select class="form-control form-small form-select" id=""
                             (change)="calculatewindowsday('frequency')" [(ngModel)]="frequencytype"  
-                            formControlName="frequencyType" >
+                            formControlName="frequencyType" required>
                             <option value="null">NA</option>
                             <option>Weekly</option>
                             <option>Monthly</option>
