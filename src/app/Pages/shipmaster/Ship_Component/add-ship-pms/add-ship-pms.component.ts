@@ -242,7 +242,7 @@ export class AddShipPmsComponent implements OnInit{
         spareIds: [''],
         isSimilar:[''],
         similarComps:[''],
-        
+        searchvalue:[''],
       })
       this.searchForm = this.fb.group({
         // pageNumber:[''],
@@ -634,8 +634,8 @@ this.slfm.partNo.setValue(0);
 // this.slfm.shipSpareAssemblyId.setValue('');
 this.slfm.modelNo.setValue('');
 this.slfm.isSimilar.setValue(false);
-    this.sparePartName="";
-    this.searchEngCtrl.setValue("");
+    this.sparePartName='';
+    this.searchEngCtrl.setValue('');
     //  this.selectComponent=[];
     this.selectionAss=[];
     //  this.spares = [];
@@ -644,7 +644,8 @@ this.slfm.isSimilar.setValue(false);
     // this.spareLinkForm.reset();
     this.spareLinkForm.controls.shipComponentSpareId.setValue(0);
    this.spareLinkForm.controls.shipSpareAssemblyId.setValue('');
-   
+   this.spareLinkForm.controls.searchvalue.setValue('');
+   $("#addModal").modal('hide');
   }
 
 
@@ -687,13 +688,13 @@ this.slfm.isSimilar.setValue(false);
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
              this.clear();
-            //  this.closeModal();
+              this.closeModal();
             this.loadComponentSpare(0);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
              this.clear();
-            // this.closeModal();
+            this.closeModal();
             this.loadComponentSpare(0);
           }
           else if (data.message == "duplicate") {
@@ -713,7 +714,9 @@ this.slfm.isSimilar.setValue(false);
 
   closeModal() {
     this.clear();
-    // this.spareParts=[];   
+    // this.spareParts=[]; 
+    this.OpenLinkSparePartsModal();
+    
     $("#addModal").modal('hide');
   }   
 
@@ -794,7 +797,11 @@ this.slfm.isSimilar.setValue(false);
       this.JobEditForm.controls.alternateFrequency.reset();
     }
   }
-
+  OpenLinkSparePartsModal(){
+    this.spareLinkForm.controls.shipSpareAssemblyId.setValue(0);
+    this.spareLinkForm.controls.searchvalue.setValue('');
+    this.selected = [];
+  }
   onSubmit() {
     const formData = new FormData();
     if (this.ShipCompId > 0)
@@ -1343,13 +1350,18 @@ UnArchiveattachmentData(){
 
 
 }
-
+addAttachmentCollapse(){
+  this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+  this.attachmentfrm.controls.attachmentTypeId.setValue('');
+  this.fileUrl=undefined;
+  this.myFiles = [];this.listOfFiles= [];
+}
 submitattachmentfrm(form: any) {
   if (this.ShipCompId == 0) {
     this.swal.error('Firstly please add (select) the maintenance ');
     return;
   }
-  if (this.myFiles.length === 0) {
+  if (this.myFiles.length === 0 && this.fileUrl==undefined) {
     this.swal.error('Firstly please add attachment ');
     return;
   }
@@ -1426,7 +1438,6 @@ Updatesttachment(id) {
         this.attachmentfrm.patchValue(response.data);
         this.fileUrl = response.data.filePath;
         this.pkey = response.data.shipAttachmentId;
-        this.myFiles = response.data.filename;
       }
     },
       (error) => {

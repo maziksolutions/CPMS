@@ -255,7 +255,12 @@ console.log(error);
         this.FileName = "Choose file";
       }
     }
-  
+    addAttachmentCollapse(){
+      this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+      this.attachmentfrm.controls.attachmentTypeId.setValue('');
+      this.fileUrl=undefined;
+      this.myFiles = [];this.listOfFiles= [];
+    }
   
     submitattachmentfrm() {
       if(this.ReferenceId ==0 || this.ReferenceId==undefined)
@@ -263,7 +268,7 @@ console.log(error);
         this.swal.error('Firstly please add (select) the SpareAssembly');
         return;
       }
-      if (this.myFiles.length === 0){ 
+      if (this.myFiles.length === 0 && this.fileUrl==undefined){ 
         this.swal.error('Firstly please add attachment ');
         return;
       }

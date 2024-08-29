@@ -275,14 +275,20 @@ console.log(error);
   
   
     }
+    addAttachmentCollapse(){
+      this.attachmentfrm.controls.attachmentId.setValue(0);
+      this.attachmentfrm.controls.attachmentTypeId.setValue('');
+      this.fileUrl=undefined;
+      this.myFiles = [];this.listOfFiles= [];
+    }
     submitattachmentfrm() {
       if(this.ProcedureId ==0 || this.ProcedureId==undefined)
       {
-        this.swal.error('Firstly please add (select) the SpareAssembly');
+        this.swal.error('Please add (select) the SpareAssembly.');
         return;
       }
-      if (this.myFiles.length === 0){
-        this.swal.error('Firstly please add attachment ');
+      if (this.myFiles.length === 0 && this.fileUrl==undefined){
+        this.swal.error('Please add attachment.');
         return;
       }
       this.afm.tablePkeyId.setValue(this.ProcedureId);
@@ -364,7 +370,7 @@ console.log(error);
               this.attachmentfrm.patchValue(response.data);
              this.fileUrl = response.data.filePath;
               this.pkey = response.data.attachmentId;
-              this.myFiles = response.data.filename;
+              //this.myFiles = response.data.filename;
             }
           },
             (error) => {

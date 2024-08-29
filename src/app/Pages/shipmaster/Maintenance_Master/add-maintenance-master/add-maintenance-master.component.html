@@ -1023,7 +1023,7 @@
                         aria-label=""><i class="fas fa-trash"></i></button> -->
     
     
-                        <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
+                        <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" (click)="addAttachmentCollapse()"
                         aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>               
       
                         <a *ngIf="rights?.deleteRight && docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"

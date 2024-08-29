@@ -11,6 +11,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 declare let Swal: any;
+declare let $: any;
 @Component({
   selector: 'app-spare-assembly',
   templateUrl: './spare-assembly.component.html',
@@ -27,7 +28,12 @@ export class SpareAssemblyComponent implements OnInit{
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private route: ActivatedRoute,
     private router:Router,private userManagementService: UserManagementService) { }
 
+    ngOnDestroy()
+    {
+      $('#spareAssembly').removeClass('active');  
+    }
     ngOnInit(): void {
+      $('#spareAssembly').addClass('active');
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {

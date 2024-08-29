@@ -164,7 +164,7 @@ Updatesttachment(id) {
       if (response.status) {
         this.attachmentfrm.patchValue(response.data);
        this.fileUrl = response.data.filePath;
-       this.myFiles = response.data.filename;
+       //this.myFiles = response.data.filename;
         this.pkey = response.data.attachmentId;
       }
     },
@@ -184,15 +184,20 @@ close() {
   //  (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
   //  (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
 }
-
+addAttachmentCollapse(){
+  this.attachmentfrm.controls.attachmentId.setValue(0);
+  this.attachmentfrm.controls.attachmentTypeId.setValue('');
+  this.fileUrl=undefined;
+  this.myFiles = [];this.listOfFiles= [];
+}
 submitattachmentfrm() {
   if(this.SpareAssemblyId ==0 || this.SpareAssemblyId==undefined)
   {
-    this.swal.error('Firstly please add (select) the SpareAssembly');
+    this.swal.error('Please add (select) the SpareAssembly.');
     return;
   }
-  if (this.myFiles.length === 0){
-    this.swal.error('Firstly please add attachment ');
+  if (this.myFiles.length === 0 && this.fileUrl==undefined){
+    this.swal.error('Please add attachment.');
     return;
   }
   this.sfm.tablePkeyId.setValue(this.SpareAssemblyId);

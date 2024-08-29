@@ -82,7 +82,7 @@
                       <!-- <button class="btn btn-primary form-small accordion-btn collapsed px-2 float-end m-r-5" type="button"
                         data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false"
                         aria-controls="collapse1"><i class="fas fa-plus"></i></button> -->
-                         <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false"
+                         <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse"(click)="addAttachmentCollapse()" data-bs-target="#collapse1" aria-expanded="false"
                          aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>
                          <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
                          data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
