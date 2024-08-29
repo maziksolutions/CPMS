@@ -149,6 +149,28 @@
                   <th style="width:50px !important;">
                     <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                 </th>
+                <th pSortableColumn="category" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Category
+                    <p-columnFilter type="text" field="category" display="menu"></p-columnFilter>
+                    <p-sortIcon field="category"></p-sortIcon>
+                  </div>      
+                </th>
+
+                <th pSortableColumn="statusType" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Status Type
+                    <p-columnFilter type="text" field="statusType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="statusType"></p-sortIcon>
+                  </div>      
+                </th>
+                <th pSortableColumn="status" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    status
+                    <p-columnFilter type="text" field="status" display="menu"></p-columnFilter>
+                    <p-sortIcon field="status"></p-sortIcon>
+                  </div>      
+                </th>
                   <th pSortableColumn="tmsa" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         TMSA
@@ -163,13 +185,7 @@
                       <p-sortIcon field="companyTMSA"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="category" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Category
-                      <p-columnFilter type="text" field="category" display="menu"></p-columnFilter>
-                      <p-sortIcon field="category"></p-sortIcon>
-                    </div>      
-                  </th>
+               
                   <th pSortableColumn="fromDate" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         From Date
@@ -191,15 +207,23 @@
                   <td>
                     <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
                 </td>
+                <td>                   
+                  <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.category}}</a>   
+                </td>
+                <td>
+                  <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.statusType}}</a>   
+                 
+                </td>
+                <td>
+                  <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.status}}</a>    
+                </td>
                 <td>
                     <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.tmsa}}</a>     
                 </td>
                 <td>
                   <span [ngClass]="{'red':data.isDeleted==true}"> {{data.companyTMSA}}</span>     
                 </td>
-                <td>
-                  <span [ngClass]="{'red':data.isDeleted==true}"> {{data.category}}</span>     
-                </td>
+               
                 <td>
                     <span [ngClass]="{'red':data.isDeleted==true}">  {{data.fromDate | date:'dd-MMM-yyyy'}} </span>    
                 </td>

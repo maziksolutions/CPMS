@@ -541,10 +541,7 @@
         </div> 
 
 
-
-
-                    <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">
-                               
+                    <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">                               
                       <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -629,24 +626,26 @@
                                 <p-sortIcon field="lastDoneDate"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="edit" pResizableColumn >
+                            <!-- <th pSortableColumn="edit" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                   View Detail
                               </div>      
-                            </th>
+                            </th> -->
                         </tr>
                       </ng-template>
                       <ng-template pTemplate="body" let-data>
                         <tr>
-                          <td>
+                          <td style="min-width:70px !important;" >
                             <p-tableCheckbox [value]="data"></p-tableCheckbox>
                             &nbsp;
+                            
                               <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
                                   <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  normal"></i> </span>
                                   <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  due"></i> </span>
                                   <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                                   <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span>                          -->
-                                </span>    
+                                </span>  
+                               
                         </td>
                         <td>
                           {{data.vesselName}} 
@@ -654,11 +653,17 @@
                         <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
                           <i class="fas fa-calendar-check normal  m-r-5 " *ngIf="data.jobStatus=='Planned'"></i>
                           <i class="fa fa-calendar-times due  m-r-5 " *ngIf="data.jobStatus=='Postpone'"></i>
-                          <span [ngClass]="{'red':data.jobCritical==true}">{{data.jobName}}</span>
-              
+                                                 
+
+                            <a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}"  tooltipPosition="bottom" (click)="openModal(data.shipComponentJobLinkId)"
+                           data-bs-toggle="modal" aria-expanded="false">{{data.jobName}}</a>   
+                           
                         </td>
                         <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
-                          <span [ngClass]="{'red':data.jobCritical==true}">{{data.jobCode}}</span>
+                          <a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}"  tooltipPosition="bottom"
+                          type="button" (click)="openModal(data.shipComponentJobLinkId)"
+                         data-bs-toggle="modal" aria-expanded="false">{{data.jobCode}}</a> 
+                       
                         </td>
                         <td pTooltip="{{data.shipComponentName}} - {{data.shipComponentCode}}" tooltipPosition="bottom">
                           <span [ngClass]="{'red':data.compCritical==true}">
@@ -689,11 +694,7 @@
                         <td>
                           <span> {{data.lastDoneDate | date:'dd-MMM-yyyy'}}</span>
                         </td>
-                        <td>
-                          <a class="px-2  m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
-                                type="button" (click)="openModal(data.shipComponentJobLinkId)"
-                               data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye"></i></a>   
-                        </td>
+                        
                         </tr>
                       </ng-template>
                       <ng-template pTemplate="emptymessage">
@@ -971,7 +972,7 @@
                         >
                         <ng-template pTemplate="header">
                           <tr>
-                            <th style="min-width:70px !important;" pResizableColumn>
+                            <th style="min-width:100px !important;" pResizableColumn>
                               <p-tableHeaderCheckbox></p-tableHeaderCheckbox>                             
                           </th>
                 
@@ -1054,7 +1055,7 @@
                         </ng-template>
                         <ng-template pTemplate="body" let-data>
                           <tr>
-                            <td>
+                            <td style="min-width:70px !important;" >
                               <p-tableCheckbox [value]="data"></p-tableCheckbox>
                               &nbsp;
                               <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
@@ -1063,6 +1064,9 @@
                                 <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                                 <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
                               </span>
+
+
+
                           </td>
                           <td>
                             {{data.vesselName}}
@@ -1070,12 +1074,19 @@
                           <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
                             <i class="fas fa-calendar-check  m-r-5 " *ngIf="data.jobStatus=='Planned'"></i>
                             <i class="fa fa-calendar-times due  m-r-5 " *ngIf="data.jobStatus=='Postpone'"></i>
-                            <span
-                              [ngClass]="{'red':data.jobCritical==true}">{{data.jobName}}</span>
+                                                      
+                              
+<a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}" tooltipPosition="bottom" (click)="openModal(data.shipComponentJobLinkId)"
+data-bs-toggle="modal" aria-expanded="false"> {{data.jobName}}</a>                            
+                              
+                            
                           </td>
                           <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
-                            <span
-                            [ngClass]="{'red':data.jobCritical==true}" >{{data.jobCode}}</span>
+                           
+                            
+                            <a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}" tooltipPosition="bottom"
+type="button" (click)="openModal(data.shipComponentJobLinkId)"
+data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a> 
                           </td>
                           <td pTooltip="{{data.shipComponentName}}- {{data.shipComponentCode}}" tooltipPosition="bottom">
                             <span [ngClass]="{'red':data.compCritical==true}">
@@ -1103,12 +1114,7 @@
                           </td>
                           <td>
                             <span> {{data.prioirty}}</span>
-                          </td>
-                          <td>
-                            <a class="px-2  m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
-                                  type="button" (click)="openModal(data.shipComponentJobLinkId)"
-                                  data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye"></i></a>
-                          </td>
+                          </td>                        
                           </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
