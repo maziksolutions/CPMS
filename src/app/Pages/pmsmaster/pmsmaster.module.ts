@@ -41,7 +41,7 @@ import { DropdownModule } from 'primeng/dropdown';
     SpareMasterComponent,
     AddSpareComponent,
     StoreMasterComponent,
-    AddStoreComponent
+    AddStoreComponent,
   ],
   imports: [
     CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,DynamicDialogModule,

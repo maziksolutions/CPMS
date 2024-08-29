@@ -464,7 +464,13 @@ if(this.dfm.targetDate.value>this.submitIdentifiedDate)
 this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
 return;
 }
-
+// alert(this.dfm.targetDate.value)
+// alert(this.dfm.identifiedDate.value)
+if(this.dfm.targetDate.value<this.dfm.identifiedDate.value)
+  {
+this.swal.error('Target date cannot be greater than Identified Date.')
+return;
+}
   if (this.targetLoc == 'Vessel') {
     this.defectForm.controls.site.setValue('Vessel');
   }

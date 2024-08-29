@@ -28,6 +28,7 @@ import { AdministrationLayoutComponent } from './_layout/administration-layout/a
 import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { ChartModule } from 'primeng/chart';
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
@@ -94,7 +95,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     CommonModule,DialogModule ,
     ReactiveFormsModule,
     FormsModule,
-    HttpClientModule,
+    HttpClientModule,ChartModule,
      NgMultiSelectDropDownModule.forRoot(),
     JwtModule.forRoot({
       config: {
@@ -110,6 +111,6 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   ],
   providers: [DatePipe,{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },],
   bootstrap: [AppComponent],
-  exports:[]
+  exports:[ChartModule]
 })
 export class AppModule { }

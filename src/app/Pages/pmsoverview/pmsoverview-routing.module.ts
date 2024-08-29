@@ -13,6 +13,7 @@ import { PmsOverviewComponent } from './pms-overview/pms-overview.component';
 import { AddDefectManagementComponent } from './add-defect-management/add-defect-management.component';
 import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 const routes: Routes = [
   {
@@ -29,6 +30,7 @@ children:[
   { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent,canActivate:[Guard]},
   { path: 'certificateExplorer/:id', component: CertificateExplorerComponent,canActivate:[Guard]},
   { path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
+  { path: 'dashboard', component: DashboardComponent,canActivate:[Guard]},
 ]
   }
 ];

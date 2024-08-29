@@ -1369,4 +1369,16 @@ private handleError(error: HttpErrorResponse) {
 loadautodata(query:string,VesselId) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC/${query}/${VesselId}`, httpOptions);
 }
+
+
+
+//#region Dashboard KPI Tend
+KPIChart(vesselId):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'KPIChart/' + vesselId,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+
+//#endregion
+
 }

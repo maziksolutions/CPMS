@@ -36,6 +36,9 @@ import { AddDefectManagementComponent } from './add-defect-management/add-defect
 import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
 import { ButtonModule } from 'primeng/button';
+import { ChartModule } from 'primeng/chart';
+import { DashboardComponent } from './dashboard/dashboard.component';
+
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -48,14 +51,15 @@ import { ButtonModule } from 'primeng/button';
     PmsOverviewComponent,
     AddDefectManagementComponent,
     CertificateExplorerComponent,
-    CertificateDetailComponent
+    CertificateDetailComponent,
+    DashboardComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
     TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
       FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
     ReactiveFormsModule,DirectivesModule,RadioButtonModule ,ButtonModule,
-    NgbPopoverModule,
+    NgbPopoverModule,ChartModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,
