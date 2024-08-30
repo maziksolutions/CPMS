@@ -47,6 +47,13 @@
               >
               <ng-template pTemplate="header">
                 <tr>
+                  <th pSortableColumn="vesselName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Vessel Name
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>      
+                  </th>
                     <th pSortableColumn="dataFilename" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             DataFile Name
@@ -101,6 +108,9 @@
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr>
+                  <td>
+                  {{data.vessel?.vesselName}}
+                </td>
                   <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom">
                     {{data.dataFilename}}
                 </td>
@@ -157,6 +167,13 @@
               >
               <ng-template pTemplate="header">
                 <tr>
+                  <th pSortableColumn="vesselName" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Vessel Name
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>      
+                  </th>
                     <th pSortableColumn="dataFilename" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             DataFile Name
@@ -200,10 +217,18 @@
                       <p-sortIcon field="recDate"></p-sortIcon>
                     </div>      
                   </th>
+                  <th style="width:7%">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                       
+                    </div>      
+                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr>
+                  <td>
+                    {{data.vessel?.vesselName}}
+                  </td>
                   <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom">
                     {{data.dataFilename}}
                 </td>
@@ -221,6 +246,13 @@
                 </td>
                 <td>
                     {{data.recDate | date:'dd-MMM-yyyy'}}
+                </td>
+                <td>
+                    <a *ngIf="data.sentStatus!='Success'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export" (click)="exportAgain(data.vesselId,data.rid)" tooltipPosition="bottom" 
+                        aria-label="">
+                    <i
+                    class="fas fa-file-export text-primary"></i>
+                    </a>
                 </td>
                 </tr>
               </ng-template>

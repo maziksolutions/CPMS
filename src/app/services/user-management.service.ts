@@ -499,6 +499,9 @@ extrectFileClick(status): Observable<any> {
 return this.httpClient.post<any>(this.linkurl + 'extrectFileClick', status)
   .pipe(catchError(this.handleError));
 }
+Exportdata(): Observable<any> {  
+  return this.httpClient.get<any[]>(environment.apiurl+`replication/exportdata`, httpOptions);
+  }
 //#endregion
 
 
