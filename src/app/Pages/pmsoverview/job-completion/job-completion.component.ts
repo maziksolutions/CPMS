@@ -608,12 +608,18 @@ export class JobCompletionComponent implements OnInit{
         }
       })
   }
+  addAttachmentCollapse(){
+    this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+    this.attachmentfrm.controls.attachmentTypeId.setValue('');
+    this.fileUrl=undefined;
+    this.myFiles = [];this.listOfFiles= [];
+  }
   submitattachmentfrm(form: any) {
     if (this.WorkOrderId == 0) {
       this.swal.error('Firstly please add (select) the maintenance ');
       return;
     }
-    if (this.myFiles.length === 0){
+    if (this.myFiles.length === 0 && this.fileUrl==undefined){
       this.swal.error('Firstly please add attachment ');
       return;
     }

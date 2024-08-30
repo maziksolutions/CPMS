@@ -60,6 +60,9 @@ export class MaintenanceForecastComponent implements OnInit {
   refresh = new Subject<void>();
   activeDayIsOpen: boolean;
   @ViewChild('attachments') fileInput: ElementRef;
+  @ViewChild('attachments') DefectfileInput: ElementRef;
+  @ViewChild('attachments') defectPostponefileInput: ElementRef;
+  @ViewChild('attachments') defectApprovalfileInput: ElementRef;
   VesselId: any = 0; searchForm: FormGroup; CalendarDirectForm: FormGroup; CalendarMtoPForm: FormGroup; CalendarWOForm: FormGroup; CalendarPostponeForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20; pageDirectCalenSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; currentCalenPage = 0; currentCalenMtoPPage = 0; jobCancellationForm: FormGroup; currentCalenWOPage = 0;
   flagMtoPlan; flagDirect; dataJobSource: any[]; currentCalenPOPage = 0;
   MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
@@ -201,11 +204,11 @@ export class MaintenanceForecastComponent implements OnInit {
   myFiles: string[] = [];defectmyFiles: string[] = [];
   listOfFiles: any[] = []; SearchPaginationPO: string;SearchPaginationDefectPO: string;
   FileName: string = "Choose file";
-  fileList: File[] = [];defectlistOfFiles: any[] = [];
+  fileList: File[] = [];defectlistOfFiles: any[] = [];  fileListDApprove: File[] = [];
   attachmenttypelist: any;
   fileToUpload: File; fileUrl;fileListDefectPostpone: files[] = [];
   VesselsId: any;fileListDefectPostponeApproval: files[] = [];
-  targetLoc: string;
+  targetLoc: string;fileUrlDefect;
   rights: RightsModel;
   SearchPagination: string;
   CalendarPagination: string;
@@ -4069,16 +4072,22 @@ this.loadUser();
 
 
   }
+  addAttachmentCollapse(){
+    this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+    this.attachmentfrm.controls.attachmentTypeId.setValue('');
+    this.fileUrl=undefined;
+    this.myFiles = [];this.listOfFiles= [];
+  }
   submitattachmentfrm(form: any) {
     if (this.JobPostponeId == 0) {
-      this.swal.error('Firstly please add (select) the maintenance ');
+      this.swal.error('Please add (select) the maintenance ');
       return;
     }
-    if (this.myFiles.length === 0) {
-      this.swal.error('Firstly please add attachment ');
+    if (this.myFiles.length === 0 && this.fileUrl==undefined) {
+      this.swal.error('Please add attachment ');
       return;
     }
-    this.atfm.shipAttachmentId.setValue(0);
+    //this.atfm.shipAttachmentId.setValue(0);
     this.atfm.tablePkeyId.setValue(this.JobPostponeId);
     this.atfm.tableName.setValue('tblJobPostpone');
     this.atfm.pageName.setValue('Job Postpone');
@@ -4152,11 +4161,11 @@ this.loadUser();
       this.fileToUpload = file;
       this.FileName = file.name;
       for (var i = 0; i <= event.target.files.length - 1; i++) {
-        this.myFiles.push(event.target.files[i]);
+        this.defectmyFiles.push(event.target.files[i]);
         var selectedFile = event.target.files[i];
-        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+        if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
           this.fileList.push(selectedFile);
-          this.listOfFiles.push(selectedFile);
+          this.defectlistOfFiles.push(selectedFile);
           this.fileListDefectPostpone.push({
             id:defectId,
             file:selectedFile,
@@ -4183,11 +4192,11 @@ this.loadUser();
       this.fileToUpload = file;
       this.FileName = file.name;
       for (var i = 0; i <= event.target.files.length - 1; i++) {
-        this.myFiles.push(event.target.files[i]);
+        this.defectmyFiles.push(event.target.files[i]);
         var selectedFile = event.target.files[i];
-        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+        if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
           this.fileList.push(selectedFile);
-          this.listOfFiles.push(selectedFile);
+          this.defectlistOfFiles.push(selectedFile);
           this.fileListDefectPostponeApproval.push({
             id:defectId,
             file:selectedFile,
@@ -5415,7 +5424,7 @@ DefectFileSelect(event) {
       this.defectmyFiles.push(event.target.files[i]);
       var selectedFile = event.target.files[i];
       if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
-        this.fileList.push(selectedFile);
+        this.fileListDApprove.push(selectedFile);
         this.defectlistOfFiles.push(selectedFile);
       }
     }
@@ -5436,7 +5445,7 @@ UpdateDefectAttachment(id) {
     .subscribe((response) => {
       if (response.status) {
         this.defectAttachmentfrm.patchValue(response.data);
-        this.fileUrl = response.data.filePath;
+        this.fileUrlDefect = response.data.filePath;
         this.defectAttachmentpkey = response.data.shipAttachmentId;
       }
     },
@@ -5445,13 +5454,21 @@ UpdateDefectAttachment(id) {
       });
 }
 
+addAttachmentCollapseDefect(){
+  this.defectAttachmentfrm.controls.shipAttachmentId.setValue(0);
+  this.defectAttachmentfrm.controls.attachmentTypeId.setValue('');
+  this.fileUrlDefect=undefined;
+  this.defectmyFiles = [];this.defectlistOfFiles= [];
+  this.defectAttachmentpkey = 0;
+}
+
 submitDefectAttachmentfrm(form: any) {
   if (this.DefectPostponeId == 0) {
-    this.swal.error('Firstly please add (select) the postpone defect');
+    this.swal.error('Please add (select) the postpone defect.');
     return;
   }
-  if (this.defectmyFiles.length === 0) {
-    this.swal.error('Firstly please add attachment ');
+  if (this.defectmyFiles.length === 0 && this.fileUrlDefect==undefined) {
+    this.swal.error('Please add attachment.');
     return;
   }if(this.defectAttachmentpkey>0 || this.defectAttachmentpkey!=null){
     this.datfm.shipAttachmentId.setValue(this.defectAttachmentpkey);

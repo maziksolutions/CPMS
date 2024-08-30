@@ -250,7 +250,6 @@ loadattachment(status: number) {
 loadUser(){
   this.userManagementService.getLineManagers(0)
   .subscribe(response => {
-   // console.log(response.data)
     this.userData = response.data;
   });
 }
@@ -348,13 +347,19 @@ showAttachment(filePath) {
   }
   $('.tooltip').remove();
 }
+addAttachmentCollapse(){
+  this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+  this.attachmentfrm.controls.attachmentTypeId.setValue('');
+  this.fileUrl=undefined;
+  this.myFiles = [];this.listOfFiles= [];
+}
 submitattachmentfrm() {
   if(this.ShipSpareAssemblyId ==0 || this.ShipSpareAssemblyId==undefined)
   {
     this.swal.error('Firstly please add (select) the SpareAssembly');
     return;
   }
-  if (this.myFiles.length === 0){
+  if (this.myFiles.length === 0 && this.fileUrl==undefined){
     this.swal.error('Firstly please add attachment ');
     return;
   }

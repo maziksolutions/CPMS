@@ -54,13 +54,13 @@ export class CertificateExplorerComponent implements OnInit {
   VesselCertificateId: any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
     , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
-    // ngOnDestroy() {
-    //   $('#certificateExplorer').removeClass('active');
-    // }
+    ngOnDestroy() {
+      $('#certificateExplorer').removeClass('active');
+    }
     ngOnInit(): void {   
-     
-      this.Id= atob(this.route.snapshot.paramMap.get('id')!); 
-      this.VesselCertificateId= atob(this.route.snapshot.paramMap.get('id')!).toString();
+      $('#certificateExplorer').addClass('active');
+      this.Id = atob(this.route.snapshot.paramMap.get('id')!); 
+      this.VesselCertificateId = atob(this.route.snapshot.paramMap.get('id')!).toString();
 
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)

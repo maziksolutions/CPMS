@@ -1,11 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { RightsModel } from '../../Models/page-rights';
-import { Router } from '@angular/router';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
-
 @Component({
   selector: 'app-data-sync-log',
   templateUrl: './data-sync-log.component.html',
@@ -19,8 +17,7 @@ export class DataSyncLogComponent implements OnInit{
   rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup;
   constructor(
     private exportExcelService: ExportExcelService,private fb: FormBuilder,
-     private userManagementService: UserManagementService, 
-    private swal: SwalToastService,private router: Router
+     private userManagementService: UserManagementService,private swal: SwalToastService,
   ) { }
 
   ngOnInit(): void {
@@ -127,7 +124,7 @@ this.ifm.pageSize.setValue(this.rows);
   }
   exportAsXLSXExpo(data: any[]): void {
     data.forEach((item) => {
-      delete item.rID
+      delete item.rid
     })
     this.exportExcelService.exportAsExcelFile(data, 'Export Data', 'Export Data');
   }
@@ -140,4 +137,12 @@ this.ifm.pageSize.setValue(this.rows);
       }
     });
   }
+
+  exportAgain(vesselId,rid){
+    this.userManagementService.Exportdata()
+    .subscribe(response => {
+    });
+  }
+
+
 }

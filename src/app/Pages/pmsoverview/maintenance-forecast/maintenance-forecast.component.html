@@ -2883,7 +2883,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             </select>
             <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-            <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="true"
+            <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="true" (click)="addAttachmentCollapseDefect()"
             aria-controls="collapse10"><i class="fas fa-plus text-primary"></i></a>               
 
             <a *ngIf="docStatus4.value=='0' || docStatus4.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteDefectattachment()"
@@ -2925,10 +2925,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </div>
               <div class="col-xl-6 col-lg-12">
                 <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
-                <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                <a class="btn btn-primary form-small" (click)="DefectfileInput.click()"> <i class="fas fa-paperclip"></i>
                   Select File</a>                
 
-                <input style="display: none" #attachments type="file" (change)="DefectFileSelect($event)" #fileInput
+                <input style="display: none" #attachments type="file" (change)="DefectFileSelect($event)" #DefectfileInput
                   multiple="true" />
               </div>
             </div>
@@ -3047,13 +3047,16 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                             <p-tableCheckbox [value]="data"></p-tableCheckbox>
                         </td>
                         <td pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
-                            <a (click)="UpdateDefectAttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
-                              data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="true"
-                              aria-controls="collapse10">
-                              {{data.attachmentTypeName}}</a>    
+                            
+                          <span  [ngClass]="{'red':data.isDeleted==true}">{{data.attachmentTypeName}} </span>   
                         </td>
                         <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
-                            <span  [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
+                            
+                              <a (click)="UpdateDefectAttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
+                              data-bs-toggle="collapse" data-bs-target="#collapse10" aria-expanded="true"
+                              aria-controls="collapse10">
+                              {{data.filename}}</a>
+                            
               
                         </td>
                         <td pTooltip="{{data.description}}" tooltipPosition="bottom">
@@ -3127,7 +3130,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </select>
               <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-              <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="true"
+              <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="true"(click)="addAttachmentCollapse()"
               aria-controls="collapse9"><i class="fas fa-plus text-primary"></i></a>               
 
               <a *ngIf="docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
@@ -3168,7 +3171,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                 <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
                   Select File</a>
 
-                <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput
+                  <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput
                   multiple="true" />
               </div>
             </div>
@@ -4416,10 +4419,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         Select New File</a>
                       <input style="display: none"  #attachments type="file"
                         (change)="handleFileInput($event)" #fileInput id='{{"attachment"+item.defectId}}'/> -->
-                        <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                        <a class="btn btn-primary form-small" (click)="defectPostponefileInput.click()"> <i class="fas fa-paperclip"></i>
                           Select File</a>                
       
-                        <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostpone($event,item.defectId)" #fileInput
+                        <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostpone($event,item.defectId)" #defectPostponefileInput
                           multiple="true" />
                     </td>
                     <td style="color: green !important;" colspan="4" *ngIf="item.isPostpone==2">Postpone is Approved.</td>
@@ -4629,10 +4632,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
                   ==this.UserId ) && postpone.status!='Closed'">
 
-<a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+<a class="btn btn-primary form-small" (click)="defectApprovalfileInput.click()"> <i class="fas fa-paperclip"></i>
   Select File</a>                
 
-<input style="display: none" #attachments type="file" (change)="FileSelectDefectPostponeApproval($event,postpone.defectId)" #fileInput
+<input style="display: none" #attachments type="file" (change)="FileSelectDefectPostponeApproval($event,postpone.defectId)" #defectApprovalfileInput
   multiple="true" />
                   </td>
 

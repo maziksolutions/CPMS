@@ -436,14 +436,22 @@ Deleteattachment() {
 
 
   }
+
+addAttachmentCollapse(){
+  this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+  this.attachmentfrm.controls.attachmentTypeId.setValue('');
+  this.fileUrl=undefined;
+  this.myFiles = [];this.listOfFiles= [];
+}
+
   submitattachmentfrm(form: any) {
     if(this.ShipSpareId ==0)
     {
-      this.swal.error('Firstly please add (select) the maintenance ');
+      this.swal.error('Please add (select) the maintenance ');
       return;
     }
-    if (this.myFiles.length === 0){
-      this.swal.error('Firstly please add attachment ');
+    if (this.myFiles.length === 0 && this.fileUrl==undefined){
+      this.swal.error('Please add attachment.');
       return;
     }
     let formValues = form.value;

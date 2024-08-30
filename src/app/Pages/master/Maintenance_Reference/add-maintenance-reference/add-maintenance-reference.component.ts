@@ -282,13 +282,19 @@ export class AddMaintenanceReferenceComponent implements OnInit{
   
   
     }
+    addAttachmentCollapse(){
+      this.attachmentfrm.controls.attachmentId.setValue(0);
+      this.attachmentfrm.controls.attachmentTypeId.setValue('');
+      this.fileUrl=undefined;
+      this.myFiles = [];this.listOfFiles= [];
+    }
     submitattachmentfrm() {
       if(this.ReferenceId ==0 || this.ReferenceId==undefined)
       {
         this.swal.error('Firstly please add (select) the SpareAssembly');
         return;
       }
-      if (this.myFiles.length === 0){
+      if (this.myFiles.length === 0 && this.fileUrl==undefined){
         this.swal.error('Firstly please add attachment ');
         return;
       }
@@ -369,9 +375,9 @@ export class AddMaintenanceReferenceComponent implements OnInit{
               this.attachmentfrm.patchValue(response.data);
              this.fileUrl = response.data.filePath;
               this.pkey = response.data.attachmentId;
-              this.myFiles = response.data.filename;
-              this.fileSize = response.data.fileSize; 
-              this.fileDatabase = response.data.fileDatabase;
+              // this.myFiles = response.data.filename;
+              // this.fileSize = response.data.fileSize; 
+              // this.fileDatabase = response.data.fileDatabase;
             }
           },
             (error) => {
