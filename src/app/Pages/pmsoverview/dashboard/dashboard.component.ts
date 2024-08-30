@@ -15,6 +15,7 @@ export class DashboardComponent implements OnInit{
   
   data: any;
   options: any;
+    datasource: any;
  
 
 
@@ -35,40 +36,42 @@ this.VesselId=localStorage.getItem('searchVessel');
   LoadKPITrend(id: number) {    
     this.shipmasterService.KPIChart(id)
       .subscribe((response) => {
+
+        this.datasource=response.data;
        const documentStyle = getComputedStyle(document.documentElement);
        const textColor = documentStyle.getPropertyValue('--text-color');
        const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
        const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
      
        this.data = {
-           labels: response.data.map(x=>x.month),
+           labels: response.data.map(x=>(x.year+'-'+x.month)),
            datasets: [
                {
-                   label: 'Monthly Ratio',
-                   data: response.data.map(x=>x.monthlyRatio),
+                   label: 'All equipments (%)',
+                   data: response.data.map(x=>x.yearlyRatio),
                    fill: false,
-                   borderColor: documentStyle.getPropertyValue('--blue-500'),
+                   borderColor: documentStyle.getPropertyValue('--blue-500'),                   
                    tension: 0.4
                },
                {
-                   label: 'yearly Ratio',
-                   data: response.data.map(x=>x.yearlyRatio),
+                   label: 'Critical equipments (%)',
+                   data: response.data.map(x=>x.critYearlyRatio),
                    fill: false,
                    borderColor: documentStyle.getPropertyValue('--pink-500'),
                    tension: 0.4
                },
                {
-                label: 'Critial Monthly Ratio',
-                data: response.data.map(x=>x.critMonthlyRatio),
+                label: 'Maximum TMSA KPI level 1 (%)',
+                data: response.data.map(x=>x.tmsa),
                 fill: false,
-                borderColor: documentStyle.getPropertyValue('--pink-500'),
+                borderColor: documentStyle.getPropertyValue('--red-500'),
                 tension: 0.4
             },
             {
-             label: 'Critical Yearly Ratio',
-             data: response.data.map(x=>x.critYearlyRatio),
+             label: 'Company Maximum TMSA KPI level (%)',
+             data: response.data.map(x=>x.companyTMSA),
              fill: false,
-             borderColor: documentStyle.getPropertyValue('--pink-500'),
+             borderColor: documentStyle.getPropertyValue('--green-500'),
              tension: 0.4
          }
            ]
@@ -80,7 +83,7 @@ this.VesselId=localStorage.getItem('searchVessel');
            plugins: {
                legend: {
                    labels: {
-                       color: textColor
+                    color: textColor
                    }
                }
            },
@@ -94,9 +97,14 @@ this.VesselId=localStorage.getItem('searchVessel');
                        drawBorder: false
                    }
                },
-               y: {
+               y: {             
+                beginAtZero: true,
                    ticks: {
-                       color: textColorSecondary
+                       color: textColorSecondary,
+                        stepSize: 0.7,
+                       callback: function(value, index, values) {
+                       return value + " %";
+            }  
                    },
                    grid: {
                        color: surfaceBorder,

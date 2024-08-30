@@ -307,6 +307,7 @@ export class CounterUpdateComponent implements OnInit {
         else {
           this.lastCounter = null;
           this.lastUpdateDate = null;
+          this.lastUpdateDate2=null;
         }
       },
         (error) => {
@@ -336,7 +337,7 @@ export class CounterUpdateComponent implements OnInit {
       return;
     }
     if (this.lastUpdateDate2 >= this.cufm.counterUpdateDate.value) {
-      this.swal.error('Please enter the counter update date value greater then lastupdate date');
+      this.swal.error('Please enter the counter update date value greater then last update date');
       return;
     }
 
