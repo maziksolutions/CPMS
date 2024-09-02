@@ -275,6 +275,7 @@ export class MaintenanceForecastComponent implements OnInit {
   defectPostponeForm: FormGroup;
   UnReadCount: any[];
   DefectVesselId: any;
+  IsRedirect: boolean;
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -640,45 +641,53 @@ export class MaintenanceForecastComponent implements OnInit {
 
 
   ngAfterViewInit() {
-
-    if (environment.location == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.vesselName = environment.vesselname;
+    
+    if (localStorage.getItem('JC') == 'True') {
+      $('.nav-tabs a[href="#tab3"]').tab('show');
+      $('#tablink3').addClass('active');
+      this.activeTab = 'tab3';
+    }
+    else if (localStorage.getItem('Def') == 'True') {
+      $('.nav-tabs a[href="#tab5"]').tab('show');
+      $('#tablink5').addClass('active');
+      this.activeTab = 'tab5';
+    }
+    else if (localStorage.getItem('DefPost') == 'True') {
+      $('.nav-tabs a[href="#tab6"]').tab('show');
+      $('#tablink6').addClass('active');
+      this.activeTab = 'tab6';
+      this.loadDefectPostpone(0);
+    }
+    else {
+      //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show');
       $('#tablink1').addClass('active');
       this.activeTab = 'tab1';
+
+    }
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.vesselName = environment.vesselname;     
+
+      if (localStorage.getItem('JC') == 'True') {      
+      this.WorkOrderSearchForm.patchValue(JSON.parse(localStorage.getItem('searchWorkOrder') as string));
+        this.pageNumber = this.swofm.pageNumber.value;
+        this.rows = this.swofm.pageSize.value;  
+        this.IsRedirect=true;
+        this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
+      }
+      else
+      {
       this.loadDirectComponentJobLink(0);
+      }
       this.isMultiSelectDisable = true;
     }
-    else {
-      if (localStorage.getItem('JC') == 'True') {
-        $('.nav-tabs a[href="#tab3"]').tab('show');
-        $('#tablink3').addClass('active');
-        this.activeTab = 'tab3';
-      }
-      else if (localStorage.getItem('Def') == 'True') {
-        $('.nav-tabs a[href="#tab5"]').tab('show');
-        $('#tablink5').addClass('active');
-        this.activeTab = 'tab5';
-      }
-      else if (localStorage.getItem('DefPost') == 'True') {
-        $('.nav-tabs a[href="#tab6"]').tab('show');
-        $('#tablink6').addClass('active');
-        this.activeTab = 'tab6';
-        this.loadDefectPostpone(0);
-      }
-      else {
-        //$('#tab1').tab('show');      
-        $('.nav-tabs a[href="#tab1"]').tab('show');
-        $('#tablink1').addClass('active');
-        this.activeTab = 'tab1';
-
-      }
-      this.loadUserFleetData();
+    else {      
+      this.loadUserFleetData();      
+    }
       localStorage.setItem('JC', 'False');
       localStorage.setItem('Def', 'False');
       localStorage.setItem('DefPost', 'False');
-    }
   }
   get sfm() { return this.searchForm.controls };
   get jpfm() { return this.JobPlanForm.controls };
@@ -1141,7 +1150,7 @@ this.loadUser();
     this.SearchPaginationMtoP = 'No';
     this.MtPCalPageTotal = 0;
     // this.MaintenanceToPlanSearchForm.reset();
-    this.FilterToggle = '9';
+    this.FilterToggle = '8';
     this.selectComponent = [];
     this.ShowDate = false;
     this.ShowDropDown = false;
@@ -1346,12 +1355,16 @@ this.loadUser();
     this.swofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
     this.swofm.woComponentIds.setValue(this.selectWorkOrderComponent.join(','));
+       
+    if( this.IsRedirect!=true)
     this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
+  
     this.swofm.groupWorkOrder.setValue(this.selectGroupWorkOrder.join(','));
 
     this.swofm.pageNumber.setValue(this.currentPage);
     this.swofm.pageSize.setValue(this.pageWorkSize);
 
+    localStorage.setItem('searchWorkOrder', JSON.stringify(this.WorkOrderSearchForm.getRawValue()));
     this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
       .subscribe((response) => {
         this.SearchPaginationSearchWO = 'Yes';
@@ -1364,7 +1377,7 @@ this.loadUser();
 
   ResetWorkorderSearch() {
     //this.WorkOrderSearchForm.reset();
-    this.WorkOrderFilterToggle = '9';
+    this.WorkOrderFilterToggle = '8';
     this.ShowDate = false;
     this.ShowDropDown = false;
     this.InNext = false;
@@ -1501,7 +1514,7 @@ this.loadUser();
 
   ResetPostponeSearch() {
     //this.PostponeJobSearchForm.reset();
-    this.WorkOrderFilterToggle = '9';
+    this.PostponeJobFilterToggle = '8';
     this.postponePageTotalSearch = 0;
     this.POCalPageTotal = 0;
     this.CalendarPaginationPO = 'No';
