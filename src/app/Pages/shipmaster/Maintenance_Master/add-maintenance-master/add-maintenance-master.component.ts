@@ -322,13 +322,11 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       }
       if(tab=='tab4'){
         this.loaddata(0);
-        this.fillclassification();
         this.loadCSMJobs();
       }
       if(tab=='tab5'){
         this.loadsparesdata(0);
         this.loadSpares();
-        
       }
       if(tab=='tab6'){
         this.fillattachmenttype();
@@ -338,7 +336,9 @@ export class AddMaintenanceMasterComponent  implements OnInit {
     addSpares(){
       this.loadSpareAssembly();
     }
-
+    addCSMMaintenances(){
+      this.fillclassification();
+    }
     getdatabymaintenance(id) {
       this.ngxUiLoaderService.start();
       var safetyProcedure: any;

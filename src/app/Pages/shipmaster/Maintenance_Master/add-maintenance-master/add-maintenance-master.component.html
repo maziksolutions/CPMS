@@ -716,7 +716,7 @@
                         <option value="2">All Data</option>
                       </select>
                       <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                      <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" href="#addModal" data-bs-toggle="modal"
+                      <a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" href="#addModal" data-bs-toggle="modal" (click)="addCSMMaintenances()"
                         aria-expanded="false" pTooltip="Add" tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
     
                         <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
