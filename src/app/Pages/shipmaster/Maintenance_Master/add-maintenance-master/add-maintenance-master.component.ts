@@ -230,25 +230,26 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       this.fillJobCategory();
       this.fillspares();
       this.loadJobTypes();
-      this.loadsparesdata(0);
+      
       this.loadJobGroups();
-      this.fillclassification();
-      this.loadCSMJobs();
-      this.loaddata(0);
-      this.loadSpares();
-      this.fillattachmenttype();
-      this.loadattachment(0);
+      
+     
+      
+      
+    
       this.loadResponsibility();
-      this.loadSpareAssembly();
-      this.loadmaintenanceJobLink(0);
+     
+      
+     
       if (parseInt(this.ShipMaintenanceId) > 0) {
         this.getdatabymaintenance(this.ShipMaintenanceId);
         //this.cancelEditComponent();
       }
       else {
         this.loadReference();
-        this.loadProcedure();
         this.loadShipProcedure();
+        this.loadProcedure();
+        //this.loadProcedureReference();
         this.loadShipProcedureReference();
         this.editComponent();
       }
@@ -304,6 +305,40 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       $("#btnSubmit2").hide();
     }
   
+
+    tabSelect(tab){
+      if(tab=='tab1'){
+        this.fillJobCategory();
+        this.loadJobTypes();
+        this.loadJobGroups();
+        this.loadProcedure();
+        this.loadShipProcedure();
+        this.loadReference();
+        this.loadShipProcedureReference();
+        this.loadResponsibility();
+      }
+      if(tab=='tab2'){
+        this.loadmaintenanceJobLink(0);
+      }
+      if(tab=='tab4'){
+        this.loaddata(0);
+        this.fillclassification();
+        this.loadCSMJobs();
+      }
+      if(tab=='tab5'){
+        this.loadsparesdata(0);
+        this.loadSpares();
+        
+      }
+      if(tab=='tab6'){
+        this.fillattachmenttype();
+        this.loadattachment(0);
+      }
+    }
+    addSpares(){
+      this.loadSpareAssembly();
+    }
+
     getdatabymaintenance(id) {
       this.ngxUiLoaderService.start();
       var safetyProcedure: any;
@@ -403,10 +438,10 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           })
     }
     fillJobCategory() {
-      this.typemasterservice.getCategories(0)
+      this.typemasterservice.getMaintenanceCategories(0)
         .subscribe(response => {
           if (response.status) {
-            this.jobcategorylist = response.data.filter(x=>x.categoryType=='Maintenance');
+            this.jobcategorylist = response.data;
           } else {
             this.jobcategorylist = [];
           }
@@ -1060,6 +1095,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           })
     }
     loadSpareAssembly() {
+      this.ngxUiLoaderService.start();
       this.shipmasterService.getspareAssembly(0)
         .subscribe((response) => {
           if (response.status) {
@@ -1068,6 +1104,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           } else {
             this.spareAssemblies = [];
           }
+          this.ngxUiLoaderService.stop();
         },
           (error) => {
             console.log(error);
@@ -1281,8 +1318,8 @@ Updatesttachment(id) {
   //#region SafetyProcedure MultiSelect Drop
 
 
-  async loadEditShipProcedure(operationalProcedure){
-    await this.shipmasterService.getMaintenanceProceduresByVessel(0,this.VesselId)
+   loadEditShipProcedure(operationalProcedure){
+     this.shipmasterService.getOperatioalProceduresByVessel(0,this.VesselId)
     .subscribe(response => {
       if (response.status) {
         this.operationalProcData = response.data;
@@ -1308,11 +1345,11 @@ Updatesttachment(id) {
   
   }
   
-    async loadEditProcedure(safetyProcedure,operationalProcedure) {  
-      await this.unitmasterService.getMaintenanceProcedures(0)
+     loadEditProcedure(safetyProcedure,operationalProcedure) {  
+       this.unitmasterService.getSafetyProcedures(0)
         .subscribe(response => {
           if (response.status) {
-            this.safetyProcedureData = response.data.filter(x => x.procedureType == 'Safety');
+            this.safetyProcedureData = response.data;
             var objSafety = [];
             this.selectSafetyProc = [];
             if (safetyProcedure != '' && safetyProcedure != null) {
@@ -1337,8 +1374,8 @@ Updatesttachment(id) {
     }
   
   
-  async loadEditShipReference(procedureReference){
-  await this.shipmasterService.getMaintenanceReferencesByVessel(0,this.VesselId)
+   loadEditShipReference(procedureReference){
+   this.shipmasterService.getMaintenanceReferencesByVessel(0,this.VesselId)
   .subscribe(response => {
     if (response.status) {
       this.procedureReferenceData= response.data;
@@ -1363,12 +1400,12 @@ Updatesttachment(id) {
   }
   
   
-    async loadEditReference(documentReference,procedureReference) {
-      await this.unitmasterService.getMaintenanceReferences(0)
+     loadEditReference(documentReference,procedureReference) {
+       this.unitmasterService.getDocumentReferences(0)
         .subscribe(response => {
           if (response.status) {
             // this.procedureReferenceData = response.data.filter(x => x.referenceType == 'Procedure');
-            this.documentReferenceData = response.data.filter(x => x.referenceType == 'Schedule');
+            this.documentReferenceData = response.data;
             (document.getElementById('abc') as HTMLElement).focus();
             // bind operational multi secelection dropdown 
             var objDocR = [];
@@ -1578,20 +1615,32 @@ Updatesttachment(id) {
   
     //#endregion
   
-    async loadShipProcedure(){
-      await this.shipmasterService.getMaintenanceProceduresByVessel(0,this.VesselId)
-      .subscribe(response => {
-        if (response.status) {
-          this.operationalProcData= response.data;
-        }
-        else {
-          this.operationalProcData = [];
-        }
-      })
-    }
+    loadShipProcedure()
+    {
+       this.shipmasterService.getOperatioalProceduresByVessel(0,this.VesselId)
+        .subscribe(response => {
+          if (response.status) {
+            this.operationalProcData= response.data;
+          }
+          else {
+            this.operationalProcData = [];
+          }
+        })
+      }
+    // async loadShipProcedure(){
+    //   await this.shipmasterService.getMaintenanceProceduresByVessel(0,this.VesselId)
+    //   .subscribe(response => {
+    //     if (response.status) {
+    //       this.operationalProcData= response.data;
+    //     }
+    //     else {
+    //       this.operationalProcData = [];
+    //     }
+    //   })
+    // }
     
-    async loadShipProcedureReference(){
-      await this.shipmasterService.getMaintenanceReferencesByVessel(0,this.VesselId)
+     loadShipProcedureReference(){
+       this.shipmasterService.getMaintenanceReferencesByVessel(0,this.VesselId)
       .subscribe(response => {
         if (response.status) {
           this.procedureReferenceData= response.data;
@@ -1602,11 +1651,11 @@ Updatesttachment(id) {
       })
     }
     
-      async loadProcedure() {
-        await this.unitmasterService.getMaintenanceProcedures(0)
+       loadProcedure() {
+         this.unitmasterService.getSafetyProcedures(0)
           .subscribe(response => {
             if (response.status) {
-              this.safetyProcedureData = response.data.filter(x => x.procedureType == 'Safety');
+              this.safetyProcedureData = response.data;
               // this.operationalProcData = response.data.filter(x => x.procedureType == 'Operational');
     
               
@@ -1620,15 +1669,13 @@ Updatesttachment(id) {
             })
       }
     
-      async loadReference() {
-        await this.unitmasterService.getMaintenanceReferences(0)
+       loadReference() {
+         this.unitmasterService.getDocumentReferences(0)
           .subscribe(response => {
             if (response.status) {
-              this.procedureReferenceData = response.data.filter(x => x.referenceType == 'Procedure');
-              this.documentReferenceData = response.data.filter(x => x.referenceType == 'Schedule');
+              this.documentReferenceData = response.data;
               (document.getElementById('abc') as HTMLElement).focus();
             } else {
-              this.procedureReferenceData = [];
               this.documentReferenceData = [];
               (document.getElementById('abc') as HTMLElement).focus();
             }
@@ -1637,6 +1684,22 @@ Updatesttachment(id) {
               console.log(error);
             })
       }
+
+    //   loadProcedureReference() {
+    //     this.unitmasterService.getProcedureReferences(0)
+    //      .subscribe(response => {
+    //        if (response.status) {
+    //          this.procedureReferenceData = response.data;
+    //          (document.getElementById('abc') as HTMLElement).focus();
+    //        } else {
+    //          this.procedureReferenceData = [];
+    //          (document.getElementById('abc') as HTMLElement).focus();
+    //        }
+    //      },
+    //        (error) => {
+    //          console.log(error);
+    //        })
+    //  }
       onPageChange(event: any) {
         if (event == undefined) {
     

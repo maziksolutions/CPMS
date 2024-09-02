@@ -51,6 +51,11 @@ GetcategoryList(status): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}categories/${status}`, httpOptions)
   .pipe(catchError(this.handleError));;
 }
+
+getMaintenanceCategories(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}maintenanceCategories/${status}`, httpOptions)
+  .pipe(catchError(this.handleError));;
+}
 getCategoriess(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}categoriess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
