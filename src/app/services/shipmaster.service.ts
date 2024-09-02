@@ -226,6 +226,18 @@ archiveMaintenanceProcedure(shipMaintenanceProcedures: any[]): Observable < stri
 UnArchiveMaintenanceProcedure(shipMaintenanceProcedures: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}UnArchiveMaintenanceProcedure/`, shipMaintenanceProcedures, httpOptions);  
 }
+
+loadOperationalProceduredata(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchOperationalProcedure/${query}`, httpOptions);
+}
+
+getMaintenanceProcedureByIds(id): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}maintenanceProcedureByIds/${id}`, httpOptions);
+}
+
+getOperatioalProceduresByVessel(status,vesselId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}operatioalProceduresByVessel/${status}/${vesselId}`, httpOptions);
+}
 //#endregion
 
 

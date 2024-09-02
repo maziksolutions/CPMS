@@ -564,6 +564,12 @@ archiveMaintenanceReference(maintenanceReference: any[]): Observable < string > 
 UnArchiveMaintenanceReference(maintenanceReference: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}UnArchiveMaintenanceReference/`, maintenanceReference, httpOptions);  
 }  
+getDocumentReferences(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}documentReferences/${status}`, httpOptions);
+}
+getProcedureReferences(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}procedureReferences/${status}`, httpOptions);
+}
 //#endregion
 
 //#region  MaintenanceProcedure Master
@@ -588,6 +594,10 @@ archiveMaintenanceProcedure(maintenanceProcedure: any[]): Observable < string > 
 UnArchiveMaintenanceProcedure(maintenanceProcedure: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}UnArchiveMaintenanceProcedure/`, maintenanceProcedure, httpOptions);  
 } 
+
+getSafetyProcedures(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}safetyProcedures/${status}`, httpOptions);
+}
 //#endregion
 
 

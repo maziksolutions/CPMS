@@ -25,17 +25,17 @@
         <div class="tab-pane preview-tab-pane active" role="tabpanel"
         aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
         <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
-            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" (click)="tabSelect('tab1')" href="#tab1" role="tab"
                 aria-selected="true">Maintenance Details</a></li>
-            <li class="nav-item" *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+            <li class="nav-item" *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" (click)="tabSelect('tab2')" data-bs-toggle="tab" href="#tab2" role="tab"
                 aria-selected="false">Linked Components</a></li>
-            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
+            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link"  data-bs-toggle="tab" href="#tab3" role="tab"
                 aria-selected="false">Checks</a></li>
-            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab" aria-selected="true">CSM
+            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab" aria-selected="true" (click)="tabSelect('tab4')">CSM 
               Maintenances</a></li>
-            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab5" role="tab"
+            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab5" role="tab" (click)="tabSelect('tab5')"
                 aria-selected="false">Spares</a></li>
-            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab6" role="tab"
+            <li class="nav-item"  *ngIf="this.ShipMaintenanceId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab6" role="tab" (click)="tabSelect('tab6')"
                 aria-selected="false">Attachments</a></li>
             <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
                 [routerLink]="['/shipmaster/maintenanceMasterList/'+getLink(ShipMaintenanceId)+'/'+getLink(VesselId)]" data-bs-placement="top" pTooltip="Go to Maintenance Master page" tooltipPosition="bottom"
@@ -857,7 +857,7 @@
                         <option value="1">Archive Data</option>
                         <option value="2">All Data</option>
                       </select> <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                      <a  *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" href="#addModalAss" data-bs-toggle="modal"
+                      <a  *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button" href="#addModalAss" data-bs-toggle="modal" (click)="addSpares()"
                       aria-expanded="false" pTooltip="Add" tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>               
                       <a *ngIf="rights?.deleteRight && docStatus2.value=='0' || docStatus2.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deletespares()"
                       data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
