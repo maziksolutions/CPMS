@@ -46,7 +46,7 @@ export class AddDefectManagementComponent implements OnInit {
   flagAttachComments: number;fileListDefectPostpone: files[] = [];
   severities: any;jobPostponeForm: FormGroup;
   DefectStatus: any;dataDefectPostponeApprove:any[];
-  RectifiedDate: any;
+  RectifiedDate: any;ActionToRectify:any;
   IsDeleted: any;fileListDefectPostponeApproval: files[] = [];
   targetVesselId: any;defectReasons: any;
   patchVesselId: any;fileDefectId:any;secondApproverId:any;
@@ -170,10 +170,8 @@ if(this.targetLoc=='Vessel'){
       this.defectForm.controls.others.disable();
       this.defectForm.controls.otherTypes.disable();
       this.defectForm.controls.otherSeverities.disable();
-      
       this.UpdateDefectData(this.DefectId);
     }
-
     else {
       this.defectForm.controls.others.disable();
       this.defectForm.controls.otherTypes.disable();
@@ -317,6 +315,9 @@ if(this.targetLoc=='Vessel'){
           this.cancelEditComponent();     
           if (response.data.identifiedDate != null){
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
+          }
+          if(response.data.actionToRectify!='' || response.data.actionToRectify!=null){
+            this.ActionToRectify = response.data.actionToRectify;
           }
           if (response.data.targetDate != null){
             this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');}
@@ -495,6 +496,7 @@ return;
         this.cancelEditComponent();
         this.getDefectNumber(data.defectId);
         this.loadComments();
+        this.UpdateDefectData(this.DefectId);
       }
 
       else if (data.message == "updated") {
@@ -503,6 +505,7 @@ return;
         this.cancelEditComponent();
         this.loadComments();
         this.CloseDefectModal();
+        this.UpdateDefectData(this.DefectId);
       }
       else if (data.message == "duplicateCode") {
         this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
@@ -678,7 +681,7 @@ if(this.cfm.remarksDate.value>this.currentDate){
       });
   }
   OpenCloseDefectModal(){
-if(this.dfm.actionToRectify.value=='' || this.dfm.actionToRectify.value==null){
+if(this.ActionToRectify=='' || this.ActionToRectify==null){
   this.swal.info('Please fill the Action Taken to Rectify Defect input');
   return;
 }
