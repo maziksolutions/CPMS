@@ -3859,6 +3859,9 @@ this.loadUser();
       if (data.message) {
         this.swal.success('JSA Job Completed Successfully.');
         this.CloseJSA();
+        if(this.SearchPaginationSearchWO == 'Yes')
+        this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
+else
         this.loadWorkOrder(0);
         // this.selectionDir.clear();
         // this.closeModalDirect();
