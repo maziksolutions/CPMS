@@ -608,10 +608,11 @@ export class AddShipPmsComponent implements OnInit{
             this.clear();
             this.loadComponentSpare(0);
           }
-          else if (data.message == "updated") {
+          else if (data.message == "Saved") {
             this.swal.success('Data has been updated successfully.');
             this.clear();
             this.loadComponentSpare(0);
+            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
@@ -685,13 +686,14 @@ this.slfm.isSimilar.setValue(false);
     
       this.shipmasterService.AddComponentSpare(formData)
         .subscribe(data => {
-          if (data.message == "data added") {
-            this.swal.success('Added successfully.');
+          if (data.message != "Saved") {
+            this.swal.success('Data updated successfully.'+data.message);
              this.clear();
               this.closeModal();
             this.loadComponentSpare(0);
           }
-          else if (data.message == "updated") {
+          else if (data.message == "Saved") {
+            alert('Saved')
             this.swal.success('Data has been updated successfully.');
              this.clear();
             this.closeModal();
