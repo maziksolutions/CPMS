@@ -76,7 +76,7 @@ Auth(user:UserModel):Observable<any>{
    .pipe(catchError(this.handleError));
  }
  resetPassword(id):Observable<any>{
-  return  this.httpClient.put<response>(this.linkurl+'resetpassword/'+id,httpOptions)
+  return  this.httpClient.post<response>(this.linkurl+'resetpassword/'+id,httpOptions)
    .pipe(catchError(this.handleError));
   }
 
