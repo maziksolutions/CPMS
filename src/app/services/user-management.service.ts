@@ -81,7 +81,7 @@ Auth(user:UserModel):Observable<any>{
   }
 
   changeUserPassword(formdata):Observable<any>{ 
-    return this.httpClient.put<response>(this.linkurl+ 'updateConfirmPassword',formdata)
+    return this.httpClient.post<response>(this.linkurl+ 'updateConfirmPassword',formdata)
     .pipe(catchError(this.handleError));
     }
     
