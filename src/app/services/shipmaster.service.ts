@@ -1041,7 +1041,7 @@ getFile(attachmenttypeId): Observable<any> {
 }
 
 removeComponent(counterComponentLinkId): Observable<any> {  
-  return this.httpClient.delete<any[]>(`${this.linkurl}removeComponent/${counterComponentLinkId}`, httpOptions);
+  return this.httpClient.post<any[]>(`${this.linkurl}removeComponent/${counterComponentLinkId}`, httpOptions);
 }
 
 
