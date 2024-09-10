@@ -69,7 +69,7 @@ export class MaintenanceForecastComponent implements OnInit {
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0; currentCardPage = 0;
   SearchPaginationWO: string;  defectAttachmentpkey: number = 0;
-  PostponeJobSearchForm: FormGroup;
+  PostponeJobSearchForm: FormGroup;DefectPostponeDetail: any;
   postponeDataSource: any[];postponeDefectsDataSource: any[];
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
@@ -1902,6 +1902,27 @@ this.loadUser();
   CloseopenModal() {
     $("#openModal").modal('hide');
   }
+
+  openModalDefectPostponeDetail(id){
+    $("#openModalDefectPostponeDetail").modal('show');
+    this.getDefectPostponeDetail(id);
+  }
+  CloseopenModalDefectPostponeDetail() {
+    $("#openModalDefectPostponeDetail").modal('hide');
+  }
+  getDefectPostponeDetail(id){
+    this.shipmasterService.GetDefectPostponeDetailById(id)
+    .subscribe((response) => {
+      if (response.status) {
+        this.DefectPostponeDetail=response.data;
+        console.log(this.DefectPostponeDetail)
+      }
+      else {
+        
+      }
+    });
+  }
+
 
   loadComponentJobLinkById(ShipComponentJobLinkId) {
     this.shipmasterService.GetmaintenanceForecastById(ShipComponentJobLinkId)

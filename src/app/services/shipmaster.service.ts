@@ -805,7 +805,9 @@ GetCompletedjobs(id): Observable<any> {
 
 //#endregion
 
-
+GetDefectPostponeDetailById(id): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}defectPostponeDetailById/${id}`, httpOptions);
+}
 //Get PMS by id
 GetComponentJobLinkById(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'getShipComponentJobLinkById/' + id,httpOptions)

@@ -2024,7 +2024,6 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <p-tableCheckbox [value]="data" ></p-tableCheckbox>
                         &nbsp;
                         <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
-                        
                         <a *ngIf="data.isPostpone=='1' || data.isPostpone=='4'" class="text-warning " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Waiting For Approval" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
@@ -2034,6 +2033,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
+                        &nbsp;
+                        <a href="javascript:void(0)"  pTooltip="View Detail" tooltipPosition="bottom" (click)="openModalDefectPostponeDetail(data.defectPostponeId)"
+                        data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye" aria-hidden="true"></i></a>
                     </td>
                     <td>
                          {{data.vesselName}}    
@@ -2355,6 +2357,116 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     </div>
   </div>
 </div>
+
+<div class="modal fade" id="openModalDefectPostponeDetail" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-lg" role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title ">Defect Postpone Details
+          </h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+          <div class="float-end">
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="CloseopenModalDefectPostponeDetail()" data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Defect Number</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.defects?.defectNumber}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Vessel Name</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.defects?.vessel?.vesselName}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Ship Component</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.defects?.shipComponentMaster
+?.shipComponentName}} </small>
+              </fieldset>
+            </div>
+          </div>
+            <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Postpone Reason</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.reasons?.reasonName}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Postpone Status</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.postponeStatus}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Target Date</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.oldTargetDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>
+          </div>
+          <hr>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">First Approver</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.assignee?.firstName+' '+DefectPostponeDetail?.assignee?.lastName}} </small>
+              </fieldset>
+            </div>  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">First Approval Date</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.firstApprovedDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>   
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Remarks</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.remarks}} </small>
+              </fieldset>
+            </div>      
+          </div>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Second Approver</label>
+               <br> <small *ngIf="DefectPostponeDetail?.assigneeTwo?.firstName!=null || DefectPostponeDetail?.assigneeTwo?.lastName!=null" class="text-primary fw-bold">{{DefectPostponeDetail?.assigneeTwo?.firstName+' '+DefectPostponeDetail?.assigneeTwo?.lastName}} </small>
+              </fieldset>
+            </div>  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Second Approval Date</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.secondApprovedDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Remarks</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.secondApprover}} </small>
+              </fieldset>
+            </div> 
+          </div>
+        </div>
+        <div class="modal-footer" style="padding:0.5rem;">
+
+        </div>
+        </div>
+    </div>
+  </div>
+</div>
+
 
 <div class="modal fade" id="openModalPlan" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true" data-bs-backdrop="static">
