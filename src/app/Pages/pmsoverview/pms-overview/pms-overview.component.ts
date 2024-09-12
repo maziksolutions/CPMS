@@ -15,6 +15,7 @@ import { environment } from 'src/environments/environment';
 import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ActivatedRoute } from '@angular/router';
+import * as moment from 'moment';
 declare let $: any;
 @Component({
   selector: 'app-pms-overview',
@@ -1469,7 +1470,22 @@ if(this.ssfm.makerId.value>0)
       this.swal.error("Select Vessel")
     }
     else {
+if(exceltype=='CriticalSpare')
+{
 
+  this.shipmasterService.GetCrticalSpare(this.VesselId)
+  .subscribe(response => {
+
+    let filename = "CriticalSpare_"+this.vesselName+'_' + moment(new Date()).format("DDMMYYhhmmss").toString();
+    let a = document.createElement("a");
+    document.body.appendChild(a);
+    a.href = environment.url + response.data[0].filePath;
+    a.download = filename;
+    a.click();
+    document.body.removeChild(a);    
+  });
+}
+else{
       this.shipmasterService.Getexceldata(this.VesselId, exceltype)
         .subscribe(response => {
 
@@ -1478,6 +1494,7 @@ if(this.ssfm.makerId.value>0)
           else
             this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)), exceltype, this.VesselId);
         });
+      }
     }
   }
 
