@@ -1621,7 +1621,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   >
                   <ng-template pTemplate="header">
                     <tr>
-                      <th style="min-width:70px !important;" pResizableColumn>
+                      <th style="min-width:115px !important;" pResizableColumn>
                         <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
                     </th>
           
@@ -1698,7 +1698,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   <ng-template pTemplate="body" let-data>
                     <tr>
                       <td>
-                        <p-tableCheckbox [value]="data" *ngIf="data.postponeStatus=='Requested'">
+                        <p-tableCheckbox [value]="data" *ngIf="data.postponeStatus!='Approved' || data.postponeStatus!='Rejected'">
                         </p-tableCheckbox>
                         &nbsp;
                         <a *ngIf="data.postponeTill=='Dry Dock'" pTooltip="Dry Dock Postpone Job" tooltipPosition="bottom"><i class="fa fa-wrench"></i></a>
@@ -1709,6 +1709,18 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                           <span *ngIf="postPoneOverDue(data.postponeDate)"  pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                          <!--  <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
+                         <a *ngIf="data.isPostpone=='1' || data.isPostpone=='4'" class="text-warning " style="float: center;" href="javascript:void(0)" 
+                         pTooltip="Waiting For Approval" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                         <a *ngIf="data.isPostpone=='3'" class="text-danger " style="float: center;" href="javascript:void(0)" 
+                         pTooltip="Rejected" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                         <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
+                         pTooltip="Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                         &nbsp;
+                         <a href="javascript:void(0)"  pTooltip="View Detail" tooltipPosition="bottom" (click)="openModalJobPostponeDetail(data.jobPostponeId)" style="float: right;"
+                        data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye" aria-hidden="true"></i></a>
                     </td>
                     <td>
                       {{data.vesselName}}
@@ -2024,7 +2036,6 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <p-tableCheckbox [value]="data" ></p-tableCheckbox>
                         &nbsp;
                         <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
-                        
                         <a *ngIf="data.isPostpone=='1' || data.isPostpone=='4'" class="text-warning " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Waiting For Approval" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
@@ -2034,6 +2045,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
+                        &nbsp;
+                        <a href="javascript:void(0)"  pTooltip="View Detail" tooltipPosition="bottom" (click)="openModalDefectPostponeDetail(data.defectPostponeId)"
+                        data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye" aria-hidden="true"></i></a>
                     </td>
                     <td>
                          {{data.vesselName}}    
@@ -2356,6 +2370,115 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
   </div>
 </div>
 
+<div class="modal fade" id="openModalDefectPostponeDetail" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-lg" role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title ">Defect Postpone Details
+          </h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+          <div class="float-end">
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="CloseopenModalDefectPostponeDetail()" data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Defect Number</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.defects?.defectNumber}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Vessel Name</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.defects?.vessel?.vesselName}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Ship Component</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.defects?.shipComponentMaster
+?.shipComponentName}} </small>
+              </fieldset>
+            </div>
+          </div>
+            <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Postpone Reason</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.reasons?.reasonName}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Postpone Status</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.postponeStatus}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Target Date</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.oldTargetDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>
+          </div>
+          <hr>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">First Approver</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.assignee?.firstName+' '+DefectPostponeDetail?.assignee?.lastName}} </small>
+              </fieldset>
+            </div>  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">First Approval Date</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.firstApprovedDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>   
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Remarks</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.remarks}} </small>
+              </fieldset>
+            </div>      
+          </div>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Second Approver</label>
+               <br> <small *ngIf="DefectPostponeDetail?.assigneeTwo?.firstName!=null || DefectPostponeDetail?.assigneeTwo?.lastName!=null" class="text-primary fw-bold">{{DefectPostponeDetail?.assigneeTwo?.firstName+' '+DefectPostponeDetail?.assigneeTwo?.lastName}} </small>
+              </fieldset>
+            </div>  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Second Approval Date</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.secondApprovedDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Remarks</label>
+               <br> <small class="text-primary fw-bold">{{DefectPostponeDetail?.approvalRemarks}} </small>
+              </fieldset>
+            </div> 
+          </div>
+        </div>
+        <div class="modal-footer" style="padding:0.5rem;">
+
+        </div>
+        </div>
+    </div>
+  </div>
+
+
 <div class="modal fade" id="openModalPlan" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true" data-bs-backdrop="static">
   <div class="modal-dialog mt-6  modal-xl" role="document">
@@ -2575,10 +2698,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                     <th style="width: 75px;">Postpone</th>
                     <th style="width: 110px;">Current Due Date</th>
                     <th style="width: 90px;">Frequency</th>                    
-                    <th style="width: 320px; background-color: #bed3e9; text-align: center;">Postpone until</th>
+                    <th style="width: 300px; background-color: #bed3e9; text-align: center;">Postpone until</th>
                     <th style="width: 130px;">Assign To</th>
                     <th style="width: 130px;">Reason</th>
-                    <th>Remarks</th>
+                    <th style="width: 130px;">Remarks</th>
+                    <th style="width: 100px;"></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2646,7 +2770,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <textarea rows="1" id='{{"postponeRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5" ></textarea>                    
                     </td>
                     <td style="color: red;" *ngIf="(planCrew.postponeStatus=='Requested' || planCrew.postponeStatus=='Pending' || planCrew.postponeStatus=='Rejected')">Postpone {{planCrew.postponeStatus}}</td>
-                    <td style="color: red;" *ngIf="planCrew.postponeNumber==2">Postpone Limit exceeded.</td>
+<td>
+  <a class="btn btn-primary form-small" (click)="jobPostponefileInput.click()"> <i class="fas fa-paperclip"></i>
+    Select File</a>
+                    <input style="display: none" #jobAttachments type="file" (change)="FileSelectJobPostpone($event,planCrew.shipComponentJobLinkId)" #jobPostponefileInput
+                    multiple="true" />
+                  </td>
+
+                    <td style="color: red;" *ngIf="planCrew.postponeNumber==2">Postpone Limit exceded.</td>
                     <td style="color: red;" colspan="2" *ngIf="planCrew.isPostpone!=true">Not allowed for this job Type.</td>
                   </tr>
                 </tbody>
@@ -2815,12 +2946,18 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <div class="table-responsive scrollbar">
               <table id="tblPostponeApprove"
                 class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
                 <tr>
                   <th>Maintenance</th>
                   <th>Component</th>
+                  <th>First Approver</th>
+                  <th style="width: 130px;">Second Approver</th>
                   <th>Action</th>                  
                   <th>Remarks</th>
+                  <td>&nbsp;</td>
                 </tr>
+              </thead>
+              <tbody>
                 <tr *ngFor="let postpone of dataPostponeApprove">
                   <td>
                     <label id="{{postpone.jobPostponeId}}"
@@ -2832,16 +2969,62 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                     -{{postpone.shipComponentCode}}
                   </td>
                   <td>
+                    {{postpone.approver}}
+                  </td>
+
+                  <td >
+                    <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy
+
+                    ==this.UserId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.UserId )" class="m-l-5 form-control form-small form-select"
+                      id='{{"defectAssigneTo"+postpone.jobPostponeId}}'>
+                      <option value="" selected disabled>Select User</option>
+                      <option *ngFor="let item of users" value="{{item.userId}}">
+                        {{item.firstName | titlecase}} {{item.lastName | titlecase}}
+                      </option>
+                    </select>
+                    <span *ngIf="postpone.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  !=this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
+                  </td>
+
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy
+
+                  ==this.UserId ) ||
+                (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                ==this.UserId )">
                     <select class="form-control form-small form-select" id='{{"Action"+postpone.jobPostponeId}}'>                      
                       <option value="Approved">Approve</option>
                       <option value="Rejected">Reject</option>                    
                     </select>
                   </td>
-                  <td>
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy
+
+                  ==this.UserId ) ||
+                (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                ==this.UserId )">
                     <textarea class="form-control" id='{{"Remarks"+postpone.jobPostponeId}}' rows="3"></textarea>
                   
                   </td>
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy
+                  ==this.UserId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.UserId )">
+
+<a class="btn btn-primary form-small" (click)="jobApprovefileInput.click()"> <i class="fas fa-paperclip"></i>
+  Select File</a>                
+
+<input style="display: none" #attachments type="file" (change)="FileSelectJobPostponeApproval($event,postpone.jobPostponeId)" #jobApprovefileInput
+  multiple="true" />
+                  </td>
+                  <td style="color: green !important;" colspan="4" *ngIf="postpone.isPostpone==2">Postpone is approved.</td>
+<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==3">Postpone is rejected.</td>
+<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==1 && (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy!=this.UserId )
+">The approval is pending with <span>{{getUserName(postpone.approvedBy)}}</span> to approve.</td>
+<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==4 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId !=this.UserId )">
+The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</span> to approve.</td>
                 </tr>
+              </tbody>
               </table>
             </div>
 
@@ -2977,13 +3160,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                             <p-tableHeaderCheckbox *ngIf="docStatus4.value!='2'"></p-tableHeaderCheckbox>
                         </th>
               
-                          <th pSortableColumn="attachmentTypeName" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                                Attachment Type
-                              <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="attachmentTypeName"></p-sortIcon>
-                            </div>      
-                          </th>
+                          
                           <th pSortableColumn="filename" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
                                 File Name
@@ -3282,14 +3459,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
                     <td pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
-                        <a (click)="Updatesttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
-                          data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
-                          aria-controls="collapse1">
-                          {{data.attachmentTypeName}}</a>    
+                        
+                      <span  [ngClass]="{'red':data.isDeleted==true}">{{data.attachmentTypeName}} </span>  
                     </td>
                     <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
-                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
-          
+                      <a (click)="Updatesttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
+                      data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
+                      aria-controls="collapse1">{{data.filename}}
+                    </a> 
                     </td>
                     <td pTooltip="{{data.description}}" tooltipPosition="bottom">
                         <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
@@ -4658,3 +4835,111 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     </div>
   </div>
 </div>
+
+
+<div class="modal fade" id="openModalJobPostponeDetail" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-lg" role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title ">Job Postpone Details
+          </h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+          <div class="float-end">
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="CloseModalJobPostponeDetail()" data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Vessel Name</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.vessel?.vesselName}}</small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Maintenance</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.shipMaintenanceMaster?.jobName}}</small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Maintenance Code</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.shipMaintenanceMaster?.jobCode}}</small>
+              </fieldset>
+            </div>
+          </div>
+            <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Postpone Reason</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.postponeResaon?.reasonName}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Postpone Status</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.postponeStatus}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Target Date</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.postponeDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>
+          </div>
+          <hr>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">First Approver</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.assignee?.firstName+' '+JobPostponeDetail?.assignee?.lastName}} </small>
+              </fieldset>
+            </div>  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">First Approval Date</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.firstApprovedDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>   
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Remarks</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.postponeRemarks}} </small>
+              </fieldset>
+            </div>      
+          </div>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Second Approver</label>
+               <br> <small *ngIf="JobPostponeDetail?.assigneeTwo?.firstName!=null || JobPostponeDetail?.assigneeTwo?.lastName!=null" class="text-primary fw-bold">{{JobPostponeDetail?.assigneeTwo?.firstName+' '+JobPostponeDetail?.assigneeTwo?.lastName}} </small>
+              </fieldset>
+            </div>  
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Second Approval Date</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.secondApprovedDate | date:'dd-MMM-yyyy'}} </small>
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Remarks</label>
+               <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.approvalRemarks}} </small>
+              </fieldset>
+            </div> 
+          </div>
+        </div>
+        <div class="modal-footer" style="padding:0.5rem;">
+
+        </div>
+        </div>
+    </div>
+  </div>

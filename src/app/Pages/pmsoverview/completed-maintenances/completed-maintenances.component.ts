@@ -12,6 +12,7 @@ import { environment } from 'src/environments/environment';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import * as moment from 'moment';
+import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 declare let Swal,$: any;
 @Component({
   selector: 'app-completed-maintenances',
@@ -22,8 +23,8 @@ export class CompletedMaintenancesComponent implements OnInit{
   WorkOrderId:any;searchForm: FormGroup;page: number = 1;VesselId:any;vessels:any; flag;
   attachmentdataSource:any[];PageTotal: any;
   dataSource:any[];workOrderDetails: any;  workSparesdataSource:any[];
-  targetLoc: string;
-  rights:RightsModel;
+  targetLoc: string;jsaData: any;
+  rights:RightsModel;JSAData: any;
   myFleet: any;
   fullVesselList: any;
   FleetId: any;
@@ -31,7 +32,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   vesselName: string; pageNumber: number = 0;
   rows: number = 20;
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,
-    private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService) { }
+    private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,) { }
     ngOnInit(): void {
       $('#maintenanceForecast').removeClass('active');
       const userSession = localStorage.getItem(Keys.token);
@@ -112,48 +113,7 @@ export class CompletedMaintenancesComponent implements OnInit{
           this.attachmentdataSource = response.data;
         });
     }
-    // loadUserFleetData() {
-    //   this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-    //     .subscribe(response => {
-    //       this.myFleet= response.data;     
-    //       if(response.data.filter(x=>x.fleetName=='Default Vessels').length>0)    
-    //       {     
-    //       var defaultFleetId=response.data.filter(x=>x.fleetName=='Default Vessels')[0]['userFleetId']; 
-    //       this.filteredVessels(defaultFleetId);   
-    //       }           
-    //     });
-    // }
-    // loadFleetVessels() {
-    //   this.vesselManagementService.getVessels(0)
-    //     .subscribe((response) => {
-    //       if (response.status) {
-    //         this.fleetVessel = response.data;
-    //         this.fullVesselList = response.data;
-    //       } else {
-    //         this.fleetVessel =[];
-    //         this.fullVesselList =[];
-    //       }
-    //     },
-    //       (error) => {
-    //         console.log(error);
-    //       })
-    // }
-    // filteredVessels(id)
-    // {
-    //   this.sfm.fleetId.setValue(id);
-    //   this.VesselId = null;
-    //   var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-    //   if (vesselList != null || vesselList != undefined) {
-    //     this.fleetVessel = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-    //     this.searchForm.controls.vesselId.setValue('');
-    //   }
-      
-    //   this.FleetId=id;
-    //   this.page = 1; this.pageNumber = 0;
-    //  this.loadData(0);
-    //  //this.pageChanged(this.pageEvent);
-    // }
-  
+
     loadRights(){
       this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsOverviewEnum.completedMaintenances).subscribe((response)=>{
   if(response.status){
@@ -173,7 +133,40 @@ export class CompletedMaintenancesComponent implements OnInit{
     openModal(id) {
       $("#openModal").modal('show');
       this.getWorkOrder(id);
+this.getJsaDataByJoin(id);
+$("#openModalJSA").modal('hide');
     }
+    openJSA(workOrderId) {
+
+      this.WorkOrderId = workOrderId;
+  
+      this.getJSAData();
+      this.getJsaDataByJoin(workOrderId);
+      $("#openModalJSA").modal('show');
+    }
+    CloseJSA() {
+      $("#openModalJSA").modal('hide');
+    }
+    getJSAData() {
+      this.hierarchyService.getJSAs(0)
+        .subscribe(response => {
+          this.jsaData = response.data;
+        })
+    }
+    getJsaDataByJoin(workOrderId) {
+      this.shipmasterService.getJSADataJoin(0, workOrderId)
+        .subscribe((response) => {
+          if (response.status) {
+            this.JSAData = response.data;
+          } else {
+            this.JSAData = [];
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
+
     CloseopenModal(){
       $("#openModal").modal('hide');
     }
@@ -182,6 +175,7 @@ export class CompletedMaintenancesComponent implements OnInit{
         .subscribe((response) => {
           if (response.status) {
             this.workOrderDetails=response.data;
+            console.log(response.data)
           }
           else
           {
