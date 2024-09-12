@@ -53,7 +53,7 @@ export class MaintenanceForecastComponent implements OnInit {
     action: string;
     event: CalendarEvent;
   };
-  fileDefectId:any;
+  fileDefectId:any;fileShipComponentJobLinkId:any;
   MtoPtilesType: any;
   datasourceCalMtoP: any[];
   directTilesType: string;
@@ -62,14 +62,16 @@ export class MaintenanceForecastComponent implements OnInit {
   @ViewChild('attachments') fileInput: ElementRef;
   @ViewChild('attachments') DefectfileInput: ElementRef;
   @ViewChild('attachments') defectPostponefileInput: ElementRef;
+  @ViewChild('jobAttachments') jobPostponefileInput: ElementRef;
   @ViewChild('attachments') defectApprovalfileInput: ElementRef;
+  @ViewChild('attachments') jobApprovefileInput: ElementRef;
   VesselId: any = 0; searchForm: FormGroup; CalendarDirectForm: FormGroup; CalendarMtoPForm: FormGroup; CalendarWOForm: FormGroup; CalendarPostponeForm: FormGroup; MaintenanceToPlanSearchForm: FormGroup; jobPostponeForm: FormGroup; JobPlanForm: FormGroup; JSAForm: FormGroup; pageDirectSize = 20; pageDirectCalenSize = 20; pageWorkSize = 20; pagePostSize = 20; page: number = 1; currentPage = 0; currentCalenPage = 0; currentCalenMtoPPage = 0; jobCancellationForm: FormGroup; currentCalenWOPage = 0;
   flagMtoPlan; flagDirect; dataJobSource: any[]; currentCalenPOPage = 0;
   MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0; currentCardPage = 0;
   SearchPaginationWO: string;  defectAttachmentpkey: number = 0;
-  PostponeJobSearchForm: FormGroup;DefectPostponeDetail: any;
+  PostponeJobSearchForm: FormGroup;DefectPostponeDetail: any;JobPostponeDetail: any;
   postponeDataSource: any[];postponeDefectsDataSource: any[];
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
@@ -105,7 +107,7 @@ export class MaintenanceForecastComponent implements OnInit {
   componentData: any;
   flagPostpone;
   flagDefectPostpone;
-  attachmentfrm: FormGroup;defectAttachmentfrm: FormGroup;
+  attachmentfrm: FormGroup;defectAttachmentfrm: FormGroup;jobAttachmentfrm: FormGroup;
   //#region  Select Component
 
   selectComponent: string[] = [];
@@ -203,16 +205,16 @@ export class MaintenanceForecastComponent implements OnInit {
   JobPostponeId: any;
   myFiles: string[] = [];defectmyFiles: string[] = [];
   listOfFiles: any[] = []; SearchPaginationPO: string;SearchPaginationDefectPO: string;
-  FileName: string = "Choose file";
+  FileName: string = "Choose file";jobApprovemyFiles: string[] = [];
   fileList: File[] = [];defectlistOfFiles: any[] = [];  fileListDApprove: File[] = [];
-  attachmenttypelist: any;
-  fileToUpload: File; fileUrl;fileListDefectPostpone: files[] = [];
-  VesselsId: any;fileListDefectPostponeApproval: files[] = [];
-  targetLoc: string;fileUrlDefect;
-  rights: RightsModel;
-  SearchPagination: string;
-  CalendarPagination: string;
-  isDirectSearch: boolean;
+  attachmenttypelist: any;jobApprovelistOfFiles: any[] = [];
+  fileToUpload: File; fileUrl;fileListDefectPostpone: files[] = [];jobApprovefileList: File[] = [];
+  VesselsId: any;fileListDefectPostponeApproval: files[] = [];jobApprovefileToUpload: File;
+  targetLoc: string;fileUrlDefect;jobApproveFileName: string = "Choose file";fileListjobApprovePostponeApproval: files[] = [];
+  rights: RightsModel;jobfileList: File[] = [];
+  SearchPagination: string;jobfileToUpload: File;jobFileName: string = "Choose file";
+  CalendarPagination: string;jobdefectmyFiles: string[] = [];jobdefectlistOfFiles: any[] = [];
+  isDirectSearch: boolean;jobfileListDefectPostpone: files[] = [];
   myFleet: any;
   fullVesselList: any;
   fleetVessel: any;
@@ -542,6 +544,16 @@ export class MaintenanceForecastComponent implements OnInit {
       description: [''],
       vesselId: []
     });
+    this.jobAttachmentfrm = this.fb.group({
+      shipAttachmentId: [0],
+      attachmentTypeId: ['', [Validators.required]],
+      tableName: ['tblJobPostpone'],
+      tablePkeyId: [],
+      pageName: ['Job Postpone Approval'],
+      attachment: [''],
+      description: [''],
+      vesselId: []
+    });
     this.defectPostponeForm = this.fb.group({
       defectPostponeId: [0],
       defectId: [''],
@@ -698,7 +710,7 @@ export class MaintenanceForecastComponent implements OnInit {
   get spofm() { return this.PostponeJobSearchForm.controls };
   get atfm() { return this.attachmentfrm.controls };
   get datfm() { return this.defectAttachmentfrm.controls };
-  
+  get jatfm() { return this.jobAttachmentfrm.controls };
   get cdfm() { return this.CalendarDirectForm.controls };
   get cmtpfm() { return this.CalendarMtoPForm.controls };
   get cWOfm() { return this.CalendarWOForm.controls };
@@ -1072,6 +1084,7 @@ export class MaintenanceForecastComponent implements OnInit {
       //this.loadJobPostpone(0);
       this.ResetPostponeSearch();
       this.loadJobPostpone(0);
+      this.loadUser();
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
@@ -1915,15 +1928,30 @@ this.loadUser();
     .subscribe((response) => {
       if (response.status) {
         this.DefectPostponeDetail=response.data;
-        console.log(this.DefectPostponeDetail)
       }
       else {
         
       }
     });
   }
-
-
+  openModalJobPostponeDetail(id){
+    $("#openModalJobPostponeDetail").modal('show');
+    this.getJobPostponeDetail(id);
+  }
+  CloseModalJobPostponeDetail() {
+    $("#openModalJobPostponeDetail").modal('hide');
+  }
+  getJobPostponeDetail(id){
+    this.shipmasterService.GetJobPostponeDetailById(id)
+    .subscribe((response) => {
+      if (response.status) {
+        this.JobPostponeDetail=response.data;
+      }
+      else {
+        
+      }
+    });
+  }
   loadComponentJobLinkById(ShipComponentJobLinkId) {
     this.shipmasterService.GetmaintenanceForecastById(ShipComponentJobLinkId)
       .subscribe((response) => {
@@ -3745,8 +3773,16 @@ this.loadUser();
     }
     else {
       if (jobPostpone.length > 0) {
+
+        jobPostpone.forEach(element => {
+
         const formData = new FormData();
-        formData.append('data', JSON.stringify(jobPostpone));
+        formData.append('data', JSON.stringify(element));
+        if(this.jobfileListDefectPostpone.filter(x=>x.id==element.shipComponentJobLinkId).length>0)
+          {
+         var file=this.jobfileListDefectPostpone.filter(x=>x.id==element.shipComponentJobLinkId)[0].file;  
+        formData.append('file', file,file.name);
+          }    
         this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
           if (data.message) {
             this.swal.success('Job postponed successfully.')
@@ -3758,6 +3794,7 @@ this.loadUser();
             //this.loadWorkOrder(0);
           }
         })
+      })
       }
       else {
         this.swal.error('Postpone job queue is empty. Please select valid jobs to postpone.');
@@ -3964,6 +4001,31 @@ else
       this.swal.error('Please select maintenance to approve postpone.')
   }
 
+  FileSelectJobPostpone(event,shipComponentJobLinkId) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.jobfileToUpload = file;
+      this.jobFileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.jobdefectmyFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.jobdefectlistOfFiles.indexOf(selectedFile.name) === -1) {
+          this.jobfileList.push(selectedFile);
+          this.jobdefectlistOfFiles.push(selectedFile);
+          this.jobfileListDefectPostpone.push({
+            id:shipComponentJobLinkId,
+            file:selectedFile,
+            fileName:""
+                      });
+          this.fileShipComponentJobLinkId=shipComponentJobLinkId;
+        }
+      }
+    } else {
+      this.jobFileName = "Choose file";
+    }
+  }
+
+
   ApprovePostpone() {
     var flag;
     let jobJson: any[] = [];
@@ -3980,6 +4042,7 @@ else
             jobPostponeId: jobPostponeId,
             postponeStatus: $('#Action' + jobPostponeId).val(),
             ApprovalRemarks: $('#Remarks' + jobPostponeId).val(),
+            secondApprover: $('#defectAssigneTo' + jobPostponeId).val(),    
           })
         }
       }
@@ -3989,8 +4052,18 @@ else
       flag = '';
     }
     else {
+      if (jobJson.length > 0) {
+        jobJson.forEach(element => {
+
       const formData = new FormData();
-      formData.append('data', JSON.stringify(jobJson));
+      formData.append('data', JSON.stringify(element));
+
+      if(this.fileListjobApprovePostponeApproval.filter(x=>x.id==element.jobPostponeId).length>0)
+        {
+       var file=this.fileListjobApprovePostponeApproval.filter(x=>x.id==element.jobPostponeId)[0].file;  
+      formData.append('file', file,file.name);
+        }  
+
       this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Postpone status update successfully.')
@@ -3999,6 +4072,10 @@ else
           this.loadJobPostpone(0);
         }
       })
+
+
+    })
+    }
     }
   }
   //#endregion
@@ -4017,7 +4094,7 @@ else
 
   loadattachment(status: number) {
     this.selectionattachment = [];
-    this.shipmasterService.getmattachment(status, 'Job Postpone', this.JobPostponeId)
+    this.shipmasterService.getmattachment(status, 'Job Postpone Approval', this.JobPostponeId)
       .subscribe(response => {
         this.flagAttac = status;
         this.attachmentdataSource = response.data;
@@ -4027,13 +4104,13 @@ else
   loadUser() {
     this.userManagementService.getLineManagers(0)
       .subscribe(response => {
-        // console.log(response.data)
         this.userData = response.data;
       });
   }
   getUserName(userId) {
     var UserName = this.userData.filter(x => x.userId == userId);
     return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
+  
   }
   Deleteattachment() {
     var message = ""
@@ -4127,7 +4204,7 @@ else
     //this.atfm.shipAttachmentId.setValue(0);
     this.atfm.tablePkeyId.setValue(this.JobPostponeId);
     this.atfm.tableName.setValue('tblJobPostpone');
-    this.atfm.pageName.setValue('Job Postpone');
+    this.atfm.pageName.setValue('Job Postpone Approval');
     this.atfm.vesselId.setValue(this.VesselsId);
     let formValues = form.value;
     formValues.jobPostponeId = this.JobPostponeId;
@@ -4246,7 +4323,29 @@ else
       this.FileName = "Choose file";
     }
   }
-
+  FileSelectJobPostponeApproval(event,jobPostponeId) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.jobApprovefileToUpload = file;
+      this.jobApproveFileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.jobApprovemyFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.jobApprovelistOfFiles.indexOf(selectedFile.name) === -1) {
+          this.jobApprovefileList.push(selectedFile);
+          this.jobApprovelistOfFiles.push(selectedFile);
+          this.fileListjobApprovePostponeApproval.push({
+            id:jobPostponeId,
+            file:selectedFile,
+            fileName:""
+                      });
+          this.fileDefectId=jobPostponeId;
+        }
+      }
+    } else {
+      this.jobApproveFileName = "Choose file";
+    }
+  }
   fillattachmenttype() {
     this.typemasterService.getAttachmentTypes(0)
       .subscribe(response => {
@@ -5451,6 +5550,7 @@ CloseDefectAttachmentFrm() {
   // (document.getElementById('collapse9') as HTMLElement).classList.add("collapse");
   (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
 }
+
 
 DefectFileSelect(event) {
   if (event.target.files.length > 0) {
