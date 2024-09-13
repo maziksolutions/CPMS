@@ -70,12 +70,6 @@
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Component Condition</label>
-                  <!-- <select class="form-control form-small form-select" id="componentCondition" formControlName="componentConditionId">
-                    <option value="" selected disabled>Select Condition</option>
-                    <option *ngFor="let item of compConditions" value="{{item.componentConditionId}}">
-                      {{item.componentCondition | titlecase}}
-                    </option>
-                  </select> -->
                   <div class="dropdownwithset">
                     <p-dropdown 
                     [options]="compConditions"
@@ -116,22 +110,15 @@
                     data-options='{"disableMobile":true}' [max]="currentDate | date:'yyyy-MM-dd'">
                 </fieldset>
               </div>
-           
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Assignee</label>
-                  <!-- <select class="m-l-5 form-control form-small form-select" formControlName="responsibilityId">
-                    <option value="0" disabled>Select Responsibility</option>
-                    <option *ngFor="let item of responsibilities" value="{{item.userPositionId}}">
-                      {{item.positionName | titlecase}}
-                    </option>
-                  </select> -->
                   <div class="dropdownwithset">
                     <p-dropdown 
                     [options]="responsibilities"
                     optionLabel="positionName"
-                    dataKey="responsibilityId" 
-                     optionValue="responsibilityId"
+                    dataKey="userPositionId" 
+                     optionValue="userPositionId"
                     formControlName="responsibilityId"
                     [filter]="true"
                     filterBy="positionName"
@@ -148,9 +135,11 @@
                     </div>
                 </ng-template>        
                   </p-dropdown>
-              </div>
+                </div>
                 </fieldset>
               </div>
+
+              
             </div>
             <div class="row g-3 mb-3">
               <div class="col-sm">
@@ -187,6 +176,7 @@
                   </select>
                 </fieldset>
               </div>
+              <div class="col-sm"></div>
             </div>       
             <div class="row g-3 mb-1">
               <div class="col-sm">
@@ -464,7 +454,8 @@
                     </td>
           
                     <td>
-                        <a (click)="Updatesttachment(data.shipAttachmentId)" class="show px-2 m-r-5"
+                      <span *ngIf="data.isDeleted==true">{{data.attachmentTypeName}}</span>
+                        <a *ngIf="data.isDeleted==false" (click)="Updatesttachment(data.shipAttachmentId)" class="show px-2 m-r-5"
                         type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
                         aria-controls="collapse3" pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom" [ngClass]="{'red':data.isDeleted==true}">
                         {{data.attachmentTypeName}}</a>
@@ -494,12 +485,11 @@
           <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#spare" aria-expanded="false" aria-controls="spare">
             <h5 class="mb-0 font-medium-1"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Spare Parts Consumption</h5>
       </div>
-      <div class="col-lg-12">
-          <div class="form-inline float-end mt-2">
+      <div class="col-xl-6 col-lg-12">
+          <div class="form-inline float-end">
           <a class="check btn btn-primary form-small" href="javascript:void(0)" (click)="openAddSpareModal()"  pTooltip="Add Spares" tooltipPosition="bottom"
           type="button" data-bs-toggle="modal"
           aria-expanded="false"><i class="fas fa-plus"></i></a>
-          <span class="p-l-10 p-r-10 mm-t-3">|</span>
       </div>
       </div>
       
@@ -668,9 +658,20 @@ aria-hidden="true">
     <div class="modal-content border-0">
       <form (ngSubmit)="SubmitWorkOrderSpares()" [formGroup]="WorkOrderSpareForm">
         <div class="modal-header">
+          <div class="col-xl-6 col-lg-12" >
           <h5 class="modal-title font-medium-1">Add Spares
           </h5>
         </div>
+        <div class="col-xl-6 col-lg-12">
+          <div class="form-inline float-end">
+          <button type="button" class="btn btn-secondary" (click)="closeModalSpare()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          &nbsp;
+          <button type="submit" [disabled]="WorkOrderSpareForm.invalid" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+      </div>
         <div class="modal-body" style="font-weight: 400;">
           <div class="form">
             <div class="table-responsive scrollbar">
@@ -715,10 +716,7 @@ aria-hidden="true">
         
         </div>
         <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
-          <button type="button" class="btn btn-secondary" (click)="closeModalSpare()" data-mdb-dismiss="modal">
-            Close
-          </button>
-          <button type="submit" [disabled]="WorkOrderSpareForm.invalid" class="btn btn-primary">Save</button>
+          
         </div>
       </form>
     </div>

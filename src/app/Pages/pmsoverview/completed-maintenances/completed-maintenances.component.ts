@@ -241,7 +241,15 @@ $("#openModalJSA").modal('hide');
         this.workSparesdataSource = response.data;
       })
       }
-
+      showAttachment(filePath) {
+        if (filePath.indexOf(".") !== -1) {
+          window.open(environment.url + filePath);
+        }
+        else {
+          this.swal.info('No attachment found');
+        }
+        $('.tooltip').remove();
+      }
 //#region Excel
 generateExcel() {
   this.sfm.pageNumber.setValue(this.pageNumber);

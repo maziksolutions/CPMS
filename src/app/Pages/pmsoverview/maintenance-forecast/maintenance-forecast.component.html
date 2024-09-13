@@ -2976,7 +2976,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                     <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy
 
                     ==this.UserId ) ||
-                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.secondApproverId
                   ==this.UserId )" class="m-l-5 form-control form-small form-select"
                       id='{{"defectAssigneTo"+postpone.jobPostponeId}}'>
                       <option value="" selected disabled>Select User</option>
@@ -2985,7 +2985,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       </option>
                     </select>
                     <span *ngIf="postpone.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
-                  !=this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
+                  ==this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
                   </td>
 
                   <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.approvedBy
@@ -4768,7 +4768,7 @@ The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</s
                   <td >
                     <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
                     ==this.UserId ) ||
-                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.secondApproverId
                   ==this.UserId ) &&
                     postpone.status!='Closed'" class="m-l-5 form-control form-small form-select"
                       id='{{"defectAssigneTo"+postpone.defectPostponeId}}'>
@@ -4778,7 +4778,7 @@ The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</s
                       </option>
                     </select>
                     <span *ngIf="postpone.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
-                  !=this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
+                  ==this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
                   </td> 
                 
                   <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId

@@ -364,6 +364,10 @@
                       <p-sortIcon field="fileSize"></p-sortIcon>
                     </div>      
                   </th>
+                  <th pSortableColumn="filess" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                    </div>      
+                  </th>
                 </tr>
               </ng-template>
               <ng-template pTemplate="body" let-data>
@@ -381,6 +385,9 @@
          <td>
           {{data.fileSize}}
      </td>
+     <td>
+      <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+  </td>
                 </tr>
               </ng-template>
               <ng-template pTemplate="emptymessage">
