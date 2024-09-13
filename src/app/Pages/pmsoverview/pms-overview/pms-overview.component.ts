@@ -1472,17 +1472,19 @@ if(this.ssfm.makerId.value>0)
     else {
 if(exceltype=='CriticalSpare')
 {
-
+  this.ngxUiLoaderService.start();
   this.shipmasterService.GetCrticalSpare(this.VesselId)
   .subscribe(response => {
-
+   
     let filename = "CriticalSpare_"+this.vesselName+'_' + moment(new Date()).format("DDMMYYhhmmss").toString();
     let a = document.createElement("a");
     document.body.appendChild(a);
     a.href = environment.url + response.data[0].filePath;
-    a.download = filename;
+    a.target='_blank';
+    a.download = filename;    
     a.click();
-    document.body.removeChild(a);    
+    document.body.removeChild(a); 
+    this.ngxUiLoaderService.stop();   
   });
 }
 else{
