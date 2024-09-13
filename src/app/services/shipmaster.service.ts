@@ -894,8 +894,9 @@ Getexceldata(seletedvesselidexcel,exceltype): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}GetexceldataCriticalSpare/${seletedvesselidexcel}/${exceltype}`, httpOptions);
 }
 
-
-
+GetCrticalSpare(vesselId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}CriticalSparePDF/${vesselId}`, httpOptions);
+}
 
 
 //#endregion

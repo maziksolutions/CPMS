@@ -228,7 +228,7 @@ export class CounterUpdateComponent implements OnInit {
   //         console.log(error);
   //       })
   // }
-  openModal(id, manualHours, counterName, vesselName, vesselId) {
+  openModal(id, manualHours, counterName, vesselName, vesselId) {   
     this.VesselId = vesselId;
     this.counterName = counterName;
     this.vesselName = vesselName;
@@ -245,6 +245,7 @@ export class CounterUpdateComponent implements OnInit {
       $("#openModal").modal('show');
       this.UpdateCounterData(this.CounterId);
     }
+    this.cufm.counterUpdateDate.setValue(moment(new Date()).format("YYYY-MM-DD"));
   }
 
   loadUserFleetData() {
@@ -297,6 +298,7 @@ export class CounterUpdateComponent implements OnInit {
   // }
 
   UpdateCounterData(id) {
+
     this.shipmasterService.GetCounterUpdateById(id)
       .subscribe((response) => {
         if (response.status) {
@@ -331,11 +333,32 @@ export class CounterUpdateComponent implements OnInit {
     $("#openModal").modal('hide');
   }
   onSubmit() {
+    
+    var duration = moment.duration(moment(this.cufm.counterUpdateDate.value).diff(moment(this.lastUpdateDate2)));
+
+    var days = duration.asDays();
+   
+     var daysAvg=(this.cufm.currentCounter.value-this.lastCounter)/days
 
     if (this.lastCounter >= this.cufm.currentCounter.value) {
       this.swal.error('Please enter the current counter value greater then last counter');
       return;
     }
+    if (this.cufm.currentCounter.value-this.lastCounter>800 ) {
+      this.swal.error('The difference between the previous counter value and the current counter value cannot exceed 800. Please enter the previous date value.');
+      return;
+    }
+
+    if (this.cufm.currentCounter.value-this.lastCounter>800 ) {
+      this.swal.error('The difference between the previous counter value and the current counter value cannot exceed 800. Please enter the previous date value.');
+      return;
+    }
+
+    if (daysAvg>24) {
+      this.swal.error('The average of the two counter values exceeds 24 hours per day. Please enter a valid value.');
+      return;
+    }
+
     if (this.lastUpdateDate2 >= this.cufm.counterUpdateDate.value) {
       this.swal.error('Please enter the counter update date value greater then last update date');
       return;
