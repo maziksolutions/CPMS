@@ -72,6 +72,7 @@ export class JobCompletionComponent implements OnInit{
   safetyProcedure:any; operationalProcedure:any; documentReference:any;  procedureReference:any;
   abcdef: any;
   abcdefg: any;
+  IsDeleted: any;
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
     private userManagementService: UserManagementService, private swal: SwalToastService, private typemasterService: TypemasterService, private router: Router) { }
@@ -958,6 +959,14 @@ export class JobCompletionComponent implements OnInit{
             flag = 'consumed Missing';
             return;
           }
+if($('#consumed' + shipSpareId).val()<0){
+  flag = 'nagetive consumed';
+  return;
+}
+if($('#rob' + shipSpareId).val()<0){
+  flag = 'nagetive rob';
+  return;
+}
 
           WorkOrderSparesJson.push({
             shipSpareId: shipSpareId,
@@ -975,8 +984,16 @@ export class JobCompletionComponent implements OnInit{
       this.swal.error('ROB is missing. Please enter ROB.');
       flag = '';
     }
+    if (flag == 'nagetive consumed') {
+      this.swal.error('Please enter consumed value greater than 0.');
+      flag = '';
+    }
     else if (flag == 'consumed Missing') {
       this.swal.error('Consumed is missing. Please enter Consumed.');
+      flag = '';
+    }
+    else if (flag == 'nagetive rob') {
+      this.swal.error('Please enter ROB value greater than 0.');
       flag = '';
     }
     else if (WorkOrderSparesJson.length <= 0)
