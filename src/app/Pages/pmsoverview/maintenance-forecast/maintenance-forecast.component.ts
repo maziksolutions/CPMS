@@ -1165,6 +1165,7 @@ this.loadUser();
     // this.MaintenanceToPlanSearchForm.reset();
     this.FilterToggle = '8';
     this.selectComponent = [];
+    this.ssfm.componentMTs.setValue('');
     this.ShowDate = false;
     this.ShowDropDown = false;
     this.InNext = false;
