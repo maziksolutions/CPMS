@@ -17,7 +17,7 @@ import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
-
+import * as moment from 'moment';
 declare var $, Swal: any;
 @Component({
   selector: 'app-inventory-explorer',
@@ -1776,16 +1776,28 @@ GenerateExceldata(seletedvesselidexcel: any,exceltype:any)
       this.swal.error("Select Vessel")
     }
     else
-    {
- 
-      this.shipmasterService.Getexceldata(seletedvesselidexcel,exceltype)
-          .subscribe(response => {
+    { 
+          this.ngxUiLoaderService.start();
+          this.shipmasterService.GetCrticalSpare(this.VesselId)
+          .subscribe(response => {           
+            let filename = "MaintenanceAndTechnicalManual_"+this.vesselName+'_' + moment(new Date()).format("DDMMYYhhmmss").toString();
+            let a = document.createElement("a");
+            document.body.appendChild(a);
+            a.href = environment.url + response.data[0].filePath;
+            a.target='_blank';
+            a.download = filename;    
+            a.click();
+            document.body.removeChild(a); 
+            this.ngxUiLoaderService.stop();   
+          });       
+      // this.shipmasterService.Getexceldata(seletedvesselidexcel,exceltype)
+      //     .subscribe(response => {
          
-            if (response.data.length == 0)
-              this.swal.info('No data to Export');
-            else
-              this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)),exceltype,seletedvesselidexcel);
-          });
+      //       if (response.data.length == 0)
+      //         this.swal.info('No data to Export');
+      //       else
+      //         this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)),exceltype,seletedvesselidexcel);
+      //     });
 
     }
 

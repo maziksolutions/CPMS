@@ -1476,7 +1476,7 @@ if(exceltype=='CriticalSpare')
   this.shipmasterService.GetCrticalSpare(this.VesselId)
   .subscribe(response => {
    
-    let filename = "CriticalSpare_"+this.vesselName+'_' + moment(new Date()).format("DDMMYYhhmmss").toString();
+    let filename = "MaintenanceAndTechnicalManual_"+this.vesselName+'_' + moment(new Date()).format("DDMMYYhhmmss").toString();
     let a = document.createElement("a");
     document.body.appendChild(a);
     a.href = environment.url + response.data[0].filePath;
