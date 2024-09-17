@@ -316,6 +316,7 @@ export class AddMaintenanceComponent implements OnInit{
           .subscribe(response => {
             if (response.status) {
               this.classificationlist = response.data;
+              console.log(response.data)
             } else {
               this.classificationlist = [];
             }

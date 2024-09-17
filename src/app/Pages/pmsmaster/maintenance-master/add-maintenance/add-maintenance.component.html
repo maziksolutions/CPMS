@@ -1190,14 +1190,14 @@
                     </option>
                   </select> -->
                   <div class="dropdownwithset">
-                    <p-dropdown  #classfication
+                    <p-dropdown  #classfication2
                     [options]="classificationlist"
                     optionLabel="classificationName"
                     dataKey="classificationId" 
                      optionValue="classificationId"
                     formControlName="classificationId"
                     [filter]="true"
-                    (onChange)="filterCSMJobs(classfication.value)"
+                    (onChange)="filterCSMJobs(classfication2.value)"
                     filterBy="classificationName"
                     [showClear]="true"
                     placeholder="Select Classification">
