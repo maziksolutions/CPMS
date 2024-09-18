@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { RightsModel } from 'src/app/Pages/Models/page-rights';
+import { files, RightsModel } from 'src/app/Pages/Models/page-rights';
 import { administrationNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
@@ -33,7 +33,7 @@ export class AddVesselComponent implements OnInit{
   principals: any;
   builders: any;
   rights: RightsModel;
-
+  VesselImageFile: File; imageName: string = '';uploadImg: string = "Choose Image";
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private vesselManagementService: VesselManagementService,
     private unitMasterService: UnitmasterService, private route: ActivatedRoute, private router: Router, private administrationService: UserManagementService,
@@ -196,7 +196,7 @@ export class AddVesselComponent implements OnInit{
         mobileNo1: [''],
         mobileNo2: [''],
         isp: [''],
-        vesselImage: ['0'],
+        vesselImage: [''],
         isActive: [false],
         transitWageApplicable: [false],
         bow: [''],
@@ -288,8 +288,12 @@ export class AddVesselComponent implements OnInit{
   
       this.fm.pi.setValue(1);
       this.fm.hm.setValue(1);
-      this.fm.vesselImage.setValue('abcd');
-      this.vesselManagementService.addVessel(form.value)
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(this.addVesselForm.value));
+      if (this.VesselImageFile != null) {
+        formData.append('imagefile', this.VesselImageFile, this.VesselImageFile.name);
+      }
+      this.vesselManagementService.addVessel(formData)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
@@ -314,6 +318,22 @@ export class AddVesselComponent implements OnInit{
   
         });
     }
+
+    onImageFileSelect(event) {
+      if (event.target.files.length > 0) {
+        const file = event.target.files[0];
+        this.VesselImageFile = file;
+        this.imageName = file.name;
+        this.fm.vesselImage.setValue(file.name);
+        this.uploadImg=file.name;      
+      } 
+      else
+      {
+        this.uploadImg = "Choose Image";
+      }
+    }
+
+
     close() {
       this.addVesselForm.reset();
       this.addVesselForm.controls.vesselId.setValue(0);

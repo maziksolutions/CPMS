@@ -741,13 +741,17 @@
                                             {{principals.principal}}</option> -->
                                     </select>
                                 </td>
-                               
+                                <td width="25%">Vessel Image</td>
+                                <td>
+                                    <input type="file" class="form-control" (change)="onImageFileSelect($event)"  accept="image/png, image/gif, image/jpeg">
+                                </td>
                                     <!-- <input type="file" accept="image/jpeg, image/jpg, image/png"
                                         (change)="fileChange($event.target.files)"
                                         formControlName="vesselImage" /> -->
                                     
                 
                             </tr>
+                            
                             <tr>
                                 <td width="25%">P&I Deductible Amount</td>
                                 <td> <input type="number"  min="0" class="form-control"
