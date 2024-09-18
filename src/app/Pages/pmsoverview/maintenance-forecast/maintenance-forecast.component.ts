@@ -5734,4 +5734,8 @@ UnArchiveDefectDataachment() {
 defectPostponePage(){
   localStorage.setItem('DefPost', 'True');
 }
+getCode(str) {
+  let newString = str.substring(str.length - 3);
+  return newString;
+}
 }

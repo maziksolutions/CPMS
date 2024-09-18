@@ -570,11 +570,11 @@
                               <p-sortIcon field="jobName"></p-sortIcon>
                             </div>      
                           </th>
-                          <th pSortableColumn="jobCode" pResizableColumn >
+                          <th pSortableColumn="parentComponentName" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
-                              Maintenance Code
-                              <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
-                              <p-sortIcon field="jobCode"></p-sortIcon>
+                              Parent Component
+                              <p-columnFilter type="text" field="parentComponentName" display="menu"></p-columnFilter>
+                              <p-sortIcon field="parentComponentName"></p-sortIcon>
                             </div>      
                           </th>
                           <th pSortableColumn="shipComponentName" pResizableColumn >
@@ -659,16 +659,21 @@
                            data-bs-toggle="modal" aria-expanded="false">{{data.jobName}}</a>   
                            
                         </td>
-                        <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                        <!-- <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
                           <a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}"  tooltipPosition="bottom"
                           type="button" (click)="openModal(data.shipComponentJobLinkId)"
                          data-bs-toggle="modal" aria-expanded="false">{{data.jobCode}}</a> 
                        
+                        </td> -->
+                        <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+                          <span [ngClass]="{'red':data.compCritical==true}">
+                              {{data.parentComponentName}}
+                            </span>
                         </td>
-                        <td pTooltip="{{data.shipComponentName}} - {{data.shipComponentCode}}" tooltipPosition="bottom">
+                        <td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
                           <span [ngClass]="{'red':data.compCritical==true}">
                               {{data.shipComponentName}}
-                              - {{data.shipComponentCode}}
+                              - {{getCode(data.shipComponentCode)}}
                             </span>
                         </td>
                         <td>
@@ -990,11 +995,11 @@
                                 <p-sortIcon field="jobName"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="jobCode" pResizableColumn >
+                            <th pSortableColumn="parentComponentName" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
-                                Maintenance Code
-                                <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
-                                <p-sortIcon field="jobCode"></p-sortIcon>
+                                Parent Component
+                                <p-columnFilter type="text" field="parentComponentName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="parentComponentName"></p-sortIcon>
                               </div>      
                             </th>
                             <th pSortableColumn="componentName" pResizableColumn >
@@ -1076,7 +1081,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobName}}</a>
                               
                             
                           </td>
-                          <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                          <!-- <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
                            
                             
                             <a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}" tooltipPosition="bottom"
@@ -1086,7 +1091,21 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <td pTooltip="{{data.shipComponentName}}- {{data.shipComponentCode}}" tooltipPosition="bottom">
                             <span [ngClass]="{'red':data.compCritical==true}">
                                 {{data.shipComponentName}}- {{data.shipComponentCode}}</span>
+                          </td> -->
+
+                          <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+                            <span [ngClass]="{'red':data.compCritical==true}">
+                                {{data.parentComponentName}}
+                              </span>
                           </td>
+                          
+                          <td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
+                            <span [ngClass]="{'red':data.compCritical==true}">
+                                {{data.shipComponentName}}
+                                - {{getCode(data.shipComponentCode)}}
+                              </span>
+                          </td>
+
                           <td pTooltip="{{data.userPosition}}" tooltipPosition="bottom">
                             <span> {{data.userPosition}}</span>
                           </td>
