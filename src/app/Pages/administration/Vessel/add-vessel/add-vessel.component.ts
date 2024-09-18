@@ -264,6 +264,7 @@ export class AddVesselComponent implements OnInit{
       })
     }
     onSubmit(form: any) {
+     
       this.submitted = true;
       if (this.addVesselForm.valid == false) {
         this.swal.error('Please enter data in required fields.')
@@ -288,11 +289,14 @@ export class AddVesselComponent implements OnInit{
   
       this.fm.pi.setValue(1);
       this.fm.hm.setValue(1);
+
+     
       const formData = new FormData();
       formData.append('data', JSON.stringify(this.addVesselForm.value));
+
       if (this.VesselImageFile != null) {
         formData.append('imagefile', this.VesselImageFile, this.VesselImageFile.name);
-      }
+      }     
       this.vesselManagementService.addVessel(formData)
         .subscribe(data => {
           if (data.message == "data added") {
