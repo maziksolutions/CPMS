@@ -1359,6 +1359,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <p-sortIcon field="jobName"></p-sortIcon>
                         </div>      
                       </th>
+                      <th pSortableColumn="patentComponentName" pResizableColumn ></th>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Parent Component
+                          <p-columnFilter type="text" field="patentComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="patentComponentName"></p-sortIcon>
+                        </div>      
+                      </th>
                       <th pSortableColumn="shipComponentName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Component
@@ -1406,10 +1413,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       </span>
           
                     </td>
+                    <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+                      <span>{{data.parentComponentName}}</span>
+                    </td>
                     <td pTooltip="{{data.shipComponentName}}
-                    - {{data.shipComponentCode}}" tooltipPosition="bottom">
+                    - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
                       <span>{{data.shipComponentName}}
-                        - {{data.shipComponentCode}}</span>
+                        - {{getCode(data.shipComponentCode)}}</span>
                     </td>
                     <td>
                       {{data.targetDate | date:'dd-MMM-yyyy'}}
@@ -1658,11 +1668,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <p-sortIcon field="jobName"></p-sortIcon>
                         </div>      
                       </th>
-                      <th pSortableColumn="jobCode" pResizableColumn >
+                      <th pSortableColumn="parentComponentName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
-                          Maintenance Code
-                          <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
-                          <p-sortIcon field="jobCode"></p-sortIcon>
+                          Parent Component
+                          <p-columnFilter type="text" field="parentComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="parentComponentName"></p-sortIcon>
                         </div>      
                       </th>
                       <th pSortableColumn="shipComponentName" pResizableColumn >
@@ -1750,14 +1760,17 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <span
                         [ngClass]="{'red':data.isCritical==true}">{{data.jobName}}</span>
                     </td>
-                    <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                    <!-- <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
                       <span
                       [ngClass]="{'red':data.isCritical==true}">{{data.jobCode}}</span>
+                    </td> -->
+                    <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+                      <span>{{data.parentComponentName}}</span>
                     </td>
-                    <td pTooltip="{{data.shipComponentName}}- {{data.shipComponentCode}}" tooltipPosition="bottom">
-                      <span [ngClass]="{'red':data.critical==true}" >
-                        {{data.shipComponentName}}- {{data.shipComponentCode}}
-                      </span>
+                    <td pTooltip="{{data.shipComponentName}}
+                    - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
+                      <span>{{data.shipComponentName}}
+                        - {{getCode(data.shipComponentCode)}}</span>
                     </td>
                     <td>
                       <span> {{data.approver}}</span>
