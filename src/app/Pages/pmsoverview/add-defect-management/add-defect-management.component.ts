@@ -832,6 +832,9 @@ if(this.DefectStatus=='Closed'){
     }
     let formValues = form.value;
     formValues.defectId = this.DefectId;
+    formValues.tablePkeyId = this.DefectId;
+    formValues.vesselId = this.defectForm.controls.vesselId.value;
+
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
