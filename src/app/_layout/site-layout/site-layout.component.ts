@@ -164,11 +164,25 @@ export class SiteLayoutComponent implements OnInit {
           this.VesselId = null;
           var Ids = localStorage.getItem('searchFleet');
           var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];
-          if (vesselList != null && vesselList != undefined) {
+          if (vesselList != null && vesselList != undefined)
+            {
+            
+            if(this.fullVesselList!=null && this.fullVesselList!=undefined) {
             localStorage.setItem('vesselList', vesselList);
             this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
           }
+          else
+          {
+            this.vesselManagementService.getVessels(0)
+            .subscribe((response) => {
+              if (response.status) {
+                this.vessels = response.data.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+                this.fullVesselList = response.data;
+              } 
+            });
+          }
         }
+      }
         else {
           if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
             this.defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
@@ -183,8 +197,8 @@ export class SiteLayoutComponent implements OnInit {
               this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
             }
           }
-        }
-      });
+        }     
+  });
   }
 
   filteredVessels(id) {
@@ -193,7 +207,7 @@ export class SiteLayoutComponent implements OnInit {
     localStorage.removeItem('searchVessel');
     this.VesselId = null;
     var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-    if (vesselList != null || vesselList != undefined) {
+    if (vesselList != null && vesselList != undefined && this.fullVesselList.length>0) {
       localStorage.setItem('vesselList', vesselList);
       this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
     }

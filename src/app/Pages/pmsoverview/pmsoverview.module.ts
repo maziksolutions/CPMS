@@ -38,6 +38,7 @@ import { CertificateDetailComponent } from './certificate-detail/certificate-det
 import { ButtonModule } from 'primeng/button';
 import { ChartModule } from 'primeng/chart';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { DefectComponent } from './defect/defect.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +53,8 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     AddDefectManagementComponent,
     CertificateExplorerComponent,
     CertificateDetailComponent,
-    DashboardComponent
+    DashboardComponent,
+    DefectComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,

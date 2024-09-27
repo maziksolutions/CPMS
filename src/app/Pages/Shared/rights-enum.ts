@@ -104,6 +104,7 @@ export enum registerNavEnum {
   }
   export enum pmsOverviewEnum {
     maintenanceForecast = 'maintenanceForecast',
+    defect = 'defect',
     counterUpdate = 'counterUpdate',
     completedMaintenances = 'completedMaintenances',
     InventoryExplorer = 'InventoryExplorer',

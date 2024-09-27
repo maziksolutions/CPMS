@@ -14,6 +14,7 @@ import { AddDefectManagementComponent } from './add-defect-management/add-defect
 import { CertificateExplorerComponent } from './certificate-explorer/certificate-explorer.component';
 import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { DefectComponent } from './defect/defect.component';
 
 const routes: Routes = [
   {
@@ -23,6 +24,7 @@ children:[
   { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent,canActivate:[Guard]},
   { path: 'completedMaintenances', component: CompletedMaintenancesComponent,canActivate:[Guard]},
   { path: 'maintenanceForecast', component: MaintenanceForecastComponent,canActivate:[Guard]},
+  { path: 'defect', component: DefectComponent,canActivate:[Guard]},
   { path: 'FileExplorer', component: FileExplorerComponent,canActivate:[Guard]},
   { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent,canActivate:[Guard]},
   { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent,canActivate:[Guard]},

@@ -611,39 +611,14 @@ export class MaintenanceForecastComponent implements OnInit {
     this.loadRights();
     this.loadFleetVessels();
     this.loadUsers();
-    this.loadReasonMasterofDefect();
     this.targetLoc = environment.location;
     if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
     }
-    this.defectForm = this.fb.group({
-      pageSize: [this.rowsDefect],
-      pageNumber: [''],
-      status: ['0'],
-      keyword: [''],
-      vesselId: [this.VesselId],
-      fleetId: [''],
-      excel: [''],
-      rights: ['']
-    });
+    
     this.isMultiSelectDisable = false;
-    //this.loadVessels();
-    //this.getMaintenanceName();
-
-    //this.loadReasonMaster();
-    //this.loadUsers();
-    // this.loadResponsibility();
-
-    // this.loadJobPostpone(0);
-    // this.loadJobType();
-    // this.loadJobGroup();
-    // this.loadComponents();
-
-    // this.loadReference();
-    // this.loadProcedure();
-
-    // this.loadWorkOrder(0);
+    
     this.loadCause();
     this.loadPriority();
 
@@ -658,18 +633,7 @@ export class MaintenanceForecastComponent implements OnInit {
       $('.nav-tabs a[href="#tab3"]').tab('show');
       $('#tablink3').addClass('active');
       this.activeTab = 'tab3';
-    }
-    else if (localStorage.getItem('Def') == 'True') {
-      $('.nav-tabs a[href="#tab5"]').tab('show');
-      $('#tablink5').addClass('active');
-      this.activeTab = 'tab5';
-    }
-    else if (localStorage.getItem('DefPost') == 'True') {
-      $('.nav-tabs a[href="#tab6"]').tab('show');
-      $('#tablink6').addClass('active');
-      this.activeTab = 'tab6';
-      this.loadDefectPostpone(0);
-    }
+    }   
     else {
       //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show');
@@ -695,7 +659,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.isMultiSelectDisable = true;
     }
     else {      
-      this.loadUserFleetData();      
+      this.filteredVessels();      
     }
       localStorage.setItem('JC', 'False');
       localStorage.setItem('Def', 'False');
@@ -709,14 +673,11 @@ export class MaintenanceForecastComponent implements OnInit {
   get swofm() { return this.WorkOrderSearchForm.controls };
   get spofm() { return this.PostponeJobSearchForm.controls };
   get atfm() { return this.attachmentfrm.controls };
-  get datfm() { return this.defectAttachmentfrm.controls };
   get jatfm() { return this.jobAttachmentfrm.controls };
   get cdfm() { return this.CalendarDirectForm.controls };
   get cmtpfm() { return this.CalendarMtoPForm.controls };
   get cWOfm() { return this.CalendarWOForm.controls };
   get cPOfm() { return this.CalendarPostponeForm.controls };
-  get dfm() { return this.defectForm.controls };
-  get dpfm() { return this.defectPostponeForm.controls };
   
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
@@ -1024,7 +985,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.loadComponents();
       //this.loadDirectComponentJobLink(0);
       // this.loadDirectComponentJobLink(0);
-      this.loadUserFleetData();
+      this.filteredVessels();
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
@@ -1088,20 +1049,7 @@ export class MaintenanceForecastComponent implements OnInit {
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
-    }
-    else if(tab == 'tab5'){
-      this.selectionDefect = [];
-      this.loadReasonMasterofDefect();
-      this.loadUsers();
-      this.loadDefectData(0);
-    }
-    else if(tab == 'tab6'){
-      this.selectionDefectPostpone = [];
-      this.loadDefectPostpone(0);
-this.loadDefectAttachment(0);
-this.fillattachmenttype();
-this.loadUser();
-    }
+    }   
 
   }
 
@@ -1600,20 +1548,7 @@ this.loadUser();
         (error) => {
           console.log(error);
         })
-  }
-  loadReasonMasterofDefect() {
-    this.typemasterService.getReasonForcastMasters(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.defectReasons = response.data.filter(x => x.reasonType == 'Defect');
-        } else {
-          this.defectReasons = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+  } 
   loadUsers() {
     this.userManagementService.getUser(0)
       .subscribe((response) => {
@@ -1917,24 +1852,7 @@ this.loadUser();
     $("#openModal").modal('hide');
   }
 
-  openModalDefectPostponeDetail(id){
-    $("#openModalDefectPostponeDetail").modal('show');
-    this.getDefectPostponeDetail(id);
-  }
-  CloseopenModalDefectPostponeDetail() {
-    $("#openModalDefectPostponeDetail").modal('hide');
-  }
-  getDefectPostponeDetail(id){
-    this.shipmasterService.GetDefectPostponeDetailById(id)
-    .subscribe((response) => {
-      if (response.status) {
-        this.DefectPostponeDetail=response.data;
-      }
-      else {
-        
-      }
-    });
-  }
+ 
   openModalJobPostponeDetail(id){
     $("#openModalJobPostponeDetail").modal('show');
     this.getJobPostponeDetail(id);
@@ -4024,8 +3942,7 @@ else
     } else {
       this.jobFileName = "Choose file";
     }
-  }
-
+  } 
 
   ApprovePostpone() {
     var flag;
@@ -4079,6 +3996,7 @@ else
     }
     }
   }
+
   //#endregion
 
   //#region Postpone Attachment
@@ -4270,29 +4188,7 @@ else
       this.FileName = "Choose file";
     }
   }
-  FileSelectDefectPostpone(event,defectId) {
-    if (event.target.files.length > 0) {
-      const file = event.target.files[0];
-      this.fileToUpload = file;
-      this.FileName = file.name;
-      for (var i = 0; i <= event.target.files.length - 1; i++) {
-        this.defectmyFiles.push(event.target.files[i]);
-        var selectedFile = event.target.files[i];
-        if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
-          this.fileList.push(selectedFile);
-          this.defectlistOfFiles.push(selectedFile);
-          this.fileListDefectPostpone.push({
-            id:defectId,
-            file:selectedFile,
-            fileName:""
-                      });
-          this.fileDefectId=defectId;
-        }
-      }
-    } else {
-      this.FileName = "Choose file";
-    }
-  }
+
 
   removeSelectedFile(index) {
     // Delete the item from fileNames list
@@ -4301,29 +4197,7 @@ else
     this.fileList.splice(index, 1);
   }
 
-  FileSelectDefectPostponeApproval(event,defectId) {
-    if (event.target.files.length > 0) {
-      const file = event.target.files[0];
-      this.fileToUpload = file;
-      this.FileName = file.name;
-      for (var i = 0; i <= event.target.files.length - 1; i++) {
-        this.defectmyFiles.push(event.target.files[i]);
-        var selectedFile = event.target.files[i];
-        if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
-          this.fileList.push(selectedFile);
-          this.defectlistOfFiles.push(selectedFile);
-          this.fileListDefectPostponeApproval.push({
-            id:defectId,
-            file:selectedFile,
-            fileName:""
-                      });
-          this.fileDefectId=defectId;
-        }
-      }
-    } else {
-      this.FileName = "Choose file";
-    }
-  }
+ 
   FileSelectJobPostponeApproval(event,jobPostponeId) {
     if (event.target.files.length > 0) {
       const file = event.target.files[0];
@@ -4403,25 +4277,25 @@ else
 
 
 
-  loadUserFleetData() {
-    this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
-      .subscribe(response => {
-        this.myFleet = response.data;
-        if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
-          var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
-          this.searchForm.controls.fleetId.setValue(defaultFleetId);
-          this.filteredVessels(localStorage.getItem('searchFleet'));
-        }
-      });
-  }
+  // loadUserFleetData() {
+  //   this.userManagementService.loadUserFleet(0, this.authStatusService.userId())
+  //     .subscribe(response => {
+  //       this.myFleet = response.data;
+  //       if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
+  //         var defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
+  //         this.searchForm.controls.fleetId.setValue(defaultFleetId);
+  //         this.filteredVessels(localStorage.getItem('searchFleet'));
+  //       }
+  //     });
+  // }
 
-  filteredVessels(id) {
+  filteredVessels() {
     //alert(id)
-    this.sfm.fleetId.setValue(id);
+    this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
     //var vesselList =  this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-    if (vesselList != null && vesselList != undefined && this.fullVesselList.length > 0) {
+    if (vesselList != null && vesselList != undefined && this.fullVesselList!=null) {
       this.fleetVessel = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
     }
     if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
@@ -4454,10 +4328,7 @@ else
     }
     else if (this.activeTab == 'tab4') {
       this.loadJobPostpone(0);
-    }
-    else {
-      this.loadDefectData(0);
-    }
+    }    
   }
 
 
@@ -4887,202 +4758,6 @@ else
       return true;
     }
   }
-  //#region  Defect
-
-  loadDefectData(status: number) {
-    this.selectionDefect = [];
-    this.dfm.pageNumber.setValue(this.pageNumberDefect);
-    this.dfm.pageSize.setValue(this.rowsDefect);
-    this.dfm.rights.setValue(this.rights.showHiddenDefect);
-    if (localStorage.getItem('searchVessel')) {
-      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
-
-      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.dfm.vesselId.setValue(environment.vesselId);
-    }
-    else {
-      this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    }
-    this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.dfm.excel.setValue('False');
-    this.shipmasterService.getDefectList(this.defectForm.value)
-      .subscribe(response => {
-        this.defectFlag = status;
-        this.dataSourceDefect = response.data;
-        this.UnReadCount = response.data.filter(x => x.isRead == false);
-        //  alert(this.UnReadCount)
-        this.PageTotalDefectList = response.total
-        this.PageTotalDefect = this.UnReadCount.length;
-      });
-  }
-
-  onPageChangeDefect(event: any) {
-    if (event == undefined) {
-
-    }
-    else {
-      this.rowsDefect = event.rows;
-      this.pageNumberDefect = event.page;
-      this.loadDefectData(this.defectFlag);
-    }
-  }
-  applyFilterDefect() {
-    this.page = 1; this.pageNumberDefect = 0;
-    this.loadDefectData(this.defectFlag);
-  }
-  clearSearchInputDefect() {
-    this.dfm.keyword.setValue('');
-    this.applyFilterDefect();
-  }
-
-  AddDefect() {
-    // if (this.targetLoc == 'Vessel') {
-    //   this.VesselId = environment.vesselId;
-    //   this.router.navigate(['/pmsOverview/addDefectManagement/' + 0 + '/' + this.VesselId]);
-    // }
-    // if (this.sfm.vesselId.value == 0) {
-    //   this.swal.error('Please select the Ship then click on add button');
-    //   return;
-    // }
-    // else{
-    this.router.navigate(['/pmsOverview/addDefectManagement/' +btoa('0')  + '/' + btoa('0')]);
-  }
-
-  // }
-  UnArchiveDefectData() {
-    var message = ""
-    var title = "";
-    // if (this.flag == 1) {
-    message = "Un-archived successfully.";
-    title = "you want to un-archive data."
-    // }
-    // else {
-    //   message = "Archived successfully.";
-    //   title = "you want to archive data."
-
-    // }
-    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-    if (numSelected.length > 0) {
-
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.UnArchiveDefectData(numSelected).subscribe(result => {
-            this.selectionDefect = [];
-            this.swal.success(message);
-            this.loadDefectData(this.defectFlag);
-          })
-
-        }
-      })
-
-    } else {
-      this.swal.info('Select at least one row')
-    }
-
-
-  }
-  DeleteData() {
-    var message = ""
-    var title = "";
-
-    // if (this.flag == 1) {
-    //   message = "Un-archived successfully.";
-    //   title = "you want to un-archive data."
-    // }
-    // else {
-    message = "Archived successfully.";
-    title = "you want to archive data."
-
-    // }
-    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-    if (numSelected.length > 0) {
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.archiveDefect(numSelected).subscribe(result => {
-            this.selectionDefect = [];
-            this.swal.success(message);
-            this.loadDefectData(this.defectFlag);
-          })
-        }
-      })
-
-    } else {
-      this.swal.info('Select at least one row')
-    }
-
-  }
-
-
-  generateExcelDefect() {
-
-    this.selectionDefect = [];
-    this.dfm.pageNumber.setValue(this.pageNumberDefect);
-    this.dfm.pageSize.setValue(this.rowsDefect);
-    if (localStorage.getItem('searchVessel')) {
-      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
-
-      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.dfm.vesselId.setValue(environment.vesselId);
-    }
-    else {
-      this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    }
-    this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    this.dfm.excel.setValue('False');
-    this.shipmasterService.getDefectList(this.defectForm.value)
-      .subscribe((response) => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
-
-      });
-  }
-  exportAsXLSXDefect(data: any[]): void {
-    data = data.map(item => ({
-      VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
-      ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
-      DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"), JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
-
-
-    }))
-    data.forEach((item) => {
-      delete item.defectId, delete item.isDeleted, delete item.vesselId
-    })
-    this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
-    this.ngxUiLoaderService.stop();
-  }
 
   //#endregion
   filterType(type) {
@@ -5097,643 +4772,12 @@ else
       return ((parseFloat(count) / parseFloat(total)) * 100).toFixed(2).toString();
     }
   }
+ 
 
-  //#region Postpone Defect
-
-  openModalPostponeDefect() {
-    if (this.selectionDefect.length > 0) {
-      $("#openModalDefectPostpone").modal('show');
-      this.dataDefectPostpone = this.selectionDefect;
-      this.fileListDefectPostpone= [];
-    }
-
-    else
-      this.swal.error('Please select defect to postpone.')
-  }
-  handleFileInput(file: any) {
-    this.files = file.target.files;
-    this.fileName = file.target.name;
-    this.fileSize = file.target.size;
-    this.fileToUpload = this.files.item(0);
-  }
-  defectpostPone() {
-    var flag;
-    let defectPostpone: any[] = [];
-    $("#tblDefectPostpone tr").each(function () {
-      var defectId = $(this).find("label:first").attr('id');
-      var vesselId = $(this).find("span:first").html();
-      var tagetDate = $(this).find("b:first").html();
-      if (defectId > 0) {
-        // if ($('#defectPostponeRemarks' + defectId).val() != null && $('#defectPostponeRemarks' + defectId).val() != undefined && $('#defectPostponeRemarks' + defectId).val() == '') {
-        //   flag = 'Remarks Missing';
-        //   alert(flag)
-        //   return;
-        // }
-         if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
-          flag = 'PostponeDate Missing';
-          //alert(flag)
-          return;
-        }
-
-        else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
-          flag = 'Reason Missing';
-          //alert(flag)
-          return;
-        }
-        else {
-          if ($('#defectPostponeDate' + defectId).val() != undefined || $('#defectPostponeDate' + defectId).val() != null) {
-            defectPostpone.push({
-              defectId: defectId,
-              vesselId: vesselId,
-              oldTargetDate: tagetDate,
-              postponeDate: $('#defectPostponeDate' + defectId).val(),
-              firstApprover: $('#defectAssigneTo' + defectId).val(),
-              reasonId: $('#defectPostponeReason' + defectId).val(),
-              remarks: $('#defectPostponeRemarks' + defectId).val(),
-              // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
-              // vesselId: ,  
-            })
-          }
-        }
-      }
-    })
-    if (flag == 'PostponeDate Missing') {
-      this.swal.error('Postpone date is missing. Please enter postpone date.');
-      flag = '';
-    }
-    else if (flag == 'Remarks Missing') {
-      this.swal.error('Postpone remarks is missing. Please enter remarks');
-      flag = '';
-    }
-    else if (flag == 'Reason Missing') {
-      this.swal.error('Postpone reason is missing. Please select reason');
-      flag = '';
-    }
-    else {
-      if (defectPostpone.length > 0) {
-
-        defectPostpone.forEach(element => {
-        
-          const formData = new FormData();  
-          formData.append('data', JSON.stringify(element));
-          if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)
-            {
-           var file=this.fileListDefectPostpone.filter(x=>x.id==element.defectId)[0].file;  
-          formData.append('file', file,file.name);
-            }         
-          this.shipmasterService.defectPostpone(formData).subscribe(data => {
-            if (data.message) {
-              this.swal.success('defect postponed successfully.');
-              this.selectionDefect = [];
-              this.closeModalDefectpostpone();
-              this.loadDefectData(0);
-            }
-          })  
-});        
-      }
-      else {
-        this.swal.error('Please select valid defects to postpone.');
-      }
-    }
-  }
-
-  closeModalDefectpostpone() {
-    this.defectPostponeForm.reset();
-    this.dpfm.defectPostponeId.setValue(0);
-    this.dpfm.defectId.setValue('');
-    this.dpfm.reasonId.setValue('');
-    this.dpfm.assigneTo.setValue('');
-    $("#openModalDefectPostpone").modal('hide');
-    this.selectionDefect = [];
-    this.fileListDefectPostpone= [];
-  }
-
-  // openDefectPostponeList(defectId) {
-  //   $("#openModalDefectPostponeList").modal('show');
-  //   this.shipmasterService.GetDefectPostponeList(defectId)
-  //     .subscribe(response => {
-  //       this.dataSourcePostponeDefectList = response.data;
-  //     });
-  // }
-
-  closeModalDefectpostponeList() {
-    $("#openModalDefectPostponeList").modal('hide');
-    this.selectionDefect = [];
-    
-  }
-
-
-  ApproveDefectPostponeToSecond() {
-    var flag;
-    let defJson: any[] = [];
-    $("#tblPostponeApproveDefect tr").each(function () {
-      var defectPostponeId = $(this).find("label:first").attr('id');
-      var defectId = $(this).find("span:first").html();
-      var vesselId = $(this).find("b:first").html();
-      if (defectPostponeId > 0) {
-
-        if ($('#Remarks' + defectPostponeId).val() == '') {
-          flag = 'Remarks Missing';
-          return;
-        }
-        else {
-          defJson.push({
-            defectPostponeId: defectPostponeId,
-            vesselId:vesselId,
-            defectId:defectId,
-            postponeStatus: $('#Action' + defectPostponeId).val(),
-            approvalRemarks: $('#Remarks' + defectPostponeId).val(),
-            secondApprover: $('#defectAssigneTo' + defectPostponeId).val(),         
-            
-          })
-        }
-      }
-    })
-    if (flag == 'Remarks Missing') {
-      this.swal.error('Remarks is missing. Please enter remarks');
-      flag = '';
-    }
-    else {
-      if (defJson.length > 0) {
-        defJson.forEach(element => {
-          const formData = new FormData();
-          formData.append('data', JSON.stringify(element));
-          if(this.fileListDefectPostponeApproval.filter(x=>x.id==element.defectId).length>0)
-            {
-           var file=this.fileListDefectPostponeApproval.filter(x=>x.id==element.defectId)[0].file;  
-          formData.append('file', file,file.name);
-            }  
-          this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
-            if (data.message) {
-              this.swal.success('Postpone status update successfully.')
-              this.selectionPost = [];
-              this.closeDefectsPostponeApprove();
-              this.loadDefectData(0);
-              this.loadDefectPostpone(0);
-            }
-          })
-        });
-      }
-      else {
-        this.swal.error('Please select valid defects to postpone approval.');
-      }
-
-
-     
-    }
-  }
-
-
-  ApproveDefectPostpone() {
-    var flag;
-    let defJson: any[] = [];
-    $("#tblDefectPostponeList tr").each(function () {
-      var defectId = $(this).find("label:first").attr('id');
-      var userId = $(this).find("span:first").html();
-
-      if (defectId > 0) {
-
-        if ($('#Remarks' + defectId).val() == '') {
-          flag = 'Remarks Missing';
-          return;
-        }
-        else {
-          defJson.push({
-            defectId: defectId,
-            postponeStatus: $('#Action' + defectId).val(),
-            approvalRemarks: $('#Remarks' + defectId).val(),
-          })
-        }
-      }
-    })
-    if (flag == 'Remarks Missing') {
-      this.swal.error('Remarks is missing. Please enter remarks');
-      flag = '';
-    }
-    else {
-      const formData = new FormData();
-      formData.append('data', JSON.stringify(defJson));
-      this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
-        if (data.message) {
-          this.swal.success('Postpone status update successfully.')
-          this.selectionPost = [];
-          this.closeModalDefectpostponeList();
-          this.loadDefectData(0);
-        }
-      })
-    }
-  }
-  //#endregion
-
-
-  //#region  Hide Defects
-
-  HideDefects() {
-    var message = ""
-    var title = "";
-
-    // if (this.flag == 1) {
-    //   message = "Un-archived successfully.";
-    //   title = "you want to un-archive data."
-    // }
-    // else {
-    message = "Defect hide successfully.";
-    title = "you want to hide defect."
-
-    // }
-    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-    if (numSelected.length > 0) {
-
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.HideDefects(numSelected).subscribe(result => {
-            this.selectionDefect = [];
-            this.swal.success(message);
-            this.loadDefectData(0);
-          })
-
-        }
-      })
-
-    } else {
-      this.swal.info('Select at least one row')
-    }
-  }
-
-  UnHideDefects() {
-    var message = ""
-    var title = "";
-
-    // if (this.flag == 1) {
-    //   message = "Un-archived successfully.";
-    //   title = "you want to un-archive data."
-    // }
-    // else {
-    message = "Defect Unhide successfully.";
-    title = "you want to Unhide defect."
-
-    // }
-    const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-    if (numSelected.length > 0) {
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.UnHideDefects(numSelected).subscribe(result => {
-            this.selectionDefect = [];
-            this.swal.success(message);
-            this.loadDefectData(0);
-          })
-        }
-      })
-
-    } else {
-      this.swal.info('Select at least one row')
-    }
-  }
-
-  //#endregion
-  getLink(Id) {
+ getLink(Id) {
     return `${btoa(Id)}`;
   }
 
-
-//#region Defect Postpone
-
-loadDefectPostpone(status: number) {
-  if (localStorage.getItem('searchVessel')) {
-    this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-    this.VesselId = localStorage.getItem('searchVessel');
-  }
-  if (localStorage.getItem('searchFleet')) {
-
-    this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-    this.FleetId = localStorage.getItem('searchFleet');
-  }
-  this.sfm.pageNumber.setValue(this.pageNumberDefectPostpone);
-  this.sfm.pageSize.setValue(this.rowsDefectPostpone);
-  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-  this.sfm.excel.setValue('False');
-  this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
-    .subscribe((response) => {
-      this.flagDefectPostpone = status;
-      this.PaginationDefectPO = 'Yes';
-      this.postponeDefectsDataSource = response.data;
-      this.postponeDefectPageTotal = response.total;
-      //this.JobPostponeId = response.data.jobPostponeId;
-    },
-
-
-
-
-
-      (error) => {
-        console.log(error);
-      })
-}
-
-applyFilterDefctPostpone() {
-  this.page = 1; this.pageNumber = 0;
-  this.loadDefectPostpone(0);
-}
-
-clearSearchInputDefectPostpone() {
-  this.sfm.keyword.setValue('');
-  this.loadDefectPostpone(0)
-}
-
-generateExcelPostponeDefect() {
-  this.sfm.pageNumber.setValue(this.pageNumberDefectPostpone);
-  this.sfm.pageSize.setValue(this.rowsDefectPostpone)
-  this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-  this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-
-  if (this.PaginationDefectPO == 'Yes') {
-    this.sfm.excel.setValue('True');
-    this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
-      .subscribe((response) => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSXPostponeDefect(JSON.parse(JSON.stringify(response.data)));
-      });
-  }
-}
-
-exportAsXLSXPostponeDefect(data: any[]): void {
-  data = data.map(item => ({
-    VesselName: item.vesselName, DefectNumber: item.defectNumber, PostponeStatus: item.postponeStatus, Component: item.shipComponentName, TargetDate: moment(new Date(item.oldTargetDate)).format("DD-MMM-YYYY"), AssignTo: item.userName,
-    PostponeDate:  moment(new Date(item.postponeDate)).format("DD-MMM-YYYY")
-  }))
-  data.forEach((item) => {
-    delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-  })
-  this.exportExcelService.exportAsExcelFile(data, 'Postpone Defects', 'Postpone Defects');
-}
-
-
-closeDefectsPostponeApprove() {
-  this.selectionDefectPostpone = [];
-  $("#openDefectPostPoneApprove").modal('hide');
-}
-
-openPostPoneDefectsApprove() {
-  if (this.selectionDefectPostpone.length > 0) {
-    $("#openDefectPostPoneApprove").modal('show');
-    this.dataDefectPostponeApprove = this.selectionDefectPostpone;
-  }
-  else
-    this.swal.error('Please select defect to approve postpone.')
-}
-
-
-onPageChangeDefectPostpone(event: any) {
-  if (event == undefined) {
-
-  }
-  else {
-    this.rowsDefectPostpone = event.rows;
-    this.pageNumberDefectPostpone = event.page;
-    this.loadDefectPostpone(this.flagDefectPostpone);
-  }
-}
-//#endregion
-
-//#region Defect Postpone Attachment
-
-openDefectAttachmentPopup(defectPostponeId, vesselId) {
-  $("#openDefectAttachmentModal").modal('show');
-  this.DefectPostponeId = defectPostponeId;
-  this.DefectVesselId = vesselId;
-  this.loadDefectAttachment(0);
-}
-CloseDefectAttachment() {
-  $("#openDefectAttachmentModal").modal('hide');
-}
-
-loadDefectAttachment(status: number) {
-  this.selectionDefectAttachment = [];
-  this.shipmasterService.getmattachment(status, 'Defect Postpone Approval', this.DefectPostponeId)
-    .subscribe(response => {
-      this.flagDefectAttac = status;
-      this.defectAttachmentdataSource = response.data;
-      this.loadUser();
-    });
-}
-clearDefectAttachmentfrm() {
-  this.defectmyFiles = []; this.defectlistOfFiles = [];
-  this.defectAttachmentfrm.controls.attachmentTypeId.setValue('');
-  this.defectAttachmentfrm.controls.description.setValue('');
-  (document.getElementById('collapse10') as HTMLElement).classList.add("collapse");
-  (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
-}
-
-CloseDefectAttachmentFrm() {
-  this.defectmyFiles = []; this.defectlistOfFiles = [];
-  this.defectAttachmentfrm.reset();
-  // this.atfm.attachmentLinkingId.setValue(0);
-  this.datfm.attachmentTypeId.setValue('');
-  this.datfm.description.setValue('');
-  this.datfm.attachment.setValue('');
-  // (document.getElementById('collapse9') as HTMLElement).classList.add("collapse");
-  (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
-}
-
-
-DefectFileSelect(event) {
-  if (event.target.files.length > 0) {
-    const file = event.target.files[0];
-    this.fileToUpload = file;
-    this.FileName = file.name;
-    for (var i = 0; i <= event.target.files.length - 1; i++) {
-      this.defectmyFiles.push(event.target.files[i]);
-      var selectedFile = event.target.files[i];
-      if (this.defectlistOfFiles.indexOf(selectedFile.name) === -1) {
-        this.fileListDApprove.push(selectedFile);
-        this.defectlistOfFiles.push(selectedFile);
-      }
-    }
-  } else {
-    this.FileName = "Choose file";
-  }
-}
-removeSelectedFileDefect(index) {
-  // Delete the item from fileNames list
-  this.defectlistOfFiles.splice(index, 1);
-  // delete file from FileList
-  this.fileList.splice(index, 1);
-}
-UpdateDefectAttachment(id) {
-  (document.getElementById('collapse10') as HTMLElement).classList.remove("collapse");
-  (document.getElementById('collapse10') as HTMLElement).classList.add("show");
-  this.shipmasterService.GetattachmentById(id)
-    .subscribe((response) => {
-      if (response.status) {
-        this.defectAttachmentfrm.patchValue(response.data);
-        this.fileUrlDefect = response.data.filePath;
-        this.defectAttachmentpkey = response.data.shipAttachmentId;
-      }
-    },
-      (error) => {
-
-      });
-}
-
-addAttachmentCollapseDefect(){
-  this.defectAttachmentfrm.controls.shipAttachmentId.setValue(0);
-  this.defectAttachmentfrm.controls.attachmentTypeId.setValue('');
-  this.fileUrlDefect=undefined;
-  this.defectmyFiles = [];this.defectlistOfFiles= [];
-  this.defectAttachmentpkey = 0;
-}
-
-submitDefectAttachmentfrm(form: any) {
-  if (this.DefectPostponeId == 0) {
-    this.swal.error('Please add (select) the postpone defect.');
-    return;
-  }
-  if (this.defectmyFiles.length === 0 && this.fileUrlDefect==undefined) {
-    this.swal.error('Please add attachment.');
-    return;
-  }if(this.defectAttachmentpkey>0 || this.defectAttachmentpkey!=null){
-    this.datfm.shipAttachmentId.setValue(this.defectAttachmentpkey);
-  }
-  else{
-    this.datfm.shipAttachmentId.setValue(0);
-  }
-  
-  this.datfm.tablePkeyId.setValue(this.DefectPostponeId);
-  this.datfm.tableName.setValue('tblDefectPostpone');
-  this.datfm.pageName.setValue('Defect Postpone Approval');
-  this.datfm.vesselId.setValue(this.DefectVesselId);
-  let formValues = form.value;
-  formValues.defectPostponeId = this.DefectPostponeId;
-  const fmdata = new FormData();
-  fmdata.append('data', JSON.stringify(formValues));
-  if (this.fileToUpload != null) {
-    this.defectmyFiles.forEach((f) => fmdata.append('attachment', f));
-    //fmdata.append('attachment', this.myFiles);
-  }
-  this.shipmasterService.addattachment(fmdata)
-    .subscribe(res => {
-      if (res.message == "data added") {
-        this.swal.success('Added successfully.'); this.CloseDefectAttachmentFrm();
-        (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
-        this.loadDefectAttachment(0);
-        this.defectmyFiles.length === 0;
-        this.fileInput.nativeElement.value = null;
-      }
-      else if (res.message == "updated") {
-        this.swal.success('Data has been updated successfully.');
-        // this.clearattachmentfrm(); 
-        (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
-        this.CloseDefectAttachmentFrm(); this.loadDefectAttachment(0);
-        this.myFiles.length === 0;
-        this.fileInput.nativeElement.value = null;
-      }
-      else if (res.message == "duplicate") {
-        this.swal.info('Data already exist. Please enter new data');
-      }
-      else if (res.message == "not found") {
-        this.swal.info('Data exist not exist');
-      }
-      else {
-
-      }
-    });
-}
-DeleteDefectattachment() {
-  var message = ""
-  var title = "";
-
-  // if (this.flag == 1) {
-  //   message = "Un-archived successfully.";
-  //   title = "you want to un-archive data."
-  // }
-  // else {
-  message = "Archived successfully.";
-  title = "you want to archive data."
-
-  // }
-  const numSelected = this.defectAttachmentdataSource.filter((val) => this.selectionDefectAttachment?.includes(val));
-  if (numSelected.length > 0) {
-    Swal.fire({
-      title: 'Are you sure?',
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
-          this.selectionDefectAttachment = [];
-          this.swal.success(message);
-          this.loadDefectAttachment(this.flagDefectAttac);
-        })
-      }
-    })
-  } else {
-    this.swal.info('Select at least one row');
-  }
-}
-UnArchiveDefectDataachment() {
-  var message = ""
-  var title = "";
-  // if (this.flag == 1) {
-  message = "Un-archived successfully.";
-  title = "you want to un-archive data."
-  // }
-  // else {
-  //   message = "Archived successfully.";
-  //   title = "you want to archive data."
-
-  // }
-  const numSelected = this.defectAttachmentdataSource.filter((val) => this.selectionDefectAttachment?.includes(val));
-  if (numSelected.length > 0) {
-
-    Swal.fire({
-      title: 'Are you sure?',
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
-          this.selectionDefectAttachment = [];
-          this.swal.success(message);
-          this.loadDefectAttachment(this.flagDefectAttac);
-        })
-
-      }
-    })
-
-  } else {
-    this.swal.info('Select at least one row')
-  }
-
-
-}
-//#endregion
-
-defectPostponePage(){
-  localStorage.setItem('DefPost', 'True');
-}
 getCode(str) {
   let newString = str.substring(str.length - 3);
   return newString;
