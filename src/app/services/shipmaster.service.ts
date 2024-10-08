@@ -1395,6 +1395,10 @@ KPIChart(vesselId):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'KPIChart/' + vesselId,httpOptions)
   .pipe(catchError(this.handleError));
 }
+KPIChartData(form):Observable<any>{  
+  return this.httpClient.post<any>(this.linkurl + 'KPIChartData', form, httpOptions)
+  .pipe(catchError(this.handleError));
+}
 
 
 //#endregion

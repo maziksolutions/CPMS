@@ -3,14 +3,47 @@
   
     <div class="position-relative">
       <div class="row">
-        <div class="col-lg-4">
-          <h4 class="mb-0 font-medium-1">KPI Dashboard</h4>
+        <div class="col-lg-2">
+          <h4 class="mb-0 font-medium-1">Dashboard</h4>
           <!-- <span class="btn-sm ps-0 text-primary fw-bold">PMS<span
               class="fas fa-chevron-right ms-1 fs--2"></span></span>
               <span class="btn-sm p-0">PMS Overview</span> -->
         </div>
-        <div class="col-lg-8">
-        
+        <div class="col-lg-10">
+          <form [formGroup]="searchForm" >
+            <div class="form-inline float-end m-t-10">
+              <div class="float-end form-inline">
+                <div class="input-group">
+
+                  <ng-multiselect-dropdown *ngIf="VesselId<=0" style="width: 255px !important;" placeholder="Select Vessels" [(ngModel)]="selectedVessel" [data]="vesselss"
+                  [ngModelOptions]="{standalone: true}" class="multiselect-dropdown"
+                  [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"
+                  (onSelectAll)="onVesselSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
+                  (onDeSelectAll)="onVesselDeSelectAll($event)"></ng-multiselect-dropdown>
+                   
+                <select class="form-select m-r-5 m-l-5" *ngIf="VesselId<=0" formControlName="vesselId" style="width: 255px !important;"><option value="0"  disabled>Select vessel to compare</option>
+                <option *ngFor="let item of vesselss" value="{{item.vesselId}}">
+                  {{item.vesselName | titlecase}}
+                </option>
+              </select>
+                  <input type="month" class="form-control form-small m-r-5" id="from" formControlName="from" placeholder="From" style="width: 155px !important;">
+
+                <input type="month" class="form-control form-small m-r-5" id="to"  formControlName="to" placeholder="To"  style="width: 155px !important;">
+                 
+            <button class="btn btn-primary form-small m-r-5" (click)="SearchData()"                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                      data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                      aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button></div>
+                     
+                      <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip" (click)="resetSearch()"
+                      data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                      
+                <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"    (click)="exportExcel()" 
+                           aria-label=""><i class="fas fa-file-excel"></i></a>
+              
+              </div>
+                
+              </div>
+            </form>
         </div>
       </div>
     </div>
@@ -24,9 +57,9 @@
         <div class="tab-pane preview-tab-pane active" role="tabpanel">
             <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab" 
-                    aria-selected="true">Chart View</a></li>
+                    aria-selected="true">Year to Date Overdue</a></li>
                 <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
-                    aria-selected="false">Grid View</a></li>
+                    aria-selected="false">Monthly Overdue</a></li>
               </ul>
               <div class="tab-content border-top py-3" id="myTabContent">
 
@@ -34,9 +67,8 @@
                   <p-chart type="line" [data]="data" [options]="options" />
                 </div>
                 <div class="tab-pane fade" id="tab2" role="tabpanel">
-
-
-                  <div class="card mb-3">
+                  <p-chart type="line" [data]="monthlyData" [options]="monthlyoptions" />
+                  <!-- <div class="card mb-3">
                     <div class="card-body">
                    <p-table #dt1 [value]="datasource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="categoryName" [resizableColumns]="true" [rows]="20"
                             responsiveLayout="stack"
@@ -182,7 +214,7 @@
                               </ng-template>
                             </p-table>                          
                     </div>
-                  </div>
+                  </div> -->
                 </div>
               </div>
             </div>

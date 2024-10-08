@@ -118,11 +118,19 @@
                                   <p-sortIcon field="vesselName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                              <th pSortableColumn="defectNumber" pResizableColumn rowspan="2" *ngIf="rights.showHiddenDefect==true">
                                 <div class="p-d-flex p-jc-between p-ai-center">
-                                  Defect Number
+                                  Reference Number
                                   <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
                                   <p-sortIcon field="defectNumber"></p-sortIcon>
+                                </div>      
+                              </th>
+
+                              <th pSortableColumn="externalCode" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Defect Number
+                                  <p-columnFilter type="text" field="externalCode" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="externalCode"></p-sortIcon>
                                 </div>      
                               </th>
                               <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
@@ -207,22 +215,29 @@
                                 <a *ngIf="data.postponeStatus=='Waiting For First Approval' || data.postponeStatus=='Waiting For Second Approval'" class="text-warning " style="float: center;" href="javascript:void(0)" 
                                 pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
                                 <a *ngIf="data.postponeStatus=='Rejected'" class="text-danger " style="float: center;" href="javascript:void(0)" 
                                 pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
                                 <a *ngIf="data.postponeStatus=='Approved'" class="text-success " style="float: center;" href="javascript:void(0)" 
                                 pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
+                                
                                 <a *ngIf="data.isHidden==true"  href="javascript:void(0);" style="color: #333; float: right;" pTooltip="Hidden Defect" tooltipPosition="bottom">
                                   <i class="fas fa-eye-slash" aria-hidden="true" ></i></a>
                             </td>
                             <td >
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     
                             </td>
-                            <td >
+                            <td *ngIf="rights.showHiddenDefect==true">
                               <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">
-                                {{rights.showHiddenDefect==true?data.defectNumber:data.externalCode
-                                }}
+                                {{data.defectNumber}}
+                              </a>
+                            </td>
+                            <td>
+                              <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">
+                                {{data.externalCode}}
                               </a>
                             </td>
                           <td  pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom">

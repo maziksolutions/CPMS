@@ -492,6 +492,7 @@ return;
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('Added successfully.');
+        this.VesselId= this.defectForm.controls.vesselId.value;
         this.DefectId = data.defectId;
         this.cancelEditComponent();
         this.getDefectNumber(data.defectId);
@@ -1314,11 +1315,11 @@ openModalPostponeDefect() {
 
 
   defectpostPone() {
+    let vesselId =this.VesselId;
     var flag;
     let defectPostpone: any[] = [];
     $("#tblDefectPostpone tr").each(function () {
-      var defectId = $(this).find("label:first").attr('id');
-      var vesselId = $(this).find("span:first").html();
+      var defectId = $(this).find("label:first").attr('id');      
       var tagetDate = $(this).find("b:first").html();
       if (defectId > 0) {
          if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
@@ -1329,7 +1330,8 @@ openModalPostponeDefect() {
           flag = 'Reason Missing';
           return;
         }
-        else {
+        else {        
+         
           if ($('#defectPostponeDate' + defectId).val() != undefined || $('#defectPostponeDate' + defectId).val() != null) {
             defectPostpone.push({
               defectId: defectId,
@@ -1357,10 +1359,11 @@ openModalPostponeDefect() {
       flag = '';
     }
     else {
+      console.log(defectPostpone)
       if (defectPostpone.length > 0) {
 
         defectPostpone.forEach(element => {
-        
+        console.log(element)
           const formData = new FormData();  
           formData.append('data', JSON.stringify(element));
           if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)

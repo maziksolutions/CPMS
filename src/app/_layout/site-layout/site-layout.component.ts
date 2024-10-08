@@ -163,7 +163,7 @@ export class SiteLayoutComponent implements OnInit {
           this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
           this.VesselId = null;
           var Ids = localStorage.getItem('searchFleet');
-          var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];
+          var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];          
           if (vesselList != null && vesselList != undefined)
             {
             

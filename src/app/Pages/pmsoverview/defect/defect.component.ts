@@ -247,8 +247,7 @@
       this.searchForm.controls.vesselId.setValue('0');
     }  
   
-    ngAfterViewInit() {  
-
+    ngAfterViewInit() {       
       if (localStorage.getItem('Def') == 'True') {
         $('.nav-tabs a[href="#tab5"]').tab('show');
         $('#tablink5').addClass('active');
@@ -257,8 +256,7 @@
       else if (localStorage.getItem('DefPost') == 'True') {
         $('.nav-tabs a[href="#tab6"]').tab('show');
         $('#tablink6').addClass('active');
-        this.activeTab = 'tab6';
-        this.loadDefectPostpone(0);
+        this.activeTab = 'tab6';       
       }
       else {           
         $('.nav-tabs a[href="#tab5"]').tab('show');
@@ -274,7 +272,11 @@
       }
       else {   
        // this.loadUserFleetData();    
-       this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));
+       this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
+       if (localStorage.getItem('DefPost') == 'True') {
+       this.loadDefectPostpone(0);
+       }
+       else
        this.filteredVessels(); 
       }       
         localStorage.setItem('Def', 'False');
@@ -315,10 +317,12 @@
     }
   
     loadRights() {
+      
       this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.maintenanceForecast).subscribe((response) => {
         if (response.status) {         
           this.showHiddenRights=response.data.showHiddenDefect;
-          this.rights = response.data;        
+          this.rights = response.data;      
+        
         } else {
           this.rights = new RightsModel();
           this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.hideDefect = this.rights.showHiddenDefect = this.rights.viewRight = false;
