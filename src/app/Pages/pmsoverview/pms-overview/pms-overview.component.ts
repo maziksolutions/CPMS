@@ -105,7 +105,7 @@ export class PmsOverviewComponent implements OnInit {
   SearchPagination: string;
   inventoryTypes: any;
   FleetId: string | null;
-  checkFlag: boolean=false;
+  checkFlag: boolean = false;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private pmsHierarchyService: PMSHierarchyService, private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
   ) { }
@@ -533,7 +533,7 @@ export class PmsOverviewComponent implements OnInit {
           })
     }
   }
-  ViewByChange(type) {   
+  ViewByChange(type) {
     this.SearchReset();
     if (type == 'Maker') {
 
@@ -554,7 +554,7 @@ export class PmsOverviewComponent implements OnInit {
       this.ShiPmsId = 0;
       this.dataSource = [];
       this.pageTotal = 0;
-       this.FetchComponentData(null);
+      this.FetchComponentData(null);
     }
     if (type == 'Hierarchy') {
 
@@ -971,18 +971,17 @@ export class PmsOverviewComponent implements OnInit {
   }
   //#endregion
   SideNavLoad() {
-    if(this.checkFlag==false)
-      {
-      this.checkFlag=true;   
+    if (this.checkFlag == false) {
+      this.checkFlag = true;
 
-    this.sfm.keyword.setValue('');
-    this.loadComponents();
-    this.loadComponentType();
-    this.loadPriority();
-    this.ComponentName();
-    this.loadCateogry();
-    this.loadMakers();
-      }
+      this.sfm.keyword.setValue('');
+      this.loadComponents();
+      this.loadComponentType();
+      this.loadPriority();
+      this.ComponentName();
+      this.loadCateogry();
+      this.loadMakers();
+    }
   }
   loadCateogry() {
     this.typemasterService.GetcategoryList(0)
@@ -1040,8 +1039,8 @@ export class PmsOverviewComponent implements OnInit {
   SearchSubmit() {
     //this.FetchComponentData(null);
     this.isSearch = true;
-    this.activeNode=null;
-    this.activeMaker=null;
+    this.activeNode = null;
+    this.activeMaker = null;
     // this.sfm.vesselId.setValue(0);
     // this.sfm.fleetId.setValue('');
     if (this.isSearch = true) {
@@ -1053,10 +1052,10 @@ export class PmsOverviewComponent implements OnInit {
       this.ssfm.componentCategoryIds.setValue(this.selectComponentCategory.join(','));
       // this.ssfm.componentCode.setValue(this.selectComponent.join(','));
 
-      if(localStorage.getItem('searchVessel')){
-      this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
+      if (localStorage.getItem('searchVessel')) {
+        this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
       // if (localStorage.getItem('searchVessel')) {
       //   this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
       //    this.VesselId = localStorage.getItem('searchVessel');
@@ -1069,8 +1068,8 @@ export class PmsOverviewComponent implements OnInit {
       //    this.VesselId = localStorage.getItem('searchVessel');
       // }
 
-      if (environment.location == 'Vessel'){
-        this.VesselId=environment.vesselId;
+      if (environment.location == 'Vessel') {
+        this.VesselId = environment.vesselId;
         this.ssfm.vesselId.setValue(environment.vesselId)
       }
 
@@ -1081,11 +1080,10 @@ export class PmsOverviewComponent implements OnInit {
       this.ssfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
-if(this.ssfm.makerId.value>0)
-  {
-    this.activeMaker = this.ssfm.makerId.value;
-  }
- 
+      if (this.ssfm.makerId.value > 0) {
+        this.activeMaker = this.ssfm.makerId.value;
+      }
+
 
       this.shipmasterService.ComponentSearch(this.OverviewSearchForm.value)
         .subscribe((response) => {
@@ -1128,7 +1126,7 @@ if(this.ssfm.makerId.value>0)
     this.selectComponentCategory = [];
     this.shipComponentData = [];
     this.activeMaker = null;
-    this.activeNode=null;
+    this.activeNode = null;
     //this.loadShipComponentList(1, 'component');
     // this.FetchComponentData(null);
     //this.ShiPmsId=0;
@@ -1455,47 +1453,51 @@ if(this.ssfm.makerId.value>0)
     this.exportExcelService.exportAsExcelFile(data, 'PMS Overview', 'PMS Overview');
   }
 
-
-
-
-
-
   //#endregion
 
-
-
   GenerateExceldata(exceltype: any) {
-
-    if (this.VesselId == null || this.VesselId == 0) {
-      this.swal.error("Select Vessel")
-    }
-    else {
-if(exceltype=='CriticalSpare')
-{
-  this.ngxUiLoaderService.start();
-  this.shipmasterService.GetCrticalSpare(this.VesselId)
-  .subscribe(response => {
-   
-    let filename = "MaintenanceAndTechnicalManual_"+this.vesselName+'_' + moment(new Date()).format("DDMMYYhhmmss").toString();
-    let a = document.createElement("a");
-    document.body.appendChild(a);
-    a.href = environment.url + response.data[0].filePath;
-    a.target='_blank';
-    a.download = filename;    
-    a.click();
-    document.body.removeChild(a); 
-    this.ngxUiLoaderService.stop();   
-  });
-}
-else{
-      this.shipmasterService.Getexceldata(this.VesselId, exceltype)
+    if (exceltype == 'OverDue') {
+      this.shipmasterService.rptOverDue()
         .subscribe(response => {
 
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
-            this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)), exceltype, this.VesselId);
+            this.exportOverDue(JSON.parse(JSON.stringify(response.data)));
         });
+    }
+    else {
+      if (this.VesselId == null || this.VesselId == 0) {
+        this.swal.error("Select Vessel")
+      }
+      else {
+        if (exceltype == 'CriticalSpare') {
+          this.ngxUiLoaderService.start();
+          this.shipmasterService.GetCrticalSpare(this.VesselId)
+            .subscribe(response => {
+
+              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("DDMMYYhhmmss").toString();
+              let a = document.createElement("a");
+              document.body.appendChild(a);
+              a.href = environment.url + response.data[0].filePath;
+              a.target = '_blank';
+              a.download = filename;
+              a.click();
+              document.body.removeChild(a);
+              this.ngxUiLoaderService.stop();
+            });
+        }
+
+        else {
+          this.shipmasterService.Getexceldata(this.VesselId, exceltype)
+            .subscribe(response => {
+
+              if (response.data.length == 0)
+                this.swal.info('No data to Export');
+              else
+                this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)), exceltype, this.VesselId);
+            });
+        }
       }
     }
   }
@@ -1518,6 +1520,18 @@ else{
         ? 'ASM - Critical Spare list'
         : 'Owner Essential Report '
         + vesselSelected);
+  }
+
+
+  exportOverDue(data: any[]): void {
+    data.forEach((item) => {
+      if(item.counterUpdateDate!=null && item.counterUpdateDate!=undefined)
+
+        item.counterUpdateDate=moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY")
+
+      delete item.vesselId,delete item.id
+    })
+    this.exportExcelService.exportAsExcelFile(data, "OverDueReport", 'Overdue Report');
   }
 
 }

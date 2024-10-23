@@ -608,6 +608,7 @@ export class MaintenanceForecastComponent implements OnInit {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
     }
+
     this.loadRights();
     this.loadFleetVessels();
     this.loadUsers();
@@ -4290,23 +4291,26 @@ else
   // }
 
   filteredVessels() {
-    //alert(id)
     this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
     //var vesselList =  this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
+
     if (vesselList != null && vesselList != undefined && this.fullVesselList!=null) {
       this.fleetVessel = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
-    }
-    if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
       this.vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
     }
+
     if (localStorage.getItem('searchVessel')) {
-      this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+      if(this.vessels!=null)
+      {
+      this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));        
       const merge1 = this.selectedVessel.flat(1);
       this.selectedVessel = merge1;
       this.isMultiSelectDisable = true;
+      }
     }
+    
     //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
     //   this.isMultiSelectDisable = true;
 
@@ -4317,7 +4321,7 @@ else
     // }
     // this.FleetId = id;;
     this.page = 1; this.currentPage = 0;
-    if (this.activeTab == 'tab1') {
+    if (this.activeTab == 'tab1') {     
       this.loadDirectComponentJobLink(0);
     }
     else if (this.activeTab == 'tab2') {
@@ -4779,7 +4783,12 @@ else
   }
 
 getCode(str) {
+  if(str!=null && str!=undefined)
+  {
   let newString = str.substring(str.length - 3);
   return newString;
+  }
+  else
+  return '';
 }
 }

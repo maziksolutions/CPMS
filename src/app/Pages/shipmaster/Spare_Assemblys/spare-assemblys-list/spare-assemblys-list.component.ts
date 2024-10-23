@@ -36,7 +36,7 @@ export class SpareAssemblysListComponent implements OnInit{
   $('#spareAssemblysList').removeClass('active');  
 }
 
-ngOnInit(): void { 
+ngOnInit(): void  { 
   
   const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined)
@@ -66,12 +66,11 @@ $('#spareAssemblysList').addClass('active');
     this.VesselId=environment.vesselId; 
     this.searchForm.controls.vesselId.setValue(environment.vesselId);
     }
-   
-this.loadRights();
-
+    this.loadRights();
 // this.loadVessels();
   }
   get sfm() { return this.searchForm.controls };
+
   ngAfterViewInit()
   {
     if(this.targetLoc=='Vessel')
@@ -81,9 +80,10 @@ this.loadRights();
     this.searchForm.controls.vesselId.disable();
     this.loadData(0);
     }
+    else
     {
       if(localStorage.getItem('searchVessel')){
-    this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+      this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       this.VesselId = localStorage.getItem('searchVessel');
       this.loadData(0);
     }

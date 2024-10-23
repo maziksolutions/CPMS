@@ -7,6 +7,7 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 declare let $: any, Swal;
+import * as moment from 'moment';
 @Component({
   selector: 'app-add-counter-update',
   templateUrl: './add-counter-update.component.html',
@@ -16,12 +17,13 @@ export class AddCounterUpdateComponent {
   CounterId: any; VesselId: any; counterMasterForm: FormGroup; counterName: any; RunningHours: any;
   dataSourceComp: any[]; display = "none"; CounterUpdateId: any; VesselGroupId: any;
   dataSource: any[]; counterUpdateForm: FormGroup; vesselName: any; dataJobSource: any[];
-  lastCounter: any;
+  lastCounter: any;  data: any;
   lastUpdateDate: any; PageTotal: any; PageTotalComp: any;
-  manualHours: boolean;
+  manualHours: boolean;   options: any;
   topRow: any; searchForm: FormGroup; pageTotalJob: any;
   pageNumber: number = 0;
   rows: number = 20; rowss: number = 20; rowsss: number = 20;
+  newdata: any;
   constructor(private swal: SwalToastService, private datePipe: DatePipe, private vesselManagementService: VesselManagementService,
     private fb: FormBuilder, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private ngxUiLoaderService: NgxUiLoaderService) { }
   ngOnDestroy() {
@@ -78,6 +80,7 @@ export class AddCounterUpdateComponent {
   get cufm() { return this.counterUpdateForm.controls };
   get fm() { return this.counterMasterForm.controls };
   get sfm() { return this.searchForm.controls };
+
   UpdateComponentData(id) {
     this.shipmasterService.getCounterDetails(id)
       .subscribe((response) => {
@@ -172,10 +175,11 @@ export class AddCounterUpdateComponent {
   loadCounters(id) {
     this.shipmasterService.LoadCounters(id)
       .subscribe((response) => {
-        if (response.status) {
-          this.dataSource = response.data;
+        if (response.status) {         
           this.PageTotal = response.total;
           this.topRow = response.data[0]['counterUpdateId'];
+         this.LoadCounterChart(response.data);
+         this.dataSource = response.data.sort(this.compareDesc) ;
         }
         else {
           this.dataSource = [];
@@ -303,4 +307,79 @@ export class AddCounterUpdateComponent {
   getLink(Id) {
     return `${btoa(Id)}`;
   }
+
+  compareDesc( a, b ) {
+    return b.counterUpdateId - a.counterUpdateId
+  }
+
+
+compare( a, b ) {
+  return a.counterUpdateId - b.counterUpdateId
+}
+  LoadCounterChart(x: any) {       
+    this.newdata= x.sort(this.compare);
+    const documentStyle = getComputedStyle(document.documentElement);
+    const textColor = documentStyle.getPropertyValue('--text-color');
+    const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
+    const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
+
+    this.data = {
+        labels: this.newdata.map(x=>moment(new Date(x.counterUpdateDate)).format('DD-MMM-YYYY')),
+        datasets: [         
+         
+            {
+                label: 'Cumulative avg',
+                data: this.newdata.map(x=>x.cumulativeAverage),
+                fill: false,
+                borderColor: documentStyle.getPropertyValue('--blue-500'),                   
+                tension: 0.4,
+                
+            },
+            {
+                label: 'Running avg',
+                data: this.newdata.map(x=>x.runningAverage),
+                fill: false,
+                borderColor: documentStyle.getPropertyValue('--pink-500'),
+                tension: 0.4
+            }         
+        
+        ]
+    }; 
+    this.options = {
+        maintainAspectRatio: false,
+        aspectRatio: 0.6,
+        plugins: {
+            legend: {
+                labels: {
+                 color: textColor
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: textColorSecondary
+                },
+                grid: {
+                    color: surfaceBorder,
+                    drawBorder: false
+                }
+            },
+            y: {             
+             beginAtZero: true,
+                ticks: {
+                    color: textColorSecondary,
+                     stepSize: 0.7,
+                    callback: function(value, index, values) {
+                    return value;
+         }  
+                },
+                grid: {
+                    color: surfaceBorder,
+                    drawBorder: false
+                }
+            }
+        }
+    }; 
+}
 }

@@ -529,7 +529,7 @@
           </div>
           <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">            
             <li routerLinkActive="active" class="nav-item me-3">
-              <form [formGroup]="searchForm">                
+              <form [formGroup]="xyzForm">                
               <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'" id="headerFleet" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
                 <option selected="" value="" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
@@ -540,7 +540,7 @@
             </form>
             </li>      
               <li routerLinkActive="active" class="nav-item me-2">
-                <form [formGroup]="searchForm">
+                <form [formGroup]="xyzForm">
               <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'" id="headerVessel"  formControlName="vesselId" (change)="filteredData()">
                 <option value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">

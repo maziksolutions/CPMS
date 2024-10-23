@@ -344,12 +344,12 @@ export class CounterUpdateComponent implements OnInit {
       this.swal.error('Please enter the current counter value greater then last counter');
       return;
     }
-    if (this.cufm.currentCounter.value-this.lastCounter>800 ) {
+    if (this.cufm.currentCounter.value-this.lastCounter>50000 ) {
       this.swal.error('The difference between the previous counter value and the current counter value cannot exceed 800. Please enter the previous date value.');
       return;
     }
 
-    if (this.cufm.currentCounter.value-this.lastCounter>800 ) {
+    if (this.cufm.currentCounter.value-this.lastCounter>50000 ) {
       this.swal.error('The difference between the previous counter value and the current counter value cannot exceed 800. Please enter the previous date value.');
       return;
     }

@@ -44,7 +44,7 @@ export class SiteLayoutComponent implements OnInit {
   location: any;
   email: any;
   companyName: any;
-  currentRoute: string; searchForm: FormGroup;
+  currentRoute: string; xyzForm: FormGroup;
   routeUrl: any;
   abUrl: string;
   crUrl: string;
@@ -93,7 +93,7 @@ export class SiteLayoutComponent implements OnInit {
       fleetName: ['', [Validators.required]],
       vessels: [''],
     });
-    this.searchForm = this.fb.group({
+    this.xyzForm = this.fb.group({
       vesselId: [''],
       fleetId: [''],
     });
@@ -116,42 +116,44 @@ export class SiteLayoutComponent implements OnInit {
     this.loadRights();
   }
   get fm() { return this.changePassForm.controls };
-  get sfm() { return this.searchForm.controls };
+  get sfm() { return this.xyzForm.controls };
   get uflfm() { return this.userFleetForm.controls };
 
   ngAfterViewInit() {
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
-      this.searchForm.controls.vesselId.setValue(this.VesselId);
-      this.searchForm.controls.vesselId.disable();
+      this.xyzForm.controls.vesselId.setValue(this.VesselId);
+      this.xyzForm.controls.vesselId.disable();
 
       localStorage.setItem('searchVessel',environment.vesselId.toString());
     }
     else {
-      this.loadUserFleetDatas();
 
+      this.loadUserFleetDatas();
       if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+
+        this.xyzForm.controls.vesselId.setValue(localStorage.getItem('searchVessel'));
         this.VesselId = localStorage.getItem('searchVessel');
       }
       else {
-        this.searchForm.controls.vesselId.setValue(0);
+        this.xyzForm.controls.vesselId.setValue(0);
         this.VesselId = null;
-      }
+      }     
     }
   }
+  
   refreshVessel() {
     // this.loadUserFleetDatas();
     this.vesselNull = '0';
     localStorage.removeItem('searchVessel');
-    this.searchForm.controls.vesselId.setValue(0);
+    this.xyzForm.controls.vesselId.setValue(0);
     this.VesselId = null;
     window.location.reload();
   }
 
-  filteredData() {
+  filteredData() {  
     this.VesselId = this.sfm.vesselId.value;
-    localStorage.setItem('searchVessel', this.sfm.vesselId.value);
+    localStorage.setItem('searchVessel', this.sfm.vesselId.value);    
     window.location.reload();
   }
 
@@ -214,10 +216,17 @@ export class SiteLayoutComponent implements OnInit {
     window.location.reload();
   }
   loadVesselss() {
+    if(localStorage.getItem('vessels'))
+    {
+      this.vessels = localStorage.getItem('vessels');
+    }
+    else
+    {
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
           this.vessels = response.data;
+          localStorage.setItem('vessels', response.data);
           this.fullVesselList = response.data;
         } else {
           this.vessels = [];
@@ -227,6 +236,7 @@ export class SiteLayoutComponent implements OnInit {
         (error) => {
           console.log(error);
         })
+      }
   }
   loadRights() {
     var masterUrls=this.masterMenus.join(',');    
