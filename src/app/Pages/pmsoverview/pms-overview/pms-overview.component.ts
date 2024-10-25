@@ -16,6 +16,7 @@ import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
+import { saveAs } from 'file-saver';
 declare let $: any;
 @Component({
   selector: 'app-pms-overview',
@@ -1476,14 +1477,10 @@ export class PmsOverviewComponent implements OnInit {
           this.shipmasterService.GetCrticalSpare(this.VesselId)
             .subscribe(response => {
 
-              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("DDMMYYhhmmss").toString();
-              let a = document.createElement("a");
-              document.body.appendChild(a);
-              a.href = environment.url + response.data[0].filePath;
-              a.target = '_blank';
-              a.download = filename;
-              a.click();
-              document.body.removeChild(a);
+              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("DDMMYYhhmmss").toString();             
+            
+              saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
+              
               this.ngxUiLoaderService.stop();
             });
         }
