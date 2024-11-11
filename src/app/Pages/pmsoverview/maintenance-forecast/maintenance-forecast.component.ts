@@ -1683,9 +1683,11 @@ export class MaintenanceForecastComponent implements OnInit {
   clearSearchInput() {
     this.sfm.keyword.setValue('');
     this.loadDirectComponentJobLink(0);
+    this.selectionDir = [];
   }
   clearSearchInputMtoPlan() {
     this.sfm.keyword.setValue('');
+    this.selection = [];
     this.loadComponentJobLink(0)
   }
   clearSearchInputWorkOrder() {
@@ -1801,6 +1803,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.jpfm.shipComponentJobLinkId.setValue(0);
     this.jpfm.shipMaintenanceId.setValue(0);
     $("#openModalDirect").modal('hide');
+    this.selectionDir = [];
   }
   openCancelModal(workOrderId) {
     Swal.fire({
@@ -2646,6 +2649,7 @@ export class MaintenanceForecastComponent implements OnInit {
   //     })
   // }
   LoadDueCountsCalenderDirect() {
+    this.selectionDir = [];
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -2706,6 +2710,7 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
   LoadDueCountsCalenderMtoP() {
+    this.selection = [];
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -2827,6 +2832,7 @@ export class MaintenanceForecastComponent implements OnInit {
     this.refresh.next();
   }
   LoadDueCountsCalenderPostpone() {
+    this.postponeDataSource = [];
     this.VesselId = localStorage.getItem('searchVessel');
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -2904,10 +2910,12 @@ export class MaintenanceForecastComponent implements OnInit {
 
   applyFilter() {
     this.page = 1; this.pageNumber = 0;
+    this.selectionDir = [];
     this.loadDirectComponentJobLink(this.flagDirect);
   }
   applyFilterMtoPlan() {
     this.page = 1; this.pageNumber = 0;
+    this.selection = [];
     this.loadComponentJobLink(0);
   }
   applyFilterWorkOrder() {
