@@ -21,16 +21,18 @@
             &nbsp;
             <span class="m-r-5 m-l-5 fs--1">|</span>
 <span class="fs--1 text-warning">{{this.DefectStatus}}</span>
-<span *ngIf="this.DefectStatus=='Closed'" class="m-r-5 m-l-5 fs--1">|</span>
-<span *ngIf="this.DefectStatus=='Closed'" class="fs--1 text-warning">Rectified Date : {{this.RectifiedDate |date:'dd-MMM-yyyy'}}</span>
+<span *ngIf="this.DefectStatus!='Open'" class="m-r-5 m-l-5 fs--1">|</span>
+<span *ngIf="this.DefectStatus!='Open'" class="fs--1 text-warning">Rectified Date : {{this.RectifiedDate |date:'dd-MMM-yyyy'}}</span>
 <span class="m-r-5 m-l-5 fs--1">|</span>
 
 <a *ngIf="(this.isPostponeDefect==1 || this.isPostponeDefect==4) && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" class="text-warning " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Postpone In-Progress" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
                         <a *ngIf="this.isPostponeDefect==3 && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" class="text-danger" href="javascript:void(0)" 
                         pTooltip="Postpone Rejected" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
                         <a *ngIf="this.isPostponeDefect==2 && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" class="text-success " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Postpone Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
@@ -40,8 +42,15 @@
         <div class="col-auto ms-auto">
           <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
 
-          <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
-            <button  type="button" *ngIf="this.DefectId>0  && this.IsDeleted==false" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+          <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed' && this.targetLoc=='Office'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="ChangeToSEP()"><i class="fas fa-sign-out-alt"></i></button>
+
+
+          <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed' && this.targetLoc=='Office'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
+
+          <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus=='Open' && this.targetLoc=='Vessel'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Complete Defect</button>
+
+
+         <button  type="button" *ngIf="this.DefectId>0 && this.DefectStatus!='Closed'  && this.IsDeleted==false" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
                 (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
                 aria-label=""><i class="fas fa-edit"></i></button>
 
@@ -61,9 +70,6 @@
                 [routerLink]="['/pmsOverview/defect']" data-bs-placement="top"
                pTooltip="Go to defect list" tooltipPosition="bottom" aria-label=""
                 style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
-
-
-
                 
         </div>
       </div>
@@ -498,10 +504,11 @@
                     <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
 
                     </div> -->
-<input *ngIf="this.DefectStatus!='Closed'" type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
+                     <input type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
 
                     <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
-                    <span *ngIf="this.DefectStatus!='Closed'" class="me-2">|</span><button *ngIf="this.DefectStatus!='Closed'" class="btn btn-sm btn-send text-primary" type="submit">Send</button>
+                    <!-- *ngIf="this.DefectStatus!='Closed'" -->
+                    <span class="me-2">|</span><button id="btnSend"  class="btn btn-sm btn-send text-primary" type="submit">Send</button>
                   <!-- </form> -->
                 </form>
                 </div>
@@ -536,14 +543,17 @@
                       <option value="2">All Data</option>
                     </select>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                    <a *ngIf="this.DefectStatus!='Closed'" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" 
+                    <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" 
                         aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>
+
                         <a *ngIf="this.DefectStatus!='Closed'&&( docStatusAttach.value=='0' || docStatusAttach.value=='2')" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
                         data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash text-danger"></i></a>  
+                          
                             <a *ngIf="this.DefectStatus!='Closed' && docStatusAttach.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>
+
                             <a *ngIf="this.DefectStatus!='Closed' && docStatusAttach.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>
@@ -1097,7 +1107,9 @@
       
       <div class="modal-header">
         <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Close Defect
+          <h5 class="modal-title" *ngIf="targetLoc=='Office'"> Close Defect
+          </h5>
+          <h5 class="modal-title" *ngIf="targetLoc=='Vessel'"> Complete Defect
           </h5>
           </div>
           <div class="col-xl-6 col-lg-12">

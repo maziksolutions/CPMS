@@ -216,6 +216,8 @@ if(this.targetLoc=='Vessel'){
     $("#remarks12").attr("disabled", false);
     $("#remarks123").attr("disabled", false);
     $("#attachToggle").attr("disabled", false);
+    $("#btnSend").attr("disabled", false);
+    $("#remarks").attr("disabled", false);
     this.CheckCategory();
     this.CheckDefectType();
     this.CheckDefectSeverity();
@@ -234,7 +236,9 @@ if(this.targetLoc=='Vessel'){
     $("#btnEdit").hide();
     // this.CheckStatus();
     $("#btnBack").attr("disabled", false);
-
+    $("#btnSend").attr("disabled", false);
+    $("#remarks").attr("disabled", false);
+    
     if(this.DefectId>0){
     $("#vesselIdd").attr("disabled", true);
   }
@@ -271,7 +275,7 @@ if(this.targetLoc=='Vessel'){
       }
       if (!this.rights.viewRight) {
         alert('you have no view right')
-        this.router.navigate(['welcome']);
+        this.router.navigate(['welcome']);               
       }
     }, (error) => {
       console.log(error);
@@ -326,16 +330,16 @@ if(this.targetLoc=='Vessel'){
             this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
             this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
           }
-if(response.data.shipComponentId!=null){
-  this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
-}
+          if(response.data.shipComponentId!=null){
+            this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
+          }
           this.IsDeleted = response.data.isDeleted;
           this.DefectStatus = response.data.defectStatus;  
           this.UserRoleId = response.data.userRoleId;
           this.patchVesselId = response.data.vesselId;
-          if(response.data.defectStatus=='New'){
-          this.loadUserRole(this.UserRoleId,id);
-        }
+        //   if(response.data.defectStatus=='New'){
+        //   this.loadUserRole(this.UserRoleId,id);
+        // }
           this.CheckCategory();
           this.CheckDefectType();
           this.CheckDefectSeverity();
@@ -682,19 +686,21 @@ if(this.cfm.remarksDate.value>this.currentDate){
       });
   }
   OpenCloseDefectModal(){
-if(this.ActionToRectify=='' || this.ActionToRectify==null){
-  this.swal.info('Please fill the Action Taken to Rectify Defect input');
-  return;
-}
-if(this.DefectId>0 && this.checkCommentsData == 'null'){
-  this.swal.info('Please enter the comment before close defect.');
-  return;
-}
+    if(this.ActionToRectify=='' || this.ActionToRectify==null){
+      this.swal.info('Please fill the Action Taken to Rectify Defect input');
+      return;
+    }
+    if(this.DefectId>0 && this.checkCommentsData == 'null'){
+      this.swal.info('Please enter the comment before close defect.');
+      return;
+    }    
 
     $("#CloseDefectModal").modal('show');
     this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
     $('#remarks123').val('');
   }
+  
+  
   editComment(defectRemarkId, remarks, remarksDate) {
 if(this.DefectStatus=='Closed'){
   $("#openEditCommentModal").modal('hide');
@@ -1253,6 +1259,8 @@ getUserName(userId) {
   var UserName = this.users.filter(x => x.userId == userId);
   return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
 }
+
+
 UpdateComponentAttachment(id) {
   if(this.userId==this.CommentUserId){
   (document.getElementById('collapse4') as HTMLElement).classList.remove("collapse");
@@ -1276,6 +1284,9 @@ UpdateComponentAttachment(id) {
       return;
     }
 }
+
+
+
 //#endregion
 
 //#region Comments All Attachments
@@ -1538,4 +1549,36 @@ FileSelectDefectPostponeApproval(event,defectId) {
     this.FileName = "Choose file";
   }
 }
+
+
+ChangeToSEP() {
+  var message = ""
+  var title = "";
+
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+  message = "Defect has been changed to SEP.";
+  title = "Do you want to change this defect as SEP.?"
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.defectToSEP(this.DefectId).subscribe(result => {         
+          this.swal.success(message);
+          this.router.navigate(['/pmsOverview/defect']); 
+        })
+      }
+    })  
+
+}
+
 }

@@ -543,6 +543,10 @@ archiveDefect(defect: any[]): Observable < string > {
   return this.httpClient.post<string> (`${this.linkurl}archiveDefect/`, defect, httpOptions);  
 } 
 
+defectToSEP(defectId: any): Observable < string > {   
+  return this.httpClient.post<string> (this.linkurl + 'defectToSEP/' + defectId,httpOptions);  
+} 
+
 AddDefectData(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addDefect', formData)
   .pipe(catchError(this.handleError));
