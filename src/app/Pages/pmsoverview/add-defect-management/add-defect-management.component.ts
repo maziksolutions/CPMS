@@ -57,7 +57,7 @@ export class AddDefectManagementComponent implements OnInit {
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
-    $('#maintenanceForecast').addClass('active');
+    $('#defect').addClass('active');
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
     this.targetVesselId = environment.vesselId;
@@ -96,7 +96,8 @@ export class AddDefectManagementComponent implements OnInit {
       shipComponentName: [''],
       site: [''],
       defectClassificationId: ['', [Validators.required]],
-      otherSeverities: ['', [Validators.required]]
+      otherSeverities: ['', [Validators.required]],
+      type: ['']
     });
     this.commentsForm = this.fb.group({
       defectRemarkId: [0],
@@ -490,7 +491,7 @@ return;
     this.defectForm.controls.defectId.setValue(this.DefectId);
     this.defectForm.controls.vesselId.setValue(this.patchVesselId);
   }
-  
+  this.defectForm.controls.type.setValue('Defect');
   formData.append('data', JSON.stringify(this.defectForm.value));
   this.shipmasterService.AddDefectData(formData)
     .subscribe(data => {

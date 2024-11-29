@@ -92,8 +92,8 @@ export class AddShipPmsComponent implements OnInit{
     }
   
     ngOnInit(): void {
-      $('#listShipPms').addClass('active');
-      
+
+      $('#listShipPms').addClass('active');      
       this.ShipCompId = atob(this.route.snapshot.paramMap.get('id')!);
       this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
       //this.VesselName = this.route.snapshot.paramMap.get('vesselName');
