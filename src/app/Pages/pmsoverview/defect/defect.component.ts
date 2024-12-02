@@ -226,7 +226,8 @@
         vesselId: [this.VesselId],
         fleetId: [''],
         excel: [''],
-        rights: ['']
+        rights: [''],
+        defectStatus:['']
       });
       this.searchForm = this.fb.group({
         pageNumber: [''],
@@ -245,6 +246,8 @@
       this.loadPriority();  
       this.searchForm.controls.fleetId.setValue('0');
       this.searchForm.controls.vesselId.setValue('0');
+      this.defectForm.controls.defectStatus.setValue('All');
+      
     }  
   
     ngAfterViewInit() {       
