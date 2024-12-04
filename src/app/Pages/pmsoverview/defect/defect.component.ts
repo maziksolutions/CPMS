@@ -227,7 +227,8 @@
         fleetId: [''],
         excel: [''],
         rights: [''],
-        defectStatus:['']
+        defectStatus:[''],
+        type:['']
       });
       this.searchForm = this.fb.group({
         pageNumber: [''],
@@ -666,6 +667,7 @@
       }
       this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
       this.dfm.excel.setValue('False');
+      this.dfm.type.setValue('Defect');
       this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe(response => {
           console.log(response.data)
