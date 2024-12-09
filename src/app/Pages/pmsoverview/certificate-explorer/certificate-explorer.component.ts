@@ -452,7 +452,7 @@ export class CertificateExplorerComponent implements OnInit {
     $("#DateRange").attr("checked", false);
     $("#OverDues").attr("checked", false);
     $("#DueJobs").attr("checked", false);
-    this.searchForm.controls.type.setValue('');
+    this.searchForm.controls.type.setValue('Default');
     this.loadData(0);
   }
 
