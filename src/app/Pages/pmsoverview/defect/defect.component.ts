@@ -226,7 +226,9 @@
         vesselId: [this.VesselId],
         fleetId: [''],
         excel: [''],
-        rights: ['']
+        rights: [''],
+        defectStatus:[''],
+        type:['']
       });
       this.searchForm = this.fb.group({
         pageNumber: [''],
@@ -245,6 +247,8 @@
       this.loadPriority();  
       this.searchForm.controls.fleetId.setValue('0');
       this.searchForm.controls.vesselId.setValue('0');
+      this.defectForm.controls.defectStatus.setValue('All');
+      
     }  
   
     ngAfterViewInit() {       
@@ -663,6 +667,7 @@
       }
       this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
       this.dfm.excel.setValue('False');
+      this.dfm.type.setValue('Defect');
       this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe(response => {
           console.log(response.data)

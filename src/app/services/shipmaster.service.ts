@@ -533,7 +533,7 @@ GetPostPoneJobs(formData): Observable<any> {
 getDefectList(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
 
-  return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&DefectStatus=${formData.defectStatus}`, httpOptions);
 }
 
 UnArchiveDefectData(defect: any[]): Observable < string > {   
