@@ -179,7 +179,7 @@
     overdueDefectCount: any;
     InProgresDefect: any;
     inProgresDefectCount: any;
-
+    completedDefectCount:number=0;criticalOpenDefect:number=0;criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
 
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
@@ -691,17 +691,15 @@
           this.PageTotalDefectList = response.total
           this.PageTotalDefect = this.UnReadCount.length;
 
-          this.OpenDefect = response.data.filter(x=>x.defectStatus ==='Open');
-          this.openDefectCount = this.OpenDefect.length;
-  
-          this.CloseDefect = response.data.filter(x=>x.defectStatus ==='Closed');
-          this.closeDefectCount = this.CloseDefect.length;
-  
-          this.OverdueDefect = response.data.filter(x=>x.defectStatus ==='OverDue');
-          this.overdueDefectCount = this.OverdueDefect.length;
+          this.openDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.critical!=true).length;
+        this.closeDefectCount = response.data.filter(x=>x.defectStatus ==='Closed' && x.critical!=true).length;
+        this.overdueDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.overdue ===true && x.critical!=true).length;
+        this.completedDefectCount = response.data.filter(x=>x.defectStatus ==='Completed' && x.critical!=true).length;
 
-          this.InProgresDefect = response.data.filter(x=>x.defectStatus ==='In-Progress');
-          this.inProgresDefectCount = this.InProgresDefect.length;
+        this.criticalOpenDefect = response.data.filter(x=>x.defectStatus ==='Open' && x.critical==true).length; 
+        this.criticalCloseDefectCount = response.data.filter(x=>x.defectStatus ==='Closed'  && x.critical==true).length;
+        this.criticalOverdueDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.overdue ===true &&  x.critical==true).length;
+        this.criticalCompletedDefectCount = response.data.filter(x=>x.defectStatus ==='Completed'  && x.critical==true).length;
         });
     }
   

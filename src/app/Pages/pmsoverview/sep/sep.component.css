@@ -1,0 +1,20 @@
+.red
+{
+  color:#f54141 !important;
+}
+
+.overdue
+{
+color: #f54141 !important;
+font-weight: 600;
+}
+.due
+{
+  color: orange !important;  
+  font-weight: 600;  
+}
+.normal
+{
+  color: #39a739 !important;
+  font-weight: 600;
+}

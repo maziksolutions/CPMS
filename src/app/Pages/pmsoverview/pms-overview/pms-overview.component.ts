@@ -69,7 +69,7 @@ export class PmsOverviewComponent implements OnInit {
   workSparesdataSource: any[];
 
   //#endregion
-
+  sepData:any[];
 
   public dataSourceTree: any; ShipId: any; ComponentId: any; componentForm: FormGroup; linkedJob: any;
   linkedSpare: any; footPrint: any; activeNode: any;
@@ -106,7 +106,7 @@ export class PmsOverviewComponent implements OnInit {
   SearchPagination: string;
   inventoryTypes: any;
   FleetId: string | null;
-  checkFlag: boolean = false;
+  checkFlag: boolean = false;sepTotal:number=0;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private pmsHierarchyService: PMSHierarchyService, private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
   ) { }
@@ -771,6 +771,7 @@ export class PmsOverviewComponent implements OnInit {
             this.loadComponentJobLink(0);
             this.loadComponentSpare(0);
             this.loadattachment(0);
+            this.loadSepData(id);
           }
         },
           (error) => {
@@ -778,7 +779,21 @@ export class PmsOverviewComponent implements OnInit {
           });
     }
   }
-
+  loadSepData(id){
+    this.shipmasterService.getSEPListByComp(id)
+    .subscribe((response) => {
+      if (response.status) {
+        this.sepData = response.data;
+        this.sepTotal = response.total;
+      }
+      else{
+        this.sepData = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+  }
   loadCounterName(status) {
     this.shipmasterService.GetCounterName(status, this.ShipCompId)
       .subscribe((response) => {

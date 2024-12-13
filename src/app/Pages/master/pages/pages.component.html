@@ -38,7 +38,7 @@
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                    <a class="accordion-btn collapsed px-2 m-r-1" *ngIf="userName=='superit'" type="button" data-bs-toggle="collapse"
+                    <a class="accordion-btn collapsed px-2 m-r-1"  type="button" data-bs-toggle="collapse"
                         (click)="clear()" data-bs-target="#collapse1" pTooltip="Add" tooltipPosition="bottom" aria-expanded="true" aria-controls="collapse1"><i
                             class="fas fa-plus text-primary"></i></a>
                             <a *ngIf="userName=='superit' && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"

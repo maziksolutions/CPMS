@@ -340,6 +340,8 @@
                     aria-selected="false">Spares</a></li>
                 <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
                     aria-selected="false">History</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab6" role="tab"
+                      aria-selected="false">SEP List</a></li>
                 <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab5" role="tab"
                     aria-selected="false">Attachments</a></li>
               </ul>
@@ -1059,6 +1061,70 @@
 
                       </div>
                     </div>
+                  </div>
+                  <div class="tab-pane fade" id="tab6" role="tabpanel">
+                    <div class="row">
+                      <div class="col-xl-12 col-lg-12">
+                        <p-table #dt1 [value]="sepData"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
+                  <ng-template pTemplate="header">
+                    <tr>
+                  <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Vessel Name
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Reference Number
+                      <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="defectNumber"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Status
+                      <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
+                      <p-sortIcon field="defectStatus"></p-sortIcon>
+                    </div>      
+                  </th>
+                  <th pSortableColumn="targetDate" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Target
+                      <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="targetDate"></p-sortIcon>
+                    </div>      
+                  </th>
+                </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                  <td >
+                    {{data.vesselName}}   
+                </td>
+                <td >
+                    {{data.defectNumber}}
+                </td>
+                <td  >
+                  {{data.defectStatus}}
+              </td>
+              <td>
+               {{data.targetDate | date:'dd-MMM-yyyy'}}
+              </td>
+            </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+                <div class="row">
+                  <p style="text-align: right; margin-right: 20px;">Total = {{this.sepTotal}}</p>
+                </div>
+                      </div>
+                      </div>
                   </div>
               </div>
         </div>

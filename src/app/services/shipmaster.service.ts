@@ -539,7 +539,9 @@ getSEPDefectList(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
   return this.httpClient.get<any[]>(`${this.linkurl}SepDefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&isChanged=${formData.isChanged}&Type=${formData.type}`, httpOptions);
 }
-
+getSEPListByComp(id): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getSEPListByComp/${id}`, httpOptions);
+}
 UnArchiveDefectData(defect: any[]): Observable < string > {   
   return this.httpClient.post<string> (`${this.linkurl}UnArchiveDefect/`, defect, httpOptions);  
 }
