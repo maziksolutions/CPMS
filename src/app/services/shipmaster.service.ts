@@ -532,8 +532,12 @@ GetPostPoneJobs(formData): Observable<any> {
 
 getDefectList(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
-
   return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&DefectStatus=${formData.defectStatus}`, httpOptions);
+}
+
+getSEPDefectList(formData): Observable<any> { 
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}SepDefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&isChanged=${formData.isChanged}&Type=${formData.type}`, httpOptions);
 }
 
 UnArchiveDefectData(defect: any[]): Observable < string > {   
@@ -547,8 +551,17 @@ defectToSEP(defectId: any): Observable < string > {
   return this.httpClient.post<string> (this.linkurl + 'defectToSEP/' + defectId,httpOptions);  
 } 
 
+sepToDefect(defectId: any): Observable < string > {   
+  return this.httpClient.post<string> (this.linkurl + 'sepToDefects/' + defectId,httpOptions);  
+} 
+
 AddDefectData(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'addDefect', formData)
+  .pipe(catchError(this.handleError));
+}
+
+AddSEPDefectData(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addSEPDefect', formData)
   .pipe(catchError(this.handleError));
 }
 
@@ -601,6 +614,10 @@ loadShipSpareAssemblyautodata(query:string,vesselId) {
 
 GetPostPoneDefects(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}postponeDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+}
+
+GetSEPPostPoneDefects(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}postponeSEPDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
 }
 
 DefectStatusOpen(id): Observable<any> {

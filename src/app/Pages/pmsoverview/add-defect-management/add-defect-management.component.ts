@@ -54,6 +54,9 @@ export class AddDefectManagementComponent implements OnInit {
   UserByRoleId: any;
   OpenStatus: string;shipComponentName:any;
   isPostponeDefect:any;
+
+  sepValid:boolean = false;
+
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
@@ -163,6 +166,11 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadUsers();
     this.loadUser();
     this.loadReasonMasterofDefect();
+    this.loadSepValidation();
+   
+
+
+
 if(this.targetLoc=='Vessel'){ 
   this.defectForm.controls.vesselId.setValue(this.targetVesselId);
 }
@@ -1578,8 +1586,15 @@ ChangeToSEP() {
           this.router.navigate(['/pmsOverview/defect']); 
         })
       }
-    })  
+    }) 
 
+}
+
+loadSepValidation()  {
+  if(localStorage.getItem('sepValid'))
+    {
+      this.sepValid= Boolean(localStorage.getItem('sepValid'));
+    }
 }
 
 }

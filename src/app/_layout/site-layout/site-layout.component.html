@@ -56,8 +56,7 @@
                     </a>
                   </li>
                   
-                  <li routerLinkActive="active" class="nav-item" id="defect">
-                    
+                  <li routerLinkActive="active" class="nav-item" id="defect">                    
                     <a class="nav-link"
                     routerLink="/pmsOverview/defect" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect</span>
@@ -97,6 +96,14 @@
                     </div>
                   </a>
                 </li>
+
+                <li *ngIf="this.sepValid === true" routerLinkActive="active" class="nav-item" id="sep">                    
+                  <a class="nav-link"
+                  routerLink="/pmsOverview/sep" aria-expanded="false">
+                  <div class="d-flex align-items-center"><span class="nav-link-text ps-1">SEP</span>
+                  </div>
+                </a>
+              </li>
   
                 </ul>
               </li>
@@ -609,6 +616,12 @@
                   <div class="dropdown-divider"></div>
                   <a class="dropdown-item" href="#changePassModal" data-bs-toggle="modal" aria-expanded="false">Change
                     Password</a>
+
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" *ngIf="this.sepValid === false" href="#SEPPassModal" data-bs-toggle="modal" aria-expanded="false">Support
+                     </a>
+
+
                   <div class="dropdown-divider"></div>
                   <a class="dropdown-item" href="#userProfileModal" data-bs-toggle="modal" aria-expanded="false">Profile
                     &amp; account</a>
@@ -916,4 +929,51 @@ Password is required</span> -->
       </form>
     </div>
   </div>
+</div>
+
+
+
+
+<div class="modal fade" id="SEPPassModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+aria-hidden="true">
+<div class="modal-dialog mt-6" role="document">
+  <div class="modal-content border-0">
+    <form [formGroup]="sepPassForm" (ngSubmit)="addSEPHandler()">
+      <div class="modal-header">
+        <h5 class="modal-title" id="SEPPassLabel">Support Login
+          <!-- <small class="font-small">All fields marked with * are required</small> -->
+        </h5>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+         
+
+          <div class="row">
+            <div class="col-md-12 mb-2">
+              <div class="form-group">
+                <label>SEP Password <span class="astrik">*</span></label>
+                <input type="password" class="form-control" formControlName="sepPassword">
+                <!-- <span *ngIf="fm.newpassword.errors?.required && (fm.newpassword.dirty || fm.newpassword.touched)"
+                  class="error-msg">new password is required</span> -->
+                <!-- <span class="error-msg" style="color: maroon;"
+                  *ngIf="fm.newpassword.errors?.pattern && (fm.newpassword.dirty || fm.newpassword.touched)">
+                  Password must contain at least one number, one special character, one uppercase and a
+                  lowercase letter and at least 8 characters<br />Password cannot
+                  contain whitespace
+                </span> -->
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+        <button type="button" class="btn btn-secondary" (click)="closeSEPModal()" data-mdb-dismiss="modal">
+          Close
+        </button>
+        <button type="submit" class="btn btn-primary" [class.disabled]="sepPassForm.invalid">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
 </div>

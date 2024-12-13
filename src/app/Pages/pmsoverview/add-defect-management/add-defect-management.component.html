@@ -45,7 +45,7 @@
           <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
 
           <button
-            *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office'"
+            *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
             type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
             aria-label="" (click)="ChangeToSEP()"><i class="fas fa-sign-out-alt"></i></button>
 

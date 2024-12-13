@@ -110,6 +110,7 @@ export enum registerNavEnum {
     InventoryExplorer = 'InventoryExplorer',
     FileExplorer = 'FileExplorer',
     certificateExplorer= 'certificateExplorer',
+    sep= 'sep',
   
   }
   

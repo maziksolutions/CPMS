@@ -39,6 +39,8 @@ import { ButtonModule } from 'primeng/button';
 import { ChartModule } from 'primeng/chart';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { DefectComponent } from './defect/defect.component';
+import { SEPComponent } from './sep/sep.component';
+import { SepAddComponent } from './sep/sep-add/sep-add.component';
 
 @NgModule({
   declarations: [
@@ -54,7 +56,9 @@ import { DefectComponent } from './defect/defect.component';
     CertificateExplorerComponent,
     CertificateDetailComponent,
     DashboardComponent,
-    DefectComponent
+    DefectComponent,
+    SEPComponent,
+    SepAddComponent
   ],
   imports: [
     CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,

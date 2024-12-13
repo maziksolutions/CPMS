@@ -168,6 +168,19 @@
     userData: any;
     currentDate: string;
     showHiddenRights: any;
+
+    userActivity;
+    userInactive: Subject<any> = new Subject();
+    OpenDefect: any;
+    openDefectCount: any;
+    CloseDefect: any;
+    closeDefectCount: any;
+    OverdueDefect: any;
+    overdueDefectCount: any;
+    InProgresDefect: any;
+    inProgresDefectCount: any;
+
+
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
     }
@@ -313,9 +326,9 @@
       else if(tab == 'tab6'){
         this.selectionDefectPostpone = [];
         this.loadDefectPostpone(0);
-  this.loadDefectAttachment(0);
-  this.fillattachmenttype();
-  this.loadUser();
+        this.loadDefectAttachment(0);
+        this.fillattachmenttype();
+        this.loadUser();
       }
   
     }
@@ -677,6 +690,18 @@
           //  alert(this.UnReadCount)
           this.PageTotalDefectList = response.total
           this.PageTotalDefect = this.UnReadCount.length;
+
+          this.OpenDefect = response.data.filter(x=>x.defectStatus ==='Open');
+          this.openDefectCount = this.OpenDefect.length;
+  
+          this.CloseDefect = response.data.filter(x=>x.defectStatus ==='Closed');
+          this.closeDefectCount = this.CloseDefect.length;
+  
+          this.OverdueDefect = response.data.filter(x=>x.defectStatus ==='OverDue');
+          this.overdueDefectCount = this.OverdueDefect.length;
+
+          this.InProgresDefect = response.data.filter(x=>x.defectStatus ==='In-Progress');
+          this.inProgresDefectCount = this.InProgresDefect.length;
         });
     }
   

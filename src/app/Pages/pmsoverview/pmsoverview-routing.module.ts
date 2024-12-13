@@ -15,6 +15,8 @@ import { CertificateExplorerComponent } from './certificate-explorer/certificate
 import { CertificateDetailComponent } from './certificate-detail/certificate-detail.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { DefectComponent } from './defect/defect.component';
+import { SEPComponent } from './sep/sep.component';
+import { SepAddComponent } from './sep/sep-add/sep-add.component';
 
 const routes: Routes = [
   {
@@ -33,6 +35,8 @@ children:[
   { path: 'certificateExplorer/:id', component: CertificateExplorerComponent,canActivate:[Guard]},
   { path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
   { path: 'dashboard', component: DashboardComponent,canActivate:[Guard]},
+  { path: 'sep', component: SEPComponent,canActivate:[Guard]},
+  { path: 'addSEP/:id/:vesselId', component: SepAddComponent,canActivate:[Guard]},
 ]
   }
 ];

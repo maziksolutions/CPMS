@@ -1,0 +1,1411 @@
+<div class="card px-3 py-2 mb-3">
+    <!--/.bg-holder-->
+    <div class="position-relative">
+      <div class="row flex-between-center">
+        <div class="col-auto align-self-center">
+          <h5 class="mb-0">SEP</h5>
+          <span class="btn-sm ps-0 text-primary fw-bold"> SEP
+            <span class="fas fa-chevron-right ms-1 fs--2"></span></span> <span class="btn-sm p-0">SEP List</span>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  
+  <form (ngSubmit)="onSubmit()" [formGroup]="defectForm">
+  <div class="card mb-3" id="tab1">
+    <div class="card-header bg-light">
+      <div class="row flex-between-end">
+        <div class="col-md-8 align-self-center">
+          <h5 class="proper-case" style="font-size: medium;">SEP Details
+            &nbsp;
+            <span class="m-r-5 m-l-5 fs--1">|</span>
+  <span class="fs--1 text-warning">{{this.DefectStatus}}</span>
+  <span *ngIf="this.DefectStatus=='Closed'" class="m-r-5 m-l-5 fs--1">|</span>
+  <span *ngIf="this.DefectStatus=='Closed'" class="fs--1 text-warning">Rectified Date : {{this.RectifiedDate |date:'dd-MMM-yyyy'}}</span>
+  <span class="m-r-5 m-l-5 fs--1">|</span>
+  
+  <a *ngIf="(this.isPostponeDefect==1 || this.isPostponeDefect==4) && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" class="text-warning " style="float: center;" href="javascript:void(0)" 
+                        pTooltip="Postpone In-Progress" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                        aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                        <a *ngIf="this.isPostponeDefect==3 && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" class="text-danger" href="javascript:void(0)" 
+                        pTooltip="Postpone Rejected" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                        aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                        <a *ngIf="this.isPostponeDefect==2 && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" class="text-success " style="float: center;" href="javascript:void(0)" 
+                        pTooltip="Postpone Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                        aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+          </h5>
+          
+        </div>
+        <div class="col-auto ms-auto">
+          <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
+
+          <button
+          *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
+          type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+          aria-label="" (click)="ChangeToDefect()"><i class="fas fa-sign-out-alt"></i></button>
+
+  
+          <!-- <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed' && this.targetLoc=='Office'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close SEP</button> -->
+  
+          <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed' && this.targetLoc=='Office'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Close SEP</button>
+  
+          <button *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus=='Open' && this.targetLoc=='Vessel'" type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" (click)="OpenCloseDefectModal()">Complete Defect</button>
+  
+            <button  type="button" *ngIf="this.DefectId>0 && this.DefectStatus!='Closed' && this.IsDeleted==false" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+                (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
+                aria-label=""><i class="fas fa-edit"></i></button>            
+  
+              <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" 
+                id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""
+                [disabled]="defectForm.invalid || !defectForm.dirty" ><i class="fas fa-save"></i></button>
+  
+                <a *ngIf="(this.DefectId>0 && this.IsDeleted==false) && (this.isPostponeDefect==null || this.isPostponeDefect==0) &&(this.DefectStatus!='Closed')" class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"  
+                pTooltip="Postpone SEP" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+  
+                <a class="btn btn-primary m-r-5" *ngIf="(this.isPostponeDefect==1 || this.isPostponeDefect==4) && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)" href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneDefectsApprove()"
+                type="button" ><i class="fas fa-check-square"></i></a>
+  
+  
+                <button type="button" id="btnBack" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                [routerLink]="['/pmsOverview/sep']" data-bs-placement="top"
+               pTooltip="Go to SEP list" tooltipPosition="bottom" aria-label=""
+                style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
+  
+  
+  
+                
+        </div>
+      </div>
+    </div>
+  
+    <hr class="m-0">
+    <div class="mb-3">
+      <div class="card-body">
+        <div class="row g-3 mb-3">	
+          <div class="col-lg mb-2">
+            <h6 class="text-900 mb-2">Vessels</h6>
+            <!-- <select class="form-control form-small form-select" id="vesselIdd" formControlName="vesselId" required>
+                <option value="" disabled>Select Vessel</option>
+                <option *ngFor="let item of vessels" value="{{item.vesselId}}">
+                  {{item.vesselName | titlecase}}
+                </option>
+              </select> -->
+              <div class="dropdownwithset">
+                <p-dropdown 
+                [options]="vessels"
+                optionLabel="vesselName"
+                dataKey="vesselId" 
+                id="vesselIdd"
+                 optionValue="vesselId"
+                formControlName="vesselId"
+                [filter]="true"
+                [disabled]="isMultiSelectDisable"
+                filterBy="vesselName"
+                [showClear]="true"
+                placeholder="Select Vessel">
+                <ng-template pTemplate="vessels" let-selectedOption>
+                  <div class="flex align-items-center gap-2">
+                      <div>{{ selectedOption.vesselName }}</div>
+                  </div>
+              </ng-template>
+              <ng-template let-country pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                    <div>{{ country.vesselName }}</div>
+                </div>
+            </ng-template>        
+              </p-dropdown>
+          </div>
+            </div>						 
+            <div class="col-lg mb-2">
+                <h6 class="text-900 mb-2">Defect Number</h6>
+                <fieldset class="form-group mb-0">
+         <input type="text" readonly class="form-control form-small" placeholder="" formControlName="defectNumber">
+       </fieldset>
+                </div>
+  
+                <div class="col-lg mb-2">
+                  <h6 class="text-900 mb-2">Defect Classfication</h6>
+                  <!-- <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectClassificationId" required>
+                      <option value="" disabled>Select defect Classfication</option>
+                      <option *ngFor="let item of severities" value="{{item.defectClassificationId}}">
+                        {{item.defectClassification | titlecase}}
+                      </option>
+                    </select> -->
+                    <div class="dropdownwithset">
+                      <p-dropdown 
+                      [options]="severities"
+                      optionLabel="defectClassification"
+                      dataKey="defectClassificationId" 
+                      (onChange)="CheckDefectSeverity()"
+                       optionValue="defectClassificationId"
+                       [disabled]="isMultiSelectDisable"
+                      formControlName="defectClassificationId"
+                      [filter]="true"
+                      filterBy="defectClassification"
+                      [showClear]="true"
+                      placeholder="Select defect Classfication">
+                      <ng-template pTemplate="severities" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.defectClassification }}</div>
+                        </div>
+                    </ng-template>
+                    <ng-template let-country pTemplate="item">
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ country.defectClassification }}</div>
+                      </div>
+                  </ng-template>        
+                    </p-dropdown>
+                </div>
+                  </div>
+                  <div class="col-lg mb-2">
+                    <h6 class="text-900 mb-2">If other, please specify</h6>
+                    <fieldset class="form-group mb-0">
+              <input type="text" class="form-control form-small" id="Ifotherpleasespecify3" placeholder="" formControlName="otherSeverities">
+              </fieldset>
+                    </div>
+  
+            
+  </div>
+  <div class="row g-3 mb-3">
+  <div class="col-lg mb-2">
+    <h6 class="text-900 mb-2">Defect Category</h6>
+    <!-- <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
+        <option value="" disabled>Select Category</option>
+        <option *ngFor="let item of categories" value="{{item.categoryId}}">
+          {{item.categoryName | titlecase}}
+        </option>
+      </select> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="categories"
+        optionLabel="categoryName"
+        dataKey="categoryId" 
+        (onChange)="CheckCategory()"
+         optionValue="categoryId"
+        formControlName="defectCategoryId"
+        [disabled]="isMultiSelectDisable"
+        [filter]="true"
+        filterBy="categoryName"
+        [showClear]="true"
+        placeholder="Select Category">
+        <ng-template pTemplate="categories" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.categoryName }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.categoryName }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+  </div>
+    </div> 
+  <div class="col-lg mb-2">
+    <h6 class="text-900 mb-2">If other, please specify</h6>
+    <fieldset class="form-group mb-0">
+  <input type="text" class="form-control form-small" placeholder="" formControlName="others">
+  </fieldset>
+    </div>
+  <div class="col-lg mb-2">
+    <h6 class="text-900 mb-2">Defect Sub Category</h6>
+    <!-- <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
+        <option value="" disabled>Select defect Sub Category</option>
+        <option *ngFor="let item of filterddefects" value="{{item.defectTypeId}}">
+          {{item.defectType | titlecase}}
+        </option>
+      </select> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="filterddefects"
+        optionLabel="defectType"
+        dataKey="defectTypeId" 
+        (onChange)="CheckDefectType()"
+         optionValue="defectTypeId"
+         [disabled]="isMultiSelectDisable"
+        formControlName="defectTypeId"
+        [filter]="true"
+        filterBy="defectType"
+        [showClear]="true"
+        placeholder="Select defect Sub Category">
+        <ng-template pTemplate="filterddefects" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.defectType }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.defectType }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+  </div>
+    </div>
+    <div class="col-lg mb-2">
+      <h6 class="text-900 mb-2">If other, please specify</h6>
+      <fieldset class="form-group mb-0">
+  <input type="text" class="form-control form-small" id="Ifotherpleasespecify2" placeholder="" formControlName="otherTypes">
+  </fieldset>
+      </div>
+  
+      
+  
+  
+  
+  
+  
+  
+  </div>
+  <div class="row g-3 mb-3"> 
+  
+    <div class="col-lg mb-2">
+      <h6 class="text-900 mb-1">Identified Date</h6>
+      <fieldset class="form-group mb-0">
+  <input type="date" class="form-control form-small" (change)="fillTargetDate()"  placeholder="" formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
+  </fieldset>
+      </div>
+  <div class="col-lg mb-2">
+               <h6 class="text-900 mb-1">Target Date</h6>
+               <fieldset class="form-group mb-0">
+        <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate">
+      </fieldset>
+               </div>	
+    <!-- <div class="col-lg mb-2">
+      <h6 class="text-900 mb-1">Rectified Date</h6>
+      <fieldset class="form-group mb-0">
+  <input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
+  </fieldset>
+      </div>			 -->
+      <div class="col-lg mb-2">
+       <h6 class="text-900 mb-1">Ship Component</h6>
+       <fieldset class="form-group mb-0">
+         <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
+         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchComponents($event)"
+         (onSelect)="getEngPosts($event.value)">
+         <ng-template let-selected pTemplate="item">
+             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                 <div>
+                   {{selected.shipComponentDetails}}
+                 </div>
+             </div>
+         </ng-template>
+     </p-autoComplete>
+  
+  
+  </fieldset>
+       </div>    
+       <div class="col-lg mb-2">
+        <h6 class="text-900 mb-1">Job Assigned On</h6>    
+  
+        <select class="form-control form-small form-select" (change)="checkValue()" formControlName="jobAssignedType" required>
+          <option value="" disabled>Select</option>
+          <option value="Vessel">Vessel</option>
+          <option value="Office">Office</option>
+        </select>
+      </div>
+    
+    <!-- <div class="col-lg mb-2">
+      <h6 class="text-900 mb-1">&nbsp;</h6>    
+  <div class="form-check form-switch">
+  <input class="form-check-input" id="isVesselSelect" type="checkbox" [(ngModel)]="VesselSelect"
+  formControlName="jobAssignedType" (change)="checkValue()">
+  <label class="form-check-label text-bold-600" for="">Job assigned on Vessel</label>
+  </div>
+              </div> -->
+             
+  
+            </div>
+            <div class="row g-3  mb-3">  
+              
+  
+  
+              <div class="col-lg mb-2">
+                <h6 class="text-900 mb-1">Job Assigned to</h6>    
+  
+                <!-- <select class="form-control form-small form-select" formControlName="userRoleId" required>
+                  <option value="" disabled>Select</option>
+                  <option *ngFor="let item of desiginationRoles" value="{{item.roleId}}">
+                    {{item.roleName | titlecase}}
+                  </option>
+                </select> -->
+                <div class="dropdownwithset">
+                  <p-dropdown 
+                  [options]="desiginationRoles"
+                  optionLabel="roleName"
+                  dataKey="roleId" 
+                   optionValue="roleId"
+                   [disabled]="isMultiSelectDisable"
+                  formControlName="userRoleId"
+                  [filter]="true"
+                  filterBy="roleName"
+                  [showClear]="true"
+                  placeholder="Select">
+                  <ng-template pTemplate="desiginationRoles" let-selectedOption>
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ selectedOption.roleName }}</div>
+                    </div>
+                </ng-template>
+                <ng-template let-country pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                      <div>{{ country.roleName }}</div>
+                  </div>
+              </ng-template>        
+                </p-dropdown>
+            </div>
+              </div>
+              <div class="col-lg mb-2">
+                <h6 class="text-900 mb-1">Shore Assistence Required</h6>
+              <select class="form-control form-small form-select w-100" id="" formControlName="shoreAssistenceRequired">
+                  <option value="" disabled>Select</option>
+                  <option>Drydock</option>
+                  <option selected>Repair Order</option>
+                  <option>Not Required</option>
+                </select>
+            </div>
+    <div class="col-lg mb-2">
+          <h6 class="text-900 mb-1">Order Number</h6>
+        <input type="text" class="form-control form-small" placeholder="" formControlName="orderNumber" readonly>
+      </div>
+    
+         
+  
+      <div class="col-lg mb-2">
+        <h6 class="text-900 mb-1">Order Created Date</h6>
+      <input type="text" class="form-control form-small" placeholder="" formControlName="orderCreatedDate" readonly>
+    </div>
+   
+    </div> 
+    <div class="row g-3"> 
+        <div class="col-lg-12">
+            <h6 class="text-900 mb-1">Description of Defect</h6>
+    <fieldset class="form-group mb-0">
+      <textarea class="form-control" id="basic-form-textarea" rows="5" placeholder="" formControlName="defectDescription"></textarea>
+    </fieldset>
+      </div>
+    </div>
+      </div>
+    </div>
+  
+  </div>
+  
+  <div class="card mb-3" id="tab2">
+    <div class="card-header bg-light">
+      <div class="row flex-between-end">
+        <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse"
+          data-bs-target="#corrective" aria-expanded="false" aria-controls="document-header">
+          <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
+              data-fa-transform="shrink-2"></span>Corrective & Preventive Action</h5>
+        </div>
+        <div class="col-auto ms-auto"> </div>
+      </div>
+    </div>
+    <hr class="m-0">
+    <div class="card-body collapse" id="corrective">
+      <div class="row g-3">
+          <div class="col-lg-6 mb-3">
+        <h6 class="text-900 mb-1">Action Taken to Rectify Defect
+        </h6>
+        <fieldset class="form-group mb-0">
+          <textarea class="form-control" rows="5" placeholder="" formControlName="actionToRectify"></textarea>
+        </fieldset>
+      </div>
+          <div class="col-lg-6 mb-3">
+        <h6 class="text-900 mb-1">Actions Taken to Prevent Recurrence
+        </h6>
+        <fieldset class="form-group mb-0">
+          <textarea class="form-control" rows="5" placeholder="" formControlName="actionToPrevent"></textarea>
+        </fieldset>
+      </div>
+          </div>
+    </div>
+  </div>
+  </form>
+  
+  
+  <div *ngIf="DefectId>0" class="card mb-3">
+    <div class="card-header bg-light" (click)="CommentTabClick()">
+      <div class="row flex-between-end">
+        <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse"
+          data-bs-target="#comments" aria-expanded="false" aria-controls="document-header">
+          <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
+              data-fa-transform="shrink-2"  ></span>Comments & Attachments</h5>
+        </div>
+        <div class="col-auto ms-auto"> </div>
+      </div>
+    </div>
+    <hr class="m-0">
+    <div class="card-body collapse" id="comments">
+      <div class="row g-3">
+        <div class="col-lg-6">
+              <h6 class="text-900 mb-1">Ship/Office Comments
+                <a class="float-end" style="cursor: pointer; margin-right: 17px;"(click)="AcknowledgeAll()" >Acknowledge All</a>
+              </h6>
+              
+           <hr>
+           <div class="col-lg-12 mb-3">
+            <div class="card card-chat overflow-hidden vh-50">
+              <div class="card-body d-flex p-0">				
+                <div class="tab-content card-chat-content"> 
+                  <div class="tab-pane card-chat-pane active" role="tabpanel" aria-labelledby="chat-link-1">
+                    <div class="chat-content-scroll-area scrollbar" >
+                    <div class="chat-content-body"  style='overflow:scroll;overflow-x:hidden;max-height:300px;' id="scroll">
+                        <div class="d-flex p-3">
+                          <div class="flex-1">
+                            <div class="w-xxl-75">
+                              <span *ngFor="let item of dataSourceComments" >
+                              <div class="hover-actions-trigger d-flex align-items-center" >
+                                <div class="chat-message bg-200 py-1 px-2 rounded-2" [ngClass]="{'bg-primary text-white':item.userId==userId}">
+                                  {{item.remarks}}
+                                </div>
+                   <ul class="position-relative list-inline mb-0 text-400 ms-2">
+  
+                                  <li class="list-inline-item" *ngIf="(item.isFileAttached>0 && this.userId!=item.userId)|| (this.userId==item.userId) "><a class="chat-option"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Attachment" href="javascript:void(0)" (click)="openAttachmentPopup(item.defectRemarkId,item.vesselId,item.userId)" tooltipPosition="bottom"><span [ngClass]="{attached:item.isFileAttached>0}" class="fas fa-paperclip"></span></a></li>
+  
+                                  <li *ngIf="this.CommentEditButton==true && (item.userId==userId ||  rights.editDefectComment == true)" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" href="javascript:void(0)" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
+                                </ul>
+                              </div>
+                              <div  [ngClass]="{'bold': item.isRead==false}" class="text-400 fs--2 mb-3 text-600">
+                                <span class="fw-semi-bold me-2">{{item.userName}}</span>
+                                <span>{{item.remarksDate | date:'dd-MMM-yyyy h:mm a'}}</span>
+                              </div>
+  
+  
+  
+                              <!-- <div *ngIf="item.isRead==true" class="text-400 fs--2 mb-3 text-600">
+                                <span class="fw-semi-bold me-2">{{item.userName}}</span>
+                                <span>{{item.remarksDate | date:'dd-MMM-yyyy h:mm a'}}</span>
+                              </div> -->
+                            </span>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- <div class="d-flex p-3">
+                          <div class="flex-1 d-flex justify-content-end">
+                            <div class="w-100 w-xxl-75">
+                              <span *ngFor="let item of dataSourceMyComments">
+                              <div class="hover-actions-trigger d-flex align-items-center">
+                                <div class="bg-primary text-white p-2 rounded-2 chat-message light">
+                                  {{item.remarks}}
+                                </div>
+                                <ul class="position-relative list-inline mb-0 text-400 ms-2">
+                                  <li class="list-inline-item"><a class="chat-option" href="" data-bs-toggle="tooltip" data-bs-placement="top" title="Forward"><span class="fas fa-paperclip"></span></a></li>
+                  </ul>
+                              </div>
+                              <div class="text-400 fs--2">
+                                <span class="fw-semi-bold me-2">{{item.userName}}</span>
+                                <span>{{item.remarksDate | date:'dd-MMM-yyyy h:mm a'}}</span>
+                              </div>
+                            </span>
+                            </div>
+                          </div>
+                        </div> -->
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <form class="chat-editor-area"> -->
+                    <form (ngSubmit)="onSubmitComments()" [formGroup]="commentsForm" class="chat-editor-area">
+                    <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
+  
+                    </div> -->
+  <input *ngIf="this.DefectStatus!='Closed'" type="text" class="emojiarea-editor outline-none border-0" id="remarks" formControlName="remarks" placeholder="Type your message">
+  
+                    <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
+                    <span *ngIf="this.DefectStatus!='Closed'" class="me-2">|</span><button *ngIf="this.DefectStatus!='Closed'" class="btn btn-sm btn-send text-primary" type="submit">Send</button>
+                  <!-- </form> -->
+                </form>
+                </div>
+              </div>
+            </div>
+           </div>
+  
+        </div>
+        <div class="col-lg-6">
+          <!-- <div class="form-check form-switch"> -->
+          <h6 class="text-900 mb-1">Defect Attachments &nbsp;
+            <!-- <div class="form-group mb-0"> -->
+              <div class="form-check form-switch d-inline-block m-0" style="min-height: auto;"> 
+                <!-- <label class="form-check-label text-bold-600" for="">Owner Essential</label> -->
+                <input class="form-check-input " id="attachToggle"  type="checkbox" [(ngModel)]="IsCommentAttachments" (change)="loadattachments()">
+              <!-- </div> -->
+            </div>
+            <!-- </div> -->
+            <!-- <input class="form-check-input" id="IsBasic" type="checkbox" [(ngModel)]="IsCommentAttachments"
+            formControlName="isBasic"> -->
+             &nbsp; Comment Attachments</h6> 
+            
+        <hr>
+        <div *ngIf="this.IsCommentAttachments==false">
+            <div class="row">
+              <div class="col-xl-12 col-lg-12">
+            <div class="form-inline float-end">
+            <select class="form-control form-small form-select" id="simpleAttach" #docStatusAttach
+            (change)="loadattachment($any($event.target).value)" >
+                      <option selected="" value="0">Active Data</option>
+                      <option value="1">Archive Data</option>
+                      <option value="2">All Data</option>
+                    </select>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                    <a *ngIf="this.DefectStatus!='Closed'" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" 
+                        aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>
+                        <a *ngIf="this.DefectStatus!='Closed'&&( docStatusAttach.value=='0' || docStatusAttach.value=='2')" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
+                        data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash text-danger"></i></a>  
+                            <a *ngIf="this.DefectStatus!='Closed' && docStatusAttach.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
+                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-trash-restore text-primary"></i></a>
+                            <a *ngIf="this.DefectStatus!='Closed' && docStatusAttach.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
+                            data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-trash-restore text-primary"></i></a>
+          <!-- </div> -->
+        </div>
+      </div>
+    </div>
+        <hr class="my-2 ">
+        <div class="accordion-collapse collapse mb-3" id="collapse3" aria-labelledby="heading1"
+                data-bs-parent="#accordionExample">
+                <form (ngSubmit)="submitattachmentfrm(attachmentfrm)" [formGroup]="attachmentfrm">
+                  <div class="row mb-3">
+                    <div class="col-8">
+                      <fieldset class="form-group mb-0">
+                        <!-- <select class="form-control form-small form-select" id="simpleAttachType" formControlName="attachmentTypeId">
+                          <option value="" disabled>Select Attachment Type</option>
+                          <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
+                            {{item.attachmentTypeName | titlecase}}
+                          </option>
+                        </select> -->
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="attachmenttypelist"
+                          optionLabel="attachmentTypeName"
+                          dataKey="attachmentTypeId" 
+                           optionValue="attachmentTypeId"
+                          formControlName="attachmentTypeId"
+                          [filter]="true"
+                          filterBy="attachmentTypeName"
+                          [showClear]="true"
+                          placeholder="Select Attachment Type">
+                          <ng-template pTemplate="attachmenttypelist" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.attachmentTypeName }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.attachmentTypeName }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                    </div>
+                      </fieldset>
+                    </div>                    
+                    <div class="col-4">
+                      <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
+                      <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                        Select File</a>                
+    
+                      <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput id="fileSelectSimple"
+                        multiple="true" />
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                  <div class="col-8">
+                    <fieldset class="form-group mb-0">
+                        <textarea class="form-control form-small" id="descriptionSimple" rows="3" placeholder="Description" maxlength="200" formControlName="description" required></textarea>
+                    </fieldset>
+                  </div>
+                  <div class="col-4">
+                    <button type="submit" [disabled]="attachmentfrm.invalid" class="btn btn-primary form-small m-r-5"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title=""  pTooltip="Save" tooltipPosition="bottom"
+                    aria-label=""><i class="fas fa-save"></i></button>
+                  <button type="button" (click)="clearattachmentfrm()" class="btn btn-danger form-small"
+                    data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Cancel" tooltipPosition="bottom"
+                    aria-label=""><i class="fas fa-ban"></i></button>
+                    </div>
+  
+                  </div>
+  
+                </form>
+                <hr class="mb-3">
+                <div id="" class="table-responsive scrollbar">
+                  <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
+                    <thead class="bg-primary text-white">
+                      <tr>
+                        <th>File</th>
+                        <th>File Size (KB)</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let selected of listOfFiles; let index = index">
+                        <td>{{ selected.name }}</td>
+                        <td>{{ selected.size/1024 | number:'1.0-0' }}</td>
+                        <td>
+                          <a class="px-2 m-r-1" type="button" (click)="removeSelectedFile(index)" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="" aria-label=""><i
+                              class="fas fa-trash text-danger"></i></a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <br>
+                </div>
+              </div>
+  
+  
+              <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                  <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                    responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                     [(selection)]="selectionattachment" 
+                    >
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th style="width:50px !important;">
+                          <p-tableHeaderCheckbox *ngIf="docStatusAttach.value!='2'"></p-tableHeaderCheckbox>
+                      </th>
+            
+                        <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                              Attachment Type
+                            <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="filename" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                              File Name
+                            <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                            <p-sortIcon field="filename"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="description" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                              Description
+                            <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                            <p-sortIcon field="description"></p-sortIcon>
+                          </div>      
+                        </th>
+                       
+                        <th pSortableColumn="filess" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                          </div>      
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <td>
+                          <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                      </td>
+                      <td pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
+                          <a (click)="Updatesttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
+                            data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
+                            aria-controls="collapse1">
+                            {{data.attachmentTypeName}}</a>    
+                      </td>
+                      <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
+                          <span  [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
+            
+                      </td>
+                      <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                          <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
+                      </td>
+                      <td>
+                          <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+                      </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <div class="flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.atttachmentTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.atttachmentTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                </div>
+                </div>
+              </div>
+          <!-- <div class="row g-3"> -->
+          </div>
+  
+          <div *ngIf="this.IsCommentAttachments==true">
+            <div class="row">
+              <div class="col-xl-12 col-lg-12">
+            <div class="form-inline float-end">
+            <select class="form-control form-small form-select" id="simpleAttach" #docStatusAttach
+            (change)="loadAllCommentsattachment($any($event.target).value)" >
+                      <option selected="" value="0">Active Data</option>
+                      <option value="1">Archive Data</option>
+                      <option value="2">All Data</option>
+                    </select>
+          <!-- </div> -->
+        </div>
+      </div>
+    </div>
+        <hr class="my-2 ">
+  
+              <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                  <p-table #dt1 [value]="attachmentAllCommentsdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                    responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                     
+                    >
+                    <ng-template pTemplate="header">
+                      <tr>
+                      
+                        <th pSortableColumn="remarks" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Comments
+                            <p-columnFilter type="text" field="remarks" display="menu"></p-columnFilter>
+                            <p-sortIcon field="remarks"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="description" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                              Description
+                            <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                            <p-sortIcon field="description"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="filess" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                          </div>      
+                        </th>
+                        
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                      <td pTooltip="{{data.remarks}}" tooltipPosition="bottom">
+                          <span  [ngClass]="{'red':data.isDeleted==true}">{{data.remarks}}</span>
+            
+                      </td>
+                      <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                          <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
+                      </td>
+                      <td>
+                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+                    </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <div class="flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.atttachmentTotalCommentsdata}} entries" (onPageChange)="onPageChangeRemarksAttach($event)" [rows]="rowsRemarks"  [totalRecords]="this.atttachmentTotalCommentsdata" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                </div>
+                </div>
+              </div>
+          <!-- <div class="row g-3"> -->
+          </div>
+  
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="modal fade" id="openAttachmentModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Comments Attachments
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <!-- <div class="float-end">   -->
+              <div class="form-inline float-end">
+                <select id="compLoadAttach" class="form-control form-small form-select compLoadAttach"  #docStatusComment
+                (change)="loadCommentAttachment($any($event.target).value)">
+                <option selected="" value="0">Active Data</option>
+                <option value="1">Archive Data</option>
+                <option value="2">All Data</option>
+              </select>
+              <span class="p-l-10 p-r-10 mm-t-3">|</span>
+              <a *ngIf="this.userId==this.CommentUserId" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse"  aria-expanded="true" data-bs-target="#collapse4" 
+              aria-controls="collapse4"
+              ><i class="fas fa-plus text-primary"></i></a>
+              <a *ngIf="(docStatusComment.value=='0' || docStatusComment.value=='2') && (this.userId==this.CommentUserId)" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteCommentAttachment()"
+              data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                  class="fas fa-trash text-danger"></i></a>
+                  <a *ngIf="(docStatusComment.value=='1')&& (this.userId==this.CommentUserId)" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveCommentDataachment()"
+                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                      class="fas fa-trash-restore text-primary"></i></a>
+                  <a *ngIf="(docStatusComment.value=='2')&& (this.userId==this.CommentUserId)" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveCommentDataachment()"
+                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                      class="fas fa-trash-restore text-primary"></i></a>
+                      &nbsp;
+                      <button type="button"  (click)="CloseAttachment()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+              </div>
+             
+  
+            <!-- </div> -->
+          </div>
+  
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+          <div class="accordion-collapse collapse mb-3" id="collapse4" aria-labelledby="heading1"
+          data-bs-parent="#accordionExample">
+          <form (ngSubmit)="submitCommentAttachmentfrm(commentAttachmentfrm)" [formGroup]="commentAttachmentfrm">
+            <div class="row mb-3">
+              <div class="col">
+                <fieldset class="form-group mb-0">
+                  <select class="form-control form-small form-select" id="AttachmentType" formControlName="attachmentTypeId">
+                    <option value="" disabled>Select Attachment Type</option>
+                    <option *ngFor="let item of attachmenttypelist" value="{{item.attachmentTypeId}}">
+                      {{item.attachmentTypeName | titlecase}}
+                    </option>
+                  </select>
+                </fieldset>
+              </div>
+              <div class="col">
+                <fieldset class="form-group mb-0">
+                    <textarea class="form-control form-small" id="description" rows="2" placeholder="Description" maxlength="200" formControlName="description"></textarea>
+                </fieldset>
+              </div>
+              <div class="col-xl-6 col-lg-12">
+                <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
+                <a class="btn btn-primary form-small" (click)="fileInputComment.click()"> <i class="fas fa-paperclip"></i>
+                  Select File</a>                
+  
+                <input style="display: none" #Commentattachments id="compAttach"  type="file" (change)="CommentFileSelect($event)" #fileInputComment multiple="true"  />
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-2">
+                <button type="submit" [disabled]="commentAttachmentfrm.invalid" class="btn btn-primary form-small m-r-5"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Save"
+                  aria-label=""><i class="fas fa-save"></i></button>
+                  <button type="button" (click)="clearCommentAttachmentfrm()" class="btn btn-danger form-small"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Cancel"
+                  aria-label=""><i class="fas fa-ban"></i></button>
+              </div>
+            </div>
+          </form>
+          <hr class="mb-3">
+          <div id="" class="table-responsive scrollbar">
+            <table class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
+              <thead class="bg-primary text-white">
+                <tr>
+                  <th>File</th>
+                  <th>File Size (KB)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let selected of listOfCommentFiles; let index = index">
+                  <td>{{ selected.name }}</td>
+                  <td>{{ selected.size/1024 | number:'1.0-0' }}</td>
+                  <td>
+                    <a class="px-2 m-r-1" type="button" (click)="removeCommentSelectedFile(index)" data-bs-toggle="tooltip"
+                      data-bs-placement="top" title="" data-bs-original-title="Delete" aria-label=""><i
+                        class="fas fa-trash text-danger"></i></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <br>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xl-12 col-lg-12">
+            <p-table #dt1 [value]="attachmentCommentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="20"
+                  responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                   [(selection)]="selectionCommentattachment" 
+                  >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatusComment.value!='2' && this.userId==this.CommentUserId"></p-tableHeaderCheckbox>
+                    </th>
+          
+                      <th pSortableColumn="attachmentTypeName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Attachment Type
+                          <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filename" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            File Name
+                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filename"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="description" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Description
+                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-sortIcon field="description"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filesize" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Size
+                          <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filesize"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th  pSortableColumn="uploadeddatetime" pResizableColumn >
+                        <div *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" class="p-d-flex p-jc-between p-ai-center">
+                            Upload Date
+                          <p-columnFilter type="text" field="uploadeddatetime" display="menu"></p-columnFilter>
+                          <p-sortIcon field="uploadeddatetime"></p-sortIcon>
+                        </div>    
+                        <div *ngIf="docStatusComment.value=='1'" class="p-d-flex p-jc-between p-ai-center">
+                            Removed on
+                          <p-columnFilter type="text" field="uploadeddatetime" display="menu"></p-columnFilter>
+                          <p-sortIcon field="uploadeddatetime"></p-sortIcon>
+                        </div>   
+                      </th>
+                      <th  pSortableColumn="Uploadedby" pResizableColumn >
+                        <div *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" class="p-d-flex p-jc-between p-ai-center">
+                            Uploaded by 
+                          <p-columnFilter type="text" field="Uploadedby" display="menu"></p-columnFilter>
+                          <p-sortIcon field="Uploadedby"></p-sortIcon>
+                        </div>    
+                        <div *ngIf="docStatusComment.value=='1'" class="p-d-flex p-jc-between p-ai-center">
+                            Removed by
+                          <p-columnFilter type="text" field="Uploadedby" display="menu"></p-columnFilter>
+                          <p-sortIcon field="Uploadedby"></p-sortIcon>
+                        </div>   
+                      </th>
+                      <th pSortableColumn="filess" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                        </div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        <p-tableCheckbox *ngIf="this.userId==this.CommentUserId" [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
+                        <a (click)="UpdateComponentAttachment(data.shipAttachmentId)" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" href="javascript:void(0)"
+                          data-bs-toggle="collapse"  aria-expanded="true">
+                          {{data.attachmentTypeName}}</a>    
+                    </td>
+                    <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
+          
+                    </td>
+                    <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
+                    </td>
+                    <td >
+                        <span  [ngClass]="{'red':data.isDeleted==true}">{{data.fileSize}} KB</span>
+                    </td>
+                    <td>
+                        <span *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" [ngClass]="{'red':data.isDeleted==true}"> {{data.recDate |date:'dd-MMM-yyyy'}}
+                        </span>
+                        <span *ngIf="docStatusComment.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{data.modifiedDate |date:'dd-MMM-yyyy'}}
+                        </span>
+                    </td>
+                    <td>
+                        <span *ngIf="docStatusComment.value=='0' || docStatusComment.value=='2'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.createdBy)}}</span>
+                          <span *ngIf="docStatusComment.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.modifiedBy)}}</span>
+                    </td>
+                    <td>
+                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+                    </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+        <!-- <button type="button" class="btn btn-secondary" (click)="closeModal()" data-mdb-dismiss="modal">
+          Close
+        </button> -->
+        <!-- <button type="submit" [disabled]="copyForm.invalid" class="btn btn-primary">Copy Access Rights</button> -->
+      </div>
+    </div>
+  </div>
+  </div>
+  
+  
+  <div class="modal fade" id="openEditCommentModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 " role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Comments
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <!-- <div class="float-end">   -->
+              <div class="form-inline float-end">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"
+         aria-label=""  type="submit" (click)="onSubmitComments()"><i class="fas fa-save"></i></button> 
+                      <button type="button"  (click)="CloseComment()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                      
+              </div>
+             
+  
+            <!-- </div> -->
+          </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+          <form [formGroup]="commentsForm">
+            <div class="row mb-3">
+              <div class="col">
+                  <fieldset class="form-group mb-0">
+                    <textarea class="form-control" id="basic-form-textarea" rows="5" placeholder="" formControlName="remarks" placeholder="Comments"></textarea>
+                  </fieldset>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col">
+                <input type="date" class="form-control form-small" placeholder="Comment Date" id="abc"
+                  formControlName="remarksDate"  maxlength="10" required noWhiteSpace >
+              </div>
+            </div>
+            
+  <!-- <input type="text" class="emojiarea-editor outline-none border-0" id="remarks12" formControlName="remarks" placeholder="Type your message"> -->
+  
+            <!-- <span class="me-2">|</span><button class="btn btn-sm btn-send text-primary" type="submit">Send</button> -->
+        </form>
+        </div>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:1.5rem;">
+      </div>
+    </div>
+  </div>
+  </div>
+  
+  
+  <div class="modal fade" id="CloseDefectModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 " role="document">
+    <div class="modal-content border-0">
+      
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Close SEP
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <!-- <div class="float-end">   -->
+              <div class="form-inline float-end">
+                      <button type="button"  (click)="CloseDefectModal()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                        <i class="fas fa-ban"></i>
+                      </button>
+                      <button type="submit" (click)="onSubmitCloseDefect()" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""><i class="fas fa-save"></i></button>
+              </div>
+             
+  
+            <!-- </div> -->
+          </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+          <form [formGroup]="closeDefectForm">
+          <div class="row g-3 mb-3">
+            <div class="col-lg mb-2">
+              <h6 class="text-900 mb-1">Rectified Date</h6>
+              <fieldset class="form-group mb-0">
+        <input type="date" class="form-control form-small" id="rectifiedDate" placeholder="" formControlName="rectifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
+        </fieldset>
+              </div>
+              
+          </div>
+          <div class="row g-3 mb-3">
+          <div class="col-lg mb-2">
+            <h6 class="text-900 mb-1">Closure Comment</h6>
+            <fieldset class="form-group mb-0">
+      <textarea type="text" class="form-control form-small" id="remarks123" placeholder="Type your message" formControlName="remarks">
+      </textarea>
+      </fieldset>
+    </div>
+            </div>
+        </form>
+          <form  [formGroup]="commentsForm" class="chat-editor-area">
+            <!-- <div class="emojiarea-editor outline-none scrollbar" formControlName="remarks" contenteditable="true">
+  
+            </div> -->
+  <!-- <input type="text" class="emojiarea-editor outline-none border-0" id="remarks123" formControlName="remarks" placeholder="Type your message"> -->
+  
+            <!-- <label class="chat-file-upload cursor-pointer" data-bs-toggle="modal" data-bs-target="#attach"><span class="fas fa-paperclip"></span></label> -->
+            <!-- <span class="me-2">|</span><button (click)="onSubmitComments()" class="btn btn-sm btn-send text-primary" type="submit">Send</button> -->
+          <!-- </form> -->
+        </form>
+        </div>
+      </div>
+      <div class="modal-footer " style="background:#F5F5F5;padding:1.5rem;">
+      </div>
+    </div>
+  </div>
+  </div>
+  
+  
+  <div class="modal fade" id="openModalDefectPostpone" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="jobPostponeForm">
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12" >
+          <h5 class="modal-title">Postpone SEP
+          </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button class="btn btn-primary form-small m-r-5" (click)="defectpostPone()" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+              data-bs-original-title="Save" aria-label="" ><i class="fas fa-save"></i></button>  
+              <button type="button" class="btn btn-danger form-small m-r-5"  (click)="closeModalDefectpostpone()" data-mdb-dismiss="modal">
+                <i class="fas fa-ban"></i>
+              </button>
+            </div>
+          </div>
+  
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+              <table id="tblDefectPostpone"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
+                  <tr style="background: #d2d2d2;">
+                    <th style="width: 150px;">Defect Number</th>
+                    <th style="width: 75px;">Status</th>
+                    <th style="width: 140px;">Ship Component</th>
+                    <th style="width: 110px;">Target Date</th>
+                    <th style="width: 130px;">Postpone Date</th> 
+                    <th style="width: 130px;">Assign To First Approver</th>
+                    <th style="width: 130px;">Reason</th>
+                    <th style="width: 130px;">Remarks</th>
+                    <th style="width: 130px;"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <label id="{{this.DefectId}}"
+                        class="m-0">{{this.defectNumber}}</label>
+                      <span hidden>{{this.VesselId}}</span>
+                      <b hidden>{{this.targetDate}}</b>
+                    </td>
+                    <td>
+                      {{this.defectStatus}}
+                    </td>
+                    <td> {{this.shipComponentName}}</td>
+                    <td>{{this.targetDate |date:'dd-MMM-yyyy'}} </td>
+                    <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'" >
+                      <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+this.DefectId}}'
+                      class="form-control form-small abcd"/>
+                      <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                    </td>  
+                                      
+                    
+                      <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
+                        <select class="m-l-5 form-control form-small form-select defectAssigneTo"
+                          id='{{"defectAssigneTo"+this.DefectId}}'>
+                          <option value="" selected disabled>Select User</option>
+                          <option *ngFor="let item of users" value="{{item.userId}}">
+                            {{item.firstName | titlecase}} {{item.lastName | titlecase}}
+                          </option>
+                        </select>
+                        <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                      </td>  
+                      <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
+                      <select  class="m-l-5 form-control form-small form-select defectPostponeReason"
+                        id='{{"defectPostponeReason"+this.DefectId}}'>
+                        <option value="" selected disabled>Select Reason</option>
+                        <option *ngFor="let item of defectReasons" value="{{item.reasonId}}">
+                          {{item.reasonName | titlecase}}
+                        </option>
+                      </select>
+                      <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                    </td>                   
+                    <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
+                      <textarea  rows="1" id='{{"defectPostponeRemarks"+this.DefectId}}' class="form-control m-l-5 defectPostponeRemarks" ></textarea> 
+                      <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
+                    </td>
+                    <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
+                      <!-- <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                        Select New File</a>
+                      <input style="display: none"  #attachments type="file"
+                        (change)="handleFileInput($event)" #fileInput id='{{"attachment"+item.defectId}}'/> -->
+                        <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+                          Select File</a>                
+      
+                        <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostpone($event,this.DefectId)" #fileInput class="inputSelect"
+                          multiple="true" />
+                    </td>
+                    <td style="color: red !important;" colspan="4" *ngIf="this.isPostponeDefect==1 || this.defectStatus=='Closed'">Postpone not allowed for this defect (Either closed or postpone already in progress.).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+  
+          </div>
+        </div>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+          <!-- <button type="button" class="btn btn-secondary" (click)="closeModalpostpone()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" (click)="jobpostPone()" class="btn btn-primary">Save</button> -->
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
+  
+  
+  
+  
+  <div class="modal fade" id="openDefectPostPoneApprove" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">      
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12" >
+            <h5 class="modal-title">Postpone SEP approval
+            </h5>
+          </div>
+  
+            <div class="col-xl-6 col-lg-12">
+              <div class="float-end">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+                data-bs-original-title="Save" aria-label="" (click)="ApproveDefectPostponeToSecond()" ><i class="fas fa-save"></i></button>  
+                <button type="button"  (click)="closeDefectsPostponeApprove()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+              </div>
+            </div>
+  
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+              <table id="tblPostponeApproveDefect"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
+                <tr>
+                  <th>Defect Number</th>
+                  <th>Defect Category</th>
+                  <th>Component</th>
+                  <th>First Approver</th>
+                  <th style="width: 130px;">Second Approver</th>
+                  <th>Action</th>                  
+                  <th>Remarks</th>
+                  <th>&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let postpone of dataDefectPostponeApprove">
+                  <td>
+                    <label id="{{postpone.defectPostponeId}}"
+                      class="m-l-5">{{postpone.defectNumber}}</label>
+                    <span hidden>{{postpone.defectId}}</span>
+                    <b hidden>{{postpone.vesselId}}</b>
+                  </td>
+                  <td>
+                    {{postpone.categoryName}}
+                  </td>
+                  <td>
+                    {{postpone.shipComponentName}}
+                  </td>
+                  <td>
+                    {{getUserName(postpone.firstApproverId)}}
+                  </td>
+                  <td >
+                    <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                    ==this.userId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.userId ) &&
+                    postpone.status!='Closed'" class="m-l-5 form-control form-small form-select"
+                      id='{{"defectAssigneTo"+postpone.defectPostponeId}}'>
+                      <option value="" selected disabled>Select User</option>
+                      <option *ngFor="let item of users" value="{{item.userId}}">
+                        {{item.firstName | titlecase}} {{item.lastName | titlecase}}
+                      </option>
+                    </select>
+                    <span *ngIf="this.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  !=this.userId )">{{getUserName(postpone.secondApproverId)}}</span>
+                  </td> 
+                
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  ==this.userId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.userId ) &&
+                  postpone.status!='Closed'">
+                    <select class="form-control form-small form-select" id='{{"Action"+postpone.defectPostponeId}}'>                      
+                      <option value="Approved">Approve</option>
+                      <option value="Rejected">Reject</option>                    
+                    </select>
+                  </td>
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  ==this.userId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.userId ) && postpone.status!='Closed'">
+                    <textarea class="form-control" id='{{"Remarks"+postpone.defectPostponeId}}' rows="3"></textarea>
+                  
+                  </td>
+                  <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  ==this.userId ) ||
+                  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                  ==this.userId ) && postpone.status!='Closed'">
+  
+  <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
+  Select File</a>                
+  
+  <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostponeApproval($event,postpone.defectId)" #fileInput
+  multiple="true" />
+                  </td>
+  
+  <td style="color: green !important;" colspan="4" *ngIf="postpone.isPostpone==2">Postpone is approved.</td>
+  <td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==3">Postpone is rejected.</td>
+  <td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==1 && (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+  !=this.userId )
+  ">The approval is pending with <span>{{getUserName(postpone.firstApproverId)}}</span> to approve.</td>
+  <td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==4 && 
+  (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+  !=this.userId )">The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</span> to approve.</td>
+  
+  
+                  <!-- <td style="color: red !important;" colspan="3" *ngIf="postpone.isPostpone==1 ||
+  postpone.defectStatus=='Closed'">Postpone not allowed for this defect (Either closed or postpone already in progress.).</td> -->
+                </tr>
+              </tbody>
+              </table>
+            </div>
+  
+          </div>
+        </div>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+          <!-- <button type="button" class="btn btn-secondary" (click)="closePostponeApprove()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" (click)="ApprovePostpone()" class="btn btn-primary">Save</button> -->
+        </div>     
+    </div>
+  </div>
+  </div>

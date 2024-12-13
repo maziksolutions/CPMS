@@ -68,6 +68,11 @@ export class SiteLayoutComponent implements OnInit {
   myFleet: any; defaultFleetId: any; vessels: any; fullVesselList: any;
   purchaseUrl: string;
   accountUrl: string;
+
+  sepValid:boolean = false;
+  sepPassForm: FormGroup;
+
+
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService
     , private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
@@ -97,6 +102,14 @@ export class SiteLayoutComponent implements OnInit {
       vesselId: [''],
       fleetId: [''],
     });
+
+    this.sepPassForm = this.fb.group({
+      userId: [this.userId],      
+      sepPassword: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/), Validators.minLength(8), Validators.maxLength(20)]],
+      
+    })
+
+
     this.dropdownVesselSetting = {
       singleSelection: false,
       idField: 'vesselId',
@@ -114,6 +127,7 @@ export class SiteLayoutComponent implements OnInit {
     this.loadRightsPms();
     this.loadRightsSetUp();    
     this.loadRights();
+    this.loadSepValidation();
   }
   get fm() { return this.changePassForm.controls };
   get sfm() { return this.xyzForm.controls };
@@ -149,6 +163,13 @@ export class SiteLayoutComponent implements OnInit {
     this.xyzForm.controls.vesselId.setValue(0);
     this.VesselId = null;
     window.location.reload();
+  }
+
+  loadSepValidation()  {
+    if(localStorage.getItem('sepValid'))
+      {
+        this.sepValid= Boolean(localStorage.getItem('sepValid'));
+      }
   }
 
   filteredData() {  
@@ -435,6 +456,51 @@ export class SiteLayoutComponent implements OnInit {
         (error) => {
           console.log(error);
         })
+  }
+
+  addSEPHandler(): void {
+    if (this.sepPassForm.invalid) {
+      Swal.fire('Error', 'Please enter the password.', 'error');
+      return;
+    }
+    debugger
+    const enteredPassword = this.sepPassForm.get('sepPassword')?.value;
+    const staticPassword = 'Admin@123';
+
+    if(enteredPassword === staticPassword) {        
+        this.sepValid = true;
+        let isSepValid = 'true';
+        localStorage.setItem('sepValid', isSepValid)
+        this.closeSEPModal();
+      }
+      else
+      {
+        this.swal.error("Password is incorrect.");
+      }
+    // const formData = new FormData();
+    // formData.append('data', JSON.stringify(this.sepPassForm.value));
+
+    // this.userManagementService.sEPPassword(formData).subscribe(
+    //   (response) => {
+    //     if (response.messageForRejection === 'Incorrect old Password') {
+    //       Swal.fire('', 'The Password You Entered Is Incorrect. Please Try Again', 'error');
+    //     } else if (response.status) {
+    //       this.sepValid = true;
+    //       localStorage.setItem('token', response.token);
+    //       localStorage.setItem('refreshtoken', response.refreshToken);
+    //       Swal.fire('Success', 'Password Updated Successfully.', 'success');
+    //       this.closeSEPModal();
+    //     }
+    //   },
+    //   (error) => {
+    //     console.error(error);
+    //     Swal.fire('Error', 'Something went wrong. Please try again later.', 'error');
+    //   }
+    // );
+  }
+
+  closeSEPModal() {
+    $("#SEPPassModal").modal('hide');
   }
 
   openFleetModal() {
