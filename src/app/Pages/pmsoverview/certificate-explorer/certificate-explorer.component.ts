@@ -14,6 +14,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 declare let Swal, $: any;
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
 
 @Component({
   selector: 'app-certificate-explorer',
@@ -40,7 +41,7 @@ export class CertificateExplorerComponent implements OnInit {
   selectCertificateExplorer: string[] = [];ShowFlagDropdown:boolean=false;
   selectType: string[] = [];ShowComponentDropdown:boolean=false;
   selectFlag: string[] = [];ShowPortDropdown:boolean=false;
-  modifiycolumnList: any[]; ClickPdf: boolean = false;CertificateExplorerId:any;
+  modifiycolumnList: any[]; ClickPdf: any = "";CertificateExplorerId:any;
   types: any = [
     { typeId: 3, typeName: 'Annual' },
     { typeId: 5, typeName: 'Definitive' },
@@ -53,7 +54,7 @@ export class CertificateExplorerComponent implements OnInit {
   Id: any;
   VesselCertificateId: any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
-    , private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
+    , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
     ngOnDestroy() {
       $('#certificateExplorer').removeClass('active');
     }
@@ -194,8 +195,10 @@ export class CertificateExplorerComponent implements OnInit {
           console.log(error);
         })
   }
-  genratePDF() {
-    this.ClickPdf = true;
+  genratePDF(type:any) {
+
+    this.ClickPdf = type;
+
     if (this.SearchPagination == 'No') {
       this.sfm.pdfType.setValue('Yes');
       this.loadData(0);
@@ -220,10 +223,12 @@ export class CertificateExplorerComponent implements OnInit {
   }
 
   loadView(type: any) {
+    this.ClickPdf = "";
     this.sfm.type.setValue(type);
     this.loadData(this.flag);
   }
   loadType(type: any) {
+    this.ClickPdf = "";   
     this.sfm.certType.setValue(type);
     this.loadData(this.flag);
   }
@@ -239,7 +244,6 @@ export class CertificateExplorerComponent implements OnInit {
       this.sfm.pdfType.setValue('No'); 
       this.Id='0';
     }
-
 
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
@@ -261,7 +265,7 @@ export class CertificateExplorerComponent implements OnInit {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
     }
-    if (this.ClickPdf == true) {
+    if (this.ClickPdf == "PDF") {
       this.ngxUiLoaderService.start();
       this.sfm.pdfType.setValue('Yes');
       this.shipmasterService.CertificatePDF(this.searchForm.value)
@@ -274,19 +278,37 @@ export class CertificateExplorerComponent implements OnInit {
           a.download = filename;
           a.click();
           document.body.removeChild(a);
-
           this.ngxUiLoaderService.stop();
         });
     }
-    else {
+    else if(this.ClickPdf == "Excel") {
+      this.ClickPdf = "";
+      this.sfm.excel.setValue('True');
       this.ngxUiLoaderService.start()
       this.sfm.pdfType.setValue('No');    
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.getCertificateExplorers(this.searchForm.getRawValue())
         .subscribe(response => {
           this.flag = status;
+          this.SearchPagination = "No";          
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
+          this.ngxUiLoaderService.stop()
+        });
+    }
+    else {
+      this.ClickPdf = "";
+      this.ngxUiLoaderService.start();
+      this.sfm.excel.setValue('False');
+      this.sfm.pdfType.setValue('No');    
+      localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
+      this.shipmasterService.getCertificateExplorers(this.searchForm.getRawValue())
+        .subscribe(response => {
+          this.flag = status;
           this.SearchPagination = "No";
-          this.ClickPdf == false;
+          this.ClickPdf = "";
           this.dataSource = response.data;
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
@@ -384,8 +406,8 @@ export class CertificateExplorerComponent implements OnInit {
       this.scefm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.scefm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
-      if (this.ClickPdf == true) {
-        this.ClickPdf = false;
+      if (this.ClickPdf == "PDF") {
+        this.ClickPdf = "";
         this.ngxUiLoaderService.start();
         this.sfm.pdfType.setValue('Yes');
         this.shipmasterService.CertificateSearchPDF(this.CertificateExplorerSearchForm.value)
@@ -402,13 +424,30 @@ export class CertificateExplorerComponent implements OnInit {
             this.ngxUiLoaderService.stop();
           });
       }
+      else if(this.ClickPdf == "Excel") {
+        this.ClickPdf = "";
+        this.sfm.excel.setValue('True');       
+        this.scefm.pdfType.setValue('No');
+        this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
+          .subscribe((response) => {
+            this.flag = status;
+            this.SearchPagination = "No";
+           
+            if (response.data.length == 0)
+              this.swal.info('No data to Export');
+            else
+              this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
+            this.ngxUiLoaderService.stop()
+          });
+
+        }
       else {
         this.ngxUiLoaderService.start();
         this.scefm.pdfType.setValue('No');
         this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
           .subscribe((response) => {
             this.SearchPagination = 'Yes';
-            this.ClickPdf == false;
+            this.ClickPdf = "";
             this.dataSource = response.data;
             this.pageTotal = response.total;
             this.ngxUiLoaderService.stop();
@@ -466,7 +505,7 @@ export class CertificateExplorerComponent implements OnInit {
       this.pageSizeS = event.rows;
       this.currentPageS = event.page;
       this.SearchSubmit();
-    }
+    }   
   }
 
 
@@ -845,5 +884,20 @@ getLink(Id)
 {
   return `${btoa(Id)}`; 
 }
+exportAsXLSXDefect(data: any[]): void {    
+      data.forEach((item) => {
+        if (item.issueDate)
+          item.issueDate = moment(new Date(item.issueDate)).format("DD-MMM-YYYY");
+        if (item.expiryDate)
+          item.expiryDate = moment(new Date(item.expiryDate)).format("DD-MMM-YYYY");
+        if (item.dueStart)
+          item.dueStart = moment(new Date(item.dueStart)).format("DD-MMM-YYYY");
+        if (item.dueEnd)
+          item.dueEnd = moment(new Date(item.dueEnd)).format("DD-MMM-YYYY");
 
+        delete item.isAttached, delete item.isDeleted, delete item.vesselId,delete item.certificateScheduleId, delete item.vesselCertificateId,  delete item.certificateGroupId, delete item.shipComponetId
+      })
+      this.exportExcelService.exportAsExcelFile(data, 'Certificate Details', 'Certificate Details');
+      this.ngxUiLoaderService.stop();
+    }
 }

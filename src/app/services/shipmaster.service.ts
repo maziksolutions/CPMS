@@ -1427,7 +1427,5 @@ rptOverDue():Observable<any>{
   return this.httpClient.post<any>(this.linkurl + 'rptOverDue', httpOptions)
   .pipe(catchError(this.handleError));
 }
-
 //#endregion
-
 }

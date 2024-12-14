@@ -43,10 +43,15 @@
               style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
               data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom" aria-label=""><i
                 class="fa fa-search" aria-hidden="true"></i></button>
-            <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+       
+                <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
               (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
             <span class="p-l-5 p-r-5 mm-t-3">|</span>
+            <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+            data-bs-placement="top" pTooltip="Download Excel" tooltipPosition="bottom"
+            (click)="genratePDF('Excel')" aria-label=""><i class="fas fa-file-excel"></i></button>
+          <span class="p-l-5 p-r-5 mm-t-3">|</span>
             <!-- <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-1 m-r-1" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
             <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-1 m-r-1" 
@@ -55,7 +60,8 @@
             <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-1 m-r-1" 
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a> -->
-              <a  class="px-1 m-r-1" (click)="genratePDF()"
+            
+              <a  class="px-1 m-r-1" (click)="genratePDF('PDF')"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Pdf"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-solid fa-file-pdf"></i></a>
               
