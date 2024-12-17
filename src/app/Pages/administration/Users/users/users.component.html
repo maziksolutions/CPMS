@@ -155,7 +155,7 @@
             <span  [ngClass]="{'red':data.isDeleted==true}">{{data.lineManager}}</span>
           </td>
           <td style="text-align: center;">
-            <a style="margin: auto;" class="mr-2 ml-5" href="javascript:void(0)" data-toggle="tooltip" pTooltip="Reset Password" tooltipPosition="bottom" (click)="resetpassword(data.userId)">
+            <a style="margin: auto;" class="mr-2 ml-5" href="javascript:void(0)" data-toggle="tooltip" *ngIf="data.userName!='admin'" pTooltip="Reset Password" tooltipPosition="bottom" (click)="resetpassword(data.userId)">
                 <i class="fas fa-solid fa-key text-warning"></i>
               </a>
           </td>
