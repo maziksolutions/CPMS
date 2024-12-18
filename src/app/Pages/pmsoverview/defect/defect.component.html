@@ -52,12 +52,12 @@
                                      <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDefect()"
                            aria-label=""><i
                               class="fas fa-file-excel"></i></a>
-                              <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
+                              <!-- <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
                               aria-label=""><i
                                  class="fas fa-eye-slash"></i></a>
                                  <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Unhide Defect" tooltipPosition="bottom"  (click)="UnHideDefects()"
                               aria-label=""><i
-                                 class="fa fa-eye"></i></a>
+                                 class="fa fa-eye"></i></a> -->
 
                </form>
             </div>
@@ -97,19 +97,18 @@
           <div class="card" >
             <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);"> </div>
             <div class="card-body">
-              <div class="row flex-between-center">
+              <div class="row flex-between-center mt-2">
                 <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2">SEP Details</h6>
-                  <span class="badge rounded-pill badge-soft-success"></span> </div>
-                <div class="col-auto">
-                  <h4 class="fs-3 fw-normal text-700" style="text-align: right;"></h4>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Overdue - {{this.overdueDefectCount}}</span>
-                  <span  class="badge rounded-pill badge-soft-info mb-lg-2">Open - {{this.openDefectCount}}</span>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.closeDefectCount}}</span>
-                  <br>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Completed - {{this.completedDefectCount}}</span>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
+                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Defect Details</h6>                 
                 </div>
+              </div> 
+                <div class="col-auto form-inline mt-2">
+                  <h4 class="fs-3 fw-normal text-700" style="text-align: right;"></h4>
+                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
+                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.openDefectCount}}</span>&nbsp;
+                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.closeDefectCount}}</span>&nbsp;
+                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.completedDefectCount}}</span>&nbsp;
+                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
               </div>
             </div>
           </div>
@@ -118,20 +117,19 @@
           <div class="card" >
             <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
             <div class="card-body">
-              <div class="row flex-between-center">
+              <div class="row flex-between-center mt-2">
                 <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2">SEP Critical Details</h6>
-                   </div>
-                <div class="col-auto">
-                  <h4 class="fs-3 fw-normal text-700" style="text-align: right;"></h4>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Overdue - {{this.criticalOverdueDefectCount}}</span>
-                  <span  class="badge rounded-pill badge-soft-info mb-lg-2">Open - {{this.criticalOpenDefect}}</span>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.criticalCloseDefectCount}}</span>
+                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Critical Defect Details</h6>                 
+                </div>
+              </div>
+                <div class="col-auto form-inline mt-2">                  
+                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp;
+                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.criticalOpenDefect}}</span>&nbsp;
+                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.criticalCloseDefectCount}}</span>&nbsp;
                   <br>
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Completed - {{this.criticalCompletedDefectCount}}</span>
+                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
                   <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
                   
-                </div>
               </div>
             </div>
           </div>
@@ -183,17 +181,9 @@
                               </th>
                               <th pSortableColumn="defectNumber" pResizableColumn rowspan="2" *ngIf="rights.showHiddenDefect==true">
                                 <div class="p-d-flex p-jc-between p-ai-center">
-                                  Reference Number
+                                  Reference
                                   <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
                                   <p-sortIcon field="defectNumber"></p-sortIcon>
-                                </div>      
-                              </th>
-
-                              <th pSortableColumn="externalCode" pResizableColumn rowspan="2">
-                                <div class="p-d-flex p-jc-between p-ai-center">
-                                  Defect Number
-                                  <p-columnFilter type="text" field="externalCode" display="menu"></p-columnFilter>
-                                  <p-sortIcon field="externalCode"></p-sortIcon>
                                 </div>      
                               </th>
                               <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
@@ -296,11 +286,6 @@
                             <td *ngIf="rights.showHiddenDefect==true">
                               <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">
                                 {{data.defectNumber}}
-                              </a>
-                            </td>
-                            <td>
-                              <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">
-                                {{data.externalCode}}
                               </a>
                             </td>
                           <td  pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom">

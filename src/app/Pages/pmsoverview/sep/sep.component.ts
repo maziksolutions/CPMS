@@ -193,7 +193,7 @@ selectionDefectPostpone: any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
 
-    this.setTimeout();
+    // this.setTimeout();
     this.userInactive.subscribe(() => {
       localStorage.clear();
       location.reload();      
@@ -267,7 +267,7 @@ selectionDefectPostpone: any[];
       fleetId: [''],
       excel: [''],
       rights: [''],
-      isChanged: [0],
+      isChanged: [2],
       type: [''],
     });
 

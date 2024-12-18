@@ -1107,81 +1107,65 @@
   
     //#region  Hide Defects
   
-    HideDefects() {
-      var message = ""
-      var title = "";
+    // HideDefects() {
+    //   var message = ""
+    //   var title = "";
+    //   message = "Defect hide successfully.";
+    //   title = "you want to hide defect."
+    //   const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+    //   if (numSelected.length > 0) {
   
-      // if (this.flag == 1) {
-      //   message = "Un-archived successfully.";
-      //   title = "you want to un-archive data."
-      // }
-      // else {
-      message = "Defect hide successfully.";
-      title = "you want to hide defect."
+    //     Swal.fire({
+    //       title: 'Are you sure?',
+    //       text: title,
+    //       icon: 'warning',
+    //       showCancelButton: true,
+    //       confirmButtonText: 'Yes',
+    //       cancelButtonText: 'No'
+    //     }).then((result) => {
+    //       if (result.value) {
+    //         this.shipmasterService.HideDefects(numSelected).subscribe(result => {
+    //           this.selectionDefect = [];
+    //           this.swal.success(message);
+    //           this.loadDefectData(0);
+    //         })
   
-      // }
-      const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-      if (numSelected.length > 0) {
+    //       }
+    //     })
   
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.shipmasterService.HideDefects(numSelected).subscribe(result => {
-              this.selectionDefect = [];
-              this.swal.success(message);
-              this.loadDefectData(0);
-            })
+    //   } else {
+    //     this.swal.info('Select at least one row')
+    //   }
+    // }
   
-          }
-        })
+    // UnHideDefects() {
+    //   var message = ""
+    //   var title = "";
+    //   message = "Defect Unhide successfully.";
+    //   title = "you want to Unhide defect."
+    //   const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
+    //   if (numSelected.length > 0) {
+    //     Swal.fire({
+    //       title: 'Are you sure?',
+    //       text: title,
+    //       icon: 'warning',
+    //       showCancelButton: true,
+    //       confirmButtonText: 'Yes',
+    //       cancelButtonText: 'No'
+    //     }).then((result) => {
+    //       if (result.value) {
+    //         this.shipmasterService.UnHideDefects(numSelected).subscribe(result => {
+    //           this.selectionDefect = [];
+    //           this.swal.success(message);
+    //           this.loadDefectData(0);
+    //         })
+    //       }
+    //     })
   
-      } else {
-        this.swal.info('Select at least one row')
-      }
-    }
-  
-    UnHideDefects() {
-      var message = ""
-      var title = "";
-  
-      // if (this.flag == 1) {
-      //   message = "Un-archived successfully.";
-      //   title = "you want to un-archive data."
-      // }
-      // else {
-      message = "Defect Unhide successfully.";
-      title = "you want to Unhide defect."
-  
-      // }
-      const numSelected = this.dataSourceDefect.filter((val) => this.selectionDefect?.includes(val));
-      if (numSelected.length > 0) {
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.shipmasterService.UnHideDefects(numSelected).subscribe(result => {
-              this.selectionDefect = [];
-              this.swal.success(message);
-              this.loadDefectData(0);
-            })
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
-    }
+    //   } else {
+    //     this.swal.info('Select at least one row')
+    //   }
+    // }
   
     //#endregion
     getLink(Id) {
