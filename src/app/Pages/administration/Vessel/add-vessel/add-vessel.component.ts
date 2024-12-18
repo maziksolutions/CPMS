@@ -32,8 +32,9 @@ export class AddVesselComponent implements OnInit{
   managers: any;
   principals: any;
   builders: any;
-  rights: RightsModel;
+  rights: RightsModel;private selectedAccessModules: any[] = [];
   VesselImageFile: File; imageName: string = '';uploadImg: string = "Choose Image";
+  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private vesselManagementService: VesselManagementService,
     private unitMasterService: UnitmasterService, private route: ActivatedRoute, private router: Router, private administrationService: UserManagementService,
@@ -227,7 +228,8 @@ export class AddVesselComponent implements OnInit{
         qualifiedIndividual: [''],
         mainEngineCount: [0],
         suezCabinBerth: [0],
-        isOperational: [false]
+        isOperational: [false],
+        moduleAccess: [''],
       });
       this.loadRights();   
       this.loadCompany(); 
@@ -263,6 +265,32 @@ export class AddVesselComponent implements OnInit{
         console.log(error);
       })
     }
+
+
+    updateCheckbox(event: any) {
+      let isChecked = event.target.checked;
+  
+      if (isChecked) {
+        this.selectedAccessModules.push(event.target.value);
+      } else {
+        let rindex = this.selectedAccessModules.findIndex(rank => rank == event.target.value);
+        if (rindex != -1) {
+          this.selectedAccessModules.splice(rindex, 1)
+        }
+      }
+      //remove empty elements from array Like ="", null, ,,,,
+      const arrFiltered = this.selectedAccessModules.filter(el => { return el != null && el != ''; });
+      this.selectedAccessModules = Array.from(new Set(arrFiltered)); //remove duplicate array
+    }
+    getChecked(item: string) {
+      let index = this.selectedAccessModules.findIndex(x => x == item);
+      if (index != -1) {
+        return true;
+      }
+      else {
+        return false;
+      }
+    }
     onSubmit(form: any) {
      
       this.submitted = true;
@@ -289,7 +317,7 @@ export class AddVesselComponent implements OnInit{
   
       this.fm.pi.setValue(1);
       this.fm.hm.setValue(1);
-
+      this.fm.moduleAccess.setValue(this.selectedAccessModules.join(','));
      
       const formData = new FormData();
       formData.append('data', JSON.stringify(this.addVesselForm.value));
@@ -484,6 +512,13 @@ export class AddVesselComponent implements OnInit{
     this.vesselManagementService.getVesselById(id)
       .subscribe((response) => {
         if (response.status) {
+          if (response.data.moduleAccess != null) {
+            this.selectedAccessModules = response.data.moduleAccess.split(',');
+
+          }
+          else
+            this.selectedAccessModules = [];
+          
           this.addVesselForm.patchValue(response.data);
           this.pkey = response.data.vesselId;
 

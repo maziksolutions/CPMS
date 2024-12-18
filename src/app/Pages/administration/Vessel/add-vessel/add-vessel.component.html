@@ -848,9 +848,25 @@
                                     <mat-checkbox formControlName="isOperational">&nbsp;</mat-checkbox>
                                 </td>
                             </tr>
-                
                         </tbody>
                     </table>
+                    <div class="row mt-2">
+                        <div class="col-xl-6 col-lg-12">
+                          <h4 class="card-title proper-case">Module Access</h4>
+                        </div>
+                        <!-- <div class="col-xl-6 col-lg-12">
+                                
+                            </div> -->
+                      </div>
+                      <hr class="mb-1">
+                      <div class="row">
+                        <div class="col">
+                          <span *ngFor="let item of selectedAccess">
+                            <input type="checkbox" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
+                            <label class="m-r-20">{{item}}</label>
+                             </span>
+                        </div>
+                      </div>
                     <!-- <div class="row mb-4 mt-2">
                        
                         <div class="col-xl-12 col-lg-12">
