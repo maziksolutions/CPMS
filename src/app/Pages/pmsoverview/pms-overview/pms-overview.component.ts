@@ -1514,6 +1514,7 @@ export class PmsOverviewComponent implements OnInit {
     }
   }
 
+
   exportAsXLSXData(data: any[], exceltype, seletedvesselidexcel): void {
     var vesselSelected = this.vessels.filter(x => x.vesselId == seletedvesselidexcel)[0].vesselName;
     data = data.map(item => ({
@@ -1521,12 +1522,9 @@ export class PmsOverviewComponent implements OnInit {
     }));
 
     this.exportExcelService.exportAsExcelFile(data,
-
-
       exceltype == "CriticalSpare"
         ? 'Critical Spare Report '
         : 'OwnerEssential Report',
-
 
       exceltype == "CriticalSpare"
         ? 'ASM - Critical Spare list'
@@ -1534,12 +1532,12 @@ export class PmsOverviewComponent implements OnInit {
         + vesselSelected);
   }
 
-
   exportOverDue(data: any[]): void {
     data.forEach((item) => {
       if(item.counterUpdateDate!=null && item.counterUpdateDate!=undefined)
-
         item.counterUpdateDate=moment(new Date(item.counterUpdateDate)).format("DD-MMM-YYYY")
+      if(item.syncFromVessel!=null && item.syncFromVessel!=undefined)
+        item.syncFromVessel=moment(new Date(item.syncFromVessel)).format("DD-MMM-YYYY")
 
       delete item.vesselId,delete item.id
     })
