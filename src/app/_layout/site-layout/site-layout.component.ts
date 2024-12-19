@@ -1,6 +1,7 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum, pmsStepEnum, registerNavEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -72,12 +73,51 @@ export class SiteLayoutComponent implements OnInit {
   sepValid:boolean = false;
   sepPassForm: FormGroup;
 
+  userActivity;
+  userInactive: Subject<any> = new Subject();
+
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService
     , private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
+
+    this.setTimeout();
+    this.userInactive.subscribe(() => {
+
+      console.log("Kirty")
+      localStorage.clear();
+      location.reload();      
+    });
   }
+
+  clearTimeout() {
+    if (this.userActivity) {
+      clearTimeout(this.userActivity);
+    }
+  }
+
+   setTimeout() {
+      this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
+    //  this.userActivity = setTimeout(() => this.userInactive.next(undefined), 5000);      
+    }
+  
+    @HostListener('window:mousemove')
+    @HostListener('window:click')
+    @HostListener('window:keydown')
+    @HostListener('window:keyup')
+    @HostListener('window:wheel')
+    refreshUserState() {    
+      
+        if (this.sepValid) {
+          this.clearTimeout();
+          this.setTimeout();
+        } else {
+          this.clearTimeout(); // Stop the timeout if sepValid is false
+        }      
+    } 
+
+
   ngOnInit(): void {
     this.purchaseUrl=environment.purl; 
     this.accountUrl=environment.aurl; 
