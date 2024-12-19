@@ -512,7 +512,7 @@ export class CertificateExplorerComponent implements OnInit {
 
 
   applyFilter() {
-    this.searchForm.controls.type.setValue('');
+    this.searchForm.controls.type.setValue('Default');
     this.page = 1; this.pageNumber = 0;
     this.loadData(this.flag);
     // this.onPageChange(event);
