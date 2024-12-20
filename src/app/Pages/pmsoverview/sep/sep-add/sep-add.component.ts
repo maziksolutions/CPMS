@@ -63,12 +63,12 @@ export class SepAddComponent implements OnInit {
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnDestroy() {
-    $('#SEPList').removeClass('active');
+    $('#sep').removeClass('active');
     }
 
   ngOnInit(): void {
 
-    $('#SEPList').addClass('active'); 
+    $('#sep').addClass('active'); 
 
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
@@ -1059,7 +1059,7 @@ if(categoryId>0 && this.categories!=null)
 
 //#region Comments Attachment
 
-openAttachmentPopup(defectRemarkId, vesselId,userId) {
+openAttachmentPopup(defectRemarkId,userId) {
   if(this.DefectStatus=='Closed'){
     $("#openAttachmentModal").modal('hide');
   }else{
@@ -1067,7 +1067,6 @@ openAttachmentPopup(defectRemarkId, vesselId,userId) {
     this.CommentUserId = userId;
   $("#openAttachmentModal").modal('show');
   this.DefectRemarksId = defectRemarkId;
-  this.VesselId = vesselId;
   (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
   (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
   this.loadCommentAttachment(0);

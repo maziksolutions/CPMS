@@ -36,7 +36,7 @@
                   <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputDefect()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                 <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"  
-                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                pTooltip="Postpone SEP" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
                 
                             <button type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" href="javascript:void(0)"  title="" (click)="AddDefect()"  data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
@@ -49,7 +49,7 @@
                                  <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()"
                                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                      class="fas fa-trash-restore text-primary"></i></a>
-                                     <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"  data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true" aria-controls="collapseTile"><i class="fas fa-chart-line"></i></button>
+                                     <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"  data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true" aria-controls="collapseTile" pTooltip="SEP Statistics" tooltipPosition="bottom"><i class="fas fa-chart-line"></i></button>
                                      <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDefect()"
                            aria-label=""><i
                               class="fas fa-file-excel"></i></a>
@@ -98,49 +98,34 @@
 
   <div class="accordion-collapse collapse mb-3" id="collapseTile" aria-labelledby="heading1" data-bs-parent="#accordionExample">
     <div class="accordion-body p-0">
-      <div class="row g-3 mb-1">
-        <div class="col-sm-6 col-md-6">
-          <div class="card" >
-            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);"> </div>
-            <div class="card-body">
-              <div class="row flex-between-center">
-                <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2">&nbsp; SEP Details</h6>                 
-                </div>
-              </div> 
-                <div class="col-auto form-inline mt-2">
-                  <h4 class="fs-3 fw-normal text-700" style="text-align: right;"></h4>
-                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
-                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.openDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.closeDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.completedDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
-              </div>
+      <div class="card">
+        <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-2.png);"> </div>
+        <div class="card-body p-0" style="padding: 0 !important;">
+          <ul class="mb-0 list-unstyled">
+            <li class="alert mb-0 rounded-0 py-2 px-3 border-top border-x-0 border-top-0">
+              <div class="form-inline">
+                <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Defect Details ></h6> 
+                <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
+                <span  class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open - {{this.openDefectCount}}</span>&nbsp;
+                <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed - {{this.closeDefectCount}}</span>&nbsp;
+                <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Completed - {{this.completedDefectCount}}</span>&nbsp;
+                <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total - {{this.PageTotalDefectList}}</span>
             </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-6">
-          <div class="card" >
-            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
-            <div class="card-body">
-              <div class="row flex-between-center">
-                <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Critical SEP Details</h6>                 
-                </div>
-              </div>
-                <div class="col-auto form-inline mt-2">                  
-                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp;
-                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.criticalOpenDefect}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.criticalCloseDefectCount}}</span>&nbsp;
-                  <br>
-                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
-                  
-              </div>
+            </li>
+            <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
+              <div class="form-inline">   
+                <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Critical Defect Details ></h6>
+                <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp;
+                <span  class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open - {{this.criticalOpenDefect}}</span>&nbsp;
+                <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed - {{this.criticalCloseDefectCount}}</span>&nbsp;
+                <br>
+                <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
+                <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total - {{this.PageTotalDefectList}}</span>
+                
             </div>
-          </div>
+            </li>
+          </ul>
         </div>
-        
       </div>
     </div>
   </div> 
@@ -204,7 +189,7 @@
                               </th>
                               <th pSortableColumn="categoryName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
-                                  Defect Category
+                                  SEP Category
                                   <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="categoryName"></p-sortIcon>
                                 </div>      

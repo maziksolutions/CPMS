@@ -210,9 +210,12 @@ selectionDefectPostpone: any[];
     clearTimeout(this.userActivity);
     this.setTimeout();
   }
-
+  ngOnDestroy() {
+    $('#sep').removeClass('active');
+  }
  
   ngOnInit(): void {
+    $('#sep').addClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -727,7 +730,7 @@ selectionDefectPostpone: any[];
         this.PageTotalDefectList = response.total;
         this.PageTotalDefect = this.UnReadCount.length;
       
-        this.openDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.critical!=true).length;
+        this.openDefectCount = response.data.filter(x=>x.defectStatus ==='Open').length;
         this.closeDefectCount = response.data.filter(x=>x.defectStatus ==='Closed' && x.critical!=true).length;
         this.overdueDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.overdue ===true && x.critical!=true).length;
         this.completedDefectCount = response.data.filter(x=>x.defectStatus ==='Completed' && x.critical!=true).length;
@@ -880,17 +883,19 @@ this.criticalCloseDefectCount = response.data.filter(x=>x.defectStatus ==='Close
         if (response.data.length == 0)
           this.swal.info('No data to Export');
         else
-          this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
+          this.exportAsXLSXSEP(JSON.parse(JSON.stringify(response.data)));
 
       });
   }
-  exportAsXLSXDefect(data: any[]): void {
+  exportAsXLSXSEP(data: any[]): void {
     data = data.map(item => ({
       // VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
-      VesselName: item.vesselName,  Description: item.defectDescription,
-      ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
-      DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"), JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
+      VesselName: item.vesselName, Reference:item.defectNumber,Status: item.defectStatus,Category: item.categoryName,ShipComponent: item.shipComponentName, Description: item.defectDescription,
+      AssignedTo: item.roleName,
+      ShoreAssistenceRequired: item.shoreAssistenceRequired, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
+      //   DefectType: item.defectType,
+      // DefectSeverity: item.defectSeverity, 
+      //  JobAssignedOn: item.jobAssignedType,  
 
 
     }))

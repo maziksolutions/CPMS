@@ -692,7 +692,7 @@
           this.PageTotalDefectList = response.total
           this.PageTotalDefect = this.UnReadCount.length;
 
-          this.openDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.critical!=true).length;
+          this.openDefectCount = response.data.filter(x=>x.defectStatus ==='Open').length;
         this.closeDefectCount = response.data.filter(x=>x.defectStatus ==='Closed' && x.critical!=true).length;
         this.overdueDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.overdue ===true && x.critical!=true).length;
         this.completedDefectCount = response.data.filter(x=>x.defectStatus ==='Completed' && x.critical!=true).length;
