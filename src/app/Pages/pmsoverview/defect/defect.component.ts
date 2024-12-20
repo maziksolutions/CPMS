@@ -181,11 +181,12 @@
     inProgresDefectCount: any;
     completedDefectCount:number=0;criticalOpenDefect:number=0;criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
 
+
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
     }
    
-    ngOnInit(): void {
+    ngOnInit(): void {    
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined) {
         this.swal.infoPopUp("Your session has expired. please log in again to continue")

@@ -60,6 +60,7 @@ export class AddDefectManagementComponent implements OnInit {
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
 
   ngOnInit(): void {
+    
     $('#defect').addClass('active');
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
@@ -199,6 +200,8 @@ if(this.targetLoc=='Vessel'){
     this.CommentEditButton=false;
     this.isMultiSelectDisable = true;
     $("input").attr("disabled", true);
+    $(".disable-class").attr("disabled", false);
+
      $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
     $("select").attr("disabled", true);
@@ -236,6 +239,7 @@ if(this.targetLoc=='Vessel'){
     this.CommentEditButton=true;
     this.isMultiSelectDisable = false;
     $("input").attr("disabled", false);
+    $(".disable-class").attr("disabled", false);
     $("select").attr("disabled", false);
     $("textarea").attr("disabled", false);
     $("#btnSubmit").attr("dirty", false);

@@ -119,6 +119,7 @@ export class SiteLayoutComponent implements OnInit {
 
 
   ngOnInit(): void {
+    $(".disable-class").attr("disabled", false);
     this.purchaseUrl=environment.purl; 
     this.accountUrl=environment.aurl; 
 

@@ -952,15 +952,7 @@ aria-hidden="true">
             <div class="col-md-12 mb-2">
               <div class="form-group">
                 <label>SEP Password <span class="astrik">*</span></label>
-                <input type="password" class="form-control" formControlName="sepPassword">
-                <!-- <span *ngIf="fm.newpassword.errors?.required && (fm.newpassword.dirty || fm.newpassword.touched)"
-                  class="error-msg">new password is required</span> -->
-                <!-- <span class="error-msg" style="color: maroon;"
-                  *ngIf="fm.newpassword.errors?.pattern && (fm.newpassword.dirty || fm.newpassword.touched)">
-                  Password must contain at least one number, one special character, one uppercase and a
-                  lowercase letter and at least 8 characters<br />Password cannot
-                  contain whitespace
-                </span> -->
+                <input type="password" class="form-control disable-class" formControlName="sepPassword">                
               </div>
             </div>
           </div>
