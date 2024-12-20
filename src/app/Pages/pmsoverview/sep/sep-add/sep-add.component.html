@@ -42,7 +42,7 @@
 
           <button
           *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
-          type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+          type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Move to Defect" tooltipPosition="bottom"
           aria-label="" (click)="ChangeToDefect()"><i class="fas fa-sign-out-alt"></i></button>
 
   
@@ -461,7 +461,7 @@
                                 </div>
                    <ul class="position-relative list-inline mb-0 text-400 ms-2">
   
-                                  <li class="list-inline-item" *ngIf="(item.isFileAttached>0 && this.userId!=item.userId)|| (this.userId==item.userId) "><a class="chat-option"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Attachment" href="javascript:void(0)" (click)="openAttachmentPopup(item.defectRemarkId,item.vesselId,item.userId)" tooltipPosition="bottom"><span [ngClass]="{attached:item.isFileAttached>0}" class="fas fa-paperclip"></span></a></li>
+                                  <li class="list-inline-item" *ngIf="(item.isFileAttached>0 && this.userId!=item.userId)|| (this.userId==item.userId) "><a class="chat-option"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Attachment" href="javascript:void(0)" (click)="openAttachmentPopup(item.defectRemarkId,item.userId)" tooltipPosition="bottom"><span [ngClass]="{attached:item.isFileAttached>0}" class="fas fa-paperclip"></span></a></li>
   
                                   <li *ngIf="this.CommentEditButton==true && (item.userId==userId ||  rights.editDefectComment == true)" class="list-inline-item"><a class="chat-option" data-bs-toggle="tooltip" href="javascript:void(0)" pTooltip="Edit" (click)="editComment(item.defectRemarkId,item.remarks,item.remarksDate)" tooltipPosition="bottom"data-bs-placement="top" ><span class="fas fa-edit"></span></a></li>
                                 </ul>
@@ -523,7 +523,7 @@
         </div>
         <div class="col-lg-6">
           <!-- <div class="form-check form-switch"> -->
-          <h6 class="text-900 mb-1">Defect Attachments &nbsp;
+          <h6 class="text-900 mb-1">SEP Attachments &nbsp;
             <!-- <div class="form-group mb-0"> -->
               <div class="form-check form-switch d-inline-block m-0" style="min-height: auto;"> 
                 <!-- <label class="form-check-label text-bold-600" for="">Owner Essential</label> -->
