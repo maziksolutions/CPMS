@@ -27,29 +27,38 @@
                   <option value="2">All Data</option>
                 </select>
                 <span class="p-l-10 p-r-10 mm-t-3">|</span>
+               
                 <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilterDefect()"
                 placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput> 
-              <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilterDefect()"
+            
+                <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilterDefect()"
                 style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
                   aria-hidden="true"></i></button>
+
                   <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputDefect()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"  
+                
+                <a class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()" *ngIf="this.targetLoc != 'Vessel'" 
                 pTooltip="Postpone SEP" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
                 
-                            <button type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" href="javascript:void(0)"  title="" (click)="AddDefect()"  data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
-                             <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                            <button type="button" *ngIf="this.targetLoc != 'Vessel'"  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" href="javascript:void(0)"  title="" (click)="AddDefect()"  data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
+
+                             <a *ngIf="this.targetLoc != 'Vessel' && rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
                              data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                                  class="fas fa-trash text-danger"></i></a>
-                                 <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()"
+
+                                 <a *ngIf="this.targetLoc != 'Vessel' && rights?.deleteRight && docStatusDef.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()"
                                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                      class="fas fa-trash-restore text-primary"></i></a>
+
                                  <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()"
                                  data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                      class="fas fa-trash-restore text-primary"></i></a>
+
                                      <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"  data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true" aria-controls="collapseTile" pTooltip="SEP Statistics" tooltipPosition="bottom"><i class="fas fa-chart-line"></i></button>
+                                     
                                      <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDefect()"
                            aria-label=""><i
                               class="fas fa-file-excel"></i></a>

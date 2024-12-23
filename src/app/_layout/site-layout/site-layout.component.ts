@@ -83,9 +83,7 @@ export class SiteLayoutComponent implements OnInit {
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
 
     this.setTimeout();
-    this.userInactive.subscribe(() => {
-
-      console.log("Kirty")
+    this.userInactive.subscribe(() => {    
       localStorage.clear();
       location.reload();      
     });
@@ -98,7 +96,7 @@ export class SiteLayoutComponent implements OnInit {
   }
 
    setTimeout() {
-      this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
+      // this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
     //  this.userActivity = setTimeout(() => this.userInactive.next(undefined), 5000);      
     }
   

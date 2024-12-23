@@ -218,20 +218,17 @@
         vesselId: [''],
         assigneTo: [''],
       });  
-      
+      this.targetLoc = environment.location;
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
+        this.vesselName = environment.vesselname;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
       }
       
       this.loadFleetVessels();
       this.loadUsers();
-      this.loadReasonMasterofDefect();
-      this.targetLoc = environment.location;
-      if (environment.location == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.vesselName = environment.vesselname;
-      }
+      this.loadReasonMasterofDefect(); 
+     
       this.defectForm = this.fb.group({
         pageSize: [this.rowsDefect],
         pageNumber: [''],

@@ -215,6 +215,7 @@ selectionDefectPostpone: any[];
   }
  
   ngOnInit(): void {
+    this.targetLoc = environment.location;
     $('#sep').addClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
@@ -247,33 +248,6 @@ selectionDefectPostpone: any[];
       vesselId: [''],
       assigneTo: [''],
     });  
-    
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.searchForm.controls.vesselId.setValue(environment.vesselId);
-    }
-    this.loadRights();
-    this.loadFleetVessels();
-    this.loadUsers();
-    this.loadReasonMasterofDefect();
-    this.targetLoc = environment.location;
-    if (environment.location == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.vesselName = environment.vesselname;
-    }
-    this.defectForm = this.fb.group({
-      pageSize: [this.rowsDefect],
-      pageNumber: [''],
-      status: ['0'],
-      keyword: [''],
-      vesselId: [this.VesselId],
-      fleetId: [''],
-      excel: [''],
-      rights: [''],
-      isChanged: [2],
-      type: [''],
-    });
-
     this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
@@ -287,6 +261,30 @@ selectionDefectPostpone: any[];
       selectDueDate: [''],
       jobType: [''],
     });
+    
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.vesselName = environment.vesselname;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
+    }
+    this.loadRights();
+    this.loadFleetVessels();
+    this.loadUsers();
+    this.loadReasonMasterofDefect();
+    this.defectForm = this.fb.group({
+      pageSize: [this.rowsDefect],
+      pageNumber: [''],
+      status: ['0'],
+      keyword: [''],
+      vesselId: [this.VesselId],
+      fleetId: [''],
+      excel: [''],
+      rights: [''],
+      isChanged: [2],
+      type: [''],
+    });
+
+    
     this.isMultiSelectDisable = false; 
     this.loadPriority();  
     this.loadDefectData(0);
