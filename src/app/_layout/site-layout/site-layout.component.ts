@@ -10,6 +10,14 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+
+import { Injectable } from '@angular/core';
+
+export enum IdleUserTimes {
+  IdleTime = 120000,
+  CountdownTime = 120000
+}
+
 declare let Swal, PerfectScrollbar: any, $: any;
 @Component({
   selector: 'app-site-layout',
@@ -76,46 +84,114 @@ export class SiteLayoutComponent implements OnInit {
   userActivity;
   userInactive: Subject<any> = new Subject();
 
+  private timeoutId: any;
+  private countdownId: any;
+  private countdownValue: number;
+
+  
+
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService
     , private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
 
-    this.setTimeout();
-    this.userInactive.subscribe(() => {
 
-      console.log("Kirty")
-      localStorage.clear();
-      location.reload();      
-    });
+    if (this.sepValid) {
+      this.startIdleTimer();
+    }   
+
+    // this.setTimeout();
+    // this.userInactive.subscribe(() => {
+
+    //   console.log("Kirty")
+    //   localStorage.clear();
+    //   location.reload();      
+    // });
+
+
   }
 
-  clearTimeout() {
-    if (this.userActivity) {
-      clearTimeout(this.userActivity);
-    }
-  }
+  // clearTimeout() {
+  //   if (this.userActivity) {
+  //     clearTimeout(this.userActivity);
+  //   }
+  // }
 
-   setTimeout() {
-      this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
-    //  this.userActivity = setTimeout(() => this.userInactive.next(undefined), 5000);      
-    }
+  //  setTimeout() {
+  //     this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
+  //   //  this.userActivity = setTimeout(() => this.userInactive.next(undefined), 5000);      
+  //   }
   
-    @HostListener('window:mousemove')
-    @HostListener('window:click')
-    @HostListener('window:keydown')
-    @HostListener('window:keyup')
-    @HostListener('window:wheel')
-    refreshUserState() {    
+  //   @HostListener('window:mousemove')
+  //   @HostListener('window:click')
+  //   @HostListener('window:keydown')
+  //   @HostListener('window:keyup')
+  //   @HostListener('window:wheel')
+  //   refreshUserState() {    
+  //     debugger
+  //       if (this.sepValid) {
+  //         this.clearTimeout();
+  //         this.setTimeout();
+  //       } else {
+  //         this.clearTimeout(); // Stop the timeout if sepValid is false
+  //       }      
+  //   } 
+
+  @HostListener('window:mousemove')
+  @HostListener('window:click')
+  @HostListener('window:keypress')
+  @HostListener('window:DOMMouseScroll')
+  @HostListener('window:mousewheel')
+  @HostListener('window:touchmove')
+  @HostListener('window:MSPointerMove')
+  onUserActivity() {
+    this.reset();
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent) {
+    this.reset(); // Reset timer for any key press
+  }
+
+
+   reset() {
+    clearTimeout(this.timeoutId);
+    clearTimeout(this.countdownId);
+    if (this.sepValid) {
       
-        if (this.sepValid) {
-          this.clearTimeout();
-          this.setTimeout();
-        } else {
-          this.clearTimeout(); // Stop the timeout if sepValid is false
-        }      
-    } 
+      this.startIdleTimer(); // Restart the idle timer only if sepValid is true
+    }
+  }
+
+  startIdleTimer() {
+    
+    if (!this.sepValid) return; // Ensure timer doesn't start if sepValid is false
+
+    this.timeoutId = setTimeout(() => {
+      console.log('Inactivity detected');
+      this.startCountdown();
+    }, IdleUserTimes.IdleTime);
+  }
+
+  startCountdown() {
+    this.countdownValue = IdleUserTimes.CountdownTime / 1000;
+    this.countdownId = setInterval(() => {
+      this.countdownValue--;
+      console.log('You will logout in:', this.countdownValue, 'seconds');
+      if (this.countdownValue <= 0) {
+        clearInterval(this.countdownId);
+        console.log('User idle');
+        this.userInactive.next(true);
+        localStorage.clear();
+        location.reload();      
+
+      }
+    }, 1000);
+  }
+
+
+
 
 
   ngOnInit(): void {
@@ -504,7 +580,7 @@ export class SiteLayoutComponent implements OnInit {
       Swal.fire('Error', 'Please enter the password.', 'error');
       return;
     }
-    debugger
+    
     const enteredPassword = this.sepPassForm.get('sepPassword')?.value;
     const staticPassword = 'Admin@123';
 
