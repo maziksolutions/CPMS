@@ -95,7 +95,6 @@ export class DataSyncLogComponent implements OnInit{
       .subscribe(response => {
         this.flag = status;
         this.importDataSource = response.data;
-        console.log("......",this.importDataSource)
         this.PageTotal = response.total;
       });
   }
@@ -146,7 +145,6 @@ export class DataSyncLogComponent implements OnInit{
     if (response.data.length == 0)
       this.swal.info('No data to Export');
     else
-    console.log("datacheck",response.data)
       this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
     });
   }
@@ -172,11 +170,9 @@ export class DataSyncLogComponent implements OnInit{
     this.efm.pageSize.setValue(this.rows);
     this.userManagementService.getExportdataDetailss(this.eSearchForm.value)
     .subscribe((response) => {
-      console.log("a",response.data)
     if (response.data.length == 0)
       this.swal.info('No data to Export');
     else
-    console.log("aa",response.data)
       this.exportAsXLSXExpo(JSON.parse(JSON.stringify(response.data)));
     });
   }
