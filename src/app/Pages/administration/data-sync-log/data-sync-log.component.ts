@@ -58,8 +58,8 @@ export class DataSyncLogComponent implements OnInit{
     this.loadVesselss();   
       }
 
-  get ifm() { return this.iSearchForm.controls };
-  get efm() { return this.eSearchForm.controls };
+    get ifm() { return this.iSearchForm.controls };
+    get efm() { return this.eSearchForm.controls };
 
 
   
@@ -150,18 +150,15 @@ export class DataSyncLogComponent implements OnInit{
       this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
     });
   }
-  exportAsXLSX(data: any[]): void {
-    // data.forEach((item) => {
-    //   delete item.id
-    // })
-    // this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
 
+  exportAsXLSX(data: any[]): void {   
 
-    data = data.map(item => ({
-           Vessel: item.vesselName, DataImportStatus: item.dataImportStatus, DocumentFileName: item.documentFileName, DocumentImportStatus: item.documentImportStatus, FromTime: moment(new Date(item.fromTime)).format("DD-MMM-YYYY"),ToTime: moment(new Date(item.toTime)).format("DD-MMM-YYYY")           
+    data = data.map(item => ({       
+      Vessel: item.vesselName || (item.vessel ? item.vessel.vesselName : 'N/A'), DataImportStatus: item.dataImportStatus, DocumentFileName: item.documentFileName, DocumentImportStatus: item.documentImportStatus, FromTime: moment(new Date(item.fromTime)).format("DD-MMM-YYYY"),ToTime: moment(new Date(item.toTime)).format("DD-MMM-YYYY")           
       
           }))
           data.forEach((item) => {
+          //  item.vessel = item.vessel.vesselName;
             delete item.id, delete item.isDeleted, delete item.vesselId
           })
           this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
@@ -192,7 +189,7 @@ export class DataSyncLogComponent implements OnInit{
     // this.exportExcelService.exportAsExcelFile(data, 'Export Data', 'Export Data');
 
     data = data.map(item => ({
-      Vessel: item.vesselName, DataImportStatus: item.dataFilename, DocumentFileName: item.documentFileName, FromTime: moment(new Date(item.fromTime)).format("DD-MMM-YYYY"),ToTime: moment(new Date(item.toTime)).format("DD-MMM-YYYY"),  SentStatus: item.sentStatus,  
+     Vessel: item.vesselName || (item.vessel ? item.vessel.vesselName : 'N/A'), DataImportStatus: item.dataFilename, DocumentFileName: item.documentFileName, FromTime: moment(new Date(item.fromTime)).format("DD-MMM-YYYY"),ToTime: moment(new Date(item.toTime)).format("DD-MMM-YYYY"),  SentStatus: item.sentStatus,  
  
      }))
      data.forEach((item) => {
