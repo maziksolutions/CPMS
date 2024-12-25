@@ -36,11 +36,11 @@
                   </option>
                 </select>
 
-                <span>|</span>
+                
                 <input type="date" class="form-control form-small" formControlName="fromTime">
-                <span>|</span>
+                
                 <input type="date"  class="form-control form-small" formControlName="toTime" (change)="filteredData()">
-                <span>|</span>
+                
                 <select 
                 class="form-control form-small form-select" formControlName="dataImportStatus" (change)="filteredData()">
                 <option value="0" disabled>Select Status</option>
@@ -49,7 +49,7 @@
                 <option value="NA">NA</option>                                
               </select>
 
-              <span>|</span>             
+                          
 
               <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"  pTooltip="Extract" tooltipPosition="bottom" (click)="extrectFileClick(0)" aria-label=""><i class="fas fa-file-archive" aria-hidden="true"></i>
               </a>
