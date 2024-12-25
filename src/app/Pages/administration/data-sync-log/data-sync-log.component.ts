@@ -4,6 +4,10 @@ import { RightsModel } from '../../Models/page-rights';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { DatePipe } from '@angular/common';
+import * as moment from 'moment';
+
 @Component({
   selector: 'app-data-sync-log',
   templateUrl: './data-sync-log.component.html',
@@ -15,9 +19,11 @@ export class DataSyncLogComponent implements OnInit{
   exportDataSource:any[];rights:RightsModel;
   PageTotal: any;PageTotal2: any; pageNumber: number = 0;
   rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup;
+  vessels: any;
+  vesselsE: any;
   constructor(
     private exportExcelService: ExportExcelService,private fb: FormBuilder,
-     private userManagementService: UserManagementService,private swal: SwalToastService,
+     private userManagementService: UserManagementService,private swal: SwalToastService,private vesselManagementService: VesselManagementService,private datePipe: DatePipe
   ) { }
 
   ngOnInit(): void {
@@ -30,31 +36,66 @@ export class DataSyncLogComponent implements OnInit{
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
-      excel: ['']
+      excel: [''],
+      vesselId:['0'],
+      dataImportStatus:['0'],
+      fromTime:[''],
+      toTime:[''],
     });
     this.eSearchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
-      excel: ['']
+      excel: [''],
+      vesselId:['0'],
+      dataImportStatus:['0'],
+      fromTime:[''],
+      toTime:[''],
+      
     });
-this.loadImportData(0);
-this.loadExportData(0);
-  }
+    this.loadImportData(0);
+    this.loadExportData(0);
+    this.loadVesselss();   
+      }
 
   get ifm() { return this.iSearchForm.controls };
   get efm() { return this.eSearchForm.controls };
 
 
+  
+  loadVesselss(){
+    this.vesselManagementService.getVessels(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.vessels = response.data;      
+        this.vesselsE = response.data;      
+      } 
+    });
+  }
+
+  filteredData(){    
+   this.loadImportData(0);
+  }
+
+  filteredDataExport(){    
+   this.loadExportData(0);
+  }
 
   loadImportData(status: number) {
-this.ifm.excel.setValue('False');
-this.ifm.pageNumber.setValue(this.pageNumber);
-this.ifm.pageSize.setValue(this.rows);
+    
+    if(this.ifm.dataImportStatus.value=='NA'){
+      this.ifm.dataImportStatus.setValue(null);
+    }
+
+  this.ifm.excel.setValue('False');
+  this.ifm.pageNumber.setValue(this.pageNumber);
+  this.ifm.pageSize.setValue(this.rows);
+  debugger
     this.userManagementService.getImportdataDetailss(this.iSearchForm.value)
       .subscribe(response => {
         this.flag = status;
         this.importDataSource = response.data;
+        console.log("......",this.importDataSource)
         this.PageTotal = response.total;
       });
   }
@@ -69,6 +110,11 @@ this.ifm.pageSize.setValue(this.rows);
     }
 }
   loadExportData(status: number) {
+
+    if(this.efm.dataImportStatus.value=='NA'){
+      this.efm.dataImportStatus.setValue(null);
+    }
+
     this.efm.excel.setValue('False');
     this.efm.pageNumber.setValue(this.pageNumber);
     this.efm.pageSize.setValue(this.rows);
@@ -79,6 +125,7 @@ this.ifm.pageSize.setValue(this.rows);
         this.PageTotal2 = response.total;
       });
   }
+
   onPageChange2(event: any) {
     if (event == undefined) {
 
@@ -91,22 +138,35 @@ this.ifm.pageSize.setValue(this.rows);
 }
   generateExcelImport() {
     this.ifm.excel.setValue('True');
-this.ifm.pageNumber.setValue(this.pageNumber);
-this.ifm.pageSize.setValue(this.rows);
+    this.ifm.pageNumber.setValue(this.pageNumber);
+    this.ifm.pageSize.setValue(this.rows);
     this.userManagementService.getImportdataDetailss(this.iSearchForm.value)
     .subscribe((response) => {
 
     if (response.data.length == 0)
       this.swal.info('No data to Export');
     else
+    console.log("datacheck",response.data)
       this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
     });
   }
   exportAsXLSX(data: any[]): void {
-    data.forEach((item) => {
-      delete item.id
-    })
-    this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
+    // data.forEach((item) => {
+    //   delete item.id
+    // })
+    // this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
+
+
+    data = data.map(item => ({
+           Vessel: item.vesselName, DataImportStatus: item.dataImportStatus, DocumentFileName: item.documentFileName, DocumentImportStatus: item.documentImportStatus, FromTime: moment(new Date(item.fromTime)).format("DD-MMM-YYYY"),ToTime: moment(new Date(item.toTime)).format("DD-MMM-YYYY")           
+      
+          }))
+          data.forEach((item) => {
+            delete item.id, delete item.isDeleted, delete item.vesselId
+          })
+          this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
+          
+
   }
 
   generateExcelExport() {
@@ -115,18 +175,30 @@ this.ifm.pageSize.setValue(this.rows);
     this.efm.pageSize.setValue(this.rows);
     this.userManagementService.getExportdataDetailss(this.eSearchForm.value)
     .subscribe((response) => {
-
+      console.log("a",response.data)
     if (response.data.length == 0)
       this.swal.info('No data to Export');
     else
+    console.log("aa",response.data)
       this.exportAsXLSXExpo(JSON.parse(JSON.stringify(response.data)));
     });
   }
+
   exportAsXLSXExpo(data: any[]): void {
-    data.forEach((item) => {
-      delete item.rid
-    })
-    this.exportExcelService.exportAsExcelFile(data, 'Export Data', 'Export Data');
+    // data.forEach((item) => {           
+    //   item.vessel = item.vessel;      
+    //   delete item.rid, delete item.vesselId, delete item.recDate
+    // })
+    // this.exportExcelService.exportAsExcelFile(data, 'Export Data', 'Export Data');
+
+    data = data.map(item => ({
+      Vessel: item.vesselName, DataImportStatus: item.dataFilename, DocumentFileName: item.documentFileName, FromTime: moment(new Date(item.fromTime)).format("DD-MMM-YYYY"),ToTime: moment(new Date(item.toTime)).format("DD-MMM-YYYY"),  SentStatus: item.sentStatus,  
+ 
+     }))
+     data.forEach((item) => {
+       delete item.id, delete item.isDeleted, delete item.vesselId
+     })
+     this.exportExcelService.exportAsExcelFile(data, 'Import Data', 'Import Data');
   }
 
   extrectFileClick(status){

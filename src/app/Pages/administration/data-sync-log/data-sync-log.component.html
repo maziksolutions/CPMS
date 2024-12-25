@@ -24,10 +24,33 @@
   <div class="tab-content border-top py-0" id="myTabContent">
     <div class="tab-pane fade active show" id="tab1" role="tabpanel">
         <div class="row">
-            <div class="col-lg-8"></div>
-            <div class="col-lg-4">
-            <div class="form-inline float-end mt-2">
-                
+            <div class="col-lg-4"></div>
+            <div class="col-lg-8">
+            <form [formGroup]="iSearchForm"> <div class="form-inline float-end my-2">
+                  <select 
+                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" 
+                  (change)="filteredData()">
+                  <option value="0" disabled>Select Ship</option>
+                  <option *ngFor="let item of vessels" [value]="item.vesselId">
+                    {{ item.vesselName | titlecase }}
+                  </option>
+                </select>
+
+                <span>|</span>
+                <input type="date" class="form-control form-small" formControlName="fromTime">
+                <span>|</span>
+                <input type="date"  class="form-control form-small" formControlName="toTime" (change)="filteredData()">
+                <span>|</span>
+                <select 
+                class="form-control form-small form-select" formControlName="dataImportStatus" (change)="filteredData()">
+                <option value="0" disabled>Select Status</option>
+                <option value="Success">Success</option>
+                <option value="Fail">Fail</option>
+                <option value="NA">NA</option>                                
+              </select>
+
+              <span>|</span>             
+
                 <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"  pTooltip="Extract" tooltipPosition="bottom"
                 (click)="extrectFileClick(0)" aria-label=""><i class="fas fa-file-archive" aria-hidden="true"></i>
               </a>
@@ -35,7 +58,11 @@
                 <a class="px-2 m-t-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
                    (click)="generateExcelImport()" aria-label=""><i
                             class="fas fa-file-excel"></i></a>
-            </div>
+             
+            
+                
+               
+            </div></form>
         </div>
         </div>
         <div class="row">
@@ -149,14 +176,51 @@
 
     <div class="tab-pane fade" id="tab2" role="tabpanel">
         <div class="row">
-            <div class="col-lg-8"></div>
-            <div class="col-lg-4">
-            <div class="form-inline float-end mt-2">
+            <!-- <div class="col-lg-8"></div> -->
+
+
+            <div class="col-lg-4"></div>
+            <div class="col-lg-8">
+            <form [formGroup]="eSearchForm"> <div class="form-inline float-end my-2">
+                  <select 
+                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" 
+                  (change)="filteredDataExport()">
+                  <option value="0" disabled>Select Ship</option>
+                  <option *ngFor="let item of vesselsE" [value]="item.vesselId">
+                    {{ item.vesselName | titlecase }}
+                  </option>
+                </select>
+
+                <span>|</span>
+                <input type="date" class="form-control form-small" formControlName="fromTime">
+                <span>|</span>
+                <input type="date"  class="form-control form-small" formControlName="toTime" (change)="filteredDataExport()">
+                <span>|</span>
+
+                <select class="form-control form-small form-select" formControlName="dataImportStatus" (change)="filteredDataExport()">
+                <option value="0" disabled>Select Status</option>
+                <option value="Success">Success</option>
+                <option value="Fail">Fail</option>
+                <option value="NA">NA</option>                
+              </select>
+
+              <a class="px-2 m-t-1" style="color: green;" type="button"  (click)="generateExcelExport()"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+              aria-label=""><i
+                  class="fas fa-file-excel"></i></a>   
+               
+            </div>
+          </form>
+        </div>
+
+          <!--  <div class="col-lg-4">
+             <div class="form-inline float-end mt-2">
                 <a class="px-2 m-t-1" style="color: green;" type="button"  (click)="generateExcelExport()"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
                         aria-label=""><i
                             class="fas fa-file-excel"></i></a>
-            </div>
-        </div>
+            </div> 
+        </div>-->
+
+
         </div>
         <div class="row">
             <div class="col-xl-12 col-lg-12">
