@@ -840,6 +840,10 @@ this.slfm.isSimilar.setValue(false);
   closeJobModal() {
     $("#searchLinkjob").val('');    
     this.selectionLinkJob=[];
+    this.jsfm.keyword.setValue('');
+    this.dataSourceLinkedJob =[];
+    this.jobs = [];
+    this.totalJobLink = 0;
     $("#addJobModal").modal('hide');
   }
 
@@ -856,16 +860,17 @@ this.slfm.isSimilar.setValue(false);
     this.jsfm.pageSize.setValue(this.rows)
     this.shipmasterService.GetJobListss(this.JobLinkSearchForm.value)
       .subscribe((response) => {
-        if (response.status) {
-          this.jobs = response.data;
+        if (response.status==true) {
+          // this.jobs = response.data;
           this.dataSourceLinkedJob = response.data;
           this.totalJobLink = response.total;
-          this.ngxUiLoaderService.stop();
         }
         else {
+          this.dataSourceLinkedJob =[];
           this.jobs = [];
+          this.totalJobLink = 0;
         }
-        
+        this.ngxUiLoaderService.stop();
       },
         (error) => {
 

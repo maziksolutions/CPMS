@@ -481,7 +481,7 @@ GetJobList(vesselId, componentId):Observable<any>{
   .pipe(catchError(this.handleError));
 }
 GetJobListss(formData): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}shipJobListss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipComponentId=${formData.shipComponentId}&VesselId=${formData.vesselId}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}shipJobListss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('&','%26')}&ShipComponentId=${formData.shipComponentId}&VesselId=${formData.vesselId}`, httpOptions);
 }
 
 
