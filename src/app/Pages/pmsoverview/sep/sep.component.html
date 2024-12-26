@@ -432,7 +432,7 @@
                          {{data.vesselName}}    
                     </td>
                     <td >
-                      <a  [routerLink]="['/master/sepListadd/'+data.defectId+'/'+data.vesselId]" [ngClass]="{'red':data.isDeleted==true}" (click)="defectPostponePage()">
+                      <a  [routerLink]="['/pmsOverview/addSEP/'+data.defectId+'/'+data.vesselId]" [ngClass]="{'red':data.isDeleted==true}">
                         {{data.defectNumber}}
                       </a>
                     </td>

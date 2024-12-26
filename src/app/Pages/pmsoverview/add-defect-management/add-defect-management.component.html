@@ -47,7 +47,7 @@
           <button
             *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
             type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-            aria-label="" (click)="ChangeToSEP()"><i class="fas fa-sign-out-alt"></i></button>
+            aria-label="" pTooltip="Move to SEP" tooltipPosition="bottom" (click)="ChangeToSEP()"><i class="fas fa-sign-out-alt"></i></button>
 
 
           <button
