@@ -28,8 +28,7 @@
             <div class="col-lg-8">
             <form [formGroup]="iSearchForm"> <div class="form-inline float-end my-2">
                   <select 
-                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" 
-                  (change)="filteredData()">
+                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" >
                   <option value="0" disabled>Select Ship</option>
                   <option *ngFor="let item of vessels" [value]="item.vesselId">
                     {{ item.vesselName | titlecase }}
@@ -39,27 +38,32 @@
                 
                 <input type="date" class="form-control form-small" formControlName="fromTime">
                 
-                <input type="date"  class="form-control form-small" formControlName="toTime" (change)="filteredData()">
+                <input type="date"  class="form-control form-small" formControlName="toTime" >
                 
-                <select 
-                class="form-control form-small form-select" formControlName="dataImportStatus" (change)="filteredData()">
-                <option value="0" disabled>Select Status</option>
+                <select class="form-control form-small form-select" formControlName="dataImportStatus" >
+                <option value="0">All</option>
                 <option value="Success">Success</option>
                 <option value="Fail">Fail</option>
                 <option value="NA">NA</option>                                
-              </select>
+              </select> 
+              
+                <!-- <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Search" tooltipPosition="bottom" (click)="searchData()" aria-label="">
+                  <i class="fas fa-search"></i></a>    -->
+                
+                <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="searchData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                  aria-hidden="true"></i></button>
 
-                          
+                  <button class="btn btn-primary form-small m-r-5"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                  data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
 
               <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"  pTooltip="Extract" tooltipPosition="bottom" (click)="extrectFileClick(0)" aria-label=""><i class="fas fa-file-archive" aria-hidden="true"></i>
               </a>
 
               <a class="px-2 m-t-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcelImport()" aria-label="">
               <i class="fas fa-file-excel"></i></a>
-             
-            
-                
-               
+
             </div></form>
         </div>
         </div>
@@ -181,30 +185,38 @@
             <div class="col-lg-8">
             <form [formGroup]="eSearchForm"> <div class="form-inline float-end my-2">
                   <select 
-                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" 
-                  (change)="filteredDataExport()">
+                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" >
                   <option value="0" disabled>Select Ship</option>
                   <option *ngFor="let item of vesselsE" [value]="item.vesselId">
                     {{ item.vesselName | titlecase }}
                   </option>
                 </select>
 
-                <span>|</span>
+               
                 <input type="date" class="form-control form-small" formControlName="fromTime">
-                <span>|</span>
-                <input type="date"  class="form-control form-small" formControlName="toTime" (change)="filteredDataExport()">
-                <span>|</span>
+                
+                <input type="date"  class="form-control form-small" formControlName="toTime">               
 
-                <select class="form-control form-small form-select" formControlName="dataImportStatus" (change)="filteredDataExport()">
-                <option value="0" disabled>Select Status</option>
+                <select class="form-control form-small form-select" formControlName="dataImportStatus" >
+                <option value="0">All</option>
                 <option value="Success">Success</option>
                 <option value="Fail">Fail</option>
                 <option value="NA">NA</option>                
               </select>
 
+              <!-- <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Search" tooltipPosition="bottom" (click)="searchExtractData()" aria-label="">
+                <i class="fas fa-search"></i></a>        -->
+                
+                <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="searchExtractData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                aria-hidden="true"></i></button>
+
+                <button class="btn btn-primary form-small m-r-5"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputExtract()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+
               <a class="px-2 m-t-1" style="color: green;" type="button"  (click)="generateExcelExport()"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-              aria-label=""><i
-                  class="fas fa-file-excel"></i></a>   
+              aria-label=""><i class="fas fa-file-excel"></i></a>   
                
             </div>
           </form>

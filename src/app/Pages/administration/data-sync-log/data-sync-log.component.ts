@@ -18,8 +18,8 @@ export class DataSyncLogComponent implements OnInit{
   importDataSource:any[];selection:any[];
   exportDataSource:any[];rights:RightsModel;
   PageTotal: any;PageTotal2: any; pageNumber: number = 0;
-  rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup;
-  vessels: any;
+  rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup; page: number = 1;
+  vessels: any; 
   vesselsE: any;
   constructor(
     private exportExcelService: ExportExcelService,private fb: FormBuilder,
@@ -80,6 +80,40 @@ export class DataSyncLogComponent implements OnInit{
   filteredDataExport(){    
    this.loadExportData(0);
   }
+
+  searchData(){
+    this.loadImportData(0);
+  }
+
+  searchExtractData(){
+    this.loadExportData(0);
+  }
+
+  clearSearchInput(){
+    this.ifm.vesselId.setValue('0');
+    this.ifm.dataImportStatus.setValue('0');
+    this.ifm.fromTime.setValue('');
+    this.ifm.toTime.setValue('');    
+    this.applyFilter();
+ }
+
+  clearSearchInputExtract(){
+    this.efm.vesselId.setValue('0');
+    this.efm.dataImportStatus.setValue('0');
+    this.efm.fromTime.setValue('');
+    this.efm.toTime.setValue('');    
+    this.applyFilterExtract();
+ }
+
+ applyFilter() {
+  this.page = 1; this.pageNumber = 0;
+  this.loadImportData(0);
+}
+
+applyFilterExtract() {
+  this.page = 1; this.pageNumber = 0;
+  this.loadExportData(0);
+}
 
   loadImportData(status: number) {
     
