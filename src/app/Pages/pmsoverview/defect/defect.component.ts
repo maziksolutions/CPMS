@@ -40,7 +40,7 @@
   export class DefectComponent {
     SimplePagination: string; SimplePaginationByCard: string;
    
-    
+    totalDefectCount:number=0;totalCriticalDefectCount:number=0;
     viewDate: Date = new Date();files: any;   
     postponePageTotalSearch: number;
     viewDate1: Date = new Date();   
@@ -693,11 +693,13 @@
         this.closeDefectCount = response.data[0].closeDefectCount;
         this.overdueDefectCount = response.data[0].overdueDefectCount;
         this.completedDefectCount = response.data[0].completedDefectCount;
+        this.totalDefectCount = response.data[0].totalDefectCount;
 
         this.criticalOpenDefect = response.data[0].criticalOpenDefect;
         this.criticalCloseDefectCount = response.data[0].criticalCloseDefectCount;
         this.criticalOverdueDefectCount = response.data[0].criticalOverdueDefectCount;
         this.criticalCompletedDefectCount = response.data[0].criticalCompletedDefectCount;
+        this.totalCriticalDefectCount = response.data[0].totalCriticalDefectCount;
         });
     }
   

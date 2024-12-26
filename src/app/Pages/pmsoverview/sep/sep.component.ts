@@ -189,7 +189,7 @@ selectionDefectPostpone: any[];
   overdueDefectCount: any;
   completedDefectCount: any;
   criticalOpenDefect:number=0;
-  criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
+  criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;totalCriticalDefectCount:number=0;totalDefectCount:number=0;
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
 
@@ -732,12 +732,13 @@ selectionDefectPostpone: any[];
         this.closeDefectCount = response.data[0].closeDefectCount;
         this.overdueDefectCount = response.data[0].overdueDefectCount;
         this.completedDefectCount = response.data[0].completedDefectCount;
+        this.totalDefectCount = response.data[0].totalDefectCount;
 
         this.criticalOpenDefect = response.data[0].criticalOpenDefect;
         this.criticalCloseDefectCount = response.data[0].criticalCloseDefectCount;
         this.criticalOverdueDefectCount = response.data[0].criticalOverdueDefectCount;
         this.criticalCompletedDefectCount = response.data[0].criticalCompletedDefectCount;
-
+        this.totalCriticalDefectCount = response.data[0].totalCriticalDefectCount;
       });
   }
 
