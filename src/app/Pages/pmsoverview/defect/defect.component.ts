@@ -689,15 +689,15 @@
           this.PageTotalDefectList = response.total
           this.PageTotalDefect = this.UnReadCount.length;
 
-          this.openDefectCount = response.data.filter(x=>x.defectStatus ==='Open').length;
-        this.closeDefectCount = response.data.filter(x=>x.defectStatus ==='Closed' && x.critical!=true).length;
-        this.overdueDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.overdue ===true && x.critical!=true).length;
-        this.completedDefectCount = response.data.filter(x=>x.defectStatus ==='Completed' && x.critical!=true).length;
+          this.openDefectCount = response.data[0].openDefect;
+        this.closeDefectCount = response.data[0].closeDefectCount;
+        this.overdueDefectCount = response.data[0].overdueDefectCount;
+        this.completedDefectCount = response.data[0].completedDefectCount;
 
-        this.criticalOpenDefect = response.data.filter(x=>x.defectStatus ==='Open' && x.critical==true).length; 
-        this.criticalCloseDefectCount = response.data.filter(x=>x.defectStatus ==='Closed'  && x.critical==true).length;
-        this.criticalOverdueDefectCount = response.data.filter(x=>x.defectStatus ==='Open' && x.overdue ===true &&  x.critical==true).length;
-        this.criticalCompletedDefectCount = response.data.filter(x=>x.defectStatus ==='Completed'  && x.critical==true).length;
+        this.criticalOpenDefect = response.data[0].criticalOpenDefect;
+        this.criticalCloseDefectCount = response.data[0].criticalCloseDefectCount;
+        this.criticalOverdueDefectCount = response.data[0].criticalOverdueDefectCount;
+        this.criticalCompletedDefectCount = response.data[0].criticalCompletedDefectCount;
         });
     }
   
