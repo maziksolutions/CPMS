@@ -23,10 +23,14 @@
   </ul>
   <div class="tab-content border-top py-0" id="myTabContent">
     <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-        <div class="row">
-            <div class="col-lg-4"></div>
-            <div class="col-lg-8">
-            <form [formGroup]="iSearchForm"> <div class="form-inline float-end my-2">
+      <div class="card px-3 py-2 mb-3 mt-3 border">
+        
+        <div class="row mb-2">
+            <div class="col-md-12">
+            <form [formGroup]="iSearchForm">
+              <div class="row g-1">
+                <div class="col-auto">
+                  <label class="mb-0 fw-bold text-primary">Vessel Name</label>
                   <select 
                   class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" >
                   <option value="0" disabled>Select Ship</option>
@@ -34,39 +38,47 @@
                     {{ item.vesselName | titlecase }}
                   </option>
                 </select>
-
-                
+              </div>
+              <div class="col-auto">
+                <label class="mb-0 fw-bold text-primary">From Date</label>
                 <input type="date" class="form-control form-small" formControlName="fromTime">
-                
+              </div>
+                <div class="col-auto">
+                  <label class="mb-0 fw-bold text-primary">To Date</label>
                 <input type="date"  class="form-control form-small" formControlName="toTime" >
-                
+              </div>
+              <div class="col-auto">
+                <label class="mb-0 fw-bold text-primary">Status</label>
                 <select class="form-control form-small form-select" formControlName="dataImportStatus" >
                 <option value="0">All</option>
                 <option value="Success">Success</option>
                 <option value="Fail">Fail</option>
                 <option value="NA">NA</option>                                
               </select> 
-              
+            </div>
                 <!-- <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Search" tooltipPosition="bottom" (click)="searchData()" aria-label="">
                   <i class="fas fa-search"></i></a>    -->
-                
-                <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="searchData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                 <div class="col-auto">
+                  <label class="mb-1 d-block">&nbsp;</label>
+                <button class="btn btn-primary form-small btn-sm m-r-5" pTooltip="Search" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" (click)="searchData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
                   aria-hidden="true"></i></button>
 
-                  <button class="btn btn-primary form-small m-r-5"
-                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                  <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
                   data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-
+                
+                  
               <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"  pTooltip="Extract" tooltipPosition="bottom" (click)="extrectFileClick(0)" aria-label=""><i class="fas fa-file-archive" aria-hidden="true"></i>
               </a>
 
               <a class="px-2 m-t-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcelImport()" aria-label="">
               <i class="fas fa-file-excel"></i></a>
-
-            </div></form>
+</div>
+            </div>
+          </form>
         </div>
         </div>
+      
+      </div>
         <div class="row">
             <div class="col-xl-12 col-lg-12">
               <p-table #dt1 [value]="importDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="id" [resizableColumns]="true" [rows]="20"
@@ -107,9 +119,9 @@
                   </th> -->
 
                   <th pSortableColumn="fromTime" pResizableColumn 
-                  pTooltip="From Time" tooltipPosition="top">
+                  pTooltip="From date" tooltipPosition="top">
                   <div class="p-d-flex p-jc-between p-ai-center">
-                    From Time
+                    From Date
                     <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
                     <p-sortIcon field="fromTime"></p-sortIcon>
                   </div>
@@ -124,9 +136,9 @@
                   </th> -->
 
                   <th pSortableColumn="toTime" pResizableColumn 
-                  pTooltip="To Time" tooltipPosition="top">
+                  pTooltip="To date" tooltipPosition="top">
                   <div class="p-d-flex p-jc-between p-ai-center">
-                    To Time
+                    To Date
                     <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
                     <p-sortIcon field="toTime"></p-sortIcon>
                   </div>
@@ -197,8 +209,61 @@
     </div>
 
     <div class="tab-pane fade" id="tab2" role="tabpanel">
-        <div class="row">
-            <!-- <div class="col-lg-8"></div> -->
+      <div class="card px-3 py-2 mb-3 mt-3 border">
+        
+        <div class="row mb-2">
+            <div class="col-md-12">
+            <form [formGroup]="iSearchForm">
+              <div class="row g-1">
+                <div class="col-auto">
+                  <label class="mb-0 fw-bold text-primary">Vessel Name</label>
+                  <select 
+                  class="form-control form-small form-select" id="headerVessel" formControlName="vesselId" >
+                  <option value="0" disabled>Select Ship</option>
+                  <option *ngFor="let item of vesselsE" [value]="item.vesselId">
+                    {{ item.vesselName | titlecase }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-auto">
+                <label class="mb-0 fw-bold text-primary">From Date</label>
+                <input type="date" class="form-control form-small" formControlName="fromTime">
+              </div>
+                <div class="col-auto">
+                  <label class="mb-0 fw-bold text-primary">To Date</label>
+                  <input type="date"  class="form-control form-small" formControlName="toTime">  
+              </div>
+              <div class="col-auto">
+                <label class="mb-0 fw-bold text-primary">Status</label>
+                <select class="form-control form-small form-select" formControlName="dataImportStatus" >
+                  <option value="0">All</option>
+                  <option value="Success">Success</option>
+                  <option value="Fail">Fail</option>
+                  <option value="NA">NA</option>                
+                </select>
+            </div>
+                <!-- <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Search" tooltipPosition="bottom" (click)="searchData()" aria-label="">
+                  <i class="fas fa-search"></i></a>    -->
+                 <div class="col-auto">
+                  <label class="mb-1 d-block">&nbsp;</label>
+                  <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" type="button" data-bs-toggle="tooltip" (click)="searchExtractData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                    aria-hidden="true"></i></button>
+    
+                    <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                    data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputExtract()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+    
+                  <a class="px-2 m-t-1" style="color: green;" type="button"  (click)="generateExcelExport()"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                  aria-label=""><i class="fas fa-file-excel"></i></a>   
+</div>
+            </div>
+          </form>
+        </div>
+        </div>
+      
+      </div>
+
+        <!-- <div class="row">
+            
 
 
             <div class="col-lg-4"></div>
@@ -224,9 +289,6 @@
                 <option value="NA">NA</option>                
               </select>
 
-              <!-- <a class="px-2 m-t-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Search" tooltipPosition="bottom" (click)="searchExtractData()" aria-label="">
-                <i class="fas fa-search"></i></a>        -->
-                
                 <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom"
               style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="searchExtractData()" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
                 aria-hidden="true"></i></button>
@@ -242,16 +304,9 @@
           </form>
         </div>
 
-          <!--  <div class="col-lg-4">
-             <div class="form-inline float-end mt-2">
-                <a class="px-2 m-t-1" style="color: green;" type="button"  (click)="generateExcelExport()"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                        aria-label=""><i
-                            class="fas fa-file-excel"></i></a>
-            </div> 
-        </div>-->
+       
 
-
-        </div>
+        </div> -->
         <div class="row">
             <div class="col-xl-12 col-lg-12">
               <p-table #dt1 [value]="exportDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="rid" [resizableColumns]="true" [rows]="20"
