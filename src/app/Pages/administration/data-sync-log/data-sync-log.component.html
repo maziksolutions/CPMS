@@ -98,20 +98,40 @@
                       <p-sortIcon field="documentFileName"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="fromTime" pResizableColumn >
+                  <!-- <th pSortableColumn="fromTime" pResizableColumn tooltipPosition="top">
                     <div class="p-d-flex p-jc-between p-ai-center">
                         From Time
-                      <p-columnFilter type="text" field="fromTime" display="menu"></p-columnFilter>
+                      <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
                       <p-sortIcon field="fromTime"></p-sortIcon>
                     </div>      
-                  </th>
-                  <th pSortableColumn="toTime" pResizableColumn >
+                  </th> -->
+
+                  <th pSortableColumn="fromTime" pResizableColumn 
+                  pTooltip="From Time" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    From Time
+                    <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
+                    <p-sortIcon field="fromTime"></p-sortIcon>
+                  </div>
+                </th>
+
+                  <!-- <th pSortableColumn="toTime" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         To Time
                       <p-columnFilter type="text" field="toTime" display="menu"></p-columnFilter>
                       <p-sortIcon field="toTime"></p-sortIcon>
                     </div>      
-                  </th>
+                  </th> -->
+
+                  <th pSortableColumn="toTime" pResizableColumn 
+                  pTooltip="To Time" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    To Time
+                    <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
+                    <p-sortIcon field="toTime"></p-sortIcon>
+                  </div>
+                </th>
+
                   <th pSortableColumn="dataImportStatus" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         DataImport Status
@@ -263,20 +283,40 @@
                       <p-sortIcon field="documentFileName"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="fromTime" pResizableColumn >
+                  <!-- <th pSortableColumn="fromTime" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         From Time
                       <p-columnFilter type="text" field="fromTime" display="menu"></p-columnFilter>
                       <p-sortIcon field="fromTime"></p-sortIcon>
                     </div>      
-                  </th>
-                  <th pSortableColumn="toTime" pResizableColumn >
+                  </th> -->
+
+                  <th pSortableColumn="fromTime" pResizableColumn 
+                  pTooltip="From Time" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    From Time
+                    <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
+                    <p-sortIcon field="fromTime"></p-sortIcon>
+                  </div>
+                </th>
+
+                  <!-- <th pSortableColumn="toTime" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         To Time
                       <p-columnFilter type="text" field="toTime" display="menu"></p-columnFilter>
                       <p-sortIcon field="toTime"></p-sortIcon>
                     </div>      
-                  </th>
+                  </th> -->
+
+                  <th pSortableColumn="toTime" pResizableColumn 
+                  pTooltip="To Time" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    To Time
+                    <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
+                    <p-sortIcon field="toTime"></p-sortIcon>
+                  </div>
+                </th>
+
                   <th pSortableColumn="sentStatus" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Sent Status

@@ -115,8 +115,7 @@ applyFilterExtract() {
   this.loadExportData(0);
 }
 
-  loadImportData(status: number) {
-    
+  loadImportData(status: number) {    
     if(this.ifm.dataImportStatus.value=='NA'){
       this.ifm.dataImportStatus.setValue(null);
     }
@@ -124,11 +123,17 @@ applyFilterExtract() {
   this.ifm.excel.setValue('False');
   this.ifm.pageNumber.setValue(this.pageNumber);
   this.ifm.pageSize.setValue(this.rows);
-  debugger
+  
     this.userManagementService.getImportdataDetailss(this.iSearchForm.value)
       .subscribe(response => {
         this.flag = status;
         this.importDataSource = response.data;
+        this.importDataSource.forEach(i => {
+          if (i.fromTime)
+            i.fromTime = new Date(i.fromTime)
+          if (i.toTime)
+            i.toTime = new Date(i.toTime)        
+        })
         this.PageTotal = response.total;
       });
   }
@@ -155,6 +160,15 @@ applyFilterExtract() {
       .subscribe(response => {
         this.flag2 = status;
         this.exportDataSource = response.data;
+
+        this.exportDataSource.forEach(i => {
+          if (i.fromTime)
+            i.fromTime = new Date(i.fromTime)
+          if (i.toTime)
+            i.toTime = new Date(i.toTime)        
+        })
+
+
         this.PageTotal2 = response.total;
       });
   }
