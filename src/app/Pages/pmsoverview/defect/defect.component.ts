@@ -26,11 +26,11 @@
   import { DialogService } from 'primeng/dynamicdialog';
   //1.5.2024
   
-  import { Title } from '@angular/platform-browser';
+  // import { Title } from '@angular/platform-browser';
   
-  interface EventGroupMeta {
-    type: string;
-  }  
+  // interface EventGroupMeta {
+  //   type: string;
+  // }  
   @Component({
     selector: 'app-defect',
     templateUrl: './defect.component.html',
@@ -197,6 +197,31 @@
       this.Id= atob(this.route.snapshot.paramMap.get('id')!);
       this.UserId = this.authStatusService.userId(); 
       this.loadRights();
+      this.defectForm = this.fb.group({
+        pageSize: [this.rowsDefect],
+        pageNumber: [''],
+        status: ['0'],
+        keyword: [''],
+        vesselId: [this.VesselId],
+        fleetId: [''],
+        excel: [''],
+        rights: [''],
+        defectStatus:[''],
+        type:['']
+      });
+      this.searchForm = this.fb.group({
+        pageNumber: [''],
+        pageSize: [this.rows],
+        status: ['0'],
+        keyword: [''],
+        vesselId: ['0'],
+        fromDate: [''],
+        toDate: [''],
+        fleetId: [''],
+        excel: [''],
+        selectDueDate: [''],
+        jobType: [''],
+      });
       this.defectAttachmentfrm = this.fb.group({
         shipAttachmentId: [0],
         attachmentTypeId: ['', [Validators.required]],
@@ -229,31 +254,7 @@
       this.loadUsers();
       this.loadReasonMasterofDefect(); 
      
-      this.defectForm = this.fb.group({
-        pageSize: [this.rowsDefect],
-        pageNumber: [''],
-        status: ['0'],
-        keyword: [''],
-        vesselId: [this.VesselId],
-        fleetId: [''],
-        excel: [''],
-        rights: [''],
-        defectStatus:[''],
-        type:['']
-      });
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        vesselId: ['0'],
-        fromDate: [''],
-        toDate: [''],
-        fleetId: [''],
-        excel: [''],
-        selectDueDate: [''],
-        jobType: [''],
-      });
+      
       this.isMultiSelectDisable = false; 
       this.loadPriority();  
       this.searchForm.controls.fleetId.setValue('0');
@@ -300,7 +301,7 @@
 
     get sfm() { return this.searchForm.controls };
     get datfm() { return this.defectAttachmentfrm.controls };
-    get dfm() { return this.defectForm.controls };
+    // get dfm() { return this.defectForm.controls };
     get dpfm() { return this.defectPostponeForm.controls }; 
     
     //#endregion
@@ -656,29 +657,29 @@
   
     loadDefectData(status: number) {
       this.selectionDefect = [];
-      this.dfm.pageNumber.setValue(this.pageNumberDefect);
-      this.dfm.pageSize.setValue(this.rowsDefect);
-      //this.dfm.rights.setValue(this.showHiddenRights);
+      this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
+      this.defectForm.controls.pageSize.setValue(this.rowsDefect);
+      //this.defectForm.controls.rights.setValue(this.showHiddenRights);
       if (localStorage.getItem('searchVessel')) {
-        this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.defectForm.controls.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
       if (localStorage.getItem('searchFleet')) {
   
-        this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.defectForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));
         this.FleetId = localStorage.getItem('searchFleet');
       }
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
-        this.dfm.vesselId.setValue(environment.vesselId);
+        this.defectForm.controls.vesselId.setValue(environment.vesselId);
       }
       else {
-        this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+        this.defectForm.controls.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       }
-      this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.dfm.excel.setValue('False');
-      this.dfm.type.setValue('Defect');
+      this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.defectForm.controls.excel.setValue('False');
+      this.defectForm.controls.type.setValue('Defect');
       this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe(response => {
           console.log(response.data)
@@ -718,7 +719,7 @@
       this.loadDefectData(this.defectFlag);
     }
     clearSearchInputDefect() {
-      this.dfm.keyword.setValue('');
+      this.defectForm.controls.keyword.setValue('');
       this.applyFilterDefect();
     }
   
@@ -817,27 +818,27 @@
     generateExcelDefect() {
   
       this.selectionDefect = [];
-      this.dfm.pageNumber.setValue(this.pageNumberDefect);
-      this.dfm.pageSize.setValue(this.rowsDefect);
+      this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
+      this.defectForm.controls.pageSize.setValue(this.rowsDefect);
       if (localStorage.getItem('searchVessel')) {
-        this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.defectForm.controls.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
       if (localStorage.getItem('searchFleet')) {
   
-        this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.defectForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));
         this.FleetId = localStorage.getItem('searchFleet');
       }
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
-        this.dfm.vesselId.setValue(environment.vesselId);
+        this.defectForm.controls.vesselId.setValue(environment.vesselId);
       }
       else {
-        this.dfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+        this.defectForm.controls.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       }
-      this.dfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.dfm.excel.setValue('False');
+      this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.defectForm.controls.excel.setValue('False');
       this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe((response) => {
           if (response.data.length == 0)

@@ -290,6 +290,7 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   filteredData() {  
+    localStorage.removeItem('searchCompany');
     this.VesselId = this.sfm.vesselId.value;
     localStorage.setItem('searchVessel', this.sfm.vesselId.value);    
     window.location.reload();
@@ -342,6 +343,7 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   filteredVessels(id) {
+    localStorage.removeItem('searchCompany');
     this.sfm.fleetId.setValue(id);
     localStorage.setItem('searchFleet', id);
     localStorage.removeItem('searchVessel');

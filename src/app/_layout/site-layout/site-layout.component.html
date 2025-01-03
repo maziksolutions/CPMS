@@ -103,13 +103,9 @@
                   <div class="d-flex align-items-center"><span class="nav-link-text ps-1">SEP</span>
                   </div>
                 </a>
-              </li>
-  
+              </li>  
                 </ul>
               </li>
-  
-  
-  
   
               <li routerLinkActive="in" class="nav-item" *ngIf="userLoc=='Office'">
                 <!-- label-->
@@ -907,7 +903,7 @@ Password is required</span> -->
                       <!-- <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td> -->
-          
+
                     <td>
                         <a (click)="Updatedata(data.userFleetId)" class="accordion-btn show px-2 m-r-5" type="button"
                           data-bs-toggle="collapse" data-bs-target="#collapseFleet" aria-expanded="true"
@@ -915,8 +911,7 @@ Password is required</span> -->
                           <span *ngIf="data.fleetName=='Default Vessels'">{{data.fleetName}}</span>
                     </td>
                     <td>
-                        <span> {{getvessels(data.vessels)}}</span>
-          
+                        <span> {{getvessels(data.vessels)}}</span>          
                     </td>
                     </tr>
                   </ng-template>
