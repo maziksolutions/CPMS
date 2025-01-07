@@ -427,4 +427,46 @@ export class WelcomeComponent implements OnInit{
 
 //#endregion
 
+
+//#region Route To Different Modules
+routeToAccounts()
+{
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken)
+      {
+        const url = `http://localhost:4200/login?jwtToken=${encodeURIComponent(token)}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken)}`;
+        window.open(url);
+      }
+}
+
+routeToPurchase()
+{
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken)
+      {
+        const url = `http://localhost:4201/login?jwtToken=${encodeURIComponent(token)}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken)}`;
+        window.open(url);
+      }
+}
+
+routeToQHSE()
+{
+  const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken)
+      {
+        const url = `http://localhost:4203/login?jwtToken=${encodeURIComponent(token)}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken)}`;
+        window.open(url);
+      }
+}
+//#endregion
+
 }
