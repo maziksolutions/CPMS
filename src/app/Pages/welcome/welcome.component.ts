@@ -57,14 +57,16 @@ export class WelcomeComponent implements OnInit{
   dropdownList: { vesselId: number, vesselName: string }[] = [];
   purchaseUrl: string;
   accountUrl: string;
+  qhseUrl: string;
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     // , private pmsHierarchyService: PMSHierarchyService, 
      private swal: SwalToastService, private fb: FormBuilder, private router: Router,
        private vesselManagementService: VesselManagementService,
     ) { }
     ngOnInit(): void {
-      this.purchaseUrl=environment.purl; 
-      this.accountUrl=environment.aurl; 
+      this.purchaseUrl = environment.purl; 
+      this.accountUrl = environment.aurl; 
+      this.qhseUrl = environment.qurl; 
 
       this.targetLoc=environment.location; 
     this.userId = this.authStatusService.userId();
@@ -437,7 +439,7 @@ routeToAccounts()
     const refreshToken = localStorage.getItem('refreshToken');
     if (token && refreshToken)
       {
-        const url = `http://localhost:4200/login?jwtToken=${encodeURIComponent(token)}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken)}`;
+        const url = this.accountUrl;
         window.open(url);
       }
 }
@@ -450,7 +452,7 @@ routeToPurchase()
     const refreshToken = localStorage.getItem('refreshToken');
     if (token && refreshToken)
       {
-        const url = `http://localhost:4201/login?jwtToken=${encodeURIComponent(token)}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken)}`;
+        const url = this.purchaseUrl;
         window.open(url);
       }
 }
