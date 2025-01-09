@@ -128,15 +128,9 @@
 
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-2">Defect Classfication</h6>
-            <!-- <select class="form-control form-small form-select" (change)="CheckDefectSeverity()" formControlName="defectClassificationId" required>
-                      <option value="" disabled>Select defect Classfication</option>
-                      <option *ngFor="let item of severities" value="{{item.defectClassificationId}}">
-                        {{item.defectClassification | titlecase}}
-                      </option>
-                    </select> -->
             <div class="dropdownwithset">
               <p-dropdown [options]="severities" optionLabel="defectClassification" dataKey="defectClassificationId"
-                (onChange)="CheckDefectSeverity()" optionValue="defectClassificationId"
+                 optionValue="defectClassificationId"
                 [disabled]="isMultiSelectDisable" formControlName="defectClassificationId" [filter]="true"
                 filterBy="defectClassification" [showClear]="true" placeholder="Select defect Classfication">
                 <ng-template pTemplate="severities" let-selectedOption>
@@ -152,13 +146,35 @@
               </p-dropdown>
             </div>
           </div>
+
           <div class="col-lg mb-2">
+            <h6 class="text-900 mb-2">Reason</h6>
+            <div class="dropdownwithset">
+              <p-dropdown [options]="reasons" optionLabel="reasonName" dataKey="reasonId"
+                 optionValue="reasonId"
+                [disabled]="isMultiSelectDisable" formControlName="reasonId" [filter]="true"
+                filterBy="reasonName" [showClear]="true" placeholder="Select defect Reason">
+                <ng-template pTemplate="reasons" let-selectedOption>
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ selectedOption.reasonName }}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-country pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ country.reasonName }}</div>
+                  </div>
+                </ng-template>
+              </p-dropdown>
+            </div>
+          </div>
+
+          <!-- <div class="col-lg mb-2">
             <h6 class="text-900 mb-2">If other, please specify</h6>
             <fieldset class="form-group mb-0">
               <input type="text" class="form-control form-small" id="Ifotherpleasespecify3" placeholder=""
                 formControlName="otherSeverities">
             </fieldset>
-          </div>
+          </div> -->
 
 
         </div>

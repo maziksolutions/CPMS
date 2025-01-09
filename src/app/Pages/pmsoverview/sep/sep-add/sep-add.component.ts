@@ -55,7 +55,7 @@ export class SepAddComponent implements OnInit {
   UserByRoleId: any;
   OpenStatus: string;shipComponentName:any;
   isPostponeDefect:any;
-
+  reasons:any[];
   sepValid:boolean = false;
 
 
@@ -108,7 +108,8 @@ export class SepAddComponent implements OnInit {
       shipComponentName: [''],
       site: [''],
       defectClassificationId: ['', [Validators.required]],
-      otherSeverities: ['', [Validators.required]],
+      otherSeverities: [''],
+      reasonId: ['', [Validators.required]],
       type: ['SEP'],
     });
     this.commentsForm = this.fb.group({
@@ -176,7 +177,7 @@ export class SepAddComponent implements OnInit {
     this.loadUser();
     this.loadReasonMasterofDefect();
     this.loadSepValidation();
-
+this.loadReason();
 if(this.targetLoc=='Vessel'){ 
   this.defectForm.controls.vesselId.setValue(this.targetVesselId);
 }
@@ -233,7 +234,7 @@ if(this.targetLoc=='Vessel'){
     $("#attachToggle").attr("disabled", false);
     this.CheckCategory();
     this.CheckDefectType();
-    this.CheckDefectSeverity();
+    //this.CheckDefectSeverity();
   }
 
   editComponent() {
@@ -353,7 +354,7 @@ if(response.data.shipComponentId!=null){
         }
           this.CheckCategory();
           this.CheckDefectType();
-          this.CheckDefectSeverity();
+          //this.CheckDefectSeverity();
           this.loadComments();
           // this.dfm.JobAssignedTo.setValue(response.data.JobAssignedTo)
           
@@ -362,6 +363,19 @@ if(response.data.shipComponentId!=null){
         (error) => {
 
         });
+  }
+  loadReason() {
+    this.typeService.getReasonMasters(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.reasons = response.data.filter(x=>x.reasonType=='Defect');
+        } else {
+          this.reasons = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
   }
   UpdateStatus(id){
 this.shipmasterService.DefectStatusOpen(id)
@@ -1017,18 +1031,18 @@ if(categoryId>0 && this.categories!=null)
   }
 
   
-  CheckDefectSeverity() {
-    var defectClassificationId = this.defectForm.controls.defectClassificationId.value;
-    if(defectClassificationId>0  && this.severities!=null)
-      {
-    if (this.severities.filter(x => x.defectClassificationId == defectClassificationId)[0].otherRequired == true)
-      this.defectForm.controls.otherSeverities.enable();
-    else {
-      this.defectForm.controls.otherSeverities.setValue('');
-      this.defectForm.controls.otherSeverities.disable();
-    }
-  }
-  }
+  // CheckDefectSeverity() {
+  //   var defectClassificationId = this.defectForm.controls.defectClassificationId.value;
+  //   if(defectClassificationId>0  && this.severities!=null)
+  //     {
+  //   if (this.severities.filter(x => x.defectClassificationId == defectClassificationId)[0].otherRequired == true)
+  //     this.defectForm.controls.otherSeverities.enable();
+  //   else {
+  //     this.defectForm.controls.otherSeverities.setValue('');
+  //     this.defectForm.controls.otherSeverities.disable();
+  //   }
+  // }
+  // }
 
 
   CompareDates() {

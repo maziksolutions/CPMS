@@ -138,7 +138,6 @@
                       [options]="severities"
                       optionLabel="defectClassification"
                       dataKey="defectClassificationId" 
-                      (onChange)="CheckDefectSeverity()"
                        optionValue="defectClassificationId"
                        [disabled]="isMultiSelectDisable"
                       formControlName="defectClassificationId"
@@ -159,13 +158,32 @@
                     </p-dropdown>
                 </div>
                   </div>
-                  <div class="col-lg mb-2">
+                  <!-- <div class="col-lg mb-2">
                     <h6 class="text-900 mb-2">If other, please specify</h6>
                     <fieldset class="form-group mb-0">
               <input type="text" class="form-control form-small" id="Ifotherpleasespecify3" placeholder="" formControlName="otherSeverities">
               </fieldset>
+                    </div> -->
+                    <div class="col-lg mb-2">
+                      <h6 class="text-900 mb-2">Reason</h6>
+                      <div class="dropdownwithset">
+                        <p-dropdown [options]="reasons" optionLabel="reasonName" dataKey="reasonId"
+                           optionValue="reasonId"
+                          [disabled]="isMultiSelectDisable" formControlName="reasonId" [filter]="true"
+                          filterBy="reasonName" [showClear]="true" placeholder="Select defect Reason">
+                          <ng-template pTemplate="reasons" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                              <div>{{ selectedOption.reasonName }}</div>
+                            </div>
+                          </ng-template>
+                          <ng-template let-country pTemplate="item">
+                            <div class="flex align-items-center gap-2">
+                              <div>{{ country.reasonName }}</div>
+                            </div>
+                          </ng-template>
+                        </p-dropdown>
+                      </div>
                     </div>
-  
             
   </div>
   <div class="row g-3 mb-3">
