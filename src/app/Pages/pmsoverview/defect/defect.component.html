@@ -105,7 +105,7 @@
             <li class="alert mb-0 rounded-0 py-2 px-3 border-top border-x-0 border-top-0">
               <div class="form-inline">
                 <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Defect Details ></h6> 
-                <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
+                <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.overdueDefectCount}}</span>&nbsp; -->
                 <span  class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open - {{this.openDefectCount}}</span>&nbsp;
                 <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed - {{this.closeDefectCount}}</span>&nbsp;
                 <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Completed - {{this.completedDefectCount}}</span>&nbsp;
@@ -115,12 +115,20 @@
             <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
               <div class="form-inline">   
                 <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Critical Defect Details ></h6>
-                <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp;
+                <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp; -->
                 <span  class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open - {{this.criticalOpenDefect}}</span>&nbsp;
                 <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed - {{this.criticalCloseDefectCount}}</span>&nbsp;
                 <br>
                 <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
                 <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total - {{this.totalCriticalDefectCount}}</span>
+                
+            </div>
+            </li>
+            <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
+              <div class="form-inline">   
+                <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">OverDue Defect Details ></h6>
+                <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
+                <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Critical Overdue - {{this.criticalOverdueDefectCount}}</span>
                 
             </div>
             </li>
