@@ -207,6 +207,7 @@
         excel: [''],
         rights: [''],
         defectStatus:[''],
+        dueStatus:[''],
         type:['']
       });
       this.searchForm = this.fb.group({
@@ -260,7 +261,7 @@
       this.searchForm.controls.fleetId.setValue('0');
       this.searchForm.controls.vesselId.setValue('0');
       this.defectForm.controls.defectStatus.setValue('All');
-      
+      this.defectForm.controls.dueStatus.setValue('All');
     }  
   
     ngAfterViewInit() {       

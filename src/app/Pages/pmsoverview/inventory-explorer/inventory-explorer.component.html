@@ -451,13 +451,13 @@
                                   <p-sortIcon field="minimumLevel"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="reOrderQty" pResizableColumn pTooltip="Required ordered quantity" tooltipPosition="bottom">
+                              <!-- <th pSortableColumn="reOrderQty" pResizableColumn pTooltip="Required ordered quantity" tooltipPosition="bottom">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     ROQ
                                   <p-columnFilter type="text" field="reOrderQty" display="menu"></p-columnFilter>
                                   <p-sortIcon field="reOrderQty"></p-sortIcon>
                                 </div>      
-                              </th>
+                              </th> -->
                               <th pSortableColumn="position" pResizableColumn  pTooltip="Quantity ordered" tooltipPosition="bottom">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     QO
@@ -531,9 +531,9 @@
                           <td>
                             {{data.minimumLevel==''||data.minimumLevel==null?'-':data.minimumLevel}}
                           </td>
-                          <td>
+                          <!-- <td>
                             {{data.reOrderQty==''|| data.reOrderQty==null?'-':data.reOrderQty}}
-                          </td>
+                          </td> -->
                           <td>
                             
                           </td>
@@ -626,13 +626,13 @@
                                 <p-sortIcon field="inventoryName"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="reOrderQty" pResizableColumn >
+                            <!-- <th pSortableColumn="reOrderQty" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 ROQ
                                 <p-columnFilter type="text" field="reOrderQty" display="menu"></p-columnFilter>
                                 <p-sortIcon field="reOrderQty"></p-sortIcon>
                               </div>      
-                            </th>
+                            </th> -->
                             <th pSortableColumn="QOR" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 QOR
@@ -689,9 +689,9 @@
                             aria-controls="collapse1" pTooltip="{{data.inventoryName}}" tooltipPosition="bottom" >
                             <span>{{data.inventoryName==''||data.inventoryName==null?'-':data.inventoryName}}</span></a>
                            </td>
-                           <td>
+                           <!-- <td>
                             {{data.reOrderQty==''||data.reOrderQty==null?'-':data.reOrderQty}}
-                           </td>
+                           </td> -->
                            <td>
                             -
                            </td>

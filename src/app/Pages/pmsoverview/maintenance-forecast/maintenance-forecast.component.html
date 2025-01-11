@@ -537,13 +537,13 @@
                                 <p-sortIcon field="period"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="priority" pResizableColumn >
+                            <!-- <th pSortableColumn="priority" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                   Priority
                                 <p-columnFilter type="text" field="priority" display="menu"></p-columnFilter>
                                 <p-sortIcon field="priority"></p-sortIcon>
                               </div>      
-                            </th>
+                            </th> -->
                             <th pSortableColumn="lastDoneDate" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                   Last Done Date
@@ -618,9 +618,9 @@
                               <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span>                         
                             </span>    
                         </td>
-                        <td>
+                        <!-- <td>
                           <span> {{data.prioirty}}</span>
-                        </td>
+                        </td> -->
                         <td>
                           <span> {{data.lastDoneDate | date:'dd-MMM-yyyy'}}</span>
                         </td>
@@ -969,13 +969,13 @@
                                   <p-sortIcon field="period"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="priority" pResizableColumn >
+                              <!-- <th pSortableColumn="priority" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     Priority
                                   <p-columnFilter type="text" field="priority" display="menu"></p-columnFilter>
                                   <p-sortIcon field="priority"></p-sortIcon>
                                 </div>      
-                              </th>
+                              </th> -->
                           </tr>
                         </ng-template>
                         <ng-template pTemplate="body" let-data>
@@ -1051,9 +1051,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                                 <span *ngIf="item.includes('-')" title="{{item}}">{{item}}</span>
                               </span>     
                           </td>
-                          <td>
+                          <!-- <td>
                             <span> {{data.prioirty}}</span>
-                          </td>                        
+                          </td>                         -->
                           </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
