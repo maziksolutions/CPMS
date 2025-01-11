@@ -223,6 +223,8 @@
                                   <p-sortIcon field="defectStatus"></p-sortIcon>
                                 </div>      
                               </th>
+                           
+
                               <th pSortableColumn="categoryName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Defect Category
@@ -230,6 +232,21 @@
                                   <p-sortIcon field="categoryName"></p-sortIcon>
                                 </div>      
                               </th>
+                              <th pSortableColumn="defectClassification" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Defect Classification
+                                  <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="defectClassification"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="reasonName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Reason/Cause
+                                  <p-columnFilter type="text" field="reasonName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="reasonName"></p-sortIcon>
+                                </div>      
+                              </th>
+
                               <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Ship Component
@@ -324,6 +341,15 @@
                             <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
                               <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.categoryName}}</span> 
                             </td>
+
+                            <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom">
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectClassification}}</span> 
+                            </td>
+
+                            <td pTooltip="{{data.reasonName}}" tooltipPosition="bottom">
+                              <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.reasonName}}</span> 
+                            </td>
+
                               <td  pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.shipComponentName}}</span> 
                             </td>

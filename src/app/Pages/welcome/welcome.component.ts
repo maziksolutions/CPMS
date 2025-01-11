@@ -465,7 +465,7 @@ routeToQHSE()
     const refreshToken = localStorage.getItem('refreshToken');
     if (token && refreshToken)
       {
-        const url = `http://localhost:4203/login?jwtToken=${encodeURIComponent(token)}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken)}`;
+        const url = this.qhseUrl;
         window.open(url);
       }
 }
