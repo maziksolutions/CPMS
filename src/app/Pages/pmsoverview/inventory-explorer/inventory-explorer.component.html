@@ -1313,13 +1313,13 @@
                       <p-sortIcon field="minimumLevel"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="reOrderQty" pResizableColumn pTooltip="Required ordered quantity" tooltipPosition="bottom">
+                  <!-- <th pSortableColumn="reOrderQty" pResizableColumn pTooltip="Required ordered quantity" tooltipPosition="bottom">
                     <div class="p-d-flex p-jc-between p-ai-center">
                       ROQ
                       <p-columnFilter type="text" field="reOrderQty" display="menu"></p-columnFilter>
                       <p-sortIcon field="reOrderQty"></p-sortIcon>
                     </div>      
-                  </th>
+                  </th> -->
                   <th pSortableColumn="rob" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                       ROB
@@ -1357,9 +1357,9 @@
                 <td>
                   {{data.minimumLevel==''||data.minimumLevel==null?'-':data.minimumLevel}}
                 </td>
-                <td>
+                <!-- <td>
                   {{data.reOrderQty==''|| data.reOrderQty==null?'-':data.reOrderQty}}
-                </td>
+                </td> -->
                 <td>
                   {{data.rob==''|| data.rob==null?'-':data.rob}}
                 </td>
