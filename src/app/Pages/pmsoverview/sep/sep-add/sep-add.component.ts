@@ -1390,11 +1390,9 @@ openModalPostponeDefect() {
       flag = '';
     }
     else {
-      console.log(defectPostpone)
       if (defectPostpone.length > 0) {
 
         defectPostpone.forEach(element => {
-        console.log(element)
           const formData = new FormData();  
           formData.append('data', JSON.stringify(element));
           if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)

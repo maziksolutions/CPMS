@@ -175,7 +175,6 @@ $("#openModalJSA").modal('hide');
         .subscribe((response) => {
           if (response.status) {
             this.workOrderDetails=response.data;
-            console.log(response.data)
           }
           else
           {

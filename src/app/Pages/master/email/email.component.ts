@@ -36,7 +36,7 @@ export class EmailComponent implements OnInit{
     loadData() {
       this.typemasterService.getemaildata()
       .subscribe(response => {    
-        if (response.status) {   console.log(response);  
+        if (response.status) {     
           this.emailForm.controls.status.setValue(response.data[0].status);          
            this.emailForm.patchValue(response.data[0]);
           //  console.log(response); 

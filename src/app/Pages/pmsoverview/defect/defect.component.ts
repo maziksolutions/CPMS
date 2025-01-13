@@ -683,9 +683,9 @@
       this.defectForm.controls.type.setValue('Defect');
       this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe(response => {
-          console.log(response.total)
           this.defectFlag = status;
           this.dataSourceDefect = response.data;
+          console.log(response.data)
           this.UnReadCount = response.data.filter(x => x.isRead == false);
           //  alert(this.UnReadCount)
           this.PageTotalDefectList = response.total

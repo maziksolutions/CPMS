@@ -93,7 +93,6 @@ export class OverdueActivityRatioComponent {
           this.dataSource = response.data;
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
-          console.log(response.data)
           this.clear();
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });

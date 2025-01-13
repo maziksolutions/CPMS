@@ -65,7 +65,7 @@ getParentGroups(shipId,site):Observable<any>{
 
 
 GetShipPmslist(formData): Observable<any> {
-  return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&','%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&','%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
 
 ExcelShipPmslist(formData): Observable<any> {
@@ -274,7 +274,7 @@ addShipMaintenanceReference(formData): Observable<any> {
 
 
 GetShipMaintenancelist(formData): Observable<any> {
-  return this.httpClient.get<any[]>(`${this.linkurl}filterShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}filterShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
 
 ExcelShipMaintenancelist(formData): Observable<any> {
@@ -361,7 +361,7 @@ getShipcomponentlinkss(formData): Observable<any> {
 //#region  Ship Spare Parts Master
 
 GetShipSpareslist(formData): Observable<any> {
-  return this.httpClient.get<any[]>(`${this.linkurl}filterShipSparesPartsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}filterShipSparesPartsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
 
 ExcelShipSpareslist(formData): Observable<any> {

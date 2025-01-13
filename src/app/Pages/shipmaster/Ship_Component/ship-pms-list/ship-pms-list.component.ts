@@ -55,7 +55,8 @@ export class ShipPmsListComponent implements OnInit{
         status: ['0'],
         keyword: [''],
         excel: [''],
-        vesselId: ['0']
+        vesselId: ['0'],
+        criticalStatus: [''],
       });
   
       if (this.targetLoc == 'Vessel') {

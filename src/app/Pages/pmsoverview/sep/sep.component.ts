@@ -1248,7 +1248,6 @@ loadDefectPostpone(status: number) {
   this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
   this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
   this.sfm.excel.setValue('False');
-  console.log("........",this.searchForm.value)
   this.shipmasterService.GetSEPPostPoneDefects(this.searchForm.value)
     .subscribe((response) => {
       this.flagDefectPostpone = status;
