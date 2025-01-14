@@ -36,6 +36,7 @@
               <option value="1">Archive Data</option>
               <option value="2">All Data</option>
             </select> -->
+            
             <span class="p-l-5 p-r-5 mm-t-3">|</span>
             <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
               placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
@@ -173,7 +174,7 @@
           <td>
             <!-- <p-tableCheckbox [value]="data"></p-tableCheckbox>
              &nbsp; -->
-             <a *ngIf="data.isAttached==true" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+             <a *ngIf="data.isAttached==true && data.type!='Annual' && data.type!='Intermediate'" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
           </td>
           <td *ngIf="isColumnVisible('VesselName')">
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>
