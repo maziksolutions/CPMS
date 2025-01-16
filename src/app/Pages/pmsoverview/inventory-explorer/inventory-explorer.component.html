@@ -493,13 +493,13 @@
                                   <p-sortIcon field="rob"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="lastStockUp" pResizableColumn >
+                              <!-- <th pSortableColumn="lastStockUp" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     Last <br>StockUp
                                   <p-columnFilter type="text" field="lastStockUp" display="menu"></p-columnFilter>
                                   <p-sortIcon field="lastStockUp"></p-sortIcon>
                                 </div>      
-                              </th>
+                              </th> -->
                           </tr>
                         </ng-template>
                         <ng-template pTemplate="body" let-data>
@@ -535,7 +535,7 @@
                             {{data.reOrderQty==''|| data.reOrderQty==null?'-':data.reOrderQty}}
                           </td> -->
                           <td>
-                            
+                            {{data.quantityOrder==''||data.quantityOrder==null?'-':data.quantityOrder}}
                           </td>
                           <td>
                             {{data.lastDeliveredDate==''|| data.lastDeliveredDate==null?'-':data.lastDeliveredDate | date:'dd-MMM-yyyy'}}
@@ -548,9 +548,6 @@
                           </td>
                           <td>
                             {{data.rob==''||data.rob==null?'-':data.rob}}
-                          </td>
-                          <td>
-                            
                           </td>
                           </tr>
                         </ng-template>
@@ -633,21 +630,21 @@
                                 <p-sortIcon field="reOrderQty"></p-sortIcon>
                               </div>      
                             </th> -->
-                            <th pSortableColumn="QOR" pResizableColumn >
+                            <th pSortableColumn="quantityOrder" pResizableColumn pTooltip="Quantity ordered" tooltipPosition="bottom">
                               <div class="p-d-flex p-jc-between p-ai-center">
-                                QOR
-                                <p-columnFilter type="text" field="QOR" display="menu"></p-columnFilter>
-                                <p-sortIcon field="QOR"></p-sortIcon>
+                                QO
+                                <p-columnFilter type="text" field="quantityOrder" display="menu"></p-columnFilter>
+                                <p-sortIcon field="quantityOrder"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="LDD" pResizableColumn >
+                            <th pSortableColumn="LDD" pResizableColumn pTooltip="Last delivered date" tooltipPosition="bottom">
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 LDD
                                 <p-columnFilter type="text" field="LDD" display="menu"></p-columnFilter>
                                 <p-sortIcon field="LDD"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="LDQ" pResizableColumn >
+                            <th pSortableColumn="LDQ" pResizableColumn pTooltip="Last delivered quantity" tooltipPosition="bottom">
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 LDQ
                                 <p-columnFilter type="text" field="LDQ" display="menu"></p-columnFilter>
@@ -668,13 +665,13 @@
                                 <p-sortIcon field="rob"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="lastStockUp" pResizableColumn >
+                            <!-- <th pSortableColumn="lastStockUp" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Last Stock Up
                                 <p-columnFilter type="text" field="lastStockUp" display="menu"></p-columnFilter>
                                 <p-sortIcon field="lastStockUp"></p-sortIcon>
                               </div>      
-                            </th>
+                            </th> -->
                            </tr>
                          </ng-template>
                          <ng-template pTemplate="body" let-data>
@@ -693,19 +690,19 @@
                             {{data.reOrderQty==''||data.reOrderQty==null?'-':data.reOrderQty}}
                            </td> -->
                            <td>
-                            -
+                            {{data.quantityOrder==''||data.quantityOrder==null?'-':data.quantityOrder}}
                            </td>
                            <td>
-                            -
+                            {{data.lastDeliveredDate==''||data.lastDeliveredDate==null?'-':data.lastDeliveredDate |date:'dd-MMM-yyyy'}}
                            </td>
                            <td>
-                            -
+                            {{data.lastDeliveredQuantity==''||data.lastDeliveredQuantity==null?'-':data.lastDeliveredQuantity}}
                            </td>
                            <td>-</td>
                            <td>
                             {{data.rob==''||data.rob==null?'-':data.rob}}
                            </td>
-                           <td>-</td>
+                           <!-- <td>-</td> -->
                            </tr>
                          </ng-template>
                          <ng-template pTemplate="emptymessage">
