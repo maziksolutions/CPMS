@@ -229,6 +229,7 @@
                   <div class="row g-3 mb-4">
                     
                     <div class="col-sm-3">
+                      
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Access Rights</label>
                         <select class="form-control form-small form-select" id="" formControlName="accessRights">
@@ -257,6 +258,18 @@
                       </fieldset>
                   </div>
                   </div>
+                  <div class="row g-3 mb-4">
+                    
+                    <div class="col-sm-3">
+                      <div class="form-check form-switch p-l-0">
+                        <label class="form-check-label text-bold-600" for=""> Is Auditor?</label> &nbsp; &nbsp;
+                        <input class="form-check-input float-none m-l-0" id="" type="checkbox"
+                        [(ngModel)]="audToggle"  formControlName="isAuditor">
+                      </div>
+                      </div>
+                    </div>
+
+
                   <div class="row">
                     <div class="col-xl-6 col-lg-12">
                       <h4 class="card-title proper-case">Module Access</h4>

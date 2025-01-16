@@ -41,7 +41,7 @@ export class AddUserComponent implements OnInit{
   hasChild = (_: number, node: ExampleFlatNode) => node.expandable;
   oldAccessRight: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 20; audToggle: boolean = false;
   constructor(private fb: FormBuilder,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private compressImage: CompressImageService,
     private userManagementService: UserManagementService,
@@ -76,6 +76,7 @@ export class AddUserComponent implements OnInit{
       accessRights: ['Role Based'],
       token: ['0'],
       batchName: [''],
+      isAuditor:[''],
       refreshTokenExpiryTime: [''],
     });
 
