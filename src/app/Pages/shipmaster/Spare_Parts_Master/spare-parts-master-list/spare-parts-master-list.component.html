@@ -21,7 +21,7 @@
                 </option>
               </select>
               <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span> -->
-              <select class="form-control form-small form-select mb-d3" #docStatus formControlName="criticalStatus" (change)="loaddata($any($event.target).value)">
+              <select class="form-control form-small form-select mb-d3" formControlName="criticalStatus" (change)="loaddata($any($event.target).value)">
                 <option selected="" value="">All</option>
                 <option value="1">Critical</option>
   </select>

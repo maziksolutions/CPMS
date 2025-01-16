@@ -538,10 +538,10 @@
                             
                           </td>
                           <td>
-                            
+                            {{data.lastDeliveredDate==''|| data.lastDeliveredDate==null?'-':data.lastDeliveredDate | date:'dd-MMM-yyyy'}}
                           </td>
                           <td>
-                            
+                            {{data.lastDeliveredQuantity==''|| data.lastDeliveredQuantity==null?'-':data.lastDeliveredQuantity}}
                           </td>
                           <td>
                             
