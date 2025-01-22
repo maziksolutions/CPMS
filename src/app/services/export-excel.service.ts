@@ -566,9 +566,7 @@ export class ExportExcelService {
       case "signondate": s = "Signon date";
         break;
       case "signoffdate": s = "Signoff date";
-        break;
-      case "vesselname": s = "Vessel";
-        break;
+        break;      
       case "expirydate": s = "Expiry date";
         break;
       case "doctype": s = "Document type";
@@ -593,6 +591,21 @@ export class ExportExcelService {
       case "add Service": s = "Service Type"; break;   
       case "add Service Group": s = "Service Group"; break;   
       case "vendor Register": s = "Vendor Name"; break;   
+
+
+        //#region SEP Statement 
+        case "vessel Name": s = "Vessel Name"; break;
+        case "defect Number": s = "Reference"; break;
+        case "defect Status": s = "Status"; break;
+        case "category Name": s = "Category Name"; break;
+        case "ship Component Name": s = "Ship Component Name"; break;
+        case "defect Description": s = "Description"; break;
+        case "role Name": s = "Assigned To"; break;
+        case "shore Assistence Required": s = "Shore Assistence Required"; break;
+        case "identified Date": s = "Identified Date"; break;
+        case "target Date": s = "Target Date"; break;
+        case "rectified Date": s = "Rectified Date"; break;
+        //#endregion
 
       default:
         s = s[0].toUpperCase() + s.slice(1).toLowerCase();
