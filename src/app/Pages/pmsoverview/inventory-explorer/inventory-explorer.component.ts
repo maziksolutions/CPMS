@@ -1060,18 +1060,18 @@ this.DepartmentId = departmentId;
     this.aaaNewROB = $('.aaaNewROB').val();
     if (this.isStore == false) {
       $("#tblStockReconciliation tr").each(function () {
-        var shipComponentSpareId = $(this).find("label:first").attr('id');
-        if (shipComponentSpareId > 0) {
+        var shipSpareId = $(this).find("label:first").attr('id');
+        if (shipSpareId > 0) {
 
-          if ($('#NewROB' + shipComponentSpareId).val() == '') {
+          if ($('#NewROB' + shipSpareId).val() == '') {
             flag = 'NewROB Missing';
             return;
           }
           else {
             stockJson.push({
-              shipSpareId: shipComponentSpareId,
+              shipSpareId: shipSpareId,
               vesselId: VesselId,
-              newRob: $('#NewROB' + shipComponentSpareId).val(),
+              newRob: $('#NewROB' + shipSpareId).val(),
               robReason: "Reconciliation",
               createdBy: localStorage.getItem(Keys.userId)
             })
@@ -1081,18 +1081,18 @@ this.DepartmentId = departmentId;
     }
     else {
       $("#tblStoreReconciliation tr").each(function () {
-        var shipComponentSpareId = $(this).find("label:first").attr('id');
-        if (shipComponentSpareId > 0) {
+        var shipSpareId = $(this).find("label:first").attr('id');
+        if (shipSpareId > 0) {
 
-          if ($('#NewROB' + shipComponentSpareId).val() == '') {
+          if ($('#NewROB' + shipSpareId).val() == '') {
             flag = 'NewROB Missing';
             return;
           }
           else {
             stockJson.push({
-              shipSpareId: shipComponentSpareId,
+              shipSpareId: shipSpareId,
               vesselId: VesselId,
-              newRob: $('#NewROB' + shipComponentSpareId).val(),
+              newRob: $('#NewROB' + shipSpareId).val(),
               robReason: "Reconciliation",
               createdBy: localStorage.getItem(Keys.userId)
             })

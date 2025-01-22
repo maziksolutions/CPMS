@@ -590,6 +590,10 @@ defectPostpone(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'defectPostpone', formData)
   .pipe(catchError(this.handleError));
 }
+editDefectPostpone(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'editDefectPostpone', formData)
+  .pipe(catchError(this.handleError));
+}
 GetDefectPostponeList(defectId):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeList/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
@@ -625,7 +629,10 @@ DefectStatusOpen(id): Observable<any> {
   return this.httpClient.post<any>(`${this.linkurl}addDefectStatusOpen/${id}`, httpOptions)
   .pipe(catchError(this.handleError));
 }
-
+GetDefectPostPoneById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostPoneById/'+id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 //#endregion
 
 

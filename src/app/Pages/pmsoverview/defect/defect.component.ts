@@ -49,6 +49,7 @@
       action: string;
       event: CalendarEvent;
     };
+    postponeDate:any;
     fileDefectId:any;fileShipComponentJobLinkId:any;
     MtoPtilesType: any;
     datasourceCalMtoP: any[];
@@ -69,7 +70,7 @@
    
     flagDefectAttac;
   selectionDefectPostpone: any[];
-   
+  IsSecondApprover:boolean=false;
     nowDate: any;
     reasons: any; defectReasons: any;
     users: any;
@@ -180,7 +181,7 @@
     InProgresDefect: any;
     inProgresDefectCount: any;
     completedDefectCount:number=0;criticalOpenDefect:number=0;criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
-
+    dataSourceDefectPostpone:any[];
 
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
@@ -685,7 +686,6 @@
         .subscribe(response => {
           this.defectFlag = status;
           this.dataSourceDefect = response.data;
-          console.log(response.data)
           this.UnReadCount = response.data.filter(x => x.isRead == false);
           //  alert(this.UnReadCount)
           this.PageTotalDefectList = response.total
@@ -889,7 +889,26 @@
       }
   
       else
-        this.swal.error('Please select defect to postpone.')
+        this.swal.error('Please select defect to postpone.');
+    }
+    openModalEditPostpone(defectId){
+      $("#openModalDefectPostponeEdit").modal('show');
+      this.shipmasterService.GetDefectPostPoneById(defectId).subscribe(response => {
+        this.dataSourceDefectPostpone = response.data;
+        console.log(response.data)
+        if(response.data[0].postponeDate!=null){
+        this.postponeDate= response.data[0].postponeDate.split("T")[0];
+        }
+        if(response.data[0].secondApproverId>0){
+          this.IsSecondApprover=true;
+          $('.secondAp').val(response.data[0].secondApproverId)
+        }else{
+          this.IsSecondApprover=false;
+        }
+
+      });
+      
+      //alert(defectPostponeId);
     }
     handleFileInput(file: any) {
       this.files = file.target.files;
@@ -985,6 +1004,7 @@
       this.dpfm.reasonId.setValue('');
       this.dpfm.assigneTo.setValue('');
       $("#openModalDefectPostpone").modal('hide');
+      $("#openModalDefectPostponeEdit").modal('hide');
       this.selectionDefect = [];
       this.fileListDefectPostpone= [];
     }
@@ -1503,5 +1523,91 @@
     let newString = str.substring(str.length - 3);
     return newString;
   }
+
+  defectpostPoneEdit() {
+    var flag;
+    let defectPostpone: any[] = [];
+    $("#tblEditDefectPostpone tr").each(function () {
+      var defectId = $(this).find("label:first").attr('id');
+      var defectPostponeId = $(this).find("p:first").attr('id');
+      var vesselId = $(this).find("span:first").html();
+      var tagetDate = $(this).find("b:first").html();
+      if (defectId > 0) {
+        // if ($('#defectPostponeRemarks' + defectId).val() != null && $('#defectPostponeRemarks' + defectId).val() != undefined && $('#defectPostponeRemarks' + defectId).val() == '') {
+        //   flag = 'Remarks Missing';
+        //   alert(flag)
+        //   return;
+        // }
+         if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
+          flag = 'PostponeDate Missing';
+          //alert(flag)
+          return;
+        }
+
+        else if ($('#defectPostponeReason' + defectId).val() == 'Date' && ($('#defectPostponeReason' + defectId).val() == undefined || $('#defectPostponeReason' + defectId).val() == '')) {
+          flag = 'Reason Missing';
+          //alert(flag)
+          return;
+        }
+        else {
+          if ($('#defectPostponeDate' + defectId).val() != undefined || $('#defectPostponeDate' + defectId).val() != null) {
+            defectPostpone.push({
+              defectId: defectId,
+              vesselId: vesselId,
+              defectPostponeId: defectPostponeId,
+              oldTargetDate: tagetDate,
+              postponeDate: $('#defectPostponeDate' + defectId).val(),
+              firstApprover: $('#defectAssigneTo' + defectId).val(),
+              secondApprover: $('#defectAssigneToSeconnd' + defectId).val(),
+              reasonId: $('#defectPostponeReason' + defectId).val(),
+              remarks: $('#defectPostponeRemarks' + defectId).val(),
+              // riskAssessment: $('#maintenanceCause' + shipComponentJobLinkId).val(), 
+              // vesselId: ,  
+            })
+          }
+        }
+      }
+    })
+    if (flag == 'PostponeDate Missing') {
+      this.swal.error('Postpone date is missing. Please enter postpone date.');
+      flag = '';
+    }
+    else if (flag == 'Remarks Missing') {
+      this.swal.error('Postpone remarks is missing. Please enter remarks');
+      flag = '';
+    }
+    else if (flag == 'Reason Missing') {
+      this.swal.error('Postpone reason is missing. Please select reason');
+      flag = '';
+    }
+    else {
+      if (defectPostpone.length > 0) {
+
+        defectPostpone.forEach(element => {
+        
+          const formData = new FormData();  
+          formData.append('data', JSON.stringify(element));
+          if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)
+            {
+           var file=this.fileListDefectPostpone.filter(x=>x.id==element.defectId)[0].file;  
+          formData.append('file', file,file.name);
+            }         
+          this.shipmasterService.editDefectPostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('defect postponed successfully.');
+              this.selectionDefect = [];
+              this.closeModalDefectpostpone();
+              this.loadDefectData(0);
+            }
+          })  
+});        
+      }
+      else {
+        this.swal.error('Please select valid defects to postpone.');
+      }
+    }
+  }
+
+
   }
   
