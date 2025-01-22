@@ -14,8 +14,8 @@ import { environment } from 'src/environments/environment';
 import { Injectable } from '@angular/core';
 
 export enum IdleUserTimes {
-  IdleTime = 120000,
-  CountdownTime = 120000
+  IdleTime = 240000,
+  CountdownTime = 5000
 }
 
 declare let Swal, PerfectScrollbar: any, $: any;

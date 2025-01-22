@@ -194,22 +194,22 @@ selectionDefectPostpone: any[];
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
 
     // this.setTimeout();
-    this.userInactive.subscribe(() => {
-      localStorage.clear();
-      location.reload();      
-    });
+    // this.userInactive.subscribe(() => {
+    //   localStorage.clear();
+    //   location.reload();      
+    // });
   }
   
 
-  setTimeout() {
-    this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
-   // this.userActivity = setTimeout(() => this.userInactive.next(undefined), 3000);
-  }
+  // setTimeout() {
+  //   this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
+  //  // this.userActivity = setTimeout(() => this.userInactive.next(undefined), 3000);
+  // }
 
-  @HostListener('window:mousemove') refreshUserState() {
-    clearTimeout(this.userActivity);
-    this.setTimeout();
-  }
+  // @HostListener('window:mousemove') refreshUserState() {
+  //   clearTimeout(this.userActivity);
+  //   this.setTimeout();
+  // }
   ngOnDestroy() {
     $('#sep').removeClass('active');
   }
