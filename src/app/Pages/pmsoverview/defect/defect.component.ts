@@ -156,7 +156,7 @@
     CalTypePostpone: any;
     PaginationPO: string; PaginationDefectPO: string;
     DefectId: any; Id: any;
-    SecondApprover:any;
+    SecondApprover:any;firstApprover:any;
     defectPostponeForm: FormGroup;
     UnReadCount: any[];
     DefectVesselId: any;
@@ -903,6 +903,7 @@
           this.SecondApprover = response.data[0].secondApproverId;
         }else{
           this.IsSecondApprover=false;
+          this.firstApprover = response.data[0].firstApproverId;
         }
 
       });
@@ -1597,6 +1598,7 @@
               this.selectionDefect = [];
               this.closeModalDefectpostpone();
               this.loadDefectData(0);
+              this.loadDefectPostpone(0);
             }
           })  
 });        

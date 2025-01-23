@@ -1057,7 +1057,7 @@
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td> 
                     <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed' && IsSecondApprover!=true">
-                      <select class="m-l-5 form-control form-small form-select"
+                      <select class="m-l-5 form-control form-small form-select" [(ngModel)]="firstApprover" 
                         id='{{"defectAssigneTo"+item.defectId}}' [value]="item.firstApproverId">
                         <option value="" selected disabled>Select User</option>
                         <option *ngFor="let item of users" value="{{item.userId}}">
