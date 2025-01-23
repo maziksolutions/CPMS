@@ -156,7 +156,7 @@
     CalTypePostpone: any;
     PaginationPO: string; PaginationDefectPO: string;
     DefectId: any; Id: any;
-     
+    SecondApprover:any;
     defectPostponeForm: FormGroup;
     UnReadCount: any[];
     DefectVesselId: any;
@@ -901,7 +901,7 @@
         }
         if(response.data[0].secondApproverId>0){
           this.IsSecondApprover=true;
-          $('.secondAp').val(response.data[0].secondApproverId)
+          this.SecondApprover = response.data[0].secondApproverId;
         }else{
           this.IsSecondApprover=false;
         }
