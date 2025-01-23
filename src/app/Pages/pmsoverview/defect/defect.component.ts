@@ -895,7 +895,6 @@
       $("#openModalDefectPostponeEdit").modal('show');
       this.shipmasterService.GetDefectPostPoneById(defectId).subscribe(response => {
         this.dataSourceDefectPostpone = response.data;
-        console.log(response.data)
         if(response.data[0].postponeDate!=null){
         this.postponeDate= response.data[0].postponeDate.split("T")[0];
         }
