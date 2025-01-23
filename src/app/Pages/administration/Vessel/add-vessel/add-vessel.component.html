@@ -834,19 +834,32 @@
                                 </td>
                                 <td>Transit Wages</td>
                                 <td>
-                                    <mat-checkbox formControlName="transitWageApplicable">Is Transit
-                                        Wage Applicable On Signon</mat-checkbox>
+                                    <!-- <mat-checkbox formControlName="transitWageApplicable">Is Transit
+                                        Wage Applicable On Signon</mat-checkbox> -->
+                                        <input type="checkbox"  formControlName="transitWageApplicable"
+                                        >
                                 </td>
                             </tr>
                             <tr>
                                 <td>Is Active?</td>
                                 <td>
-                                    <mat-checkbox formControlName="isActive">&nbsp;</mat-checkbox>
+                                    <input type="checkbox"  formControlName="isActive"
+                                        >
+                                    <!-- <mat-checkbox formControlName="isActive">&nbsp;</mat-checkbox> -->
                                 </td>
                                 <td>Is Operational for documentation?</td>
                                 <td>
-                                    <mat-checkbox formControlName="isOperational">&nbsp;</mat-checkbox>
+                                    <input type="checkbox"  formControlName="isOperational"
+                                        >
+                                    <!-- <mat-checkbox formControlName="isOperational">&nbsp;</mat-checkbox> -->
                                 </td>
+                            </tr>
+                            <tr>
+                                <td>Is PMS Completed?</td>
+                                <td>
+                                    <input type="checkbox"  formControlName="isPMSCompleted"
+                                        >
+                                </td> 
                             </tr>
                         </tbody>
                     </table>

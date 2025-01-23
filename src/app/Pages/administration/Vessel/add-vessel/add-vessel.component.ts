@@ -228,7 +228,8 @@ export class AddVesselComponent implements OnInit{
         qualifiedIndividual: [''],
         mainEngineCount: [0],
         suezCabinBerth: [0],
-        isOperational: [false],
+        isOperational: [''],
+        isPMSCompleted: [''],
         moduleAccess: [''],
       });
       this.loadRights();   
