@@ -526,7 +526,7 @@
                 pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                 aria-expanded="false"><i class="fas fa-edit"></i></a> -->
 
-                <a class="form-small text-primary" pTooltip="Edit Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                <a *ngIf="data.postponeStatus!='Approved' && data.postponeStatus!='Rejected'" class="form-small text-primary" pTooltip="Edit Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                 aria-expanded="false" 
                 ><span data-bs-toggle="tooltip"
                 data-bs-placement="top" (click)="openModalEditPostpone(data.defectId)"><i
