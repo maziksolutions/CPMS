@@ -129,6 +129,13 @@
                   <p-sortIcon field="position"></p-sortIcon>
                 </div>      
               </th>
+              <th pSortableColumn="rob" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    ROB
+                  <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                  <p-sortIcon field="rob"></p-sortIcon>
+                </div>      
+              </th>
               <th pSortableColumn="reOrderQty" pResizableColumn >
                 <div class="p-d-flex p-jc-between p-ai-center">
                     Reorder Quantity
@@ -163,6 +170,9 @@
             <td pTooltip="{{data.position | titlecase}}" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}"> {{data.position | titlecase}}  </span>
             </td>
+            <td>
+              <span [ngClass]="{'red':data.isDeleted==true}">  {{data.rob }}  </span> 
+          </td>
             <td>
                 <span [ngClass]="{'red':data.isDeleted==true}">  {{data.reOrderQty }}  </span> 
             </td>

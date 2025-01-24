@@ -15,6 +15,7 @@ import * as fs from 'file-saver';
 import { Workbook } from 'exceljs';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $;
 @Component({
   selector: 'app-spare-parts-master-list',
@@ -33,7 +34,7 @@ export class SparePartsMasterListComponent implements OnInit{
   targetLoc: string;
   pageNumber: number = 0;
   rows: number = 20;
-  constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService, private userManagementService: UserManagementService,
+  constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService) { }
 
@@ -128,6 +129,7 @@ export class SparePartsMasterListComponent implements OnInit{
   
   
     loaddata(status: number) {
+      this.ngxUiLoaderService.start();
       this.selection=[];
       if (this.Id !='0' && localStorage.getItem("searchCompany") != null) {
         
@@ -146,8 +148,10 @@ export class SparePartsMasterListComponent implements OnInit{
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
+          console.log(response.data)
           this.PageTotal = response.total;
         });
+        this.ngxUiLoaderService.stop();
   }
    
     filteredData() {
