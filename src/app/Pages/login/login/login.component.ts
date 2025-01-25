@@ -12,7 +12,7 @@ declare let Swal, PerfectScrollbar: any;
 })
 export class LoginComponent implements OnInit {
   loginForm: FormGroup;
-  userId: any;
+  userId: any; passwordFieldType: string = 'password';
   constructor(private swal: SwalToastService,
       private userManagementService: UserManagementService,
     private router: Router,
@@ -54,5 +54,11 @@ export class LoginComponent implements OnInit {
       }
     })
 
+  }
+  showPassword() {
+    this.passwordFieldType = 'text';
+  }
+  hidePassword() {
+    this.passwordFieldType = 'password';
   }
 }

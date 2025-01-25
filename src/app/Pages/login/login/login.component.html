@@ -42,7 +42,15 @@
                             <div class="d-flex justify-content-between">
                               <label class="form-label" for="card-password">Password</label>
                             </div>
-                            <input class="form-control" id="card-password" type="password" placeholder="Enter Password" formControlName="password"/>
+                            <!-- <input class="form-control" id="card-password" type="password" placeholder="Enter Password" formControlName="password"/> -->
+                            <div class="input-group">
+                            <input class="form-control" id="card-password" [type]="passwordFieldType"
+                            placeholder="Enter Password" formControlName="password" />
+                            <span class="input-group-text " style="cursor: pointer;" (mousedown)="showPassword()"
+                            (mouseup)="hidePassword()" (mouseleave)="hidePassword()">
+                            <i [ngClass]="passwordFieldType === 'password' ? 'fa fa-eye' : 'fa fa-eye-slash'"></i>
+                          </span>
+                            </div>
                           </div>
                           <div class="row flex-between-center">
                             <div class="col-auto">
