@@ -33,6 +33,7 @@ import { TreeTableModule } from 'primeng/treetable';
 import { TreeModule } from 'primeng/tree';
 import { DynamicDialogModule } from 'primeng/dynamicdialog';
 import { TreeSelectModule } from 'primeng/treeselect';
+import { RadioButtonModule } from 'primeng/radiobutton';
 @NgModule({
   declarations: [
     PositionmasterComponent,
@@ -53,7 +54,7 @@ import { TreeSelectModule } from 'primeng/treeselect';
     AddShipMaintenanceReferenceComponent
   ],
   imports: [
-    CommonModule,TreeModule,
+    CommonModule,TreeModule,RadioButtonModule,
     ShipmasterRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]
