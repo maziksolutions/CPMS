@@ -68,6 +68,12 @@ GetShipPmslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&','%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
 
+ShipPmslistSearch(formData): Observable<any> {
+  var vesselIds=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}ShipComponentMasterSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&ComponentTypeId=${formData.componentTypeId}&DepartmentId=${formData.departmentId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Critical=${formData.critical}&IsOwnerEssential=${formData.isOwnerEssential}&FilterType=${formData.filterType}&FleetId=${formData.fleetId}`, httpOptions);
+}
+
+
 ExcelShipPmslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}excelShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23')}&VesselId=${formData.vesselId}`, httpOptions);
 }
@@ -276,7 +282,10 @@ addShipMaintenanceReference(formData): Observable<any> {
 GetShipMaintenancelist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
-
+ShipMaintenancelistSearch(formData): Observable<any> {
+  var vesselIds=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}ShipMaintenancelistSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&CategoryId=${formData.categoryId}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&ResponsibilityId=${formData.responsibilityId}&Critical=${formData.critical}&Inactive=${formData.inactive}&FilterType=${formData.filterType}&FleetId=${formData.fleetId}`, httpOptions);
+}
 ExcelShipMaintenancelist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}excelShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}`, httpOptions);
 }
