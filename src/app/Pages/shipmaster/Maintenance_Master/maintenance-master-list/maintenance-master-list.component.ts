@@ -14,6 +14,8 @@ import * as fs from 'file-saver';
 import { Workbook } from 'exceljs';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
+import { TypemasterService } from 'src/app/services/typemaster.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
 declare let Swal,$;
 @Component({
   selector: 'app-maintenance-master-list',
@@ -27,12 +29,14 @@ export class MaintenanceMasterListComponent implements OnInit {
   Id: any; 
   VesselId:any;searchForm: FormGroup;
   targetLoc: string;
-  rights:RightsModel;
-  pageNumber: number = 0;
-  rows: number = 20;
+  rights:RightsModel;currentPageS = 0;
+  pageNumber: number = 0;FilterToggle: string = '8';
+  rows: number = 20;ShipMaintenanceSearchForm:FormGroup;
+  jobcategorylist:any[];jobTypes:any[];jobGroups:any[];responsibilities:any[];Critical:boolean=false;Inactive:boolean=false;pageSizeSearch = 20;isSearch: boolean = false;FleetId:any; SearchPagination: string;
+  PageTotalS: number=0;
   constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,
-    private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,) { }
+    private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,public typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,) { }
 
 
     ngOnDestroy()
@@ -62,7 +66,19 @@ export class MaintenanceMasterListComponent implements OnInit {
       vesselId:['0'],
       criticalStatus:[''],
     });
-
+this.ShipMaintenanceSearchForm = this.fb.group({
+  filterType:[''],
+  categoryId:[''],
+  jobTypeId:[''],
+  jobGroupId:[''],
+  responsibilityId:[''],
+  critical:[''],
+  inactive:[''],
+  pageNumber: [''],
+    pageSize: [this.pageSizeSearch],
+    vesselId: ['0'],
+    fleetId: ['0'],
+});
     if(this.targetLoc=='Vessel')
     {
     this.VesselId=environment.vesselId; 
@@ -96,7 +112,7 @@ export class MaintenanceMasterListComponent implements OnInit {
     
   }
   get sfm() { return this.searchForm.controls };
-
+  get smfm() { return this.ShipMaintenanceSearchForm.controls };
 
   loadRights(){
     this.userManagementService.checkAccessRight(moduleEnum.PMS,shipMasterEnum.maintenanceMasterList).subscribe((response)=>{
@@ -159,6 +175,7 @@ console.log(error);
     this.shipmasterService.GetShipMaintenancelist(this.searchForm.getRawValue())
       .subscribe(response => {
         this.flag = status;
+        this.SearchPagination = 'No';
         this.dataSource = response.data;
         this.PageTotal = response.total;
       });    
@@ -758,5 +775,138 @@ onPageChange(event: any) {
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+//#region  Side Search
+loadSearchData(){
+  this.fillJobCategory();
+  this.loadJobTypes();
+  this.loadJobGroups();
+  this.loadResponsibility();
+}
+SearchSubmit() {
+  this.isSearch = true;
+  if (this.isSearch = true) {
+    this.smfm.pageNumber.setValue(this.currentPageS);
+    this.smfm.pageSize.setValue(this.pageSizeSearch);
+    if (localStorage.getItem('searchVessel')) {
+      this.smfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.smfm.vesselId.setValue(environment.vesselId)
+    }
+
+    if (localStorage.getItem('searchFleet')) {
+      this.smfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    if(this.smfm.critical.value==true){
+      this.Critical=true;
+    }
+    else{
+      this.Critical=false;
+    }
+    if(this.smfm.inactive.value==true){
+      this.Inactive=true;
+    }
+    else{
+      this.Inactive=false;
+    }
+    this.smfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.smfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.shipmasterService.ShipMaintenancelistSearch(this.ShipMaintenanceSearchForm.value)
+      .subscribe((response) => {
+        this.SearchPagination = 'Yes';
+        this.dataSource = response.data;
+        this.PageTotalS = response.total;
+
+
+      })
+  }
+}
+
+onPageChangeSearch(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+
+
+    this.pageSizeSearch = event.rows;
+    this.currentPageS = event.page;
+    this.SearchSubmit();
+  }
+}
+
+fillJobCategory() {
+  this.typemasterservice.getMaintenanceCategories(0)
+    .subscribe(response => {
+      if (response.status) {
+        this.jobcategorylist = response.data;
+      } else {
+        this.jobcategorylist = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+loadJobTypes() {
+  this.unitmasterService.getJobTypes(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.jobTypes = response.data;
+      } else {
+        this.jobTypes = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+loadJobGroups() {
+  this.unitmasterService.getJobGroups(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.jobGroups = response.data;
+      } else {
+        this.jobGroups = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+loadResponsibility() {
+  this.userManagementService.getUserPostions(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.responsibilities = response.data;
+      } else {
+        this.responsibilities = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+
+ResetSearch(){
+  this.smfm.filterType.setValue(8);
+  this.smfm.categoryId.setValue('');
+  this.smfm.jobTypeId.setValue('');
+  this.smfm.jobGroupId.setValue('');
+  this.smfm.responsibilityId.setValue('');
+  this.smfm.critical.setValue('');
+  this.smfm.inactive.setValue('');
+  this.Critical=false;
+  this.Inactive=false;
+  this.FilterToggle='8';
+  this.loaddata(0);
+}
+
+//#endregion
+
 
 }

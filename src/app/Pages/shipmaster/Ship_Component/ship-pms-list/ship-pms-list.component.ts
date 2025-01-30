@@ -14,6 +14,8 @@ import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
 import { Workbook } from 'exceljs';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-ship-pms-list',
@@ -31,10 +33,12 @@ export class ShipPmsListComponent implements OnInit{
   targetLoc: string;
   rights: RightsModel;
   pageNumber: number = 0;
-  rows: number = 20;
-  constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService,
+  rows: number = 20;ShipComponentSearchForm:FormGroup;pageSizeSearch = 20; FilterToggle: string = '8';
+  componentTypes:any[];departments:any[];priorities:any[];categories:any[];Critical:boolean=false;OwnerEssential:boolean=false;
+  currentPageS = 0;isSearch: boolean = false;FleetId:any; SearchPagination: string;pageTotal: number = 0;
+  constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService,private unitService: UnitmasterService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,
-    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService,) { }
+    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService,private typeService: TypemasterService,) { }
 
     ngOnDestroy() {
       $('#listShipPms').removeClass('active');
@@ -58,7 +62,19 @@ export class ShipPmsListComponent implements OnInit{
         vesselId: ['0'],
         criticalStatus: [''],
       });
-  
+  this.ShipComponentSearchForm = this.fb.group({
+    componentTypeId: [''],
+    departmentId: [''],
+    priorityId: [''],
+    categoryId: [''],
+    critical: [''],
+    isOwnerEssential: [''],
+    filterType: [''],
+    pageNumber: [''],
+    pageSize: [this.pageSizeSearch],
+    vesselId: ['0'],
+    fleetId: ['0'],
+  });
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -69,7 +85,7 @@ export class ShipPmsListComponent implements OnInit{
       // this.loadVessels();
     }
     get sfm() { return this.searchForm.controls };
-
+    get scfm() { return this.ShipComponentSearchForm.controls };
     ngAfterViewInit() {
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
@@ -154,6 +170,7 @@ export class ShipPmsListComponent implements OnInit{
         localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()))
         this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
           .subscribe(response => {
+            this.SearchPagination = 'No';
             this.flag = status;
             this.dataSource = response.data;
             this.PageTotal = response.total;
@@ -609,5 +626,125 @@ export class ShipPmsListComponent implements OnInit{
   getLink(Id) {
     return `${btoa(Id)}`;
   }
-  
+  //#region Side Search
+
+  loadcomponentType() {
+    this.unitService.getComponentTypes(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.componentTypes = response.data;
+        } else {
+          this.componentTypes = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  loadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.departments = response.data.filter(x => x.siteDepartment == 'Vessel');
+        } else {
+          this.departments = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  loadPriority() {
+    this.typeService.getPriorityList(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.priorities = response.data.filter(x=>x.priorityType=='Component');
+        } else {
+          this.priorities = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  loadCategory() {
+    this.typeService.GetcategoryList(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.categories = response.data.filter(x => x.categoryType.toLowerCase() == 'component');
+        } else {
+          this.categories = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  LoadSearchData(){
+    this.loadcomponentType();
+    this.loadDepartment();
+    this.loadPriority();
+    this.loadCategory();
+  }
+  ResetSearch(){
+    this.scfm.componentTypeId.setValue('');
+    this.scfm.departmentId.setValue('');
+this.scfm.priorityId.setValue('');
+this.scfm.categoryId.setValue('');
+this.scfm.critical.setValue('');
+this.scfm.isOwnerEssential.setValue('');
+this.scfm.filterType.setValue('');
+this.scfm.filterType.setValue(8);
+this.OwnerEssential=false;
+this.Critical=false;
+this.loaddata(0);
+
+  }
+
+  SearchSubmit() {
+    this.isSearch = true;
+
+    if (this.isSearch = true) {
+      this.scfm.pageNumber.setValue(this.currentPageS);
+      this.scfm.pageSize.setValue(this.pageSizeSearch);
+
+      if (localStorage.getItem('searchVessel')) {
+        this.scfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (environment.location == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.scfm.vesselId.setValue(environment.vesselId)
+      }
+
+      if (localStorage.getItem('searchFleet')) {
+        this.scfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      this.scfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.scfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+      this.shipmasterService.ShipPmslistSearch(this.ShipComponentSearchForm.value)
+        .subscribe((response) => {
+          this.SearchPagination = 'Yes';
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+
+
+        })
+    }
+  }
+
+  onPageChangeSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+
+
+      this.pageSizeSearch = event.rows;
+      this.currentPageS = event.page;
+      this.SearchSubmit();
+    }
+  }
+  //#endregion
 }
