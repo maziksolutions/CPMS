@@ -893,6 +893,7 @@ loadResponsibility() {
 }
 
 ResetSearch(){
+  this.ShipMaintenanceSearchForm.reset();
   this.smfm.filterType.setValue(8);
   this.smfm.categoryId.setValue('');
   this.smfm.jobTypeId.setValue('');
@@ -903,6 +904,7 @@ ResetSearch(){
   this.Critical=false;
   this.Inactive=false;
   this.FilterToggle='8';
+  this.SearchPagination = 'No';
   this.loaddata(0);
 }
 

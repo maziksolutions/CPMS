@@ -12,6 +12,8 @@ import * as fs from 'file-saver';
 import { Workbook } from 'exceljs';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal;
 @Component({
   selector: 'app-store-master',
@@ -29,9 +31,11 @@ export class StoreMasterComponent implements OnInit{
    PageTotal: number;
    StoreId: any;
    Id: any; pageNumber: number = 0;
-   rows: number = 20;
-   constructor(private fb: FormBuilder, 
-    private exportExcelService: ExportExcelService, private router: Router,
+   rows: number = 20;StoreSearchForm:FormGroup;FilterToggle: string = '8';selected: any[];inventories: any[];
+   priorities: any[];categories: any[];Hazardous:boolean=false;pageSizeSearch = 20;isSearch: boolean = false;
+   currentPageS = 0;SearchPagination: string;pageTotal:number=0;
+   constructor(private fb: FormBuilder, private typeService: TypemasterService,
+    private exportExcelService: ExportExcelService, private router: Router,private unitService: UnitmasterService,
     private pmsService: PmsgroupService, private route: ActivatedRoute,public dialog: DialogService,
     private swal: SwalToastService, private userManagementService: UserManagementService) { }
 
@@ -54,10 +58,23 @@ export class StoreMasterComponent implements OnInit{
         excel: ['']
       });
   
+      this.StoreSearchForm = this.fb.group({
+        filterType: ['8'],
+        groupId : [''],
+        inventoryTypeId : [''],
+        priorityId: [''],
+        categoryId: [''],
+        groupName: [''],
+        hazardous : [''],
+        pageNumber: [''],
+        pageSize: [this.pageSizeSearch],
+
+      });
       this.loadData(0);
       this.loadRights();
     }
     get sfm() { return this.searchForm.controls };
+    get ssfm() { return this.StoreSearchForm.controls };
     loadRights() {
       this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsMasterNavEnum.stores).subscribe((response) => {
         if (response.status) {
@@ -93,6 +110,7 @@ export class StoreMasterComponent implements OnInit{
         this.pmsService.GetStores(this.searchForm.value)
           .subscribe(response => {
             this.flag = status;
+            this.SearchPagination = 'No';
             this.dataSource = response.data;
             this.PageTotal = response.total;
           });
@@ -367,4 +385,106 @@ let headerRow = worksheet.addRow(header);
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+//#region Side Search
+
+LoadSearchData(){
+this.loadInventoryType();
+this.loadPriority();
+this.loadCategory();
+}
+SearchSubmit  ()  {
+  this.isSearch = true;
+
+  if (this.isSearch = true) {
+    this.ssfm.pageNumber.setValue(this.currentPageS);
+    this.ssfm.pageSize.setValue(this.pageSizeSearch);
+    this.pmsService.StorelistSearch(this.StoreSearchForm.value)
+    .subscribe((response) => {
+      this.SearchPagination = 'Yes';
+      this.dataSource = response.data;
+      this.pageTotal = response.total;
+
+
+    })
+
+  }
+}
+onPageChangeSearch(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+
+
+    this.pageSizeSearch = event.rows;
+    this.currentPageS = event.page;
+    this.SearchSubmit();
+  }
+}
+ResetSearch(){
+  this.StoreSearchForm.reset();
+  this.ssfm.filterType.setValue('8');
+  this.ssfm.groupId.setValue('');
+  this.ssfm.inventoryTypeId.setValue(''); 
+  this.ssfm.priorityId.setValue('');
+  this.ssfm.categoryId.setValue('');
+  this.ssfm.hazardous.setValue('');
+  this.ssfm.groupName.setValue('');
+  this.selected = [];
+
+  this.loadData(0);
+}
+searchGroups($event: any) {
+  this.pmsService.loadGroupsautodata($event.query).subscribe(
+    (response) => {
+      this.selected = response;
+    }
+  );
+}
+getEngPosts(event) {
+  this.ssfm.groupId.setValue(event.pmsGroupId);
+  this.StoreSearchForm.controls.groupId.setValue(event.pmsGroupId);
+}
+loadInventoryType() {
+  this.unitService.getinventorydata(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.inventories = response.data;
+      } else {
+        this.inventories = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+loadPriority() {
+  this.typeService.getPriorityList(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.priorities = response.data;
+      } else {
+        this.priorities = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}  
+loadCategory() {
+  this.typeService.GetcategoryList(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.categories = response.data.filter(x => x.categoryType.toLowerCase() == 'component');
+      } else {
+        this.categories = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}  
+//#endregion
+
 }

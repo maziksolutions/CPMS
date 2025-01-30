@@ -687,6 +687,7 @@ export class ShipPmsListComponent implements OnInit{
     this.loadCategory();
   }
   ResetSearch(){
+   this.ShipComponentSearchForm.reset();
     this.scfm.componentTypeId.setValue('');
     this.scfm.departmentId.setValue('');
 this.scfm.priorityId.setValue('');

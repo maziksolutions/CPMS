@@ -6,3 +6,12 @@
   {
     color:#f54141 !important;
   }
+
+  .settings-panel
+  {
+    max-width: 32vw !important;
+  }
+  .offcanvas-end
+  {
+    width: 100% !important;
+  }
