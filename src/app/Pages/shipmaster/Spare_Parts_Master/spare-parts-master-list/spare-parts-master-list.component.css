@@ -6,3 +6,258 @@
   {
     color:#f54141 !important;
   }
+
+
+
+
+
+  .treeview .treeview-list-item .treeview-text
+{
+    font-weight: 400 !important;
+    margin-left: 0.8rem;
+}
+.viewArea
+{
+    max-height: 60vh !important;
+    overflow-y: scroll;
+}
+.treeview [data-bs-toggle=collapse]:after
+{
+    display: none;
+}
+.treeview.treeview-slect .toggle-container input
+{
+    left: 0;
+}
+:host ::ng-deep .p-treetable .p-treetable-header {
+  padding: 8px !important;
+}
+
+.red
+  {
+    color:#f54141 !important;
+  }
+  .material-icons
+{
+    font-size: 14px !important;
+    color: #494949 !important;
+}
+.viewArea2
+{
+    max-height: 70vh !important;
+    overflow-y: scroll;
+}
+.viewArea3
+{
+    max-height: 80vh !important;
+    overflow-y: scroll;
+}
+.active-node a{  
+    font-size: 12px;
+   font-weight: 700;
+   color: #ff9d2e !important;
+}
+.activeRow td
+{
+    color: #fff !important;
+    background: #1c4978 !important; 
+    --pms-table-accent-bg: #1c4978 !important; 
+}
+
+.activeRow .text-primary
+{
+    color: #fff !important;
+}
+.highlight{
+    background-color: #8d7c5970 !important;
+    outline: none;
+  }
+  .hand-cursor{
+    cursor: pointer !important;
+  }
+  #tab1 .spn
+  {
+    font-size: small !important;
+    font-weight: bold !important;
+    display: block !important;
+    width: 100% !important;
+    /* text-overflow: ellipsis; 
+    overflow: hidden;  */
+    white-space: wrap;
+    color: #3c5a99;
+    min-height: 19px !important;
+  }
+  #tab1 label{
+    font-weight: normal;
+    font-size: 12px;
+  }
+  .divProc{
+    border: 1px solid var(--pms-input-border-color);
+    width: 100%; height: 70px; overflow-y: auto; font-size: 12px;
+   }
+   .postpone
+   {
+     background-color:#fa9536 !important;
+     border: 1px solid #fa9536 !important;
+   }
+   .red
+   {
+     color:#f54141 !important;
+   }
+   .overdue
+  {
+color: #f54141 !important;
+font-weight: 600;
+  }
+  .due
+  {
+    color: orange !important;  
+    font-weight: 600;  
+  }
+  .normal
+  {
+    color: #39a739 !important;
+    font-weight: 600;
+  }
+  .modal-xl
+  {
+    max-width: 95% !important;
+  }
+  .settings-panel
+  {
+    max-width: 40vw !important;
+  }
+  .offcanvas-end
+  {
+    width: 100% !important;
+  }
+
+  
+  :host ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
+    height: 27px !important;
+    width: 48px !important;
+  }
+
+  :host ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret:before {
+    top: 0% !important;
+    border: solid black !important;
+    border-width: 0 1px 1px 0 !important;
+    display: inline-block !important;
+    padding: 3px !important;
+    transform: rotate(45deg) !important;
+    -webkit-transform: rotate(45deg) !important;
+  }
+
+  :host ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect--active .dropdown-multiselect__caret {
+    transform: rotate(0deg) !important;
+  }  
+
+  :host ::ng-deep .multiselect-dropdown .dropdown-btn {
+    height: calc(1.5rem + 2px) !important; 
+    padding: 0.3125rem 3rem 0.3125rem 1rem !important;
+    line-height: 1 !important;
+  }
+
+  :host ::ng-deep .multiselect-dropdown .dropdown-btn span {
+    font-size: 0.75rem !important;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+  }
+
+  :host ::ng-deep .p-radiobutton {
+    width: 12px !important;
+    height: 18px !important;
+  }
+
+  :host ::ng-deep .p-radiobutton .p-radiobutton-box {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  :host ::ng-deep .p-radiobutton .p-radiobutton-box {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  :host ::ng-deep .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+
+  :host ::ng-deep .dropdown-btn
+  {
+    padding: 3px 15px !important;
+    border: 1px solid var(--pms-input-border-color)  !important;
+  }
+  
+  :host ::ng-deep span{
+    font-size: 12px !important;
+  }
+  :host ::ng-deep multiselect-item-checkbox
+  {
+  width: 11px !important;
+  height: 11px !important;
+  }
+  :host ::ng-deep li{
+    font-size: 12px !important;
+  }
+  :host ::ng-deep li h5{
+    font-size: 12px !important;
+  }
+  
+  :host ::ng-deep .selected-item
+  {
+  max-width: 100% !important;
+  }
+  
+:host ::ng-deep .dropdown-multiselect__caret
+  {
+    line-height: 13px !important;
+  }
+
+  .card-header
+  {padding:0 !important}
+  .hidden { display: none; }
+
+  .modal:nth-of-type(even) {
+    z-index: 1052 !important;
+  }
+  .modal-backdrop.show:nth-of-type(even) {
+    z-index: 1051 !important;
+  }
+  .hover-link {
+    cursor: pointer;
+    color:  var(--pms-headings-color) !important;; /* Default color */
+  }
+  
+  .hover-link:active {
+    color: rgb(255, 166, 0); /* Color when the link is active (clicked) */
+  }
+  .active-aseembly {  
+    font-weight: 700 !important;
+      background: #e2e2e2;
+      padding: 5px;
+  }
+
+ :host ::ng-deep .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler
+  {
+    width: 1rem !important;
+    height: 1rem !important;
+  }
+  :host ::ng-deep .p-icon
+  {
+    width: 0.7rem !important;
+    height: 0.7rem !important;
+  }
+  :host ::ng-deep .card-body
+  {
+   padding: 0.5rem !important;
+  } 
+
+  ::ng-deep .p-icon {
+    width: 0.8rem  !important;
+    height: 0.8rem  !important;
+}
+::ng-deep .p-dropdown-clear-icon {
+  margin-top: -.45rem !important;
+}

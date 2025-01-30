@@ -16,6 +16,7 @@ import { Workbook } from 'exceljs';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal, $;
 @Component({
   selector: 'app-spare-parts-master-list',
@@ -27,16 +28,31 @@ export class SparePartsMasterListComponent implements OnInit{
   dataSource:any[];
   selection:any[];
   page: number = 1;
-  ShipSpareId: any; flag; PageTotal: number;
+  ShipSpareId: any; flag; PageTotal: number = 0; pageTotal: number = 0; pageNumberS: number = 0;
   Id: any; vessels: any;
   VesselId: any;searchForm: FormGroup;
   rights: RightsModel;
   targetLoc: string;
   pageNumber: number = 0;
   rows: number = 20;
+
+  OverviewSearchForm: FormGroup;  checkFlag: boolean = false;
+  FilterToggle: string = '9'; activeMaker: any;
+  priorities:any;
+  isMultiSelectDisable: boolean;
+  categories:any;
+  AutoReOrder: boolean = false;OwnerEssential: boolean = false;
+  Assettoggle: boolean = false;
+  Instrumenttoggle: boolean = false; Inactivetoggle: boolean = false;
+  Criticaltoggle: boolean = false; Hazardoustoggle: boolean = false; EnvironmentlyCriticaltoggle: boolean = false;
+  FleetId: string | null;
+  SearchPagination: string;
+  isSearch: boolean = false;
+
+
   constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,
-    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService) { }
+    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService, public typemasterservice: TypemasterService,) { }
 
     ngOnDestroy() {
       $('#sparePartsMaster').removeClass('active');
@@ -67,8 +83,28 @@ export class SparePartsMasterListComponent implements OnInit{
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
       }
       
+    this.OverviewSearchForm = this.fb.group({
+
+      pageNumber: [''],
+      pageSize: [this.rows],
+      vesselId: ['0'],
+      inventoryCode:[''],
+      inventoryName:[''],
+      partNo:[''],
+      priorityId: [''],
+      categoryId: [''],
+      critical: [''],
+      hazardous: [''],
+      isOwnerEssential: [''],    
+      fleetId: ['0'], 
+      filterType: [''],
+
+
+     
+    });
+      
       this.loadRights();
-      //this.loadVessels();
+      //this.loadVessels();   
       
     }
     //Set Serach for Location Vessel
@@ -93,6 +129,7 @@ export class SparePartsMasterListComponent implements OnInit{
     }
 
     get sfm() { return this.searchForm.controls };
+    get ssfm() { return this.OverviewSearchForm.controls };
 
     // loadVessels() {
     //   this.vesselManagementService.getVessels(0)
@@ -146,6 +183,7 @@ export class SparePartsMasterListComponent implements OnInit{
       localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.GetShipSpareslist(this.searchForm.getRawValue())
         .subscribe(response => {
+          this.SearchPagination = 'No';
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
@@ -534,11 +572,128 @@ export class SparePartsMasterListComponent implements OnInit{
       else {
       this.rows =  event.rows;
       this.pageNumber =  event.page;
-      this.loaddata(this.flag);
+     this.loaddata(this.flag);    
       }
   }
+
+  onPageChangeSearch(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumberS =  event.page; 
+    this.SearchSubmit();
+    }
+}
   
   getLink(Id) {
     return `${btoa(Id)}`;
   }  
+
+
+
+  //#region Serach Code by Ajay
+
+
+  SearchSubmit() { 
+    this.isSearch = true;
+   debugger
+   if (this.isSearch = true) {
+      this.ssfm.pageNumber.setValue(this.pageNumberS);
+      this.ssfm.pageSize.setValue(this.rows); 
+
+      if (localStorage.getItem('searchVessel')) {
+        this.ssfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');      
+      }
+
+      if (environment.location == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.ssfm.vesselId.setValue(environment.vesselId)
+      }
+
+      if (localStorage.getItem('searchFleet')) {
+        this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');      }
+
+      this.ssfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+
+      this.shipmasterService.ShipComponentSearch(this.OverviewSearchForm.value)
+        .subscribe((response) => {
+        //  this.dataSource = response.data;
+
+          this.SearchPagination = 'Yes';
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+        })
+      }    
+  }
+
+  SideNavLoad() {
+    if (this.checkFlag == false) {
+      this.checkFlag = true;
+      this.sfm.keyword.setValue('');     
+      this.loadPriority();
+      this.loadCategory();     
+    }
+  }
+
+  loadPriority() {
+    this.typemasterservice.getPriorityList(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.priorities = response.data.filter(x=>x.priorityType=='Inventory');
+        } else {
+          this.priorities = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadCategory() {
+    this.typemasterservice.GetcategoryList(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.categories = response.data.filter(x=>x.categoryType=='Inventory');
+        } else {
+          this.categories = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  
+  SearchReset() {    
+    if (!localStorage.getItem('searchVessel')) {
+      this.ssfm.vesselsss.setValue('');
+    }
+    this.ssfm.filterType.setValue('8');
+    this.ssfm.inventoryCode.setValue('');
+    this.ssfm.inventoryName.setValue('');
+    this.ssfm.partNo.setValue('');  
+    this.ssfm.priorityId.setValue('');
+    this.ssfm.categoryId.setValue('');
+    this.ssfm.critical.setValue('');   
+    this.ssfm.hazardous.setValue('');   
+    this.ssfm.isOwnerEssential.setValue('');  
+  
+  }
+
+
+
+
+
+
+
+
+
+  //#endregion
+
+
 }
