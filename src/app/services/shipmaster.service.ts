@@ -364,6 +364,12 @@ GetShipSpareslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterShipSparesPartsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
 
+ShipComponentSearch(formData): Observable<any> {
+  var vesselIds=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}shipComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&InventoryCode=${formData.inventoryCode}&FilterType=${formData.filterType}
+    &InventoryName=${formData.inventoryName}&PartNo=${formData.partNo}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&IsOwnerEssential=${formData.isOwnerEssential}&FleetId=${formData.fleetId}`, httpOptions);
+}
+
 ExcelShipSpareslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}excelShipSparesPartsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}`, httpOptions);
 }
