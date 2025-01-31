@@ -17,10 +17,10 @@ export class DataSyncLogComponent implements OnInit{
   DataImportForm: FormGroup; flag; flag2;pkey: number = 0;
   importDataSource:any[];selection:any[];
   exportDataSource:any[];rights:RightsModel;
-  PageTotal: any;PageTotal2: any; pageNumber: number = 0;
+  PageTotal: any;PageTotal2: any; pageNumber: number = 0;PageTotalReport: any;
   rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup; page: number = 1;
-  vessels: any; 
-  vesselsE: any;
+  vessels: any; rSearchForm:FormGroup;
+  vesselsE: any;reportDataSource:any[];
   constructor(
     private exportExcelService: ExportExcelService,private fb: FormBuilder,
      private userManagementService: UserManagementService,private swal: SwalToastService,private vesselManagementService: VesselManagementService,private datePipe: DatePipe
@@ -53,14 +53,28 @@ export class DataSyncLogComponent implements OnInit{
       toTime:[''],
       
     });
+
+    this.rSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      excel: [''],
+      vesselId:['0'],
+      dataImportStatus:['0'],
+      fromTime:[''],
+      toTime:[''],
+    });
+
+
     this.loadImportData(0);
     this.loadExportData(0);
-    this.loadVesselss();   
+    this.loadVesselss(); 
+    this.loadReportData(0);  
       }
 
     get ifm() { return this.iSearchForm.controls };
     get efm() { return this.eSearchForm.controls };
-
+    get rfm() { return this.rSearchForm.controls };
 
   
   loadVesselss(){
@@ -256,6 +270,41 @@ applyFilterExtract() {
     .subscribe(response => {
     });
   }
+
+//#region  Report Data
+
+loadReportData(status: number) {    
+  if(this.ifm.dataImportStatus.value=='NA'){
+    this.ifm.dataImportStatus.setValue(null);
+  }
+this.rfm.excel.setValue('False');
+this.rfm.pageNumber.setValue(this.pageNumber);
+this.rfm.pageSize.setValue(this.rows);
+  this.userManagementService.getReportdataDetails(this.rSearchForm.value)
+    .subscribe(response => {
+      this.flag = status;
+      this.reportDataSource = response.data;
+      this.reportDataSource.forEach(i => {
+        if (i.fromTime)
+          i.fromTime = new Date(i.fromTime)
+        if (i.toTime)
+          i.toTime = new Date(i.toTime)        
+      })
+      this.PageTotalReport = response.total;
+    });
+}
+
+onPageChangeReport(event: any) {
+  if (event == undefined) {
+
+  }
+  else {
+  this.rows =  event.rows;
+  this.pageNumber =  event.page;
+  this.loadReportData(this.flag);
+  }
+}
+//#endregion
 
 
 }
