@@ -443,7 +443,7 @@
         <div class="col-xl-12 col-lg-12">
           <p-table #dt1 [value]="reportDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="rid" [resizableColumns]="true" [rows]="20"
           responsiveLayout="stack"
-          styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+          styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border"
           >
           <ng-template pTemplate="header">
             <tr>
@@ -454,52 +454,37 @@
                   <p-sortIcon field="vesselName"></p-sortIcon>
                 </div>      
               </th>
-                <th pSortableColumn="dataFilename" pResizableColumn >
+                <th pSortableColumn="importStatus" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
-                        Import File Name
-                      <p-columnFilter type="text" field="dataFilename" display="menu"></p-columnFilter>
-                      <p-sortIcon field="dataFilename"></p-sortIcon>
+                      Import Status
+                      <p-columnFilter type="text" field="importStatus" display="menu"></p-columnFilter>
+                      <p-sortIcon field="importStatus"></p-sortIcon>
                     </div>      
                   </th>
-              <!-- <th pSortableColumn="fromTime" pResizableColumn tooltipPosition="top">
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    From Time
-                  <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
-                  <p-sortIcon field="fromTime"></p-sortIcon>
-                </div>      
-              </th> -->
 
-              <th pSortableColumn="fromTime" pResizableColumn 
+              <th pSortableColumn="exportStatus" pResizableColumn 
               pTooltip="From date" tooltipPosition="top">
               <div class="p-d-flex p-jc-between p-ai-center">
-                From Date
-                <p-columnFilter type="date" field="fromTime" display="menu"></p-columnFilter>
-                <p-sortIcon field="fromTime"></p-sortIcon>
+                Export Status
+                <p-columnFilter type="date" field="exportStatus" display="menu"></p-columnFilter>
+                <p-sortIcon field="exportStatus"></p-sortIcon>
               </div>
             </th>
 
-              <!-- <th pSortableColumn="toTime" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    To Time
-                  <p-columnFilter type="text" field="toTime" display="menu"></p-columnFilter>
-                  <p-sortIcon field="toTime"></p-sortIcon>
-                </div>      
-              </th> -->
-
-              <th pSortableColumn="toTime" pResizableColumn 
+              <th pSortableColumn="lastImported" pResizableColumn 
               pTooltip="To date" tooltipPosition="top">
               <div class="p-d-flex p-jc-between p-ai-center">
-                To Date
-                <p-columnFilter type="date" field="toTime" display="menu"></p-columnFilter>
-                <p-sortIcon field="toTime"></p-sortIcon>
+                Last Imported
+                <p-columnFilter type="date" field="lastImported" display="menu"></p-columnFilter>
+                <p-sortIcon field="lastImported"></p-sortIcon>
               </div>
             </th>
 
-              <th pSortableColumn="dataImportStatus" pResizableColumn >
+              <th pSortableColumn="lastExported" pResizableColumn >
                 <div class="p-d-flex p-jc-between p-ai-center">
-                     Status
-                  <p-columnFilter type="text" field="dataImportStatus" display="menu"></p-columnFilter>
-                  <p-sortIcon field="dataImportStatus"></p-sortIcon>
+                  Last Exported
+                  <p-columnFilter type="text" field="lastExported" display="menu"></p-columnFilter>
+                  <p-sortIcon field="lastExported"></p-sortIcon>
                 </div>      
               </th>
             </tr>
@@ -507,19 +492,19 @@
           <ng-template pTemplate="body" let-data>
             <tr>
               <td>
-              {{data.vessel?.vesselName}}
+              {{data.vesselName}}
             </td>
-              <td pTooltip="{{data.dataFilename}}" tooltipPosition="bottom">
-                {{data.dataFilename}}
-            </td>
-            <td>
-                {{data.fromTime | date:'dd-MMM-yyyy'}}
+              <td >
+                {{data.importStatus}}
             </td>
             <td>
-                {{data.toTime | date:'dd-MMM-yyyy'}}
+                {{data.exportStatus}}
             </td>
             <td>
-                {{data.dataImportStatus}}
+                {{data.lastImported | date:'dd-MMM-yyyy'}}
+            </td>
+            <td>
+                {{data.lastExported | date:'dd-MMM-yyyy'}}
             </td>
             </tr>
           </ng-template>
@@ -530,7 +515,7 @@
           </ng-template>
         </p-table>
         <div class="flex justify-content-center">
-            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalReport}} entries" (onPageChange)="onPageChangeReport($event)" [rows]="rows"  [totalRecords]="this.PageTotalReport" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            <p-paginator  ></p-paginator>
         </div>
         </div>
       </div>
