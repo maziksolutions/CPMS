@@ -65,7 +65,6 @@ export class DataSyncLogComponent implements OnInit{
       toTime:[''],
     });
 
-
     this.loadImportData(0);
     this.loadExportData(0);
     this.loadVesselss(); 
@@ -273,14 +272,14 @@ applyFilterExtract() {
 
 //#region  Report Data
 
-loadReportData(status: number) {    
+loadReportData(status: number) { 
   if(this.ifm.dataImportStatus.value=='NA'){
     this.ifm.dataImportStatus.setValue(null);
   }
 this.rfm.excel.setValue('False');
 this.rfm.pageNumber.setValue(this.pageNumber);
 this.rfm.pageSize.setValue(this.rows);
-  this.userManagementService.getReportdataDetails(this.rSearchForm.value)
+  this.userManagementService.getReportdataDetails()
     .subscribe(response => {
       this.flag = status;
       this.reportDataSource = response.data;

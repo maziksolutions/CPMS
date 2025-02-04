@@ -503,8 +503,8 @@ Exportdata(): Observable<any> {
   return this.httpClient.get<any[]>(environment.apiurl+`replication/exportdata`, httpOptions);
   }
 
-  getReportdataDetails(formData): Observable<any> {    
-    return this.httpClient.get<any[]>(`${this.linkurl}ReportdataDetails?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Excel=${formData.excel}&VesselId=${formData.vesselId}&DataImportStatus=${formData.dataImportStatus}&FromTime=${formData.fromTime}&ToTime=${formData.toTime}`, httpOptions);
+  getReportdataDetails(): Observable<any> { 
+    return this.httpClient.get<any[]>(`${this.linkurl}ReportdataDetails`, httpOptions);
   }
 
 //#endregion
