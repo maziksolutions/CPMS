@@ -441,7 +441,7 @@
     <div class="tab-pane fade" id="tab3" role="tabpanel">
       <div class="row">
         <div class="col-xl-12 col-lg-12">
-          <p-table #dt1 [value]="reportDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="rid" [resizableColumns]="true" [rows]="20"
+          <p-table #dt1 [value]="reportDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 295px)" dataKey="rid" [resizableColumns]="true"
           responsiveLayout="stack"
           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border"
           >
@@ -515,7 +515,9 @@
           </ng-template>
         </p-table>
         <div class="flex justify-content-center">
-            <p-paginator  ></p-paginator>
+          <h5 style="margin-top: 6px !important; margin-left: 6px !important; text-align: right;">Total - {{PageTotalReport}}</h5>
+            <!-- <p-paginator  ></p-paginator> -->
+          
         </div>
         </div>
       </div>
