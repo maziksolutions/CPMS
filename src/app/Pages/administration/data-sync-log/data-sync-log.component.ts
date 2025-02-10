@@ -276,9 +276,9 @@ loadReportData(status: number) {
   if(this.ifm.dataImportStatus.value=='NA'){
     this.ifm.dataImportStatus.setValue(null);
   }
-this.rfm.excel.setValue('False');
-this.rfm.pageNumber.setValue(this.pageNumber);
-this.rfm.pageSize.setValue(this.rows);
+// this.rfm.excel.setValue('False');
+// this.rfm.pageNumber.setValue(this.pageNumber);
+// this.rfm.pageSize.setValue(this.rows);
   this.userManagementService.getReportdataDetails()
     .subscribe(response => {
       this.flag = status;
@@ -289,7 +289,7 @@ this.rfm.pageSize.setValue(this.rows);
         if (i.toTime)
           i.toTime = new Date(i.toTime)        
       })
-      this.PageTotalReport = response.total;
+      this.PageTotalReport = response.data.length;
     });
 }
 
