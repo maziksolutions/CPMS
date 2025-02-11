@@ -1428,10 +1428,12 @@ private handleError(error: HttpErrorResponse) {
   }
   return throwError("Some thing went wrong.Please check with administrator.");
 }
-loadautodata(query:string,VesselId) {  
-  return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC/${query}/${VesselId}`, httpOptions);
+// loadautodata(query:string,VesselId) { 
+//   return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC/${query.replace('/','%2F')}/${VesselId}`, httpOptions);
+// }
+loadautodata(query:string,VesselId): Observable<any> { 
+  return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC?Query=${query}&VesselId=${VesselId}`, httpOptions);
 }
-
 
 
 //#region Dashboard KPI Tend
