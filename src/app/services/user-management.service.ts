@@ -93,6 +93,27 @@ Auth(user:UserModel):Observable<any>{
     this.router.navigateByUrl('/login')
   }
 
+
+    getloaction()
+     {
+       return this.httpClient.get(" https://www.geojs.io/json");
+      }
+
+           AddUserActiveRecord(formData:any): Observable<any> {   
+            return this.httpClient.post<any>(this.linkurl + 'AddUserActiveRecord', formData).pipe(catchError(this.handleError));
+           }
+
+           UpdateUserActiveRecord(formData:any): Observable<any> {   
+            return this.httpClient.post<any>(this.linkurl + 'UpdateUserActiveRecord', formData).pipe(catchError(this.handleError));
+           }
+       
+getActiveRecord(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getActiveRecord`, httpOptions);
+  }
+
+  getActiveRecord2(formData): Observable<any> {  
+    return this.httpClient.get<any[]>(`${this.linkurl}getActiveRecord2?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&UserId=${formData.userId}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+    }
 //#endregion
 
 

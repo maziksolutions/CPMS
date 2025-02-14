@@ -5,7 +5,8 @@ export enum Keys{
     userId="userId",
     hierarchy="hierarchy",
     noCodeHierarchy="noCodeHierarchy",
-    site="site"
+    site="site",
+     logInTime="logInTime"
     }
     
     export enum InterviewUpdateKeys{

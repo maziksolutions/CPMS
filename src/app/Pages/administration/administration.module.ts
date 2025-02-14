@@ -41,6 +41,7 @@ import { DataSyncLogComponent } from './data-sync-log/data-sync-log.component';
 import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeSelectModule } from 'primeng/treeselect';
+import { UseractivelogComponent } from './useractivelog/useractivelog.component';
 
 
 @NgModule({
@@ -67,7 +68,8 @@ import { TreeSelectModule } from 'primeng/treeselect';
     PageCategoryComponent,
     RoleBasedAccessRightsComponent,
     UserBasedAccessRightsComponent,
-    DataSyncLogComponent
+    DataSyncLogComponent,
+    UseractivelogComponent
   ],
   imports: [
     CommonModule,

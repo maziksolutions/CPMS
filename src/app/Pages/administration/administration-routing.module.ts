@@ -25,6 +25,7 @@ import { PageCategoryComponent } from './page-category/page-category.component';
 import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-based-access-rights.component';
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
 import { DataSyncLogComponent } from './data-sync-log/data-sync-log.component';
+import { UseractivelogComponent } from './useractivelog/useractivelog.component';
 const routes: Routes = [
   {path: '', component: AdministrationLayoutComponent,
   children:[
@@ -52,6 +53,7 @@ const routes: Routes = [
   { path: "roleAccess", component: RoleBasedAccessRightsComponent,canActivate:[Guard]},
   { path: "userAcess", component: UserBasedAccessRightsComponent,canActivate:[Guard]},
   { path: "dataSynLog", component: DataSyncLogComponent,canActivate:[Guard]},
+  { path: "UseractiveLog", component: UseractivelogComponent,canActivate:[Guard]},
   ]}
 ];
 

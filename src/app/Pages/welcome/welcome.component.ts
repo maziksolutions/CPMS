@@ -58,6 +58,19 @@ export class WelcomeComponent implements OnInit{
   purchaseUrl: string;
   accountUrl: string;
   qhseUrl: string;
+
+
+  //#region UserTimeLog Data sets
+
+  LogInTime:any;
+  usertimelogForm:FormGroup;
+  loaction:any;
+  Countryname:any;
+  Ip:any;
+  City:any;
+  Minutues:any;
+  //#endregion
+
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     // , private pmsHierarchyService: PMSHierarchyService, 
      private swal: SwalToastService, private fb: FormBuilder, private router: Router,
@@ -82,6 +95,20 @@ export class WelcomeComponent implements OnInit{
       fleetName: ['', [Validators.required]],
       vessels: [''],
     });
+
+    this.usertimelogForm = this.fb.group({
+      userActiveRecordId: [0],
+      userId: [''],
+      module:["PMS"],
+      loginTime:[''],
+      city:[''],
+      country:[''],
+      ip:[''],
+      timespent:[''],
+      logOutTime:[''],
+      minutes:[''],
+    });
+
     this.dropdownVesselSetting = {
       singleSelection: false,
       idField: 'vesselId',
@@ -93,10 +120,23 @@ export class WelcomeComponent implements OnInit{
     };
     this.loadModules();
     
+this.getLocation();
+    
     }
     get fm() { return this.changePassForm.controls };
     get uflfm() { return this.userFleetForm.controls };
+    get utfm() { return this.usertimelogForm.controls };
 
+    getLocation() {
+      // this.userManagementService.getloaction().subscribe((data) => {
+      //   this.loaction=data;
+      //   this.Countryname=this.loaction.country_name;
+      //   this.Ip=this.loaction.ip;
+      //   this.City=this.loaction.city;
+  
+      // });
+    }
+  
 
     loadModules() {
       let role = this.authStatusService.ModuleAccess();
@@ -180,24 +220,78 @@ export class WelcomeComponent implements OnInit{
       // console.log(userName);
       // console.log(designation);
     }
+    // logout() {
+    //   var title = "";
+    //   Swal.fire({
+    //     title: 'Are you sure to logout?',
+    //     text: title,
+    //     icon: 'warning',
+    //     showCancelButton: true,
+    //     confirmButtonText: 'Yes',
+    //     cancelButtonText: 'No'
+    //   }).then((result) => {
+    //     if (result.value) {
+    //       this.userManagementService.logout();
+    //     }
+   
+    //   })
+    // }
+
     logout() {
-      var title = "";
-      Swal.fire({
-        title: 'Are you sure to logout?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.userManagementService.logout();
-        }
-        else {
-          // this.swal.info('Select at least one row')
-        }
-      })
+      const currentDate = new Date();
+      const logInTime = localStorage.getItem(Keys.logInTime);     
+      const logoutTime = currentDate.toLocaleTimeString();   
+      const logInDate = new Date(`${currentDate.toLocaleDateString()} ${logInTime}`);
+      const logoutDate = new Date(`${currentDate.toLocaleDateString()} ${logoutTime}`);   
+      this.utfm.loginTime.setValue(logInTime);
+      this.utfm.logOutTime.setValue(logoutTime);
+      const timeSpentMilliseconds = logoutDate.getTime() - logInDate.getTime(); 
+      const minutes = Math.floor(timeSpentMilliseconds / 60000);
+      this.Minutues=minutes;
+      const seconds = Math.floor((timeSpentMilliseconds % 60000) / 1000);
+      const timespan = { minutes, seconds };
+      this.UpdateusereEntryylog(timespan);
+      this.clearLocalStorage();
+      this.router.navigateByUrl('/login');
     }
+    
+  UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
+  
+      this.utfm.timespent.setValue(timespan);
+      this.utfm.city.setValue(this.City);
+      this.utfm.country.setValue(this.Countryname);
+      this.utfm.ip.setValue(this.Ip);
+      this.utfm.userId.setValue(this.userId);
+      this.utfm.minutes.setValue(this.Minutues);
+      const formattedTime = `${timespan.minutes}:${timespan.seconds < 10 ? '0' + timespan.seconds : timespan.seconds}`;
+      const formData = new FormData();
+      formData.append('data', JSON.stringify({
+        ...this.usertimelogForm.value, 
+        timespent: formattedTime 
+      }));
+    
+      this.userManagementService.UpdateUserActiveRecord(formData)
+        .subscribe(
+          response => {
+            console.log('Response:', response);
+          },
+          error => {
+            console.error('Error:', error);
+            this.closeModal();
+          }
+        );
+    }
+    
+    
+    clearLocalStorage() {
+      // Clear only the specific items instead of clearing everything
+      localStorage.removeItem(Keys.token);
+      localStorage.removeItem(Keys.refreshtoken);
+      localStorage.removeItem(Keys.logInTime);
+      localStorage.removeItem("isLocked"); // for locker folder
+    }
+  
+
     openModal() {
       $("#changePassModal").modal({
         backdrop: 'static',

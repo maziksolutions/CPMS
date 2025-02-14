@@ -18,7 +18,8 @@ export class DataSyncLogComponent implements OnInit{
   importDataSource:any[];selection:any[];
   exportDataSource:any[];rights:RightsModel;
   PageTotal: any;PageTotal2: any; pageNumber: number = 0;
-  rows: number = 20;iSearchForm: FormGroup;eSearchForm: FormGroup; page: number = 1;
+  rows: number = 20;
+  iSearchForm: FormGroup;eSearchForm: FormGroup; page: number = 1;
   vessels: any; 
   vesselsE: any;
   constructor(
