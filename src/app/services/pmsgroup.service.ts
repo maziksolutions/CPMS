@@ -452,7 +452,9 @@ AddComponentJobLink(formData): Observable<any> {
 GetStores(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}filterStore?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
-
+StorelistSearch(formData): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}StorelistSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&GroupId=${formData.groupId}&InventoryTypeId=${formData.inventoryTypeId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Hazardous=${formData.hazardous}&FilterType=${formData.filterType}`, httpOptions);
+}
 ExcelStores(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}excelStore?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}`, httpOptions);
 }

@@ -36,7 +36,7 @@ export class AddShipSparePartsComponent implements OnInit{
   priorities:any;
   inventoryName: any;
   rights:RightsModel;Criticaltoggle: boolean = false; Hazardoustoggle: boolean = false; EnvironmentlyCriticaltoggle: boolean = false; Inactivetoggle: boolean = false;Toolstoggle: boolean = false;
-  Instrumenttoggle: boolean = false;FFAtoggle: boolean = false; LSAtoggle: boolean = false;PPEtoggle: boolean = false;AutoReOrder: boolean = false;
+  Instrumenttoggle: boolean = false;FFAtoggle: boolean = false; LSAtoggle: boolean = false;PPEtoggle: boolean = false;AutoReOrder: boolean = false;OwnerEssential: boolean = false;
   Assettoggle: boolean = false;selectionattachment:any[];
   attachmentdataSource:any[]; attachmenttypelist : any;attachmentfrm : FormGroup;
   VesselName: any;
@@ -94,6 +94,7 @@ export class AddShipSparePartsComponent implements OnInit{
       lsa: [''],
       ppe: [''],
       autoReOrder: [''],
+      isOwnerEssential: [''],
       partPositionNumber:[''],
       spareAssemblyName:[''],
     });

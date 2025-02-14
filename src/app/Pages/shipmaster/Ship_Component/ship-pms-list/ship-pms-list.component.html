@@ -20,7 +20,7 @@
 </select> -->
             <!-- <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span> -->
 
-            <select class="form-control form-small form-select mb-d3" #docStatus formControlName="criticalStatus" (change)="loaddata($any($event.target).value)">
+            <select class="form-control form-small form-select mb-d3" formControlName="criticalStatus" (change)="loaddata($any($event.target).value)">
               <option selected="" value="">All</option>
               <option value="1">Critical</option>
 </select>
@@ -38,7 +38,7 @@
                         data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>         
 
                 <a *ngIf="rights?.addRight"  (click)="routerLinkAdd()" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Add" tooltipPosition="bottom" aria-label=""><i class="fas fa-plus text-primary"></i></a>                                            
-                <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                <a *ngIf="rights?.deleteRight && (docStatus.value=='0' || docStatus.value=='2')" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
                         data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash text-danger"></i></a>
                             <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
@@ -139,8 +139,187 @@
                     </tr>
                   </ng-template>
                 </p-table>
-                <div class="flex justify-content-center">
+                <div *ngIf="SearchPagination=='No'" class="flex justify-content-center">
                     <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
                 </div>
+                <div *ngIf="SearchPagination=='Yes'"class="flex justify-content-center">
+                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              </div>
     </div>
   </div>
+
+
+
+  <div class="offcanvas offcanvas-end settings-panel border-0" id="settings-offcanvas" tabindex="-1"
+  aria-labelledby="settings-offcanvas">
+  <div class="offcanvas-header settings-panel-header bg-primary">
+    <div class="z-index-1 py-1 light">
+      <h5 class="text-white">Search</h5>
+    </div>
+    <button class="btn-close btn-close-white z-index-1 mt-0" type="button" data-bs-dismiss="offcanvas"
+      aria-label="Close"></button>
+  </div>
+  <div  class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
+    <form [formGroup]="ShipComponentSearchForm" (ngSubmit)="SearchSubmit()">
+      <div class="py-2 px-3 bg-light border ">
+        <div class="form-group mb-0">
+          <p-radioButton class="m-r-10" [value]="8" [(ngModel)]="FilterToggle" formControlName="filterType"></p-radioButton>
+          <label class="form-group mb-0">Match All</label>
+          &nbsp;&nbsp;
+          <p-radioButton  [value]="9"  formControlName="filterType" class=" m-r-10"></p-radioButton>
+          <label class="form-group mb-0">Match Any</label>
+        </div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm">
+        <fieldset class="form-group mb-0">
+          <label for="" class="m-b-5">Type</label>
+          <div class="dropdownwithset">
+            <p-dropdown 
+            [options]="componentTypes"
+            optionLabel="componentType"
+             dataKey="componentTypeId" 
+             optionValue="componentTypeId"
+            formControlName="componentTypeId"
+            [filter]="true"                         
+            filterBy="componentType"
+            [showClear]="true"
+            placeholder="Select Component Type">
+            <ng-template pTemplate="componentTypes" let-selectedOption>
+              <div class="flex align-items-center gap-2">
+                  <div>{{ selectedOption.componentType }}</div>
+              </div>
+          </ng-template>
+          <ng-template let-country pTemplate="item">
+            <div class="flex align-items-center gap-2">
+                <div>{{ country.componentType }}</div>
+            </div>
+        </ng-template>        
+          </p-dropdown>
+        </div>
+        </fieldset>
+    </div>
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">
+        <label for="" class="m-b-5">Department</label>
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="departments"
+          optionLabel="departmentName"
+          dataKey="departmentId" 
+           optionValue="departmentId"
+          formControlName="departmentId"
+          [filter]="true"
+          filterBy="departmentName"
+          [showClear]="true"
+          placeholder="Select Department">
+          <ng-template pTemplate="departments" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.departmentName }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.departmentName }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
+      </fieldset>
+    </div>
+  </div>
+  <div class="row mb-1">
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">
+        <label for="" class="m-b-5">Priority</label>
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="priorities"
+          optionLabel="priorityName"
+          dataKey="priorityId" 
+           optionValue="priorityId"
+          formControlName="priorityId"
+          [filter]="true"
+          filterBy="priorityName"
+          [showClear]="true"
+          placeholder="Select Priority">
+          <ng-template pTemplate="priorities" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.priorityName }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.priorityName }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
+      </fieldset>
+    </div>
+    <div class="col-sm">
+      <fieldset class="form-group mb-0">
+        <label for="" class="m-b-5">Category</label>
+        <!-- <select class="form-control form-small form-select" formControlName="categoryId" required>
+          <option value="" disabled>Select Category</option>
+          <option *ngFor="let item of categories" value="{{item.categoryId}}">
+            {{item.categoryName | titlecase}}
+          </option>
+        </select> -->
+        <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="categories"
+          optionLabel="categoryName"
+          dataKey="categoryId" 
+           optionValue="categoryId"
+          formControlName="categoryId"
+          [filter]="true"
+          filterBy="categoryName"
+          [showClear]="true"
+          placeholder="Select Category">
+          <ng-template pTemplate="categories" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.categoryName }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.categoryName }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div>
+      </fieldset>
+    </div>
+  </div>
+  <div class="row g-3 mt-2 mb-2">
+    <div class="col-sm">        
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="Critical" formControlName="critical">
+      <label class="form-check-label text-bold-600 " for="">Critical</label> 
+    </div>
+    <div class="col-sm">        
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="OwnerEssential" formControlName="isOwnerEssential">
+      <label class="form-check-label text-bold-600 " for="">Owner Essential</label> 
+    </div>
+    <div class="col-sm"></div>
+  </div>
+  <hr>
+  <div class="float-end">
+    <button type="submit" class="btn btn-primary m-r-5" data-bs-toggle="offcanvas" >Search</button>
+    <button type="button" (click)="ResetSearch()" class="btn btn-secondary">Reset</button>
+  </div>
+    </form>
+  </div>
+</div>
+
+
+<a class="card setting-toggle"  href="#settings-offcanvas" data-bs-toggle="offcanvas">
+  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
+    <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
+      <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
+    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end" (click)="LoadSearchData()" >Search</small>
+  </div>
+</a>
+
+
+

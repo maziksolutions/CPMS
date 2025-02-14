@@ -22,6 +22,7 @@ export class LoginComponent implements OnInit {
   City:any;
   //#endregion
            
+passwordFieldType: string = 'password';
   constructor(private swal: SwalToastService,
       private userManagementService: UserManagementService,
     private router: Router,private fb: FormBuilder,
@@ -113,5 +114,11 @@ this.getLocation();
       }
     })
 
+  }
+  showPassword() {
+    this.passwordFieldType = 'text';
+  }
+  hidePassword() {
+    this.passwordFieldType = 'password';
   }
 }

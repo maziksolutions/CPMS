@@ -171,7 +171,8 @@ export class MaintenanceForecastComponent implements OnInit {
   WorkOrderComponentCritical: boolean = false;
   PostponeComponentCritical: boolean = false;
   MainCritical: boolean = false;
-  DirectMaintenanceCritical: boolean = false;
+  MainOwnerEssential: boolean = false;
+  DirectMaintenanceCritical: boolean = false;DirectOwnerEssential: boolean = false;
   WorkOrderMaintenanceCritical: boolean = false;
   PostponeMaintenanceCritical: boolean = false;
   DryDockToggle: boolean = false;
@@ -394,6 +395,7 @@ export class MaintenanceForecastComponent implements OnInit {
       priorityId: [''],
       componentCritical: [''],
       maintenanceCritical: [''],
+      ownerEssential: [''],
       fromDate: [''],
       toDate: [''],
       dateType: [''],
@@ -420,6 +422,7 @@ export class MaintenanceForecastComponent implements OnInit {
       priorityId: [''],
       componentCritical: [''],
       maintenanceCritical: [''],
+      ownerEssential: [''],
       fromDate: [''],
       toDate: [''],
       dateType: [''],
@@ -940,8 +943,10 @@ export class MaintenanceForecastComponent implements OnInit {
     this.sdpfm.filterType.setValue(8);
     this.DirectComponentCritical = false;
     this.DirectMaintenanceCritical = false;
+    this.DirectOwnerEssential = false;
     this.sdpfm.componentCritical.setValue(false);
     this.sdpfm.maintenanceCritical.setValue(false);
+    this.sdpfm.ownerEssential.setValue(false);
     this.sdpfm.priorityId.setValue('');
     this.DirectDueinMonth = null;
 
@@ -1137,8 +1142,10 @@ export class MaintenanceForecastComponent implements OnInit {
     this.ssfm.toDate.setValue('');
     this.CompCritical = false;
     this.MainCritical = false;
+    this.MainOwnerEssential = false;
     this.ssfm.componentCritical.setValue(false);
     this.ssfm.maintenanceCritical.setValue(false);
+    this.ssfm.ownerEssential.setValue(false);
     this.DueinMonth = null;
 
     if (localStorage.getItem('searchVessel')) {

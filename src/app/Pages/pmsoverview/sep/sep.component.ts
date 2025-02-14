@@ -194,22 +194,22 @@ selectionDefectPostpone: any[];
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
 
     // this.setTimeout();
-    this.userInactive.subscribe(() => {
-      localStorage.clear();
-      location.reload();      
-    });
+    // this.userInactive.subscribe(() => {
+    //   localStorage.clear();
+    //   location.reload();      
+    // });
   }
   
 
-  setTimeout() {
-    this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
-   // this.userActivity = setTimeout(() => this.userInactive.next(undefined), 3000);
-  }
+  // setTimeout() {
+  //   this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
+  //  // this.userActivity = setTimeout(() => this.userInactive.next(undefined), 3000);
+  // }
 
-  @HostListener('window:mousemove') refreshUserState() {
-    clearTimeout(this.userActivity);
-    this.setTimeout();
-  }
+  // @HostListener('window:mousemove') refreshUserState() {
+  //   clearTimeout(this.userActivity);
+  //   this.setTimeout();
+  // }
   ngOnDestroy() {
     $('#sep').removeClass('active');
   }
@@ -881,28 +881,59 @@ selectionDefectPostpone: any[];
       .subscribe((response) => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');
-        else
+        else       
           this.exportAsXLSXSEP(JSON.parse(JSON.stringify(response.data)));
-
       });
   }
   exportAsXLSXSEP(data: any[]): void {
-    data = data.map(item => ({
-      // VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
-      VesselName: item.vesselName, Reference:item.defectNumber,Status: item.defectStatus,Category: item.categoryName,ShipComponent: item.shipComponentName, Description: item.defectDescription,
-      AssignedTo: item.roleName,
-      ShoreAssistenceRequired: item.shoreAssistenceRequired, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
-      //   DefectType: item.defectType,
-      // DefectSeverity: item.defectSeverity, 
-      //  JobAssignedOn: item.jobAssignedType,  
 
-
-    }))
     data.forEach((item) => {
-      delete item.defectId, delete item.isDeleted, delete item.vesselId
+
+      item.identifiedDate = this.formatDate(item.identifiedDate);
+      item.targetDate = this.formatDate(item.targetDate);
+      item.rectifiedDate = this.formatDate(item.rectifiedDate);
+
+      delete item.defectId, delete item.vesselId, delete item.defectCategoryId, delete item.defectClassification, delete item.reasonName, delete item.isRead, delete item.critical,delete item.jobAssignedType, delete item.defectType, delete item.defectseverity, delete item.defectSeverity, delete item.overdueStatus, delete item.overdue, delete item.isPostpone,delete item.isHidden, delete item.externalCode, delete item.site, delete item.postponeStatus, delete item.isChanged,delete item.changedBy, delete item.changedOn, delete item.openDefect, delete item.closeDefectCount, delete item.overdueDefectCount, delete item.completedDefectCount, delete item.totalDefectCount, delete item.totalCriticalDefectCount, delete item.criticalOpenDefect, delete item.criticalCloseDefectCount, delete item.criticalOverdueDefectCount,delete item.criticalCompletedDefectCount,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+
     })
     this.exportExcelService.exportAsExcelFile(data, 'SEP List', 'SEP List');
-    this.ngxUiLoaderService.stop();
+
+
+    // data = data.map(item => ({
+    //   // VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
+    //   VesselName: item.vesselName, Reference:item.defectNumber,Status: item.defectStatus,Category: item.categoryName,ShipComponent: item.shipComponentName, Description: item.defectDescription,
+    //   AssignedTo: item.roleName,
+    //   ShoreAssistenceRequired: item.shoreAssistenceRequired, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
+    //   //   DefectType: item.defectType,
+    //   // DefectSeverity: item.defectSeverity, 
+    //   //  JobAssignedOn: item.jobAssignedType,  
+
+
+    // }))
+    // data.forEach((item) => {
+    //   delete item.defectId, delete item.isDeleted, delete item.vesselId
+    // })
+    // this.exportExcelService.exportAsExcelFile(data, 'SEP List', 'SEP List');
+    // this.ngxUiLoaderService.stop();
+  }
+
+  private formatDate(dateString: string): string {
+
+    if (dateString == null) {
+      return '';
+
+    }
+    else {
+      const date = new Date(dateString);
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const day = date.getDate().toString().padStart(2, '0');
+      const monthIndex = date.getMonth();
+      const year = date.getFullYear();
+      return `${day}-${monthNames[monthIndex]}-${year}`;
+    }
+
   }
 
   //#endregion

@@ -523,6 +523,11 @@ return this.httpClient.post<any>(this.linkurl + 'extrectFileClick', status)
 Exportdata(): Observable<any> {  
   return this.httpClient.get<any[]>(environment.apiurl+`replication/exportdata`, httpOptions);
   }
+
+  getReportdataDetails(): Observable<any> { 
+    return this.httpClient.get<any[]>(`${this.linkurl}ReportdataDetails`, httpOptions);
+  }
+
 //#endregion
 
 

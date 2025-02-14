@@ -68,6 +68,12 @@ GetShipPmslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&','%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
 
+ShipPmslistSearch(formData): Observable<any> {
+  var vesselIds=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}ShipComponentMasterSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&ComponentTypeId=${formData.componentTypeId}&DepartmentId=${formData.departmentId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Critical=${formData.critical}&IsOwnerEssential=${formData.isOwnerEssential}&FilterType=${formData.filterType}&FleetId=${formData.fleetId}`, httpOptions);
+}
+
+
 ExcelShipPmslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}excelShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23')}&VesselId=${formData.vesselId}`, httpOptions);
 }
@@ -276,7 +282,10 @@ addShipMaintenanceReference(formData): Observable<any> {
 GetShipMaintenancelist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
 }
-
+ShipMaintenancelistSearch(formData): Observable<any> {
+  var vesselIds=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}ShipMaintenancelistSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&CategoryId=${formData.categoryId}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&ResponsibilityId=${formData.responsibilityId}&Critical=${formData.critical}&Inactive=${formData.inactive}&FilterType=${formData.filterType}&FleetId=${formData.fleetId}`, httpOptions);
+}
 ExcelShipMaintenancelist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}excelShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}`, httpOptions);
 }
@@ -362,6 +371,12 @@ getShipcomponentlinkss(formData): Observable<any> {
 
 GetShipSpareslist(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}filterShipSparesPartsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&Excel=${formData.excel}&CriticalStatus=${formData.criticalStatus}`, httpOptions);
+}
+
+ShipComponentSearch(formData): Observable<any> {
+  var vesselIds=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}shipComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&InventoryCode=${formData.inventoryCode}&FilterType=${formData.filterType}
+    &InventoryName=${formData.inventoryName}&PartNo=${formData.partNo}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&IsOwnerEssential=${formData.isOwnerEssential}&FleetId=${formData.fleetId}`, httpOptions);
 }
 
 ExcelShipSpareslist(formData): Observable<any> {
@@ -506,11 +521,11 @@ GetmaintenanceForecastCalender(formData): Observable<any> {
 sideNavSearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselPlan;
 
-  return this.httpClient.get<any[]>(`${this.linkurl}sideNavSearch?Vessel=${vesselId}&FleetId=${formData.fleetId}&Components=${formData.componentMTIds}&ResponsibilityPlan=${formData.responsibilityPlan}&GroupPlan=${formData.groupPlan}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}sideNavSearch?Vessel=${vesselId}&FleetId=${formData.fleetId}&Components=${formData.componentMTIds}&ResponsibilityPlan=${formData.responsibilityPlan}&GroupPlan=${formData.groupPlan}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerEssential=${formData.ownerEssential}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
 }
 DirectCompleteSearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselDirect;
-  return this.httpClient.get<any[]>(`${this.linkurl}DirectCompleteSearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilityDirect=${formData.responsibilityDirect}&GroupDirect=${formData.groupDirect}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+  return this.httpClient.get<any[]>(`${this.linkurl}DirectCompleteSearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilityDirect=${formData.responsibilityDirect}&GroupDirect=${formData.groupDirect}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&OwnerEssential=${formData.ownerEssential}&MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
 }
 
 WorkOrderCompleteSearch(formData): Observable<any> {
@@ -590,6 +605,10 @@ defectPostpone(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'defectPostpone', formData)
   .pipe(catchError(this.handleError));
 }
+editDefectPostpone(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'editDefectPostpone', formData)
+  .pipe(catchError(this.handleError));
+}
 GetDefectPostponeList(defectId):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostponeList/'+defectId,httpOptions)
   .pipe(catchError(this.handleError));
@@ -625,7 +644,10 @@ DefectStatusOpen(id): Observable<any> {
   return this.httpClient.post<any>(`${this.linkurl}addDefectStatusOpen/${id}`, httpOptions)
   .pipe(catchError(this.handleError));
 }
-
+GetDefectPostPoneById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'GetDefectPostPoneById/'+id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
 //#endregion
 
 
@@ -1406,10 +1428,12 @@ private handleError(error: HttpErrorResponse) {
   }
   return throwError("Some thing went wrong.Please check with administrator.");
 }
-loadautodata(query:string,VesselId) {  
-  return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC/${query}/${VesselId}`, httpOptions);
+// loadautodata(query:string,VesselId) { 
+//   return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC/${query.replace('/','%2F')}/${VesselId}`, httpOptions);
+// }
+loadautodata(query:string,VesselId): Observable<any> { 
+  return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssemblyPC?Query=${query}&VesselId=${VesselId}`, httpOptions);
 }
-
 
 
 //#region Dashboard KPI Tend

@@ -641,7 +641,7 @@
                       <div class="col-3">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Date of Manufacture</label>
-                           <span class="spn">{{shipComponentData?.dateofManufacture | date:'dd-MM-yyyy'}}</span>    
+                           <span class="spn">{{shipComponentData?.dateofManufacture | date:'dd-MMM-yyyy'}}</span>    
                          
                         </fieldset>
                       </div>
@@ -1387,7 +1387,7 @@
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Planned Date</label><br>
-                {{workOrderDetails?.plannedDate| date: 'dd/mm/yyyy'}}              
+                {{workOrderDetails?.plannedDate| date: 'dd/MMM/yyyy'}}              
               </fieldset>
             </div> 
           </div>
@@ -1409,7 +1409,7 @@
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Completion Date</label>       <br>      
-                  {{workOrderDetails?.completionDate| date: 'dd/mm/yyyy'}} 
+                  {{workOrderDetails?.completionDate| date: 'dd/MMM/yyyy'}} 
               </fieldset>
             </div>
          
