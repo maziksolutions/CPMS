@@ -16,17 +16,22 @@ export class AuthGuardService implements CanActivate{
     private router: Router,private httpClient: HttpClient) { }
 
     async canActivate(route: ActivatedRouteSnapshot, 
-      state: RouterStateSnapshot):Promise<boolean> {     
+      state: RouterStateSnapshot){     
       const token = (localStorage.getItem(Keys.token)!);
       if (token && !this.jwtHelper.isTokenExpired(token)){
         return true;
       }
-      const isRefreshSuccess = await this.tryRefreshingTokens(token);
-      if (!isRefreshSuccess) {
-        this.swal.infoPopUp("Your session has expired. please log in again to continue")        
-        this.router.navigate(["login"],{ queryParams: { returnUrl: state.url } });
-      }
-      return isRefreshSuccess;
+      if(token !== null)
+        {
+          const isRefreshSuccess = await this.tryRefreshingTokens(token);
+          if (!isRefreshSuccess) {
+            this.swal.infoPopUp("Your session has expired. please log in again to continue")        
+            this.router.navigate(["login"],{ queryParams: { returnUrl: state.url } });
+          }
+          return isRefreshSuccess;
+        }
+        return this.router.navigate(["login"]); 
+      
     }
 
     private async tryRefreshingTokens(token: string): Promise<boolean> {
