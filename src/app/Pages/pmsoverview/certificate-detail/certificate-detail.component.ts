@@ -255,8 +255,6 @@ export class CertificateDetailComponent implements OnInit {
           this.rfm.certificateNumber.setValue(response.data.certificateNumber);
           this.VesselId = response.data.vesselId;
 
-
-          //Check Already added Issue/Annual/Intermediate
           if (response.data.issueDate == null) this.interimExists = false; else this.interimExists = true;
           if (response.data.issueDate == null) this.definitiveExists = false; else this.definitiveExists = true;
           
@@ -301,13 +299,13 @@ export class CertificateDetailComponent implements OnInit {
           else {
             this.IsEquipment = false;
           }
-          // if (response.data.certificateSchedule?.renewal == true) {
-          //   this.Definitive = true;
-          //   this.TypeName = 'Renewal';
-          // }
-          // else {
-          //   this.Definitive = false;
-          // }
+          if (response.data.certificateSchedule?.renewal == true) {
+            this.Definitive = true;
+            this.TypeName = 'Renewal';
+          }
+          else {
+            this.Definitive = false;
+          }
 
 
           if (response.data.certificateSchedule?.interim == true) {
