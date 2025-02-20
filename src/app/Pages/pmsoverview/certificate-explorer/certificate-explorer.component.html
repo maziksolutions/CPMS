@@ -174,7 +174,7 @@
           <td>
             <!-- <p-tableCheckbox [value]="data"></p-tableCheckbox>
              &nbsp; -->
-             <a *ngIf="data.isAttached==true && data.type!='Annual' && data.type!='Intermediate'" href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
+             <a *ngIf="data.isAttached==true " href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
           </td>
           <td *ngIf="isColumnVisible('VesselName')">
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>

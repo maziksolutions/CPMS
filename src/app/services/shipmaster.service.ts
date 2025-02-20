@@ -1306,8 +1306,8 @@ CertificateExplorerSearch(formData): Observable<any> {
 }
 
 
-GetattachmentByVesselCertificateId(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getattachmentByVesselCertificateId/' + id,httpOptions)
+GetattachmentByVesselCertificateId(id, type):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'getattachmentByVesselCertificateId/' + id+'/'+type,httpOptions)
   .pipe(catchError(this.handleError));
 }
 

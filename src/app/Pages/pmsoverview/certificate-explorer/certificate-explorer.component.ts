@@ -316,8 +316,8 @@ export class CertificateExplorerComponent implements OnInit {
         });
     }
   }
-  showAttachment(id) {
-    this.shipmasterService.GetattachmentByVesselCertificateId(id)
+  showAttachment(id, type) {
+    this.shipmasterService.GetattachmentByVesselCertificateId(id, type)
       .subscribe((response) => {
         if (response.status) {
           this.attachmentData = response.data;
