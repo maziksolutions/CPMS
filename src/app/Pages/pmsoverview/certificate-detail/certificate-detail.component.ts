@@ -301,13 +301,13 @@ export class CertificateDetailComponent implements OnInit {
           else {
             this.IsEquipment = false;
           }
-          if (response.data.certificateSchedule?.renewal == true) {
-            this.Definitive = true;
-            this.TypeName = 'Renewal';
-          }
-          else {
-            this.Definitive = false;
-          }
+          // if (response.data.certificateSchedule?.renewal == true) {
+          //   this.Definitive = true;
+          //   this.TypeName = 'Renewal';
+          // }
+          // else {
+          //   this.Definitive = false;
+          // }
 
 
           if (response.data.certificateSchedule?.interim == true) {
@@ -453,35 +453,42 @@ loadIssuedBy(){
       return '';
   }
   CalculateDates() {
-    if (this.fm.renewalPeriod.value != null && this.Definitive == true) {
+    if(this.rfm.actionType.value=='Annual'){
+      this.HasAnnualType = true;
+    }
+    debugger
+    //if (this.fm.renewalPeriod.value != null && this.Definitive == true && this.rfm.actionType.value=='Definitive') {
+      if (this.fm.renewalPeriod.value != null && this.rfm.actionType.value=='Definitive') {
       this.rfm.issueDate.setValue(this.rfm.issueDate.value);
       this.newExpiryDate = new Date(this.rfm.issueDate.value);
       var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.renewalPeriod.value));
       this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
       this.rfm.expiryDate.setValue(this.newExpiryDate);
     }
-
-    if (this.fm.hasAnnualPeriod.value != null && this.HasAnnualType == true) {
+   // if (this.fm.hasAnnualPeriod.value != null && this.HasAnnualType == true && this.rfm.actionType.value=='Annual') {
+    if (this.fm.hasAnnualPeriod.value != null && this.rfm.actionType.value=='Annual') {
       this.rfm.issueDate.setValue(this.rfm.issueDate.value);
       this.newExpiryDate = new Date(this.rfm.issueDate.value);
       var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.hasAnnualPeriod.value));
       this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
       this.rfm.expiryDate.setValue(this.newExpiryDate);
     }
-    if (this.fm.hasIntermediatePeriod.value != null && this.HasIntermediateType == true) {
+    // if (this.fm.hasIntermediatePeriod.value != null && this.HasIntermediateType == true && this.rfm.actionType.value=='Intermediate') {
+      if (this.fm.hasIntermediatePeriod.value != null && this.rfm.actionType.value=='Intermediate') {
       this.rfm.issueDate.setValue(this.rfm.issueDate.value);
       this.newExpiryDate = new Date(this.rfm.issueDate.value);
       var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() + this.fm.hasIntermediatePeriod.value));
       this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
       this.rfm.expiryDate.setValue(this.newExpiryDate);
     }
-    if ((this.fm.shorttermStart.value != null || this.fm.shorttermEnd.value != null )&& this.ShorttermType == true) {
-      this.rfm.issueDate.setValue(this.rfm.issueDate.value);
-      this.newExpiryDate = new Date(this.rfm.issueDate.value);
-      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.shorttermStart.value +this.fm.shorttermEnd.value));
-      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
-      this.rfm.expiryDate.setValue(this.newExpiryDate);
-    }
+    //if ((this.fm.shorttermStart.value != null || this.fm.shorttermEnd.value != null )&& this.ShorttermType == true) {
+    //   if ((this.fm.shorttermStart.value != null || this.fm.shorttermEnd.value != null )&& this.rfm.actionType.value=='Short Term') {
+    //   this.rfm.issueDate.setValue(this.rfm.issueDate.value);
+    //   this.newExpiryDate = new Date(this.rfm.issueDate.value);
+    //   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - (this.fm.shorttermStart.value +this.fm.shorttermEnd.value)));
+    //   this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+    //   this.rfm.expiryDate.setValue(this.newExpiryDate);
+    // }
   }
   CalculateAddDates(){
     if (this.fm.renewalPeriod.value != null && this.RenewalType == true) {
@@ -491,20 +498,20 @@ loadIssuedBy(){
       this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
       this.fm.expiryDate.setValue(this.newExpiryDate);
     }
-    if ((this.fm.interimStart.value != null || this.fm.interimEnd.value != null )&& this.InterimType == true) {
-      this.fm.issueDate.setValue(this.fm.issueDate.value);
-      this.newExpiryDate = new Date(this.fm.issueDate.value);
-      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.interimStart.value +this.fm.interimEnd.value));
-      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
-      this.fm.expiryDate.setValue(this.newExpiryDate);
-    }
-    if ((this.fm.shorttermStart.value != null || this.fm.shorttermEnd.value != null )&& this.ShorttermType == true) {
-      this.fm.issueDate.setValue(this.fm.issueDate.value);
-      this.newExpiryDate = new Date(this.fm.issueDate.value);
-      var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.shorttermStart.value +this.fm.shorttermEnd.value));
-      this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
-      this.fm.expiryDate.setValue(this.newExpiryDate);
-    }
+    // if ((this.fm.interimStart.value != null || this.fm.interimEnd.value != null )&& this.InterimType == true) {
+    //   this.fm.issueDate.setValue(this.fm.issueDate.value);
+    //   this.newExpiryDate = new Date(this.fm.issueDate.value);
+    //   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.interimStart.value +this.fm.interimEnd.value));
+    //   this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+    //   this.fm.expiryDate.setValue(this.newExpiryDate);
+    // }
+    // if ((this.fm.shorttermStart.value != null || this.fm.shorttermEnd.value != null )&& this.ShorttermType == true) {
+    //   this.fm.issueDate.setValue(this.fm.issueDate.value);
+    //   this.newExpiryDate = new Date(this.fm.issueDate.value);
+    //   var newDate = new Date(this.newExpiryDate.setMonth(this.newExpiryDate.getMonth() - this.fm.shorttermStart.value +this.fm.shorttermEnd.value));
+    //   this.newExpiryDate = moment(new Date(newDate)).format("YYYY-MM-DD");
+    //   this.fm.expiryDate.setValue(this.newExpiryDate);
+    // }
     if (this.fm.hasAnnualPeriod.value != null && this.HasAnnualType == true) {
       this.fm.lastAnnual.setValue(this.fm.lastAnnual.value);
       this.newExpiryDate = new Date(this.fm.lastAnnual.value);

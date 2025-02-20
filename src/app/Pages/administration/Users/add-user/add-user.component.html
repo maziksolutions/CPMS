@@ -177,7 +177,7 @@
                           placeholder="Select LineManager">
                           <ng-template pTemplate="lineManagers" let-selectedOption>
                             <div class="flex align-items-center gap-2">
-                                <div>{{ selectedOption.firstName }} </div>
+                                <div>{{ selectedOption.firstName }} {{ selectedOption.lastName }}</div>
                             </div>
                         </ng-template>
                         <ng-template let-country pTemplate="item">
