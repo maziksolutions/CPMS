@@ -101,6 +101,7 @@ export class JobCompletionComponent implements OnInit{
       overDueRemarks: [''],
       workOrderStatus: [''],
     });
+
     this.attachmentfrm = this.fb.group({
       shipAttachmentId: [0],
       attachmentTypeId: ['', [Validators.required]],
@@ -121,8 +122,9 @@ export class JobCompletionComponent implements OnInit{
       partNo: [''],
     });
     localStorage.setItem('JC', 'True');
+    
     this.loadProcedure();
-    this.loadReference();
+    // this.loadReference();
     
     this.loadCause();
     this.loadCompCondition();
@@ -134,11 +136,10 @@ export class JobCompletionComponent implements OnInit{
     this.fillattachmenttype();
     // this.downloadLoadAttachment();
   }
+
   get afm() { return this.attachmentfrm.controls };
   get wosfm() { return this.WorkOrderSpareForm.controls };
   get fm() { return this.workOrderForm.controls };
-
-
 
 
   addRemarks() {
@@ -250,7 +251,7 @@ export class JobCompletionComponent implements OnInit{
           
           if (response.data.shipMaintenanceMaster.operationalProcedure != null && response.data.shipMaintenanceMaster.operationalProcedure != '') {
             this.operationalProcedure = response.data.shipMaintenanceMaster.operationalProcedure.split(',');          
-      
+            this.loadShipReference(response.data.shipMaintenanceMaster.operationalProcedure.split(',')[0]);
           }
       
           // if (response.data.shipMaintenanceMaster.documentReference != null && response.data.shipMaintenanceMaster.documentReference != '') {
@@ -258,12 +259,7 @@ export class JobCompletionComponent implements OnInit{
           // }
           // if (response.data.shipMaintenanceMaster.procedureReference != null && response.data.shipMaintenanceMaster.procedureReference != '') {
           //   this.procedureReference = response.data.shipMaintenanceMaster.procedureReference.split(',');           
-          // }
-
-
-
-
-          this.loadShipReference();
+          // }  
           
          
         }
@@ -286,19 +282,36 @@ export class JobCompletionComponent implements OnInit{
           console.log(error);
         })
   }
-  loadShipReference(){
-    this.shipmasterService.getMaintenanceProceduresByVessel(0,this.VesselId)
-    .subscribe(response => {
-      if (response.status) {
-        this.ShipOperationalData = response.data;
-      } else {
-        this.ShipOperationalData = [];
-      }
-    },
-      (error) => {
-        console.log(error);
-      })
+
+
+  loadShipReference(Id:any){
+    // this.shipmasterService.getMaintenanceProceduresByVessel(0,this.VesselId)
+    // .subscribe(response => {
+    //   if (response.status) {
+    //     this.ShipOperationalData = response.data;
+    //   } else {
+    //     this.ShipOperationalData = [];
+    //   }
+    // },
+    //   (error) => {
+    //     console.log(error);
+    //   })
+   
+      this.shipmasterService.getMaintenanceProcedureById(Id)
+        .subscribe((response) => {
+          if (response.status) {
+            this.ShipOperationalData = response.data;
+              } 
+              else {
+                this.ShipOperationalData = [];
+              }
+        },
+          (error) => {  
+    });    
   }
+
+
+
   loadProcedure() {
     this.unitmasterService.getMaintenanceProcedures(0)
       .subscribe(response => {
@@ -1100,7 +1113,9 @@ if($('#rob' + shipSpareId).val()<0){
     }
     
     if (this.operationalProcedure != null && this.operationalProcedure != '') {      
-      this.OperationalProcedureData = this.ShipOperationalData.filter(x => this.operationalProcedure.includes(x.shipProcedureId.toString())).map(x => x.description).join(',').split('/*');
+      // this.OperationalProcedureData = this.ShipOperationalData.filter(x => this.operationalProcedure.includes(x.shipProcedureId.toString())).map(x => x.description).join(',').split('/*');
+
+      this.OperationalProcedureData = this.ShipOperationalData.description.split('/*');
     }
 
     // if (this.documentReference != null && this.documentReference != '') {    

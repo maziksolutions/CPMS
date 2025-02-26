@@ -278,7 +278,7 @@
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">From Role</label>
-                  <select class="form-control form-small form-select" #fromUser (change)="filterToUsers(fromUser.value)" formControlName="fromRole">
+                  <select class="form-control form-small form-select" #fromUser (change)="filterToUsers(fromUser.value)" formControlName="fromUser">
                     <option value="0" disabled>Select role</option>
                     <option *ngFor="let item of fromRoles" value="{{item.userPositionId}}">
                       {{item.positionName | titlecase}}

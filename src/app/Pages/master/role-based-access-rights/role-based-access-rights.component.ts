@@ -38,8 +38,8 @@ export class RoleBasedAccessRightsComponent implements OnInit{
     ngOnInit(): void {
       this.copyForm = this.fb.group({
         site: [''],
-        fromRole: ['0'],
-        toRole: [''],
+        fromUser: ['0'],
+        toUser: [''],
         module: [''],
         users:['']
       })

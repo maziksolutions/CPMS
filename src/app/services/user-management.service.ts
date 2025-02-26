@@ -482,6 +482,11 @@ copyRights(formData): Observable<any> {
     .pipe(catchError(this.handleError));
 }
 
+copyRoleRights(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'copyRoleRights', formData)
+    .pipe(catchError(this.handleError));
+}
+
 //#endregion
 
 //# region log

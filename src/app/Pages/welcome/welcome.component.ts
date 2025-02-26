@@ -7,6 +7,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
 import { Keys } from '../Shared/localKeys';
+import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 declare let Swal, PerfectScrollbar: any, $: any;
 @Component({
   selector: 'app-welcome',
@@ -58,7 +59,7 @@ export class WelcomeComponent implements OnInit{
   purchaseUrl: string;
   accountUrl: string;
   qhseUrl: string;
-
+  techUrl: string;
 
   //#region UserTimeLog Data sets
 
@@ -72,7 +73,6 @@ export class WelcomeComponent implements OnInit{
   //#endregion
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
-    // , private pmsHierarchyService: PMSHierarchyService, 
      private swal: SwalToastService, private fb: FormBuilder, private router: Router,
        private vesselManagementService: VesselManagementService,
     ) { }
@@ -80,8 +80,10 @@ export class WelcomeComponent implements OnInit{
       this.purchaseUrl = environment.purl; 
       this.accountUrl = environment.aurl; 
       this.qhseUrl = environment.qurl; 
+      this.techUrl=environment.turl;
 
       this.targetLoc=environment.location; 
+
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({
       userId: [this.userId],
@@ -118,9 +120,8 @@ export class WelcomeComponent implements OnInit{
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    this.loadModules();
-    
-this.getLocation();
+    this.loadModules();    
+   this.getLocation();
     
     }
     get fm() { return this.changePassForm.controls };
@@ -135,8 +136,7 @@ this.getLocation();
       //   this.City=this.loaction.city;
   
       // });
-    }
-  
+    }  
 
     loadModules() {
       let role = this.authStatusService.ModuleAccess();
@@ -537,6 +537,20 @@ routeToAccounts()
         window.open(url);
       }
 }
+
+routeTotech()
+{
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken)
+      {
+        const url = this.techUrl;
+        window.open(url);
+      }
+}
+
 
 routeToPurchase()
 {
