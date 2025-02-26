@@ -16,6 +16,7 @@ import { TreeNode } from 'primeng/api';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
+
 import { saveAs } from 'file-saver';
 declare let $: any;
 @Component({
@@ -108,7 +109,9 @@ export class PmsOverviewComponent implements OnInit {
   FleetId: string | null;
   checkFlag: boolean = false;sepTotal:number=0;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
-    private unitmasterService: UnitmasterService, private pmsHierarchyService: PMSHierarchyService, private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
+    private unitmasterService: UnitmasterService,  
+    private pmsHierarchyService: PMSHierarchyService, 
+    private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
   ) { }
 
   ngOnInit(): void {
@@ -294,7 +297,33 @@ export class PmsOverviewComponent implements OnInit {
         this.dataCompletedSource = response.data;
       });
   }
+  loadTemplateTreeNew(type) {
+    var Newdata: any=localStorage.getItem('TemplateTree');
+    var data =JSON.parse(Newdata);
+   if (data.length > 0) {
+      this.firstGroupId = data[0]["groupId"];
+      this.activeMaker = data[0]["groupId"];
 
+      this.searchForm.controls.type.setValue('group');
+      this.searchForm.controls.componentId.setValue(data[0]["groupId"]);   
+      this.dataSourceTree = this.transformData(data);
+      if (this.targetLoc == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.searchForm.controls.vesselId.setValue(environment.vesselId);       
+        if (this.vessels.length > 0) {
+          this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+          const merge1 = this.selectedVessel.flat(1);
+          this.selectedVessel = merge1;
+        }
+        this.isMultiSelectDisable = true;     
+      }
+      else {       
+        this.filteredVessels(localStorage.getItem('searchFleet'));       
+      }
+
+      this.ngxUiLoaderService.stop();
+    }
+  }
 
   loadTemplateTree(type) {
     this.ngxUiLoaderService.start();
@@ -660,7 +689,7 @@ export class PmsOverviewComponent implements OnInit {
     }
   }
   loadShipComponentList(id, type) {
-    // this.ngxUiLoaderService.start();
+     //this.ngxUiLoaderService.start();
     this.pageTotal = 0;
     this.activeMaker = id;
     this.Type = type;

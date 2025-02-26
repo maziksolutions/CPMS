@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
   //#endregion
            
 passwordFieldType: string = 'password';
-  constructor(private swal: SwalToastService,
+  constructor(private swal: SwalToastService,  
       private userManagementService: UserManagementService,
     private router: Router,private fb: FormBuilder,
     //  private authStatusService: AuthStatusService
@@ -71,6 +71,7 @@ this.getLocation();
 
   //#endregion
 
+
   loginHandler() {
     if (this.formControl.userName.invalid) {
       this.swal.error('User name is required');
@@ -105,8 +106,8 @@ this.getLocation();
               //localStorage.removeItem(Keys.logInTime);
               console.log('Response:', response);
             },
-);
-        
+            
+);      
         this.router.navigateByUrl("/welcome");
       }
       else {

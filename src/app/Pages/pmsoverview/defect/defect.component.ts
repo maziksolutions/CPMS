@@ -182,6 +182,7 @@
     inProgresDefectCount: any;
     completedDefectCount:number=0;criticalOpenDefect:number=0;criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
     dataSourceDefectPostpone:any[];
+    postReasons: any;
 
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
@@ -363,14 +364,18 @@
         .subscribe((response) => {
           if (response.status) {
             this.defectReasons = response.data.filter(x => x.reasonType == 'Defect');
+            this.postReasons = response.data.filter(x => x.reasonType == 'Postpone');
           } else {
             this.defectReasons = [];
+            this.postReasons = [];
           }
         },
           (error) => {
             console.log(error);
           })
     }
+
+
     loadUsers() {
       this.userManagementService.getUser(0)
         .subscribe((response) => {
