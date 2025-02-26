@@ -77,21 +77,21 @@
 </div>
 <div class="card mb-3">
   <div class="card-body">
-    <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)"
+    <p-table #dt1 [value]="certificateData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)"
       dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
-      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border" [(selection)]="selection">
       <ng-template pTemplate="header">
         <tr>
           <th style="width:60px !important;" pResizableColumn>
             <!-- <p-tableHeaderCheckbox ></p-tableHeaderCheckbox> -->
           </th>
-          <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
+          <!-- <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel
               <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
               <p-sortIcon field="vesselName"></p-sortIcon>
             </div>
-          </th>
+          </th> -->
           <th pSortableColumn="groupName" pResizableColumn *ngIf="isColumnVisible('GroupName')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Group
@@ -143,15 +143,6 @@
               <p-sortIcon field="dueEnd"></p-sortIcon>
             </div>
           </th>
-
-          <!-- <th pSortableColumn="expiryDate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Expiry Status
-                      <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="expiryDate"></p-sortIcon>
-                    </div>      
-                  </th> -->
-
           <th pSortableColumn="location" pResizableColumn *ngIf="isColumnVisible('Location')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Location
@@ -169,59 +160,87 @@
           
         </tr>
       </ng-template>
-      <ng-template pTemplate="body" let-data>
-        <tr [ngClass]="{'highlight': (VesselCertificateId==data.vesselCertificateId),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">
-          <td>
-            <!-- <p-tableCheckbox [value]="data"></p-tableCheckbox>
-             &nbsp; -->
-             <a *ngIf="data.isAttached==true " href="javascript:void(0)" (click)="showAttachment(data.vesselCertificateId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
-          </td>
-          <td *ngIf="isColumnVisible('VesselName')">
-            <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName}}</span>
-          </td>
-          <td *ngIf="isColumnVisible('GroupName')">
-            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.groupName}}"
-              tooltipPosition="bottom">{{data.groupName}}</span>
-          </td>
-          <td *ngIf="isColumnVisible('CertificateName')"><a *ngIf="rights?.ammendRight" 
-            [routerLink]="['/pmsOverview/certificateDetail/'+getLink(data.vesselCertificateId)]" 
-              pTooltip="Detail" tooltipPosition="bottom">
-              <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateName}}"
-                tooltipPosition="bottom">{{data.certificateName}}</span>
-            </a>
-          </td>
-          <td *ngIf="isColumnVisible('Type')">
-            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.type}}"
-              tooltipPosition="bottom">
-              {{data.type}}</span>
-          </td>
-          <td *ngIf="isColumnVisible('CertificateNumber')">
-            <span [ngClass]="{'red':data.isDeleted==true}" pTooltip="{{data.certificateNumber}}"
-              tooltipPosition="bottom">{{data.certificateNumber}}</span>
-          </td>
-          <td *ngIf="isColumnVisible('DoneDate')">
-            <span [ngClass]="{'red':data.isDeleted==true}">{{data.issueDate |date:'dd-MMM-yyyy'}} </span>
-          </td>
-          <td *ngIf="isColumnVisible('DueDate')">
-            <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryDate |date:'dd-MMM-yyyy'}}</span>
-          </td>
-          <td *ngIf="isColumnVisible('DuePeriod')">
-            <span [ngClass]="{'red':data.isDeleted==true}">{{data.dueStart |date:'dd-MMM-yyyy'}} - {{data.dueEnd
-              |date:'dd-MMM-yyyy'}}</span>
-          </td>
-          <!-- <td>
-                  <span [ngClass]="{'red':data.isDeleted==true}">{{data.expiryStatus}}</span>  
+        <ng-template pTemplate="body" let-group let-rowIndex="rowIndex">
+          <tr class="p-rowgroup-header">
+            <td colspan="11" *ngIf="this.sfm.vesselId.value==0">
+              <button
+                pButton 
+                class="p-button-text p-button-sm" 
+                style="margin-left: -8px !important;"
+                [icon]="group.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+                (click)="toggleGroup(group)">
+              </button>
+              <strong><b>{{ group.vessel }}</b></strong>
+            </td>
+          </tr>
+        
+          <ng-container *ngFor="let certificateGroup of group.certificates">
+            <tr >
+              <td colspan="11" class="backgroundTd">
+                <div class="form-inline" >
+                <button
+                  pButton 
+                  class="p-button-text p-button-sm" 
+                  style="margin-left: 20px !important;"
+                  [icon]="certificateGroup.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+                  (click)="toggleCertificateGroup(certificateGroup)">
+                </button>
+                <strong> <b>{{ certificateGroup.certificate }}</b></strong>
+
+                <div *ngFor="let data of certificateGroup.items; let last = last">
+                  <span *ngIf="data.type" style="margin-left: 10px;">
+                    <strong>{{ data.type }} : {{ data.expiryDate | date: 'dd-MMM-yyyy' }} {{ last ? '' : '|' }} </strong>
+                  </span>
+                </div>
+              </div>
+              </td>
+            </tr>
+        
+            <ng-container *ngIf="certificateGroup.expanded">
+              <!-- <tr *ngFor="let data of certificateGroup.items" [ngClass]="{'highlight': (VesselCertificateId==data.vesselCertificateId),'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}"> -->
+                <tr *ngFor="let data of certificateGroup.items">
+                <td style="text-align: right;">
+                  <a *ngIf="data.isAttached" href="javascript:void(0)"  (click)="showAttachment(data.vesselCertificateId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
+                    <i class="fas fa-paperclip"></i>
+                  </a>
+                </td>
+                <!-- <td *ngIf="isColumnVisible('VesselName')">
+                  <span [ngClass]="{'red':data.isDeleted}">{{data.vesselName}}</span>
                 </td> -->
-          <td *ngIf="isColumnVisible('Location')">
-            <span [ngClass]="{'red':data.isDeleted==true}">{{data.location}}</span>
-          </td>
-          <td *ngIf="isColumnVisible('Remarks')">
-            <span  [ngClass]="{'red':data.isDeleted==true}">{{data.remarks}}</span>
-            
-          </td>
-          
-        </tr>
-      </ng-template>
+                <td *ngIf="isColumnVisible('GroupName')">
+                  <span [ngClass]="{'red':data.isDeleted}" pTooltip="{{data.groupName}}" tooltipPosition="bottom">{{data.groupName}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('CertificateName')">
+                  <a *ngIf="rights?.ammendRight" [routerLink]="['/pmsOverview/certificateDetail/'+getLink(data.vesselCertificateId)]" pTooltip="Detail" tooltipPosition="bottom">
+                    <span [ngClass]="{'red':data.isDeleted}" pTooltip="{{data.certificateName}}" tooltipPosition="bottom">{{data.certificateName}}</span>
+                  </a>
+                </td>
+                <td *ngIf="isColumnVisible('Type')">
+                  <span [ngClass]="{'red':data.isDeleted}" pTooltip="{{data.type}}" tooltipPosition="bottom">{{data.type}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('CertificateNumber')">
+                  <span [ngClass]="{'red':data.isDeleted}" pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">{{data.certificateNumber}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('DoneDate')">
+                  <span [ngClass]="{'red':data.isDeleted}">{{data.issueDate | date: 'dd-MMM-yyyy'}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('DueDate')">
+                  <span [ngClass]="{'red':data.isDeleted}">{{data.expiryDate | date: 'dd-MMM-yyyy'}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('DuePeriod')">
+                  <span [ngClass]="{'red':data.isDeleted}">{{data.dueStart | date: 'dd-MMM-yyyy'}} - {{data.dueEnd | date: 'dd-MMM-yyyy'}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('Location')">
+                  <span [ngClass]="{'red':data.isDeleted}">{{data.location}}</span>
+                </td>
+                <td *ngIf="isColumnVisible('Remarks')">
+                  <span [ngClass]="{'red':data.isDeleted}">{{data.remarks}}</span>
+                </td>
+              </tr>
+            </ng-container>
+          </ng-container>
+        </ng-template>
+        
       <ng-template pTemplate="emptymessage">
         <tr>
           <td colspan="7" style="text-align: center;">No Data found.</td>
@@ -450,7 +469,7 @@
             responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             [paginator]="false">
             <ng-template pTemplate="header">
-                <tr style="background-color: #1C3451; color: #fff;">
+                <tr style="background-color: #1c3451; color: #fff;">
                     <th pResizableColumn>Column Name</th>
                     <th pResizableColumn>Show</th>
                 </tr>
