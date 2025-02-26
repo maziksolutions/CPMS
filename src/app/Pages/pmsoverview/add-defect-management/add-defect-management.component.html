@@ -70,16 +70,19 @@
             data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
             [disabled]="defectForm.invalid || !defectForm.dirty"><i class="fas fa-save"></i></button>
 
-          <a *ngIf="(this.DefectId>0 && this.IsDeleted==false) && (this.isPostponeDefect==null || this.isPostponeDefect==0) &&(this.DefectStatus!='Closed')"
+          <a *ngIf="(this.DefectId>0 && this.IsDeleted==false) && (this.isPostponeDefect==null || this.isPostponeDefect==0) &&(this.DefectStatus=='Open')"
             class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"
             pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
             aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
 
-          <a class="btn btn-primary m-r-5"
+          <a  class="btn btn-primary m-r-5"
             *ngIf="(this.isPostponeDefect==1 || this.isPostponeDefect==4) && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)"
             href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom"
             (click)="openPostPoneDefectsApprove()" type="button"><i class="fas fa-check-square"></i></a>
 
+            <a *ngIf="this.defectStatus!='Open'" class="btn btn-primary m-r-5"
+            href="javascript:void(0)" pTooltip="Reverse Defect Status" tooltipPosition="bottom"
+            (click)="ReverseDefectStatus()" type="button"><i class="fas fa-undo"></i></a>
 
           <button type="button" id="btnBack" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
             [routerLink]="['/pmsOverview/defect']" data-bs-placement="top" pTooltip="Go to defect list"
