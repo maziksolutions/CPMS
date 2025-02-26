@@ -188,7 +188,6 @@ export class SparePartsMasterListComponent implements OnInit{
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.ngxUiLoaderService.stop();
-          alert('data loaded')
         });
         
   }
