@@ -232,9 +232,8 @@ export class JobCompletionComponent implements OnInit{
 
           this.VesselId = response.data.shipComponentJobLink?.vessel?.vesselId;
           this.shipCompoId = this.workOrderDetails?.shipComponentJobLink?.components?.shipComponentId;
-          this.workOrderForm.patchValue(response.data);
-          this.loadComponentSpare(this.workOrderDetails?.shipComponentJobLink?.shipComponentId);
-
+          this.workOrderForm.patchValue(response.data);          
+          
           if (response.data.targetDate != null && response.data.targetDate != undefined)
             this.workOrderForm.controls.targetDate.setValue(response.data.targetDate.split("T")[0]);
           this.workOrderForm.controls.componentConditionId.setValue('');
@@ -329,6 +328,7 @@ export class JobCompletionComponent implements OnInit{
     $("#openModalPlan").modal('hide');
   }
   openModalPlan() {
+
     this.SetProcData();
     $("#openModalPlan").modal('show');
   }
@@ -910,6 +910,7 @@ export class JobCompletionComponent implements OnInit{
 
 
    openAddSpareModal() {
+    this.loadComponentSpare(this.shipCompoId);
     $("#openModalSpares").modal('show');
     // event.target.checked == false;
    // $("#checkId").prop("checked", false);
