@@ -41,7 +41,7 @@ export class CertificateExplorerComponent implements OnInit {
   selectCertificateExplorer: string[] = [];ShowFlagDropdown:boolean=false;
   selectType: string[] = [];ShowComponentDropdown:boolean=false;
   selectFlag: string[] = [];ShowPortDropdown:boolean=false;
-  modifiycolumnList: any[]; ClickPdf: any = "";CertificateExplorerId:any;
+  modifiycolumnList: any[]; ClickPdf: any = "";CertificateExplorerId:any;certificateGroup:any;
   types: any = [
     { typeId: 3, typeName: 'Annual' },
     { typeId: 5, typeName: 'Definitive' },
@@ -51,8 +51,9 @@ export class CertificateExplorerComponent implements OnInit {
 
 
   ];
-  Id: any;
-  VesselCertificateId: any;
+  
+  Id: any;certificateData:any[];
+  VesselCertificateId: any;vessels:any[];
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
     , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
     ngOnDestroy() {
@@ -66,7 +67,7 @@ export class CertificateExplorerComponent implements OnInit {
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
       {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
+       this.swal.infoPopUp("Your session has expired. please log in again to continue");
         this.router.navigateByUrl('/login');
       }
       this.searchForm = this.fb.group({
@@ -309,12 +310,42 @@ export class CertificateExplorerComponent implements OnInit {
           this.flag = status;
           this.SearchPagination = "No";
           this.ClickPdf = "";
-          this.dataSource = response.data;
+          this.dataSource = response.data || [];
+          this.certificateData = this.groupByCategory(this.dataSource);
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
           this.ngxUiLoaderService.stop()
         });
     }
+  }
+
+  toggleGroup(group: any) {
+      group.expanded = !group.expanded;
+  }
+  toggleCertificate(certificate) {
+    certificate.expanded = !certificate.expanded;
+  }
+  groupByCategory(items: any[]): any[] {
+    const grouped = items.reduce((acc, item) => {
+      const vessel = item.vesselName;
+      const certificate = item.certificateName;
+      if (!acc[vessel]) {
+        acc[vessel] = { vessel, items: [], expanded: true, certificates: {} };
+      }
+      if (!acc[vessel].certificates[certificate]) {
+        acc[vessel].certificates[certificate] = 
+        { certificate,items: [] };
+      }
+      acc[vessel].certificates[certificate].items.push(item);
+      return acc;
+    }, {});
+    return Object.values(grouped).map(vesselGroup => {
+      (vesselGroup as any).certificates = Object.values((vesselGroup as any).certificates);
+      return vesselGroup;
+    });
+  }
+  toggleCertificateGroup(certificateGroup: any): void {
+    certificateGroup.expanded = !certificateGroup.expanded;
   }
   showAttachment(id, type) {
     this.shipmasterService.GetattachmentByVesselCertificateId(id, type)
@@ -723,7 +754,7 @@ export class CertificateExplorerComponent implements OnInit {
     this.shipmasterService.CertificateExplorerModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
       .subscribe(response => {
         this.modifiycolumnList = response.data;
-        this.displayDialog = true
+        this.displayDialog = true;
       });
   }
 
@@ -732,7 +763,7 @@ export class CertificateExplorerComponent implements OnInit {
     this.shipmasterService.updateCertificateExplorerModifyColumn(this.modifiycolumnList).subscribe(result => {
 
       this.swal.success('Data has been updated successfully.');
-      this.displayDialog = false
+      this.displayDialog = false;
       this.loadCertificateExplorerModifyColumn();
       // this.loadFleetVessels();
     })

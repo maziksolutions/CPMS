@@ -327,14 +327,14 @@ if(from>=to || from == to)
             .subscribe(data => {
               if (data.message == "data added") {
                 this.swal.success('Added successfully.');
-                this.UserId = data.userId;
+                this.UserId = data.UserId;
                 this.companyId = this.userForm.controls.companyId.value;
                 this.filterDepartment(this.companyId);
                 this.onChangeCompany();
               }
               else if (data.message == "updated") {
                 this.swal.success('Data has been updated successfully.');
-                this.UserId = data.userId;
+                this.UserId = data.UserId;
                 this.companyId = this.userForm.controls.companyId.value;
                 this.filterDepartment(this.companyId);
                 this.onChangeCompany();
@@ -369,14 +369,14 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
-            this.UserId = data.userId;
+            this.UserId = data.UserId;
             this.companyId = this.userForm.controls.companyId.value;
             this.filterDepartment(this.companyId);
             this.onChangeCompany();
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
-            this.UserId = data.userId;
+            this.UserId = data.UserId;
             this.companyId = this.userForm.controls.companyId.value;
             this.filterDepartment(this.companyId);
             this.onChangeCompany();
