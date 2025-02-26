@@ -52,7 +52,7 @@ export class CertificateExplorerComponent implements OnInit {
 
   ];
   
-  Id: any;certificateData:any[];
+  Id: any;certificateData:any[];vesselName:string;
   VesselCertificateId: any;vessels:any[];
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
     , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
@@ -161,6 +161,7 @@ export class CertificateExplorerComponent implements OnInit {
       this.targetLoc = environment.location;
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
+        this.vesselName = environment.vesselname;
       }
     }
   get sfm() { return this.searchForm.controls };
@@ -427,7 +428,8 @@ export class CertificateExplorerComponent implements OnInit {
       }
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
-        this.scefm.vesselId.setValue(environment.vesselId)
+        this.scefm.vesselId.setValue(environment.vesselId);
+        
       }
 
       if (localStorage.getItem('searchFleet')) {

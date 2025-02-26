@@ -73,6 +73,14 @@ export class JobCompletionComponent implements OnInit{
   abcdef: any;
   abcdefg: any;
   IsDeleted: any;
+
+  currentPage: number = 0; // The current page for pagination
+  pageSize: number = 20; // Items per page
+  totalRecords:number=0;
+
+searchFormSpareParts: FormGroup;
+
+
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
     private userManagementService: UserManagementService, private swal: SwalToastService, private typemasterService: TypemasterService, private router: Router) { }
@@ -123,6 +131,15 @@ export class JobCompletionComponent implements OnInit{
     });
     localStorage.setItem('JC', 'True');
     
+this.searchFormSpareParts = this.fb.group({
+  shipCompoId: [''],
+  workOrderId: [''],
+  pageNumber: [''],
+  pageSize: [''],
+  keyword: [''],
+});
+
+
     this.loadProcedure();
     // this.loadReference();
     
@@ -140,7 +157,7 @@ export class JobCompletionComponent implements OnInit{
   get afm() { return this.attachmentfrm.controls };
   get wosfm() { return this.WorkOrderSpareForm.controls };
   get fm() { return this.workOrderForm.controls };
-
+get spfm() { return this.searchFormSpareParts.controls }
 
   addRemarks() {
     if (this.selectedAccessModules.length > 0) {
@@ -910,6 +927,7 @@ export class JobCompletionComponent implements OnInit{
 
 
    openAddSpareModal() {
+    this.spfm.keyword.setValue('');
     this.loadComponentSpare(this.shipCompoId);
     $("#openModalSpares").modal('show');
     // event.target.checked == false;
@@ -935,15 +953,34 @@ export class JobCompletionComponent implements OnInit{
   }
 
   loadComponentSpare(shipCompId) {
-    this.shipmasterService.GetWorkOrderSparesList(shipCompId, this.WorkOrderId)
+
+    this.spfm.shipCompoId.setValue(shipCompId);
+    this.spfm.workOrderId.setValue(this.WorkOrderId);
+    this.spfm.pageNumber.setValue(this.currentPage);
+    this.spfm.pageSize.setValue(this.pageSize);
+    this.shipmasterService.GetWorkOrderSparesList(this.searchFormSpareParts.value)
       .subscribe((response) => {
         this.dataSpareSource = response.data;
+        this.totalRecords = response.total;
       },
         (error) => {
           console.log(error);
         })
   }
-
+  onPageChange(event: any) {
+    this.currentPage = event.page;
+    this.loadComponentSpare(this.shipCompoId); // Load data for the selected page
+  }
+  clearSearchInput() {
+    this.spfm.keyword.setValue('');
+    this.applyFilter()
+  }
+  applyFilter() {
+    // this.page = 1;
+     this.currentPage = 0;
+    this.loadComponentSpare(this.shipCompoId);
+    // this.onPageChange(event);
+  }
   SubmitWorkOrderSpares() {
     var flag;
     var WId = this.WorkOrderId;
@@ -1022,7 +1059,7 @@ if($('#rob' + shipSpareId).val()<0){
       formData.append('data', JSON.stringify(WorkOrderSparesJson));
       this.shipmasterService.WorkOrderSpareSubmit(formData).subscribe(data => {
         if (data.message) {
-          this.swal.success('Spares Added Successfully.')
+          this.swal.success('Spares Added Successfully.');
           this.closeModalSpare();
           this.LoadWorkOrderSpares(this.spareflag);
           this.loadComponentSpare(this.shipCompoId);

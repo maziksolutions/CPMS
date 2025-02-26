@@ -1,11 +1,16 @@
 export const environment = {
-    location:'Office',
-    // vesselId:1,
-    vesselname:'Sherlock',
-    vesselId:158,
-    production: true,
-        apiurl: 'https://localhost:44360/api/',
-        url:'https://localhost:44360/'
-    // apiurl: 'https://livepmsapi.maziksolutions.com/api/',
-    //  url:'https://livepmsapi.maziksolutions.com/'
-  };
+  production: true,
+
+  location:'Office',
+  vesselId:158,
+  vesselname:'Sherlock',
+  workFlow: 1,
+
+   apiurl: 'https://localhost:44360/api/',
+    // url:'http://stgpmsapi.maziksolutions.com/'    
+    turl:'https://localhost:44360/api/',
+    //apiurl: 'https://stgpmsapi.maziksolutions.com/api/',
+    url:'https://localhost:44360/',
+   purl:'https://stgpc.maziksolutions.com/',
+    aurl:'https://stgac.maziksolutions.com',
+};      

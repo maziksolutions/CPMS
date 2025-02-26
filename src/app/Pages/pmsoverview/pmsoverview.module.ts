@@ -41,6 +41,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { DefectComponent } from './defect/defect.component';
 import { SEPComponent } from './sep/sep.component';
 import { SepAddComponent } from './sep/sep-add/sep-add.component';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   declarations: [
@@ -65,7 +66,7 @@ import { SepAddComponent } from './sep/sep-add/sep-add.component';
     TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
       FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
     ReactiveFormsModule,DirectivesModule,RadioButtonModule ,ButtonModule,
-    NgbPopoverModule,ChartModule,
+    NgbPopoverModule,ChartModule,NgxPaginationModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,

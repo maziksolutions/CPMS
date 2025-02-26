@@ -664,6 +664,20 @@ aria-hidden="true">
         </div>
         <div class="col-xl-6 col-lg-12">
           <div class="form-inline float-end">
+            <form [formGroup]="searchFormSpareParts" >
+              <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilter()"
+              placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()"
+              style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+              data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+              aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+              <button class="btn btn-primary form-small m-r-5"
+                        type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            </form>
+
+
+
           <button type="button" class="btn btn-secondary" (click)="closeModalSpare()" data-mdb-dismiss="modal">
             Close
           </button>
@@ -711,6 +725,7 @@ aria-hidden="true">
 </tr> </tbody>
               
               </table>
+              <p style="text-align: right;">Total records: {{ totalRecords }}</p> <p-paginator [rows]="pageSize" [totalRecords]="totalRecords" (onPageChange)="onPageChange($event)"></p-paginator>
             </div>
           </div>
         

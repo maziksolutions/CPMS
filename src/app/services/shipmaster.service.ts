@@ -961,9 +961,15 @@ deleteSparePartsConsumption(user: any[]): Observable < string > {
   return this.httpClient.post<string> (`${this.linkurl}deleteSparePartsConsumption/`, user, httpOptions);  
 }  
 
-GetWorkOrderSparesList(componentId,workOrderId): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}workOrderSparesList/${componentId}/${workOrderId}`, httpOptions);
+// GetWorkOrderSparesList(componentId,workOrderId,currentPage,pageSize): Observable<any> {  
+//   return this.httpClient.get<any[]>(`${this.linkurl}workOrderSparesList/${componentId}/${workOrderId}/${currentPage}/${pageSize}`, httpOptions);
+// }
+
+GetWorkOrderSparesList(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}workOrderSparesList?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&ShipCompoId=${formData.shipCompoId}&WorkOrderId=${formData.workOrderId}`, httpOptions);
 }
+
+
 getJSADataJoin(status,workOrderId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getJSAByJoin/${status}/${workOrderId}`, httpOptions);
 }
