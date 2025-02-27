@@ -1605,4 +1605,32 @@ loadSepValidation()  {
       this.sepValid= Boolean(localStorage.getItem('sepValid'));
     }
 }
+ReverseDefectStatus(){
+  var message = ""
+  var title = "";
+
+  // if (this.flag == 1) {
+  //   message = "Un-archived successfully.";
+  //   title = "you want to un-archive data."
+  // }
+  // else {
+  message = "SEP status has been changed.";
+  title = "Do you want to change this SEP status.?"
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: title,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.shipmasterService.ReverseDefectStatus(this.DefectId).subscribe(result => {         
+          this.swal.success(message);
+          this.UpdateDefectData(this.DefectId);
+        })
+      }
+    }) 
+}
 }

@@ -41,7 +41,7 @@ interface EventGroupMeta {
 export class SEPComponent {
   SimplePagination: string; SimplePaginationByCard: string;
  
-  
+  postReasons:any[];
   viewDate: Date = new Date();files: any;   
   postponePageTotalSearch: number;
   viewDate1: Date = new Date();   
@@ -390,8 +390,10 @@ selectionDefectPostpone: any[];
       .subscribe((response) => {
         if (response.status) {
           this.defectReasons = response.data.filter(x => x.reasonType == 'Defect');
+          this.postReasons = response.data.filter(x => x.reasonType == 'Postpone');
         } else {
           this.defectReasons = [];
+          this.postReasons = [];
         }
       },
         (error) => {

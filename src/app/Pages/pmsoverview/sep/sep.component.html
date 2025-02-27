@@ -845,7 +845,7 @@
       <form [formGroup]="defectPostponeForm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Postpone Defect
+          <h5 class="modal-title">Postpone SEP
           </h5>
           </div>
           <div class="col-xl-6 col-lg-12">
@@ -911,7 +911,7 @@
                       <select  class="m-l-5 form-control form-small form-select"
                         id='{{"defectPostponeReason"+item.defectId}}'>
                         <option value="" selected disabled>Select Reason</option>
-                        <option *ngFor="let item of defectReasons" value="{{item.reasonId}}">
+                        <option *ngFor="let item of postReasons" value="{{item.reasonId}}">
                           {{item.reasonName | titlecase}}
                         </option>
                       </select>
@@ -960,7 +960,7 @@
       <form [formGroup]="defectPostponeForm">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Postpone Defect List
+          <h5 class="modal-title">Postpone SEP List
           </h5>
           </div>
           <div class="col-xl-6 col-lg-12">
@@ -1052,7 +1052,7 @@
     <div class="modal-content border-0">      
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-            <h5 class="modal-title">Postpone Defect approval
+            <h5 class="modal-title">Postpone SEP approval
             </h5>
           </div>
 
