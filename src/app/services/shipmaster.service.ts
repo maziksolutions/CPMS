@@ -1285,6 +1285,10 @@ getCertificateExplorers(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
   return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}&CertType=${formData.certType}`, httpOptions);
 }
+getCertificateExplorersNew(formData): Observable<any> {  
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}&CertType=${formData.certType}`, httpOptions);
+}
 CertificatePDF(formData): Observable<any> {  
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
   return this.httpClient.get<any[]>(`${this.linkurl}CertificatePDF?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}&CertType=${formData.certType}`, httpOptions);

@@ -162,6 +162,11 @@ export class CertificateExplorerComponent implements OnInit {
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
         this.vesselName = environment.vesselname;
+        this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      }
+      else{
+        this.searchForm.controls.vesselId.setValue(0);
+        this.VesselId=0;
       }
     }
   get sfm() { return this.searchForm.controls };
@@ -306,7 +311,7 @@ export class CertificateExplorerComponent implements OnInit {
       this.sfm.excel.setValue('False');
       this.sfm.pdfType.setValue('No');    
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
-      this.shipmasterService.getCertificateExplorers(this.searchForm.getRawValue())
+      this.shipmasterService.getCertificateExplorersNew(this.searchForm.getRawValue())
         .subscribe(response => {
           this.flag = status;
           this.SearchPagination = "No";
