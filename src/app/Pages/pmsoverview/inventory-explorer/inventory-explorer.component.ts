@@ -1188,12 +1188,10 @@ this.DepartmentId = departmentId;
         return;
       }
       else {
-        if(this.type == 'Spare'){
         $("#addToCartModal").modal('show');
         this.dataStockReconciliation = this.selection.filter(y => 
           !this.requisitionCarts.some(x => x.shipSpareId === y.shipSpareId)
         );
-      }
       }
     }
     else {
