@@ -1081,7 +1081,13 @@ RequiredQuantitySubmit(formData): Observable < any > {
 viewCardDelete(requisitionCartId): Observable<any> {  
   return this.httpClient.post<any[]>(`${this.linkurl}viewCardDelete/${requisitionCartId}`, httpOptions);
 }
-
+getCartItemBySpareId(shipSpareId): Observable<any> {
+  return this.httpClient.get<any[]>(`${this.linkurl}getCartItemBySpareId/${shipSpareId}`, httpOptions);
+}
+getRequisitionCarts(status,vesselId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}requisitionCarts/${status}/${vesselId}`, httpOptions)
+  .pipe(catchError(this.handleError));
+}
 //#endregion
 
 
