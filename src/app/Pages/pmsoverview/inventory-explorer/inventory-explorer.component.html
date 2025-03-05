@@ -505,7 +505,8 @@
                         <ng-template pTemplate="body" let-data>
                           <tr  [ngClass]="{'highlight': data.shipSpareId==selectedIndex}">
                             <td>
-                              <p-tableCheckbox [value]="data"></p-tableCheckbox>&nbsp;
+                              <p-tableCheckbox [value]="data"
+                              ></p-tableCheckbox>&nbsp;
                               <a href="javascript:void(0)" (click)="getCompnentsLinkSpare(data.shipSpareId)" pTooltip="View Linked Components" tooltipPosition="bottom"> <i class="fas fa-cog text-primary mx-1"></i></a>
                               
                           </td>

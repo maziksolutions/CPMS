@@ -79,7 +79,7 @@ export class InventoryExplorerComponent {
     this.useDataSource1 = !this.useDataSource1;
   }
   displayedJobColumns: string[] = ['jobName', 'jobCode', 'jobType', 'Category', 'Category'];
-  public dataLocationTree: any; public dataSourceGroupTree: any;
+  public dataLocationTree: any; public dataSourceGroupTree: any;isChecked: boolean = false;
   public dataSourceTree: any; ShipId: any; ComponentId: any; componentForm: FormGroup; linkedJob: any;
   linkedSpare: any; footPrint: any; activeNode: any;requisitionCarts:any[];
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
@@ -229,7 +229,7 @@ export class InventoryExplorerComponent {
     this.loadShipComponent();
     this.loadInventoryType();
     this.loadGroupData();
-    this.loadRequisitionCarts();
+    // this.loadRequisitionCarts();
   }
   get rfm() { return this.RequisitionForm.controls };
   get sfm() { return this.searchForm.controls };
@@ -1176,6 +1176,15 @@ this.DepartmentId = departmentId;
     this.selection = [];
     $("#addStoreCart").modal('hide');
   }
+//   handleCheckboxChange(event: any,data){
+//   // const validData =  this.requisitionCarts.filter(x=>x.shipSpareId==data.shipSpareId);
+// // if(validData.length>0){
+// this.dataStockReconciliation = this.selection.filter(y => 
+//   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
+//   this.isChecked=true;
+//   this.selection = [...this.selection.slice(0, -1)];
+//   this.swal.info('The item is already added to the cart.');
+//   }
 
   ClickOnAddToCart() {
     $(".test1").val('');
@@ -1188,10 +1197,43 @@ this.DepartmentId = departmentId;
         return;
       }
       else {
-        $("#addToCartModal").modal('show');
-        this.dataStockReconciliation = this.selection.filter(y => 
-          !this.requisitionCarts.some(x => x.shipSpareId === y.shipSpareId)
-        );
+          Swal.fire({
+            title: 'Are you sure?',
+            text: 'you want to items add to cart',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+          }).then((result) => {
+            if (result.value) {
+              let cartJson: any[] = [];
+
+              this.selection?.forEach((item) => {
+              cartJson.push({
+                shipSpareId: item.shipSpareId,
+                shipComponentSpareId: item.shipComponentSpareId,
+                vesselId: localStorage.getItem('searchVessel'),
+                requiredQuantity: 0,
+                createdBy: localStorage.getItem(Keys.userId)
+              });
+            });
+              const formData = new FormData();
+              formData.append('data', JSON.stringify(cartJson));
+              this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
+                if (data.message) {
+                  this.swal.success('Cart updated successfully.')
+                  this.selection = [];
+                  this.CloseAddToCartModal();
+                  this.CloseStoreCart();
+                  // this.CloseStockReconciliationModal();        
+                }
+              
+            // })
+          });
+    
+            }
+          })
+    
       }
     }
     else {
@@ -1200,10 +1242,54 @@ this.DepartmentId = departmentId;
         $("#addStoreCart").modal('hide');
         return;
       }
-      else {
-        $("#addStoreCart").modal('show');
-          this.dataStoreReconciliation = this.selection.filter(y => 
-          !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
+        else {
+          Swal.fire({
+            title: 'Are you sure?',
+            text: 'you want to items add to cart',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'No'
+          }).then((result) => {
+            if (result.value) {
+              let cartJson: any[] = [];
+
+              this.selection?.forEach((item) => {
+              cartJson.push({
+                shipStoreId: item.shipStoreId,
+                shipComponentSpareId: item.shipComponentSpareId,
+                vesselId: localStorage.getItem('searchVessel'),
+                requiredQuantity: 0,
+                createdBy: localStorage.getItem(Keys.userId)
+              });
+            });
+              const formData = new FormData();
+              formData.append('data', JSON.stringify(cartJson));
+              this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
+                if (data.message) {
+                  this.swal.success('data Add to cart successfully.')
+                  this.selection = [];
+                  this.CloseAddToCartModal();
+                  this.CloseStoreCart();
+                  // this.CloseStockReconciliationModal();        
+                }
+              
+            // })
+          });
+    
+            }
+          })
+    
+      }
+
+
+
+
+
+
+        // $("#addStoreCart").modal('show');
+        //   this.dataStoreReconciliation = this.selection.filter(y => 
+        //   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
         // if(this.type == 'store'){
         //  this.dataStockReconciliation =this.selection.filter(y => 
         //   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
@@ -1212,7 +1298,46 @@ this.DepartmentId = departmentId;
         //);
       // }
 
-      }
+
+      // Swal.fire({
+      //   title: 'Are you sure?',
+      //   text: 'you want to items add to cart',
+      //   icon: 'warning',
+      //   showCancelButton: true,
+      //   confirmButtonText: 'Yes',
+      //   cancelButtonText: 'No'
+      // }).then((result) => {
+      //   if (result.value) {
+      //     let cartJson: any[] = [];
+      //     this.selection?.forEach((item) => {
+      //     cartJson.push({
+      //       shipSpareId: item.shipSpareId,
+      //       shipComponentSpareId: item.shipComponentSpareId,
+      //       vesselId: localStorage.getItem('searchVessel'),
+      //       requiredQuantity: 0,
+      //       createdBy: localStorage.getItem(Keys.userId)
+      //     });
+      //   });
+      //     const formData = new FormData();
+      //     formData.append('data', JSON.stringify(cartJson));
+      //     this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
+      //       if (data.message) {
+      //         this.swal.success('Add to cart data updated successfully.')
+      //         this.selection = [];
+      //         this.CloseAddToCartModal();
+      //         this.CloseStoreCart();
+      //         this.loadRequisitionCarts();     
+      //       }
+      // });
+
+      //   }
+      // })
+
+
+
+
+
+      // }
     }
   }
 
@@ -1249,9 +1374,6 @@ this.DepartmentId = departmentId;
       })
     }
     else {
-      
-
-
       $("#tblAddToCart tr").each(function () {
         var shipComponentSpareId = $(this).find("label:first").attr('id');
         var ShipSpareId = $(this).find("span:first").attr('id');
@@ -1286,11 +1408,10 @@ this.DepartmentId = departmentId;
       formData.append('data', JSON.stringify(cartJson));
       this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
         if (data.message) {
-          this.swal.success('Add to cart data updated successfully.')
+          this.swal.success('Cart updated successfully.')
           this.selection = [];
           this.CloseAddToCartModal();
           this.CloseStoreCart();
-          this.loadRequisitionCarts();
           // this.CloseStockReconciliationModal();        
         }
       })
