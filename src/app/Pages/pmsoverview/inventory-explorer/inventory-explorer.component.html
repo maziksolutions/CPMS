@@ -17,16 +17,16 @@
                           <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
                           </div> -->
 
-                        <select class="form-control form-small form-select mb-d3 d-none" #ship formControlName="vesselId"
+                        <!-- <select class="form-control form-small form-select mb-d3 d-none" #ship formControlName="vesselId"
                           (change)="LoadHierarchy(type.value,ship.value)">
                           <option selected="" value="0" disabled>Select Ship</option>
                           <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                             {{item.vesselName | titlecase}}
                           </option>
-                        </select>           
+                        </select>            -->
                         <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
                         <select class="form-control form-small form-select" #type id="viewByDrop" formControlName="status"
-                          (change)="LoadHierarchy(type.value,ship.value)">
+                          (change)="LoadHierarchy(type.value)">
                           <option selected="" value="0">View By</option>
                           <option value="Spare">Spare Assembly</option>
                           <option value="Component">Component hierarchy</option>
@@ -43,7 +43,7 @@
 
 
                           <div class="dropdown-menu">
-                            <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare  (click)="GenerateExceldata(ship.value,'CriticalSpare')">
+                            <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare  (click)="GenerateExceldata(this.VesselId,'CriticalSpare')">
                                 <p style="margin-bottom: 5px !important;">
                                     <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
                                     <span >&nbsp;  Critical Equipments & Spares</span>
@@ -89,9 +89,9 @@
                           <div class="col-lg-6">
                             <form [formGroup]="searchForm">
                               <div class="input-group">
-                                <input type="text" class="form-control form-small" (keydown.enter)="filteredDataSpareAssembly(ship.value)"
+                                <input type="text" class="form-control form-small" (keydown.enter)="filteredDataSpareAssembly(this.VesselId)"
                             formControlName="keyword" placeholder="Search">
-                            <button class="btn btn-primary form-small" pTooltip="Search" tooltipPosition="bottom" (click)="filteredDataSpareAssembly(ship.value)" type="button" title="" aria-label=""><i class="fa fa-search"
+                            <button class="btn btn-primary form-small" pTooltip="Search" tooltipPosition="bottom" (click)="filteredDataSpareAssembly(this.VesselId)" type="button" title="" aria-label=""><i class="fa fa-search"
                               aria-hidden="true"></i></button>
                               </div>
                           
@@ -116,7 +116,7 @@
                 <tr [ngClass]="{'active-aseembly': data.shipSpareAssemblyId===activeAssembly}">
                   <td>
                     <a class="hover-link"
-                    (click)="loadlistAssemblies(ship.value,data.shipSpareAssemblyId)">{{data.spareAssembly | titlecase
+                    (click)="loadlistAssemblies(this.VesselId,data.shipSpareAssemblyId)">{{data.spareAssembly | titlecase
                     }}</a>            
                 </td>
                 </tr>
@@ -194,14 +194,14 @@
                               </div> -->
                               <div class="col-7" style="padding:5px 0 5px 2px  !important;">
                                 <select class="form-select" #location style="width: 100%; "
-                                  (change)="loadLocationTree(ship.value,location.value,department.value)">
+                                  (change)="loadLocationTree(this.VesselId,location.value,department.value)">
                                   <option value="" selected="" disabled>Location</option>
                                   <option value="Work">Working Location</option>
                                   <option value="Store">Storage Location</option>
                                 </select>
                                 </div>
                                 <div class="col-5"  style="padding:5px 2px 5px 2px !important;">
-                                <select class="form-select" #department (change)="loadLocationTree(ship.value,location.value,department.value)" style="width: 100%;">
+                                <select class="form-select" #department (change)="loadLocationTree(this.VesselId,location.value,department.value)" style="width: 100%;">
                                 <option value="" selected="" disabled>Department</option>
                                 <option *ngFor="let item of vesselDepartments" value="{{item.departmentId}}">{{item.departmentName | titlecase}}</option>
                               </select>
@@ -217,7 +217,7 @@
                                 <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                             </ng-container>
                            <span style="cursor: pointer; "
-                            (click)="GetPositionLinking(location.value,ship.value,rowData.locationGroupId,'Child')" pTooltip="{{rowData.group.length>40?rowData.group:''}}" tooltipPosition="bottom">
+                            (click)="GetPositionLinking(location.value,this.VesselId,rowData.locationGroupId,'Child')" pTooltip="{{rowData.group.length>40?rowData.group:''}}" tooltipPosition="bottom">
                             <i class="fa fa-folder" aria-hidden="true"></i>
                             {{rowData.group}} ({{rowData.department}})
                           </span>
@@ -266,7 +266,7 @@
                                             <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
                                             {{rowData.groupName}} </span> -->
 
-                                            <a *ngIf="node.node.children.length <= 0" style="cursor: pointer; " (click)="loadStores(ship.value,rowData.groupId)" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
+                                            <a *ngIf="node.node.children.length <= 0" style="cursor: pointer; " (click)="loadStores(this.VesselId,rowData.groupId)" pTooltip="{{rowData.groupName.length>40?rowData.groupName:''}}" tooltipPosition="bottom">
                                                 <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                                 {{rowData.groupName}} 
                                               </a>
@@ -295,10 +295,10 @@
                         <div class="dropdown font-sans-serif btn-reveal-trigger">
                           <form [formGroup]="searchForm" style="float: right;">
       
-                            <input *ngIf="type.value=='Spare'"type="text" class="form-control form-small" (keydown.enter)="applyFilter(ship.value)" formControlName="keyword" 
+                            <input *ngIf="type.value=='Spare'"type="text" class="form-control form-small" (keydown.enter)="applyFilter(this.VesselId)" formControlName="keyword" 
                             placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: auto;" #searchInput>
                     
-                            <button *ngIf="type.value=='Spare'"class="btn btn-primary form-small m-r-5" (click)="applyFilter(ship.value)"
+                            <button *ngIf="type.value=='Spare'"class="btn btn-primary form-small m-r-5" (click)="applyFilter(this.VesselId)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
                             aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
@@ -307,10 +307,10 @@
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
 
-                            <input *ngIf="type.value=='Component'"type="text" class="form-control form-small" (keydown.enter)="applyFilterComp(ship.value)" formControlName="keyword" 
+                            <input *ngIf="type.value=='Component'"type="text" class="form-control form-small" (keydown.enter)="applyFilterComp(this.VesselId)" formControlName="keyword" 
                             placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: auto;" #searchInput>
                     
-                            <button *ngIf="type.value=='Component'"class="btn btn-primary form-small m-r-5" (click)="applyFilterComp(ship.value)"
+                            <button *ngIf="type.value=='Component'"class="btn btn-primary form-small m-r-5" (click)="applyFilterComp(this.VesselId)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
                             aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
@@ -319,10 +319,10 @@
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
 
 
-                            <input *ngIf="type.value=='Store'"type="text" class="form-control form-small" (keydown.enter)="applyFilterStore(ship.value)" formControlName="keyword" 
+                            <input *ngIf="type.value=='Store'"type="text" class="form-control form-small" (keydown.enter)="applyFilterStore(this.VesselId)" formControlName="keyword" 
                             placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: auto;" #searchInput>
                     
-                            <button *ngIf="type.value=='Store'"class="btn btn-primary form-small m-r-5" (click)="applyFilterStore(ship.value)"
+                            <button *ngIf="type.value=='Store'"class="btn btn-primary form-small m-r-5" (click)="applyFilterStore(this.VesselId)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
                             aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
@@ -331,10 +331,10 @@
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputStore()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
 
 
-                            <input *ngIf="type.value=='Location'" type="text" class="form-control form-small" (keydown.enter)="applyFilterLocations(ship.value)" formControlName="keyword" 
+                            <input *ngIf="type.value=='Location'" type="text" class="form-control form-small" (keydown.enter)="applyFilterLocations(this.VesselId)" formControlName="keyword" 
                             placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: auto;" #searchInput>
                     
-                            <button *ngIf="type.value=='Location'" class="btn btn-primary form-small m-r-5" (click)="applyFilterLocations(ship.value)"
+                            <button *ngIf="type.value=='Location'" class="btn btn-primary form-small m-r-5" (click)="applyFilterLocations(this.VesselId)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
                             aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
@@ -358,7 +358,7 @@
                             aria-expanded="false"><i class="fas fa-tasks text-primary"></i></a>
                             <span class="m-r-5">|</span>
       
-                            <a class="px-2 m-r-5" type="button" pTooltip="View Cart" tooltipPosition="bottom" (click)="ClickOnViewCart(ship.value)" data-bs-toggle="modal"
+                            <a class="px-2 m-r-5" type="button" pTooltip="View Cart" tooltipPosition="bottom" (click)="ClickOnViewCart(this.VesselId)" data-bs-toggle="modal"
                             aria-expanded="false"><i class="fa fa-list-alt text-secondary"></i></a>
                             <span class="m-r-5">|</span>
                             <a class="px-2 m-r-5" *ngIf="type.value=='Spare'" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel"  (click)="generateExcel()"
@@ -561,12 +561,12 @@
                       
                       <div *ngIf="(type.value=='Spare') && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                        <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                        <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                         currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                     </div>
                     <div *ngIf="(type.value=='Spare') && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
 
@@ -578,22 +578,22 @@
 
                     <div *ngIf="type.value=='Component' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="pageSizeComp" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="pageSizeComp" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
                   <div *ngIf="type.value=='Component' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [rows]="pageSizeCompKey" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [rows]="pageSizeCompKey" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
                     <div *ngIf="type.value=='Location' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="pageSizeLocation" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChanged($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="pageSizeLocation" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
                   <div *ngIf="type.value=='Location' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [rows]="pageSizeLocationKey" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [rows]="pageSizeLocationKey" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
                     </div>
@@ -717,12 +717,12 @@
                     </div> -->
                     <div *ngIf="(type.value=='Store') && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
                   <div *ngIf="(type.value=='Store') && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,ship.value)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
 
@@ -822,7 +822,7 @@
           <div class="col-xl-6 col-lg-12">
             <div class="float-end">
               <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-        data-bs-original-title="Save" aria-label="" (click)="SubmitStockReconciliation(ship.value)"><i class="fas fa-save"></i></button>                               
+        data-bs-original-title="Save" aria-label="" (click)="SubmitStockReconciliation(this.VesselId)"><i class="fas fa-save"></i></button>                               
         
         <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title=""
         data-bs-original-title="Cancel" aria-label="" (click)="CloseStockReconciliationModal()"><i class="fas fa-ban"></i></button>
@@ -905,7 +905,7 @@
           <div class="col-xl-6 col-lg-12">
             <div class="float-end">
               <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-        data-bs-original-title="Save" aria-label="" (click)="SubmitStockReconciliation(ship.value)"><i class="fas fa-save"></i></button> 
+        data-bs-original-title="Save" aria-label="" (click)="SubmitStockReconciliation(this.VesselId)"><i class="fas fa-save"></i></button> 
         <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title=""
         data-bs-original-title="Cancel" aria-label="" (click)="CloseStockReconciliationModal()"><i class="fas fa-ban"></i></button>
             </div>
@@ -982,7 +982,7 @@
             <div class="col-xl-6 col-lg-12">
               <div class="float-end">
                 <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-        data-bs-original-title="Save" aria-label="" (click)="SubmitAddToCart(ship.value,'Stock')"><i class="fas fa-save"></i></button>                               
+        data-bs-original-title="Save" aria-label="" (click)="SubmitAddToCart(this.VesselId,'Stock')"><i class="fas fa-save"></i></button>                               
         
         <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title="" type="button" (click)="CloseAddToCartModal()"
         data-bs-original-title="Cancel" aria-label=""><i class="fas fa-ban"></i></button>
@@ -1064,7 +1064,7 @@
             <div class="col-xl-6 col-lg-12">
               <div class="float-end">
                 <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-        data-bs-original-title="Save" aria-label="" (click)="SubmitAddToCart(ship.value,'Store')"><i class="fas fa-save"></i></button>                               
+        data-bs-original-title="Save" aria-label="" (click)="SubmitAddToCart(this.VesselId,'Store')"><i class="fas fa-save"></i></button>                               
         
         <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title="" type="button" (click)="CloseStoreCart()"
         data-bs-original-title="Cancel" aria-label=""><i class="fas fa-ban"></i></button>

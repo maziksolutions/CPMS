@@ -344,7 +344,7 @@
                             <td >
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     
                             </td>
-                            <td *ngIf="rights.showHiddenDefect==true">
+                            <td>
                               <a  [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}">
                                 {{data.defectNumber}}
                               </a>

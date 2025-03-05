@@ -81,9 +81,9 @@ export class InventoryExplorerComponent {
   displayedJobColumns: string[] = ['jobName', 'jobCode', 'jobType', 'Category', 'Category'];
   public dataLocationTree: any; public dataSourceGroupTree: any;
   public dataSourceTree: any; ShipId: any; ComponentId: any; componentForm: FormGroup; linkedJob: any;
-  linkedSpare: any; footPrint: any; activeNode: any;
+  linkedSpare: any; footPrint: any; activeNode: any;requisitionCarts:any[];
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
-  pageNumberSpare: number = 0;
+  pageNumberSpare: number = 0;selectedShipIds:any[];
   rowsSpare: number = 20; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private typemasterService: TypemasterService,private unitmasterService: UnitmasterService,
@@ -229,6 +229,7 @@ export class InventoryExplorerComponent {
     this.loadShipComponent();
     this.loadInventoryType();
     this.loadGroupData();
+    this.loadRequisitionCarts();
   }
   get rfm() { return this.RequisitionForm.controls };
   get sfm() { return this.searchForm.controls };
@@ -458,26 +459,26 @@ export class InventoryExplorerComponent {
 loadSearchHierarchy(type: any){
 if(type=='Spare'){
   $('#viewByDrop').val('Spare').prop('selected', true);
- this.LoadHierarchy('Spare',localStorage.getItem('searchVessel'))
+ this.LoadHierarchy('Spare')
 
 }
 if(type=='Store'){
   $('#viewByDrop').val('Store').prop('selected', true);
-  this.LoadHierarchy('Store',localStorage.getItem('searchVessel'))
+  this.LoadHierarchy('Store')
  }
 
 }
 
 
 
-  LoadHierarchy(type: any, shipId: any) {
+  LoadHierarchy(type: any) {
     this.dataSource = [];
     this.dataSourceStore = [];
     this.dropType = type;
     //this.selection=[];
     // this.VesselId = shipId;
     // this.pageTotal = 0;
-    if (shipId <= 0) {
+    if (this.VesselId <= 0) {
       this.swal.error('Please select vessel.')
     }
     else if (type <= 0) {
@@ -488,7 +489,8 @@ if(type=='Store'){
       this.spareAssemblies = [];
       switch (type) {
         case "Spare":
-          if (shipId > 0) {
+          if (this.VesselId > 0) {
+            this.type = 'Spare';
             this.loadSpareAssemblies(this.VesselId);
             this.viewDivs('hierarchy');
             break;
@@ -497,7 +499,7 @@ if(type=='Store'){
             this.swal.error("Select Ship");
           break;
         case "Component":
-          if (shipId > 0) {
+          if (this.VesselId > 0) {
 
             this.viewDivs('hierarchy');
             this.loadTemplateTree();
@@ -508,7 +510,8 @@ if(type=='Store'){
           break;
 
         case "Store":
-          if (shipId > 0) {
+          if (this.VesselId > 0) {
+            this.type = 'Store';
             this.viewDivs('hierarchy');
             // this.loadStoreGroups(shipId);
             this.loadGroupTree();
@@ -519,7 +522,7 @@ if(type=='Store'){
           break;
 
         case "Location":
-          if (shipId > 0) {
+          if (this.VesselId > 0) {
             this.viewDivs('hierarchy');
             break;
           }
@@ -1049,10 +1052,28 @@ this.DepartmentId = departmentId;
       }
       else {
         $("#addStoreReconciliation").modal('show');
-        this.dataStoreReconciliation = this.selection;
+        if(this.type == 'store'){
+          this.dataStockReconciliation = this.selection;
+       }
+        // this.dataStoreReconciliation = this.selection;
       }
     }
   }
+
+  loadRequisitionCarts(){
+    this.shipmasterService.getRequisitionCarts(0,localStorage.getItem('searchVessel'))
+    .subscribe((response) => {
+      if (response.status) {
+        this.requisitionCarts = response.data;
+      } else {
+        this.requisitionCarts = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+  }
+
 
   SubmitStockReconciliation(VesselId) {
     var flag;
@@ -1159,14 +1180,20 @@ this.DepartmentId = departmentId;
   ClickOnAddToCart() {
     $(".test1").val('');
     if (this.isStore == false) {
+      this.selectedShipIds = this.selection.filter(x => x.shipSpareId).map(x => x.shipSpareId);
+
       if (this.selection.length == null || this.selection.length == 0) {
         this.swal.info('Select at least one row')
         $("#addToCartModal").modal('hide');
         return;
       }
       else {
+        if(this.type == 'Spare'){
         $("#addToCartModal").modal('show');
-        this.dataStockReconciliation = this.dataSource.filter((val) => this.selection?.includes(val));
+        this.dataStockReconciliation = this.selection.filter(y => 
+          !this.requisitionCarts.some(x => x.shipSpareId === y.shipSpareId)
+        );
+      }
       }
     }
     else {
@@ -1177,7 +1204,16 @@ this.DepartmentId = departmentId;
       }
       else {
         $("#addStoreCart").modal('show');
-        this.dataStoreReconciliation = this.selection;
+          this.dataStoreReconciliation = this.selection.filter(y => 
+          !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
+        // if(this.type == 'store'){
+        //  this.dataStockReconciliation =this.selection.filter(y => 
+        //   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
+        //  .filter(y => 
+        //   !this.requisitionCarts.some(x => x.shipStoreId != y.shipStoreId)
+        //);
+      // }
+
       }
     }
   }
@@ -1199,7 +1235,7 @@ this.DepartmentId = departmentId;
       $("#tblStoreToCart tr").each(function () {
         var shipStoreId = $(this).find("span:first").attr('id');
         if (shipStoreId > 0) {
-          if ($('#RequiredQuantity' + shipStoreId).val() == '') {
+          if ($('#RequiredQuantity' + shipStoreId).val() == '' || $('#RequiredQuantity' + shipStoreId).val() == 0 || $('#RequiredQuantity' + shipStoreId).val() == null) {
             flag = 'RequiredQuantity Missing';
             return;
           }
@@ -1215,11 +1251,13 @@ this.DepartmentId = departmentId;
       })
     }
     else {
+      
+
+
       $("#tblAddToCart tr").each(function () {
         var shipComponentSpareId = $(this).find("label:first").attr('id');
         var ShipSpareId = $(this).find("span:first").attr('id');
         if (ShipSpareId > 0) {
-
           if ($('#RequiredQuantity' + ShipSpareId).val() == '') {
             flag = 'RequiredQuantity Missing';
             return;
@@ -1236,7 +1274,6 @@ this.DepartmentId = departmentId;
         }
       })
     }
-
     if (flag == 'RequiredQuantity Missing') {
       this.swal.error('Required Quantity is missing. Please enter New ROB');
       flag = '';
@@ -1249,13 +1286,13 @@ this.DepartmentId = departmentId;
       }
       const formData = new FormData();
       formData.append('data', JSON.stringify(cartJson));
-
       this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Add to cart data updated successfully.')
           this.selection = [];
           this.CloseAddToCartModal();
           this.CloseStoreCart();
+          this.loadRequisitionCarts();
           // this.CloseStockReconciliationModal();        
         }
       })
