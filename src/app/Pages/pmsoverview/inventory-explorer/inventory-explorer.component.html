@@ -409,18 +409,18 @@
                               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           </th>
                 
-                            <th pSortableColumn="itemsNumber" pResizableColumn >
+                            <th pSortableColumn="inventoryCode" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Items<br>Number
-                                <p-columnFilter type="text" field="itemsNumber" display="menu"></p-columnFilter>
-                                <p-sortIcon field="itemsNumber"></p-sortIcon>
+                                <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                                <p-sortIcon field="inventoryCode"></p-sortIcon>
                               </div>      
                             </th>
-                            <th pSortableColumn="itemsName" pResizableColumn >
+                            <th pSortableColumn="inventoryName" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Items<br>Name
-                                <p-columnFilter type="text" field="itemsName" display="menu"></p-columnFilter>
-                                <p-sortIcon field="itemsName"></p-sortIcon>
+                                <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="inventoryName"></p-sortIcon>
                               </div>      
                             </th>
                             <th pSortableColumn="partNo" pResizableColumn >
@@ -458,25 +458,25 @@
                                   <p-sortIcon field="reOrderQty"></p-sortIcon>
                                 </div>      
                               </th> -->
-                              <th pSortableColumn="position" pResizableColumn  pTooltip="Quantity ordered" tooltipPosition="bottom">
+                              <th pSortableColumn="quantityOrder" pResizableColumn  pTooltip="Quantity ordered" tooltipPosition="bottom">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     QO
-                                  <p-columnFilter type="text" field="position" display="menu"></p-columnFilter>
-                                  <p-sortIcon field="position"></p-sortIcon>
+                                  <p-columnFilter type="text" field="quantityOrder" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="quantityOrder"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="LDD" pResizableColumn pTooltip="Last delivered date" tooltipPosition="bottom">
+                              <th pSortableColumn="lastDeliveredDate" pResizableColumn pTooltip="Last delivered date" tooltipPosition="bottom">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     LDD
-                                  <p-columnFilter type="text" field="LDD" display="menu"></p-columnFilter>
-                                  <p-sortIcon field="LDD"></p-sortIcon>
+                                  <p-columnFilter type="text" field="lastDeliveredDate" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="lastDeliveredDate"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="LDQ" pResizableColumn pTooltip="Last delivered quantity" tooltipPosition="bottom">
+                              <th pSortableColumn="lastDeliveredQuantity" pResizableColumn pTooltip="Last delivered quantity" tooltipPosition="bottom">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                     LDQ
-                                  <p-columnFilter type="text" field="LDQ" display="menu"></p-columnFilter>
-                                  <p-sortIcon field="LDQ"></p-sortIcon>
+                                  <p-columnFilter type="text" field="lastDeliveredQuantity" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="lastDeliveredQuantity"></p-sortIcon>
                                 </div>      
                               </th>
                               <th pSortableColumn="QIU" pResizableColumn >
@@ -1133,9 +1133,25 @@
             </div>
             <div class="col-xl-6 col-lg-12">
               <div class="float-end">
+                <div class="form-inline float-end mt-2">
+                <form [formGroup]="searchFormViewCart" >
+                  <input type="text" class="form-control form-small"  formControlName="keyword"  (keydown.enter)="applyFilterVC()"
+                  placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+              <button class="btn btn-primary form-small m-r-5" (click)="applyFilterVC()"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                  aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-5"
+                            type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputVC()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                </form>
+
+
+
                 <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title="" type="button" (click)="CloseViewCartModal()"
         data-bs-original-title="Cancel" aria-label=""><i class="fas fa-ban"></i></button>
               </div>
+            </div>
             </div>
           </div>
         </div>
@@ -1195,7 +1211,7 @@
   </td>
   <td pTooltip="{{item.requiredQuantity}}" tooltipPosition="bottom">
     <!-- <label class="m-l-5">{{item.requiredQuantity}}</label> -->
-    <input type="number" value="{{item.requiredQuantity}}" id='{{"requiredQuantity" + item.requisitionCartId}}'
+    <input type="number" value="{{item.requiredQuantity}}" min="0" id='{{"requiredQuantity" + item.requisitionCartId}}'
     class="rob form-control form-small m-l-5 aaaa" disabled>
   </td>
   <td tooltipPosition="bottom">
@@ -1203,8 +1219,10 @@
 
     <a class="mr-2" data-toggle="tooltip" pTooltip="Edit" id='{{"editButton" + item.requisitionCartId}}' tooltipPosition="bottom" (click)="editClick(item.requisitionCartId)"><i
       class="fas fa-pencil-alt text-primary "></i></a>
+      &nbsp;
       <a class="mr-2" style="display: none;" data-toggle="tooltip"  id='{{"saveButton" + item.requisitionCartId}}' matTooltip="Save" (click)="SubmitRequisition(item.requisitionCartId)"><i
         class="fas fa-save text-primary "></i></a>
+        &nbsp;
     <a class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="deleteRequisition(item.requisitionCartId)"
                         data-bs-placement="top" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash text-danger"></i></a>
@@ -1216,6 +1234,9 @@
                 </tbody>
               
               </table>
+              <p style="text-align: right;">Total records: {{ totalRecords }}</p>
+               <p-paginator [rows]="pageSizeVC" [totalRecords]="totalRecords" (onPageChange)="onPageChangeVC($event)"></p-paginator>
+            
             </div>
           </div>
         </div>

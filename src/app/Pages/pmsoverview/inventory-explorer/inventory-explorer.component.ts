@@ -85,6 +85,12 @@ export class InventoryExplorerComponent {
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
   pageNumberSpare: number = 0;selectedShipIds:any[];
   rowsSpare: number = 20; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
+
+  searchFormViewCart: FormGroup;
+  currentPageVC: number = 0; // The current page for pagination
+  pageSizeVC: number = 20; // Items per page
+  totalRecords:number=0;
+
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private typemasterService: TypemasterService,private unitmasterService: UnitmasterService,
     private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
@@ -212,6 +218,15 @@ export class InventoryExplorerComponent {
     //   type: [''],
     //   keyword: [''],
     // });
+this.searchFormViewCart = this.fb.group({
+  shipId: [''],
+  pageNumber: [''],
+  pageSize: [''],
+  keyword: [''],
+});
+
+
+
 
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
@@ -239,6 +254,7 @@ export class InventoryExplorerComponent {
   get csfm() { return this.ComponentSearchForm.controls };
   get lsfm() { return this.LocationSearchForm.controls };
   get stfm() { return this.StoreSearchForm.controls };
+  get sfvc (){ return this.searchFormViewCart.controls};
 
   ngAfterViewInit() {
     if (this.targetLoc == 'Vessel') {
@@ -1342,6 +1358,7 @@ this.DepartmentId = departmentId;
   }
 
   ClickOnViewCart(shipId) {
+    this.sfvc.keyword.setValue('');
     this.loadCartData(shipId);
     $("#viewCardModal").modal('show');
   }
@@ -1497,12 +1514,34 @@ this.DepartmentId = departmentId;
   }
   // loadlistAssemblies
   loadCartData(shipId) {
-    this.shipmasterService.ViewCartlists(shipId)
+    this.ShipId = shipId;
+    this.sfvc.shipId.setValue(shipId);
+    this.sfvc.pageNumber.setValue(this.currentPageVC);
+    this.sfvc.pageSize.setValue(this.pageSizeVC);
+    this.shipmasterService.ViewCartlistsPagination(this.searchFormViewCart.value)
       .subscribe((response) => {
         if (response.status) {
           this.cartDataSource = response.data;
+          this.totalRecords = response.total;
         }
       });
+  }
+  onPageChangeVC(event: any) {
+    this.currentPageVC = event.page;
+    this.loadCartData(this.ShipId); // Load data for the selected page
+  }
+
+
+
+  clearSearchInputVC() {
+    this.sfvc.keyword.setValue('');
+    this.applyFilterVC()
+  }
+  applyFilterVC() {
+    // this.page = 1;
+     this.currentPageVC = 0;
+    this.loadCartData(this.ShipId);
+    // this.onPageChange(event);
   }
   //#endregion
   CloseViewCartModal() {
@@ -1533,8 +1572,9 @@ this.DepartmentId = departmentId;
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
 
-      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo, Position: item.position,
-      Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel, ROQ: item.reOrderQty, ROB: item.rob,
+      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo,'Storage Position': item.position,
+      Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel==''||item.minimumLevel==null?'-':item.minimumLevel,QO:item.quantityOrder==''|| item.quantityOrder==null?'-':item.quantityOrder,
+      LDD:item.lastDeliveredDate==''|| item.lastDeliveredDate==null?'-':moment(new Date(item.lastDeliveredDate)).format("DD-MMM-YYYY"),LDQ:item.lastDeliveredQuantity==''|| item.lastDeliveredQuantity==null?'-':item.lastDeliveredQuantity, ROB: item.rob,
     }))
     data.forEach((item) => {
       delete item.shipComponentSpareId, delete item.vesselId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,
@@ -1567,7 +1607,7 @@ this.DepartmentId = departmentId;
   exportAsXLSXStore(data: any[]): void {
     data = data.map(item => ({
 
-      ImpaItemNumber: item.partNo, ItemName: item.inventoryName, ROQ: item.reOrderQty, ROB: item.rob,
+      ImpaItemNumber: item.partNo, ItemName: item.inventoryName,QO:item.quantityOrder==''|| item.quantityOrder==null?'-':item.quantityOrder, LDD:item.lastDeliveredDate==''|| item.lastDeliveredDate==null?'-':moment(new Date(item.lastDeliveredDate)).format("DD-MMM-YYYY"),LDQ:item.lastDeliveredQuantity==''|| item.lastDeliveredQuantity==null?'-':item.lastDeliveredQuantity, ROB: item.rob,
     }))
     data.forEach((item) => {
       delete item.shipStoreId, delete item.storeMasterId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,
@@ -1604,8 +1644,9 @@ this.DepartmentId = departmentId;
   exportAsXLSXComponent(data: any[]): void {
     data = data.map(item => ({
 
-      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo, Position: item.position,
-      Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel, ROQ: item.reOrderQty, ROB: item.rob,
+      ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo,'Storage Position': item.position,
+      Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel==''||item.minimumLevel==null?'-':item.minimumLevel,QO:item.quantityOrder==''|| item.quantityOrder==null?'-':item.quantityOrder,
+      LDD:item.lastDeliveredDate==''|| item.lastDeliveredDate==null?'-':moment(new Date(item.lastDeliveredDate)).format("DD-MMM-YYYY"),LDQ:item.lastDeliveredQuantity==''|| item.lastDeliveredQuantity==null?'-':item.lastDeliveredQuantity, ROB: item.rob,
     }))
     data.forEach((item) => {
       delete item.shipStoreId, delete item.storeMasterId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,
@@ -1645,8 +1686,9 @@ this.DepartmentId = departmentId;
   exportAsXLSXLocation(data: any[]): void {
       data = data.map(item => ({
 
-        ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo, Position: item.position,
-        Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel, ROQ: item.reOrderQty, ROB: item.rob,
+        ItemNumber: item.inventoryCode, ItemName: item.inventoryName, PartNumber: item.partNo,'Storage Position': item.position,
+        Critical: item.critical == true ? 'Yes' : 'No', MinLevel: item.minimumLevel==''||item.minimumLevel==null?'-':item.minimumLevel,QO:item.quantityOrder==''|| item.quantityOrder==null?'-':item.quantityOrder,
+        LDD:item.lastDeliveredDate==''|| item.lastDeliveredDate==null?'-':moment(new Date(item.lastDeliveredDate)).format("DD-MMM-YYYY"),LDQ:item.lastDeliveredQuantity==''|| item.lastDeliveredQuantity==null?'-':item.lastDeliveredQuantity, ROB: item.rob,
       }))
     data.forEach((item) => {
       delete item.shipStoreId, delete item.storeMasterId, delete item.shipComponentId, delete item.shipSpareAssemblyId, delete item.shipSpareId,

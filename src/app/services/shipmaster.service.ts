@@ -1074,6 +1074,12 @@ ViewCartlist(shipId): Observable<any> {
 ViewCartlists(shipId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}ViewCartlists/${shipId}`, httpOptions);
 }
+
+ViewCartlistsPagination(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}ViewCartlistsPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&ShipId=${formData.shipId}`, httpOptions);
+}
+
+
 RequiredQuantitySubmit(formData): Observable < any > { 
   return this.httpClient.post<any> (`${this.linkurl}requiredQuantitySubmit`, formData);  
 } 
@@ -1180,6 +1186,11 @@ getCertificates(status): Observable<any> {
 certificateSearch(): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}certificateSearch`, httpOptions);
 }
+certificateExplorers(): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorersss`, httpOptions);
+}
+
+
 getCertificatePagination(formData): Observable<any> {  
   
   return this.httpClient.get<any[]>(`${this.linkurl}CertificatePagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);

@@ -2,12 +2,32 @@
 {
   color:#fa0505 !important;
 }
-.overdue td>span
+.OverdueHeader{
+  color: var(--pms-badge-soft-danger-color);
+  background-color: var(--pms-badge-soft-danger-background-color);
+}
+
+.nodisplay
+{
+  display: none !important;
+}
+.dueHeader{
+  color: var(--pms-badge-soft-warning-color);
+    background-color: var(--pms-badge-soft-warning-background-color);
+
+}
+.notDueHeader{
+  color: #4e4e4e;
+    background-color: #fff;
+
+}
+
+.overdue tr>td>span
 {
 color: #f54141 !important;
 font-weight: 600;
-}
-.due td>span
+} 
+.due tr>td>span
 {
   color: orange !important;  
   font-weight: 600;  

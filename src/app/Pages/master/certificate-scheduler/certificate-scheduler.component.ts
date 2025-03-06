@@ -571,8 +571,6 @@ loadLinkedCertificates(groupId){
       console.log(error);
     })
 }
-
-
 DelinkGroupCertificate(certificateGroupLinkId){
   this.shipmasterService.DelinkGroupCertificate(certificateGroupLinkId)
   .subscribe(data => {
@@ -1169,7 +1167,18 @@ loadLinkedVesselData(certificateGroupLinkId,status: number) {
       }
     });
 }
+onPageChange(event: any) {
+  if (event == undefined) {
 
+  }
+  else {
+
+
+    this.linkedVesselRows = event.rows;
+    this.linkedVesselPageNumber = event.page;
+    this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
+  }   
+}
 ArchiveLinkedVessels(vesselCertificateId){
   this.shipmasterService.ArchiveLinkedVessels(vesselCertificateId)
   .subscribe(data => {

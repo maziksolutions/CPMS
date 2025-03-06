@@ -54,6 +54,7 @@ export class CertificateExplorerComponent implements OnInit {
   
   Id: any;certificateData:any[];vesselName:string;
   VesselCertificateId: any;vessels:any[];
+  showVessel: any;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
     , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
     ngOnDestroy() {
@@ -146,10 +147,10 @@ export class CertificateExplorerComponent implements OnInit {
         itemsShowLimit: 1,
         allowSearchFilter: true
       };
-      if (this.targetLoc == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.searchForm.controls.vesselId.setValue(environment.vesselId);
-      }
+      // if (this.targetLoc == 'Vessel') {
+      //   this.VesselId = environment.vesselId;
+      //   this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      // }
      
       this.loadRights();
       this.loadData(0);
@@ -160,6 +161,7 @@ export class CertificateExplorerComponent implements OnInit {
       this.loadFlagData();
       this.targetLoc = environment.location;
       if (environment.location == 'Vessel') {
+        this.showVessel=environment.vesselId;
         this.VesselId = environment.vesselId;
         this.vesselName = environment.vesselname;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -167,6 +169,10 @@ export class CertificateExplorerComponent implements OnInit {
       else{
         this.searchForm.controls.vesselId.setValue(0);
         this.VesselId=0;
+      }
+      if(localStorage.getItem('searchVessel'))
+      {
+        this.showVessel=localStorage.getItem('searchVessel');
       }
     }
   get sfm() { return this.searchForm.controls };
@@ -216,7 +222,7 @@ export class CertificateExplorerComponent implements OnInit {
     }
   }
   loadCertificateExplorer() {
-    this.shipmasterService.certificateSearch()
+    this.shipmasterService.certificateExplorers()
       .subscribe((response) => {
         if (response.status) {
           this.certificateExplorers = response.data;
@@ -316,7 +322,8 @@ export class CertificateExplorerComponent implements OnInit {
           this.flag = status;
           this.SearchPagination = "No";
           this.ClickPdf = "";
-          this.dataSource = response.data || [];
+          this.dataSource = response.data;
+          // console.log(response.data);
           this.certificateData = this.groupByCategory(this.dataSource);
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
@@ -331,28 +338,53 @@ export class CertificateExplorerComponent implements OnInit {
   toggleCertificate(certificate) {
     certificate.expanded = !certificate.expanded;
   }
+
+  // Toggle the expansion of the group within a vessel
+  toggleGroupInVessel(group: any) {
+    group.expanded = !group.expanded;
+  }
+
+  // Toggle the expansion of the certificate group
+  toggleCertificateGroup(certificateGroup: any) {
+    certificateGroup.expanded = !certificateGroup.expanded;
+  }
+
   groupByCategory(items: any[]): any[] {
     const grouped = items.reduce((acc, item) => {
       const vessel = item.vesselName;
+      const groupName = item.groupName;  // Assuming there's a `groupName` property in the item
       const certificate = item.certificateName;
+      const vesselCertificateId = item.vesselCertificateId; 
+  // const expiryStatus = item.expiryStatus;
       if (!acc[vessel]) {
-        acc[vessel] = { vessel, items: [], expanded: true, certificates: {} };
+        acc[vessel] = { vessel, groups: [], expanded: (this.showVessel>0? true:false) };  // Vessel default expanded to true
       }
-      if (!acc[vessel].certificates[certificate]) {
-        acc[vessel].certificates[certificate] = 
-        { certificate,items: [] };
+  
+      let group = acc[vessel].groups.find(g => g.groupName === groupName);
+  
+      if (!group) {
+        group = { groupName, certificates: {}, expanded: false };  // Group default expanded to true
+        acc[vessel].groups.push(group);
       }
-      acc[vessel].certificates[certificate].items.push(item);
+  
+      if (!group.certificates[certificate]) {
+        group.certificates[certificate] = { certificate, items: [], expanded: false,vesselCertificateId  };  // Certificate default expanded to true
+      }
+  
+      group.certificates[certificate].items.push(item);
       return acc;
     }, {});
+  
+    // Convert the object to an array
     return Object.values(grouped).map(vesselGroup => {
-      (vesselGroup as any).certificates = Object.values((vesselGroup as any).certificates);
+      (vesselGroup as any).groups = (vesselGroup as any).groups.map(group => {
+        group.certificates = Object.values(group.certificates);
+        return group;
+      });
       return vesselGroup;
     });
   }
-  toggleCertificateGroup(certificateGroup: any): void {
-    certificateGroup.expanded = !certificateGroup.expanded;
-  }
+ 
   showAttachment(id, type) {
     this.shipmasterService.GetattachmentByVesselCertificateId(id, type)
       .subscribe((response) => {
@@ -487,6 +519,7 @@ export class CertificateExplorerComponent implements OnInit {
             this.SearchPagination = 'Yes';
             this.ClickPdf = "";
             this.dataSource = response.data;
+           this.certificateData = this.groupByCategory(this.dataSource);
             this.pageTotal = response.total;
             this.ngxUiLoaderService.stop();
           })
