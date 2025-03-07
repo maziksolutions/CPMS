@@ -39,7 +39,9 @@ font-weight: 600;
   {
     width: 100% !important;
   }
-
+  .isPostpone{
+    margin-left: 24px;
+  }
   ::ng-deep .ng-multiselect-dropdown span{
     font-size: 12px !important;
   }

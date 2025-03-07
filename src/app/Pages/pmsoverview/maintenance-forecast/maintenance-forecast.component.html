@@ -981,9 +981,10 @@
                         <ng-template pTemplate="body" let-data>
                           <tr>
                             <td style="min-width:70px !important;" >
-                              <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                              <p-tableCheckbox *ngIf="data.jobStatus!='Planned'" [value]="data"></p-tableCheckbox>
                               &nbsp;
-                              <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
+
+                              <span [ngClass]="{'isPostpone':data.jobStatus=='Planned'}" *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
                                 <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  normal"></i> </span>
                                 <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  due"></i> </span>
                                 <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
@@ -1262,7 +1263,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </div>      
                       </th>
-                      <th pSortableColumn="workOrderNo" pResizableColumn >
+                      <th pSortableColumn="workOrderNo" pResizableColumn style="min-width: 80px !important;">
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Work Order Number
                           <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
@@ -1312,7 +1313,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <p-sortIcon field="positionName"></p-sortIcon>
                         </div>      
                       </th>
-                      <th style="width:170px !important;" pSortableColumn="action" pResizableColumn >
+                      <th style="min-width:120px !important;" pSortableColumn="action" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">View Detail
                         </div>      
                       </th>
@@ -1353,21 +1354,21 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <span>{{data.positionName }}</span>
                     </td>
                     <td>
-                      <a class="px-2  m-r-3" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
+                      <a class="px-1  m-r-1" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
                                   type="button" (click)="openModal(data.shipComponentJobLinkId)" data-bs-toggle="modal"
                                   aria-expanded="false"><i class="fas fa-eye"></i></a>
         
                                 <a href="javascript:void(0)" pTooltip="Cancel Work Order" tooltipPosition="bottom" type="button"
-                                  (click)="openCancelModal(data.workOrderId)" class="px-2 red  m-r-3" *ngIf="rights?.ammendRight"
+                                  (click)="openCancelModal(data.workOrderId)" class="px-1 red  m-r-1" *ngIf="rights?.ammendRight"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-window-close" aria-hidden="true"></i>
                                 </a>
-                                <a  href="javascript:void(0)" *ngIf="rights?.ammendRight" (click)="completeJob(data.shipComponentJobLinkId,data.workOrderId,data.jsa,data.jsaFilled)" class="px-2 green  m-r-3" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Complete Job" aria-label="" pTooltip="Complete Work Order" tooltipPosition="bottom">
+                                <a  href="javascript:void(0)" *ngIf="rights?.ammendRight" (click)="completeJob(data.shipComponentJobLinkId,data.workOrderId,data.jsa,data.jsaFilled)" class="px-1 green  m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Complete Job" aria-label="" pTooltip="Complete Work Order" tooltipPosition="bottom">
                                   <i class="far fa-check-square" aria-hidden="true"></i></a>
         
         
                                   <a href="javascript:void(0)" (click)="openJSA(data.workOrderId,data.workOrderNo,data.vesselId)" pTooltip="Complete JSA" tooltipPosition="bottom" type="button" *ngIf="rights?.ammendRight"
-                                 class="px-2  m-r-3"
+                                 class="px-1"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-list" aria-hidden="true"></i>
                                 </a>   
@@ -2248,6 +2249,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         class="m-0">{{planCrew.jobName}}</label>
                       <span hidden>{{planCrew.shipMaintenanceId}}</span>
                       <b hidden>{{planCrew.jobForcastId}}</b>
+                      <strong hidden>{{planCrew.vesselId}}</strong>
                     </td>
                     <td>
                       {{planCrew.shipComponentName}}

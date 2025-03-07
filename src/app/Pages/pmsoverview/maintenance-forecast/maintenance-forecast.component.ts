@@ -3665,6 +3665,7 @@ export class MaintenanceForecastComponent implements OnInit {
       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
       var maintenanceId = $(this).find("span:first").html();
       var jobForcastId = $(this).find("b:first").html();
+      var vesselId = $(this).find("strong:first").html();
       if (shipComponentJobLinkId > 0) {
         if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
           flag = 'Remarks Missing';
@@ -3682,6 +3683,7 @@ export class MaintenanceForecastComponent implements OnInit {
           if ($('#frequency' + shipComponentJobLinkId).val() != undefined) {
             jobPostpone.push({
               shipMaintenanceId: maintenanceId,
+              vesselId:vesselId,
               shipComponentJobLinkId: shipComponentJobLinkId,
               jobForecastId: jobForcastId,
               currentDuedate: $('#dueDate' + shipComponentJobLinkId).val(),
