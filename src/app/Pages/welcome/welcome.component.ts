@@ -122,7 +122,7 @@ export class WelcomeComponent implements OnInit{
     };
     this.loadModules();    
    this.getLocation();
-    
+    this.loadNotifications();
     }
     get fm() { return this.changePassForm.controls };
     get uflfm() { return this.userFleetForm.controls };
