@@ -277,6 +277,7 @@ export class CertificateExplorerComponent implements OnInit {
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
+      this.showVessel= localStorage.getItem('searchVessel');
     }
     if (this.ClickPdf == "PDF") {
       this.ngxUiLoaderService.start();
