@@ -409,13 +409,13 @@
                               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           </th>
                 
-                            <th pSortableColumn="inventoryCode" pResizableColumn >
+                            <!-- <th pSortableColumn="inventoryCode" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Items<br>Number
                                 <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
                                 <p-sortIcon field="inventoryCode"></p-sortIcon>
                               </div>      
-                            </th>
+                            </th> -->
                             <th pSortableColumn="inventoryName" pResizableColumn >
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Items<br>Name
@@ -510,15 +510,20 @@
                               <a href="javascript:void(0)" (click)="getCompnentsLinkSpare(data.shipSpareId)" pTooltip="View Linked Components" tooltipPosition="bottom"> <i class="fas fa-cog text-primary mx-1"></i></a>
                               
                           </td>
-                          <td>
+                          <!-- <td>
                             
                             <a class="show px-2 m-r-5" type="button" data-bs-toggle="collapse"
                             (click)="ViewDivsStock('stock',data.shipSpareId)" data-bs-target="#collapse1" aria-expanded="true"
                             aria-controls="collapse1" pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
                             <span>{{data.inventoryCode==''|| data.inventoryCode==null?'-':data.inventoryCode}}</span></a>
-                          </td>
+                          </td> -->
                           <td pTooltip="{{data.inventoryName==''|| data.inventoryName==null?'-':data.inventoryName}}" tooltipPosition="bottom">
-                            <span>{{data.inventoryName==''|| data.inventoryName==null?'-':data.inventoryName}}</span>
+
+                            <a class="show px-2 m-r-5" type="button" data-bs-toggle="collapse"
+                            (click)="ViewDivsStock('stock',data.shipSpareId)" data-bs-target="#collapse1" aria-expanded="true"
+                            aria-controls="collapse1" pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
+
+                            <span>{{data.inventoryName==''|| data.inventoryName==null?'-':data.inventoryName}}</span></a>
                           </td>
                           <td pTooltip="{{data.partNo==''|| data.partNo==null?'-':data.partNo}}" tooltipPosition="bottom">
                             <span>{{data.partNo==''|| data.partNo==null?'-':data.partNo}}</span>
