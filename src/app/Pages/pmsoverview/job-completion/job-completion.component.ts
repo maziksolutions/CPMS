@@ -173,11 +173,11 @@ get spfm() { return this.searchFormSpareParts.controls }
 
   getDivData(SafetyProcedureData) {
     var str = SafetyProcedureData;
-    var keywords = str.slice(
+    var keywords = str?.slice(
       str.indexOf('#') + 1,
       str.lastIndexOf('$'),
     );
-    $.each(keywords.split('/'), function (_, word) {
+    $.each(keywords?.split('/'), function (_, word) {
       var lbl = $('<label />', { text: word }),
         box = $('<input />', { type: 'checkbox', name: word, checked: 'checked' });
 
@@ -186,12 +186,12 @@ get spfm() { return this.searchFormSpareParts.controls }
     });
 
     var opStr = this.OperationalProcedureData;
-    var opWords = opStr.slice(
+    var opWords = opStr?.slice(
       opStr.indexOf('#') + 1,
       opStr.lastIndexOf('$'),
     );
 
-    $.each(opWords.split('/'), function (_, word) {
+    $.each(opWords?.split('/'), function (_, word) {
       var lbl = $('<label />', { text: word }),
         box = $('<input />', { type: 'checkbox', name: word });
 
@@ -1147,13 +1147,21 @@ if($('#rob' + shipSpareId).val()<0){
   SetProcData()
   {
     if (this.safetyProcedure != null && this.safetyProcedure != '') {
-      this.SafetyProcedureData = this.ProcedureData.filter(x => this.safetyProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').split('/*');
+      if (this.ProcedureData != null && this.ProcedureData != undefined) 
+        {
+        var description=this.ProcedureData?.filter(x => this.safetyProcedure?.includes(x.procedureId.toString())).map(x => x.description).join(',');
+        if(description!= null && description != undefined)
+      this.SafetyProcedureData = description.split('/*');
+    else
+    this.SafetyProcedureData=description;
     }
-    
+  }
     if (this.operationalProcedure != null && this.operationalProcedure != '') {      
       // this.OperationalProcedureData = this.ShipOperationalData.filter(x => this.operationalProcedure.includes(x.shipProcedureId.toString())).map(x => x.description).join(',').split('/*');
-
-      this.OperationalProcedureData = this.ShipOperationalData.description.split('/*');
+     if( this.ShipOperationalData?.description != null && this.ShipOperationalData?.description != undefined)
+      this.OperationalProcedureData = this.ShipOperationalData?.description.split('/*');
+    else
+    this.OperationalProcedureData = this.ShipOperationalData?.description;
     }
 
     // if (this.documentReference != null && this.documentReference != '') {    

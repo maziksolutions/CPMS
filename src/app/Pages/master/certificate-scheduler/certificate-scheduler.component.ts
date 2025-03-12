@@ -752,7 +752,6 @@ $("#hasIntermediateEnd").attr("readOnly", false);
  }
 }
 loadCertificateSchedule(certificateGroupLinkId){  
-
   this.CertificateScheduleId =null;
   this.CertificateGroupLinkId=null;
 
@@ -789,7 +788,7 @@ loadCertificateSchedule(certificateGroupLinkId){
       this.certificateScheduleForm.controls.portId.patchValue(this.ConvenientPortsList);
       
       
-      this.loadLinkedVesselData(this.CertificateGroupLinkId,0);
+      this.loadLinkedVesselData(certificateGroupLinkId,0);
       this.loadNotificationData();
       this.loadUserPositions();
       this.certificateScheduleForm.controls.portId.patchValue(this.ConvenientPortsList);
