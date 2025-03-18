@@ -27,9 +27,9 @@ export class CertificateExplorerComponent implements OnInit {
   @ViewChild('searchInput') searchInput: ElementRef; SearchPagination: string;selected: any[];
   flag; pkey: number = 0; targetLoc: string; InNext: boolean = false; urlSafe: SafeResourceUrl;
   otherToggle: boolean = false; VesselId: any = 0; isSearch: boolean = false;LocationPortList: any[] = [];
-  dataSource: any[]; rights: RightsModel; searchForm: FormGroup; pageSizeS = 20;filteredCountries: any[];
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup; pageSizeS = 200;filteredCountries: any[];
   deletetooltip: any; pageNumber: number = 0; CertificateExplorerSearchForm: FormGroup; remarkstoShow: any;
-  rows: number = 20; page: number = 1; categories: any[]; pageTotal: number = 0; pageSize = 20;
+  rows: number = 200; page: number = 1; categories: any[]; pageTotal: number = 0; pageSize = 200;
   selection: any[]; PageTotal: any; OverDue: boolean = false; currentPageS = 0; urlToOpen: any = "";
   certificateGroups: any[]; Due: boolean = false; attachmentData: any[];
   FleetId: any; FilterToggle: string = '9'; certificateExplorers: any[]; ShowDate: boolean = false;

@@ -121,7 +121,7 @@ export class WelcomeComponent implements OnInit{
       allowSearchFilter: true
     };
     this.loadModules();    
-   this.getLocation();
+    this.getLocation();
     this.loadNotifications();
     }
     get fm() { return this.changePassForm.controls };
