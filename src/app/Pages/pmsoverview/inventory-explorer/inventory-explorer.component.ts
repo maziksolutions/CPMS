@@ -1068,8 +1068,8 @@ this.DepartmentId = departmentId;
       }
       else {
         $("#addStoreReconciliation").modal('show');
-        if(this.type == 'store'){
-          this.dataStockReconciliation = this.selection;
+        if(this.type == 'Store'){
+          this.dataStoreReconciliation = this.selection;
        }
         // this.dataStoreReconciliation = this.selection;
       }
