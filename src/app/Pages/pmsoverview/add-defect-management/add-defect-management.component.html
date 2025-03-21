@@ -80,7 +80,7 @@
             href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom"
             (click)="openPostPoneDefectsApprove()" type="button"><i class="fas fa-check-square"></i></a> -->
 
-            <a *ngIf="this.defectStatus!='Open'" class="btn btn-primary m-r-5"
+            <a *ngIf="this.defectStatus!='Open' && DefectId>0" class="btn btn-primary m-r-5"
             href="javascript:void(0)" pTooltip="Reverse Defect Status" tooltipPosition="bottom"
             (click)="ReverseDefectStatus()" type="button"><i class="fas fa-undo"></i></a>
 
@@ -402,14 +402,14 @@
           <h6 class="text-900 mb-1">Action Taken to Rectify Defect
           </h6>
           <fieldset class="form-group mb-0">
-            <textarea class="form-control" rows="5" placeholder="" formControlName="actionToRectify"></textarea>
+            <textarea class="form-control" rows="5" placeholder="" (change)="onSubmit()" formControlName="actionToRectify"></textarea>
           </fieldset>
         </div>
         <div class="col-lg-6 mb-3">
           <h6 class="text-900 mb-1">Actions Taken to Prevent Recurrence
           </h6>
           <fieldset class="form-group mb-0">
-            <textarea class="form-control" rows="5" placeholder="" formControlName="actionToPrevent"></textarea>
+            <textarea class="form-control" rows="5" placeholder="" (change)="onSubmit()" formControlName="actionToPrevent"></textarea>
           </fieldset>
         </div>
       </div>

@@ -1635,6 +1635,7 @@ ReverseDefectStatus(){
         this.shipmasterService.ReverseDefectStatus(this.DefectId).subscribe(result => {         
           this.swal.success(message);
           this.UpdateDefectData(this.DefectId);
+          this.getDefectNumber(this.DefectId);
         })
       }
     }) 
