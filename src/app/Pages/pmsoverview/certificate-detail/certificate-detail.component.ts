@@ -59,14 +59,17 @@ export class CertificateDetailComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.targetLoc = environment.location;
     $('#certificateExplorer').addClass('active');
     this.VesselCertificateId =atob(this.route.snapshot.paramMap.get('id')!);
     this.urlToOpen=null;
     const userSession = localStorage.getItem(Keys.token);
+   
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }
+
     this.currentDate = moment(new Date()).format('YYYY-MM-DD');
     this.certificateForm = this.fb.group({
       vesselCertificateId: [''],
