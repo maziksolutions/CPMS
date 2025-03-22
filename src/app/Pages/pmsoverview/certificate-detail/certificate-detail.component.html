@@ -34,7 +34,7 @@
               <span style="color: #0066d9; font-weight: 800; float: right;">
                 <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{this.VesselName}}
 
-                <a type="button" *ngIf="this.ShowAddButton==true" class="accordion-btn collapsed px-2 m-r-1"
+                <a type="button" *ngIf="ShowAddButton==true && targetLoc!='Vessel'" class="accordion-btn collapsed px-2 m-r-1"
                   data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openModal()"
                   tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
               </span>

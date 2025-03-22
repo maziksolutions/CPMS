@@ -80,7 +80,7 @@
             href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom"
             (click)="openPostPoneDefectsApprove()" type="button"><i class="fas fa-check-square"></i></a> -->
 
-            <a *ngIf="this.defectStatus!='Open' && DefectId>0" class="btn btn-primary m-r-5"
+            <a *ngIf="this.defectStatus!='Open' && DefectId>0 && this.targetLoc=='Office'" class="btn btn-primary m-r-5"
             href="javascript:void(0)" pTooltip="Reverse Defect Status" tooltipPosition="bottom"
             (click)="ReverseDefectStatus()" type="button"><i class="fas fa-undo"></i></a>
 
