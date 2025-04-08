@@ -562,15 +562,13 @@
                         <tr>
                           <td style="min-width:70px !important;" >
                             <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                            &nbsp;
-                            
+                            &nbsp;                            
                               <span *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
                                   <span *ngIf="item=='Not Due'" pTooltip="Not Due" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  normal"></i> </span>
                                   <span *ngIf="item=='Due'" pTooltip="Due" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  due"></i> </span>
                                   <span *ngIf="item=='OverDue'" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                                   <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span>                          -->
-                                </span>  
-                               
+                                </span>                                 
                         </td>
                         <td>
                           {{data.vesselName}} 

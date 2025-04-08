@@ -3573,31 +3573,27 @@ export class MaintenanceForecastComponent implements OnInit {
         if (next > est) {
           dateBefore = moment(new Date(est)).add(-start, 'd');
           dateAfter = moment(new Date(est)).add(end, 'd');
-
-          if (new Date(dateAfter).toLocaleDateString() >= new Date().toLocaleDateString() && new Date(dateBefore).toLocaleDateString() <= new Date().toLocaleDateString())
+          if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
             return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
           else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
 
           else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-
-        }
+    }
         else {
-
           dateBefore = moment(new Date(next)).add(-start, 'd');
           dateAfter = moment(new Date(next)).add(end, 'd');
 
-
-          if (new Date(dateAfter).toLocaleDateString() >= new Date().toLocaleDateString() && new Date(dateBefore).toLocaleDateString() <= new Date().toLocaleDateString()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
           else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
           else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-
         }
       }
       else if (next != null && est == null) {
         dateBefore = moment(new Date(next)).add(-start, 'd');
-        dateAfter = moment(new Date(next)).add(end, 'd');
+        dateAfter = moment(new Date(next)).add(end, 'd'); 
 
-        if (new Date(dateAfter).toLocaleDateString() >= new Date().toLocaleDateString() && new Date(dateBefore).toLocaleDateString() <= new Date().toLocaleDateString())
+
+        if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
           return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         else if (new Date(dateAfter) < new Date()) {
           this.OverDueCount = dateBefore;
@@ -3612,7 +3608,7 @@ export class MaintenanceForecastComponent implements OnInit {
         dateBefore = moment(new Date(est)).add(-start, 'd');
         dateAfter = moment(new Date(est)).add(end, 'd');
 
-        if (new Date(dateAfter).toLocaleDateString() >= new Date().toLocaleDateString() && new Date(dateBefore).toLocaleDateString() <= new Date().toLocaleDateString()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
 
         else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
