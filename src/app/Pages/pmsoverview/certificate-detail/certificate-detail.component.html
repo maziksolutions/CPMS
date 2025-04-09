@@ -299,7 +299,7 @@
                       </div>
                     </th>
                     
-                    <th pSortableColumn="atachmentURL" pResizableColumn style="min-width: 70px !important;">
+                    <th pSortableColumn="atachmentURL" pResizableColumn style="min-width: 70px !important;" *ngIf="(targetLoc!='Vessel' && IsCertificateLocked==true) || (targetLoc=='Vessel' && IsCertificateLocked!=true)">
                       <div class="p-d-flex p-jc-between p-ai-center">
                         Actions
                       </div>
@@ -324,7 +324,7 @@
                     <td>
                       {{data.actionType}}
                     </td>
-                    <td>
+                    <td *ngIf="(targetLoc!='Vessel' && IsCertificateLocked==true) || (targetLoc=='Vessel' && IsCertificateLocked!=true)">
                       <button *ngIf="data.isEditable==true"
                         class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-pms-primary"
                         type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true"

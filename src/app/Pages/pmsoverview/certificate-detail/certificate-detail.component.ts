@@ -52,6 +52,7 @@ export class CertificateDetailComponent implements OnInit {
   urlToEdit: string | null;
   IssueDate: any;
   targetLoc: string;
+  IsCertificateLocked:boolean=false;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   ngOnDestroy() {
@@ -195,6 +196,11 @@ export class CertificateDetailComponent implements OnInit {
         if (response.status) {
           this.certificateForm.patchValue(response.data);
           this.certificateReadOnlyForm.patchValue(response.data);
+          if(response.data.vessel?.isCertificateLocked  ==true) {
+          this.IsCertificateLocked =true;
+          }else{
+            this.IsCertificateLocked =false;
+          }
           //   if(response.data.initial!=null){
           //   this.Initial = response.data.initial;
           // }

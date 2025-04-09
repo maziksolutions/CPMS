@@ -230,6 +230,7 @@ export class AddVesselComponent implements OnInit{
         suezCabinBerth: [0],
         isOperational: [''],
         isPMSCompleted: [''],
+        isCertificateLocked: [''],
         moduleAccess: [''],
       });
       this.loadRights();   
