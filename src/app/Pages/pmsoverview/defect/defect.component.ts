@@ -1615,5 +1615,25 @@
   }
 
 
+onActionChange(event: Event, defectPostponeId)
+ {
+  const selectedValue = (event.target as HTMLSelectElement).value;
+
+  const elementId = 'defectAssigneTo' + defectPostponeId;
+  const inputElement = document.getElementById(elementId) as HTMLInputElement;
+
+
+  
+  if(selectedValue=="Approved")
+{
+  inputElement.style.display = 'block'; // Hide the element
+}
+else
+{
+  inputElement.style.display = 'none'; // Show the element
+} 
+
+ }
+
   }
   

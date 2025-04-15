@@ -407,7 +407,7 @@
                 >
                   <ng-template pTemplate="header" pResizableColumn>
                     <tr>
-                      <th style="min-width:132px !important;" rowspan="2">
+                      <th style="min-width:140px !important;" rowspan="2">
                         <p-tableHeaderCheckbox ></p-tableHeaderCheckbox>
                     </th>
           
@@ -478,9 +478,22 @@
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
                     <tr   [ngClass]="{'bold': data.isRead==false}">
-                      <td>
+                      <td >                        
                         <p-tableCheckbox [value]="data" ></p-tableCheckbox>
                         &nbsp;
+
+                       
+
+                          <a href="javascript:void(0)"  pTooltip="View Detail" tooltipPosition="bottom" (click)="openModalDefectPostponeDetail(data.defectPostponeId)"
+                          data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye" aria-hidden="true"></i></a>
+                          &nbsp;
+                         
+                      
+                          <a href="javascript:void(0)" (click)="openDefectAttachmentPopup(data.defectPostponeId,data.vesselId)" (click)="CloseDefectAttachment()"><i class="fas fa-paperclip" aria-hidden="true"></i>
+                          </a> 
+
+                          &nbsp;                          
+
                         <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i class="fas fa-clock font-13 m-r-3 overdue"></i> </span>
                         <a *ngIf="data.isPostpone=='1' || data.isPostpone=='4'" class="text-warning " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Waiting For Approval" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
@@ -491,21 +504,14 @@
                         <a *ngIf="data.isPostpone=='2'" class="text-success " style="float: center;" href="javascript:void(0)" 
                         pTooltip="Approved" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fa fa-calendar-times"></i></a> 
-                        &nbsp;
-                        <a href="javascript:void(0)"  pTooltip="View Detail" tooltipPosition="bottom" (click)="openModalDefectPostponeDetail(data.defectPostponeId)"
-                        data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye" aria-hidden="true"></i></a>
-                        &nbsp;
-                        <a href="javascript:void(0)" (click)="openDefectAttachmentPopup(data.defectPostponeId,data.vesselId)" (click)="CloseDefectAttachment()"><i class="fas fa-paperclip" aria-hidden="true"></i>
-                        </a>
-                        &nbsp;
-                        <a *ngIf="data.postponeStatus!='Approved' && data.postponeStatus!='Rejected'" class="form-small text-primary" pTooltip="Edit Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
+                        
+                        &nbsp;     
+                        <a style="width: 20px !important; float: right;" *ngIf="data.postponeStatus!='Approved' && data.postponeStatus!='Rejected'" class="form-small text-primary" pTooltip="Edit Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal" 
                         aria-expanded="false" 
                         ><span data-bs-toggle="tooltip"
                         data-bs-placement="top" (click)="openModalEditPostpone(data.defectId)"><i
                           class="fas fa-edit"></i></span></a>
-        
-                        
-                              
+                                                
                       </td>
                     <td>
                          {{data.vesselName}}    
@@ -1246,10 +1252,10 @@
                   <th>Defect Category</th>
                   <th>Component</th>
                   <th>First Approver</th>
-                  
-                  <th>Action</th>
-                  <th style="width: 130px;">Assign To
-                    <br>Second Approver</th> 
+                  <th>Second Approver</th>
+                  <th style="width: 130px !important;">Action</th>
+                  <th id="Assignto" style="width: 130px;">Submit to
+                    <br>next approver</th> 
                   <th>Remarks</th>
                   <th>&nbsp;</th>
                 </tr>
@@ -1271,31 +1277,36 @@
                   <td>
                     {{getUserName(postpone.firstApproverId)}}
                   </td>
+                  <td>
+                    <span *ngIf="postpone.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
+                      ==this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
+                      <span *ngIf="postpone.secondApproverId==null || postpone.secondApproverId<=0">Not assigned</span>
+                  </td>
+
                   <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
                   ==this.UserId ) ||
                   (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
                   ==this.UserId ) &&
                   postpone.status!='Closed'">
-                    <select class="form-control form-small form-select" id='{{"Action"+postpone.defectPostponeId}}'>                      
+                    <select (change)="onActionChange($event,postpone.defectPostponeId)" class="form-control form-small form-select" id='{{"Action"+postpone.defectPostponeId}}'>                      
                       <option value="Approved">Approve</option>
                       <option value="Rejected">Reject</option>                    
                     </select>
-                  </td>
-                  <td >
-                    <select *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
+                  </td>                  
+                  <td>
+                    <select  *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
                     ==this.UserId ) ||
                   (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.secondApproverId
                   ==this.UserId ) &&
-                    postpone.status!='Closed'" class="m-l-5 form-control form-small form-select"
+                    postpone.status!='Closed' && postpone.selectedValue === 'Approved'" class="m-l-5 form-control form-small form-select"
                       id='{{"defectAssigneTo"+postpone.defectPostponeId}}'>
                       <option value="" selected disabled>Select User</option>
                       <option *ngFor="let item of users" value="{{item.userId}}">
                         {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                       </option>
-                    </select>
-                    <span *ngIf="postpone.secondApproverId>0 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
-                  ==this.UserId )">{{getUserName(postpone.secondApproverId)}}</span>
+                    </select>                   
                   </td> 
+
                   <td *ngIf="(postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId
                   ==this.UserId ) ||
                   (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId
