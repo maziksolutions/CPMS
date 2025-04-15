@@ -25,6 +25,7 @@ declare let Swal, PerfectScrollbar: any, $: any;
   styleUrls: ['./site-layout.component.css']
 })
 export class SiteLayoutComponent implements OnInit {
+  isDropdownEnabled : boolean = false;
   userId: any;
   moduleAccess: any;
   PMS_View: boolean = false;
@@ -101,8 +102,8 @@ export class SiteLayoutComponent implements OnInit {
   
 
 
-  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService
-    , private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
+  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private ActivatedRoute: ActivatedRoute,
+    private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
 
@@ -119,7 +120,7 @@ export class SiteLayoutComponent implements OnInit {
     //   location.reload();      
     // });
 
-
+    
   }
 
   // clearTimeout() {
@@ -202,7 +203,11 @@ export class SiteLayoutComponent implements OnInit {
 
 
 
-  ngOnInit(): void {
+  ngOnInit(): void {   
+
+   
+
+    this.hideHeaderDropDowns();
     $(".disable-class").attr("disabled", false);
     this.purchaseUrl=environment.purl; 
     this.accountUrl=environment.aurl; 
@@ -264,9 +269,7 @@ export class SiteLayoutComponent implements OnInit {
     this.loadRightsPms();
     this.loadRightsSetUp();    
     this.loadRights();
-    this.loadSepValidation();
-
-
+    this.loadSepValidation();   
 //#region UserTimeLog form
 
 
@@ -863,5 +866,14 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
   }
 
 
+  //#endregion
+
+  //#region Hiding Vessel Dropdown & Fleet Dropdown
+  hideHeaderDropDowns()
+  {
+    debugger
+    this.ActivatedRoute.pathFromRoot[1].snapshot.url[0].path
+
+  }
   //#endregion
 }
