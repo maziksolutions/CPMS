@@ -204,10 +204,6 @@ export class SiteLayoutComponent implements OnInit {
 
 
   ngOnInit(): void {   
-
-   
-
-    this.hideHeaderDropDowns();
     $(".disable-class").attr("disabled", false);
     this.purchaseUrl=environment.purl; 
     this.accountUrl=environment.aurl; 
@@ -268,7 +264,7 @@ export class SiteLayoutComponent implements OnInit {
     this.loadNotifications();
     this.loadRightsPms();
     this.loadRightsSetUp();    
-    this.loadRights();
+     this.loadRights();
     this.loadSepValidation();   
 //#region UserTimeLog form
 
@@ -428,12 +424,12 @@ getLocation() {
     this.userManagementService.registerAccess().subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
-
-        if (this.rights.find(x => x.viewRight) === undefined) {
-          this.masterView = false;
-        } else {
-          this.masterView = true;
-        }
+        this.masterView = true;
+        // if (this.rights.find(x => x.viewRight) === undefined) {
+        //   this.masterView = false;
+        // } else {
+        //   this.masterView = true;
+        // }
       }
     }, (error) => {
       console.log(error);
@@ -441,14 +437,15 @@ getLocation() {
   }
   loadRightsPms() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsMasterMenus.join(',')).subscribe((response) => {
+      console.log(response.data)
       if (response.status) {
         this.pmsMasterRights = response.data;
-
-        if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
-          // this.masterView = false;
-        } else {
-          // this.masterView = true;
-        }
+        this.masterView = true;
+        // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+        //    this.masterView = false;
+        // } else {
+        //    this.masterView = true;
+        // }
       }
     }, (error) => {
       console.log(error);
@@ -868,12 +865,11 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
 
   //#endregion
 
-  //#region Hiding Vessel Dropdown & Fleet Dropdown
-  hideHeaderDropDowns()
-  {
-    debugger
-    this.ActivatedRoute.pathFromRoot[1].snapshot.url[0].path
+  // //#region Hiding Vessel Dropdown & Fleet Dropdown
+  // hideHeaderDropDowns()
+  // {    
+  //   this.ActivatedRoute.pathFromRoot[1].snapshot.url[0].path
 
-  }
-  //#endregion
+  // }
+  // //#endregion
 }

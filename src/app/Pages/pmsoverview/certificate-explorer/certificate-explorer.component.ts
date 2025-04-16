@@ -323,15 +323,42 @@ export class CertificateExplorerComponent implements OnInit {
           this.flag = status;
           this.SearchPagination = "No";
           this.ClickPdf = "";
-          this.dataSource = response.data;
+          this.dataSource =  [...response.data].sort((a, b) => {
+            const versionA = this.extractVersionParts(a['certificateName']);
+            const versionB = this.extractVersionParts(b['certificateName']);
+        
+            const maxLen = Math.max(versionA.length, versionB.length);
+        
+            for (let i = 0; i < maxLen; i++) {
+              const partA = versionA[i] || 0;
+              const partB = versionB[i] || 0;
+              if (partA !== partB) {
+                return partA - partB;
+              }
+            }
+        
+            return 0;
+          });
           // console.log(response.data);
           this.certificateData = this.groupByCategory(this.dataSource);
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
           this.ngxUiLoaderService.stop()
-        });
-    }
+    });
   }
+}
+
+
+private extractVersionParts(value: string): number[] {
+  const match = value?.match(/^(\d+(\.\d+)+)/); // matches full version prefix like "3.11"
+  if (match) {
+    return match[0].split('.').map(n => parseInt(n, 10));
+  }
+
+  // fallback: single number or no number at all
+  const single = value?.match(/^\d+/);
+  return single ? [parseInt(single[0], 10)] : [Number.POSITIVE_INFINITY];
+}
 
   toggleGroup(group: any) {
       group.expanded = !group.expanded;

@@ -1,3 +1,45 @@
+/* table, .table, td, .td, tr, .tr, th, .th, tbody, .tbody
+{
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+}
+h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1
+{
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+}
+body
+{
+  font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+} */
+
+span {
+  font-size: 12px !important;
+}
+.navbar-vertical.navbar-inverted .navbar-nav .nav-item .nav-link
+{
+  color: #fff !important;
+}
+
+.navbar-vertical.navbar-inverted .navbar-nav .nav-item .navbar-vertical-label {
+  color: #bad1ff;
+}
+body, .nav-tabs .nav-link  {
+  color: var(--pms-1100);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+ 
  .cdk-overlay-container {
    z-index: 9999 !important;
  }
@@ -22,7 +64,7 @@
  }
 
  /* span {
-   font-size: 13px;
+   font-size: 12px;
  } */
 
  .selected-item {

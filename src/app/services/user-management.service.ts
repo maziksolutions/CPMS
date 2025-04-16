@@ -41,7 +41,6 @@ checkAccessRight(module,url){
 }
 
 checkAccessRightByUrlList(module,urls){
-
   const token=localStorage.getItem(Keys.token);
   let userId=0;
   if(!!token){

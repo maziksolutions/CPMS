@@ -57,12 +57,12 @@
   --pms-black-rgb: 0, 0, 0;
   --pms-body-color-rgb: 94, 110, 130;
   --pms-body-bg-rgb: 237, 242, 249;
-  --pms-font-sans-serif: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --pms-font-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --pms-font-monospace: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --pms-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
   --pms-body-font-family: Open Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
   --pms-body-font-size: 1rem;
-  --pms-body-font-weight: 400;
+  --pms-body-font-weight: 500;
   --pms-body-line-height: 1.5;
   --pms-body-color: #5e6e82;
   --pms-body-bg: #edf2f9;
@@ -311,7 +311,7 @@
   --pms-list-group-hover-bg: #f9fafd;
   --pms-body-bg: #edf2f9;
   --pms-body-color: #5e6e82;
-  --pms-headings-color: #344050;
+  --pms-headings-color: #000000;
   --pms-link-color: #2c7be5;
   --pms-link-hover-color: #2362b7;
   --pms-border-color: #d8e2ef;
@@ -334,12 +334,12 @@
   --pms-heading-color: #344050;
   /* ---------------------------------- Form ---------------------------------- */
   --pms-input-bg: #fff;
-  --pms-input-color: #344050;
+  --pms-input-color: #0042ac;
   --pms-input-border-color: #d8e2ef;
   --pms-input-focus-border-color:#7597c7;
   --pms-input-focus-color: var(--pms-input-color);
   --pms-input-placeholder-color: #b6c1d2;
-  --pms-input-plaintext-color: #5e6e82;
+  --pms-input-plaintext-color: #0042ac;
   --pms-form-check-label-color: ;
   --pms-form-check-input-bg: transparent;
   --pms-form-check-input-border: 1px solid var(--pms-form-check-input-border-color);
@@ -664,7 +664,7 @@
   --pms-body: #232e3c;
   --pms-body-bg: #0b1727;
   --pms-body-color: #9da9bb;
-  --pms-headings-color: #d8e2ef;
+  --pms-headings-color: #0042ac;
   --pms-border-color: rgba(255, 255, 255, 0.05);
   /* --------------------------------- Shadow --------------------------------- */
   --pms-box-shadow: 0 7px 14px 0 rgba(3, 12, 51, 0.15), 0 3px 6px 0 rgba(0, 0, 0, 0.2);
@@ -22512,7 +22512,7 @@ span.flatpickr-weekday,
 }
 .choices .choices__list--multiple .choices__item {
   padding: 0 8px !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
   border: 0;
   background-color: var(--pms-200);
   border-radius: 4px;

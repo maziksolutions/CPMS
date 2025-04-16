@@ -22413,7 +22413,7 @@ span.flatpickr-weekday,
 }
 .choices .choices__list--multiple .choices__item {
   padding: 0 8px !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
   border: 0;
   background-color: var(--pms-200);
   border-radius: 4px;

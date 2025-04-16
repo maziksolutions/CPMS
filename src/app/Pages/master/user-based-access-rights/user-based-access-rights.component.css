@@ -15,7 +15,7 @@
   td,th {
     text-align: center;
     vertical-align: middle;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
   }
   .wrapper {
@@ -68,7 +68,7 @@
          .my-custom-scrollbar table {
             border-collapse: collapse;
             width: 100%;
-            font-size: 13px;
+            font-size: 12px;
           }
          
         .my-custom-scrollbar table th {
