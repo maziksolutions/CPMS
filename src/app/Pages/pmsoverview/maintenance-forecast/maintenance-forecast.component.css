@@ -1,6 +1,6 @@
 .divProc{
     border: 1px solid var(--pms-input-border-color);
-    width: 100%; height: 70px; overflow-y: auto; font-size: 12px;
+    width: 100%; height: 70px; overflow-y: auto; font-size: 0.95rem;
    }
    .postpone
   {
@@ -43,7 +43,7 @@ font-weight: 600;
     margin-left: 24px;
   }
   ::ng-deep .ng-multiselect-dropdown span{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   ::ng-deep .dropdown-btn
   {
@@ -52,7 +52,7 @@ font-weight: 600;
   }
   
   ::ng-deep span{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   ::ng-deep multiselect-item-checkbox
   {
@@ -60,10 +60,10 @@ font-weight: 600;
   height: 11px !important;
   }
   ::ng-deep li{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   ::ng-deep li h5{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   
   ::ng-deep .selected-item
@@ -95,15 +95,15 @@ font-weight: 600;
   }
   
   ::ng-deep .cal-month-view .cal-header .cal-cell {
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   
   ::ng-deep .cal-week-view .cal-time {
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   
   ::ng-deep .cal-week-view .cal-day-headers .cal-header {
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   
   .maint-forcast-cal .btn {
@@ -163,7 +163,7 @@ font-weight: 600;
 
   ::ng-deep .multiselect-dropdown .dropdown-btn span {
     font-size: 0.75rem !important;
-    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+    font-family:  'Inter', sans-serif;
   }
 
   ::ng-deep .p-radiobutton {

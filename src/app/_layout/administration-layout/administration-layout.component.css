@@ -1,5 +1,5 @@
 .user-profile {
-    font-size: 0.85rem !important;
+    font-size: 0.95rem !important;
 }
 
 .profile-card h3 {
@@ -28,5 +28,5 @@
 .navbar-vertical-content .active a{
     color:#ffd82c !important;
     font-weight: 500 !important;
-    font-size: 12px;
+    font-size: 0.95rem;
 }

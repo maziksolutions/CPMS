@@ -160,7 +160,7 @@
                 <!-- <mat-checkbox formControlName="function" class="custom-control-input" [id]="item.functionClassifierId"  (change)="updateCheckbox($event)"  [value]="item.functionClassifierId"  [checked]="selection.hasValue()" ></mat-checkbox> -->
                 <input type="checkbox" class="custom-control-input m-r-5" [id]="item.functionCode"
                   (change)="updateCheckbox($event)" [value]="item.functionCode" [checked]="getChecked(item.functionCode)">
-                <label style="font-size: 12px; font-weight: 400 !important;"
+                <label style="font-size: 0.95rem; font-weight: 400 !important;"
                   [for]="item.functionCode">{{item.functionDescription}}</label>
                 &nbsp;&nbsp; </span>
             </div>

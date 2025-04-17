@@ -27,7 +27,7 @@
     overflow-y: scroll;
 }
 .active-node a{  
-    font-size: 12px;
+    font-size: 0.95rem;
    font-weight: 800;
    color: #c56d00 !important
 }

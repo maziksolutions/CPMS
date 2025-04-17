@@ -29,7 +29,7 @@
     overflow-y: scroll;
 }
 .active-node a{  
-    font-size: 12px;
+    font-size: 0.95rem;
    font-weight: 800;
    color: #c56d00 !important
 }
@@ -60,7 +60,7 @@ padding: 2px 5px !important;
     font-size: 0.73rem !important;
 }
 ::ng-deep .ng-multiselect-dropdown span{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   ::ng-deep .dropdown-btn
   {
@@ -69,7 +69,7 @@ padding: 2px 5px !important;
   }
   
   ::ng-deep span{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   ::ng-deep multiselect-item-checkbox
   {
@@ -77,10 +77,10 @@ padding: 2px 5px !important;
   height: 11px !important;
   }
   ::ng-deep li{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   ::ng-deep li h5{
-    font-size: 12px !important;
+    font-size: 0.95rem !important;
   }
   
   ::ng-deep .selected-item

@@ -11,6 +11,8 @@
 /* -------------------------------------------------------------------------- */
 
 :root {
+  font-family:'Inter', sans-serif !important;
+  --font-family:'Inter', sans-serif !important;
   --pms-blue: #2c7be5;
   --pms-indigo: #727cf5;
   --pms-purple: #6b5eae;
@@ -24,7 +26,7 @@
   --pms-white: #fff;
   --pms-gray: #748194;
   --pms-gray-dark: #4d5969;
-  --pms-gray-black: #000;
+  --pms-gray-black: #0d0d0d;
   --pms-gray-100: #f9fafd;
   --pms-gray-200: #edf2f9;
   --pms-gray-300: #d8e2ef;
@@ -57,10 +59,12 @@
   --pms-black-rgb: 0, 0, 0;
   --pms-body-color-rgb: 94, 110, 130;
   --pms-body-bg-rgb: 237, 242, 249;
-  --pms-font-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --pms-font-monospace: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --pms-font-sans-serif: 'Inter', sans-serif !important;
+  --pms-font-monospace: 'Inter', sans-serif !important;
   --pms-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
-  --pms-body-font-family: Open Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;
+  --pms-body-font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   --pms-body-font-size: 1rem;
   --pms-body-font-weight: 500;
   --pms-body-line-height: 1.5;
@@ -88,7 +92,7 @@
   --pms-github: #333333;
   /* ------------------------------ Colored Link ------------------------------ */
   --pms-colored-link-github-hover-color: #292929;
-  --pms-black: #000;
+  --pms-black: #0d0d0d;
   /* ------------------------------ Colored Link ------------------------------ */
   --pms-colored-link-black-hover-color: black;
   --pms-100: #f9fafd;
@@ -311,7 +315,7 @@
   --pms-list-group-hover-bg: #f9fafd;
   --pms-body-bg: #edf2f9;
   --pms-body-color: #5e6e82;
-  --pms-headings-color: #000000;
+  --pms-headings-color: #0d0d0d000;
   --pms-link-color: #2c7be5;
   --pms-link-hover-color: #2362b7;
   --pms-border-color: #d8e2ef;
@@ -334,7 +338,7 @@
   --pms-heading-color: #344050;
   /* ---------------------------------- Form ---------------------------------- */
   --pms-input-bg: #fff;
-  --pms-input-color: #0042ac;
+  --pms-input-color: #0d0d0d;
   --pms-input-border-color: #d8e2ef;
   --pms-input-focus-border-color:#7597c7;
   --pms-input-focus-color: var(--pms-input-color);
@@ -448,7 +452,7 @@
   --pms-dropdown-dark-link-disabled-color: #9da9bb;
   --pms-dropdown-dark-header-color: #9da9bb;
   /* ------------------------------- Pagination ------------------------------- */
-  --pms-pagination-color: #000;
+  --pms-pagination-color: #0d0d0d;
   --pms-pagination-bg: #fff;
   --pms-pagination-border-color: #edf2f9;
   --pms-pagination-hover-color: #fff;
@@ -466,8 +470,8 @@
   --pms-card-bg: #fff;
   /* --------------------------------- Tooltip -------------------------------- */
   --pms-tooltip-color: #fff;
-  --pms-tooltip-bg: #000;
-  --pms-tooltip-arrow-color: #000;
+  --pms-tooltip-bg: #0d0d0d;
+  --pms-tooltip-arrow-color: #0d0d0d;
   /* --------------------------------- Popover -------------------------------- */
   --pms-popover-bg: #fff;
   --pms-popover-border-color: rgba(0, 0, 0, 0.2);
@@ -638,7 +642,7 @@
   /* ------------------------------- pms Pill ------------------------------ */
   --pms-nav-pills-pms-active-bg-color: #fff;
   /* ------------------------------- Hover Background ------------------------------ */
-  --pms-hover-bg-black: #000;
+  --pms-hover-bg-black: #0d0d0d;
   --pms-hover-bg-100: #f9fafd;
   --pms-hover-bg-200: #edf2f9;
   --pms-hover-bg-300: #d8e2ef;
@@ -683,7 +687,7 @@
   --pms-900: #d8e2ef;
   --pms-1000: #edf2f9;
   --pms-1100: #f9fafd;
-  --pms-white: #000;
+  --pms-white: #0d0d0d;
   --pms-primary: #2c7be5;
   --pms-secondary: #748194;
   --pms-success: #00d27a;
@@ -702,7 +706,7 @@
   --pms-soft-dark: #03070c;
   /* ---------------------------------- Form ---------------------------------- */
   --pms-input-bg: #0b1727;
-  --pms-input-color: #d8e2ef;
+  --pms-input-color: #333;
   --pms-input-border-color: #344050;
   --pms-input-focus-border-color: #7597c7;
   --pms-input-placeholder-color: #b6c1d2;
@@ -779,7 +783,7 @@
   --pms-btn-pms-background: var(--pms-body-bg);
   --pms-btn-disabled-color: #4d5969;
   --pms-btn-pms-box-shadow: 0 0 0 1px rgba(0, 8, 19, 0.3), 0 2px 5px 0 rgba(0, 13, 33, 0.5), 0 1px 1.5px 0 rgba(0, 8, 1, 0.48), 0 1px 2px 0 rgba(0, 8, 1, 0.4);
-  --pms-btn-pms-hover-box-shadow: 0 0 0 1px rgba(0, 8, 19, 0.3), 0 3px 7px 0 rgba(0, 13, 33, 0.8), 0 1px 1.5px 0 #000801, 0 1px 2px 0 #000801;
+  --pms-btn-pms-hover-box-shadow: 0 0 0 1px rgba(0, 8, 19, 0.3), 0 3px 7px 0 rgba(0, 13, 33, 0.8), 0 1px 1.5px 0 #0d0d0d801, 0 1px 2px 0 #0d0d0d801;
   --pms-btn-pms-default-color: #b6c1d2;
   --pms-btn-pms-default-hover-color: #c2ccda;
   --pms-btn-pms-default-active-background: #0a1523;
@@ -1094,6 +1098,7 @@
 }
 
 body {
+   letter-spacing: 0.3px !important; 
   margin: 0;
   font-family: var(--pms-body-font-family);
   font-size: var(--pms-body-font-size);
@@ -1121,7 +1126,9 @@ hr:not([size]) {
 h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   font-weight: 500;
   line-height: 1.2;
   color: var(--pms-headings-color);
@@ -1168,7 +1175,7 @@ h5, .h5 {
 }
 
 h6, .h6 {
-  font-size: 0.8333333333rem;
+  font-size: 1rem;
 }
 
 p {
@@ -1229,7 +1236,7 @@ strong {
 }
 
 small, .small {
-  font-size: 75%;
+  font-size: 95% !important;
 }
 
 mark, .mark {
@@ -1240,7 +1247,7 @@ mark, .mark {
 sub,
 sup {
   position: relative;
-  font-size: 0.75em;
+  font-size: 0.85em;
   line-height: 0;
   vertical-align: baseline;
 }
@@ -1347,6 +1354,7 @@ th {
   border-color: inherit;
   border-style: solid;
   border-width: 0;
+  font-size: 0.95rem !important;
 }
 
 label {
@@ -3882,7 +3890,7 @@ progress {
   display: block;
   width: 100%;
   padding: 0.3125rem 1rem;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--pms-input-color);
@@ -4092,7 +4100,7 @@ textarea.form-control-lg {
   width: 100%;
   padding: 0.3125rem 3rem 0.3125rem 1rem;
   -moz-padding-start: calc(1rem - 3px);
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--pms-input-color);
@@ -4120,7 +4128,7 @@ textarea.form-control-lg {
   width: 100%;
   padding: 0.3125rem 3rem 0.3125rem 1rem;
   -moz-padding-start: calc(1rem - 3px);
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--pms-input-color);
@@ -4800,7 +4808,7 @@ textarea.form-control-lg {
   background-color: transparent;
   border: 1px solid transparent;
   padding: 0.3125rem 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   border-radius: 0.25rem;
   -webkit-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
@@ -5499,7 +5507,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .tox .tox-dialog__footer .btn-group-sm > .tox-button:last-child, .tox .tox-menu__footer .btn-group-sm > .tox-button--secondary,
 .tox .tox-dialog__footer .btn-group-sm > .tox-button--secondary {
   padding: 0.1875rem 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   border-radius: 0.2rem;
 }
 
@@ -7324,7 +7332,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .badge {
   display: inline-block;
   padding: 0.355555em 0.711111em;
-  font-size: 0.75em;
+  font-size: 0.85em;
   font-weight: 600;
   line-height: 1;
   color: #fff;
@@ -7361,7 +7369,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   display: flex;
   height: 1rem;
   overflow: hidden;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   background-color: var(--pms-200);
   border-radius: 0.25rem;
   -webkit-box-shadow: var(--pms-box-shadow-inset);
@@ -7419,14 +7427,14 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   width: 1em;
   height: 1em;
   padding: 0.25em 0.25em;
-  color: #000;
+  color: #0d0d0d;
   background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
   border: 0;
   border-radius: 0.25rem;
   opacity: 0.5;
 }
 .btn-close:hover {
-  color: #000;
+  color: #0d0d0d;
   text-decoration: none;
   opacity: 0.75;
 }
@@ -7600,7 +7608,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   z-index: 1050;
   width: 100vw;
   height: 100vh;
-  background-color: #000;
+  background-color: #0d0d0d;
 }
 .modal-backdrop.fade {
   opacity: 0;
@@ -7837,7 +7845,9 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   z-index: 1080;
   display: block;
   margin: 0;
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -7880,7 +7890,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .bs-tooltip-top .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before {
   top: -1px;
   border-width: 0.4rem 0.4rem 0;
-  border-top-color: #000;
+  border-top-color: #0d0d0d;
 }
 
 .bs-tooltip-end, .bs-tooltip-auto[data-popper-placement^=right] {
@@ -7894,7 +7904,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .bs-tooltip-end .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=right] .tooltip-arrow::before {
   right: -1px;
   border-width: 0.4rem 0.4rem 0.4rem 0;
-  border-right-color: #000;
+  border-right-color: #0d0d0d;
 }
 
 .bs-tooltip-bottom, .bs-tooltip-auto[data-popper-placement^=bottom] {
@@ -7906,7 +7916,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .bs-tooltip-bottom .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before {
   bottom: -1px;
   border-width: 0 0.4rem 0.4rem;
-  border-bottom-color: #000;
+  border-bottom-color: #0d0d0d;
 }
 
 .bs-tooltip-start, .bs-tooltip-auto[data-popper-placement^=left] {
@@ -7920,7 +7930,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .bs-tooltip-start .tooltip-arrow::before, .bs-tooltip-auto[data-popper-placement^=left] .tooltip-arrow::before {
   left: -1px;
   border-width: 0.4rem 0 0.4rem 0.4rem;
-  border-left-color: #000;
+  border-left-color: #0d0d0d;
 }
 
 .tooltip-inner {
@@ -7928,7 +7938,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   padding: 0.5rem 0.5rem;
   color: #fff;
   text-align: center;
-  background-color: #000;
+  background-color: #0d0d0d;
   border-radius: 0.25rem;
 }
 
@@ -8174,10 +8184,10 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   filter: invert(1) grayscale(100);
 }
 .carousel-dark .carousel-indicators [data-bs-target] {
-  background-color: #000;
+  background-color: #0d0d0d;
 }
 .carousel-dark .carousel-caption {
-  color: #000;
+  color: #0d0d0d;
 }
 
 @-webkit-keyframes spinner-border {
@@ -8297,7 +8307,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   z-index: 1040;
   width: 100vw;
   height: 100vh;
-  background-color: #000;
+  background-color: #0d0d0d;
 }
 .offcanvas-backdrop.fade {
   opacity: 0;
@@ -8431,8 +8441,8 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   }
 }
 .placeholder-wave {
-  -webkit-mask-image: linear-gradient(130deg, #000 55%, rgba(0, 0, 0, 0.8) 75%, #000 95%);
-  mask-image: linear-gradient(130deg, #000 55%, rgba(0, 0, 0, 0.8) 75%, #000 95%);
+  -webkit-mask-image: linear-gradient(130deg, #0d0d0d 55%, rgba(0, 0, 0, 0.8) 75%, #0d0d0d 95%);
+  mask-image: linear-gradient(130deg, #0d0d0d 55%, rgba(0, 0, 0, 0.8) 75%, #0d0d0d 95%);
   -webkit-mask-size: 200% 100%;
   mask-size: 200% 100%;
   -webkit-animation: placeholder-wave 2s linear infinite;
@@ -20843,7 +20853,9 @@ label,
 .pagination,
 .valid-feedback,
 .invalid-feedback {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 pre {
@@ -20884,7 +20896,7 @@ samp {
   z-index: -1;
   width: 1rem;
   height: 1rem;
-  background: #000;
+  background: #0d0d0d;
   top: -0.375rem;
   left: 1.8rem;
   -webkit-transform: rotate(45deg);
@@ -21547,7 +21559,9 @@ code.language-html:first-child {
 
 code[class*=language-], pre[class*=language-] {
   color: #d8e2ef;
-  font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 pre[class*=language-] {
@@ -21574,8 +21588,10 @@ pre[class*=language-] {
 }
 
 .components-nav {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  font-size: 0.85rem;
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 0.95rem;
 }
 
 /*-----------------------------------------------
@@ -21585,7 +21601,9 @@ pre[class*=language-] {
 |   Borders
 -----------------------------------------------*/
 .component-example {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .component-example [class^=border] {
   display: -webkit-inline-box;
@@ -21820,7 +21838,9 @@ pre[class*=language-] {
 .terms-sidebar .nav-link {
   color: #9da9bb;
   font-weight: 500;
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .terms-sidebar .nav-link.active {
   color: #2c7be5;
@@ -21836,7 +21856,9 @@ pre[class*=language-] {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
   background-color: var(--pms-card-bg);
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   font-size: 0.8333333333rem;
   color: var(--pms-500);
   white-space: nowrap;
@@ -22463,7 +22485,9 @@ span.flatpickr-weekday,
 /*                                   Choices                                  */
 /* -------------------------------------------------------------------------- */
 .choices {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .choices .choices__inner {
   border-radius: 0.25rem;
@@ -22512,7 +22536,7 @@ span.flatpickr-weekday,
 }
 .choices .choices__list--multiple .choices__item {
   padding: 0 8px !important;
-  font-size: 12px !important;
+  font-size: 0.95rem !important;
   border: 0;
   background-color: var(--pms-200);
   border-radius: 4px;
@@ -22522,7 +22546,7 @@ span.flatpickr-weekday,
 }
 .choices .choices__button {
   background-color: red !important;
-  border-left: #000 !important;
+  border-left: #0d0d0d !important;
 }
 .choices .choices__list--single {
   padding: 0 !important;
@@ -23058,7 +23082,9 @@ html[dir=rtl] .googlemap .gm-style-iw.gm-style-iw-c button[title=Close] {
   box-shadow: var(--pms-box-shadow);
 }
 .fc .fc-popover .fc-popover-title {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .fc .fc-popover .fc-daygrid-event {
   margin-left: 0 !important;
@@ -23659,11 +23685,15 @@ h5, .h5 {
 |   Font family
 -----------------------------------------------*/
 .font-sans-serif {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-base {
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /*-----------------------------------------------
@@ -23873,8 +23903,8 @@ h5, .h5 {
 /*                                   Borders                                  */
 /* -------------------------------------------------------------------------- */
 .overflow-hidden[class*=rounded] {
-  -webkit-mask-image: radial-gradient(#fff, #000);
-  mask-image: radial-gradient(#fff, #000);
+  -webkit-mask-image: radial-gradient(#fff, #0d0d0d);
+  mask-image: radial-gradient(#fff, #0d0d0d);
 }
 
 .border-top-2 {
@@ -24214,7 +24244,7 @@ h5, .h5 {
   color: #d8e2ef;
 }
 .navbar-vertical .navbar-vertical-label {
-  font-size: 0.75rem;
+  font-size: 0.95rem;
 }
 .navbar-vertical .dropdown-indicator {
   padding-right: 1rem !important;
@@ -25852,7 +25882,7 @@ html[dir=rtl] .img-dropdown {
   -o-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
   border: 1px solid var(--pms-avatar-button-bg);
-  font-size: 12px;
+  font-size: 0.95rem;
 }
 .avatar .avatar-button:hover, .avatar .avatar-button:focus {
   background-color: var(--pms-avatar-button-hover-bg) !important;
@@ -26079,7 +26109,9 @@ html[dir=rtl] .img-dropdown {
   display: -ms-flexbox;
   display: flex;
   font-size: 0.8333333333rem;
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-transition: all 0.2s ease-in-out;
   -o-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
@@ -26358,7 +26390,9 @@ html[dir=rtl] .img-dropdown {
   color: var(--pms-600) !important;
   font-size: 0.8333333333rem !important;
   font-weight: 500 !important;
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 .tab-active-caret .nav-link.active {
   color: var(--pms-primary) !important;
@@ -26440,7 +26474,9 @@ html[dir=rtl] .rtl-row-reverse {
   -ms-flex-direction: column;
   flex-direction: column;
   text-align: center;
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   border-radius: 0.375rem;
 }
 .calendar .calendar-month {
@@ -26879,7 +26915,7 @@ a[href].bg-200:hover, a[href].bg-200:focus {
 |   Form
 -----------------------------------------------*/
 label {
-  font-size: 0.7333333333rem;
+  font-size: 0.95rem !important;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -28533,7 +28569,9 @@ div[data-collapse] + .kanban-item,
   z-index: 1070;
   display: block;
   max-width: 276px;
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-family:  'Inter', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -28713,10 +28751,10 @@ div[data-collapse] + .kanban-item,
   color: #333333 !important;
 }
 .dark .dark__bg-black {
-  background-color: #000 !important;
+  background-color: #0d0d0d !important;
 }
 .dark .dark__text-black {
-  color: #000 !important;
+  color: #0d0d0d !important;
 }
 .dark .dark__bg-100 {
   background-color: #f9fafd !important;
