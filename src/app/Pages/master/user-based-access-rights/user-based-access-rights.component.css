@@ -15,7 +15,7 @@
   td,th {
     text-align: center;
     vertical-align: middle;
-    font-size: 0.95rem;
+    font-size: 0.90rem;
     font-weight: 400;
   }
   .wrapper {
@@ -46,7 +46,7 @@
             font-size: 0.75rem;
         }
         .form {
-            font-size: 0.95rem;
+            font-size: 0.90rem;
         }
         .custom-Style{
             padding-bottom: 0.50rem!important;
@@ -68,7 +68,7 @@
          .my-custom-scrollbar table {
             border-collapse: collapse;
             width: 100%;
-            font-size: 0.95rem;
+            font-size: 0.90rem;
           }
          
         .my-custom-scrollbar table th {
@@ -116,7 +116,7 @@
 }
 
 ::ng-deep .ng-multiselect-dropdown span{
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
 }
 ::ng-deep .dropdown-btn
 {
@@ -125,7 +125,7 @@
 }
 
 ::ng-deep span{
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
 }
 ::ng-deep multiselect-item-checkbox
 {
@@ -133,10 +133,10 @@ width: 11px !important;
 height: 11px !important;
 }
 ::ng-deep li{
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
 }
 ::ng-deep li h5{
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
 }
 
 ::ng-deep .selected-item

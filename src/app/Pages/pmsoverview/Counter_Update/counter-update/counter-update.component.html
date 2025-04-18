@@ -80,12 +80,12 @@
                   [routerLink]="['/pmsOverview/addCounterUpdate/'+getLink(item.counterId)+'/'+getLink(item.vesselId)+'/'+getLink(this.VesselGroupId)]" class="float-end m-r-10" pTooltip="View Counter Details" tooltipPosition="bottom"><i class="fas fa-eye fs--1"></i></a>
 
                 </h6>
-                <h6>{{item.counterName}}</h6>
+                <label style="color: #003b5b !important; font-weight: 600 !important; ">{{item.counterName}}</label>
   
                 <div>
-                  <span class="font-medium-1 fw-normal font-sans-serif" style="color: #ff830f;">{{item.currentCounter>0?item.currentCounter:(item.runHours>0?item.runHours:'-')}}</span>
+                  <span class="font-medium-1" style="color: #ff830f;">{{item.currentCounter>0?item.currentCounter:(item.runHours>0?item.runHours:'-')}}</span>
                   <div class="float-end">                     
-                    <small style="font-weight: 500;"> Run. Avg/Day: {{item.runningAverage}}</small>  
+                    <small style="font-weight: 500;"> Running Avg/Day: {{item.runningAverage}}</small>  
                   </div></div>
                 <!-- <small style="font-weight: 600;">Last Counter: {{item.currentCounter>0?item.currentCounter:'-'}}</small> -->
                 <div class="row">
@@ -94,7 +94,7 @@
                     </small>
                     
                     <div class="float-end">                     
-                      <small style="font-weight: 500;">Cum. Avg/Day: {{item.cumulativeAverage}}</small>  
+                      <small style="font-weight: 500;">Cumulative Avg/Day: {{item.cumulativeAverage}}</small>  
                     </div>
                   </div>
                 </div>

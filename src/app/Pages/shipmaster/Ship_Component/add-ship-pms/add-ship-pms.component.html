@@ -1870,7 +1870,7 @@
                     (optionSelected)="getEngPosts($event.option.value)">
                     <mat-option *ngIf="isLoading" class="is-loading">Loading...</mat-option>
                     <ng-container *ngIf="!isLoading">
-                      <mat-option *ngFor="let item of spareAssemblies" [value]="item" class=" form-small form-select ng-dirty ng-valid ng-touched" style="font-size: 0.95rem;">
+                      <mat-option *ngFor="let item of spareAssemblies" [value]="item" class=" form-small form-select ng-dirty ng-valid ng-touched" style="font-size: 0.90rem;">
                         <span> {{item.spareAssembly | titlecase}}</span>
                       </mat-option>
                     </ng-container>

@@ -111,7 +111,7 @@
                       (optionSelected)="getEngPosts($event.option.value)">
                       <mat-option *ngIf="isLoading" class="is-loading">Loading...</mat-option>
                       <ng-container *ngIf="!isLoading">
-                        <mat-option *ngFor="let loc of LocationList" [value]="loc" class=" form-small form-select ng-dirty ng-valid ng-touched" style="font-size: 0.95rem;">
+                        <mat-option *ngFor="let loc of LocationList" [value]="loc" class=" form-small form-select ng-dirty ng-valid ng-touched" style="font-size: 0.90rem;">
                           <span>{{loc.locationName}}({{loc.location}}),&nbsp; {{loc.countryMaster?.countryName}}({{loc.countryMaster?.countryCode}}) </span>
                         </mat-option>
                       </ng-container>

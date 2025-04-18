@@ -12,7 +12,7 @@ body
 } */
 
 span {
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
 }
 .navbar-vertical.navbar-inverted .navbar-nav .nav-item .nav-link
 {
@@ -24,6 +24,10 @@ span {
 }
 body, .nav-tabs .nav-link  {
   color: var(--pms-1100);
+}
+.p-datatable.p-datatable-sm .p-datatable-thead>tr>th
+{
+  background-color: var(--pms-body-bg);
 }
 
 
@@ -54,7 +58,7 @@ body, .nav-tabs .nav-link  {
  }
 
  .ng-multiselect-dropdown span {
-   font-size: 0.95rem !important;
+   font-size: 0.90rem !important;
  }
 
  ::ng-deep .dropdown-btn {
@@ -64,7 +68,7 @@ body, .nav-tabs .nav-link  {
  }
 
  /* span {
-   font-size: 0.95rem;
+   font-size: 0.90rem;
  } */
 
  .selected-item {
@@ -103,7 +107,7 @@ body, .nav-tabs .nav-link  {
 
    width: 100%;
    padding: 0.3125rem 1rem;
-   font-size: 0.95rem;
+   font-size: 0.90rem;
    font-weight: 400;
    line-height: 1.2;
    color: var(--pms-input-color);
@@ -165,7 +169,7 @@ body, .nav-tabs .nav-link  {
  }
 
  .pi {
-   font-size: 0.95rem;
+   font-size: 0.90rem;
  }
 
  :host ::ng-deep .col-one {
@@ -213,7 +217,7 @@ body, .nav-tabs .nav-link  {
  .p-button.p-button-sm {
    height: calc(1.5rem + 2px) !important;
    padding: 0.3125rem 0.75rem;
-   font-size: 0.95rem;
+   font-size: 0.90rem;
    border-radius: 0.25rem;
  }
 
@@ -222,7 +226,7 @@ body, .nav-tabs .nav-link  {
  }
 
  .p-dropdown-panel {
-   font-size: 0.95rem;
+   font-size: 0.90rem;
  }
 
  ::ng-deep .p-dropdown-items-wrapper ul {
@@ -230,7 +234,7 @@ body, .nav-tabs .nav-link  {
  }
 
  .p-paginator .p-paginator-current {
-   font-size: 0.95rem;
+   font-size: 0.90rem;
  }
 
  .p-paginator {
@@ -241,7 +245,7 @@ body, .nav-tabs .nav-link  {
  ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
    min-width: 2rem;
    height: 2rem;
-   font-size: 0.95rem;
+   font-size: 0.90rem;
  }
 
  .v-disabled .form-check-input:disabled {
@@ -293,7 +297,7 @@ body, .nav-tabs .nav-link  {
  .p-button.p-button-sm {
    height: calc(1.5rem + 2px) !important;
    padding: 0.3125rem 0.75rem;
-   font-size: 0.95rem;
+   font-size: 0.90rem;
    border-radius: 0.25rem;
  }
 
@@ -316,7 +320,7 @@ body, .nav-tabs .nav-link  {
   display: block;
   width: 100%;
   padding: 0.3125rem 1rem;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--pms-input-color);
@@ -498,13 +502,13 @@ th {
 }
 .nav-tabs .nav-link
   {
-    font-size: 1rem !important;
+    font-size: 0.9rem !important;
   }
 
  .p-inputtext
   {
     padding: 0.2rem  0.5rem !important;
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
 
   .p-dropdown-trigger

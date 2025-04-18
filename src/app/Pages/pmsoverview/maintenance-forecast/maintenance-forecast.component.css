@@ -1,6 +1,6 @@
 .divProc{
     border: 1px solid var(--pms-input-border-color);
-    width: 100%; height: 70px; overflow-y: auto; font-size: 0.95rem;
+    width: 100%; height: 70px; overflow-y: auto; font-size: 0.90rem;
    }
    .postpone
   {
@@ -43,7 +43,7 @@ font-weight: 600;
     margin-left: 24px;
   }
   ::ng-deep .ng-multiselect-dropdown span{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep .dropdown-btn
   {
@@ -52,7 +52,7 @@ font-weight: 600;
   }
   
   ::ng-deep span{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep multiselect-item-checkbox
   {
@@ -60,10 +60,10 @@ font-weight: 600;
   height: 11px !important;
   }
   ::ng-deep li{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep li h5{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   
   ::ng-deep .selected-item
@@ -95,15 +95,15 @@ font-weight: 600;
   }
   
   ::ng-deep .cal-month-view .cal-header .cal-cell {
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   
   ::ng-deep .cal-week-view .cal-time {
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   
   ::ng-deep .cal-week-view .cal-day-headers .cal-header {
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   
   .maint-forcast-cal .btn {

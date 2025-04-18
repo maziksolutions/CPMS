@@ -31,7 +31,7 @@
                     <button type="button" class="list-group-item list-group-item-action" aria-current="true"
                       *ngFor="let item of positionRoles" (click)="loadRoleBasedRights(item.userPositionId)"
                       [ngClass]="{ 'active-node': userPositionId === item.userPositionId }" >
-                      <span style="font-size: 0.95rem;">{{item.positionName}}</span>
+                      <span style="font-size: 0.90rem;">{{item.positionName}}</span>
                     </button>          
                   </div>
                     <hr>
@@ -141,7 +141,7 @@
                   <button type="button" class="list-group-item list-group-item-action" aria-current="true"
                     *ngFor="let item of vesselPositionRoles" (click)="loadVesselRoleBasedRights(item.userPositionId)"
                     [ngClass]="{ 'active-node': userPositionId === item.userPositionId }" >
-                    <span style="font-size: 0.95rem;">{{item.positionName}}</span>
+                    <span style="font-size: 0.90rem;">{{item.positionName}}</span>
                   </button>          
                 </div>
                   <hr>

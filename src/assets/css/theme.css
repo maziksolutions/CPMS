@@ -1247,7 +1247,7 @@ mark, .mark {
 sub,
 sup {
   position: relative;
-  font-size: 0.85em;
+  font-size: 0.90em;
   line-height: 0;
   vertical-align: baseline;
 }
@@ -1354,7 +1354,7 @@ th {
   border-color: inherit;
   border-style: solid;
   border-width: 0;
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
 }
 
 label {
@@ -3890,7 +3890,7 @@ progress {
   display: block;
   width: 100%;
   padding: 0.3125rem 1rem;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--pms-input-color);
@@ -4100,7 +4100,7 @@ textarea.form-control-lg {
   width: 100%;
   padding: 0.3125rem 3rem 0.3125rem 1rem;
   -moz-padding-start: calc(1rem - 3px);
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--pms-input-color);
@@ -4128,7 +4128,7 @@ textarea.form-control-lg {
   width: 100%;
   padding: 0.3125rem 3rem 0.3125rem 1rem;
   -moz-padding-start: calc(1rem - 3px);
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--pms-input-color);
@@ -4808,7 +4808,7 @@ textarea.form-control-lg {
   background-color: transparent;
   border: 1px solid transparent;
   padding: 0.3125rem 0.75rem;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   border-radius: 0.25rem;
   -webkit-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
@@ -5507,7 +5507,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .tox .tox-dialog__footer .btn-group-sm > .tox-button:last-child, .tox .tox-menu__footer .btn-group-sm > .tox-button--secondary,
 .tox .tox-dialog__footer .btn-group-sm > .tox-button--secondary {
   padding: 0.1875rem 0.75rem;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   border-radius: 0.2rem;
 }
 
@@ -7332,7 +7332,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
 .badge {
   display: inline-block;
   padding: 0.355555em 0.711111em;
-  font-size: 0.85em;
+  font-size: 0.90em;
   font-weight: 600;
   line-height: 1;
   color: #fff;
@@ -7369,7 +7369,7 @@ fieldset:disabled .tox .tox-dialog__footer .tox-button--secondary,
   display: flex;
   height: 1rem;
   overflow: hidden;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   background-color: var(--pms-200);
   border-radius: 0.25rem;
   -webkit-box-shadow: var(--pms-box-shadow-inset);
@@ -21591,7 +21591,7 @@ pre[class*=language-] {
   font-family:  'Inter', sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
 }
 
 /*-----------------------------------------------
@@ -22536,7 +22536,7 @@ span.flatpickr-weekday,
 }
 .choices .choices__list--multiple .choices__item {
   padding: 0 8px !important;
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
   border: 0;
   background-color: var(--pms-200);
   border-radius: 4px;
@@ -23584,6 +23584,7 @@ td .dropdown-toggle:after, td .dropdown-toggle:before {
 -----------------------------------------------*/
 h5, .h5 {
   margin-bottom: 0.25rem;
+  font-weight: 600;
 }
 
 /*-----------------------------------------------
@@ -24244,7 +24245,7 @@ h5, .h5 {
   color: #d8e2ef;
 }
 .navbar-vertical .navbar-vertical-label {
-  font-size: 0.95rem;
+  font-size: 0.90rem;
 }
 .navbar-vertical .dropdown-indicator {
   padding-right: 1rem !important;
@@ -25882,7 +25883,7 @@ html[dir=rtl] .img-dropdown {
   -o-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
   border: 1px solid var(--pms-avatar-button-bg);
-  font-size: 0.95rem;
+  font-size: 0.90rem;
 }
 .avatar .avatar-button:hover, .avatar .avatar-button:focus {
   background-color: var(--pms-avatar-button-hover-bg) !important;
@@ -26915,7 +26916,7 @@ a[href].bg-200:hover, a[href].bg-200:focus {
 |   Form
 -----------------------------------------------*/
 label {
-  font-size: 0.95rem !important;
+  font-size: 0.90rem !important;
   font-weight: 700;
   letter-spacing: 0.02em;
 }

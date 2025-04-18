@@ -7,7 +7,7 @@
  position:absolute
 }
 ::ng-deep .ng-multiselect-dropdown span{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep .dropdown-btn
   {
@@ -15,7 +15,7 @@
     border: 1px solid var(--pms-input-border-color)  !important;
   }
   ::ng-deep span{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep multiselect-item-checkbox
   {
@@ -23,10 +23,10 @@
   height: 11px !important;
   }
   ::ng-deep li{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep li h5{
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
   
   ::ng-deep .selected-item

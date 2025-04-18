@@ -94,7 +94,7 @@ font-weight: 600;
 
   :host ::ng-deep li
   {
-    font-size: 0.95rem !important;
+    font-size: 0.90rem !important;
   }
 
   :host ::ng-deep .offcanvas .p-autocomplete-item {
@@ -142,7 +142,7 @@ font-weight: 600;
 :host ::ng-deep .p-button-sm {
   height: calc(1.5rem + 2px) !important;
   padding: 0.3125rem 0.75rem;
-    font-size: 0.95rem;
+    font-size: 0.90rem;
     border-radius: 0.25rem;
 }
 :host ::ng-deep .p-button-text {

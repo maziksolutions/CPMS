@@ -52,7 +52,7 @@
                 <div class="card-body p-0" id="statutory-survey">
                   <h5 [ngClass]="{'highlight': (x.certificateGroupLinkId==selectedIndex)}"
                     class="border-bottom py-2 px-4"
-                    style="margin-bottom: 0 !important; font-size: 0.95rem !important; cursor: pointer;color: #2c7be5;">
+                    style="margin-bottom: 0 !important; font-size: 0.90rem !important; cursor: pointer;color: #2c7be5;">
                     <span (click)="loadCertificateSchedule(x.certificateGroupLinkId)">
                       {{x.certificateName}}</span>
                     <a *ngIf="rights.ammendRight && x.delink!=true"
@@ -511,7 +511,7 @@
                   (click)="EditNotification(item.certificateAlertId)"><i class="fas fa-edit fs--2"></i></span>
               </div>
 
-              <h6 class="mt-2" style="font-size: 0.95rem !important; line-height: 18px;">{{item.positionName}}</h6>
+              <h6 class="mt-2" style="font-size: 0.90rem !important; line-height: 18px;">{{item.positionName}}</h6>
               <span class="badge badge-soft-info rounded-pill" style="font-size: 10px !important;"><i
                   *ngIf="item.isAlert==true" class="fas fa-bell"></i><i *ngIf="item.isEmail==true"
                   class="far fa-envelope"></i> {{item.triggerWhen}} {{item.until}}</span>
