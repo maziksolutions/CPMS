@@ -340,21 +340,14 @@ export class PmsOverviewComponent implements OnInit {
           if (this.targetLoc == 'Vessel') {
             this.VesselId = environment.vesselId;
             this.searchForm.controls.vesselId.setValue(environment.vesselId);
-            // this.searchForm.controls.vesselId.disable(); 
-
-            this.vesselManagementService.getVessels(0)
-            .subscribe((response) => {             
-                  this.selectedVessel.push(response.data.filter(x => x.vesselId == environment.vesselId));
-                  const merge1 = this.selectedVessel.flat(1);
-                  this.selectedVessel = merge1;                
-              });
+            // this.searchForm.controls.vesselId.disable();        
 
 
-            // if (this.vessels.length > 0) {
-            //   this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-            //   const merge1 = this.selectedVessel.flat(1);
-            //   this.selectedVessel = merge1;
-            // }
+            if (this.vessels.length > 0) {
+              this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+              const merge1 = this.selectedVessel.flat(1);
+              this.selectedVessel = merge1;
+            }
 
             this.isMultiSelectDisable = true;
             //this.loadShipComponentList(data[0]["groupId"], 'group')
@@ -423,6 +416,10 @@ export class PmsOverviewComponent implements OnInit {
                 const merge1 = this.selectedVessel.flat(1);
                 this.selectedVessel = merge1;
               }
+
+             
+  
+
               this.isMultiSelectDisable = true;
               //this.loadShipComponentList(data[0]["groupId"], 'group')
             }

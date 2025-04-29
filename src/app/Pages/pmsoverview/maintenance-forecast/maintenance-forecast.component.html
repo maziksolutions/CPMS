@@ -2281,10 +2281,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <input type="date" style="width: 40%; float: left;" id='{{"postponeDate"+planCrew.shipComponentJobLinkId}}'
                       class="form-control form-small abcd" hidden/>
                       
-                      <input type="number"  min="0" (keyup)="onInput(planCrew.shipComponentJobLinkId)" placeholder="Interval" style="width: 40%; float: left;" id='{{"postponeFreq"+planCrew.shipComponentJobLinkId}}' readonly
+                      <input type="number"  min="0" (keyup)="onInput(planCrew.shipComponentJobLinkId)" placeholder="Interval" style="width: 40%; float: left;" id='{{"postponeFreq"+planCrew.shipComponentJobLinkId}}'
                         class="form-control form-small m-l-5"> 
-
-                        <!-- <label style="color: red; font-size: 11px; margin: 3px 10px;;" id='{{"estimation"+planCrew.shipComponentJobLinkId}}'></label>                -->
+<br>
+                        <label style="color: red; font-size: 11px; margin: 3px 10px; float: left;" id='{{"estimation"+planCrew.shipComponentJobLinkId}}'></label>               
                     </td>                   
                     <td *ngIf="(planCrew.postponeNumber==null || planCrew.postponeNumber<2) && planCrew.postponeStatus!='Requested' && planCrew.postponeStatus!='Pending' && planCrew.postponeStatus!='Rejected' && planCrew.isPostpone==true">
                       <select class="m-l-5 form-control form-small form-select"
