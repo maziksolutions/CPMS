@@ -321,6 +321,7 @@ if(this.targetLoc=='Vessel'){
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
+        console.log(response.data)
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);

@@ -4,7 +4,16 @@ NOTE:
 ------
 PLACE HERE YOUR OWN SCSS CODES AND IF NEEDED, OVERRIDE THE STYLES FROM THE OTHER STYLESHEETS.
 WE WILL RELEASE FUTURE UPDATES SO IN ORDER TO NOT OVERWRITE YOUR STYLES IT'S BETTER LIKE THIS.  */
-
+@media (min-width: 50.01rem) {
+  :root {
+    font-size: calc( 100vw / 100 );
+  }
+}
+@media (min-width: 120rem) {
+  :root {
+    font-size: calc( 100vw / 120 );
+  }
+}
 
 a:focus {
   outline: none; }
@@ -16,7 +25,7 @@ a:focus {
   font-size: 0.8rem !important; }
 
 .font-small-3 {
-  font-size: 0.9rem !important; }
+  font-size: 1rem !important; }
 
 .font-medium-1 {
   font-size: 1.1rem !important; }

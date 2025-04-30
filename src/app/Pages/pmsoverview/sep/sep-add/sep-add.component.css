@@ -3,7 +3,7 @@
     }
 
     ::ng-deep .ng-multiselect-dropdown span{
-        font-size: 12px !important;
+        font-size: 0.90rem !important;
       }
       ::ng-deep .dropdown-btn
       {
@@ -12,7 +12,7 @@
       }
       
       ::ng-deep span{
-        font-size: 12px !important;
+        font-size: 0.90rem !important;
       }
       ::ng-deep multiselect-item-checkbox
       {
@@ -20,10 +20,10 @@
       height: 11px !important;
       }
       ::ng-deep li{
-        font-size: 12px !important;
+        font-size: 0.90rem !important;
       }
       ::ng-deep li h5{
-        font-size: 12px !important;
+        font-size: 0.90rem !important;
       }
       
       ::ng-deep .selected-item

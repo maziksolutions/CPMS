@@ -33,7 +33,7 @@ visibility: hidden;
 }
 .table th, .table td {
     padding: 5px !important;
-    font-size: 12px;
+    font-size: 0.90rem;
 }
 .astrik {
 color: rgb(201, 31, 31) !important;

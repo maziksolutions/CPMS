@@ -79,7 +79,8 @@ font-weight: 600;
 
   :host ::ng-deep .multiselect-dropdown .dropdown-btn span {
     font-size: 0.75rem !important;
-    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
+    font-family:  'Inter', sans-serif;
+
   }
   :host ::ng-deep .dropdown-multiselect__caret
   {
@@ -93,7 +94,7 @@ font-weight: 600;
 
   :host ::ng-deep li
   {
-    font-size: 12px !important;
+    font-size: 0.90rem !important;
   }
 
   :host ::ng-deep .offcanvas .p-autocomplete-item {
@@ -141,7 +142,7 @@ font-weight: 600;
 :host ::ng-deep .p-button-sm {
   height: calc(1.5rem + 2px) !important;
   padding: 0.3125rem 0.75rem;
-    font-size: 0.85rem;
+    font-size: 0.90rem;
     border-radius: 0.25rem;
 }
 :host ::ng-deep .p-button-text {

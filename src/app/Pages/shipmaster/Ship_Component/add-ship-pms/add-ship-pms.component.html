@@ -285,7 +285,7 @@
                     </div>              
                     <div class="col">
                       <fieldset class="form-group mb-0">
-                        <label for="" class="m-b-5">Reference Code3</label>
+                        <label for="" class="m-b-5">CSM Code(Ref)</label>
                         <input type="text" formControlName="referenceCode3" class="form-control form-small" maxlength="25">
                       </fieldset>
                     </div>
@@ -1870,7 +1870,7 @@
                     (optionSelected)="getEngPosts($event.option.value)">
                     <mat-option *ngIf="isLoading" class="is-loading">Loading...</mat-option>
                     <ng-container *ngIf="!isLoading">
-                      <mat-option *ngFor="let item of spareAssemblies" [value]="item" class=" form-small form-select ng-dirty ng-valid ng-touched" style="font-size: 12px;">
+                      <mat-option *ngFor="let item of spareAssemblies" [value]="item" class=" form-small form-select ng-dirty ng-valid ng-touched" style="font-size: 0.90rem;">
                         <span> {{item.spareAssembly | titlecase}}</span>
                       </mat-option>
                     </ng-container>

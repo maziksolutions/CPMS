@@ -12,18 +12,18 @@
           <div class="form-inline float-end m-t-10">
             <div class="float-end form-inline">
               <form [formGroup]="defectForm">
-                <select class="form-control form-small form-select" formControlName="defectStatus" (change)="loadDefectData($any($event.target).value)" style="width: 140px;">
+                <select class="form-control form-small form-select m-r-5" formControlName="defectStatus" (change)="loadDefectData($any($event.target).value)" style="width: 140px;">
                   <option selected="" value="All">All</option>
                   <option value="Open">Open</option>
                   <option value="Closed">Closed</option>
                   <option value="Completed">Completed</option>
                 </select>
-                <select class="form-control form-small form-select" formControlName="dueStatus" (change)="loadDefectData($any($event.target).value)" style="width: 140px;">
+                <select class="form-control form-small form-select m-r-5" formControlName="dueStatus" (change)="loadDefectData($any($event.target).value)" style="width: 140px;">
                   <option selected="" value="All">All</option>
                   <option value="OverDue">OverDue</option>
                   <option value="Not OverDue">Not OverDue</option>
                 </select>
-                <select class="form-control form-small form-select" #docStatusDef formControlName="status" (change)="loadDefectData($any($event.target).value)" style="width: 140px;">
+                <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status" (change)="loadDefectData($any($event.target).value)" style="width: 140px;">
                   <option selected="" value="0">Active Data</option>
                   <option value="1">Archive Data</option>
                   <option value="2">All Data</option>

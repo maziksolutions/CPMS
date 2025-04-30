@@ -4,7 +4,7 @@
 } */
 
 .user-profile {
-    font-size: 0.85rem !important;
+    font-size: 0.90rem !important;
 }
 
 .profile-card h3 {
@@ -45,7 +45,7 @@ td{
 
 
   ::ng-deep .ng-multiselect-dropdown span{
-    font-size: 12px !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep .dropdown-btn
   {
@@ -54,7 +54,7 @@ td{
   }
   
   ::ng-deep span{
-    font-size: 12px !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep multiselect-item-checkbox
   {
@@ -62,10 +62,10 @@ td{
   height: 11px !important;
   }
   ::ng-deep li{
-    font-size: 12px !important;
+    font-size: 0.90rem !important;
   }
   ::ng-deep li h5{
-    font-size: 12px !important;
+    font-size: 0.90rem !important;
   }
   
   ::ng-deep .selected-item
@@ -115,5 +115,5 @@ td{
     padding: 0 !important;
   }
   .ng-multiselect-dropdown span {
-    font-size: 12px !important;
+    font-size: 0.90rem !important;
   } */

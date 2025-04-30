@@ -1323,13 +1323,13 @@
                       <p-sortIcon field="position"></p-sortIcon>
                     </div>      
                   </th>
-                  <th pSortableColumn="critical" pResizableColumn >
+                  <!-- <th pSortableColumn="critical" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Critical
                       <p-columnFilter type="text" field="critical" display="menu"></p-columnFilter>
                       <p-sortIcon field="critical"></p-sortIcon>
                     </div>      
-                  </th>
+                  </th> -->
                   <th pSortableColumn="minimumLevel" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Min Level
@@ -1375,9 +1375,9 @@
                 <td>
                   {{data.position==''||data.position==null?'-':data.position}}
                 </td>
-                <td>
+                <!-- <td>
                   {{data.critical ==true?'Yes':'No'}}
-                </td>
+                </td> -->
                 <td>
                   {{data.minimumLevel==''||data.minimumLevel==null?'-':data.minimumLevel}}
                 </td>
