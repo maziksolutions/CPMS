@@ -997,6 +997,7 @@ loadIssuedBy(){
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
+          console.log(response.data)
           var currentdata=response.data;
           this.portData = currentdata.filter(x=>x.locationName!=null && x.isEditable==true);
           this.flagData = currentdata.filter(x=>x.flagStateName!=null && x.isEditable==true);
