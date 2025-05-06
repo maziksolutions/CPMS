@@ -624,7 +624,7 @@ export class SparePartsMasterListComponent implements OnInit{
       this.shipmasterService.ShipComponentSearch(this.OverviewSearchForm.value)
         .subscribe((response) => {
         //  this.dataSource = response.data;
-
+console.log(response.data)
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
           this.pageTotal = response.total;
