@@ -161,6 +161,11 @@ addVessel(formData): Observable<any> {
   .pipe(catchError(this.handleError));
 }
 
+updateVessel(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'updateVessel', formData)
+  .pipe(catchError(this.handleError));
+}
+
 getVesselById(id):Observable<any>{
   return  this.httpClient.get<any>(this.linkurl + 'vessel/' + id,httpOptions)
   .pipe(catchError(this.handleError));
