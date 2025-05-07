@@ -250,14 +250,31 @@
               </fieldset>
             </div> 
           </div>
-          <div class="row g-3 mb-1">         
+          <div class="row g-3 mt-1"> 
             <div class="col-sm">
               <fieldset class="form-group mb-0">
-                <label for="" class="m-b-5">Component Condition</label>   <br>            
+                <label for="" class="m-b-5">Component Condition (before  maintenance)</label>   <br>            
                 {{workOrderDetails?.componentCondition}} 
              
               </fieldset>
             </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Component Condition  (after  maintenance)</label>   <br>            
+                {{workOrderDetails?.componentConditionAfter}} 
+             
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Symptoms of component (before or after maintenance)</label>   <br>            
+                {{workOrderDetails?.symptoms}} 
+             
+              </fieldset>
+            </div>
+            </div>
+          <div class="row g-3 mt-1">         
+         
   
             <div class="col-sm">
               <fieldset class="form-group mb-0">
@@ -280,7 +297,7 @@
               </fieldset>
             </div>
           </div>
-          <div class="row g-3 mb-3">
+          <div class="row g-3 mt-1 mb-3">
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Last Counter Reading</label>   <br>           
@@ -299,8 +316,7 @@
                 <label for="" class="m-b-5">Maintenance Cause</label><br>
                 {{workOrderDetails?.maintenanceCausename}} 
               </fieldset>
-            </div>
-            <div class="col-sm"></div>
+            </div>          
           </div>       
           <div class="row g-3 mb-1">
             <div class="col-sm">

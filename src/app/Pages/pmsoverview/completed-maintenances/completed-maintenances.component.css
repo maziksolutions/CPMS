@@ -5,3 +5,11 @@
 :host .settings-panel {
     max-width: 30rem !important;
 }
+label{
+    font-weight: 600 !important;
+}
+
+.modal.show .modal-dialog {    
+    max-height: 80vh !important;
+    overflow-y: scroll;
+}

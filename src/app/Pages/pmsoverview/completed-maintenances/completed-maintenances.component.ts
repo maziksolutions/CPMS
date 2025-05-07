@@ -184,6 +184,7 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 20;currentP
   console.log(error);
       })
     } 
+    
     openModal(id) {
       $("#openModal").modal('show');
       this.getWorkOrder(id);

@@ -16,6 +16,7 @@ declare let $: any;
 })
 export class AddVesselComponent implements OnInit{
   addVesselForm: FormGroup; flag; pkey: number = 0;
+  updateVesselForm:FormGroup;
   submitted = false;
   VesselId: any;
   status: number = 0;
@@ -200,6 +201,7 @@ export class AddVesselComponent implements OnInit{
         vesselImage: [''],
         isActive: [false],
         transitWageApplicable: [false],
+        allowTempItems:[false],
         bow: [''],
         stern: [''],
         cpp: [''],
@@ -231,6 +233,16 @@ export class AddVesselComponent implements OnInit{
         isOperational: [''],
         isPMSCompleted: [''],
         isCertificateLocked: [''],
+        
+      });
+      this.updateVesselForm = this.fb.group({
+        vesselId: [''],
+        isActive: [false],
+        transitWageApplicable: [false],
+        allowTempItems:[false],
+        isOperational: [''],
+        isPMSCompleted: [''],
+        isCertificateLocked: [''],
         moduleAccess: [''],
       });
       this.loadRights();   
@@ -250,6 +262,7 @@ export class AddVesselComponent implements OnInit{
       }
     }
     get fm() { return this.addVesselForm.controls };
+    get uvf() { return this.updateVesselForm.controls };
 
     loadRights() {
       this.userManagementService.checkAccessRight(moduleEnum.ADMINISTRATION,administrationNavEnum.vesselRegister).subscribe((response) => {
@@ -319,7 +332,7 @@ export class AddVesselComponent implements OnInit{
   
       this.fm.pi.setValue(1);
       this.fm.hm.setValue(1);
-      this.fm.moduleAccess.setValue(this.selectedAccessModules.join(','));
+      
      
       const formData = new FormData();
       formData.append('data', JSON.stringify(this.addVesselForm.value));
@@ -513,7 +526,10 @@ export class AddVesselComponent implements OnInit{
     // (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.vesselManagementService.getVesselById(id)
       .subscribe((response) => {
+        console.log(response);
         if (response.status) {
+          
+        console.log(response.status);
           if (response.data.moduleAccess != null) {
             this.selectedAccessModules = response.data.moduleAccess.split(',');
 
@@ -522,6 +538,7 @@ export class AddVesselComponent implements OnInit{
             this.selectedAccessModules = [];
           
           this.addVesselForm.patchValue(response.data);
+          this.updateVesselForm.patchValue(response.data);
           this.pkey = response.data.vesselId;
 
         }
@@ -534,4 +551,51 @@ export class AddVesselComponent implements OnInit{
   {
     return `${btoa(Id)}`; 
   }
+  closeModal() {
+      $("#openModal").modal('hide');
+  }
+  openModal(){
+    $("#openModal").modal('show');
+  }
+  onupdateVesselForm(){
+    if (this.updateVesselForm.invalid) {
+      this.swal.error('fields marked with * are required');
+       return;
+     };
+
+     const formData = new FormData();  
+     formData.append('data', JSON.stringify(this.updateVesselForm.value));
+      if (this.VesselId > 0) {
+        this.updateVesselForm.controls.vesselId.setValue(this.VesselId);
+        this.uvf.moduleAccess.setValue(this.selectedAccessModules.join(','));
+        this.vesselManagementService.updateVessel(this.updateVesselForm.value)
+          .subscribe((response) => {
+            // if (response.status) {
+            //  this.swal.success('Updated');  
+            //  this.closeModal();
+            // }
+             if (response.message == "updated") {
+              this.swal.success('Data has been updated successfully.');
+              // this.router.navigateByUrl('/administration/vesselRegister/'+btoa(this.VesselId));
+              this.clear();    
+               
+              this.closeModal();    
+            }
+
+            else if (response.message == "duplicate") {
+             this.swal.info('Data already exist. Please enter new data');
+             this.closeModal();
+            
+           }
+           else if (response.message == "not found") {
+             this.swal.info('Data exist not exist');
+             this.closeModal();
+            
+           }
+          }, (error) => {
+            console.log(error);
+          })
+
+  }
+}
 }
