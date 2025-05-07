@@ -100,6 +100,8 @@ searchFormSpareParts: FormGroup;
       timeTaken: [''],
       plannedDate: [''],
       componentConditionId: [''],
+      componentConditionAfterId: [''],
+      symptoms:[''],
       completionDate: [''],
       lastCounterValue: [''],
       currentCounterValue: [''],

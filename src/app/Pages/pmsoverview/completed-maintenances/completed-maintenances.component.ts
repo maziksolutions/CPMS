@@ -130,6 +130,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   console.log(error);
       })
     } 
+    
     openModal(id) {
       $("#openModal").modal('show');
       this.getWorkOrder(id);
