@@ -107,10 +107,7 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 20;currentP
         allowSearchFilter: true
       };
       this.loadRights(); 
-      this.loadComponents();
-      this.loadResponsibility();
-      this.loadJobGroup();
-      this.loadJobType();
+    
       //this.loadFleetVessels();
       if (environment.location=='Vessel') {
         this.VesselId = environment.vesselId;
@@ -507,7 +504,12 @@ onResponsibilyDirectDeSelectAll(event: any) {
   // this.selectedCountries.splice(0, this.selectedCountries.length);
 }
 
-
+SideNavLoad(){
+  this.loadComponents();
+      this.loadResponsibility();
+      this.loadJobGroup();
+      this.loadJobType();
+}
 
 //#endregion
 
