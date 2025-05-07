@@ -1,2 +1,7 @@
 .card-header
 {padding:5px !important}
+
+
+:host .settings-panel {
+    max-width: 30rem !important;
+}
