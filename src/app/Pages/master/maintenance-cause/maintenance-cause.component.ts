@@ -55,9 +55,9 @@ export class MaintenanceCauseComponent implements OnInit{
       //var userId = this.authStatusService.userId();
       this.causeForm = this.fb.group({
         maintenanceCauseId: ['0'],
-        maintenanceCause: ['', [Validators.required]],
-        type: ['', [Validators.required]]
-  
+        maintenanceCause: ['', [Validators.required]],      
+        type: ['', [Validators.required]],
+        description:[''] 
   
       });
   

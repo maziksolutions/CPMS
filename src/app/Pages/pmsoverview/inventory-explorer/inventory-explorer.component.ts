@@ -765,11 +765,12 @@ if(type=='Store'){
       this.csfm.shipId.setValue(shipId);
       this.csfm.keyword.setValue(this.sfm.keyword.value);
       this.csfm.excel.setValue('False');
-      // this.isStore = false;
+       this.isStore = false;
       this.shipmasterService.GetspareassemblylistByKeyword(this.ComponentSearchForm.value)
         .subscribe((response) => {
           if (response.status) {
             this.dataSource = response.data;
+            console.log(response.data)
             this.ComponentPageTotal = response.total;
             //this.selection=[];
           }
@@ -1203,6 +1204,7 @@ this.DepartmentId = departmentId;
 //   }
 
   ClickOnAddToCart() {
+
     $(".test1").val('');
     if (this.isStore == false) {
       this.selectedShipIds = this.selection.filter(x => x.shipSpareId).map(x => x.shipSpareId);
@@ -1220,11 +1222,10 @@ this.DepartmentId = departmentId;
             showCancelButton: true,
             confirmButtonText: 'Yes',
             cancelButtonText: 'No'
-          }).then((result) => {
-            if (result.value) {
-              let cartJson: any[] = [];
-
-              this.selection?.forEach((item) => {
+          }).then((result) => {          
+            if (result.value) {             
+              let cartJson: any[] = [];              
+              this.selection?.forEach((item) => {              
               cartJson.push({
                 shipSpareId: item.shipSpareId,
                 shipComponentSpareId: item.shipComponentSpareId,
@@ -1233,7 +1234,7 @@ this.DepartmentId = departmentId;
                 createdBy: localStorage.getItem(Keys.userId)
               });
             });
-              const formData = new FormData();
+              const formData = new FormData();            
               formData.append('data', JSON.stringify(cartJson));
               this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
                 if (data.message) {
