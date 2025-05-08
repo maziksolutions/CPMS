@@ -29,7 +29,7 @@ export class MaintenanceCauseComponent implements OnInit{
   causeForm: FormGroup;
   rights:RightsModel;
   pageNumber: number = 0;
-   rows: number = 20;   page: number = 1;
+   rows: number = 200;   page: number = 1;
     PageTotal: any;
   constructor(private fb: FormBuilder,
     private pmsGroupService: PmsgroupService,

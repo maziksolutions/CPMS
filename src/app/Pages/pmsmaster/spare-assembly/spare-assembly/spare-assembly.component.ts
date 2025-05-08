@@ -23,7 +23,7 @@ export class SpareAssemblyComponent implements OnInit{
   dataSource:any[];rights:RightsModel;searchForm: FormGroup;
   PageTotal: number;selection:any[];SpareAssemblyId: any; Id: any;
   pageNumber: number = 0;page: number = 1;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private route: ActivatedRoute,
     private router:Router,private userManagementService: UserManagementService) { }

@@ -22,7 +22,7 @@ export class AddCounterUpdateComponent {
   manualHours: boolean;   options: any;
   topRow: any; searchForm: FormGroup; pageTotalJob: any;
   pageNumber: number = 0;
-  rows: number = 20; rowss: number = 20; rowsss: number = 20;
+  rows: number = 200; rowss: number = 200; rowsss: number = 200;
   newdata: any;
   constructor(private swal: SwalToastService, private datePipe: DatePipe, private vesselManagementService: VesselManagementService,
     private fb: FormBuilder, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private ngxUiLoaderService: NgxUiLoaderService) { }

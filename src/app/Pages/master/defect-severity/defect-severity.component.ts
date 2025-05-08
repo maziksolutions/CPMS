@@ -26,7 +26,7 @@ declare let Swal, $: any;
   otherToggle: boolean = false;DrydockJobToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   deletetooltip: any; pageNumber: number = 0;
-  rows: number = 20; page: number = 1;
+  rows: number = 200; page: number = 1;
   selection: any[]; PageTotal: any;
   selectedIndex: number;
   constructor(private fb: FormBuilder,

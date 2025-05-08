@@ -23,7 +23,7 @@ export class UnitmasterComponent implements OnInit{
   selection:any[];selectedIndex: any; unitMaster:any;
   PageTotal: any;
   pageNumber: number = 0;
-   rows: number = 20;   page: number = 1;
+   rows: number = 200;   page: number = 1;
   constructor(private fb: FormBuilder,
     private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService) { }
     ngOnInit(): void {

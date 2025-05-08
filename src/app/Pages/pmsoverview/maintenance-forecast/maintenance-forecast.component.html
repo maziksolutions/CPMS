@@ -467,7 +467,7 @@
 
 
                     <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">                               
-                      <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                      <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                        [(selection)]="selectionDir" 
@@ -633,13 +633,13 @@
                     </p-table>
                     <div class="flex justify-content-center">
 
-                      <p-paginator *ngIf="this.SimplePagination=='Yes'&& (this.CalendarPagination=='No' && this.SearchPagination=='No'&& this.SimplePaginationByCard=='No')"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator *ngIf="this.SimplePagination=='Yes'&& (this.CalendarPagination=='No' && this.SearchPagination=='No'&& this.SimplePaginationByCard=='No')"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries" (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"  [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                      <p-paginator *ngIf="this.SearchPagination=='Yes' && (this.CalendarPagination=='No' && this.SimplePagination=='No'&& this.SimplePaginationByCard=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotalSearch}} entries" (onPageChange)="onPageChangeDirectSearch($event)" [rows]="rowsDirectSearch"  [totalRecords]="this.directPageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator *ngIf="this.SearchPagination=='Yes' && (this.CalendarPagination=='No' && this.SimplePagination=='No'&& this.SimplePaginationByCard=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotalSearch}} entries" (onPageChange)="onPageChangeDirectSearch($event)" [rows]="rowsDirectSearch"  [totalRecords]="this.directPageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                      <p-paginator *ngIf="this.CalendarPagination=='Yes' && (this.SearchPagination=='No' && this.SimplePagination=='No' && this.SimplePaginationByCard=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageCalenTotal}} entries" (onPageChange)="onPageChangeDirectCalendar($event)" [rows]="rowsDirectCal"  [totalRecords]="this.directPageCalenTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator *ngIf="this.CalendarPagination=='Yes' && (this.SearchPagination=='No' && this.SimplePagination=='No' && this.SimplePaginationByCard=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directPageCalenTotal}} entries" (onPageChange)="onPageChangeDirectCalendar($event)" [rows]="rowsDirectCal"  [totalRecords]="this.directPageCalenTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                      <p-paginator *ngIf="this.SimplePaginationByCard=='Yes'&& (this.SearchPagination=='No' && this.SimplePagination=='No' && this.CalendarPagination=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directCardPageTotal}} entries" (onPageChange)="onPageChangeDirectCard($event)" [rows]="rowsDirectCard"  [totalRecords]="this.directCardPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator *ngIf="this.SimplePaginationByCard=='Yes'&& (this.SearchPagination=='No' && this.SimplePagination=='No' && this.CalendarPagination=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directCardPageTotal}} entries" (onPageChange)="onPageChangeDirectCard($event)" [rows]="rowsDirectCard"  [totalRecords]="this.directCardPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
                     </div>
                   </div>
@@ -893,7 +893,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         
                       
-                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -1062,12 +1062,12 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         </ng-template>
                       </p-table>
                       <div class="flex justify-content-center">
-                        <p-paginator *ngIf="this.PaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoPTile=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-                        <p-paginator *ngIf="this.SearchPaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='No'&& this.PaginationMtoPTile=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanSearchPageTotal}} entries" (onPageChange)="onPageChangeMtoPlanSearch($event)" [rows]="rowsMtoPlanSearch"  [totalRecords]="this.mToPlanSearchPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.PaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoPTile=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries" (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"  [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                        <p-paginator *ngIf="this.SearchPaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='No'&& this.PaginationMtoPTile=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanSearchPageTotal}} entries" (onPageChange)="onPageChangeMtoPlanSearch($event)" [rows]="rowsMtoPlanSearch"  [totalRecords]="this.mToPlanSearchPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='Yes' &&(this.PaginationMtoP=='No' &&this.SearchPaginationMtoP=='No'&& this.PaginationMtoPTile=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.MtPCalPageTotal}} entries" (onPageChange)="onPageChangeMtoPCalendar($event)" [rows]="rowsMtoPCal"  [totalRecords]="this.MtPCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.CalendarPaginationMtoP=='Yes' &&(this.PaginationMtoP=='No' &&this.SearchPaginationMtoP=='No'&& this.PaginationMtoPTile=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.MtPCalPageTotal}} entries" (onPageChange)="onPageChangeMtoPCalendar($event)" [rows]="rowsMtoPCal"  [totalRecords]="this.MtPCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                        <p-paginator *ngIf="this.PaginationMtoPTile=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoP=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotalTiles}} entries" (onPageChange)="onPageChangeMtoPTiles($event)" [rows]="rowsMtoPTiles"  [totalRecords]="this.mToPlanPageTotalTiles" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator *ngIf="this.PaginationMtoPTile=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoP=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotalTiles}} entries" (onPageChange)="onPageChangeMtoPTiles($event)" [rows]="rowsMtoPTiles"  [totalRecords]="this.mToPlanPageTotalTiles" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                     </div>
                       </div>
         
@@ -1249,7 +1249,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">               
                         
 
-                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
+                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
@@ -1381,11 +1381,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                  <p-paginator *ngIf="this.SearchPaginationWO=='Yes' && (this.CalendarPaginationWO=='No' || this.SearchPaginationSearchWO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.SearchPaginationWO=='Yes' && (this.CalendarPaginationWO=='No' || this.SearchPaginationSearchWO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotal}} entries" (onPageChange)="onPageChangeWorkOrder($event)" [rows]="rowsWorkOrder"  [totalRecords]="this.workOrderPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                  <p-paginator *ngIf="this.SearchPaginationSearchWO=='Yes' && (this.CalendarPaginationWO=='No' || this.SearchPaginationWO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotalSearch}} entries" (onPageChange)="onPageChangeWorkOrderSearch($event)" [rows]="pageWorkSize"  [totalRecords]="this.workOrderPageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.SearchPaginationSearchWO=='Yes' && (this.CalendarPaginationWO=='No' || this.SearchPaginationWO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.workOrderPageTotalSearch}} entries" (onPageChange)="onPageChangeWorkOrderSearch($event)" [rows]="pageWorkSize"  [totalRecords]="this.workOrderPageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                  <p-paginator *ngIf="this.CalendarPaginationWO=='Yes' && (this.SearchPaginationSearchWO=='No' || this.SearchPaginationWO=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.WOCalPageTotal}} entries" (onPageChange)="onPageChangeWOCalendar($event)" [rows]="rowsWOCal"  [totalRecords]="this.WOCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.CalendarPaginationWO=='Yes' && (this.SearchPaginationSearchWO=='No' || this.SearchPaginationWO=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.WOCalPageTotal}} entries" (onPageChange)="onPageChangeWOCalendar($event)" [rows]="rowsWOCal"  [totalRecords]="this.WOCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
               </div>
                       </div>
@@ -1567,7 +1567,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
                         
 
-                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="20"
+                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionPostpone" 
@@ -1725,11 +1725,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                 </p-table>
                 <div class="flex justify-content-center">
 
-                  <p-paginator *ngIf="this.PaginationPO=='Yes' && (this.SearchPaginationPO=='No' || this.CalendarPaginationPO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostpone($event)" [rows]="rowsPostpone"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.PaginationPO=='Yes' && (this.SearchPaginationPO=='No' || this.CalendarPaginationPO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotal}} entries" (onPageChange)="onPageChangePostpone($event)" [rows]="rowsPostpone"  [totalRecords]="this.postponePageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                  <p-paginator *ngIf="this.SearchPaginationPO=='Yes' && (this.PaginationPO=='No' || this.CalendarPaginationPO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotalSearch}} entries" (onPageChange)="onPageChangePostponeSearch($event)" [rows]="pagePostSize"  [totalRecords]="this.postponePageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.SearchPaginationPO=='Yes' && (this.PaginationPO=='No' || this.CalendarPaginationPO=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.postponePageTotalSearch}} entries" (onPageChange)="onPageChangePostponeSearch($event)" [rows]="pagePostSize"  [totalRecords]="this.postponePageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                  <p-paginator *ngIf="this.CalendarPaginationPO=='Yes' && (this.SearchPaginationPO=='No' && this.PaginationPO=='No' )"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.POCalPageTotal}} entries" (onPageChange)="onPageChangePostponeCalendar($event)" [rows]="rowsPOCal"  [totalRecords]="this.POCalPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator *ngIf="this.CalendarPaginationPO=='Yes' && (this.SearchPaginationPO=='No' && this.PaginationPO=='No' )"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.POCalPageTotal}} entries" (onPageChange)="onPageChangePostponeCalendar($event)" [rows]="rowsPOCal"  [totalRecords]="this.POCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
 
               </div>
@@ -2697,7 +2697,7 @@ The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</s
           </div>
           <div class="row">
             <div class="col-xl-12 col-lg-12">
-                  <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                  <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionattachment" 

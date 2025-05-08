@@ -85,7 +85,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
   userData:any[];
   PageTotal: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   flagSpare: number;
   flagComp: any;
   pageTotalCsm: any;

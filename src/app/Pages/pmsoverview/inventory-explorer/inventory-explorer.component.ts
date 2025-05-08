@@ -26,14 +26,14 @@ declare var $, Swal: any;
 })
 export class InventoryExplorerComponent {
   flag; pkey: number = 0; searchForm: FormGroup; SpareSearchForm: FormGroup;SpareSideSearchForm: FormGroup; ComponentSearchForm: FormGroup; LocationSearchForm: FormGroup; StockReconciliation: FormGroup; 
-  StoreSideSearchForm: FormGroup;StoreSearchForm: FormGroup; RequisitionForm: FormGroup; currentAassembPage: number = 0; currentAassembSearchPage: number = 0; currentStorePage = 0; pageSize = 20; pageSizeStore = 20; pageSizeStoreKey = 20; storeCurrentPage = 0; storePageTotal: number; ComponentPageTotal: number = 0;
-  pageSizeComp: number = 20; pageSizeCompKey: number = 20; LocationPageTotal: number = 0;
+  StoreSideSearchForm: FormGroup;StoreSearchForm: FormGroup; RequisitionForm: FormGroup; currentAassembPage: number = 0; currentAassembSearchPage: number = 0; currentStorePage = 0; pageSize = 200; pageSizeStore = 200; pageSizeStoreKey = 200; storeCurrentPage = 0; storePageTotal: number; ComponentPageTotal: number = 0;
+  pageSizeComp: number = 200; pageSizeCompKey: number = 200; LocationPageTotal: number = 0;
   currentCompPage = 0; currentCompSearchPage = 0; pageNumberCompnentsLinkSpare: number = 0;
-  pageSizeLocation: number = 20; pageSizeLocationKey: number = 20;
-  currentLocationPage = 0; currentLocationPageKey = 0; rows: number = 20; rowsKey: number = 20; currentPage = 0; page: number = 1; pageTotal: number = 0; spareAssemblypageTotal: number; pageSasseTotal: number; pageStoreTotal: number = 0;pageStoreTotalSideSearch: number = 0;groups:any;
+  pageSizeLocation: number = 200; pageSizeLocationKey: number = 200;
+  currentLocationPage = 0; currentLocationPageKey = 0; rows: number = 200; rowsKey: number = 200; currentPage = 0; page: number = 1; pageTotal: number = 0; spareAssemblypageTotal: number; pageSasseTotal: number; pageStoreTotal: number = 0;pageStoreTotalSideSearch: number = 0;groups:any;
   spareCurrentPage: number = 0; searchString: any = "";
   searchString2: any = ""; spareAssemblies: any[]; storeLinkedDataSource: any[]; dataStockReconciliation: any[];inventoryTypes:any;
-  dataStoreReconciliation: any[];currentPageS = 0;pageSizeS = 20;currentPageStore = 0;pageSizeStores = 20;
+  dataStoreReconciliation: any[];currentPageS = 0;pageSizeS = 200;currentPageStore = 0;pageSizeStores = 200;
   dataSourceStockReconciliation: any[]; dataSource: any[];
   dataComponentSpareSource: any[];
   dataSourceStore: any[]; vessels: any; checkvessels: boolean = false;
@@ -63,7 +63,7 @@ export class InventoryExplorerComponent {
   aaaNewROB: any;
   aaaAddTCart: any; cartDataSource: any[];
   totaldiff: number = 0;
-  ShipSpareId: any; rowsCompnentsLinkSpare: number = 20;
+  ShipSpareId: any; rowsCompnentsLinkSpare: number = 200;
   dropType: any;spareAssembliesDrop: any;
   locationType: any;categories: any;
   SearchPagination: string;
@@ -84,11 +84,11 @@ export class InventoryExplorerComponent {
   linkedSpare: any; footPrint: any; activeNode: any;requisitionCarts:any[];
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
   pageNumberSpare: number = 0;selectedShipIds:any[];
-  rowsSpare: number = 20; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
+  rowsSpare: number = 200; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
 
   searchFormViewCart: FormGroup;
   currentPageVC: number = 0; // The current page for pagination
-  pageSizeVC: number = 20; // Items per page
+  pageSizeVC: number = 200; // Items per page
   totalRecords:number=0;
 
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,

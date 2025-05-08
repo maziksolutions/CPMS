@@ -28,7 +28,7 @@ export class ListMaintenanceComponent implements OnInit {
   Id: any;
   pageNumber: number = 0;
 
-  rows: number = 20;
+  rows: number = 200;
   constructor(private router: Router, private fb: FormBuilder,
     private pmsgroupService: PmsgroupService, public dialog: DialogService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private userManagementService: UserManagementService) { }
 

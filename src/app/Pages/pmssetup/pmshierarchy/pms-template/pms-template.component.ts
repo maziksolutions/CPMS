@@ -24,7 +24,7 @@ export class PmsTemplateComponent implements OnInit{
   Id: any;TemplateId:any;
   rights:RightsModel; PageTotal: number;
   selection:any[];pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,private userManagementService: UserManagementService,public dialog: DialogService,
     private router: Router, private pmsHierarchyService: PMSHierarchyService,private route: ActivatedRoute,) { }

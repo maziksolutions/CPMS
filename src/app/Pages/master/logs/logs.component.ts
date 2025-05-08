@@ -17,7 +17,7 @@ export class LogsComponent implements OnInit{
   dataSource:any[]; searchForm: FormGroup;
   PageTotal: any;userData:any[];
   pageNumber: number = 0;
-   rows: number = 20;   page: number = 1;
+   rows: number = 200;   page: number = 1;
    constructor(private fb: FormBuilder,
     private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router, private swal: SwalToastService,private userManagementService: UserManagementService,) { }
 

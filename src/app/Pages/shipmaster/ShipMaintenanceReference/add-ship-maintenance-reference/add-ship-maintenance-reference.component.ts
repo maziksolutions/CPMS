@@ -22,7 +22,7 @@ export class AddShipMaintenanceReferenceComponent implements OnInit{
   dataSource:any[]; selection:any[];myFiles:string [] = []; fileToUpload: File;  FileName: string = "Choose file";
   rights: RightsModel;selectionattachment:any[];  attachmenttypelist : any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   atttachmentTotal: any;
   constructor(private fb: FormBuilder,private route: ActivatedRoute,private shipmasterService: ShipmasterService,private swal: SwalToastService,private userManagementService: UserManagementService,public typemasterservice:TypemasterService,private router: Router,) { }
   

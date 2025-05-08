@@ -23,7 +23,7 @@ export class AttachmentTypeComponent implements OnInit{
   attachmentTypeForm: FormGroup; flag; pkey: number = 0; 
   dataSource:any[];
   rights: RightsModel; searchForm: FormGroup;
-  deletetooltip: any; rows: number = 20; pageNumber: number = 0; page: number = 1;
+  deletetooltip: any; rows: number = 200; pageNumber: number = 0; page: number = 1;
   @ViewChild('searchInput') searchInput: ElementRef;
   selection:any[];
   selectedIndex: any;

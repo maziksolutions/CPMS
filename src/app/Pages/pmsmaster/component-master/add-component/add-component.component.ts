@@ -58,7 +58,7 @@ export class AddComponentComponent implements OnInit{
   PageTotal2: any;
   pageNumber: number = 0;
 
-  rows: number = 20;
+  rows: number = 200;
   PageTotalAttach: any;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,

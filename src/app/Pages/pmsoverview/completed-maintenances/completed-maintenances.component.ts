@@ -32,18 +32,18 @@ export class CompletedMaintenancesComponent implements OnInit{
   FleetId: any;
   fleetVessel: any;
   vesselName: string; pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
 
 //#region  Side Search
-componentData:any[]; rowsSearch: number = 20;
-maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9';
+componentData:any[]; rowsSearch: number = 200;
+maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9'; 
 dropdownComponentSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectDirectComponent: string[] = [];responsibilities:any[];
 
 dropdownResponsibiltySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectResponsibilityDirect: string[] = [];
 jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
-SearchPagination: string; SimplePagination: string; pageSizeSearch = 20;currentPageSearch = 0;PageTotalSearch:number=0;
+SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;currentPageSearch = 0;PageTotalSearch:number=0;
 //#endregion
 
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,

@@ -421,7 +421,7 @@
         </div>
         <div class="card-body border p-0">
           <p-table #dt1 [value]="linkedVessels" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
-            dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
             <ng-template pTemplate="header">
               <tr>
@@ -463,7 +463,7 @@
             </ng-template>
           </p-table>
           <div class="flex justify-content-center">
-            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.LinkedVesselPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="linkedVesselRows"  [totalRecords]="this.LinkedVesselPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.LinkedVesselPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="linkedVesselRows"  [totalRecords]="this.LinkedVesselPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
         </div>
         </div>
       </div>
@@ -636,7 +636,7 @@
             </form>
           </div>
           <p-table #dt1 [value]="certificateGroupDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-            dataKey="groupName" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            dataKey="groupName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             [(selection)]="selectionCertificateGroup">
             <ng-template pTemplate="header">
@@ -675,7 +675,7 @@
             <p-paginator [showCurrentPageReport]="true"
               currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalCertificateGroup}} entries"
               (onPageChange)="onPageChangeCertificateGroup($event)" [rows]="rows"
-              [totalRecords]="this.PageTotalCertificateGroup" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              [totalRecords]="this.PageTotalCertificateGroup" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
           </div>
 
 
@@ -744,7 +744,7 @@
                   <label>Certificates ({{filterCertificateTotal}})
                   </label><br>
                   <p-table #dt1 [value]="dataSourceFilterCertificates" [rowHover]="true" [scrollable]="true"
-                    scrollHeight="372px" dataKey="certificateName" [resizableColumns]="true" [rows]="20"
+                    scrollHeight="372px" dataKey="certificateName" [resizableColumns]="true" [rows]="200"
                     responsiveLayout="stack"
                     styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                     [(selection)]="selectionFilterCertificates">
@@ -818,7 +818,7 @@
             <div class="form">
               <div class="row mb-2">
                 <p-table #dt1 [value]="vessels" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-                  dataKey="vesselId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+                  dataKey="vesselId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   [(selection)]="selectionVessels">
                   <ng-template pTemplate="header">

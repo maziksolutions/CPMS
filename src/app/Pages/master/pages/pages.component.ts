@@ -40,7 +40,7 @@ export class PagesComponent implements OnInit{
   selectedIndex: any;
   userName: any;pageNumber: number = 0; alertNotipageNumber: number = 0;alertpageNumber: number = 0;
   deletetooltip: any;
-  rows: number = 20;
+  rows: number = 200;
   rowsAlarmNotif: number = 20;
   rowsAlarm: number = 20;
   constructor(private fb: FormBuilder,

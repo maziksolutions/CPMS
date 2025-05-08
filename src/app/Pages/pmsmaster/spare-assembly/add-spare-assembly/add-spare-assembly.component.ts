@@ -29,7 +29,7 @@ export class AddSpareAssemblyComponent implements OnInit {
  dataSource:any[];dataSourceSpare:any[];selection:any[];
  myFiles:string [] = [];
  fileList: File[] = [];  PageTotal: any; PageTotalAttach: any;
- rows: number = 20;
+ rows: number = 200;
  constructor(private fb: FormBuilder, private route: ActivatedRoute,
   private userManagementService: UserManagementService,private router: Router,private unitmasterService: UnitmasterService,public typemasterservice:TypemasterService,public pmsService:PmsgroupService, private swal: SwalToastService) { }
 

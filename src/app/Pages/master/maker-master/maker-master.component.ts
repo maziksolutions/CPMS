@@ -29,7 +29,7 @@ export class MakerMasterComponent implements OnInit{
   isLoading: boolean;
   rights: RightsModel;selectedIndex: any;
   PageTotal: any;pageNumber: number = 0;
-  rows: number = 20;selected: any[];
+  rows: number = 200;selected: any[];
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService, private http: HttpClient,
     private swal: SwalToastService, private router: Router, private typemasterService: TypemasterService, private userManagementService: UserManagementService) { }

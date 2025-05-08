@@ -473,7 +473,7 @@
                 <hr class="mb-2 mt-1">
             <div class="row">
                 <div class="col-xl-12 col-lg-12">
-                      <p-table #dt1 [value]="componentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="componentName" [resizableColumns]="true" [rows]="20"
+                      <p-table #dt1 [value]="componentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="componentName" [resizableColumns]="true" [rows]="200"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                       
@@ -547,7 +547,7 @@
                       </ng-template>
                     </p-table>
                     <div class="flex justify-content-center">
-                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChangeJob($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChangeJob($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
                     </div>
             </div>
@@ -684,7 +684,7 @@
                   <hr class="mb-2 mt-1">
                   <div class="row">
                     <div class="col-xl-12 col-lg-12">
-                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="maintenanceClassificationId" [resizableColumns]="true" [rows]="20"
+                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="maintenanceClassificationId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -752,7 +752,7 @@
                         </ng-template>
                       </p-table>
                       <div class="flex justify-content-center">
-                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.CSMPageTotal}} entries" (onPageChange)="onPageChangeCSM($event)" [rows]="rows"  [totalRecords]="this.CSMPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.CSMPageTotal}} entries" (onPageChange)="onPageChangeCSM($event)" [rows]="rows"  [totalRecords]="this.CSMPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                     </div>
 
                     </div>
@@ -850,7 +850,7 @@
                 </form>
                 <div class="row">
                   <div class="col-xl-12 col-lg-12">
-                      <p-table #dt1 [value]="sparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="spareLinkId" [resizableColumns]="true" [rows]="20"
+                      <p-table #dt1 [value]="sparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="spareLinkId" [resizableColumns]="true" [rows]="200"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                        [(selection)]="selectionspares" 
@@ -930,7 +930,7 @@
                       </ng-template>
                     </p-table>
                     <div class="flex justify-content-center">
-                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.SparePageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.SparePageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.SparePageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.SparePageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
                   </div>
     
@@ -1034,7 +1034,7 @@
                   <div class="col-xl-12 col-lg-12">
                     <div id="" class="table-responsive scrollbar">
 
-                      <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentLinkingId" [resizableColumns]="true" [rows]="20"
+                      <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentLinkingId" [resizableColumns]="true" [rows]="200"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                        [(selection)]="selectionattachment" 
@@ -1139,7 +1139,7 @@
                       </ng-template>
                     </p-table>
                     <div class="flex justify-content-center">
-                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAttach}} entries" (onPageChange)="onPageChangeAttachment($event)" [rows]="rows"  [totalRecords]="this.PageTotalAttach" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                      <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAttach}} entries" (onPageChange)="onPageChangeAttachment($event)" [rows]="rows"  [totalRecords]="this.PageTotalAttach" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
                     </div>
                   </div>
@@ -1219,7 +1219,7 @@
             <div class="row mb-2">
               <div class="col">
                 <label>CSM Maintenances </label> <br> 
-                <p-table #dt1 [value]="dataSourceCSM"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="classificationName" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSourceCSM"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="classificationName" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionAss" 
@@ -1369,7 +1369,7 @@
             <div class="row mb-2">
               <div class="col">
                 <label>Spare Parts </label> <br>
-                <p-table #dt1 [value]="dataSourceAss"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryCode" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSourceAss"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryCode" [resizableColumns]="true" [rows]="200"
                 responsiveLayout="stack"
                 styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                  [(selection)]="selectionAss" 

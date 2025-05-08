@@ -22,7 +22,7 @@ export class ClassificationSocietyComponent implements OnInit{
   dataSource:any[]; rights:RightsModel;selection:any[]; 
   selectedIndex: any;page: number = 1;
   PageTotal: any; pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private router:Router,public dialog: DialogService, private swal: SwalToastService) { }
 

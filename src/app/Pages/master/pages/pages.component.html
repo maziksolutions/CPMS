@@ -147,7 +147,7 @@
 <div class="card mb-3">
 
     <div class="card-body">
-            <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="pageId" [resizableColumns]="true" [rows]="20"
+            <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="pageId" [resizableColumns]="true" [rows]="200"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
              [(selection)]="selection" 
@@ -230,7 +230,7 @@
             </ng-template>
           </p-table>
           <div class="flex justify-content-center">
-            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
         </div>
     </div>
 </div>
@@ -347,7 +347,7 @@
 
                     <div class="row mb-2">
                         <div class="col mt-3">
-                            <p-table #dt1 [value]="notificationDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="frequency" [resizableColumns]="true" [rows]="20"
+                            <p-table #dt1 [value]="notificationDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="frequency" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="notificationSelection" 
@@ -418,7 +418,7 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalNotification}} entries" (onPageChange)="onPageChangeNotificationData($event)" [rows]="rows"  [totalRecords]="this.PageTotalNotification" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalNotification}} entries" (onPageChange)="onPageChangeNotificationData($event)" [rows]="rows"  [totalRecords]="this.PageTotalNotification" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                 </div>
                         </div>
                     </div>
@@ -521,7 +521,7 @@
 
                     <div class="row mb-2">
                         <div class="col mt-3">
-                            <p-table #dt1 [value]="alertDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="alertName" [resizableColumns]="true" [rows]="20"
+                            <p-table #dt1 [value]="alertDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="alertName" [resizableColumns]="true" [rows]="200"
                             responsiveLayout="stack"
                             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                              [(selection)]="alertSelection" 
@@ -561,7 +561,7 @@
                             </ng-template>
                           </p-table>
                           <div class="flex justify-content-center">
-                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAlert}} entries" (onPageChange)="onPageChangeAlert($event)" [rows]="rows"  [totalRecords]="this.PageTotalAlert" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAlert}} entries" (onPageChange)="onPageChangeAlert($event)" [rows]="rows"  [totalRecords]="this.PageTotalAlert" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                         </div>
                         </div>
                     </div>

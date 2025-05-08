@@ -53,7 +53,7 @@
 
   <div class="card mb-3">
     <div class="card-body">
-              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
+              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   >
@@ -167,10 +167,10 @@
                   </ng-template>
                 </p-table>
                 <div *ngIf="SimplePagination == 'Yes'" class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                 </div>
                 <div *ngIf="SearchPagination == 'Yes'" class="flex justify-content-center">
-                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch"  [totalRecords]="this.PageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch"  [totalRecords]="this.PageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
               </div>
     </div>
 </div>
@@ -348,7 +348,7 @@
     <div class="card-body fs--1 collapse" id="check"> 
         <div class="row">
           <div class="col-xl-12 col-lg-12">
-            <p-table #table [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="20"
+            <p-table #table [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="200"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             
@@ -436,7 +436,7 @@
 </div>
   <hr class="m-0">
   <div class="card-body fs--1 collapse" id="spare">     
-        <p-table #table [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderSpareId" [resizableColumns]="true" [rows]="20"
+        <p-table #table [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderSpareId" [resizableColumns]="true" [rows]="200"
         responsiveLayout="stack"
         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
         

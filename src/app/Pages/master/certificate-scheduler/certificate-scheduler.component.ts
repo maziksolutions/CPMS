@@ -19,9 +19,9 @@ export class CertificateSchedulerComponent implements OnInit{
   index: any = null;filteredCountries: any[];   LocationPortList: any[] = [];
   ConvenientPortsList: { locationId: number, fullName: string }[] = [];
   lastIndex = -1;positions:any;selectedLocationPort: { locationId: number, fullName: string }[] = [];
-  notificationForm:FormGroup;notifications:any[];notificationRows: number = 20;
+  notificationForm:FormGroup;notifications:any[];notificationRows: number = 200;
   certificateGroupForm:FormGroup;searchForm:FormGroup;certificateGroupDataSource:any[]; PageTotalCertificateGroup: number;flag; pkey: number = 0;flagCertificateGroup;selectedIndex: any;selected: any[];VesselCertificateForm:FormGroup;
-  rows: number = 20; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
+  rows: number = 200; pageNumber: number = 0; page: number = 1; selectionCertificateGroup:any[];
   certificateLinkForm:FormGroup;dataSourceFilterCertificates:any[]; selectionFilterCertificates:any[];
   dataSourceGroups:any[];dataSourcelinkedCertificates:any[];linkedVessels:any[];
   HasIntermediateData:boolean=false;vessels:any[];selectionVessels:any[];CertificateScheduleData:boolean=false;
@@ -30,7 +30,7 @@ export class CertificateSchedulerComponent implements OnInit{
   selectedGroup: any;flags:any[];certificateSchedules:any[];disablehasIntermediateInputs:boolean=false;disablehasAnnualInputs:boolean=false;IsEquipment:boolean=false;IsCertificate:boolean=false;IsSurvey:boolean=false;
   CertificateScheduleId: any;LinkedVesselPageTotal: number=0;MonthlyDrop:boolean=false;WeeklyDrop:boolean=false;
   CertificateGroupLinkId: any;rights: RightsModel;totalVessels: number=0;
-  linkedVesselRows: number = 20;linkedVesselFlag;ShowDateInput:boolean=false;
+  linkedVesselRows: number = 200;linkedVesselFlag;ShowDateInput:boolean=false;
   linkedVesselPageNumber: number = 0;selectApplies: string[] = [];IsAlert:boolean=false;selectWhenDays: string[] = [];
   filterCertificateTotal:number=0;selectedApplies: string[] = [];IsEmail:boolean=false;selectedWhenDays: string[] = [];I
   dropdownAppliesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedWhenWeeks: string[] = [];

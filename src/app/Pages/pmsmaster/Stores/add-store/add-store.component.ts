@@ -41,7 +41,7 @@ export class AddStoreComponent implements OnInit{
     listOfFiles: any[] = [];  fileToUpload: File;fileUrl;
   attachTotal: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
     constructor(private fb: FormBuilder,private route: ActivatedRoute,
       private exportExcelService: ExportExcelService, private router: Router,private userManagementService: UserManagementService,
       private pmsService: PmsgroupService, private unitService: UnitmasterService, private typeService: TypemasterService,

@@ -22,7 +22,7 @@ export class JobGroupComponent implements OnInit{
   dataSource:any[];rights:RightsModel; searchForm: FormGroup;
   selection:any[];selectedIndex: any;
   PageTotal: any;pageNumber: number = 0;
-  rows: number = 20;   page: number = 1;
+  rows: number = 200;   page: number = 1;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,
     private router:Router,public dialog: DialogService,private userManagementService: UserManagementService) { }

@@ -164,7 +164,7 @@
 
 
       <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1">
-        <p-table #dt1 [value]="makers"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="makerId" [resizableColumns]="true" [rows]="20"
+        <p-table #dt1 [value]="makers"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="makerId" [resizableColumns]="true" [rows]="200"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             >
@@ -205,7 +205,7 @@
             <div  class="card-body viewArea3 scrollbar">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12">
-                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="50vh" dataKey="shipComponentName" [resizableColumns]="true" [rows]="20"
+                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="50vh" dataKey="shipComponentName" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   >
@@ -318,13 +318,13 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                    <p-paginator *ngIf="this.sfm.types.value=='Hierarchy' && this.SearchPagination != 'Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="pageSize"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                    <p-paginator *ngIf="this.sfm.types.value=='Hierarchy' && this.SearchPagination != 'Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="pageSize"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                       </div>
                       <div *ngIf="this.sfm.types.value=='Maker' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
-                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalMaker}} entries" (onPageChange)="onPageChange($event)" [rows]="makerpageSize"  [totalRecords]="this.pageTotalMaker" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalMaker}} entries" (onPageChange)="onPageChange($event)" [rows]="makerpageSize"  [totalRecords]="this.pageTotalMaker" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                           </div>
                           <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
-                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                               </div>
                     </div>
                   </div>
@@ -693,7 +693,7 @@
                    </div>
                    <div class="tab-pane fade" id="tab2" role="tabpanel">
 
-                      <p-table #dt1 [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobName" [resizableColumns]="true" [rows]="20"
+                      <p-table #dt1 [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobName" [resizableColumns]="true" [rows]="200"
                       responsiveLayout="stack" [showCurrentPageReport]="true"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                       [paginator]="true"
@@ -796,7 +796,7 @@
                     </p-table>
                   </div>
                   <div class="tab-pane fade" id="tab3" role="tabpanel">
-                      <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="20"
+                      <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="200"
                       responsiveLayout="stack" [showCurrentPageReport]="true"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                       [paginator]="true"
@@ -892,7 +892,7 @@
                   <div class="tab-pane fade" id="tab4" role="tabpanel">
                     <div class="card mb-3">
                       <div class="card-body">
-                            <p-table #dt1 [value]="dataCompletedSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
+                            <p-table #dt1 [value]="dataCompletedSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
                             responsiveLayout="stack"
                             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                               [paginator]="true"
@@ -999,7 +999,7 @@
                   <div class="tab-pane fade" id="tab5" role="tabpanel">
                     <div class="row">
                       <div class="col-xl-12 col-lg-12">
-                            <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
+                            <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
                             responsiveLayout="stack"
                             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                             [paginator]="true"
@@ -1067,7 +1067,7 @@
                   <div class="tab-pane fade" id="tab6" role="tabpanel">
                     <div class="row">
                       <div class="col-xl-12 col-lg-12">
-                        <p-table #dt1 [value]="sepData"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
+                        <p-table #dt1 [value]="sepData"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
                   <ng-template pTemplate="header">
                     <tr>
                   <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
@@ -1485,7 +1485,7 @@
     <div class="card-body fs--1 collapse" id="check"> 
         <div class="row">
           <div class="col-xl-12 col-lg-12">
-            <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="20"
+            <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    
@@ -1568,7 +1568,7 @@
 </div>
   <hr class="m-0">
   <div class="card-body fs--1 collapse" id="spare">
-        <p-table #dt1 [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="rob" [resizableColumns]="true" [rows]="20"
+        <p-table #dt1 [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="rob" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   

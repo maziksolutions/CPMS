@@ -251,9 +251,9 @@
 
               <p-table #dt1 [value]="dataSourceRenewalHistory" [rowHover]="true" [scrollable]="true"
                 scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true"
-                [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
+                [rows]="100" responsiveLayout="stack" [showCurrentPageReport]="true"
                 currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-                [rowsPerPageOptions]="[10,20,40,60]" responsiveLayout="stack" [paginator]="true"
+                [rowsPerPageOptions]="[100,200,400,600]" responsiveLayout="stack" [paginator]="true"
                 styleClass="minHeight p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
                 <ng-template pTemplate="header">
                   <tr>
