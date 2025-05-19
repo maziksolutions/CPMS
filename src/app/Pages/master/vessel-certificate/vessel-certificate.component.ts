@@ -20,7 +20,7 @@ declare let Swal, $: any;
 export class VesselCertificateComponent implements OnInit {
   certificateForm: FormGroup; flag; pkey: number = 0; 
   dataSource:any[];rights: RightsModel; searchForm: FormGroup;
-  rows: number = 20; pageNumber: number = 0;
+  rows: number = 200; pageNumber: number = 0;
   selection:any[];page: number = 1;
   selectedIndex: any;
   PageTotal: number;

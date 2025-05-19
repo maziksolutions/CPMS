@@ -29,7 +29,7 @@ export class CounterMasterComponent implements OnInit{
   targetLoc: any;
   rights:RightsModel;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService,private vesselManagementService:VesselManagementService) { }

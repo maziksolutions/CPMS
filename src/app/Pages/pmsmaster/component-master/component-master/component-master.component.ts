@@ -28,7 +28,7 @@ export class ComponentMasterComponent implements OnInit{
   PageTotal: any;
   ComponentId: any; 
   Id: any;pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router:Router,
      private pmsService: PmsgroupService, private route: ActivatedRoute,public dialog: DialogService,

@@ -42,3 +42,6 @@
 ::ng-deep .p-dropdown-clear-icon {
 margin-top: -.45rem !important;
 }
+label{
+  font-weight: 600 !important;
+}

@@ -28,7 +28,7 @@ export class SpareMasterComponent implements OnInit {
   PageTotal: any;
   Id: any;
   SpareId: any;pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router:Router,public dialog: DialogService,
      private pmsService: PmsgroupService,  private route: ActivatedRoute,

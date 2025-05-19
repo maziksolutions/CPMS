@@ -27,7 +27,7 @@ declare let $: any;
 export class PmsOverviewComponent implements OnInit {
   searchForm: FormGroup; CounterNameData: any;
   ShipCompId: any = 0; workingPositions: any;
-  pageSize = 20; pageSizeS = 20; makerpageSize = 20; completedPageSize = 20; currentPageMaker = 0; currentPage = 0; currentPageS = 0; page: number = 1; pageTotal: number = 0; pageTotalMaker: number = 0; spageTotal: number;
+  pageSize = 200; pageSizeS = 200; makerpageSize = 200; completedPageSize = 200; currentPageMaker = 0; currentPage = 0; currentPageS = 0; page: number = 1; pageTotal: number = 0; pageTotalMaker: number = 0; spageTotal: number;
   dataSource: any[];
   vessels: any; searchString: any = "";
   FilterToggle: string = '9'; activeMaker: any;

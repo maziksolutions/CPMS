@@ -25,7 +25,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
  flag;fileUrl;FileName: string = "Choose file";
  dataSource:any[];  userData:any[];
  attachmenttypelist : any;
- selectionattachment:any[]; rows: number = 20;
+ selectionattachment:any[]; rows: number = 200;
  attachmentdataSource:any[];
  myFiles:string [] = [];pageNumber: number = 0;
  fileList: File[] = [];  PageTotal: any;

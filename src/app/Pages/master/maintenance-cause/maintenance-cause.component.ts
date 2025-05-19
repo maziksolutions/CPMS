@@ -29,7 +29,7 @@ export class MaintenanceCauseComponent implements OnInit{
   causeForm: FormGroup;
   rights:RightsModel;
   pageNumber: number = 0;
-   rows: number = 20;   page: number = 1;
+   rows: number = 200;   page: number = 1;
     PageTotal: any;
   constructor(private fb: FormBuilder,
     private pmsGroupService: PmsgroupService,
@@ -55,9 +55,9 @@ export class MaintenanceCauseComponent implements OnInit{
       //var userId = this.authStatusService.userId();
       this.causeForm = this.fb.group({
         maintenanceCauseId: ['0'],
-        maintenanceCause: ['', [Validators.required]],
-        type: ['', [Validators.required]]
-  
+        maintenanceCause: ['', [Validators.required]],      
+        type: ['', [Validators.required]],
+        description:[''] 
   
       });
   

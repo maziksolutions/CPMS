@@ -58,15 +58,6 @@
                         </div>
                         
                         </div>
-
-
-
-
-
-
-
-
-
                       </div>
                     </form>
                   </div>
@@ -128,7 +119,7 @@
               </ng-template>
             </p-table>
             <div class="justify-content-center">                        
-              <p-paginator [rows]="pageSize" [totalRecords]="this.spareAssemblypageTotal" (onPageChange)="onPageChange($event)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[20, 50, 100]" 
+              <p-paginator [rows]="pageSize" [totalRecords]="this.spareAssemblypageTotal" (onPageChange)="onPageChange($event)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[200, 500, 1000]" 
                   currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>          
             </div>
                           </div>
@@ -396,7 +387,7 @@
                   </div>
                   <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Spare' ||type.value=='Component'||type.value=='Location'">
 
-                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="shipSpareId" [resizableColumns]="true" [rows]="20"
+                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="58vh" dataKey="shipSpareId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -567,44 +558,44 @@
                       
                       <div *ngIf="(type.value=='Spare') && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                        <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                        <p-paginator [rows]="rows" [totalRecords]="this.pageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                         currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                     </div>
                     <div *ngIf="(type.value=='Spare') && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="rowsKey" [totalRecords]="this.pageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
 
                   <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="{first} - {last} of {totalRecords}" (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS" [totalRecords]="this.pageTotalSideSearch"   [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="{first} - {last} of {totalRecords}" (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS" [totalRecords]="this.pageTotalSideSearch"   [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                      [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
 
                     <div *ngIf="type.value=='Component' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="pageSizeComp" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="pageSizeComp" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
                   <div *ngIf="type.value=='Component' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [rows]="pageSizeCompKey" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [rows]="pageSizeCompKey" [totalRecords]="this.ComponentPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
                     <div *ngIf="type.value=='Location' && this.sfm.keyword.value=='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="pageSizeLocation" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="pageSizeLocation" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChanged($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
                   <div *ngIf="type.value=='Location' && this.sfm.keyword.value!='' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [rows]="pageSizeLocationKey" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [rows]="pageSizeLocationKey" [totalRecords]="this.LocationPageTotal" (onPageChange)="pageChangedKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
                     </div>
                     <div class="card-body" style="height: 68vh !important;" *ngIf="type.value=='Store'">
-                       <p-table #dt1 [value]="dataSourceStore"  [rowHover]="true" [scrollable]="true" scrollHeight="60vh" dataKey="shipStoreId" [resizableColumns]="true" [rows]="20"
+                       <p-table #dt1 [value]="dataSourceStore"  [rowHover]="true" [scrollable]="true" scrollHeight="60vh" dataKey="shipStoreId" [resizableColumns]="true" [rows]="200"
                        responsiveLayout="stack"
                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                         [(selection)]="selection" 
@@ -723,12 +714,12 @@
                     </div> -->
                     <div *ngIf="(type.value=='Store') && this.sfm.keyword.value=='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
-                      <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                      <p-paginator [rows]="pageSizeStore" [totalRecords]="this.pageStoreTotal" (onPageChange)="onPageChangeStore($event,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                       currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                   </div>
                   <div *ngIf="(type.value=='Store') && this.sfm.keyword.value!='' && this.SearchPaginationStore != 'Yes'" class="flex justify-content-center">
 
-                    <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 20, 40,60,100]" 
+                    <p-paginator [rows]="pageSizeStoreKey" [totalRecords]="this.pageStoreTotal" (onPageChange)="pageChangedStoreKeyword($event,type.value,this.VesselId)" [showCurrentPageReport]="true" [rowsPerPageOptions]="[ 200, 400,600,1000]" 
                     currentPageReportTemplate="{first} - {last} of {totalRecords}" [showPageLinks]="false" [showFirstLastIcon]="false" ></p-paginator>
                 </div>
 
@@ -1273,7 +1264,7 @@
         <div class="form">
           <div class="row mb-3">
             <div class="col">
-              <p-table #dt1 [value]="dataComponentSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="68vh" dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="20"
+              <p-table #dt1 [value]="dataComponentSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="68vh" dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="200"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
              
@@ -1396,7 +1387,7 @@
               </ng-template>
             </p-table>
             <div class="flex justify-content-center">
-              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.componentSpareTotal}} entries" (onPageChange)="onPageChangeCompnentsLinkSpare($event)" [rows]="rowsCompnentsLinkSpare"  [totalRecords]="this.componentSpareTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.componentSpareTotal}} entries" (onPageChange)="onPageChangeCompnentsLinkSpare($event)" [rows]="rowsCompnentsLinkSpare"  [totalRecords]="this.componentSpareTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
           </div>
             </div>
           </div>

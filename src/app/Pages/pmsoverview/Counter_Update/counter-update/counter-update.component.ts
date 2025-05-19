@@ -28,12 +28,12 @@ export class CounterUpdateComponent implements OnInit {
   searchForm: FormGroup;
   fullVesselList: any;
   counterUpdateForm: FormGroup;
-  pageSizeOptions: number[] = [20, 40, 60, 100]; pageTotal: number;
+  pageSizeOptions: number[] = [200, 400, 600, 1000]; pageTotal: number;
   dataSource: any[];
   manualHours: any;
   myFleet: any;
   counterName: any;
-  pageSize = 20;
+  pageSize = 200;
   lastUpdateDate: any;
   defaultFleetId: any;
   currentCounter: any;
@@ -47,7 +47,7 @@ export class CounterUpdateComponent implements OnInit {
   SiteVesselName: string;
   lastUpdateDate2: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   FleetId: string | null;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,private ngxUiLoaderService:NgxUiLoaderService) { }

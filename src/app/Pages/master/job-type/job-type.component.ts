@@ -27,7 +27,7 @@ export class JobTypeComponent  implements OnInit{
   postPoneToggle: boolean = true;
   selectedIndex: number; 
   PageTotal: any; pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   // selection = new SelectionModel<any>(true, []);
   selection:any[];
   

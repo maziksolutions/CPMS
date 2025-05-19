@@ -35,7 +35,7 @@ export class GroupMasterComponent implements OnInit{
   parentGroupName: any[];
   ShipId: any;pageNumber: number = 0;storePageNumber: number = 0;
   storeRows: number = 20;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,public dialog: DialogService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,
     private router: Router, private pmsgroupService: PmsgroupService, private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
 

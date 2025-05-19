@@ -16,7 +16,7 @@ export class PageCategoryComponent implements OnInit {
   searchForm: FormGroup;pageCategoryForm: FormGroup;flag; pkey: number = 0;
   dataSource:any[];selection:any[];selectedIndex: any; PageTotal: any; 
   pageNumber: number = 0;
-  rows: number = 20;page: number = 1;
+  rows: number = 200;page: number = 1;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService) { }

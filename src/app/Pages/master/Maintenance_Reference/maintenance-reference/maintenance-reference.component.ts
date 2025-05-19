@@ -23,7 +23,7 @@ export class MaintenanceReferenceComponent implements OnInit{
   dataSource:any[];searchForm: FormGroup;rights:RightsModel;
   referenceId:any;Id: any; selection:any[];  PageTotal: any;
   pageNumber: number = 0;
-  rows: number = 20;page: number = 1;
+  rows: number = 200;page: number = 1;
   constructor(private fb: FormBuilder,public dialog: DialogService,private router:Router,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,private route: ActivatedRoute) { }

@@ -58,7 +58,7 @@ export class AddMaintenanceComponent implements OnInit{
     //#endregion
     pageNumber: number = 0;
     myFiles: string[] = [];
-    rows: number = 20;
+    rows: number = 200;
   flagm: any;
   flagc: number;
   flags: number;
