@@ -119,10 +119,16 @@ export class SiteLayoutComponent implements OnInit {
 
   ngOnInit(): void {
     $(".disable-class").attr("disabled", false);
-    this.purchaseUrl = environment.purl;
+    this.targetLoc = environment.location;
+    if (this.targetLoc === 'Office') {
+      this.purchaseUrl = environment.pourl;
+    } else {
+      this.purchaseUrl = environment.pvurl;
+    }
+
     this.accountUrl = environment.aurl;
 
-    this.targetLoc = environment.location;
+
     this.userLoc = localStorage.getItem(Keys.site);
     this.userId = this.authStatusService.userId();
 
@@ -804,7 +810,7 @@ export class SiteLayoutComponent implements OnInit {
   }
   loadAlert() {
     this.alert = []
-    this.vendorService.getAlert('Purchase','tblPMRequisitions').subscribe(res => {
+    this.vendorService.getAlert('Purchase', 'tblPMRequisitions').subscribe(res => {
       if (res.status === true) {
         (document.getElementById('navbarDropdownAlert') as HTMLElement).classList.add("notification-indicator");
         this.alert = res.data;
@@ -819,7 +825,7 @@ export class SiteLayoutComponent implements OnInit {
         this.loadNotifications();
       }
     })
-  }  
+  }
   clearNotification() {
     if (this.selectedNotifications !== undefined) {
       if (this.selectedNotifications.length > 0) {

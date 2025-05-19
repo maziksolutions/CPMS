@@ -81,12 +81,17 @@ export class WelcomeComponent implements OnInit {
     private vesselManagementService: VesselManagementService, private vendorService: VendorService,
   ) { }
   ngOnInit(): void {
-    this.purchaseUrl = environment.purl;
+    this.targetLoc = environment.location;
+    if (this.targetLoc === 'Office') {
+      this.purchaseUrl = environment.pourl;
+    } else {
+      this.purchaseUrl = environment.pvurl;
+    }
     this.accountUrl = environment.aurl;
     this.qhseUrl = environment.qurl;
     this.techUrl = environment.turl;
 
-    this.targetLoc = environment.location;
+
 
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({

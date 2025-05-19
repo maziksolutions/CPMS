@@ -32,8 +32,8 @@ export class InventoryExplorerComponent {
   pageSizeLocation: number = 20; pageSizeLocationKey: number = 20;
   currentLocationPage = 0; currentLocationPageKey = 0; rows: number = 20; rowsKey: number = 20; currentPage = 0; page: number = 1; pageTotal: number = 0; spareAssemblypageTotal: number; pageSasseTotal: number; pageStoreTotal: number = 0; pageStoreTotalSideSearch: number = 0; groups: any;
   spareCurrentPage: number = 0; searchString: any = "";
-  searchString2: any = ""; spareAssemblies: any[]; storeLinkedDataSource: any[]; dataStockReconciliation: any[];inventoryTypes:any;
-  dataStoreReconciliation: any[];currentPageS = 0;pageSizeS = 200;currentPageStore = 0;pageSizeStores = 200;
+  searchString2: any = ""; spareAssemblies: any[]; storeLinkedDataSource: any[]; dataStockReconciliation: any[]; inventoryTypes: any;
+  dataStoreReconciliation: any[]; currentPageS = 0; pageSizeS = 200; currentPageStore = 0; pageSizeStores = 200;
   dataSourceStockReconciliation: any[]; dataSource: any[];
   dataComponentSpareSource: any[];
   dataSourceStore: any[]; vessels: any; checkvessels: boolean = false;
@@ -64,8 +64,8 @@ export class InventoryExplorerComponent {
   aaaAddTCart: any; cartDataSource: any[];
   totaldiff: number = 0;
   ShipSpareId: any; rowsCompnentsLinkSpare: number = 200;
-  dropType: any;spareAssembliesDrop: any;
-  locationType: any;categories: any;
+  dropType: any; spareAssembliesDrop: any;
+  locationType: any; categories: any;
   SearchPagination: string;
   pageTotalSideSearch: any;
   SearchPaginationStore: string;
@@ -83,13 +83,13 @@ export class InventoryExplorerComponent {
   public dataSourceTree: any; ShipId: any; ComponentId: any; componentForm: FormGroup; linkedJob: any;
   linkedSpare: any; footPrint: any; activeNode: any; requisitionCarts: any[];
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
-  pageNumberSpare: number = 0;selectedShipIds:any[];
+  pageNumberSpare: number = 0; selectedShipIds: any[];
   rowsSpare: number = 200; pageNumberStore: number = 0; pageNumberStoreKey: number = 0;
 
   searchFormViewCart: FormGroup;
   currentPageVC: number = 0; // The current page for pagination
   pageSizeVC: number = 200; // Items per page
-  totalRecords:number=0;
+  totalRecords: number = 0;
 
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService, private typemasterService: TypemasterService, private unitmasterService: UnitmasterService,
@@ -97,7 +97,12 @@ export class InventoryExplorerComponent {
 
   ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
-    this.purchaseUrl = environment.purl;
+    this.targetLoc = environment.location;
+    if (this.targetLoc === 'Office') {
+      this.purchaseUrl = environment.pourl;
+    } else {
+      this.purchaseUrl = environment.pvurl;
+    }
     this.userId = localStorage.getItem(Keys.userId);;
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
@@ -105,7 +110,7 @@ export class InventoryExplorerComponent {
       this.router.navigateByUrl('/login');
     };
 
-    this.targetLoc = environment.location;
+
     if (environment.location == 'Vessel')
       this.vesselName = environment.vesselname;
 
@@ -768,7 +773,7 @@ export class InventoryExplorerComponent {
       this.csfm.shipId.setValue(shipId);
       this.csfm.keyword.setValue(this.sfm.keyword.value);
       this.csfm.excel.setValue('False');
-       this.isStore = false;
+      this.isStore = false;
       this.shipmasterService.GetspareassemblylistByKeyword(this.ComponentSearchForm.value)
         .subscribe((response) => {
           if (response.status) {
@@ -1218,17 +1223,17 @@ export class InventoryExplorerComponent {
         return;
       }
       else {
-          Swal.fire({
-            title: 'Are you sure?',
-            text: 'you want to items add to cart',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-          }).then((result) => {          
-            if (result.value) {             
-              let cartJson: any[] = [];              
-              this.selection?.forEach((item) => {              
+        Swal.fire({
+          title: 'Are you sure?',
+          text: 'you want to items add to cart',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            let cartJson: any[] = [];
+            this.selection?.forEach((item) => {
               cartJson.push({
                 shipSpareId: item.shipSpareId,
                 shipComponentSpareId: item.shipComponentSpareId,
@@ -1237,23 +1242,23 @@ export class InventoryExplorerComponent {
                 createdBy: localStorage.getItem(Keys.userId)
               });
             });
-              const formData = new FormData();            
-              formData.append('data', JSON.stringify(cartJson));
-              this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
-                if (data.message) {
-                  this.swal.success('Cart updated successfully.')
-                  this.selection = [];
-                  this.CloseAddToCartModal();
-                  this.CloseStoreCart();
-                  // this.CloseStockReconciliationModal();        
-                }
-              
-            // })
-          });
-    
-            }
-          })
-    
+            const formData = new FormData();
+            formData.append('data', JSON.stringify(cartJson));
+            this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
+              if (data.message) {
+                this.swal.success('Cart updated successfully.')
+                this.selection = [];
+                this.CloseAddToCartModal();
+                this.CloseStoreCart();
+                // this.CloseStockReconciliationModal();        
+              }
+
+              // })
+            });
+
+          }
+        })
+
       }
     }
     else {
