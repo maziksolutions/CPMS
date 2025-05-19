@@ -17,27 +17,45 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { DefectComponent } from './defect/defect.component';
 import { SEPComponent } from './sep/sep.component';
 import { SepAddComponent } from './sep/sep-add/sep-add.component';
+import { PurchaseTrackingComponent } from './purchase-tracking/purchase-tracking.component';
+import { RequisitionListComponent } from './requisition-list/requisition-list.component';
+import { RequisitionNewComponent } from './new-requisition/requisition-new.component';
+import { MaterialListComponent } from './material-list/material-list.component';
+import { MaterialReceiptComponent } from './material-receipt/material-receipt.component';
+import { VesselMaterialListComponent } from './vessel-material-list/vessel-material-list.component';
+import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
 
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
-children:[
-  {path: 'counterUpdate/:id/:vesselId/:vesselGroupId',component: CounterUpdateComponent ,canActivate:[Guard]},
-  { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent,canActivate:[Guard]},
-  { path: 'completedMaintenances', component: CompletedMaintenancesComponent,canActivate:[Guard]},
-  { path: 'maintenanceForecast', component: MaintenanceForecastComponent,canActivate:[Guard]},
-  { path: 'defect', component: DefectComponent,canActivate:[Guard]},
-  { path: 'FileExplorer', component: FileExplorerComponent,canActivate:[Guard]},
-  { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent,canActivate:[Guard]},
-  { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent,canActivate:[Guard]},
-  { path: 'pmsOverview', component: PmsOverviewComponent,canActivate:[Guard]},
-  { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent,canActivate:[Guard]},
-  { path: 'certificateExplorer/:id', component: CertificateExplorerComponent,canActivate:[Guard]},
-  { path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
-  { path: 'dashboard', component: DashboardComponent,canActivate:[Guard]},
-  { path: 'sep', component: SEPComponent,canActivate:[Guard]},
-  { path: 'addSEP/:id/:vesselId', component: SepAddComponent,canActivate:[Guard]},
-]
+    children: [
+      { path: 'counterUpdate/:id/:vesselId/:vesselGroupId', component: CounterUpdateComponent, canActivate: [Guard] },
+      { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent, canActivate: [Guard] },
+      { path: 'completedMaintenances', component: CompletedMaintenancesComponent, canActivate: [Guard] },
+      { path: 'maintenanceForecast', component: MaintenanceForecastComponent, canActivate: [Guard] },
+      { path: 'defect', component: DefectComponent, canActivate: [Guard] },
+      { path: 'FileExplorer', component: FileExplorerComponent, canActivate: [Guard] },
+      { path: 'InventoryExplorer/:id/:vesselId', component: InventoryExplorerComponent, canActivate: [Guard] },
+      { path: 'jobCompletion/:forcastId/:id', component: JobCompletionComponent, canActivate: [Guard] },
+      { path: 'pmsOverview', component: PmsOverviewComponent, canActivate: [Guard] },
+      { path: 'addDefectManagement/:id/:vesselId', component: AddDefectManagementComponent, canActivate: [Guard] },
+      { path: 'certificateExplorer/:id', component: CertificateExplorerComponent, canActivate: [Guard] },
+      { path: 'certificateDetail/:id', component: CertificateDetailComponent, canActivate: [Guard] },
+      { path: 'dashboard', component: DashboardComponent, canActivate: [Guard] },
+      { path: 'sep', component: SEPComponent, canActivate: [Guard] },
+      { path: 'addSEP/:id/:vesselId', component: SepAddComponent, canActivate: [Guard] },
+      { path: 'RequisitionTracking', component: PurchaseTrackingComponent, canActivate: [Guard] },
+      { path: 'Requisitionslist', component: RequisitionListComponent, canActivate: [Guard]},
+      { path: 'RequisitionsNew', component: RequisitionNewComponent, canActivate: [Guard] },
+      {
+        path: 'RequisitionsNew/:requisitionId',
+        component: RequisitionNewComponent, canActivate: [Guard]
+      },
+      { path: 'materiallist', component: MaterialListComponent, canActivate: [Guard] },
+      { path: 'MaterialReceiptNew/:id', component: MaterialReceiptComponent, canActivate: [Guard] },
+      { path: 'vesselMaterialList', component: VesselMaterialListComponent, canActivate: [Guard] },
+      { path: 'vesselMaterial/:id', component: VesselMaterialCreateComponent, canActivate: [Guard] },
+    ]
   }
 ];
 

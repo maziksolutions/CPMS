@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { CalendarView, CalendarEvent, CalendarMonthViewDay } from 'angular-calendar';
 import { EventColor } from 'calendar-utils';
-import { RightsModel,files } from '../../Models/page-rights';
+import { RightsModel, files } from '../../Models/page-rights';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -43,7 +43,7 @@ export class MaintenanceForecastComponent implements OnInit {
   view: CalendarView = CalendarView.Month;
   viewMToP: CalendarView = CalendarView.Month;
   CalendarView = CalendarView;
-  viewDate: Date = new Date();files: any;
+  viewDate: Date = new Date(); files: any;
   directCardPageTotal: number = 0;
   postponePageTotalSearch: number;
   viewDate1: Date = new Date();
@@ -53,7 +53,7 @@ export class MaintenanceForecastComponent implements OnInit {
     action: string;
     event: CalendarEvent;
   };
-  fileDefectId:any;fileShipComponentJobLinkId:any;
+  fileDefectId: any; fileShipComponentJobLinkId: any;
   MtoPtilesType: any;
   datasourceCalMtoP: any[];
   directTilesType: string;
@@ -70,22 +70,22 @@ export class MaintenanceForecastComponent implements OnInit {
   MaintenanceDirectSearchForm: FormGroup; defectForm: FormGroup;
   WorkOrderSearchForm: FormGroup;
   pkey: number = 0; currentCardPage = 0;
-  SearchPaginationWO: string;  defectAttachmentpkey: number = 0;
-  PostponeJobSearchForm: FormGroup;DefectPostponeDetail: any;JobPostponeDetail: any;
-  postponeDataSource: any[];postponeDefectsDataSource: any[];
+  SearchPaginationWO: string; defectAttachmentpkey: number = 0;
+  PostponeJobSearchForm: FormGroup; DefectPostponeDetail: any; JobPostponeDetail: any;
+  postponeDataSource: any[]; postponeDefectsDataSource: any[];
   dataDirectJobSource: any[];
   dataDirectJobSourceCalender: any[];
   dataWorkOrder: any[]; PageTotalDefectList: number = 0;
   datasourceCala: any[];
   dataMtoPCalender: any[];
-  dataWOrderCalender: any[];DefectPostponeId:any;
+  dataWOrderCalender: any[]; DefectPostponeId: any;
   pageDirectOptions: number[] = [20, 40, 60, 100];
   pagePlanOptions: number[] = [20, 40, 60, 100];
   pageWorkOptions: number[] = [20, 40, 60, 100];
   pagePostOptions: number[] = [20, 40, 60, 100];
-  flagWorkOrder; flagAttac;flagDefectAttac;
+  flagWorkOrder; flagAttac; flagDefectAttac;
   selection: any[];
-  selectionPostpone: any[];selectionDefectPostpone: any[];
+  selectionPostpone: any[]; selectionDefectPostpone: any[];
   selectionDir: any[];
   selectionPost: any[];
   safetyProcedureData: any; operationalProcData: any;
@@ -107,7 +107,7 @@ export class MaintenanceForecastComponent implements OnInit {
   componentData: any;
   flagPostpone;
   flagDefectPostpone;
-  attachmentfrm: FormGroup;defectAttachmentfrm: FormGroup;jobAttachmentfrm: FormGroup;
+  attachmentfrm: FormGroup; defectAttachmentfrm: FormGroup; jobAttachmentfrm: FormGroup;
   //#region  Select Component
 
   selectComponent: string[] = [];
@@ -141,12 +141,12 @@ export class MaintenanceForecastComponent implements OnInit {
   directPageTotal: number; mToPlanPageTotalTiles: number;
   mToPlanPageTotal: number; mToPlanSearchPageTotal: number; MtPCalPageTotal: number; WOCalPageTotal: number; POCalPageTotal: number;
   workOrderPageTotal: number; workOrderPageTotalSearch: number;
-  postponePageTotal: number;postponeDefectPageTotal: number;
+  postponePageTotal: number; postponeDefectPageTotal: number;
   pageTotal: number; procedureReferenceData: any; documentReferenceData: any;
   dataDefectPostpone: any[];
   dataJobPlanSource: any[];
   dataJobPlanSource1: any[];
-  dataPostponeApprove: any[]; 
+  dataPostponeApprove: any[];
   dataDefectPostponeApprove: any[];
   jsaId: any;
   responsibilities: any;
@@ -172,7 +172,7 @@ export class MaintenanceForecastComponent implements OnInit {
   PostponeComponentCritical: boolean = false;
   MainCritical: boolean = false;
   MainOwnerEssential: boolean = false;
-  DirectMaintenanceCritical: boolean = false;DirectOwnerEssential: boolean = false;
+  DirectMaintenanceCritical: boolean = false; DirectOwnerEssential: boolean = false;
   WorkOrderMaintenanceCritical: boolean = false;
   PostponeMaintenanceCritical: boolean = false;
   DryDockToggle: boolean = false;
@@ -202,20 +202,20 @@ export class MaintenanceForecastComponent implements OnInit {
   selectionDefect: any[];
   dataSourceDefect: any[];
   deletetooltip: any;
-  attachmentdataSource: any[];defectAttachmentdataSource: any[];
+  attachmentdataSource: any[]; defectAttachmentdataSource: any[];
   JobPostponeId: any;
-  myFiles: string[] = [];defectmyFiles: string[] = [];
-  listOfFiles: any[] = []; SearchPaginationPO: string;SearchPaginationDefectPO: string;
-  FileName: string = "Choose file";jobApprovemyFiles: string[] = [];
-  fileList: File[] = [];defectlistOfFiles: any[] = [];  fileListDApprove: File[] = [];
-  attachmenttypelist: any;jobApprovelistOfFiles: any[] = [];
-  fileToUpload: File; fileUrl;fileListDefectPostpone: files[] = [];jobApprovefileList: File[] = [];
-  VesselsId: any;fileListDefectPostponeApproval: files[] = [];jobApprovefileToUpload: File;
-  targetLoc: string;fileUrlDefect;jobApproveFileName: string = "Choose file";fileListjobApprovePostponeApproval: files[] = [];
-  rights: RightsModel;jobfileList: File[] = [];
-  SearchPagination: string;jobfileToUpload: File;jobFileName: string = "Choose file";
-  CalendarPagination: string;jobdefectmyFiles: string[] = [];jobdefectlistOfFiles: any[] = [];
-  isDirectSearch: boolean;jobfileListDefectPostpone: files[] = [];
+  myFiles: string[] = []; defectmyFiles: string[] = [];
+  listOfFiles: any[] = []; SearchPaginationPO: string; SearchPaginationDefectPO: string;
+  FileName: string = "Choose file"; jobApprovemyFiles: string[] = [];
+  fileList: File[] = []; defectlistOfFiles: any[] = []; fileListDApprove: File[] = [];
+  attachmenttypelist: any; jobApprovelistOfFiles: any[] = [];
+  fileToUpload: File; fileUrl; fileListDefectPostpone: files[] = []; jobApprovefileList: File[] = [];
+  VesselsId: any; fileListDefectPostponeApproval: files[] = []; jobApprovefileToUpload: File;
+  targetLoc: string; fileUrlDefect; jobApproveFileName: string = "Choose file"; fileListjobApprovePostponeApproval: files[] = [];
+  rights: RightsModel; jobfileList: File[] = [];
+  SearchPagination: string; jobfileToUpload: File; jobFileName: string = "Choose file";
+  CalendarPagination: string; jobdefectmyFiles: string[] = []; jobdefectlistOfFiles: any[] = [];
+  isDirectSearch: boolean; jobfileListDefectPostpone: files[] = [];
   myFleet: any;
   fullVesselList: any;
   fleetVessel: any;
@@ -226,8 +226,8 @@ export class MaintenanceForecastComponent implements OnInit {
   NextScheduleDate: any;
   EstScheduleDate: any;
   AlternateFrequency: any;
-  Frequency: any;fileName:string;
-  fileSize:any;
+  Frequency: any; fileName: string;
+  fileSize: any;
   events: CalendarEvent[] = [];
   DueCounts: any;
   ClickDate: any;
@@ -236,7 +236,7 @@ export class MaintenanceForecastComponent implements OnInit {
   rowsMtoPlan: number = 20; rowsMtoPTiles: number = 20; rowsMtoPlanSearch: number = 20;
   rowsDirect: number = 20; rowsDirectCard: number = 20;
   rowsDirectSearch: number = 20;
-  rowsDirectCal: number = 20;pageNumberDefectPostpone: number = 0;
+  rowsDirectCal: number = 20; pageNumberDefectPostpone: number = 0;
   rowsMtoPCal: number = 20; rowsWOCal: number = 20; rowsPOCal: number = 20;
   rowsPostpone: number = 20; rowsDefectPostpone: number = 20;
   rows: number = 20; rowsDefect: number = 20;
@@ -301,13 +301,14 @@ export class MaintenanceForecastComponent implements OnInit {
 
 
   ngOnInit(): void {
+    debugger
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     };
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
-    this.Id= atob(this.route.snapshot.paramMap.get('id')!);
+    this.Id = atob(this.route.snapshot.paramMap.get('id')!);
     this.UserId = this.authStatusService.userId();
     // if (localStorage.getItem('JC') == 'True')
     // {
@@ -606,23 +607,19 @@ export class MaintenanceForecastComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.searchForm.controls.vesselId.setValue(environment.vesselId);
-    }
 
     this.loadRights();
     this.loadFleetVessels();
     this.loadUsers();
     this.targetLoc = environment.location;
-    if (environment.location == 'Vessel') {
+    if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
     }
-    
+
     this.isMultiSelectDisable = false;
-    
+
     this.loadCause();
     this.loadPriority();
 
@@ -632,12 +629,12 @@ export class MaintenanceForecastComponent implements OnInit {
 
 
   ngAfterViewInit() {
-    
+    debugger
     if (localStorage.getItem('JC') == 'True') {
       $('.nav-tabs a[href="#tab3"]').tab('show');
       $('#tablink3').addClass('active');
       this.activeTab = 'tab3';
-    }   
+    }
     else {
       //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show');
@@ -645,29 +642,28 @@ export class MaintenanceForecastComponent implements OnInit {
       this.activeTab = 'tab1';
 
     }
-    if (environment.location == 'Vessel') {
+    if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
-      this.vesselName = environment.vesselname;     
+      this.vesselName = environment.vesselname;
 
-      if (localStorage.getItem('JC') == 'True') {      
-      this.WorkOrderSearchForm.patchValue(JSON.parse(localStorage.getItem('searchWorkOrder') as string));
+      if (localStorage.getItem('JC') == 'True') {
+        this.WorkOrderSearchForm.patchValue(JSON.parse(localStorage.getItem('searchWorkOrder') as string));
         this.pageNumber = this.swofm.pageNumber.value;
-        this.rows = this.swofm.pageSize.value;  
-        this.IsRedirect=true;
+        this.rows = this.swofm.pageSize.value;
+        this.IsRedirect = true;
         this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
       }
-      else
-      {
-      this.loadDirectComponentJobLink(0);
+      else {
+        this.loadDirectComponentJobLink(0);
       }
       this.isMultiSelectDisable = true;
     }
-    else {      
-      this.filteredVessels();      
+    else {
+      this.filteredVessels();
     }
-      localStorage.setItem('JC', 'False');
-      localStorage.setItem('Def', 'False');
-      localStorage.setItem('DefPost', 'False');
+    localStorage.setItem('JC', 'False');
+    localStorage.setItem('Def', 'False');
+    localStorage.setItem('DefPost', 'False');
   }
   get sfm() { return this.searchForm.controls };
   get jpfm() { return this.JobPlanForm.controls };
@@ -682,7 +678,7 @@ export class MaintenanceForecastComponent implements OnInit {
   get cmtpfm() { return this.CalendarMtoPForm.controls };
   get cWOfm() { return this.CalendarWOForm.controls };
   get cPOfm() { return this.CalendarPostponeForm.controls };
-  
+
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
     this.dataJobPlanSource = this.selection;
@@ -1055,7 +1051,7 @@ export class MaintenanceForecastComponent implements OnInit {
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
-    }   
+    }
 
   }
 
@@ -1267,6 +1263,7 @@ export class MaintenanceForecastComponent implements OnInit {
 
   //#region  WorkorderSearch
   OnSubmitWorkOrderSearch(form: any) {
+    debugger
     this.isDirectSearch = true;
     if (this.swofm.dateType.value == undefined || this.swofm.dateType.value == false) {
       this.swofm.dateType.setValue(0);
@@ -1325,10 +1322,10 @@ export class MaintenanceForecastComponent implements OnInit {
     this.swofm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
     this.swofm.woComponentIds.setValue(this.selectWorkOrderComponent.join(','));
-       
-    if( this.IsRedirect!=true)
-    this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
-  
+
+    if (this.IsRedirect != true)
+      this.swofm.responsibilityWorkOrder.setValue(this.selectResponsibilityWorkOrder.join(','));
+
     this.swofm.groupWorkOrder.setValue(this.selectGroupWorkOrder.join(','));
 
     this.swofm.pageNumber.setValue(this.currentPage);
@@ -1337,6 +1334,7 @@ export class MaintenanceForecastComponent implements OnInit {
     localStorage.setItem('searchWorkOrder', JSON.stringify(this.WorkOrderSearchForm.getRawValue()));
     this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
       .subscribe((response) => {
+        debugger
         this.SearchPaginationSearchWO = 'Yes';
         this.SearchPaginationWO = 'No';
         this.CalendarPaginationWO = 'No';
@@ -1556,7 +1554,7 @@ export class MaintenanceForecastComponent implements OnInit {
         (error) => {
           console.log(error);
         })
-  } 
+  }
   loadUsers() {
     this.userManagementService.getUser(0)
       .subscribe((response) => {
@@ -1863,24 +1861,24 @@ export class MaintenanceForecastComponent implements OnInit {
     $("#openModal").modal('hide');
   }
 
- 
-  openModalJobPostponeDetail(id){
+
+  openModalJobPostponeDetail(id) {
     $("#openModalJobPostponeDetail").modal('show');
     this.getJobPostponeDetail(id);
   }
   CloseModalJobPostponeDetail() {
     $("#openModalJobPostponeDetail").modal('hide');
   }
-  getJobPostponeDetail(id){
+  getJobPostponeDetail(id) {
     this.shipmasterService.GetJobPostponeDetailById(id)
-    .subscribe((response) => {
-      if (response.status) {
-        this.JobPostponeDetail=response.data;
-      }
-      else {
-        
-      }
-    });
+      .subscribe((response) => {
+        if (response.status) {
+          this.JobPostponeDetail = response.data;
+        }
+        else {
+
+        }
+      });
   }
   loadComponentJobLinkById(ShipComponentJobLinkId) {
     this.shipmasterService.GetmaintenanceForecastById(ShipComponentJobLinkId)
@@ -2183,8 +2181,8 @@ export class MaintenanceForecastComponent implements OnInit {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsDirect);
 
-    this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
-      .subscribe((response) => {
+    this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value).subscribe({
+      next: (response) => {
         if (response.status == true) {
           this.flagDirect = status;
           this.SimplePagination = 'Yes';
@@ -2193,7 +2191,6 @@ export class MaintenanceForecastComponent implements OnInit {
           this.SimplePaginationByCard = 'No';
           this.dataDirectJobSource = response.data;
           this.directPageTotal = response.total.total;
-
           this.AnalysisTotal = response.total.total;
           this.AnalysisOverDue = response.total.overdue;
           this.AnalysisDue = response.total.due;
@@ -2203,7 +2200,6 @@ export class MaintenanceForecastComponent implements OnInit {
           this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
           this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
           this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
-
         }
         else {
           this.dataDirectJobSource = [];
@@ -2211,9 +2207,11 @@ export class MaintenanceForecastComponent implements OnInit {
         }
         this.ngxUiLoaderService.stop();
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+         this.ngxUiLoaderService.stop();
+      }
+    })
   }
   // FilterDirectByCalendarByDate(date,type){
   //     this.cdfm.type.setValue(type);
@@ -3578,7 +3576,7 @@ export class MaintenanceForecastComponent implements OnInit {
           else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
 
           else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-    }
+        }
         else {
           dateBefore = moment(new Date(next)).add(-start, 'd');
           dateAfter = moment(new Date(next)).add(end, 'd');
@@ -3590,7 +3588,7 @@ export class MaintenanceForecastComponent implements OnInit {
       }
       else if (next != null && est == null) {
         dateBefore = moment(new Date(next)).add(-start, 'd');
-        dateAfter = moment(new Date(next)).add(end, 'd'); 
+        dateAfter = moment(new Date(next)).add(end, 'd');
 
 
         if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
@@ -3679,7 +3677,7 @@ export class MaintenanceForecastComponent implements OnInit {
           if ($('#frequency' + shipComponentJobLinkId).val() != undefined) {
             jobPostpone.push({
               shipMaintenanceId: maintenanceId,
-              vesselId:vesselId,
+              vesselId: vesselId,
               shipComponentJobLinkId: shipComponentJobLinkId,
               jobForecastId: jobForcastId,
               currentDuedate: $('#dueDate' + shipComponentJobLinkId).val(),
@@ -3709,25 +3707,24 @@ export class MaintenanceForecastComponent implements OnInit {
 
         jobPostpone.forEach(element => {
 
-        const formData = new FormData();
-        formData.append('data', JSON.stringify(element));
-        if(this.jobfileListDefectPostpone.filter(x=>x.id==element.shipComponentJobLinkId).length>0)
-          {
-         var file=this.jobfileListDefectPostpone.filter(x=>x.id==element.shipComponentJobLinkId)[0].file;  
-        formData.append('file', file,file.name);
-          }    
-        this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
-          if (data.message) {
-            this.swal.success('Job postponed successfully.')
-            this.selection = [];
-            this.closeModalpostpone();
-            this.loadComponentJobLink(0);
-            this.loadJobPostpone(0);
-            // this.loadComponentJobLink(0);
-            //this.loadWorkOrder(0);
+          const formData = new FormData();
+          formData.append('data', JSON.stringify(element));
+          if (this.jobfileListDefectPostpone.filter(x => x.id == element.shipComponentJobLinkId).length > 0) {
+            var file = this.jobfileListDefectPostpone.filter(x => x.id == element.shipComponentJobLinkId)[0].file;
+            formData.append('file', file, file.name);
           }
+          this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('Job postponed successfully.')
+              this.selection = [];
+              this.closeModalpostpone();
+              this.loadComponentJobLink(0);
+              this.loadJobPostpone(0);
+              // this.loadComponentJobLink(0);
+              //this.loadWorkOrder(0);
+            }
+          })
         })
-      })
       }
       else {
         this.swal.error('Postpone job queue is empty. Please select valid jobs to postpone.');
@@ -3863,10 +3860,10 @@ export class MaintenanceForecastComponent implements OnInit {
       if (data.message) {
         this.swal.success('JSA Job Completed Successfully.');
         this.CloseJSA();
-        if(this.SearchPaginationSearchWO == 'Yes')
-        this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
-else
-        this.loadWorkOrder(0);
+        if (this.SearchPaginationSearchWO == 'Yes')
+          this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
+        else
+          this.loadWorkOrder(0);
         // this.selectionDir.clear();
         // this.closeModalDirect();
         // this.loadDirectComponentJobLink(0);
@@ -3934,7 +3931,7 @@ else
       this.swal.error('Please select maintenance to approve postpone.')
   }
 
-  FileSelectJobPostpone(event,shipComponentJobLinkId) {
+  FileSelectJobPostpone(event, shipComponentJobLinkId) {
     if (event.target.files.length > 0) {
       const file = event.target.files[0];
       this.jobfileToUpload = file;
@@ -3946,17 +3943,17 @@ else
           this.jobfileList.push(selectedFile);
           this.jobdefectlistOfFiles.push(selectedFile);
           this.jobfileListDefectPostpone.push({
-            id:shipComponentJobLinkId,
-            file:selectedFile,
-            fileName:""
-                      });
-          this.fileShipComponentJobLinkId=shipComponentJobLinkId;
+            id: shipComponentJobLinkId,
+            file: selectedFile,
+            fileName: ""
+          });
+          this.fileShipComponentJobLinkId = shipComponentJobLinkId;
         }
       }
     } else {
       this.jobFileName = "Choose file";
     }
-  } 
+  }
 
   ApprovePostpone() {
     var flag;
@@ -3974,7 +3971,7 @@ else
             jobPostponeId: jobPostponeId,
             postponeStatus: $('#Action' + jobPostponeId).val(),
             ApprovalRemarks: $('#Remarks' + jobPostponeId).val(),
-            secondApprover: $('#defectAssigneTo' + jobPostponeId).val(),    
+            secondApprover: $('#defectAssigneTo' + jobPostponeId).val(),
           })
         }
       }
@@ -3987,27 +3984,26 @@ else
       if (jobJson.length > 0) {
         jobJson.forEach(element => {
 
-      const formData = new FormData();
-      formData.append('data', JSON.stringify(element));
+          const formData = new FormData();
+          formData.append('data', JSON.stringify(element));
 
-      if(this.fileListjobApprovePostponeApproval.filter(x=>x.id==element.jobPostponeId).length>0)
-        {
-       var file=this.fileListjobApprovePostponeApproval.filter(x=>x.id==element.jobPostponeId)[0].file;  
-      formData.append('file', file,file.name);
-        }  
+          if (this.fileListjobApprovePostponeApproval.filter(x => x.id == element.jobPostponeId).length > 0) {
+            var file = this.fileListjobApprovePostponeApproval.filter(x => x.id == element.jobPostponeId)[0].file;
+            formData.append('file', file, file.name);
+          }
 
-      this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
-        if (data.message) {
-          this.swal.success('Postpone status update successfully.')
-          this.selectionPost = [];
-          this.closePostponeApprove();
-          this.loadJobPostpone(0);
-        }
-      })
+          this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('Postpone status update successfully.')
+              this.selectionPost = [];
+              this.closePostponeApprove();
+              this.loadJobPostpone(0);
+            }
+          })
 
 
-    })
-    }
+        })
+      }
     }
   }
 
@@ -4043,7 +4039,7 @@ else
   getUserName(userId) {
     var UserName = this.userData.filter(x => x.userId == userId);
     return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
-  
+
   }
   Deleteattachment() {
     var message = ""
@@ -4119,18 +4115,18 @@ else
 
 
   }
-  addAttachmentCollapse(){
+  addAttachmentCollapse() {
     this.attachmentfrm.controls.shipAttachmentId.setValue(0);
     this.attachmentfrm.controls.attachmentTypeId.setValue('');
-    this.fileUrl=undefined;
-    this.myFiles = [];this.listOfFiles= [];
+    this.fileUrl = undefined;
+    this.myFiles = []; this.listOfFiles = [];
   }
   submitattachmentfrm(form: any) {
     if (this.JobPostponeId == 0) {
       this.swal.error('Please add (select) the maintenance ');
       return;
     }
-    if (this.myFiles.length === 0 && this.fileUrl==undefined) {
+    if (this.myFiles.length === 0 && this.fileUrl == undefined) {
       this.swal.error('Please add attachment ');
       return;
     }
@@ -4211,8 +4207,8 @@ else
     this.fileList.splice(index, 1);
   }
 
- 
-  FileSelectJobPostponeApproval(event,jobPostponeId) {
+
+  FileSelectJobPostponeApproval(event, jobPostponeId) {
     if (event.target.files.length > 0) {
       const file = event.target.files[0];
       this.jobApprovefileToUpload = file;
@@ -4224,11 +4220,11 @@ else
           this.jobApprovefileList.push(selectedFile);
           this.jobApprovelistOfFiles.push(selectedFile);
           this.fileListjobApprovePostponeApproval.push({
-            id:jobPostponeId,
-            file:selectedFile,
-            fileName:""
-                      });
-          this.fileDefectId=jobPostponeId;
+            id: jobPostponeId,
+            file: selectedFile,
+            fileName: ""
+          });
+          this.fileDefectId = jobPostponeId;
         }
       }
     } else {
@@ -4304,26 +4300,26 @@ else
   // }
 
   filteredVessels() {
+    debugger
     this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
     //var vesselList =  this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
 
-    if (vesselList != null && vesselList != undefined && this.fullVesselList!=null) {
+    if (vesselList != null && vesselList != undefined && this.fullVesselList != null) {
       this.fleetVessel = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
       this.vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
     }
 
     if (localStorage.getItem('searchVessel')) {
-      if(this.vessels!=null)
-      {
-      this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));        
-      const merge1 = this.selectedVessel.flat(1);
-      this.selectedVessel = merge1;
-      this.isMultiSelectDisable = true;
+      if (this.vessels != null) {
+        this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+        const merge1 = this.selectedVessel.flat(1);
+        this.selectedVessel = merge1;
+        this.isMultiSelectDisable = true;
       }
     }
-    
+
     //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
     //   this.isMultiSelectDisable = true;
 
@@ -4334,7 +4330,7 @@ else
     // }
     // this.FleetId = id;;
     this.page = 1; this.currentPage = 0;
-    if (this.activeTab == 'tab1') {     
+    if (this.activeTab == 'tab1') {
       this.loadDirectComponentJobLink(0);
     }
     else if (this.activeTab == 'tab2') {
@@ -4345,7 +4341,7 @@ else
     }
     else if (this.activeTab == 'tab4') {
       this.loadJobPostpone(0);
-    }    
+    }
   }
 
 
@@ -4789,19 +4785,18 @@ else
       return ((parseFloat(count) / parseFloat(total)) * 100).toFixed(2).toString();
     }
   }
- 
 
- getLink(Id) {
+
+  getLink(Id) {
     return `${btoa(Id)}`;
   }
 
-getCode(str) {
-  if(str!=null && str!=undefined)
-  {
-  let newString = str.substring(str.length - 3);
-  return newString;
+  getCode(str) {
+    if (str != null && str != undefined) {
+      let newString = str.substring(str.length - 3);
+      return newString;
+    }
+    else
+      return '';
   }
-  else
-  return '';
-}
 }

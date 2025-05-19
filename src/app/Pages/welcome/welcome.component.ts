@@ -8,17 +8,19 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import { environment } from 'src/environments/environment';
 import { Keys } from '../Shared/localKeys';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
+import { VendorService } from 'src/app/services/vendor.service';
+import { RouteService } from 'src/app/services/route.service';
 declare let Swal, PerfectScrollbar: any, $: any;
 @Component({
   selector: 'app-welcome',
   templateUrl: './welcome.component.html',
   styleUrls: ['./welcome.component.css']
 })
-export class WelcomeComponent implements OnInit{
+export class WelcomeComponent implements OnInit {
   userId: any;
   moduleAccess: any;
-  changePassForm: FormGroup;Account_View: boolean = false;
-  userFleetdataSource:any[];
+  changePassForm: FormGroup; Account_View: boolean = false;
+  userFleetdataSource: any[];
   alertForm: FormGroup;
   PMS_View: boolean = false; STEP_View: boolean = false;
   REST_View: boolean = false;
@@ -63,26 +65,28 @@ export class WelcomeComponent implements OnInit{
 
   //#region UserTimeLog Data sets
 
-  LogInTime:any;
-  usertimelogForm:FormGroup;
-  loaction:any;
-  Countryname:any;
-  Ip:any;
-  City:any;
-  Minutues:any;
+  LogInTime: any;
+  usertimelogForm: FormGroup;
+  loaction: any;
+  Countryname: any;
+  Ip: any;
+  City: any;
+  Minutues: any;
   //#endregion
 
-  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
-     private swal: SwalToastService, private fb: FormBuilder, private router: Router,
-       private vesselManagementService: VesselManagementService,
-    ) { }
-    ngOnInit(): void {
-      this.purchaseUrl = environment.purl; 
-      this.accountUrl = environment.aurl; 
-      this.qhseUrl = environment.qurl; 
-      this.techUrl=environment.turl;
+  selectedNotifications: any[];
 
-      this.targetLoc=environment.location; 
+  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
+    private swal: SwalToastService, private fb: FormBuilder, private router: Router, private routeService: RouteService,
+    private vesselManagementService: VesselManagementService, private vendorService: VendorService,
+  ) { }
+  ngOnInit(): void {
+    this.purchaseUrl = environment.purl;
+    this.accountUrl = environment.aurl;
+    this.qhseUrl = environment.qurl;
+    this.techUrl = environment.turl;
+
+    this.targetLoc = environment.location;
 
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({
@@ -101,14 +105,14 @@ export class WelcomeComponent implements OnInit{
     this.usertimelogForm = this.fb.group({
       userActiveRecordId: [0],
       userId: [''],
-      module:["PMS"],
-      loginTime:[''],
-      city:[''],
-      country:[''],
-      ip:[''],
-      timespent:[''],
-      logOutTime:[''],
-      minutes:[''],
+      module: ["PMS"],
+      loginTime: [''],
+      city: [''],
+      country: [''],
+      ip: [''],
+      timespent: [''],
+      logOutTime: [''],
+      minutes: [''],
     });
 
     this.dropdownVesselSetting = {
@@ -120,264 +124,273 @@ export class WelcomeComponent implements OnInit{
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    this.loadModules();    
+    this.loadModules();
     this.getLocation();
     this.loadNotifications();
-    }
-    get fm() { return this.changePassForm.controls };
-    get uflfm() { return this.userFleetForm.controls };
-    get utfm() { return this.usertimelogForm.controls };
+  }
+  get fm() { return this.changePassForm.controls };
+  get uflfm() { return this.userFleetForm.controls };
+  get utfm() { return this.usertimelogForm.controls };
 
-    getLocation() {
-      // this.userManagementService.getloaction().subscribe((data) => {
-      //   this.loaction=data;
-      //   this.Countryname=this.loaction.country_name;
-      //   this.Ip=this.loaction.ip;
-      //   this.City=this.loaction.city;
-  
-      // });
-    }  
+  getLocation() {
+    // this.userManagementService.getloaction().subscribe((data) => {
+    //   this.loaction=data;
+    //   this.Countryname=this.loaction.country_name;
+    //   this.Ip=this.loaction.ip;
+    //   this.City=this.loaction.city;
 
-    loadModules() {
-      let role = this.authStatusService.ModuleAccess();
-      this.modules = role.split(',');
-      if (this.modules.includes('PMS')) {
-        this.PMS_View = true;
-      }
-  
-      if (this.modules.includes(' QHSE')) {
-        this.QHSE_View = true;
-      }
-  
-      if (this.modules.includes('Administration')) {
-        this.Administration_View = true;
-      }
-      if (this.modules.includes('Purchase')) {
-        this.Purchase_View = true;
-      }
-      if (this.modules.includes('Crewlink')) {
-        this.Crewlink_View = true;
-      }
-      if (this.modules.includes('Account')) {
-        this.Account_View = true;
-      }
-      if (this.modules.includes('STEP')) {
-        this.STEP_View = true;
-      }
-      if (this.modules.includes('Technical')) {
-        this.Tech_View = true;
-      }
-      if (this.modules.includes('RestHours')) {
-        this.REST_View = true;
-      }
-    }
-    loadVessels() {
-      this.vesselManagementService.getVessels(0)
-        .subscribe((response) => {
-          if (response.status) {
-            this.vesselss = response.data;
-            this.vesselsName = response.data.vesselName;
-          } else {
-            this.vesselss = [];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-    loadNotifications() {
-      this.userManagementService.getNotifications()
-        .subscribe((response) => {
-          this.notifications = response.data;
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-    loadName() {
-      let userName = this.authStatusService.FullName();
-      let id = this.authStatusService.userId();
-      this.email = this.authStatusService.Email();
-  
-  
-    }
-    loadDesignation() {
-      let designation = this.authStatusService.Designation();
-  
-    }
-    mouseEnter(div: string) {
+    // });
+  }
 
-      this.fullName = this.authStatusService.FullName();
-      this.userName = this.authStatusService.userName();
-      this.designation = this.authStatusService.Designation();
-      this.mouse_Enter = true;
-      this.companyName = this.authStatusService.companyName();
-      this.userCode = this.authStatusService.userCode();
-      this.JoiningDate = this.authStatusService.JoiningDate();
-      this.DOB = this.authStatusService.DOB();
-      this.MobileNumber = this.authStatusService.MobileNumber();
-      this.location = this.authStatusService.location();
-      // console.log(userName);
-      // console.log(designation);
+  loadModules() {
+    let role = this.authStatusService.ModuleAccess();
+    this.modules = role.split(',');
+    if (this.modules.includes('PMS')) {
+      this.PMS_View = true;
     }
-    // logout() {
-    //   var title = "";
-    //   Swal.fire({
-    //     title: 'Are you sure to logout?',
-    //     text: title,
-    //     icon: 'warning',
-    //     showCancelButton: true,
-    //     confirmButtonText: 'Yes',
-    //     cancelButtonText: 'No'
-    //   }).then((result) => {
-    //     if (result.value) {
-    //       this.userManagementService.logout();
-    //     }
-   
-    //   })
-    // }
 
-    logout() {
-      const currentDate = new Date();
-      const logInTime = localStorage.getItem(Keys.logInTime);     
-      const logoutTime = currentDate.toLocaleTimeString();   
-      const logInDate = new Date(`${currentDate.toLocaleDateString()} ${logInTime}`);
-      const logoutDate = new Date(`${currentDate.toLocaleDateString()} ${logoutTime}`);   
-      this.utfm.loginTime.setValue(logInTime);
-      this.utfm.logOutTime.setValue(logoutTime);
-      const timeSpentMilliseconds = logoutDate.getTime() - logInDate.getTime(); 
-      const minutes = Math.floor(timeSpentMilliseconds / 60000);
-      this.Minutues=minutes;
-      const seconds = Math.floor((timeSpentMilliseconds % 60000) / 1000);
-      const timespan = { minutes, seconds };
-      this.UpdateusereEntryylog(timespan);
-      this.clearLocalStorage();
-      this.router.navigateByUrl('/login');
+    if (this.modules.includes(' QHSE')) {
+      this.QHSE_View = true;
     }
-    
-  UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
-  
-      this.utfm.timespent.setValue(timespan);
-      this.utfm.city.setValue(this.City);
-      this.utfm.country.setValue(this.Countryname);
-      this.utfm.ip.setValue(this.Ip);
-      this.utfm.userId.setValue(this.userId);
-      this.utfm.minutes.setValue(this.Minutues);
-      const formattedTime = `${timespan.minutes}:${timespan.seconds < 10 ? '0' + timespan.seconds : timespan.seconds}`;
-      const formData = new FormData();
-      formData.append('data', JSON.stringify({
-        ...this.usertimelogForm.value, 
-        timespent: formattedTime 
-      }));
-    
-      this.userManagementService.UpdateUserActiveRecord(formData)
-        .subscribe(
-          response => {
-            console.log('Response:', response);
-          },
-          error => {
-            console.error('Error:', error);
-            this.closeModal();
-          }
-        );
-    }
-    
-    
-    clearLocalStorage() {
-      // Clear only the specific items instead of clearing everything
-      localStorage.removeItem(Keys.token);
-      localStorage.removeItem(Keys.refreshtoken);
-      localStorage.removeItem(Keys.logInTime);
-      localStorage.removeItem("isLocked"); // for locker folder
-    }
-  
 
-    openModal() {
-      $("#changePassModal").modal({
-        backdrop: 'static',
-        keyboard: false
-      });
+    if (this.modules.includes('Administration')) {
+      this.Administration_View = true;
     }
-  
-    closeModal() {
-      $("#changePassModal").modal('hide');
+    if (this.modules.includes('Purchase')) {
+      this.Purchase_View = true;
     }
-  
-    openAlertModal() {
-      this.loadAlertSettings();
-      $("#openAlertSettings").modal({
-        backdrop: 'static',
-        keyboard: false
-      });
+    if (this.modules.includes('Crewlink')) {
+      this.Crewlink_View = true;
     }
-    closeAlert() {
-      $("#openAlertSettings").modal('hide');
+    if (this.modules.includes('Account')) {
+      this.Account_View = true;
     }
-    addHandler() {
-      if (this.changePassForm.invalid) {
-        return;
-      }
-      //this.password(this.changePassForm.value);
-  
-      if (this.fm.newpassword.value != this.fm.confirmpassword.value) {
-        this.swal.error('Confirm password not match');
-      }
-      else {
-        const formData = new FormData();
-        formData.append('data', JSON.stringify(this.changePassForm.value));
-  
-        this.userManagementService.changeUserPassword(formData)
-          .subscribe((response) => {
-            if (response.messageForRejection == "Incorrect old Password") {
-              Swal.fire('', 'The Password You Entered Is Incorrect. Please Try Again', "error");
-            }
-            else if (response.status) {
-              // this.employees = response.data;
-              localStorage.setItem(Keys.token, response.token);
-              localStorage.setItem(Keys.refreshtoken, response.refreshToken);
-              this.swal.success('Password Updated');
-              this.closeModal();
-            }
-          },
-            (error) => {
-              console.log(error);
-            })
-        //}
-      }
+    if (this.modules.includes('STEP')) {
+      this.STEP_View = true;
     }
-    comparePwd() {
-      if (this.fm.newpassword.value != this.fm.confirmpassword.value)
-        this.notMatched = true;
-      else
-        this.notMatched = false;
+    if (this.modules.includes('Technical')) {
+      this.Tech_View = true;
     }
-  
-    saveAlert(event, right) {
-      var jsonObj = {
-        alertConfigId: event.target.value,
-        alerts: (right == 'alert' ? event.target.checked : null),
-        notification: (right == 'notification' ? event.target.checked : null),
-        userId: this.userId,
-  
-      };
-      this.userManagementService.addAlertSetting(jsonObj).subscribe((response) => {
+    if (this.modules.includes('RestHours')) {
+      this.REST_View = true;
+    }
+  }
+  loadVessels() {
+    this.vesselManagementService.getVessels(0)
+      .subscribe((response) => {
         if (response.status) {
-          this.loadAlertSettings();
+          this.vesselss = response.data;
+          this.vesselsName = response.data.vesselName;
+        } else {
+          this.vesselss = [];
         }
-      }, (error) => {
-        console.log(error);
-      });
-    }
-    loadAlertSettings() {
-      this.userManagementService.getAlertSettings(this.userId)
-        .subscribe((response) => {
-          this.settings = response.data;
-        }, (error) => {
+      },
+        (error) => {
           console.log(error);
         })
-    }
+  }
+  loadNotifications() {
+    const modules = 'PMS,Purchase';
+    this.userManagementService.getNotifications(modules)
+      .subscribe({
+        next: (response) => {
+          if (response.status === true) {
+            (document.getElementById('navbarDropdownNotification') as HTMLElement).classList.add("notification-indicator");
+            this.notifications = response.data;
+          } else {
+            (document.getElementById('navbarDropdownNotification') as HTMLElement).classList.remove("notification-indicator");
+            this.notifications = response.data
+          }
+        },
+        error: (error) => {
+          console.log(error);
+        }
+      })
+  }
+  loadName() {
+    let userName = this.authStatusService.FullName();
+    let id = this.authStatusService.userId();
+    this.email = this.authStatusService.Email();
 
-    //#region  Vessle Multi-Select-Dropdown
+
+  }
+  loadDesignation() {
+    let designation = this.authStatusService.Designation();
+
+  }
+  mouseEnter(div: string) {
+
+    this.fullName = this.authStatusService.FullName();
+    this.userName = this.authStatusService.userName();
+    this.designation = this.authStatusService.Designation();
+    this.mouse_Enter = true;
+    this.companyName = this.authStatusService.companyName();
+    this.userCode = this.authStatusService.userCode();
+    this.JoiningDate = this.authStatusService.JoiningDate();
+    this.DOB = this.authStatusService.DOB();
+    this.MobileNumber = this.authStatusService.MobileNumber();
+    this.location = this.authStatusService.location();
+    // console.log(userName);
+    // console.log(designation);
+  }
+  // logout() {
+  //   var title = "";
+  //   Swal.fire({
+  //     title: 'Are you sure to logout?',
+  //     text: title,
+  //     icon: 'warning',
+  //     showCancelButton: true,
+  //     confirmButtonText: 'Yes',
+  //     cancelButtonText: 'No'
+  //   }).then((result) => {
+  //     if (result.value) {
+  //       this.userManagementService.logout();
+  //     }
+
+  //   })
+  // }
+
+  logout() {
+    const currentDate = new Date();
+    const logInTime = localStorage.getItem(Keys.logInTime);
+    const logoutTime = currentDate.toLocaleTimeString();
+    const logInDate = new Date(`${currentDate.toLocaleDateString()} ${logInTime}`);
+    const logoutDate = new Date(`${currentDate.toLocaleDateString()} ${logoutTime}`);
+    this.utfm.loginTime.setValue(logInTime);
+    this.utfm.logOutTime.setValue(logoutTime);
+    const timeSpentMilliseconds = logoutDate.getTime() - logInDate.getTime();
+    const minutes = Math.floor(timeSpentMilliseconds / 60000);
+    this.Minutues = minutes;
+    const seconds = Math.floor((timeSpentMilliseconds % 60000) / 1000);
+    const timespan = { minutes, seconds };
+    this.UpdateusereEntryylog(timespan);
+    this.clearLocalStorage();
+    this.router.navigateByUrl('/login');
+  }
+
+  UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
+
+    this.utfm.timespent.setValue(timespan);
+    this.utfm.city.setValue(this.City);
+    this.utfm.country.setValue(this.Countryname);
+    this.utfm.ip.setValue(this.Ip);
+    this.utfm.userId.setValue(this.userId);
+    this.utfm.minutes.setValue(this.Minutues);
+    const formattedTime = `${timespan.minutes}:${timespan.seconds < 10 ? '0' + timespan.seconds : timespan.seconds}`;
+    const formData = new FormData();
+    formData.append('data', JSON.stringify({
+      ...this.usertimelogForm.value,
+      timespent: formattedTime
+    }));
+
+    this.userManagementService.UpdateUserActiveRecord(formData)
+      .subscribe(
+        response => {
+          console.log('Response:', response);
+        },
+        error => {
+          console.error('Error:', error);
+          this.closeModal();
+        }
+      );
+  }
+
+
+  clearLocalStorage() {
+    // Clear only the specific items instead of clearing everything
+    localStorage.removeItem(Keys.token);
+    localStorage.removeItem(Keys.refreshtoken);
+    localStorage.removeItem(Keys.logInTime);
+    localStorage.removeItem("isLocked"); // for locker folder
+  }
+
+
+  openModal() {
+    $("#changePassModal").modal({
+      backdrop: 'static',
+      keyboard: false
+    });
+  }
+
+  closeModal() {
+    $("#changePassModal").modal('hide');
+  }
+
+  openAlertModal() {
+    this.loadAlertSettings();
+    $("#openAlertSettings").modal({
+      backdrop: 'static',
+      keyboard: false
+    });
+  }
+  closeAlert() {
+    $("#openAlertSettings").modal('hide');
+  }
+  addHandler() {
+    if (this.changePassForm.invalid) {
+      return;
+    }
+    //this.password(this.changePassForm.value);
+
+    if (this.fm.newpassword.value != this.fm.confirmpassword.value) {
+      this.swal.error('Confirm password not match');
+    }
+    else {
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(this.changePassForm.value));
+
+      this.userManagementService.changeUserPassword(formData)
+        .subscribe((response) => {
+          if (response.messageForRejection == "Incorrect old Password") {
+            Swal.fire('', 'The Password You Entered Is Incorrect. Please Try Again', "error");
+          }
+          else if (response.status) {
+            // this.employees = response.data;
+            localStorage.setItem(Keys.token, response.token);
+            localStorage.setItem(Keys.refreshtoken, response.refreshToken);
+            this.swal.success('Password Updated');
+            this.closeModal();
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+      //}
+    }
+  }
+  comparePwd() {
+    if (this.fm.newpassword.value != this.fm.confirmpassword.value)
+      this.notMatched = true;
+    else
+      this.notMatched = false;
+  }
+
+  saveAlert(event, right) {
+    var jsonObj = {
+      alertConfigId: event.target.value,
+      alerts: (right == 'alert' ? event.target.checked : null),
+      notification: (right == 'notification' ? event.target.checked : null),
+      userId: this.userId,
+
+    };
+    this.userManagementService.addAlertSetting(jsonObj).subscribe((response) => {
+      if (response.status) {
+        this.loadAlertSettings();
+      }
+    }, (error) => {
+      console.log(error);
+    });
+  }
+  loadAlertSettings() {
+    this.userManagementService.getAlertSettings(this.userId)
+      .subscribe((response) => {
+        this.settings = response.data;
+      }, (error) => {
+        console.log(error);
+      })
+  }
+
+  //#region  Vessle Multi-Select-Dropdown
   onvesselSelect(event: any) {
     let isSelect = event.vesselId;
     if (isSelect) {
@@ -521,62 +534,77 @@ export class WelcomeComponent implements OnInit{
         });
   }
 
-//#endregion
+  //#endregion
 
 
-//#region Route To Different Modules
-routeToAccounts()
-{
+  //#region Route To Different Modules
+  routeToAccounts() {
     const token = localStorage.getItem('jwtToken');
     const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken)
-      {
-        const url = this.accountUrl;
-        window.open(url);
-      }
-}
+    if (token && refreshToken) {
+      const url = this.accountUrl;
+      window.open(url);
+    }
+  }
 
-routeTotech()
-{
+  routeTotech() {
     const token = localStorage.getItem('jwtToken');
     const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken)
-      {
-        const url = this.techUrl;
-        window.open(url);
-      }
-}
+    if (token && refreshToken) {
+      const url = this.techUrl;
+      window.open(url);
+    }
+  }
 
 
-routeToPurchase()
-{
+  routeToPurchase() {
     const token = localStorage.getItem('jwtToken');
     const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken)
-      {
-        const url = this.purchaseUrl;
-        window.open(url);
-      }
-}
 
-routeToQHSE()
-{
-  const token = localStorage.getItem('jwtToken');
+    if (token && refreshToken) {
+      const url = this.purchaseUrl
+      window.open(url, '_blank');
+    }
+  }
+
+  routeToQHSE() {
+    const token = localStorage.getItem('jwtToken');
     const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken)
-      {
-        const url = this.qhseUrl;
-        window.open(url);
+    if (token && refreshToken) {
+      const url = this.qhseUrl;
+      window.open(url);
+    }
+  }
+  //#endregion
+
+  goToNotificationPage(data) {
+    this.vendorService.updateNotification(data.notificationId).subscribe(res => {
+      if (res.status === true) {
+        this.loadNotifications();
       }
-}
-//#endregion
+    })
+  }
+  clearNotification() {
+    if (this.selectedNotifications !== undefined) {
+      if (this.selectedNotifications.length > 0) {
+        this.vendorService.archiveNotifications(this.selectedNotifications).subscribe(res => {
+          if (res) {
+            this.selectedNotifications.length = 0
+            this.loadNotifications()
+          }
+        })
+      }
+    } else {
+      this.swal.error('Please Select Notification...');
+    }
+  }
 
 }

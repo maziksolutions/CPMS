@@ -1,0 +1,3 @@
+::ng-deep .p-column-filter-overlay{
+    z-index: 10025 !important;
+}

@@ -1,0 +1,375 @@
+  :host ::ng-deep .p-autocomplete {
+    display: flex !important;
+  }
+
+  :host ::ng-deep .p-button {
+    background-color: #154876;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+  }
+
+  :host ::ng-deep .p-dropdown {
+    width: 18rem;
+  }
+
+  :host ::ng-deep .modal-body .p-dropdown {
+    width: auto;
+  }
+
+  :host ::ng-deep .p-component {
+    font-size: 0.8rem !important;
+  }
+
+  :host ::ng-deep .p-icon {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  :host ::ng-deep .num-select .p-dropdown {
+    width: inherit !important;
+  }
+
+  :host ::ng-deep .num-select .p-dropdown {
+    width: inherit !important;
+  }
+
+  :host ::ng-deep .num-select .p-inputtext {
+    padding: 0.4rem 0.5rem !important;
+  }
+
+  .disabled-icon {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* :host ::ng-deep .dropdownwithset .p-dropdown-panel {
+    width: 10px;
+  } */
+
+  /* :host ::ng-deep .dropdownwithset .p-dropdown-panel {
+    color: var(--pms-input-color) !important;
+    background-color: var(--pms-input-bg) !important;
+  } */
+
+  :host ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+    color: var(--pms-input-color) !important;
+  }
+
+  :host ::ng-deep .p-dropdown {
+    border: 1px solid var(--pms-input-border-color);
+  }
+
+  /* :host ::ng-deep .dropdownwithset .p-inputtext {
+    border-radius: 0.1rem 0rem 0rem 0.1rem;
+  } */
+
+  :host ::ng-deep .p-dropdown .p-dropdown-trigger {
+    color: var(--pms-input-color) !important;
+    background-color: var(--pms-input-bg) !important;
+  }
+
+  :host ::ng-deep .p-dropdown-panel .p-dropdown-header {
+    color: var(--pms-input-color) !important;
+    background-color: var(--pms-input-bg) !important;
+  }
+
+  :host ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+    background-color: var(--pms-300) !important;
+  }
+
+  /* :host ::ng-deep .dropdownwithset .p-inputtext:focus {
+    color: var(--pms-input-color);
+    background-color: var(--pms-input-bg);
+    outline: 0;
+  } */
+
+  :host ::ng-deep .item-dropdown .p-paginator {
+    margin-right: 0rem;
+    padding-right: 5rem !important;
+  }
+
+  [data-dismiss=dropdown] *,
+  [data-bs-offset-top] *,
+  [data-bs-toggle=collapse] *,
+  [data-bs-toggle=tooltip] *,
+  [data-bs-toggle=popover] * {
+    pointer-events: auto;
+  }
+
+  ::ng-deep .p-dropdown-items-wrapper ul {
+    margin-bottom: 0 !important;
+  }
+
+  .btn-grey {
+    background-color: grey;
+    color: white;
+  }
+
+  ::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody .highlightItemData>td {
+    background-color: rgb(247 191 121) !important;
+    color: black !important;
+  }
+
+  /* #addModalOfficeItem td {
+  overflow: visible !important;
+}
+
+::ng-deep #addModalOfficeItem .p-datatable-wrapper {
+  overflow: visible !important;
+}
+
+::ng-deep #addModalOfficeItem .p-autocomplete-item {
+  white-space: normal;
+} */
+
+  ::ng-deep .p-overlay {
+    z-index: 10023456 !important;
+    /* width: 280px !important; */
+  }
+
+  ::ng-deep .p-multiselect-item {
+    white-space: unset !important;
+  }
+
+
+  /* #addModalOfficeStoreItem td {
+  overflow: visible !important;
+}
+
+::ng-deep #addModalOfficeStoreItem .p-datatable-wrapper {
+  overflow: visible !important;
+}
+
+::ng-deep #addModalOfficeStoreItem .p-autocomplete-item {
+  white-space: normal;
+} */
+  ::ng-deep .tempApproveAutocomp .p-autocomplete-multiple-container {
+    margin-bottom: 0 !important;
+  }
+
+  ::ng-deep .tempApproveAutocomp .p-autocomplete-input-token {
+    padding: 0 !important;
+  }
+
+  ::ng-deep .tempApproveAutocomp .p-component {
+    font-size: 0.75rem !important;
+  }
+
+  #rejectModalOfficeItem td {
+    overflow: visible !important;
+  }
+
+  ::ng-deep #rejectModalOfficeItem .p-datatable-wrapper {
+    overflow: visible !important;
+  }
+
+  ::ng-deep #rejectModalOfficeItem .p-autocomplete-item {
+    white-space: normal;
+  }
+
+  #rejectModalOfficeStoreItem td {
+    overflow: visible !important;
+  }
+
+  ::ng-deep #rejectModalOfficeStoreItem .p-datatable-wrapper {
+    overflow: visible !important;
+  }
+
+  ::ng-deep #rejectModalOfficeStoreItem .p-autocomplete-item {
+    white-space: normal;
+  }
+
+  /* ::ng-deep .p-dialog .p-datatable>.p-datatable-wrapper {
+    overflow: visible !important;
+  } */
+
+  /* ::ng-deep .p-dialog .p-datatable>.p-datatable-wrapper td {
+    overflow: visible !important;
+  } */
+
+  .footer {
+    border-top: 0;
+    background: white;
+    padding: 1rem;
+    text-align: right;
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 2px;
+    display: block;
+    justify-content: flex-end;
+    left: 0%;
+  }
+
+  .footer button {
+    margin: 0 .5rem 0 0;
+    width: auto;
+  }
+
+
+  .rejected-row {
+    text-decoration: line-through;
+    color: red;
+  }
+
+  .disabled-row {
+    pointer-events: none;
+  }
+
+  .disabled-row a {
+    pointer-events: auto;
+  }
+
+
+  :host ::ng-deep .p-treetable-scrollable-body tbody,
+  :host ::ng-deep .p-treetable-scrollable-body thead,
+  :host ::ng-deep .p-treetable-scrollable-body tfoot,
+  :host ::ng-deep .p-treetable-scrollable-body tr,
+  :host ::ng-deep .p-treetable-scrollable-body td,
+  :host ::ng-deep .p-treetable-scrollable-body th {
+    border: none !important;
+  }
+
+  :host ::ng-deep .p-treetable .p-treetable-tbody>tr>td .p-treetable-toggler {
+    height: 1.5rem;
+  }
+
+  :host ::ng-deep .p-icon {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  :host ::ng-deep .p-component {
+    font-size: 0.8rem;
+  }
+
+
+  .grouptreehover-row {
+    transition: background-color 0.3s;
+  }
+
+  .grouptreehover-row:hover {
+    background-color: #b4b2b2;
+  }
+
+  ::ng-deep .custom-dialogTempItem .p-dialog-content {
+    height: calc(61vh - 60px);
+    overflow: hidden;
+  }
+
+  ::ng-deep .scroll-wrapper {
+    max-height: 92% !important;
+  }
+
+  ::ng-deep .scroll-wrapper .p-dialog-header {
+    padding: 1rem !important;
+  }
+
+  ::ng-deep .custom-tree-table .p-treetable {
+    height: 100%;
+    overflow: auto;
+  }
+
+  ::ng-deep .scroll-wrapper .p-dialog-content {
+    height: 540px;
+    max-height: 540px;
+    overflow: hidden;
+  }
+
+  ::ng-deep .pcheckboxset .p-radiobutton .p-radiobutton-box {
+    border: 2px solid #ced4da;
+    width: 15px;
+    height: 15px;
+    color: #495057;
+    border-radius: 20%;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+
+  ::ng-deep .pcheckboxset .p-radiobutton {
+    height: 16px;
+  }
+
+  ::ng-deep .pcheckboxset .p-radiobutton-box.p-highlight .p-radiobutton-icon {
+    visibility: hidden;
+  }
+
+  ::ng-deep .swal2-container {
+    z-index: 10601 !important;
+  }
+
+  #collapse10 {
+    transition: height 0.3s ease, opacity 0.3s ease;
+    overflow: hidden;
+    /* Ensure the content doesn't overflow while collapsing */
+  }
+
+  #collapse10.show {
+    height: auto;
+    opacity: 1;
+  }
+
+  #collapse10:not(.show) {
+    height: 0;
+    opacity: 0;
+  }
+
+  /* Service items css */
+  :host ::ng-deep #services .p-button {
+    background-color: white !important;
+  }
+
+  :host ::ng-deep #services .p-button.p-button-icon-only.p-button-rounded {
+    height: 1.357rem;
+  }
+
+  :host ::ng-deep #services .p-button:focus {
+    box-shadow: 0 0 0 0 #a6d5fa;
+  }
+
+  :host ::ng-deep #services .p-button.p-button-icon-only {
+    width: 1.357rem;
+  }
+
+  :host ::ng-deep #services .pi {
+    font-size: 0.6rem !important;
+  }
+
+  /* End Service items css */
+
+  .highlight-required {
+    border-color: rgb(255 185 185) !important;
+  }
+
+  ::ng-deep .dynamicDialog .p-dialog-header {
+    padding: 1rem !important;
+  }
+
+  ::ng-deep .SpareDialog .p-dialog-header {
+    padding: 1rem !important;
+  }
+
+  ::ng-deep .StoreDialog .p-dialog-header {
+    padding: 1rem !important;
+  }
+
+  ::ng-deep .customAddDialog .p-dialog-header {
+    padding: 1rem !important;
+  }
+
+  ::ng-deep .customAddDialog .p-dialog-content {
+    height: 540px;
+    max-height: 540px;
+    overflow: hidden;
+  }
+
+  ::ng-deep .p-dialog .p-dialog-footer {
+    background: #ffffff;
+    color: #ffff;
+  }
+
+  ::ng-deep .itemPagination .p-dropdown {
+    width: 6rem;
+  }
+
+  .col-md-4 {
+    width: 100% !important;
+  }

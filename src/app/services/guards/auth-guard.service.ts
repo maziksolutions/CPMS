@@ -15,7 +15,7 @@ export class AuthGuardService implements CanActivate{
   constructor(private jwtHelper: JwtHelperService,private swal: SwalToastService,
     private router: Router,private httpClient: HttpClient) { }
 
-    async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {
+    async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {      
       const token = localStorage.getItem(Keys.token);
       if (!token || token === 'null' || token === 'undefined' || token === '') {
         return this.router.navigate(['login']);
