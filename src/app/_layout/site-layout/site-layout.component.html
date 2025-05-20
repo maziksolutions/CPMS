@@ -27,7 +27,7 @@
             </li>
 
 
-            <li routerLinkActive="in" class="nav-item">
+            <li routerLinkActive="pmsOverview" class="nav-item">
               <!-- label-->
               <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
                 <div class="col-auto navbar-vertical-label">PMS
@@ -37,7 +37,7 @@
                 </div>
               </div>
               <a class="nav-link dropdown-indicator" href="#pms" role="button" data-bs-toggle="collapse"
-                aria-expanded="true" aria-controls="pms">
+                [attr.aria-expanded]="routeUrl === 'pmsOverview'" aria-controls="pms">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS</span>
                 </div>
@@ -135,7 +135,7 @@
               </ul>
             </li>
 
-            <li routerLinkActive="in" class="nav-item" *ngIf="userLoc=='Office'">
+            <li routerLinkActive="isMasterSectionActive()" class="nav-item" *ngIf="userLoc=='Office'">
               <!-- label-->
               <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
                 <div class="col-auto navbar-vertical-label">Master
@@ -144,13 +144,14 @@
                   <hr class="mb-0 navbar-vertical-divider" />
                 </div>
               </div>
+              <!-- Configuration Section Start Here-->
               <a class="nav-link dropdown-indicator" href="#config" role="button" data-bs-toggle="collapse"
-                aria-expanded="true" aria-controls="config">
+                [attr.aria-expanded]="isConfigSection" aria-controls="config">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-cog"></span></span><span class="nav-link-text ps-1">Configuration</span>
                 </div>
               </a>
-              <ul class="nav collapse" id="config" [ngClass]="{'show': routeUrl=='config'}">
+              <ul class="nav collapse" id="config" [ngClass]="{'show': isConfigSection}">
                 <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/logs"
                     aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Logs</span>
@@ -195,15 +196,16 @@
                   </a>
                 </li>
               </ul>
+              <!-- Configuration Section End Here-->
 
-
+              <!-- Register Section Start Here-->
               <a class="nav-link dropdown-indicator" href="#register" role="button" data-bs-toggle="collapse"
-                aria-expanded="true" aria-controls="register" *ngIf="masterView">
+                [attr.aria-expanded]="isRegisterSection" aria-controls="register" *ngIf="masterView">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-user"></span></span><span class="nav-link-text ps-1">Register</span>
                 </div>
               </a>
-              <ul class="nav collapse" id="register" [ngClass]="{'show': routeUrl=='master'}">
+              <ul class="nav collapse" id="register" [ngClass]="{'show': isRegisterSection}">
                 <li id="jobType"
                   [ngClass]="{'active': (abUrl=='jobType' || abUrl=='attachmentType' || abUrl=='inventorytype'|| abUrl=='componentType' || abUrl=='defectType' )}"
                   *ngIf="rights[0]?.viewRight" class="nav-item"><a class="nav-link" routerLink="/master/jobType"
@@ -311,13 +313,16 @@
                 </li>
 
               </ul>
+              <!-- Register Section End Here-->
+
+              <!-- PMS Master Section Start Here-->
               <a class="nav-link dropdown-indicator" href="#master" role="button" data-bs-toggle="collapse"
-                aria-expanded="false" aria-controls="master">
+                [attr.aria-expanded]="isPmsMasterSection" aria-controls="master">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS Master</span>
                 </div>
               </a>
-              <ul class="nav collapse" id="master">
+              <ul class="nav collapse" id="master" [ngClass]="{'show': isPmsMasterSection}">
                 <li routerLinkActive="active" *ngIf="pmsMasterRights[0]?.viewRight" id="spareAssembly" class="nav-item">
                   <a class="nav-link" [routerLink]="['/PMSmaster/spareAssembly/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
@@ -363,8 +368,11 @@
                   </a>
                 </li>
               </ul>
+              <!-- PMS Master Section End Here-->
             </li>
-            <li routerLinkActive="in" class="nav-item">
+
+            <!-- Ship Master Section Start Here-->
+            <li routerLinkActive="shipmaster" class="nav-item">
               <!-- label-->
               <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
                 <div class="col-auto navbar-vertical-label">Ship Master
@@ -374,7 +382,7 @@
                 </div>
               </div>
               <a class="nav-link dropdown-indicator" href="#shipmaster" role="button" data-bs-toggle="collapse"
-                aria-expanded="false" aria-controls="shipmaster">
+                [attr.aria-expanded]="routeUrl === 'shipmaster'" aria-controls="shipmaster">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-ship"></span></span><span class="nav-link-text ps-1">Ship Master</span>
                 </div>
@@ -448,8 +456,9 @@
                 </li>
               </ul>
             </li>
+            <!-- Ship Master Section End Here-->
 
-
+            <!-- PMS Setup Section Start Here-->
             <li routerLinkActive="in" class="nav-item" *ngIf="userLoc=='Office'">
               <!-- label-->
               <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
@@ -460,7 +469,7 @@
                 </div>
               </div>
               <a class="nav-link dropdown-indicator" href="#pmsSetup" role="button" data-bs-toggle="collapse"
-                aria-expanded="false" aria-controls="pmsSetup">
+                [attr.aria-expanded]="routeUrl === 'pmsHierarchy'" aria-controls="pmsSetup">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS Setup</span>
                 </div>
@@ -492,7 +501,7 @@
                 </li>
               </ul>
             </li>
-
+            <!-- PMS Setup Section End Here-->
 
 
 

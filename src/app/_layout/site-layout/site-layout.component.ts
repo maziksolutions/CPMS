@@ -1,6 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
@@ -44,7 +44,7 @@ export class SiteLayoutComponent implements OnInit {
   userLoc: any; targetLoc: string; VesselId: any; myFleet: any; defaultFleetId: any; vessels: any; fullVesselList: any;
   purchaseUrl: string; accountUrl: string; sepValid: boolean = false; sepPassForm: FormGroup; userActivity; City: any; Minutues: any;
   userInactive: Subject<any> = new Subject(); LogInTime: any; usertimelogForm: FormGroup; loaction: any; Countryname: any; Ip: any;
-  activeRouteResult: boolean = false;
+  activeRouteResult: boolean = false; isConfigSection: boolean = false; isRegisterSection: boolean = false; isPmsMasterSection: boolean = false;
   //#endregion
 
   private timeoutId: any; private countdownId: any; private countdownValue: number;
@@ -61,6 +61,53 @@ export class SiteLayoutComponent implements OnInit {
 
     if (this.sepValid) {
       this.startIdleTimer();
+    }
+
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        const url = event.urlAfterRedirects;
+        this.isConfigSection = url.includes('/master/logs') ||
+          url.includes('/master/pages') ||
+          url.includes('/master/roleBasedAccessRights') ||
+          url.includes('/master/userBasedAccessRights') ||
+          url.includes('/master/FileExplorer') ||
+          url.includes('/master/configureemail') ||
+          url.includes('/master/certificateScheduler');
+
+        this.isRegisterSection = url.includes('/master/jobType') ||
+          url.includes('/master/componentCondition') ||
+          url.includes('/master/category') ||
+          url.includes('/master/jobGroup') ||
+          url.includes('/master/cause') ||
+          url.includes('/master/unitmaster') ||
+          url.includes('/master/reasonMaster') ||
+          url.includes('/master/priority') ||
+          url.includes('/master/classificationsociety') ||
+          url.includes('/master/maintenanceReference') ||
+          url.includes('/master/maintenanceProcedure') ||
+          url.includes('/master/makerMaster') ||
+          url.includes('/master/defectClassification') ||
+          url.includes('/master/flagState') ||
+          url.includes('/master/overdueActivityRatio');
+
+        this.isPmsMasterSection = url.includes('/PMSmaster/spareAssembly/') ||
+          url.includes('/PMSmaster/classificationSurvey') ||
+          url.includes('/PMSmaster/groupMaster') ||
+          url.includes('/PMSmaster/listmaintenance') ||
+          url.includes('/PMSmaster/component') ||
+          url.includes('/PMSmaster/spareparts') ||
+          url.includes('/PMSmaster/stores')
+      }
+    })
+  }
+
+  isMasterSectionActive(): string {
+    if (this.router.url.startsWith('/master')) {
+      return 'master';
+    } else if (this.router.url.startsWith('/PMSmaster')) {
+      return 'PMSmaster';
+    } else {
+      return '';
     }
   }
 
@@ -373,10 +420,12 @@ export class SiteLayoutComponent implements OnInit {
     })
   }
   loadRightsSetUp() {
+    debugger
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {
+      debugger
       if (response.status) {
         this.pmsSetupRights = response.data;
-
+        console.log(this.pmsSetupRights)
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
         } else {
@@ -384,6 +433,7 @@ export class SiteLayoutComponent implements OnInit {
         }
       }
     }, (error) => {
+      debugger
       console.log(error);
     })
   }
