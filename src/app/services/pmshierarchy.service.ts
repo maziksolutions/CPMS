@@ -83,6 +83,10 @@ export class PMSHierarchyService {
     const link = this.baseUrl + 'PMRequisitionMaster/';
     return this.httpClient.get<TemplateTree[]>(`${link}componentTemplateTreeBySP/${vesselId}`, httpOptions);
   }
+  getGroupTreeBySP(): Observable<TemplateTree[]> {
+    const link = this.baseUrl + 'PMRequisitionMaster/';
+    return this.httpClient.get<TemplateTree[]>(`${link}groupTemplateTreeBySP`, httpOptions);
+  }
 
   //Add PMS Groups
   AddTemplateComponent(formData): Observable<any> {

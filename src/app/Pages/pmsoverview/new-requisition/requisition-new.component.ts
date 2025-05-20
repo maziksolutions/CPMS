@@ -5266,4 +5266,15 @@ ENDSEC;`;
     return value;
   }
 
+  ChangeItemFiled(data, Field) {
+    this.requisitionService.UpdateItemField(data, Field).subscribe(result => {
+      if (result.status = true) {
+        this.swal.success('Data has been updated successfully.');
+      }
+      else {
+        this.swal.error('Data has Some Error');
+      }
+    })
+  }
+
 }
