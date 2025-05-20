@@ -548,7 +548,8 @@ export class RequisitionListComponent implements OnInit {
       })
   }
 
-   loadData(status: number) {
+  loadData(status: number) {
+    debugger
     // if (this.sfm.keyword.value == "") {
     //   this.ngxUiLoaderService.start();
     // }
@@ -581,11 +582,11 @@ export class RequisitionListComponent implements OnInit {
       this.sfm.pageSize.setValue(localStorage.getItem('Requisitionrows'));
       const storedRows = localStorage.getItem('Requisitionrows');
       if (storedRows !== null)
-        this.rows = parseInt(storedRows, 10);
-      this.sfm.pageSize.setValue(this.rows);
+        this.pageSize = parseInt(storedRows, 10);
+      this.sfm.pageSize.setValue(this.pageSize);
     }
     else {
-      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.pageSize.setValue(this.pageSize);
     }
 
     this.sfm.pageNumber.setValue(this.pageNumber + 1);
@@ -1188,7 +1189,7 @@ ENDSEC;`;
     script.src = scriptUrl;
     script.async = true;
     document.body.appendChild(script);
-  }  
+  }
 
   onSearch(query: string) {
     this.sfm.keyword.setValue(query);
