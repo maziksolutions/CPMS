@@ -1084,7 +1084,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     }
     dialogRef.onClose.subscribe(result => {
       if (result.result === 'success') {
-        const data = result.dataToSend
+        const data = result.dataToSend       
         if (data.savedIds !== '') {
           this.savedIds = data.savedIds
         }
@@ -1099,10 +1099,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           this.orderReferenceType = data.orderReferenceType;
           this.AccountCodeList = data.accountCodeList
           if (data.orderReferenceType === 'Component' || data.orderReferenceType === 'Spare') {
-
             this.requisitionService.getComponentDisplayIds(data.saveValue).pipe(
               switchMap(res1 => {
-
                 if (res1.status === true) {
                   this.selectedComponentIds = res1.data;
                   if (this.reqId) {
@@ -1127,8 +1125,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
                   this.saveValue = data.saveValue;
                   this.selectedIds = data.saveValue;
                 }
-                if (data.orderReferenceType === 'Component')
+                if (data.orderReferenceType === 'Component') {
                   this.autoSave('header')
+                }
                 else {
                   this.leftTableDataSource = []
                   // this.itemDataSource = [];
@@ -1140,14 +1139,12 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
                   }
                   this.itemDataSource = [...this.itemDataSource, ...newItemsData];
                   this.orderReferenceType = data.orderReferenceType
-                  // this.saveValue = data.saveValue
+                  // this.saveValue = data.saveValue                 
                   this.autoSave('header')
                 }
               })
           }
-
           else if (data.orderReferenceType === 'Store') {
-
             if (this.displayValue != null && this.displayValue != '') {
               const displayData = this.displayValue.concat('/ ' + data.displayValue)
               const uniqueValues = new Set(displayData.split('/ '));
@@ -1162,7 +1159,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           // this.saveValue = data.saveValue;          
           const orderType = data.defaultOrderType
           if (orderType !== 'Service') {
-
             if (data.orderReferenceType === 'Store') {
               if (this.saveValue != null && this.saveValue != '')
                 this.saveValue = this.saveValue.concat(',' + data.saveValue)
@@ -2227,6 +2223,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   autoSave(partName: string): void {
     if (partName == 'header') {
+      debugger
       const formPart = this.RequisitionForm.get(partName);
       if (this.isRequisitionApproved) {
         const documentHeaderElement = document.getElementById('documentHeader') as HTMLHeadingElement;
@@ -2261,170 +2258,126 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       if (this.reqId === 0 || this.reqId === undefined) {
         this.reqData.patchValue({ documentHeader: headerValue })
       }
-
+      this.items = []
+      if (this.defaultOrderType[0] !== 'Service') {
+        if (this.orderReferenceType === 'Spare' || this.orderReferenceType === 'Store') {
+          this.itemDataSource.map(item => {
+            const newItem = {
+              itemsId: item.itemsId || 0,
+              spareId: item.spareId || null,
+              storeId: item.storeId || null,
+              itemCode: item.itemCode || '',
+              itemName: item.itemName || '',
+              partNo: item.partNo || '',
+              availableQty: item.minimumLevel || '',
+              dwg: item.dwg || '',
+              maker: item.maker || '',
+              makerReference: item.makerReference || '',
+              model: item.model || '',
+              material: item.material || '',
+              description: item.description || '',
+              remarks: item.remarks || '',
+              minRequired: item.minRequired || 0,
+              reqQty: item.reqQty || 0.00,
+              rob: item.rob || 0,
+              lpp: item.lpp || 0,
+              lpd: item.lpd || 0,
+              aq: item.aq || 0,
+              unit: item.unit || 0,
+              uc: item.uc || 0,
+              qu: item.qu || 0,
+              dt: item.dt || '',
+              id: item.id || 0,
+              cost: item.cost || 0,
+              cbc: item.cbc || 0,
+              lowest: item.lowest || 0,
+              itemRemarks: item.itemRemarks || '',
+              line: item.line || '',
+              accountCode: item.accountCode || null,
+              componentName: item.componentName || '',
+              componentCode: item.componentCode || '',
+              equipmentName: item.equipmentName || '',
+              prevReqdQty: item.prevReqdQty || '',
+              approvedQty: item.approvedQty || '',
+              qtyInUse: item.qtyInUse || '',
+              qtyRoB: item.qtyRoB || '',
+              reorderQty: item.reorderQty || '',
+              reorderLevel: item.reorderLevel || '',
+              maxQuantity: item.maxQuantity || '',
+              split: item.split || false,
+              asset: item.asset || false,
+              additionalRemarks: item.additionalRemarks || '',
+              storageLocation: item.storageLocation || '',
+              attachments: item.attachments || '',
+              pmReqId: this.reqId,
+              vesselId: this.selectedVesselId,
+              tempData: item.tempData
+            };
+            this.items.push(newItem);
+          });
+        }
+      }
       this.setUserChangeFlag()
-
       if (partName == 'header' && this.reqData.value != null && this.reqData.valid) {
-
-        const formData = new FormData();
-        formData.append('data', JSON.stringify(this.reqData.value))
-        formData.append('workflow', this.workflow.toString())
-        // formPart?.get('orderReference')?.setValue(displayValue);
-        if (formData) {
-          this.requisitionService.addRequisitionMaster(formData)
-            .subscribe({
-              next: (data: any) => {
-
-                this.saveValue = ''
-                this.reqId = data.data;
-                if (this.reqId !== null && this.reqId !== 0 && this.reqId !== undefined) {
-                  this.isAttachmentButtonVisible = true;
-                }
-                // this.vesselId = data.vesselId;
-                this.saveValue = data.saveValue
-
-                this.router.navigate(['/pmsOverview', 'RequisitionsNew', this.reqId]);
-
-                this.temporaryNumber = data.documentHeader
-                this.approvestatus = data.approvedReq
-                formPart?.patchValue({ requisitionId: data.data })
-                if (this.defaultOrderType[0] !== 'Service') {
-
-                  if (this.orderReferenceType === 'Spare' || this.orderReferenceType === 'Store') {
-                    this.items = []
-
-                    this.itemDataSource.map(item => {
-                      const newItem = {
-                        itemsId: item.itemsId || 0,
-                        spareId: item.spareId || null,
-                        storeId: item.storeId || null,
-                        itemCode: item.itemCode || '',
-                        itemName: item.itemName || '',
-                        partNo: item.partNo || '',
-                        availableQty: item.minimumLevel || '',
-                        dwg: item.dwg || '',
-                        maker: item.maker || '',
-                        makerReference: item.makerReference || '',
-                        model: item.model || '',
-                        material: item.material || '',
-                        description: item.description || '',
-                        remarks: item.remarks || '',
-                        minRequired: item.minRequired || 0,
-                        reqQty: item.reqQty || 0.00,
-                        rob: item.rob || 0,
-                        lpp: item.lpp || 0,
-                        lpd: item.lpd || 0,
-                        aq: item.aq || 0,
-                        unit: item.unit || 0,
-                        uc: item.uc || 0,
-                        qu: item.qu || 0,
-                        dt: item.dt || '',
-                        id: item.id || 0,
-                        cost: item.cost || 0,
-                        cbc: item.cbc || 0,
-                        lowest: item.lowest || 0,
-                        itemRemarks: item.itemRemarks || '',
-                        line: item.line || '',
-                        accountCode: item.accountCode || null,
-                        componentName: item.componentName || '',
-                        componentCode: item.componentCode || '',
-                        equipmentName: item.equipmentName || '',
-                        prevReqdQty: item.prevReqdQty || '',
-                        approvedQty: item.approvedQty || '',
-                        qtyInUse: item.qtyInUse || '',
-                        qtyRoB: item.qtyRoB || '',
-                        reorderQty: item.reorderQty || '',
-                        reorderLevel: item.reorderLevel || '',
-                        maxQuantity: item.maxQuantity || '',
-                        split: item.split || false,
-                        asset: item.asset || false,
-                        additionalRemarks: item.additionalRemarks || '',
-                        storageLocation: item.storageLocation || '',
-                        attachments: item.attachments || '',
-                        pmReqId: this.reqId,
-                        vesselId: this.selectedVesselId,
-                        tempData: item.tempData
-                      };
-                      this.items.push(newItem);
-                    });
-                  }
-                }
-
-                if (data.message == "data added") {
-
-                  this.swal.success('Added successfully.');
-                  if (this.defaultOrderType[0] !== 'Service') {
-                    if (this.orderReferenceType === 'Spare' || this.orderReferenceType === 'Store') {
-                      this.requisitionService.addItemsDataList(this.items, this.orderReferenceType).subscribe(res => {
-                        if (res.message == "All items added") {
-                          this.swal.success('Added successfully.');
-                          this.loadItemsData(0);
-                          window.location.reload();
-                        }
-                      });
-                    }
-                  }
-                }
-                else if (data.message == "Update") {
-
-                  this.swal.success('Data has been updated successfully.');
-                  if (this.defaultOrderType[0] !== 'Service') {
-                    if (this.orderReferenceType === 'Spare' || this.orderReferenceType === 'Store') {
-                      this.requisitionService.addItemsDataList(this.items, this.orderReferenceType).subscribe(res => {
-
-                        if (res.message == "All items added") {
-                          this.swal.success('Added successfully.');
-                          this.loadData(0)
-                        }
-                        else if (res.message == "All items added and updated") {
-                          this.swal.success('Added successfully.');
-                          this.loadData(0)
-                        }
-                        else if (res.message == "All items updated") {
-                          this.swal.success('Updated successfully.');
-                          this.loadData(0)
-                        }
-                      });
-                    }
-                    else {
-                      // this.swal.success('Updated successfully.');
-                      this.loadData(0)
-                    }
-                  }
-                }
-                else if (data.message == "duplicate") {
-                  this.swal.info('Data already exist. Please enter new data');
-
-                }
-                else if (data.message == "not found") {
-                  this.swal.info('Data exist not exist');
-
-                }
-                else {
-                  this.swal.info(data.message);
-                }
-              },
-              error: (error: any) => {
-
-              },
-              complete: () => {
-
+        this.loaderService.setLoadingStatus(true)
+        var payload = {
+          Requisition: this.reqData.value,
+          items: this.items,
+          workflow: this.workflow.toString()
+        }
+        if (payload) {
+          this.requisitionService.addRequisitionMaster(payload).subscribe({
+            next: (data: any) => {
+              debugger
+              this.saveValue = ''
+              this.reqId = data.data;
+              if (this.reqId !== null && this.reqId !== 0 && this.reqId !== undefined) {
+                this.isAttachmentButtonVisible = true;
               }
-            })
+              // this.vesselId = data.vesselId;
+              this.saveValue = data.saveValue
+
+              this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+                this.router.navigate(['/pmsOverview/RequisitionsNew', this.reqId]);
+              });
+
+              this.temporaryNumber = data.documentHeader
+              this.approvestatus = data.approvedReq
+              formPart?.patchValue({ requisitionId: data.data })
+              if (data.message == "data added") {
+                this.swal.success('Added successfully.');
+              }
+              else if (data.message == "Update") {
+                this.swal.success('Data has been updated successfully.');
+              }
+              else if (data.message == "duplicate") {
+                this.swal.info('Data already exist. Please enter new data');
+              }
+              else if (data.message == "not found") {
+                this.swal.info('Data exist not exist');
+              }
+              else {
+                this.swal.info(data.message);
+              }
+              this.loadData(0)
+              this.loaderService.setLoadingStatus(false)
+            },
+            error: (error: any) => {
+              this.loaderService.setLoadingStatus(false)
+              console.log(error)
+            }
+          })
         }
       }
     } else if (partName == 'delivery') {
       if (this.reqId) {
-
         const formPart = this.RequisitionForm.get(partName);
         var Error = this.InputDateCheck();
-
         if (Error != 'NULL') {
           this.swal.error(Error);
           this.HitInput = ""
           return this.loadDeliveryInfo();
         }
-
         var locationName: ''
         var portData: any[] = []
         if (this.selectedPort) {
@@ -2436,9 +2389,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             vesselId: this.selectedVesselId
           })
         }
-
         if (partName == 'delivery' && formPart != null && formPart.valid) {
-
           var data = {
             delInfoId: formPart.value.delInfoId,
             expectedDeliveryPort: formPart.value.expectedDeliveryPort,
@@ -2449,9 +2400,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             reqIds: formPart.value.reqIds,
             vesselId: formPart.value.vesselId,
           }
-          this.requisitionService.addDeliveryAddress(data)
-            .subscribe(data => {
-
+          this.loaderService.setLoadingStatus(true)
+          this.requisitionService.addDeliveryAddress(data).subscribe({
+            next: data => {
               if (data.message == "data added") {
                 this.swal.success('Added successfully.');
               }
@@ -2460,28 +2411,26 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
               }
               else if (data.message == "duplicate") {
                 this.swal.info('Data already exist. Please enter new data');
-
               }
               else if (data.message == "not found") {
                 this.swal.info('Data exist not exist');
-
               }
               else {
-
               }
+              this.loaderService.setLoadingStatus(false)
             },
-              error => {
-                console.error('Service error:', error);
-              });
+            error: error => {
+              console.error('Service error:', error);
+              this.loaderService.setLoadingStatus(false)
+            }
+          });
         }
       }
     }
     else if (partName == 'items') {
       if (this.reqId) {
         const itemList = this.itemDataSource.map(item => {
-
           if (item.itemsId != 0) {
-
             const { editMode, ...rest } = item;
             rest.vesselId = this.selectedVesselId
             return rest;
@@ -2490,25 +2439,21 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             rest.vesselId = this.selectedVesselId
             return rest;
           }
-
         })
-
-        this.requisitionService.addItemsDataList(itemList, this.orderReferenceType).subscribe(res => {
-          if (res.message == "All items added" || res.message == "All items updated")
-            this.swal.success('Added successfully.');
-
-          // this.loadItemsData(0);
-
+        this.loaderService.setLoadingStatus(true)
+        this.requisitionService.addItemsDataList(itemList, this.orderReferenceType).subscribe({
+          next: res => {
+            if (res.message == "All items added" || res.message == "All items updated")
+              this.swal.success('Added successfully.');
+          },
+          error: err => {
+            console.error('Service error:', err);
+            this.loaderService.setLoadingStatus(false)
+          }
         });
       }
     }
   }
-
-  // saveAndClose(): void {
-  //   this.columnConfiguration.sort((a, b) => a.position - b.position);
-  //   // Close the dialog
-  //   this.displayDialog = false;
-  // }
 
   GetunitList() {
     this.unitmasterservice.GetunitList(0)
@@ -2516,16 +2461,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.unitmasterlist = response.data;
       });
   }
-
-  // updateunit(value: any, id: any) {
-  //   const selectedValue = value.target.value;
-  //   this.requisitionService.updateUnitinItem(selectedValue, id)
-  //     .subscribe(response => {
-
-
-  //     });
-  // }
-
 
   //#region  Approvel Requisition Start
   sendApprove() {
