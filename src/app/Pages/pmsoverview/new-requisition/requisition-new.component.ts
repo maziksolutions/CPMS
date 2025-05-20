@@ -1084,7 +1084,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     }
     dialogRef.onClose.subscribe(result => {
       if (result.result === 'success') {
-        const data = result.dataToSend       
+        const data = result.dataToSend
         if (data.savedIds !== '') {
           this.savedIds = data.savedIds
         }
@@ -2222,6 +2222,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   autoSave(partName: string): void {
+    debugger
     if (partName == 'header') {
       debugger
       const formPart = this.RequisitionForm.get(partName);
@@ -2428,6 +2429,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       }
     }
     else if (partName == 'items') {
+      debugger
       if (this.reqId) {
         const itemList = this.itemDataSource.map(item => {
           if (item.itemsId != 0) {
@@ -2445,6 +2447,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           next: res => {
             if (res.message == "All items added" || res.message == "All items updated")
               this.swal.success('Added successfully.');
+            this.loaderService.setLoadingStatus(false)
           },
           error: err => {
             console.error('Service error:', err);
