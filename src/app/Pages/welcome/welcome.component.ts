@@ -84,7 +84,7 @@ export class WelcomeComponent implements OnInit {
     this.targetLoc = environment.location;
     if (this.targetLoc === 'Office') {
       this.purchaseUrl = environment.pourl;
-    } else {
+    } else if (this.targetLoc === 'Vessel') {
       this.purchaseUrl = environment.pvurl;
     }
     this.accountUrl = environment.aurl;

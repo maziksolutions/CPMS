@@ -1,46 +1,46 @@
 <div id="sideNavi">
-    <!-- sidenavi menu //-->
-    <div class="side-navi-item-default"></div>
-    <div class="side-navi-item item1">
-      <div><i class="fas fa-chevron-up"></i></div>
-    </div>
-    <!-- sidenavi data //-->
-    <div class="side-navi-data">
-      <div class="side-navi-tab">
-        <div>
-          <a class="px-3"><i class="fas fa-calendar-check mb-3 font-medium-2"></i></a><br>
-          <a class="px-3"><i class="fas fa-map-marker-alt mb-3 font-medium-2"></i></a><br>
-          <a class="px-3"><i class="fas fa-sync-alt mb-3 font-medium-2"></i></a><br>
-          <a class="px-3"><i class="fas fa-search mb-3 font-medium-2"></i></a><br>
-          <div class="theme-control-toggle fa-icon-wait px-2">
-            <input class="form-check-input ms-0 theme-control-toggle-input" id="themeControlToggle" type="checkbox"
-              data-theme-control="theme" value="dark" />
-            <label class="mb-0 theme-control-toggle-label theme-control-toggle-light" for="themeControlToggle"
-              data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to light theme"><span
-                class="fas fa-sun fs-0"></span></label>
-            <label class="mb-0 theme-control-toggle-label theme-control-toggle-dark" for="themeControlToggle"
-              data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to dark theme"><span
-                class="fas fa-moon fs-0"></span></label>
-          </div>
+  <!-- sidenavi menu //-->
+  <div class="side-navi-item-default"></div>
+  <div class="side-navi-item item1">
+    <div><i class="fas fa-chevron-up"></i></div>
+  </div>
+  <!-- sidenavi data //-->
+  <div class="side-navi-data">
+    <div class="side-navi-tab">
+      <div>
+        <a class="px-3"><i class="fas fa-calendar-check mb-3 font-medium-2"></i></a><br>
+        <a class="px-3"><i class="fas fa-map-marker-alt mb-3 font-medium-2"></i></a><br>
+        <a class="px-3"><i class="fas fa-sync-alt mb-3 font-medium-2"></i></a><br>
+        <a class="px-3"><i class="fas fa-search mb-3 font-medium-2"></i></a><br>
+        <div class="theme-control-toggle fa-icon-wait px-2">
+          <input class="form-check-input ms-0 theme-control-toggle-input" id="themeControlToggle" type="checkbox"
+            data-theme-control="theme" value="dark" />
+          <label class="mb-0 theme-control-toggle-label theme-control-toggle-light" for="themeControlToggle"
+            data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to light theme"><span
+              class="fas fa-sun fs-0"></span></label>
+          <label class="mb-0 theme-control-toggle-label theme-control-toggle-dark" for="themeControlToggle"
+            data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to dark theme"><span
+              class="fas fa-moon fs-0"></span></label>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <main class="main" id="top">
-    <div class="content">
-      <div class="container-fluid">
-        <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand-lg pt-2"
-          data-move-target="#navbarVerticalNav" data-navbar-top="combo">
-  
-          <a class="navbar-brand me-1 me-sm-3" href="welcome">
-            <div class="d-flex align-items-center"><img class="me-2" src="assets/img/AG-logo.png" alt="" width="180" />
-            </div>
-          </a>
-  
-          <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
+<main class="main" id="top">
+  <div class="content">
+    <div class="container-fluid">
+      <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand-lg pt-2"
+        data-move-target="#navbarVerticalNav" data-navbar-top="combo">
 
-            <!-- NOTIFICATION MESSAGE -->
+        <a class="navbar-brand me-1 me-sm-3" href="welcome">
+          <div class="d-flex align-items-center"><img class="me-2" src="assets/img/AG-logo.png" alt="" width="180" />
+          </div>
+        </a>
+
+        <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
+
+          <!-- NOTIFICATION MESSAGE -->
           <li routerLinkActive="active" class="nav-item dropdown">
             <a class="nav-link notification-indicator-info px-0 fa-icon-wait" role="button" pTooltip="Notifications"
               tooltipPosition="bottom" id="navbarDropdownNotification" data-bs-toggle="dropdown" aria-haspopup="true"
@@ -97,7 +97,7 @@
           <!-- END -->
 
 
-            <!-- <li class="nav-item dropdown">
+          <!-- <li class="nav-item dropdown">
               <a class="nav-link notification-indicator notification-indicator-info px-0 fa-icon-wait" href="#"
                 id="navbarDropdownNotifications" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
                 aria-expanded="false">
@@ -116,195 +116,178 @@
   
             </li> -->
 
-            <li class="nav-item dropdown"><a class="nav-link pe-0" id="navbarDropdownUser" href="#" role="button"
-                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <div class="avatar avatar-xl" (mouseenter)="mouseEnter('div a') ">
-                  <img class="rounded-circle" src="assets/img/avatar.png" alt="" />
-                </div>
-              </a>
-  
-  
-              <div class="dropdown-menu dropdown-menu-end py-0" *ngIf="mouse_Enter" aria-labelledby="navbarDropdownUser">
-                <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                  <a class="dropdown-item">{{fullName}}<br><small>{{designation}}</small></a>
-                  <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="#changePassModal" data-bs-toggle="modal" aria-expanded="false">Change
-                    Password</a>
-                  <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="#userProfileModal" data-bs-toggle="modal" aria-expanded="false">Profile
-                    &amp; account</a>
-                  <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" type="button" (click)="openFleetModal()" data-bs-toggle="modal"
-                    matTooltip="User Fleets" aria-expanded="false">Vessel Groups</a>
-                  <div class="dropdown-divider"></div>
-                  <!-- <a class="dropdown-item" href="#openAlertSettings" data-bs-toggle="modal" aria-expanded="false">Alert/Notification Setting</a> -->
-  
-                  <!-- <div class="dropdown-divider" ></div> -->
-                  <a class="dropdown-item" (click)="logout()">Logout</a>
-                </div>
+          <li class="nav-item dropdown"><a class="nav-link pe-0" id="navbarDropdownUser" href="#" role="button"
+              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <div class="avatar avatar-xl" (mouseenter)="mouseEnter('div a') ">
+                <img class="rounded-circle" src="assets/img/avatar.png" alt="" />
               </div>
-            </li>
-          </ul>
-        </nav>
-      </div>
-      <section class="d-flex align-items-center p-0" style="height: calc(100vh - 160px);">
-        <div class="container-fluid">
-          <div class="text-center">
-            <div class="row">
-              <div class="col">
-                <h1 class="fs-2 fs-sm-4 fs-md-4 text-primary">Welcome to Atlantas Group</h1>
-                <p class="lead font-small-3 mb-0">Operations based in the UK, Germany, India, Togo and Nigeria.
-                  <br>Supervising a range of ships in dry bulk from handy size to panamax, and in tankers from smalls to
-                  MRs. <br>Aligning interests between owners and managers.</p>
-              </div>
-            </div>
-            <div class="row mt-6">
-              <div class="col-md">
-              </div>
-  
-              <div class="col-md mt-6 mt-lg-0"  [ngClass]="{'hide': !PMS_View}">
-                <div class="card card-span h-100">
-                  <a href="/pmsOverview/pmsOverview">
-                    <div class="card-span-img"><img src="assets/img/logo.png" alt="" width="50" /></div>
-                    <div class="card-body pt-5 pb-3 text-dark">
-                      <h5 class="mb-0 font-small-4">PMS Link</h5>
-  
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !QHSE_View}">
-                <div class="card card-span h-100">
-                  <a (click)="routeToQHSE()" type="button">
-                    <div class="card-span-img"><span class="fas fa-shield-alt fs-3 text-primary"></span></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-2 font-small-4">QHSE Link</h5>
-                    </div>
-                  </a>
-                </div>
-              </div>
-  
-              <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Purchase_View}">
-                <div class="card card-span h-100">
-                      <a (click)="routeToPurchase()" type="button">
-                    <div class="card-span-img"><span class="fas fa-money-check-alt fs-3 text-primary"></span></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-2 font-small-4">Purchase Link</h5>
-  
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <div class="col-md mt-6 mt-lg-0"  [ngClass]="{'hide': !Account_View}">
-                <div class="card card-span h-100">
-                  <a (click)="routeToAccounts()" type="button">
-                    <div class="card-span-img"><span class="fas fa-calculator fs-3 text-primary"></span></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-2 font-small-4">Accounts Link</h5>
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <div class="col-md">
-              </div>
-            </div>
-            <div class="row mt-6">
-              <div class="col-md">
-              </div>
-              <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Tech_View}">
-                <div class="card card-span h-100">
-                  <a (click)="routeTotech()" type="button">
-                    <div class="card-span-img"><span class="fas fa-cogs fs-3 text-primary"></span></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-2 font-small-4">Technical</h5>
-  
-                    </div>
-                  </a>
-                </div>
-              </div>
-              <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Crewlink_View}">
-                <div class="card card-span h-100">
-                  <a href="https://www.crewlinkasm.com/" target="_blank">
-                    <div class="card-span-img"><img src="assets/img/crewlink.png" alt="" width="50" /></div>
-                    <div class="card-body pt-5 pb-3">
-                      <h5 class="mb-2 font-small-4">Crewlink</h5>
-  
-                    </div>
-                  </a>
-                </div>
-              </div>
-  
-  
-  
-              <!-- <div class="col mt-6 mt-lg-0" [ngClass]="{'hide': !Crewlink_View}">
-                    <div class="card card-span h-100">
-                <a href="https://www.crewlinkasm.com/" target="_blank">
-                      <div class="card-span-img"><img src="assets/img/crewlink.png" alt="" width="50" /></div>
-                      <div class="card-body pt-6 pb-3">
-                        <h5 class="mb-2 font-small-4">Crewlink</h5>
-                        
-                      </div>
-                  </a>
-                    </div>
-                  </div>	 -->
-  
-                  <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !STEP_View}">
-                    <div class="card card-span h-100">
-                      <a href="https://quiz.rightclickacademy.com/" target="_blank">
-                        <div class="card-span-img"><img src="assets/img/step-logo.png" alt="" width="50" /></div>
-                        <div class="card-body pt-5 pb-3">
-                          <h5 class="mb-2 font-small-4">STEP</h5>
-      
-                        </div>
-                      </a>
-                    </div>
-                  </div>
-  
-                  <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !REST_View}">
-                    <div class="card card-span h-100">
-                      <a href="http://asmresthours.maziksolutions.com/" target="_blank">
-                        <div class="card-span-img"><img src="assets/img/restlogo.png" alt="" width="35" /></div>
-                        <div class="card-body pt-5 pb-3">
-                          <h5 class="mb-2 font-small-4">Resthours</h5>
-      
-                        </div>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Administration_View}" *ngIf="targetLoc=='Office'">
-                    <div class="card card-span h-100">
-                      <a href="administration">
-                        <div class="card-span-img"><span class="fas fa-user-cog fs-3 text-primary"></span></div>
-                        <div class="card-body pt-5 pb-3">
-                          <h5 class="mb-2 font-small-4">Administration</h5>
-      
-                        </div>
-                      </a>
-                    </div>
-                  </div>
-  
-              <div class="col-md">
-              </div>
-            </div>
-          </div>
-  
-        </div>
-  
-        <!-- end of .container-->
-      </section>
-      <footer class="footer">
-        <div class="container-fluid">
-          <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
-            <div class="col-12 col-sm-auto text-center">
-              <p class="mb-0 text-600">Copyright © 2023, All rights reserved.</p>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
-  </main>
+            </a>
 
-  <div class="modal fade" id="userProfileModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+
+            <div class="dropdown-menu dropdown-menu-end py-0" *ngIf="mouse_Enter" aria-labelledby="navbarDropdownUser">
+              <div class="bg-white dark__bg-1000 rounded-2 py-2">
+                <a class="dropdown-item">{{fullName}}<br><small>{{designation}}</small></a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#changePassModal" data-bs-toggle="modal" aria-expanded="false">Change
+                  Password</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#userProfileModal" data-bs-toggle="modal" aria-expanded="false">Profile
+                  &amp; account</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" type="button" (click)="openFleetModal()" data-bs-toggle="modal"
+                  matTooltip="User Fleets" aria-expanded="false">Vessel Groups</a>
+                <div class="dropdown-divider"></div>
+                <!-- <a class="dropdown-item" href="#openAlertSettings" data-bs-toggle="modal" aria-expanded="false">Alert/Notification Setting</a> -->
+
+                <!-- <div class="dropdown-divider" ></div> -->
+                <a class="dropdown-item" (click)="logout()">Logout</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <section class="d-flex align-items-center p-0" style="height: calc(100vh - 160px);">
+      <div class="container-fluid">
+        <div class="text-center">
+          <div class="row">
+            <div class="col">
+              <h1 class="fs-2 fs-sm-4 fs-md-4 text-primary">Welcome to Atlantas Group</h1>
+              <p class="lead font-small-3 mb-0">Operations based in the UK, Germany, India, Togo and Nigeria.
+                <br>Supervising a range of ships in dry bulk from handy size to panamax, and in tankers from smalls to
+                MRs. <br>Aligning interests between owners and managers.
+              </p>
+            </div>
+          </div>
+          <div class="row mt-6">
+            <div class="col-md">
+            </div>
+
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !PMS_View}">
+              <div class="card card-span h-100">
+                <a href="/pmsOverview/pmsOverview">
+                  <div class="card-span-img"><img src="assets/img/logo.png" alt="" width="50" /></div>
+                  <div class="card-body pt-5 pb-3 text-dark">
+                    <h5 class="mb-0 font-small-4">PMS Link</h5>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !QHSE_View}">
+              <div class="card card-span h-100">
+                <a (click)="routeToQHSE()" type="button">
+                  <div class="card-span-img"><span class="fas fa-shield-alt fs-3 text-primary"></span></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">QHSE Link</h5>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Purchase_View}">
+              <div class="card card-span h-100">
+                <a (click)="routeToPurchase()" type="button">
+                  <div class="card-span-img"><span class="fas fa-money-check-alt fs-3 text-primary"></span></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">Purchase Link</h5>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Account_View}">
+              <div class="card card-span h-100">
+                <a (click)="routeToAccounts()" type="button">
+                  <div class="card-span-img"><span class="fas fa-calculator fs-3 text-primary"></span></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">Accounts Link</h5>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md">
+            </div>
+          </div>
+          <div class="row mt-6">
+            <div class="col-md">
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Tech_View}">
+              <div class="card card-span h-100">
+                <a (click)="routeTotech()" type="button">
+                  <div class="card-span-img"><span class="fas fa-cogs fs-3 text-primary"></span></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">Technical</h5>
+
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Crewlink_View}">
+              <div class="card card-span h-100">
+                <a href="https://www.crewlinkasm.com/" target="_blank">
+                  <div class="card-span-img"><img src="assets/img/crewlink.png" alt="" width="50" /></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">Crewlink</h5>
+
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !STEP_View}">
+              <div class="card card-span h-100">
+                <a href="https://quiz.rightclickacademy.com/" target="_blank">
+                  <div class="card-span-img"><img src="assets/img/step-logo.png" alt="" width="50" /></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">STEP</h5>
+
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !REST_View}">
+              <div class="card card-span h-100">
+                <a href="http://asmresthours.maziksolutions.com/" target="_blank">
+                  <div class="card-span-img"><img src="assets/img/restlogo.png" alt="" width="35" /></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">Resthours</h5>
+
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Administration_View}" *ngIf="targetLoc=='Office'">
+              <div class="card card-span h-100">
+                <a href="administration">
+                  <div class="card-span-img"><span class="fas fa-user-cog fs-3 text-primary"></span></div>
+                  <div class="card-body pt-5 pb-3">
+                    <h5 class="mb-2 font-small-4">Administration</h5>
+
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-md">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- end of .container-->
+    </section>
+    <footer class="footer">
+      <div class="container-fluid">
+        <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
+          <div class="col-12 col-sm-auto text-center">
+            <p class="mb-0 text-600">Copyright © 2023, All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<div class="modal fade" id="userProfileModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true">
   <div class="modal-dialog modal-xl mt-6" role="document">
     <div class="modal-content border-0">
@@ -556,7 +539,7 @@ Close
                   <div class="col-sm">
                     <fieldset class="form-group mb-0">
                       <input type="text" class="form-control form-small" required formControlName="fleetName" id="abc"
-                        placeholder="Fleet Name"  maxlength="30" noWhiteSpace>
+                        placeholder="Fleet Name" maxlength="30" noWhiteSpace>
                     </fieldset>
                   </div>
                   <div class="col-sm">
@@ -610,61 +593,60 @@ Close
                     [pageSize]="20" [pageSizeOptions]="[20, 40, 60, 100]">
                   </mat-paginator> -->
 
-                  <p-table #dt1 [value]="userFleetdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="fleetName" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
-                  [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack" 
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                  [paginator]="true"
-                   currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-                  >
-          
-          
-                  <ng-template pTemplate="header">
-                    <tr>
-                      <!-- <th style="width:50px !important;">
+                  <p-table #dt1 [value]="userFleetdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                    dataKey="fleetName" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
+                    [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
+
+
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <!-- <th style="width:50px !important;">
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                     </th> -->
-          
-                      <th pSortableColumn="fleetName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
+
+                        <th pSortableColumn="fleetName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
                             Vessel Group Name
-                          <p-columnFilter type="text" field="fleetName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="fleetName"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="vessels" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
+                            <p-columnFilter type="text" field="fleetName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="fleetName"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="vessels" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
                             Vessel List
-                          <p-columnFilter type="text" field="vessels" display="menu"></p-columnFilter>
-                          <p-sortIcon field="vessels"></p-sortIcon>
-                        </div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <!-- <td>
+                            <p-columnFilter type="text" field="vessels" display="menu"></p-columnFilter>
+                            <p-sortIcon field="vessels"></p-sortIcon>
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <!-- <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td> -->
-          
-                    <td>
-                        <a (click)="Updatedata(data.userFleetId)" class="accordion-btn show px-2 m-r-5" type="button"
-                          data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
-                          aria-controls="collapse1" *ngIf="data.fleetName!='Default Vessels'">{{data.fleetName}}</a>
+
+                        <td>
+                          <a (click)="Updatedata(data.userFleetId)" class="accordion-btn show px-2 m-r-5" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
+                            aria-controls="collapse1" *ngIf="data.fleetName!='Default Vessels'">{{data.fleetName}}</a>
                           <span *ngIf="data.fleetName=='Default Vessels'">{{data.fleetName}}</span>
-                    </td>
-                    <td>
-                        {{getvessels(data.vessels)}}
-          
-                    </td>
-                    
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
+                        </td>
+                        <td>
+                          {{getvessels(data.vessels)}}
+
+                        </td>
+
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
 
 
                 </div>
