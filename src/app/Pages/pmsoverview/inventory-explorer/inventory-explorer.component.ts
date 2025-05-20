@@ -373,14 +373,20 @@ export class InventoryExplorerComponent {
   }
 
   loadGroupTree() {
+    debugger
     this.ComponentPageTotal = 0;
     this.ngxUiLoaderService.start();
-    this.pmsHierarchyService.getTemplateTreeBySP(0)
-      .subscribe((data: TemplateTree[]) => {
+    this.pmsHierarchyService.getGroupTreeBySP().subscribe({
+      next: (data: TemplateTree[]) => {
         // this.loadComponenthierarchy(data[0]["groupId"],'group');   
         this.dataSourceGroupTree = this.transformData(data);
         this.ngxUiLoaderService.stop();
-      });
+      },
+      error: err => {
+        console.log(err)
+        this.ngxUiLoaderService.stop();
+      }
+    });
   }
   filteredDataSpareAssembly(shipId) {
     this.VesselId = localStorage.getItem('searchVessel');
@@ -499,6 +505,7 @@ export class InventoryExplorerComponent {
 
 
   LoadHierarchy(type: any) {
+    debugger
     this.dataSource = [];
     this.dataSourceStore = [];
     this.dropType = type;

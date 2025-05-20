@@ -210,6 +210,10 @@ export class RequisitionService {
       .pipe(catchError(this.handleError));
   }
 
+  UpdateItemField(data: any, field: number): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}UpdateItemField`, { data, field }, httpOptions);
+  }
+
   getAllSpareitems(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterItemsInfo/${status}`, httpOptions);
   }
