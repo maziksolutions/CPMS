@@ -71,10 +71,10 @@
             <a class="px-1 m-r-5 text-primary" type="button" tooltipPosition="top" pTooltip="Create RFQ"
               (click)="createRFQ()" *ngIf="rights?.ammendRight && ViewRFQButton == true && targetLoc == 'Office' && TempItemIcon == true &&
                  this.requisitionFullData.requisitionReview == true" aria-label=""><span type="button"
-                class="bi-journal-plus" style="-webkit-text-stroke: 0.7px; font-size: 1rem;"></span></a>
+                class="bi-journal-plus" style="-webkit-text-stroke: 0.7px; font-size: 0.95rem !important;"></span></a>
 
-            <a (click)="OpenRFQ()" class="text-primary px-1 m-r-5" tooltipPosition="top" pTooltip="RFQ"
-              *ngIf="rfqId > 0"><i class="fas fa-eye"></i></a>
+            <a (click)="OpenRFQ()" *ngIf="rights?.ammendRight && targetLoc == 'Office' && rfqId > 0"
+              class="text-primary px-1 m-r-5" tooltipPosition="top" pTooltip="RFQ"><i class="fas fa-eye"></i></a>
 
             <a *ngIf="transationRight == true && workflow==1" class="px-1 m-r-5 " type="button" data-bs-toggle="modal"
               (click)="ReviewModal()" data-bs-target="" aria-label="" pTooltip="Transition" tooltipPosition="top">
@@ -224,7 +224,6 @@
               *ngIf="approvestatus === 'Draft' && workflow==0" aria-label="" (click)="sendApprove()">
               <i class="fas fa-share-square text-primary"></i></a>
 
-
             <a class="px-1 m-r-5" type="button" *ngIf="ApproveRight == true" tooltipPosition="top" pTooltip="Approved"
               aria-label="" (click)="FinalApprove(WorkFlowForm,'Approved')">
               <i class="fas fa-check text-primary"></i></a>
@@ -237,33 +236,12 @@
               *ngIf="CancelRight == true" (click)="FinalApprove(WorkFlowForm,'Cancel')"><i
                 class="fas fa-ban text-danger"></i></a>
 
-
-            <!-- <a class="px-1 m-r-5" type="button" *ngIf="approvestatus == 'Waiting For Approval'" tooltipPosition="bottom"
-              pTooltip="Approved" aria-label="" (click)="FinalApprove('Approved')">
-              <i class="fas fa-check text-primary"></i></a>
-
-            <a class="px-1 m-r-5" type="button" tooltipPosition="bottom" pTooltip="Rejected"
-              *ngIf="approvestatus == 'Waiting For Approval'" aria-label="" (click)="FinalApprove('Rejected')"> <i
-                class="fas fa-times text-danger"></i></a>
-
-            <a class="px-1 m-r-5" type="button" tooltipPosition="bottom" pTooltip="Rejected"
-              *ngIf="approvestatus == 'Rejected'" aria-label="">
-              <i class="fas fa-times text-danger"></i></a> -->
-            <!-- [ngClass]="{'text-primary': (attachmentAvailable$ | async), 'text-secondary': !(attachmentAvailable$ | async)}" -->
             <a class="px-1 m-r-5" type="button" *ngIf="this.isAttachmentButtonVisible === true"
               pTooltip="Add Attachment" tooltipPosition="top"
               (click)="openAttachmentItem(reqId,'Purchase Requisition','tblPMRequisitions')" aria-label=""
               [ngClass]="{ 'text-secondary': this.attachment == false,'text-primary': this.attachment == true}">
               <i class="fas fa-paperclip">
               </i></a>
-
-            <!-- <button class="px-1 m-r-5" type="submit" style="border: #f9fafd;" data-bs-toggle="tooltip"
-                    data-bs-placement="top" title="" data-bs-original-title="Save" aria-label=""><i
-                      class="fas fa-save text-primary"></i></button>-->
-
-            <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Cancel"
-              data-bs-original-title="Cancel" (click)="CancelRequisition()" aria-label=""><i
-                class="fas fa-ban text-danger"></i></a> -->
 
             <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
                     data-bs-original-title="Export PDF" aria-label="" [class.disabled]="!isRequisitionApproved"><i class="fas fa-file-pdf text-danger"></i></a>
@@ -298,7 +276,6 @@
                 <option value="0" selected disabled>Select Vessel</option>
                 <option *ngFor="let item of  Vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
-
                 </option>
               </select>
             </fieldset>
@@ -1588,15 +1565,13 @@
               <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
                 [(ngModel)]="data.visible">
             </td>
-
           </tr>
         </ng-template>
       </p-table>
-
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateServiceSave()">OK</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateServiceSave()">Submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -1643,7 +1618,7 @@
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateSave()">OK</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateSave()">Submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -1943,7 +1918,7 @@
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="SubmitStockReconciliation()">Ok</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="SubmitStockReconciliation()">Submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -4192,7 +4167,7 @@
       </div>
       <div class="float-end" style="margin-top: 10px !important;">
         <button type="button" class="btn btn-primary me-1" aria-label="" [disabled]="!reqId"
-          (click)="storeTableData()">Submit Items</button>
+          (click)="storeTableData()">Submit</button>
       </div>
     </div>
   </p-footer>

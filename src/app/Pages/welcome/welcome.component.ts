@@ -549,7 +549,9 @@ export class WelcomeComponent implements OnInit {
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
     if (token && refreshToken) {
-      const url = this.accountUrl;
+      const baseUrl = this.accountUrl + 'master/accountcodename';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
       window.open(url);
     }
   }
@@ -560,7 +562,9 @@ export class WelcomeComponent implements OnInit {
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
     if (token && refreshToken) {
-      const url = this.techUrl;
+      const baseUrl = this.techUrl + 'master/budget';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
       window.open(url);
     }
   }
@@ -573,7 +577,9 @@ export class WelcomeComponent implements OnInit {
     const refreshToken = localStorage.getItem('refreshToken');
 
     if (token && refreshToken) {
-      const url = this.purchaseUrl
+      const baseUrl = this.purchaseUrl + 'Requisition/RequisitionTracking';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
       window.open(url, '_blank');
     }
   }
@@ -584,7 +590,9 @@ export class WelcomeComponent implements OnInit {
     const userName = localStorage.getItem('userName');
     const refreshToken = localStorage.getItem('refreshToken');
     if (token && refreshToken) {
-      const url = this.qhseUrl;
+      const baseUrl = this.qhseUrl + 'eForm/eFormsExplorer';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
       window.open(url);
     }
   }

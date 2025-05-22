@@ -171,8 +171,13 @@
 ::ng-deep .p-column-filter-overlay {
     z-index: 10025 !important;
 }
+
 .stages i {
     font-size: 18px;
     transition: transform 0.15s ease-in-out;
     color: var(--pms-body-color);
+}
+
+::ng-deep .dialog-btn {
+    color: #fff !important;
 }

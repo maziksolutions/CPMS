@@ -50,19 +50,17 @@ export class SiteLayoutComponent implements OnInit {
   private timeoutId: any; private countdownId: any; private countdownValue: number;
 
   alertForm: FormGroup; alert: any; alertText: boolean = false; selectedAlerts: any[] = []; notifications: any[] = [];
-  selectedNotifications: any[];
+  selectedNotifications: any[]; qhseUrl: string; techUrl: string; Account_View: boolean = false; REST_View: boolean = false;
+  Tech_View: boolean = false; STEP_View: boolean = false;
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     private ActivatedRoute: ActivatedRoute, private vendorService: VendorService, private activeRoute: RouteService,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
-
-
     if (this.sepValid) {
       this.startIdleTimer();
     }
-
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         const url = event.urlAfterRedirects;
@@ -75,6 +73,9 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/certificateScheduler');
 
         this.isRegisterSection = url.includes('/master/jobType') ||
+          url.includes('/master/inventorytype') ||
+          url.includes('/master/attachmentType') ||
+          url.includes('/master/componentType') ||
           url.includes('/master/componentCondition') ||
           url.includes('/master/category') ||
           url.includes('/master/jobGroup') ||
@@ -162,18 +163,19 @@ export class SiteLayoutComponent implements OnInit {
     }, 1000);
   }
 
-
-
   ngOnInit(): void {
     $(".disable-class").attr("disabled", false);
     this.targetLoc = environment.location;
     if (this.targetLoc === 'Office') {
       this.purchaseUrl = environment.pourl;
-    } else {
+    } else if (this.targetLoc === 'Vessel') {
       this.purchaseUrl = environment.pvurl;
     }
-
     this.accountUrl = environment.aurl;
+    this.qhseUrl = environment.qurl;
+    this.techUrl = environment.turl;
+
+    // this.accountUrl = environment.aurl;
 
 
     this.userLoc = localStorage.getItem(Keys.site);
@@ -458,7 +460,6 @@ export class SiteLayoutComponent implements OnInit {
   loadModules() {
     let role = this.authStatusService.ModuleAccess();
     this.modules = role.split(',');
-
     if (this.modules.includes('PMS')) {
       this.PMS_View = true;
     }
@@ -476,7 +477,18 @@ export class SiteLayoutComponent implements OnInit {
     if (this.modules.includes('Crewlink')) {
       this.Crewlink_View = true;
     }
-
+    if (this.modules.includes('Account')) {
+      this.Account_View = true;
+    }
+    if (this.modules.includes('STEP')) {
+      this.STEP_View = true;
+    }
+    if (this.modules.includes('Technical')) {
+      this.Tech_View = true;
+    }
+    if (this.modules.includes('RestHours')) {
+      this.REST_View = true;
+    }
   }
   loadName() {
     let userName = this.authStatusService.FullName();
@@ -790,8 +802,8 @@ export class SiteLayoutComponent implements OnInit {
   Updatedata(id) {
     (document.getElementById('collapseFleet') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapseFleet') as HTMLElement).classList.add("show");
-    this.userManagementService.getUserFleetById(id)
-      .subscribe((response) => {
+    this.userManagementService.getUserFleetById(id).subscribe({
+      next: (response) => {
         if (response.status) {
           this.userFleetForm.patchValue(response.data);
           var objDocR = [];
@@ -807,9 +819,10 @@ export class SiteLayoutComponent implements OnInit {
           }
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+        console.log(error)
+      }
+    });
   }
 
   //#endregion
@@ -890,4 +903,33 @@ export class SiteLayoutComponent implements OnInit {
       this.swal.error('Please Select Notification...');
     }
   }
+
+  //#region Route To Different Modules
+  routeToQHSE() {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken) {
+      const baseUrl = this.qhseUrl + 'eForm/eFormsExplorer';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+      window.open(url);
+    }
+  }
+
+  routeToPurchase() {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+
+    if (token && refreshToken) {
+      const baseUrl = this.purchaseUrl + 'Requisition/RequisitionTracking';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+      window.open(url, '_blank');
+    }
+  }
+
 }

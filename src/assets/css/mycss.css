@@ -352,7 +352,7 @@ body, .nav-tabs .nav-link  {
 }
 
 .form-select {
-  background-color: var(--pms-table-bg) !important;     
+  background-color: var(--pms-table-bg);     
   color: var(--pms-headings-color)  !important;
   border-color: var(--pms-input-border-color) !important;
 }

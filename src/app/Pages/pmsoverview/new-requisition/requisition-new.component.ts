@@ -280,6 +280,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   componentItems: any[] = []; pmRequisitionData: any; componentDropdownList: any[] = []; selectedComponentName: any[] = [];
   currentPage: number = 1; pageTotal: number = 0; totalRecords: number = 0; filteredData: any[] = []; pageSizeOptions: number[] = [20, 50, 100];
   fullData: any; selectedComponentItems: any[] = []; currentIds: string = ''; pageSize: number = 20; totalItems: number = 0;
+  purchaseUrl: string;
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -311,6 +312,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.sideNavService.initSidenav();
     this.initForm();
     this.userName = this.authStatusService.FullName();
+    this.purchaseUrl = environment.pourl;
 
     const reqGetId = this.route.snapshot.paramMap.get('requisitionId')
     if (reqGetId !== null) {
@@ -666,7 +668,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   loadData(status: number) {
-
     if (this.reqId) {
       this.isAttachmentButtonVisible = true;
       this.LoadDepartment();
@@ -1416,8 +1417,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   //#region  PM Items
   getScrollHeight(): string {
-    const headerHeight = 36.188;
-    const rowHeight = 35;
+    const headerHeight = 44;
+    const rowHeight = 38;
     const itemCount = this.itemDataSource?.length || 0;
     const maxHeight = 282;
     const bodyHeight = Math.min(itemCount * rowHeight, maxHeight);
@@ -3238,35 +3239,26 @@ ENDSEC;`;
   }
 
   createRFQ() {
-
     if (this.reqId) {
-
       this.WorkQueueTransCreate
       if (this.WorkQueueTransCreate[0].action == "Create") {
-
         let data = this.WQTTargetData.filter(x => x.nextStage == this.WorkQueueTransCreate[0].workQueueStateName)
 
         if (data.length > 0) {
           let days = data[0].days;
           let currentDateString = this.formatDate(this.requisitionFullData.targetDate);
-
           if (currentDateString) {
             let currentDate = new Date(currentDateString);
             currentDate.setDate(currentDate.getDate() + days);
-
             // Format the new date to 'dd/MMM/yyyy' format
             let formattedDate = this.formatDate(currentDate.toISOString());
-
             // Update the value in the form control
             this.CreateRFQTargetDate = formattedDate;
           }
         }
         else {
-          // this.CreateRFQTargetDate = (this.formatDate(this.requisitionFullData.targetDate));
           this.CreateRFQTargetDate = (this.formatDate(new Date().toString()));
-
         }
-
         var jsonObj = {
           workQueueTransitionId: this.WorkQueueTransCreate[0].workQueueTransitionId,
           Action: this.WorkQueueTransCreate[0].action,
@@ -3289,31 +3281,43 @@ ENDSEC;`;
           cancelButtonText: 'No'
         }).then((result) => {
           if (result.value) {
-
-            this.requisitionService.addRfqById(fmdata).subscribe(res => {
-              if (res.status === true) {
-
-                if (res.message == "Add RFQ") {
-
-                  this.swal.success('RFQ Created successfully.');
-                  // const rfqCreateUrl = `/Requisition/RfqCreate/${res.data}`;
-                  this.router.navigate(['/Requisition', 'RfqCreate', res.data]);
-                  // window.open(rfqCreateUrl, '_blank');
+            this.loaderService.setLoadingStatus(true)
+            const token = localStorage.getItem('jwtToken');
+            const userId = localStorage.getItem('userId');
+            const userName = localStorage.getItem('userName');
+            const refreshToken = localStorage.getItem('refreshToken');
+            this.ViewRFQButton = false; this.TempItemIcon = false; this.requisitionFullData?.requisitionReview == false;
+            this.ApproveRight = false; this.RejectRight = false;
+            this.requisitionService.addRfqById(fmdata).subscribe({
+              next: res => {
+                if (res.status === true) {
+                  if (res.message == "Add RFQ") {
+                    this.swal.success('RFQ Created successfully.');
+                    if (token && refreshToken) {
+                      const baseUrl = this.purchaseUrl + 'Requisition/RfqCreate/' + res.data;
+                      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}
+                      &userName=${encodeURIComponent(userName || '')}&refreshToken=${encodeURIComponent(refreshToken || '')}`;
+                      window.open(url, '_blank');
+                    }
+                  }
+                  else if (res.message == "updated") {
+                    this.swal.success('Data has been updated successfully.');
+                  }
+                  else if (res.message == "Duplicate RFQ") {
+                    this.swal.info('RFQ already exist. Please Create new data');
+                  }
+                  else if (res.message == "not found") {
+                    this.swal.info('Data exist not exist');
+                  }
+                  else {
+                  }
                 }
-                else if (res.message == "updated") {
-                  this.swal.success('Data has been updated successfully.');
-                }
-                else if (res.message == "Duplicate RFQ") {
-                  this.swal.info('RFQ already exist. Please Create new data');
-
-                }
-                else if (res.message == "not found") {
-                  this.swal.info('Data exist not exist');
-
-                }
-                else {
-
-                }
+                this.loadData(0)
+                this.cdr.detectChanges()
+                this.loaderService.setLoadingStatus(false)
+              },
+              error: err => {
+                this.loaderService.setLoadingStatus(false)
               }
             })
           }
@@ -3323,10 +3327,26 @@ ENDSEC;`;
   }
 
   OpenRFQ() {
-    if (this.reqId != null)
-      this.requisitionService.getRfqById(this.reqId).subscribe(response => {
-        this.router.navigate(['/Requisition', 'RfqCreate', response.data]);
-      })
+    if (this.rfqId > 0) {
+      const token = localStorage.getItem('jwtToken');
+      const userId = localStorage.getItem('userId');
+      const userName = localStorage.getItem('userName');
+      const refreshToken = localStorage.getItem('refreshToken');
+      if (token && refreshToken) {
+        debugger
+        const baseUrl = this.purchaseUrl + 'Requisition/RfqCreate/' + this.rfqId;
+        const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+            &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+        window.open(url, '_blank');
+      }
+    }
+
+
+
+
+
+    //   this.router.navigate(['/Requisition', 'RfqCreate', response.data]);
+
   }
 
   clearItemtb(table: Table) {
@@ -3667,16 +3687,12 @@ ENDSEC;`;
         this.lockAll = true;
       } else {
         response.data.forEach(item => {
-          // this.eventName = item.eventName
-          // if (this.eventName != null || this.eventName != undefined)
-          //   this.loadEmailList(0);
 
           if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
             this.ShowIcon = true;
             this.ApproveRight = true;
             this.WorkQueueTransApprove.push(item)
           }
-
           if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null
             && item.userId == parseInt(this.userId)) {
             this.WorkQueueTransCancel.push(item)
@@ -3688,11 +3704,6 @@ ENDSEC;`;
             if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
               this.isAssigneeUser = true;
           }
-          //   if (item.action == "Manual" && item.isEditAllowed == true && this.rfqData.startQuation == true) {        
-          //     if (this.currentUser[0].roleId != this.rfqData.roleId)
-          //       this.ShowIcon = true;
-          //   }
-
           if (item.action == "Create" && item.isEditAllowed == true && item.rfqId != null
             && item.userId == parseInt(this.userId) && item.reviewButton) {
             this.ShowIcon = true;
@@ -3700,7 +3711,6 @@ ENDSEC;`;
               this.rfqId = item.rfqId
             }
             this.freezReq = item.currentPageUrl !== item.nextPageUrl
-
           }
           if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null
             && item.userId == parseInt(this.userId) && item.reviewButton) {
@@ -3724,11 +3734,9 @@ ENDSEC;`;
             this.WorkQueueTransReject.push(item);
             this.RejectRight = true
           }
-
           if (item.rejectFile == true) {
             this.lockAll = true
           }
-
         })
       }
     })
