@@ -1733,7 +1733,7 @@ export class MaintenanceForecastComponent implements OnInit {
   }
 
   OnTypeChange(Id, jobForcastId) {
-    if ($('#frequency' + Id).val() == 'Frequency' || $('#frequency' + Id).val() == 'Dry Dock') {
+    if ($('#frequency' + Id).val() == 'Frequency') {
       $('#postponeDate' + Id).attr("hidden", true)
       $('#postponeFreq' + Id).removeAttr("hidden")
     }

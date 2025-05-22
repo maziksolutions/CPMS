@@ -24,6 +24,8 @@ export class AddCounterUpdateComponent {
   pageNumber: number = 0;
   rows: number = 20; rowss: number = 20; rowsss: number = 20;
   newdata: any;
+  shipComponentId: any;
+  selectedShipcomponent: any;
   constructor(private swal: SwalToastService, private datePipe: DatePipe, private vesselManagementService: VesselManagementService,
     private fb: FormBuilder, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private ngxUiLoaderService: NgxUiLoaderService) { }
   ngOnDestroy() {
@@ -73,7 +75,7 @@ export class AddCounterUpdateComponent {
     this.UpdateComponentData(this.CounterId);
     this.loadCounters(this.CounterId);
     this.loadComponentList(this.VesselId);
-    this.loadComponentJobLink();
+   // this.loadComponentJobLink();
     this.getVesselDetails();
 
   }
@@ -243,11 +245,13 @@ export class AddCounterUpdateComponent {
         })
   }
 
-  loadComponentJobLink() {
+  loadComponentJobLink(shipComponentId:any, name:any) {
+    this.shipComponentId=shipComponentId;
+    this.selectedShipcomponent=name;
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsss);
-    this.sfm.counterId.setValue(this.CounterId);
-    this.shipmasterService.GetCounterJobLinks(this.searchForm.value)
+    this.sfm.counterId.setValue(this.shipComponentId);
+    this.shipmasterService.GetCounterCompJobLinks(this.searchForm.value)
       .subscribe((response) => {
         this.dataJobSource = response.data;
         this.pageTotalJob = response.total;
@@ -256,6 +260,7 @@ export class AddCounterUpdateComponent {
           console.log(error);
         })
   }
+
   onPageChangeJob(event: any) {
     if (event == undefined) {
 
@@ -263,7 +268,7 @@ export class AddCounterUpdateComponent {
     else {
       this.rowsss = event.rows;
       this.pageNumber = event.page;
-      this.loadComponentJobLink();
+      // this.loadComponentJobLink();
     }
   }
   getDue(nextScheduleDate, estScheduleDate, freq, alternateFreq) {

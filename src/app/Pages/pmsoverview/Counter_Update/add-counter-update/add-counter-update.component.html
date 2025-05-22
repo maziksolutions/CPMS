@@ -241,7 +241,9 @@
             <ng-template pTemplate="body" let-data>
               <tr>
                 <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-                  <span> {{data.shipComponentName}}</span>
+<a style="color: #2c7be5; cursor: pointer; " (click)="loadComponentJobLink(data.shipComponentId, data.shipComponentName)">
+                            <span> {{data.shipComponentName | titlecase}}</span></a> 
+
                 </td>
                 <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
                   <span> {{data.shipComponentCode}}</span>
@@ -277,15 +279,20 @@
       </div>
       <div class="row mt-3">
         <div class="col-xl-6 col-lg-12">
-          <h5 class="card-title proper-case">Linked Maintenances</h5>
+          <h5 class="card-title proper-case">{{selectedShipcomponent}} Linked Maintenances </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
 
         </div>
       </div>
       <hr>
-      <div class="row">
-        <div class="col-xl-12 col-lg-12">
+
+<div class="row"  *ngIf="dataJobSource && dataJobSource.length === 0">
+  <p>No data available.</p>
+</div>
+
+      <div class="row" *ngIf="dataJobSource !=null && dataJobSource.length > 0">
+        <div class="col-xl-12 col-lg-12" >
           <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
             dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">

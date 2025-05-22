@@ -462,6 +462,9 @@ GetCounterJobLinks(formData): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}jobCounterLinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
 }
 
+GetCounterCompJobLinks(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
+}
 //Get PMS by id
 GetComponentCounterById(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'getComponentCounterById/' + id,httpOptions)
