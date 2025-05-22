@@ -33,7 +33,7 @@ export class ShipPmsListComponent implements OnInit{
   targetLoc: string;
   rights: RightsModel;
   pageNumber: number = 0;
-  rows: number = 20;ShipComponentSearchForm:FormGroup;pageSizeSearch = 20; FilterToggle: string = '8';
+  rows: number = 200;ShipComponentSearchForm:FormGroup;pageSizeSearch = 200; FilterToggle: string = '8';
   componentTypes:any[];departments:any[];priorities:any[];categories:any[];Critical:boolean=false;OwnerEssential:boolean=false;
   currentPageS = 0;isSearch: boolean = false;FleetId:any; SearchPagination: string;pageTotal: number = 0;
   constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService,private unitService: UnitmasterService,

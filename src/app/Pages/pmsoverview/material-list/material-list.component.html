@@ -1,0 +1,328 @@
+<div class="card px-3 py-2 mb-3">
+  <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-4">
+        <h5 class="mb-0">Material Receipt</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold">Purchase Link<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Material Receipt</span>
+      </div>
+      <div class="col-lg-8">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="form-inline float-end mb-2">
+          <input pInputText type="text" class="form-control form-small" (input)="onSearch($any($event.target).value)"
+            placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          &nbsp;
+          <button class="btn btn-primary form-small m-r-2"
+            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search Clear"
+            tooltipPosition="bottom" (click)="ClearSearch(searchInput)" data-bs-original-title="Search" aria-label=""><i
+              class="fa fa-solid fa-eraser"></i></button>
+
+          <span class="p-l-10 p-r-3 mm-t-3">|</span>
+
+          <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" tooltipPosition="bottom"
+            pTooltip="Export Excel" (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
+            <i class="fas fa-file-excel text-success"></i></a>
+
+          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
+            (click)="showDialog()"><i class="fas fa-columns"></i></a>
+
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p-table [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
+        scrollHeight="370px" [(selection)]="selectedRfq" dataKey="materialRecId" [resizableColumns]="true" [rows]="200"
+        [showCurrentPageReport]="true" [rowsPerPageOptions]="[200,400,600,1000]" responsiveLayout="stack"
+        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+        (sortFunction)="customSort($event)" [customSort]="true">
+
+        <ng-template pTemplate="header" let-columns>
+          <tr>
+            <th pSortableColumn="Checkbox" style="width:50px !important;">
+              <p-tableHeaderCheckbox></p-tableHeaderCheckbox> &nbsp;
+              <p-sortIcon field="Checkbox"></p-sortIcon>
+            </th>
+            <th pSortableColumn="vessel" pResizableColumn *ngIf="isColumnVisible('Vessel Name')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Vessel Name
+                <p-columnFilter type="text" field="vessel" display="menu"></p-columnFilter>
+                <p-sortIcon field="vessel"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="reqNo" pResizableColumn *ngIf="isColumnVisible('Requisition Number')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Requisition Number
+                <p-columnFilter type="text" field="reqNo" display="menu"></p-columnFilter>
+                <p-sortIcon field="reqNo"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="poNo" pResizableColumn *ngIf="isColumnVisible('Purchase Order Number')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Purchase Order Number
+                <p-columnFilter type="text" field="poNo" display="menu"></p-columnFilter>
+                <p-sortIcon field="poNo"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="lastDelNoteNo" pResizableColumn *ngIf="isColumnVisible('Delivery Note No')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Delivery Note No
+                <p-columnFilter type="text" field="lastDelNoteNo" display="menu"></p-columnFilter>
+                <p-sortIcon field="lastDelNoteNo"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="expectedPort" pResizableColumn *ngIf="isColumnVisible('Expected Port')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Expected Port
+                <p-columnFilter type="text" field="expectedPort" display="menu"></p-columnFilter>
+                <p-sortIcon field="expectedPort"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="recDate" pResizableColumn *ngIf="isColumnVisible('Material Create Date')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Material Create Date
+                <p-columnFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                <p-sortIcon field="recDate"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="recDate" pResizableColumn *ngIf="isColumnVisible('Material Status')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Material Status
+                <p-columnFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                <p-sortIcon field="recDate"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="expectedDate" pResizableColumn *ngIf="isColumnVisible('Expected Date')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Expected Date
+                <p-columnFilter type="date" field="expectedDate" display="menu"></p-columnFilter>
+                <p-sortIcon field="expectedDate"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="lastDeliveryAddress" pResizableColumn *ngIf="isColumnVisible('Delivery Address')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Delivery Address
+                <p-columnFilter type="text" field="lastDeliveryAddress" display="menu"></p-columnFilter>
+                <p-sortIcon field="lastDeliveryAddress"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="lastDeliveryAt" pResizableColumn *ngIf="isColumnVisible('Delivery At')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Delivery At
+                <p-columnFilter type="text" field="lastDeliveryAt" display="menu"></p-columnFilter>
+                <p-sortIcon field="lastDeliveryAt"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="lastStatus" pResizableColumn *ngIf="isColumnVisible('Delivery Status')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Delivery Status
+                <p-columnFilter type="text" field="lastStatus" display="menu"></p-columnFilter>
+                <p-sortIcon field="lastStatus"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="termsOfDelivery" pResizableColumn *ngIf="isColumnVisible('EXW / FOB')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                EXW / FOB
+                <p-columnFilter type="text" field="termsOfDelivery" display="menu"></p-columnFilter>
+                <p-sortIcon field="termsOfDelivery"></p-sortIcon>
+              </div>
+            </th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-data let-columns="columns">
+          <tr>
+            <td>
+              <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.vessel}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Vessel Name')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.vessel">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.vessel}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td *ngIf="isColumnVisible('Requisition Number')" pTooltip="{{data.reqNo}}" tooltipPosition="left">
+              <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}" type="button" aria-expanded="true"
+                aria-controls="" (click)="EditMaterialReceipt(data)">{{data.reqNo}}</a>
+              <span *ngIf="!rights.ammendRight">{{data.reqNo}}</span>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.poNo}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Purchase Order Number')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.poNo">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.poNo}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastDelNoteNo}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Delivery Note No')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.lastDelNoteNo">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.lastDelNoteNo ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.expectedPort}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Expected Port')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.expectedPort">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.expectedPort ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.recDate | date:'dd-MM-yyyy'}}"
+              tooltipPosition="left" *ngIf="isColumnVisible('Material Create Date')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.expectedDate">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.recDate | date:'dd-MM-yyyy'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.status}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Material Status')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.status">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.status ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.expectedDate | date:'dd-MM-yyyy'}}"
+              tooltipPosition="left" *ngIf="isColumnVisible('Expected Date')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.expectedDate">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.expectedDate | date:'dd-MM-yyyy'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastDeliveryAddress}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Delivery Address')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.lastDeliveryAddress">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.lastDeliveryAddress ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastDeliveryAt}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Delivery At')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.lastDeliveryAt">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.lastDeliveryAt ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastStatus}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('Delivery Status')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.lastStatus">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.lastStatus ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.termsOfDelivery}}" tooltipPosition="left"
+              *ngIf="isColumnVisible('EXW / FOB')">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.termsOfDelivery">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.termsOfDelivery ?? '-'}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+  
+
+  <!--Modify Columns Pop Up View Start Here-->
+  <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"
+    [style]="{ width: '50%' }">
+    <!-- Dialog content goes here -->
+    <div class="dialog-content">
+      <div class="column-grid">
+        <p-table [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true"
+          responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+          [paginator]="false">
+          <ng-template pTemplate="header">
+            <tr style="background-color: #1C3451; color: #fff;">
+              <th pResizableColumn>Column Name</th>
+              <th pResizableColumn>Show</th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-data>
+            <tr>
+              <td pTooltip="{{data.tooltip}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.columnName">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    {{data.columnName}}
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td>
+                <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
+                  [(ngModel)]="data.visible">
+              </td>
+
+            </tr>
+          </ng-template>
+        </p-table>
+
+      </div>
+    </div>
+    <p-footer>
+      <p-button styleClass="btn btn-primary form-small m-r-5 dialog-btn" (click)="updateSave()">Submit</p-button>
+    </p-footer>
+  </p-dialog>
+  <!--Modify Columns Pop Up View End Here-->

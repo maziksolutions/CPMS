@@ -21,7 +21,7 @@ export class ComponentTypeComponent implements OnInit{
   componentTypeForm: FormGroup; flag; pkey: number = 0; pageNumber: number = 0;
   dataSource :any[]; @ViewChild('searchInput') searchInput: ElementRef;
   selection :any[];rights:RightsModel; searchForm: FormGroup;deletetooltip:any;page: number = 1;
-  selectedIndex: any;  rows: number = 20;
+  selectedIndex: any;  rows: number = 200;
   PageTotal: any; 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,

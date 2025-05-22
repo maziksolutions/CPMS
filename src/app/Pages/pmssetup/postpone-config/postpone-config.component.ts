@@ -33,7 +33,7 @@ export class PostponeConfigComponent implements OnInit{
   IsCriticalComponent: boolean = false;
   isRiskAssessment:boolean=false;
   pageNumber: number = 0;
-  rows: number = 20;deletetooltip:any;
+  rows: number = 200;deletetooltip:any;
   constructor(private fb: FormBuilder,
     private swal: SwalToastService,public dialog: DialogService,private exportExcelService: ExportExcelService,private router:Router
     ,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,

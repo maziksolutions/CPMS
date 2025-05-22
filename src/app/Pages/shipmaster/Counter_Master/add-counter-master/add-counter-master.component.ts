@@ -27,7 +27,7 @@ export class AddCounterMasterComponent implements OnInit{
   PageTotal: any;
   components: any;rights:RightsModel;currentDate: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,private userManagementService: UserManagementService,
     private swal: SwalToastService, private shipmasterService: ShipmasterService, private router: Router, private vesselManagementService: VesselManagementService,private ngxUiLoaderService:NgxUiLoaderService) {
   //     this.dataSource.filterPredicate = (data, filter: string) => {

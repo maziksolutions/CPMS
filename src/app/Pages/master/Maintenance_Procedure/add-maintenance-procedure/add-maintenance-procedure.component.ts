@@ -18,7 +18,7 @@ declare let Swal,$: any;
 export class AddMaintenanceProcedureComponent implements OnInit{
   maintenanceProcedureForm: FormGroup;
   @ViewChild('attachments') fileInput: ElementRef;
-  attachmentfrm : FormGroup;rows: number = 20;
+  attachmentfrm : FormGroup;rows: number = 200;
   ProcedureId:any;searchForm: FormGroup;page: number = 1;
   userData:any[];pageNumber: number = 0;
   fileToUpload: File;FileName: string = "Choose file";

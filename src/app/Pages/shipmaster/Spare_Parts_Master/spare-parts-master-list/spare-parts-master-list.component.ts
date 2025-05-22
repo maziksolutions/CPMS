@@ -34,7 +34,7 @@ export class SparePartsMasterListComponent implements OnInit{
   rights: RightsModel;
   targetLoc: string;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
 
   OverviewSearchForm: FormGroup;  checkFlag: boolean = false;
   FilterToggle: string = '9'; activeMaker: any;

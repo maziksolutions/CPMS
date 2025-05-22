@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { DragDropModule } from 'primeng/dragdrop';
+import { DropdownModule } from 'primeng/dropdown';
+import { SharedModule } from 'primeng/api';
 import { PMSOverviewRoutingModule } from './pmsoverview-routing.module';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -41,7 +43,21 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { DefectComponent } from './defect/defect.component';
 import { SEPComponent } from './sep/sep.component';
 import { SepAddComponent } from './sep/sep-add/sep-add.component';
-import { NgxPaginationModule } from 'ngx-pagination';
+import { PurchaseTrackingComponent } from './purchase-tracking/purchase-tracking.component';
+import { RequisitionListComponent } from './requisition-list/requisition-list.component';
+import { OrderRefDirectPopUpComponent } from './new-requisition/Common/order-ref-direct-pop-up/order-ref-direct-pop-up.component';
+import { FooterComponent } from './new-requisition/Common/footer';
+import { OrderRefPopUpComponent } from './new-requisition/Common/order-ref-pop-up/order-ref-pop-up.component';
+import { RequisitionNewComponent } from './new-requisition/requisition-new.component';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { CheckboxModule } from 'primeng/checkbox';
+import { MaterialListComponent } from './material-list/material-list.component';
+import { MaterialReceiptComponent } from './material-receipt/material-receipt.component';
+import { CustomSharedModule } from '../Shared/shared.module';
+import { VesselMaterialListComponent } from './vessel-material-list/vessel-material-list.component';
+import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
+import { NgxUiLoaderModule } from 'ngx-ui-loader';
+import { SideNavService } from 'src/app/services/sidenavi-service';
 
 @NgModule({
   declarations: [
@@ -59,21 +75,58 @@ import { NgxPaginationModule } from 'ngx-pagination';
     DashboardComponent,
     DefectComponent,
     SEPComponent,
-    SepAddComponent
+    SepAddComponent,
+    PurchaseTrackingComponent,
+    RequisitionListComponent,
+    RequisitionNewComponent,
+    OrderRefDirectPopUpComponent,
+    OrderRefPopUpComponent,
+    FooterComponent,
+    MaterialListComponent,
+    MaterialReceiptComponent,
+    VesselMaterialListComponent,
+    VesselMaterialCreateComponent,
   ],
   imports: [
-    CommonModule,PMSOverviewRoutingModule,TableModule,PaginatorModule,EditorModule ,AccordionModule,
-    TooltipModule,AutoCompleteModule,DynamicDialogModule ,TreeModule,TreeSelectModule,
-      FormsModule,HttpClientModule,DialogModule,MenuModule,TreeTableModule,SplitterModule,
-    ReactiveFormsModule,DirectivesModule,RadioButtonModule ,ButtonModule,
-    NgbPopoverModule,ChartModule,NgxPaginationModule,
+    CommonModule,
+    SharedModule,
+    PMSOverviewRoutingModule,
+    ButtonModule,
+    TooltipModule,
+    PaginatorModule,
+    TableModule,
+    FormsModule,
+    TreeTableModule,
+    ReactiveFormsModule,
+    HttpClientModule,
+    DirectivesModule,
+    CheckboxModule,
+    CustomSharedModule,
+    DynamicDialogModule,
+    DropdownModule,
+    AutoCompleteModule,
+    DragDropModule,
+    NgxUiLoaderModule,
+    MultiSelectModule,
+    EditorModule,
+    AccordionModule,
+    TreeModule,
+    TreeSelectModule,
+    DialogModule,
+    MenuModule,
+    SplitterModule,
+    RadioButtonModule,
+    NgbPopoverModule,
+    ChartModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,
-
     }),
 
-    MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
+    MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),
+  ],
+  providers: [
+    SideNavService,
   ]
 })
 export class PMSOverviewModule { }

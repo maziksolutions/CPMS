@@ -25,7 +25,7 @@ export class ClassificationSurveyComponent implements OnInit {
   PageTotal: number;
   rights:RightsModel;
   searchForm: FormGroup;selectedIndex: number; 
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private pmsgroupService: PmsgroupService,private unitservice : UnitmasterService,
     private userManagementService: UserManagementService) { }

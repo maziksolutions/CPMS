@@ -31,8 +31,8 @@ export class StoreMasterComponent implements OnInit{
    PageTotal: number;
    StoreId: any;
    Id: any; pageNumber: number = 0;
-   rows: number = 20;StoreSearchForm:FormGroup;FilterToggle: string = '8';selected: any[];inventories: any[];
-   priorities: any[];categories: any[];Hazardous:boolean=false;pageSizeSearch = 20;isSearch: boolean = false;
+   rows: number = 200;StoreSearchForm:FormGroup;FilterToggle: string = '8';selected: any[];inventories: any[];
+   priorities: any[];categories: any[];Hazardous:boolean=false;pageSizeSearch = 200;isSearch: boolean = false;
    currentPageS = 0;SearchPagination: string;pageTotal:number=0;
    constructor(private fb: FormBuilder, private typeService: TypemasterService,
     private exportExcelService: ExportExcelService, private router: Router,private unitService: UnitmasterService,

@@ -31,7 +31,7 @@ export class AddSpareAssemblysComponent implements OnInit {
   fileToUpload: File;   attachmenttypelist : any;
 listOfFiles: any[] = [];   fileUrl;
 pageNumber: number = 0;
-rows: number = 20;
+rows: number = 200;
 constructor(private route: ActivatedRoute,private fb: FormBuilder,private shipmasterService: ShipmasterService,private userManagementService : UserManagementService,private router:Router,
   private swal: SwalToastService,public typemasterservice:TypemasterService, private vesselManagementService:VesselManagementService) { }
 

@@ -59,7 +59,7 @@
 
 <div class="card mb-3">
     <div class="card-body">
-          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="storeId" [resizableColumns]="true" [rows]="20"
+          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="storeId" [resizableColumns]="true" [rows]="200"
           responsiveLayout="stack"
           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
            [(selection)]="selection" 
@@ -155,10 +155,10 @@
           </ng-template>
         </p-table>
         <div class="flex justify-content-center">
-            <p-paginator *ngIf="SearchPagination!='Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            <p-paginator *ngIf="SearchPagination!='Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
         </div>
         <div *ngIf="SearchPagination=='Yes'" class="flex justify-content-center">
-          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
       </div>
     </div>
 </div>

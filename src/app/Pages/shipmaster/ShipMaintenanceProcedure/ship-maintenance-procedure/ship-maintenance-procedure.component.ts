@@ -24,7 +24,7 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
   selection:any[]; flag; dataSource:any[]; PageTotal: number;
   Id: any;   targetLoc: string; VesselId:any; rights: RightsModel;
   ProcedureId: any; pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private router:Router,private route: ActivatedRoute,public dialog: DialogService,private fb: FormBuilder, private swal: SwalToastService,private exportExcelService: ExportExcelService,
     private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,private userManagementService: UserManagementService,) { }
 

@@ -26,7 +26,7 @@ export class DefectTypeComponent implements OnInit{
   otherToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   deletetooltip: any; pageNumber: number = 0;
-  rows: number = 20; page: number = 1;categories: any[];
+  rows: number = 200; page: number = 1;categories: any[];
   selection: any[]; PageTotal: any;
   selectedIndex: number;
   constructor(private fb: FormBuilder,

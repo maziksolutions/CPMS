@@ -88,7 +88,7 @@
       <div class="row">
         <div class="col-xl-12 col-lg-12">
           <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-            dataKey="counterUpdateId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            dataKey="counterUpdateId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
             <ng-template pTemplate="header">
               <tr>
@@ -168,7 +168,7 @@
             <p-paginator [showCurrentPageReport]="true"
               currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries"
               (onPageChange)="onPageChange($event)" [rows]="rows" [totalRecords]="this.PageTotal"
-              [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
           </div>
         </div>
       </div>
@@ -189,7 +189,7 @@
       <div class="row">
         <div class="col">
           <p-table #dt1 [value]="dataSourceComp" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-            dataKey="counterComponentLinkId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            dataKey="counterComponentLinkId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
             <ng-template pTemplate="header">
               <tr>
@@ -273,7 +273,7 @@
             <p-paginator [showCurrentPageReport]="true"
               currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalComp}} entries"
               (onPageChange)="onPageChangeComp($event)" [rows]="rows" [totalRecords]="this.PageTotalComp"
-              [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
           </div>
         </div>
       </div>
@@ -294,7 +294,7 @@
       <div class="row" *ngIf="dataJobSource !=null && dataJobSource.length > 0">
         <div class="col-xl-12 col-lg-12" >
           <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-            dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="20" responsiveLayout="stack"
+            dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
             <ng-template pTemplate="header">
               <tr>
@@ -389,7 +389,7 @@
             <p-paginator [showCurrentPageReport]="true"
               currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalJob}} entries"
               (onPageChange)="onPageChangeJob($event)" [rows]="rowsss" [totalRecords]="this.pageTotalJob"
-              [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
           </div>
         </div>
 

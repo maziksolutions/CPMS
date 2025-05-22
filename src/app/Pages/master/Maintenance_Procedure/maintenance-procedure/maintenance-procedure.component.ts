@@ -23,7 +23,7 @@ export class MaintenanceProcedureComponent implements OnInit{
   page: number = 1;selection:any[];
   procedureId:any; Id: any;
   PageTotal: any;pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,private router:Router,public dialog: DialogService,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,private route: ActivatedRoute,) { }

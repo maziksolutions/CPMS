@@ -108,7 +108,7 @@
               styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               > -->
 
-              <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" dataKey="groupName" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
+              <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" dataKey="groupName" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
               responsiveLayout="stack" scrollHeight="270px"
               styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines setTable"
               [paginator]="true"
@@ -193,7 +193,7 @@
                   </div>
                   <div class="row"> 
                     <div class="col-xl-12 col-lg-12">
-                      <p-table #dt1 [value]="dataSourceChild"  [rowHover]="true" [scrollable]="true" dataKey="shipComponentId" [resizableColumns]="true" [rows]="20" scrollHeight="270px"
+                      <p-table #dt1 [value]="dataSourceChild"  [rowHover]="true" [scrollable]="true" dataKey="shipComponentId" [resizableColumns]="true" [rows]="200" scrollHeight="270px"
                   responsiveLayout="stack" [paginator]="true" [showCurrentPageReport]="true"
                   currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [showPageLinks]="false" [showFirstLastIcon]="false"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -302,7 +302,7 @@
                   <div class="row">
                     <div class="col-xl-12 col-lg-12">
 
-                        <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true"  dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="20" scrollHeight="270px"
+                        <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true"  dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="200" scrollHeight="270px"
                         responsiveLayout="stack" [showCurrentPageReport]="true" [paginator]="true"
                         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [showPageLinks]="false" [showFirstLastIcon]="false"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -507,7 +507,7 @@
           <div class="form">           
             <div class="row mb-2">
               <div class="col">
-                <p-table #dt1 [value]="dataSourcePos"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="positionId" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSourcePos"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="positionId" [resizableColumns]="true" [rows]="200"
                 responsiveLayout="stack"
                 styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                  [(selection)]="selectionPositions" 

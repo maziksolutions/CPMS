@@ -26,7 +26,7 @@ export class PositionmasterComponent implements OnInit{
   parentSource: any;rights: RightsModel;
   vessels: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,private router: Router,public dialog: DialogService,
     private positionService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
 

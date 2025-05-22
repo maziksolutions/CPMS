@@ -1,0 +1,71 @@
+::ng-deep .sdaddress .p-inputtext {
+  padding: 0.2rem 1rem;
+  font-size: 0.75rem;
+}
+
+:host ::ng-deep .sdaddress {
+  width: 18rem;
+}
+
+::ng-deep .ng-tns-c3177733119-26 {
+  max-width: 250px !important;
+}
+
+::ng-deep .ng-tns-c3177733119-26 .p-multiselect-item {
+  white-space: unset !important;
+}
+
+:host ::ng-deep .modal-body .p-dropdown {
+  width: auto;
+}
+
+:host ::ng-deep .p-component {
+  font-size: 0.75rem !important;
+}
+
+:host ::ng-deep .p-icon {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+:host ::ng-deep .num-select .p-dropdown {
+  width: inherit !important;
+}
+
+:host ::ng-deep .num-select .p-dropdown {
+  width: inherit !important;
+}
+
+:host ::ng-deep .num-select .p-inputtext {
+  padding: 0.4rem 0.5rem !important;
+}
+
+:host ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+  color: var(--pms-input-color) !important;
+}
+
+:host ::ng-deep .p-dropdown {
+  border: 1px solid var(--pms-input-border-color);
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-trigger {
+  color: var(--pms-input-color) !important;
+  background-color: var(--pms-input-bg) !important;
+}
+
+:host ::ng-deep .p-dropdown-panel .p-dropdown-header {
+  color: var(--pms-input-color) !important;
+  background-color: var(--pms-input-bg) !important;
+}
+
+:host ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+  background-color: var(--pms-300) !important;
+}
+
+::ng-deep .item-dropdown .p-paginator {
+  margin-right: 3rem;
+}
+
+::ng-deep .p-dropdown-items-wrapper ul {
+  margin-bottom: 0 !important;
+}
