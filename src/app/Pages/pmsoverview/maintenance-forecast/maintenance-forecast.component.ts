@@ -1756,12 +1756,11 @@ export class MaintenanceForecastComponent implements OnInit {
       pNo = 1;
     else if ($('#pNo' + Id).html() == '2nd')
       pNo = 2;
+
     this.shipmasterService.GetEstimatedDate(jobForcastId, frequency, pNo, type)
       .subscribe((response) => {
         $('#estimation' + Id).text('Max limit: ' + response["data"]);
-
         if (response["data"].toString().includes('-')) {
-
           $('#postponeDate' + Id).on('focus', function () {
             this.max = response["data"].toString().split('-').reverse().join("-").toString();
           });

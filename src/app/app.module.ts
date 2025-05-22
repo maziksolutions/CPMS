@@ -30,6 +30,7 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { ChartModule } from 'primeng/chart';
 import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
+
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
