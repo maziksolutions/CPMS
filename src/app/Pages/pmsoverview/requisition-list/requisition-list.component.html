@@ -1,6 +1,6 @@
 <!-- <app-sidenavi-right></app-sidenavi-right> -->
 
-<div class="card px-3 py-2 mb-3">
+<div class="card px-3 py-2 mb-1">
   <div class="position-relative">
     <div class="row">
       <div class="col-lg-4">
@@ -22,13 +22,13 @@
 
 <div class="card mb-1">
   <div class="card-header bg-light">
-    <div class="row">
+    <div class="row flex-between-center">
       <div class="col-lg-6">
         <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
           aria-expanded="false" aria-controls="search-filter">
           <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
             Main Filter
-            <p style="font-size: 11px;padding-left: 16px;">
+            <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
               ({{AssigneeDisplay}} ,
               {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
               <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
@@ -40,7 +40,7 @@
         </div>
       </div>
       <div class="col-lg-6">
-        <div class="form-inline float-end ">
+        <div class="form-inline float-end">
 
           <select class="form-control form-small form-select" #docStatus (change)="loadData($any($event.target).value)"
             style="width: 140px;">

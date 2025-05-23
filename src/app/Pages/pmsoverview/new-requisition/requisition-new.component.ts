@@ -856,15 +856,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
   LoadShipCompnent() {
     if (this.vesselId) {
-      if (this.targetLoc === 'Office') {
-        this.requisitionService.getTemplateTreeBySP(this.vesselId).subscribe(res => {
-          this.componentTreeData = res;
-        })
-      } else {
-        this.requisitionService.getTemplateTree(this.vesselId).subscribe(res => {
-          this.componentTreeData = res;
-        })
-      }
+      this.requisitionService.getTemplateTreeBySP(this.vesselId).subscribe(res => {
+        this.componentTreeData = res;
+      })
     }
   }
   LoadOrdertype() {
@@ -3156,7 +3150,7 @@ ENDSEC;`;
   }
 
   InputDateCheck(): string {
-
+    debugger
     const today = new Date().toISOString().split('T')[0];
     const ExpectedDeliveryDate = document.querySelector('[name="expectedDeliveryDate"]') as HTMLInputElement;
     const ExpectedDeliveryDateValue = ExpectedDeliveryDate?.value;
@@ -3210,7 +3204,19 @@ ENDSEC;`;
     return 'NULL';
   }
 
+  onDateChanged(event: Event) {
+    debugger
+    const value = (event.target as HTMLInputElement).value;
+    if (!value || value.length !== 10) return;
 
+    const parsedDate = new Date(value);
+    const year = parsedDate.getFullYear();
+
+    if (isNaN(parsedDate.getTime()) || year < 1900) {
+      return;
+    }
+    this.autoSave('delivery');
+  }
 
   // getMinVesselETADate(DeliveryDate) {
 
@@ -3226,14 +3232,12 @@ ENDSEC;`;
   // }
 
   getMinVesselETBDate(vesselETADate) {
-
     if (vesselETADate != '') {
       const vesselETA = new Date(vesselETADate);
-      vesselETA.setDate(vesselETA.getDate());
+      // vesselETA.setDate(vesselETA.getDate());
       return vesselETA.toISOString().split('T')[0];
     }
     else {
-
       return '';
     }
   }
@@ -3287,7 +3291,7 @@ ENDSEC;`;
             const userName = localStorage.getItem('userName');
             const refreshToken = localStorage.getItem('refreshToken');
             this.ViewRFQButton = false; this.TempItemIcon = false; this.requisitionFullData?.requisitionReview == false;
-            this.ApproveRight = false; this.RejectRight = false;
+            this.ApproveRight = false; this.RejectRight = false; this.CancelRight = false;
             this.requisitionService.addRfqById(fmdata).subscribe({
               next: res => {
                 if (res.status === true) {

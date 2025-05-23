@@ -532,7 +532,7 @@
             Expected Delivery Date</h6>
           <h6 class="text-900 mb-2" *ngIf="defaultOrderType[0] === 'Service'">Expected Date</h6>
           <input type="date" class="mb-0 form-control" formControlName="expectedDeliveryDate" #inputexpectedDeliveryDate
-            (blur)="requisitionFullData?.requisitionReview == true ? null : autoSave('delivery')"
+            (change)="requisitionFullData?.requisitionReview == true ? null : onDateChanged( $event)"
             name="expectedDeliveryDate" (input)="onChangeInput('expectedDeliveryDate')"
             [readonly]="!rights?.ammendRight || isAssigneeUser || lockAll ||  requisitionFullData?.requisitionReview"
             [min]="getDeliveryDate()" />
@@ -542,7 +542,7 @@
           <h6 class="text-900 mb-2">Vessel ETA</h6>
           <input type="date" class="mb-0  form-control" formControlName="vesselETA"
             [readonly]="!rights?.ammendRight || isAssigneeUser || lockAll ||  requisitionFullData?.requisitionReview"
-            #inputvesselETA (blur)="requisitionFullData?.requisitionReview == true ? null : autoSave('delivery')"
+            #inputvesselETA (change)="requisitionFullData?.requisitionReview == true ? null : onDateChanged( $event)"
             name="vesselETA" (input)="onChangeInput('vesselETA')" />
         </div>
 
@@ -551,7 +551,7 @@
           <h6 class="text-900 mb-2">Vessel ETD</h6>
           <input type="date" class="mb-0 form-control" formControlName="vesselETB"
             [readonly]="!rights?.ammendRight || isAssigneeUser || lockAll ||  requisitionFullData?.requisitionReview || !inputvesselETA.value"
-            #inputvesselETD (blur)="requisitionFullData?.requisitionReview == true ? null : autoSave('delivery')"
+            #inputvesselETD (change)="requisitionFullData?.requisitionReview == true ? null : onDateChanged( $event)"
             name="vesselETB" (input)="onChangeInput('vesselETB')" [min]="getMinVesselETBDate(inputvesselETA.value)" />
         </div>
       </div>

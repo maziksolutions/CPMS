@@ -1,4 +1,4 @@
-<div class="card px-3 py-2 mb-3">
+<div class="card px-3 py-2 mb-1">
     <div class="position-relative">
         <div class="row">
             <div class="col-lg-4">
@@ -20,13 +20,13 @@
 
 <div class="card mb-1">
     <div class="card-header bg-light">
-        <div class="row">
+        <div class="row flex-between-center">
             <div class="col-lg-6">
                 <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
                     aria-expanded="false" aria-controls="search-filter">
                     <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
                         Filter
-                        <p style="font-size: 11px;padding-left: 16px;">
+                        <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
                             ({{AssigneeDisplay}} ,
                             {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
                             <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
@@ -172,7 +172,8 @@
                                         <span class="badge rounded-pill badge-soft-primary me-2">
                                             {{ stage.total }}</span>
                                     </div>
-                                    <div *ngIf="isStageOpen(stage)" class="box-content">
+                                    <div *ngIf="isStageOpen(stage)"
+                                        class="box-content">
                                         <ul class="list-group list-group-flush">
                                             <li *ngFor="let item of stage.states" class="list-group-item">
                                                 <div class="d-flex justify-content-between">

@@ -125,7 +125,7 @@
 
 .stages section.box.expanded {
     height: auto;
-    margin: 16px 0;
+    margin: 8px 0;
     box-shadow: var(--pms-box-shadow);
 }
 

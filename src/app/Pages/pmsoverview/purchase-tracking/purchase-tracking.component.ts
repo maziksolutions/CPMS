@@ -147,6 +147,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.workflowservice.Getshowstage(0)
       .subscribe(response => {
         this.stages = response;
+        console.log(this.stages)
       });
   }
   LoadOrdertype() {
@@ -208,6 +209,7 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
   loadData(status: number) {
+    debugger
     this.selectedReqTypes = [];
     if (localStorage.getItem('searchVessel')) {
       this.VesselId = environment.vesselId;
@@ -279,9 +281,7 @@ export class PurchaseTrackingComponent implements OnInit {
         }
 
         this.dataSource = response.data;
-        console.log(this.dataSource)
         this.dataSource.forEach(i => {
-
           if (i.requisitionCreateDate)
             i.requisitionCreateDate = new Date(i.requisitionCreateDate)
           if (i.poDate)
@@ -371,12 +371,14 @@ export class PurchaseTrackingComponent implements OnInit {
     this.isMenuOpen = !this.isMenuOpen;
   }
   isStageOpen(stage: any): boolean {
-    return this.openStages.has(stage.eventId);
+    const data = this.openStages.has(stage.eventId);
+    return data
   }
-  toggleStage(stage: any) {
+  toggleStage(stage: any) {    
     if (this.openStages.has(stage.eventId)) {
-      this.openStages.delete(stage.eventId);
+      this.openStages.clear();
     } else {
+      this.openStages.clear();
       this.openStages.add(stage.eventId);
     }
     this.cdr.detectChanges();
@@ -386,6 +388,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.sfm.stage.setValue(this.selectedStage);
     this.loadRequisitionTrackModifyColumn();
     this.loadData(0);
+    this.openStages.clear();
     this.isMenuOpen = false
   }
   loadRequisitionTrackModifyColumn() {

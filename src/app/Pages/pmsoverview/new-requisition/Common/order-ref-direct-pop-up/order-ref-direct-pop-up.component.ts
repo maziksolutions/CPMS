@@ -66,48 +66,29 @@ export class OrderRefDirectPopUpComponent implements OnInit {
       this.selectedComIds = data.selectedComponentIds.split(',').map(id => parseInt(id.trim(), 10));
     if (data.selectedGrpId)
       this.selectedGrpIds = data.selectedGrpId.split(',').map(id => parseInt(id.trim(), 10));
-    if (this.ComponentType === 'Component') {      
+    if (this.ComponentType === 'Component') {
       this.loaderService.setLoadingStatus(true);
       this.HighlightComIds = data.selectedComIds
       if (this.orderType !== 'Service')
         this.itemData = data.selectedItems
-      if (this.targetLoc === 'Office') {
-        this.reqService.getTemplateTreeBySP(this.vesselId).subscribe({
-          next: (treeData: ComponentTemplateTree[]) => {            
-            this.selectedAccountCodeList = []
-            this.FilterComponentTree = treeData;
-            this.loaderService.setLoadingStatus(false);
-            this.dataSourceTree = this.transformData(treeData, this.selectedComIds);
-            if (this.selectedAccountCodeList.length > 0) {
-              const firstAccountCode = this.selectedAccountCodeList.find(ac => ac != null);
-              if (firstAccountCode !== undefined) {
-                this.loadAccountCodes(firstAccountCode, this.selectedAccountCodeList)
-              }
+
+      this.reqService.getTemplateTreeBySP(this.vesselId).subscribe({
+        next: (treeData: ComponentTemplateTree[]) => {
+          this.selectedAccountCodeList = []
+          this.FilterComponentTree = treeData;
+          this.loaderService.setLoadingStatus(false);
+          this.dataSourceTree = this.transformData(treeData, this.selectedComIds);
+          if (this.selectedAccountCodeList.length > 0) {
+            const firstAccountCode = this.selectedAccountCodeList.find(ac => ac != null);
+            if (firstAccountCode !== undefined) {
+              this.loadAccountCodes(firstAccountCode, this.selectedAccountCodeList)
             }
-          },
-          error: (error: any) => {
-            console.error('Error fetching tree data:', error);
           }
-        });
-      } else {
-        this.reqService.getTemplateTree(this.vesselId).subscribe({
-          next: (treeData: ComponentTemplateTree[]) => {            
-            this.selectedAccountCodeList = []
-            this.FilterComponentTree = treeData;
-            this.loaderService.setLoadingStatus(false);
-            this.dataSourceTree = this.transformData(treeData, this.selectedComIds);
-            if (this.selectedAccountCodeList.length > 0) {
-              const firstAccountCode = this.selectedAccountCodeList.find(ac => ac != null);
-              if (firstAccountCode !== undefined) {
-                this.loadAccountCodes(firstAccountCode, this.selectedAccountCodeList)
-              }
-            }
-          },
-          error: (error: any) => {
-            console.error('Error fetching tree data:', error);
-          }
-        });
-      }
+        },
+        error: (error: any) => {
+          console.error('Error fetching tree data:', error);
+        }
+      });
 
     }
 
@@ -153,43 +134,24 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     if (this.ComponentType === 'Group') {
       this.selectedGroups = data.selectedGroups
       this.loaderService.setLoadingStatus(true);
-      if (this.targetLoc === 'Office') {
-        this.reqService.getGroupTemplateTreeBySP().subscribe({
-          next: (treeData: GroupTemplateTree[]) => {            
-            this.selectedAccountCodeList = []
-            this.loaderService.setLoadingStatus(false);
-            this.groupTableDataSource = this.transformGroupData(treeData, this.selectedGrpIds);
-            if (this.selectedAccountCodeList.length > 0) {
-              const firstAccountCode = this.selectedAccountCodeList.find(ac => ac != null);
-              if (firstAccountCode !== undefined) {
-                this.loadAccountCodes(firstAccountCode, this.selectedAccountCodeList)
-              }
+
+      this.reqService.getGroupTemplateTreeBySP().subscribe({
+        next: (treeData: GroupTemplateTree[]) => {
+          this.selectedAccountCodeList = []
+          this.loaderService.setLoadingStatus(false);
+          this.groupTableDataSource = this.transformGroupData(treeData, this.selectedGrpIds);
+          if (this.selectedAccountCodeList.length > 0) {
+            const firstAccountCode = this.selectedAccountCodeList.find(ac => ac != null);
+            if (firstAccountCode !== undefined) {
+              this.loadAccountCodes(firstAccountCode, this.selectedAccountCodeList)
             }
-          },
-          error: (error: any) => {
-            console.error('Error fetching tree data:', error);
-            this.loaderService.setLoadingStatus(false);
           }
-        });
-      } else {
-        this.reqService.getGroupTemplateTree().subscribe({
-          next: (treeData: GroupTemplateTree[]) => {            
-            this.selectedAccountCodeList = []
-            this.loaderService.setLoadingStatus(false);
-            this.groupTableDataSource = this.transformGroupData(treeData, this.selectedGrpIds);
-            if (this.selectedAccountCodeList.length > 0) {
-              const firstAccountCode = this.selectedAccountCodeList.find(ac => ac != null);
-              if (firstAccountCode !== undefined) {
-                this.loadAccountCodes(firstAccountCode, this.selectedAccountCodeList)
-              }
-            }
-          },
-          error: (error: any) => {
-            console.error('Error fetching tree data:', error);
-            this.loaderService.setLoadingStatus(false);
-          }
-        });
-      }
+        },
+        error: (error: any) => {
+          console.error('Error fetching tree data:', error);
+          this.loaderService.setLoadingStatus(false);
+        }
+      });
     }
     if (this.spareItemDataSource && this.selectedCartItems) {
       this.spareItemDataSource = this.spareItemDataSource.filter(spare => {
