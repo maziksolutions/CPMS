@@ -166,18 +166,10 @@ export class SiteLayoutComponent implements OnInit {
   ngOnInit(): void {
     $(".disable-class").attr("disabled", false);
     this.targetLoc = environment.location;
-    if (this.targetLoc === 'Office') {
-      this.purchaseUrl = environment.purl;
-    } else if (this.targetLoc === 'Vessel') {
-      this.purchaseUrl = environment.purl;
-    }
+    this.purchaseUrl = environment.purl;
     this.accountUrl = environment.aurl;
     this.qhseUrl = environment.qurl;
     this.techUrl = environment.turl;
-
-    // this.accountUrl = environment.aurl;
-
-
     this.userLoc = localStorage.getItem(Keys.site);
     this.userId = this.authStatusService.userId();
 

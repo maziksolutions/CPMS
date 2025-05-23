@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { administrationNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -8,6 +9,12 @@ import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+
+export enum IdleUserTimes {
+  IdleTime = 240000,
+  CountdownTime = 5000
+}
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-administration-layout',
@@ -15,8 +22,6 @@ declare let Swal, $: any;
   styleUrls: ['./administration-layout.component.css']
 })
 export class AdministrationLayoutComponent implements OnInit {
-  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService
-    , private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) { }
   userId: any;
   moduleAccess: any;
   changePassForm: FormGroup;
@@ -68,6 +73,41 @@ export class AdministrationLayoutComponent implements OnInit {
   Minutues: any;
   //#endregion
 
+  routeUrl: any; sepValid: boolean = false; private timeoutId: any; private countdownId: any; private countdownValue: number;
+  userInactive: Subject<any> = new Subject(); isConfigSection: boolean = false; isAdminSection: boolean = false;
+
+  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private router: Router,
+    private vesselManagementService: VesselManagementService, private swal: SwalToastService, private fb: FormBuilder) {
+    debugger
+    var url = window.location.href;
+    this.routeUrl = url.split('//')[1].split('/')[1].toString();
+    if (this.sepValid) {
+      this.startIdleTimer();
+    }
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        const url = event.urlAfterRedirects;
+        this.isConfigSection = url.includes('/administration/adminstrationPages') ||
+          url.includes('/administration/roleAccess') ||
+          url.includes('/administration/userAcess') ||
+          url.includes('/administration/dataSynLog') ||
+          url.includes('/administration/UseractiveLog');
+
+        this.isAdminSection = url.includes('/administration/vesselRegister') ||
+          url.includes('/administration/addvessel') ||
+          url.includes('/administration/codeList') ||
+          url.includes('/administration/department') ||
+          url.includes('/administration/position') ||
+          url.includes('/administration/designationRoles') ||
+          url.includes('/administration/companyType') ||
+          url.includes('/administration/company') ||
+          url.includes('/administration/addcompany') ||
+          url.includes('/administration/users') ||
+          url.includes('/administration/addUsers') ||
+          url.includes('/administration/log');
+      }
+    })
+  }
 
   ngOnInit(): void {
     this.userId = this.authStatusService.userId();
@@ -118,6 +158,28 @@ export class AdministrationLayoutComponent implements OnInit {
   get uflfm() { return this.userFleetForm.controls };
   get utfm() { return this.usertimelogForm.controls };
 
+  startIdleTimer() {
+    if (!this.sepValid) return; // Ensure timer doesn't start if sepValid is false
+    this.timeoutId = setTimeout(() => {
+      console.log('Inactivity detected');
+      this.startCountdown();
+    }, IdleUserTimes.IdleTime);
+  }
+
+  startCountdown() {
+    this.countdownValue = IdleUserTimes.CountdownTime / 1000;
+    this.countdownId = setInterval(() => {
+      this.countdownValue--;
+      console.log('You will logout in:', this.countdownValue, 'seconds');
+      if (this.countdownValue <= 0) {
+        clearInterval(this.countdownId);
+        console.log('User idle');
+        this.userInactive.next(true);
+        localStorage.clear();
+        location.reload();
+      }
+    }, 1000);
+  }
 
   getLocation() {
     // this.userManagementService.getloaction().subscribe((data) => {
