@@ -332,16 +332,16 @@ export class CounterUpdateComponent implements OnInit {
     this.counterName = '';
     $("#openModal").modal('hide');
   }
-  onSubmit() {
-    
+
+  onSubmit() {    
     var duration = moment.duration(moment(this.cufm.counterUpdateDate.value).diff(moment(this.lastUpdateDate2)));
 
     var days = duration.asDays();
    
      var daysAvg=(this.cufm.currentCounter.value-this.lastCounter)/days
 
-    if (this.lastCounter >= this.cufm.currentCounter.value) {
-      this.swal.error('Please enter the current counter value greater then last counter');
+    if (this.lastCounter > this.cufm.currentCounter.value) {
+      this.swal.error('Current counter value cannot be less than previous counter value.');
       return;
     }
     // if (this.cufm.currentCounter.value-this.lastCounter>50000 ) {

@@ -32,15 +32,8 @@
         <div class="row g-3 mb-1">
           <div class="col-sm">
             <fieldset class="form-group mb-0">
-              <label for="" class="m-b-5">Counter Code</label>
-              <input type="text" readonly formControlName="counterCode" class="form-control form-small" placeholder="">
-            </fieldset>
-          </div>
-
-          <div class="col-sm">
-            <fieldset class="form-group mb-0">
-              <label for="" class="m-b-5">Counter Name</label>
-              <input type="text" readonly formControlName="counterName" class="form-control form-small">
+              <label for="" class="m-b-5">Counter Code/Name</label><br>
+               <input style="width: 28%; float: left;" type="text" readonly formControlName="counterCode" class="form-control form-small m-r-5" placeholder=""><input  style="width: 69%;" type="text" readonly formControlName="counterName" class="form-control form-small">
             </fieldset>
           </div>
           <div class="col-sm">
@@ -241,7 +234,9 @@
             <ng-template pTemplate="body" let-data>
               <tr>
                 <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-                  <span> {{data.shipComponentName}}</span>
+<a style="color: #2c7be5; cursor: pointer; " (click)="loadComponentJobLink(data.shipComponentId, data.shipComponentName)">
+                            <span> {{data.shipComponentName | titlecase}}</span></a> 
+
                 </td>
                 <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
                   <span> {{data.shipComponentCode}}</span>
@@ -277,15 +272,20 @@
       </div>
       <div class="row mt-3">
         <div class="col-xl-6 col-lg-12">
-          <h5 class="card-title proper-case">Linked Maintenances</h5>
+          <h5 class="card-title proper-case">{{selectedShipcomponent}} Linked Maintenances </h5>
         </div>
         <div class="col-xl-6 col-lg-12">
 
         </div>
       </div>
       <hr>
-      <div class="row">
-        <div class="col-xl-12 col-lg-12">
+
+<div class="row"  *ngIf="dataJobSource && dataJobSource.length === 0">
+  <p>No data available.</p>
+</div>
+
+      <div class="row" *ngIf="dataJobSource !=null && dataJobSource.length > 0">
+        <div class="col-xl-12 col-lg-12" >
           <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
             dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">

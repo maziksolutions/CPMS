@@ -312,7 +312,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.sideNavService.initSidenav();
     this.initForm();
     this.userName = this.authStatusService.FullName();
-    this.purchaseUrl = environment.pourl;
+    this.purchaseUrl = environment.purl;
 
     const reqGetId = this.route.snapshot.paramMap.get('requisitionId')
     if (reqGetId !== null) {

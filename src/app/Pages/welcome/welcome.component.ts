@@ -83,9 +83,9 @@ export class WelcomeComponent implements OnInit {
   ngOnInit(): void {
     this.targetLoc = environment.location;
     if (this.targetLoc === 'Office') {
-      this.purchaseUrl = environment.pourl;
+      this.purchaseUrl = environment.purl;
     } else if (this.targetLoc === 'Vessel') {
-      this.purchaseUrl = environment.pvurl;
+      this.purchaseUrl = environment.purl;
     }
     this.accountUrl = environment.aurl;
     this.qhseUrl = environment.qurl;

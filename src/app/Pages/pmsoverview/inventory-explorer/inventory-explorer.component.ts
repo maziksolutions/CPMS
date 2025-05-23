@@ -99,9 +99,9 @@ export class InventoryExplorerComponent {
     $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
     if (this.targetLoc === 'Office') {
-      this.purchaseUrl = environment.pourl;
+      this.purchaseUrl = environment.purl;
     } else {
-      this.purchaseUrl = environment.pvurl;
+      this.purchaseUrl = environment.purl;
     }
     this.userId = localStorage.getItem(Keys.userId);;
     const userSession = localStorage.getItem(Keys.token);
