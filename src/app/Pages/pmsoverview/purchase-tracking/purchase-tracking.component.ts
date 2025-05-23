@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Table } from 'primeng/table';
@@ -50,7 +50,7 @@ export class PurchaseTrackingComponent implements OnInit {
   constructor(private fb: FormBuilder, private swal: SwalToastService, private cdr: ChangeDetectorRef, private route: Router,
     private purchaseService: PurchaseMasterService, private authStatusService: AuthStatusService, private activeroute: ActivatedRoute,
     private vesselService: VesselManagementService, private workflowservice: WorkflowService, private requisitionService: RequisitionService,
-    private exportExcelService: ExportExcelService,
+    private exportExcelService: ExportExcelService,  private elRef: ElementRef,
   ) { }
 
   ngOnInit() {
@@ -189,14 +189,6 @@ export class PurchaseTrackingComponent implements OnInit {
       }
       this.loadData(0);
     }
-
-    // if (this.targetLoc == 'Office') {
-
-    // } else {
-    //   this.VesselId = environment.vesselId
-    //   this.pageNumber = 0;
-    //   this.loadData(0);
-    // }
   }
   Assignee(userId) {
     this.requisitionService.getRoleList(userId)
@@ -374,7 +366,7 @@ export class PurchaseTrackingComponent implements OnInit {
     const data = this.openStages.has(stage.eventId);
     return data
   }
-  toggleStage(stage: any) {    
+  toggleStage(stage: any) {
     if (this.openStages.has(stage.eventId)) {
       this.openStages.clear();
     } else {
@@ -382,6 +374,18 @@ export class PurchaseTrackingComponent implements OnInit {
       this.openStages.add(stage.eventId);
     }
     this.cdr.detectChanges();
+  }
+
+  @HostListener('document:click', ['$event'])
+  CloseMenu(event: Event) {
+    const target = event.target as HTMLElement;
+    const menuElement = this.elRef.nativeElement.querySelector('#menu-cnt');
+    const buttonElement = this.elRef.nativeElement.querySelector('#menu-ctn');
+
+    if (menuElement && buttonElement && !menuElement.contains(target) && !buttonElement.contains(target)) {
+      this.isMenuOpen = false;
+      this.openStages.clear();
+    }
   }
   SelectStageItem(item: any) {
     this.selectedStage = item.stateName;
