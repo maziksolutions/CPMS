@@ -1458,6 +1458,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.paginateData();
   }
   getSpareItems(itemType: string, ids: any, reqId: number) {
+    debugger
     this.Isfm.pageNumber.setValue(this.currentPage);
     this.Isfm.pageSize.setValue(this.pageSize);
     this.Isfm.vesselId.setValue(this.selectedVesselId)
@@ -1474,6 +1475,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     if (['Component', 'Spare'].includes(itemType)) {
       this.requisitionService.getReqItemsInfo(this.ItemsearchForm.value, excludedItemIds).subscribe({
         next: res => {
+          debugger
           this.totalItems = res.total;
           this.pageTotal = Math.ceil(res.total / this.pageSize);
           this.fullData = res.items;
@@ -1789,6 +1791,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     })
   }
   getComponentItems() {
+    debugger
     if (this.reqId) {
       this.currentPage = 1;
       let selectedItemsData: any[] = []
@@ -1799,16 +1802,20 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   addItems() {
+    this.checkAddItems()
+    this.addItemsPopUp = true
+  }
+  checkAddItems() {
     debugger
     if (this.savedIds !== undefined && this.savedIds !== null && this.savedIds !== '') {
       this.getComponentDropdown(this.orderReferenceType, this.savedIds);
     } else {
       this.getComponentDropdown(this.orderReferenceType, this.saveValue);
     }
-    this.addItemsPopUp = true
   }
 
   moveItemToRight(): void {
+    debugger
     const selectedItems = this.selectedLeftTableItems.length > 0
       ? this.selectedLeftTableItems
       : [this.leftTableDataSource[0]];

@@ -155,7 +155,7 @@ export class RequisitionService {
     return this.httpClient.get<any[]>(`${this.linkurl}GetComponentDropdown?Ids=${ids}&Type=${type}`, { headers: updatedHeaders });
   }
 
-  getReqItemsInfo(formData, selectedItems: any[] = [], excludedItemIds: string = ''): Observable<any> {
+  getReqItemsInfo(formData, excludedItemIds: string = ''): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     const payload = {
       pageNumber: formData.pageNumber,
@@ -165,14 +165,14 @@ export class RequisitionService {
       vesselId: formData.vesselId,
       ids: formData.ids,
       excludedItemIds: excludedItemIds,
-      selectedItems: selectedItems.length > 0 ? selectedItems : null
+      reqId: formData.reqId
     };
 
     return this.httpClient.post<any[]>(`${this.linkurl}getItemsPaginate`, payload, { headers: updatedHeaders });
   }
 
-  getGroupsInfo(formData, selectedItems: any[] = [], excludedItemIds: string = ''): Observable<any> {
-    debugger
+  getGroupsInfo(formData, excludedItemIds: string = ''): Observable<any> {
+
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     const payload = {
       pageNumber: formData.pageNumber,
@@ -182,7 +182,7 @@ export class RequisitionService {
       vesselId: formData.vesselId,
       ids: formData.ids,
       excludedItemIds: excludedItemIds,
-      selectedItems: selectedItems.length > 0 ? selectedItems : null
+      reqId: formData.reqId
     };
     return this.httpClient.post<any[]>(`${this.linkurl}getGroupsPaginate`, payload, { headers: updatedHeaders });
   }
