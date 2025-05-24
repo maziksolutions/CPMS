@@ -237,8 +237,8 @@ export class AddVesselComponent implements OnInit{
       this.loadCompany(); 
       this.loadShipTypes();
       this.loadClassifications();
-      this.loadEngineTypes();
-      this.loadEngineModels();
+      // this.loadEngineTypes();
+      // this.loadEngineModels();
       this.loadECDISs();
       this.loadCountry();
       // this.loadSeaport(); 

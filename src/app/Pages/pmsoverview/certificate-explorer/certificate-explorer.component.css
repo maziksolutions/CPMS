@@ -3,8 +3,7 @@
   color:#fa0505 !important;
 }
 .OverdueHeader{
-  color: var(--pms-badge-soft-danger-color);
-  background-color: var(--pms-badge-soft-danger-background-color);
+  color: var(--pms-badge-soft-danger-color);  
 }
 
 .nodisplay
@@ -12,14 +11,10 @@
   display: none !important;
 }
 .dueHeader{
-  color: var(--pms-badge-soft-warning-color);
-    background-color: var(--pms-badge-soft-warning-background-color);
-
+  color: var(--pms-badge-soft-warning-color);  
 }
 .notDueHeader{
-  color: #4e4e4e;
-    background-color: #fff;
-
+  color: #008127;  
 }
 
 .overdue tr>td>span
@@ -155,6 +150,22 @@ font-weight: 600;
   color: #ffff !important;
   border-color: #163a60 !important;
 }
-:host ::ng-deep .backgroundTd{
-  background: #f2f2f2f2!important;
+:host ::ng-deep .backgroundTh{
+  background: #dce9fd!important;
 }
+:host ::ng-deep .backgroundTd{
+  background: #e9f3ff!important;
+}
+
+ :host ::ng-deep .noborder .p-datatable.p-datatable-sm .p-datatable-tbody>tr>td:first-child
+  {
+    border-left: 1px solid var(--pms-input-border-color) !important;
+  }
+
+  :host ::ng-deep .noborder .p-datatable.p-datatable-sm .p-datatable-tbody>tr>td
+  {
+    border-top: 0px solid var(--pms-input-border-color) !important;
+    border-bottom: 0px solid var(--pms-input-border-color) !important;
+    border-left: 0px solid var(--pms-input-border-color) !important;
+    border-right: 0px solid var(--pms-input-border-color) !important;
+  }

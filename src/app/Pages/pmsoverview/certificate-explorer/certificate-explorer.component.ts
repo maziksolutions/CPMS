@@ -24,10 +24,10 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 })
 export class CertificateExplorerComponent implements OnInit {
   HeaderName: string[] = ['VesselName', 'GroupName', 'CertificateName', 'Type', 'DoneDate', 'DueDate', 'DuePeriod', 'CertificateNumber', 'Location', 'Remarks']; displayDialog: boolean = false;
-  @ViewChild('searchInput') searchInput: ElementRef; SearchPagination: string;selected: any[];
+  @ViewChild('searchInput') searchInput: ElementRef; SearchPagination: string; selected: any[];
   flag; pkey: number = 0; targetLoc: string; InNext: boolean = false; urlSafe: SafeResourceUrl;
-  otherToggle: boolean = false; VesselId: any = 0; isSearch: boolean = false;LocationPortList: any[] = [];
-  dataSource: any[]; rights: RightsModel; searchForm: FormGroup; pageSizeS = 200;filteredCountries: any[];
+  otherToggle: boolean = false; VesselId: any = 0; isSearch: boolean = false; LocationPortList: any[] = [];
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup; pageSizeS = 200; filteredCountries: any[];
   deletetooltip: any; pageNumber: number = 0; CertificateExplorerSearchForm: FormGroup; remarkstoShow: any;
   rows: number = 200; page: number = 1; categories: any[]; pageTotal: number = 0; pageSize = 200;
   selection: any[]; PageTotal: any; OverDue: boolean = false; currentPageS = 0; urlToOpen: any = "";
@@ -35,13 +35,13 @@ export class CertificateExplorerComponent implements OnInit {
   FleetId: any; FilterToggle: string = '9'; certificateExplorers: any[]; ShowDate: boolean = false;
   dropdowncertificateGroupsSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdowncertificateExplorerSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
-  dropdownTypesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };flags:any[];
+  dropdownTypesSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; }; flags: any[];
   dropdownFlagsSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
-  selectCertificateGroup: string[] = [];selectedLocationPort: { locationId: number, fullName: string }[] = [];
-  selectCertificateExplorer: string[] = [];ShowFlagDropdown:boolean=false;
-  selectType: string[] = [];ShowComponentDropdown:boolean=false;
-  selectFlag: string[] = [];ShowPortDropdown:boolean=false;
-  modifiycolumnList: any[]; ClickPdf: any = "";CertificateExplorerId:any;certificateGroup:any;
+  selectCertificateGroup: string[] = []; selectedLocationPort: { locationId: number, fullName: string }[] = [];
+  selectCertificateExplorer: string[] = []; ShowFlagDropdown: boolean = false;
+  selectType: string[] = []; ShowComponentDropdown: boolean = false;
+  selectFlag: string[] = []; ShowPortDropdown: boolean = false;
+  modifiycolumnList: any[]; ClickPdf: any = ""; CertificateExplorerId: any; certificateGroup: any;
   types: any = [
     { typeId: 3, typeName: 'Annual' },
     { typeId: 5, typeName: 'Definitive' },
@@ -51,130 +51,129 @@ export class CertificateExplorerComponent implements OnInit {
 
 
   ];
-  
-  Id: any;certificateData:any[];vesselName:string;
-  VesselCertificateId: any;vessels:any[];
-  showVessel: any;
-  constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
-    , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer,private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,private authStatusService: AuthStatusService,private route: ActivatedRoute,) { }
-    ngOnDestroy() {
-      $('#certificateExplorer').removeClass('active');
-    }
-    ngOnInit(): void {   
-      $('#certificateExplorer').addClass('active');
-      this.Id = atob(this.route.snapshot.paramMap.get('id')!); 
-      this.VesselCertificateId = atob(this.route.snapshot.paramMap.get('id')!).toString();
 
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue");
-        this.router.navigateByUrl('/login');
-      }
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: [''],
-        fleetId: [''],
-        type: ['Default'],
-        certType: [''],
-        vesselId: [this.VesselId],
-        pdfType:['']
-      });
-      this.CertificateExplorerSearchForm = this.fb.group({
-        filterType: [''],
-        location: [''],
-        vessel: [''],
-        vesselId: [''],
-        fleetId: [''],
-        pageNumber: [''],
-        pageSize: [this.pageSizeS],
-        dateType: [''],
-        dateTypeInput: [0],
-        fromDate: [''],
-        toDate: [''],
-        certificateGroups: [''],
-        certificateExplorers: [''],
-        types: [''],
-        certificateGroupss: [''],
-        certificateExplorerss: [''],
-        typess: [''],
-        pdfType: [''],
-        certType: [''],
-        portId: [''],
-        portIds: [''],
-        shipComponentName: [''],
-        shipComponentId: [''],
-        flagStates: [''],
-        flagStatess: [''],
-        components: [''],
-      });
-      this.dropdowncertificateGroupsSetting = {
-        singleSelection: false,
-        idField: 'certificateGroupId',
-        textField: 'groupName',
-        selectAllText: 'Select All',
-        unSelectAllText: 'UnSelect All',
-        itemsShowLimit: 1,
-        allowSearchFilter: true
-      };
-      this.dropdowncertificateExplorerSetting = {
-        singleSelection: false,
-        idField: 'certificateScheduleId',
-        textField: 'certificateName',
-        selectAllText: 'Select All',
-        unSelectAllText: 'UnSelect All',
-        itemsShowLimit: 1,
-        allowSearchFilter: true
-      };
-      this.dropdownTypesSetting = {
-        singleSelection: false,
-        idField: 'typeId',
-        textField: 'typeName',
-        selectAllText: 'Select All',
-        unSelectAllText: 'UnSelect All',
-        itemsShowLimit: 1,
-        allowSearchFilter: true
-      };
-      this.dropdownFlagsSetting = {
-        singleSelection: false,
-        idField: 'flagStateId',
-        textField: 'flagStateName',
-        selectAllText: 'Select All',
-        unSelectAllText: 'UnSelect All',
-        itemsShowLimit: 1,
-        allowSearchFilter: true
-      };
-      // if (this.targetLoc == 'Vessel') {
-      //   this.VesselId = environment.vesselId;
-      //   this.searchForm.controls.vesselId.setValue(environment.vesselId);
-      // }
-     
-      this.loadRights();
-      this.loadData(0);
-      this.loadCertificateExplorerModifyColumn();
-      this.loadGroups();
-      this.loadCertificateExplorer();
-      this.loadPortList();
-      this.loadFlagData();
-      this.targetLoc = environment.location;
-      if (environment.location == 'Vessel') {
-        this.showVessel=environment.vesselId;
-        this.VesselId = environment.vesselId;
-        this.vesselName = environment.vesselname;
-        this.searchForm.controls.vesselId.setValue(environment.vesselId);
-      }
-      else{
-        this.searchForm.controls.vesselId.setValue(0);
-        this.VesselId=0;
-      }
-      if(localStorage.getItem('searchVessel'))
-      {
-        this.showVessel=localStorage.getItem('searchVessel');
-      }
+  Id: any; certificateData: any[]; vesselName: string;
+  VesselCertificateId: any; vessels: any[];
+  showVessel: any;
+  constructor(private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
+    , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer, private shipmasterService: ShipmasterService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private route: ActivatedRoute,) { }
+  ngOnDestroy() {
+    $('#certificateExplorer').removeClass('active');
+  }
+  ngOnInit(): void {
+    $('#certificateExplorer').addClass('active');
+    this.Id = atob(this.route.snapshot.paramMap.get('id')!);
+    this.VesselCertificateId = atob(this.route.snapshot.paramMap.get('id')!).toString();
+
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue");
+      this.router.navigateByUrl('/login');
     }
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: [''],
+      fleetId: [''],
+      type: ['Default'],
+      certType: [''],
+      vesselId: [this.VesselId],
+      pdfType: ['']
+    });
+    this.CertificateExplorerSearchForm = this.fb.group({
+      filterType: [''],
+      location: [''],
+      vessel: [''],
+      vesselId: [''],
+      fleetId: [''],
+      pageNumber: [''],
+      pageSize: [this.pageSizeS],
+      dateType: [''],
+      dateTypeInput: [0],
+      fromDate: [''],
+      toDate: [''],
+      certificateGroups: [''],
+      certificateExplorers: [''],
+      types: [''],
+      certificateGroupss: [''],
+      certificateExplorerss: [''],
+      typess: [''],
+      pdfType: [''],
+      certType: [''],
+      portId: [''],
+      portIds: [''],
+      shipComponentName: [''],
+      shipComponentId: [''],
+      flagStates: [''],
+      flagStatess: [''],
+      components: [''],
+    });
+    this.dropdowncertificateGroupsSetting = {
+      singleSelection: false,
+      idField: 'certificateGroupId',
+      textField: 'groupName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    this.dropdowncertificateExplorerSetting = {
+      singleSelection: false,
+      idField: 'certificateScheduleId',
+      textField: 'certificateName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    this.dropdownTypesSetting = {
+      singleSelection: false,
+      idField: 'typeId',
+      textField: 'typeName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    this.dropdownFlagsSetting = {
+      singleSelection: false,
+      idField: 'flagStateId',
+      textField: 'flagStateName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+    // if (this.targetLoc == 'Vessel') {
+    //   this.VesselId = environment.vesselId;
+    //   this.searchForm.controls.vesselId.setValue(environment.vesselId);
+    // }
+
+    this.loadRights();
+    this.loadData(0);
+    this.loadCertificateExplorerModifyColumn();
+    this.loadGroups();
+    this.loadCertificateExplorer();
+    this.loadPortList();
+    this.loadFlagData();
+    this.targetLoc = environment.location;
+    if (environment.location == 'Vessel') {
+      this.showVessel = environment.vesselId;
+      this.VesselId = environment.vesselId;
+      this.vesselName = environment.vesselname;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.searchForm.controls.vesselId.setValue(0);
+      this.VesselId = 0;
+    }
+    if (localStorage.getItem('searchVessel')) {
+      this.showVessel = localStorage.getItem('searchVessel');
+    }
+
+  }
   get sfm() { return this.searchForm.controls };
   get scefm() { return this.CertificateExplorerSearchForm.controls };
 
@@ -208,7 +207,7 @@ export class CertificateExplorerComponent implements OnInit {
           console.log(error);
         })
   }
-  genratePDF(type:any) {
+  genratePDF(type: any) {
 
     this.ClickPdf = type;
 
@@ -241,21 +240,21 @@ export class CertificateExplorerComponent implements OnInit {
     this.loadData(this.flag);
   }
   loadType(type: any) {
-    this.ClickPdf = "";   
+    this.ClickPdf = "";
     this.sfm.certType.setValue(type);
     this.loadData(this.flag);
   }
 
   loadData(status: number) {
-    this.selection = [];  
-    if (this.Id!='0') {    
-      
+    this.selection = [];
+    if (this.Id != '0') {
+
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
       this.pageNumber = this.sfm.pageNumber.value;
       this.rows = this.sfm.pageSize.value;
       this.sfm.excel.setValue('False');
-      this.sfm.pdfType.setValue('No'); 
-      this.Id='0';
+      this.sfm.pdfType.setValue('No');
+      this.Id = '0';
     }
 
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -277,7 +276,7 @@ export class CertificateExplorerComponent implements OnInit {
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
-      this.showVessel= localStorage.getItem('searchVessel');
+      this.showVessel = localStorage.getItem('searchVessel');
     }
     if (this.ClickPdf == "PDF") {
       this.ngxUiLoaderService.start();
@@ -295,16 +294,16 @@ export class CertificateExplorerComponent implements OnInit {
           this.ngxUiLoaderService.stop();
         });
     }
-    else if(this.ClickPdf == "Excel") {
+    else if (this.ClickPdf == "Excel") {
       this.ClickPdf = "";
       this.sfm.excel.setValue('True');
       this.ngxUiLoaderService.start()
-      this.sfm.pdfType.setValue('No');    
+      this.sfm.pdfType.setValue('No');
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.getCertificateExplorers(this.searchForm.getRawValue())
         .subscribe(response => {
           this.flag = status;
-          this.SearchPagination = "No";          
+          this.SearchPagination = "No";
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
@@ -316,19 +315,19 @@ export class CertificateExplorerComponent implements OnInit {
       this.ClickPdf = "";
       this.ngxUiLoaderService.start();
       this.sfm.excel.setValue('False');
-      this.sfm.pdfType.setValue('No');    
+      this.sfm.pdfType.setValue('No');
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.getCertificateExplorersNew(this.searchForm.getRawValue())
         .subscribe(response => {
           this.flag = status;
           this.SearchPagination = "No";
           this.ClickPdf = "";
-          this.dataSource =  [...response.data].sort((a, b) => {
+          this.dataSource = [...response.data].sort((a, b) => {
             const versionA = this.extractVersionParts(a['certificateName']);
             const versionB = this.extractVersionParts(b['certificateName']);
-        
+
             const maxLen = Math.max(versionA.length, versionB.length);
-        
+
             for (let i = 0; i < maxLen; i++) {
               const partA = versionA[i] || 0;
               const partB = versionB[i] || 0;
@@ -336,32 +335,38 @@ export class CertificateExplorerComponent implements OnInit {
                 return partA - partB;
               }
             }
-        
+
             return 0;
           });
           // console.log(response.data);
           this.certificateData = this.groupByCategory(this.dataSource);
           // this.dataSource.paginator = this.paginator;
+          setTimeout(() => {
+            const el = document.getElementById('row' + this.VesselCertificateId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 200); // Delay may need to be slightly increased for large tables
+
           this.PageTotal = response.total;
           this.ngxUiLoaderService.stop()
-    });
-  }
-}
-
-
-private extractVersionParts(value: string): number[] {
-  const match = value?.match(/^(\d+(\.\d+)+)/); // matches full version prefix like "3.11"
-  if (match) {
-    return match[0].split('.').map(n => parseInt(n, 10));
+        });
+    }
   }
 
-  // fallback: single number or no number at all
-  const single = value?.match(/^\d+/);
-  return single ? [parseInt(single[0], 10)] : [Number.POSITIVE_INFINITY];
-}
+  private extractVersionParts(value: string): number[] {
+    const match = value?.match(/^(\d+(\.\d+)+)/); // matches full version prefix like "3.11"
+    if (match) {
+      return match[0].split('.').map(n => parseInt(n, 10));
+    }
+
+    // fallback: single number or no number at all
+    const single = value?.match(/^\d+/);
+    return single ? [parseInt(single[0], 10)] : [Number.POSITIVE_INFINITY];
+  }
 
   toggleGroup(group: any) {
-      group.expanded = !group.expanded;
+    group.expanded = !group.expanded;
   }
   toggleCertificate(certificate) {
     certificate.expanded = !certificate.expanded;
@@ -382,27 +387,27 @@ private extractVersionParts(value: string): number[] {
       const vessel = item.vesselName;
       const groupName = item.groupName;  // Assuming there's a `groupName` property in the item
       const certificate = item.certificateName;
-      const vesselCertificateId = item.vesselCertificateId; 
-  // const expiryStatus = item.expiryStatus;
+      const vesselCertificateId = item.vesselCertificateId;
+      // const expiryStatus = item.expiryStatus;
       if (!acc[vessel]) {
-        acc[vessel] = { vessel, groups: [], expanded: (this.showVessel>0? true:false) };  // Vessel default expanded to true
+        acc[vessel] = { vessel, groups: [], expanded: true };  // Vessel default expanded to true
       }
-  
+
       let group = acc[vessel].groups.find(g => g.groupName === groupName);
-  
+
       if (!group) {
-        group = { groupName, certificates: {}, expanded: false };  // Group default expanded to true
+        group = { groupName, certificates: {}, expanded: true };  // Group default expanded to true
         acc[vessel].groups.push(group);
       }
-  
+
       if (!group.certificates[certificate]) {
-        group.certificates[certificate] = { certificate, items: [], expanded: false,vesselCertificateId  };  // Certificate default expanded to true
+        group.certificates[certificate] = { certificate, items: [], expanded: true, vesselCertificateId };  // Certificate default expanded to true
       }
-  
+
       group.certificates[certificate].items.push(item);
       return acc;
     }, {});
-  
+
     // Convert the object to an array
     return Object.values(grouped).map(vesselGroup => {
       (vesselGroup as any).groups = (vesselGroup as any).groups.map(group => {
@@ -412,7 +417,7 @@ private extractVersionParts(value: string): number[] {
       return vesselGroup;
     });
   }
- 
+
   showAttachment(id, type) {
     this.shipmasterService.GetattachmentByVesselCertificateId(id, type)
       .subscribe((response) => {
@@ -484,17 +489,17 @@ private extractVersionParts(value: string): number[] {
       this.scefm.types.setValue(this.selectType.join(','));
       //this.scefm.components.setValue(this.selectComponent.join(','));
       this.scefm.flagStates.setValue(this.selectFlag.join(','));
-      if(this.selectedLocationPort.length>0){
-        this.scefm.portId.setValue(this.selectedLocationPort.filter(item => item.locationId).map(item => item.locationId).join(',')) 
+      if (this.selectedLocationPort.length > 0) {
+        this.scefm.portId.setValue(this.selectedLocationPort.filter(item => item.locationId).map(item => item.locationId).join(','))
       }
-      if(localStorage.getItem('searchVessel')){
+      if (localStorage.getItem('searchVessel')) {
         this.scefm.vessel.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
       if (environment.location == 'Vessel') {
         this.VesselId = environment.vesselId;
         this.scefm.vesselId.setValue(environment.vesselId);
-        
+
       }
 
       if (localStorage.getItem('searchFleet')) {
@@ -522,15 +527,15 @@ private extractVersionParts(value: string): number[] {
             this.ngxUiLoaderService.stop();
           });
       }
-      else if(this.ClickPdf == "Excel") {
+      else if (this.ClickPdf == "Excel") {
         this.ClickPdf = "";
-        this.sfm.excel.setValue('True');       
+        this.sfm.excel.setValue('True');
         this.scefm.pdfType.setValue('No');
         this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
           .subscribe((response) => {
             this.flag = status;
             this.SearchPagination = "No";
-           
+
             if (response.data.length == 0)
               this.swal.info('No data to Export');
             else
@@ -538,7 +543,7 @@ private extractVersionParts(value: string): number[] {
             this.ngxUiLoaderService.stop()
           });
 
-        }
+      }
       else {
         this.ngxUiLoaderService.start();
         this.scefm.pdfType.setValue('No');
@@ -547,7 +552,7 @@ private extractVersionParts(value: string): number[] {
             this.SearchPagination = 'Yes';
             this.ClickPdf = "";
             this.dataSource = response.data;
-           this.certificateData = this.groupByCategory(this.dataSource);
+            this.certificateData = this.groupByCategory(this.dataSource);
             this.pageTotal = response.total;
             this.ngxUiLoaderService.stop();
           })
@@ -569,9 +574,9 @@ private extractVersionParts(value: string): number[] {
     this.scefm.fromDate.setValue('');
     this.scefm.toDate.setValue('');
     this.scefm.certType.setValue('');
-    this.ShowPortDropdown=false;
-    this.ShowComponentDropdown=false;
-    this.ShowFlagDropdown=false;
+    this.ShowPortDropdown = false;
+    this.ShowComponentDropdown = false;
+    this.ShowFlagDropdown = false;
     this.scefm.portId.setValue('');
     this.scefm.flagStates.setValue('');
     this.scefm.shipComponentName.setValue('');
@@ -604,7 +609,7 @@ private extractVersionParts(value: string): number[] {
       this.pageSizeS = event.rows;
       this.currentPageS = event.page;
       this.SearchSubmit();
-    }   
+    }
   }
 
 
@@ -854,149 +859,144 @@ private extractVersionParts(value: string): number[] {
 
 
   //#region  Flag MultiSelect Dropdown
-onFlagSelect(event: any) {
-  let isSelect = event.flagStateId;
-  if (isSelect) {
+  onFlagSelect(event: any) {
+    let isSelect = event.flagStateId;
+    if (isSelect) {
 
-    this.selectFlag.push(event.flagStateId);
+      this.selectFlag.push(event.flagStateId);
 
+    }
   }
-}
 
-onFlagSelectAll(event: any) {
-  if (event)
-    this.selectFlag = event.map((x: { flagStateId: any; }) => x.flagStateId);
-}
-onFlagDeSelect(event: any) {
-  let rindex = this.selectFlag.findIndex(flagStateId => flagStateId == event.flagStateId);
-  if (rindex != -1) {
-    this.selectFlag.splice(rindex, 1)
+  onFlagSelectAll(event: any) {
+    if (event)
+      this.selectFlag = event.map((x: { flagStateId: any; }) => x.flagStateId);
   }
-}
-onFlagDeSelectAll(event: any) {
-  this.selectFlag.length = 0;
-}
-//#endregion
-searchPorts($event: any) {
-  this.shipmasterService.loadPortsautodata($event.query,).subscribe(
-    (response) => {
-      this.selected = response;
-      response.map(item => ({
-                locationId: item.locationId,
-                locationName: item.locationName,
-              }));
+  onFlagDeSelect(event: any) {
+    let rindex = this.selectFlag.findIndex(flagStateId => flagStateId == event.flagStateId);
+    if (rindex != -1) {
+      this.selectFlag.splice(rindex, 1)
     }
-  );
-}
-filterCountry(event) { 
-  let filtered: any[] = []; 
-  let query = event.query; 
-  for (let i = 0; i < this.LocationPortList.length; i++) { 
-      let country = this.LocationPortList[i]; 
-      if (country.fullName.toLowerCase() 
-          .indexOf(query.toLowerCase()) == 0) { 
-          filtered.push(country); 
-          //this.selectedLocationPort.push(country.locationId);
-      } 
-  } 
-  this.filteredCountries = filtered; 
-}
-loadPortList() {
-  this.shipmasterService.GetPortList(0)
-    .subscribe(response => {
-      this.LocationPortList = response.data.map(item => ({
-        locationId: item.locationId,
-        fullName: `${item.locationName} - ${item.countryName}`,
-      }));
+  }
+  onFlagDeSelectAll(event: any) {
+    this.selectFlag.length = 0;
+  }
+  //#endregion
+  searchPorts($event: any) {
+    this.shipmasterService.loadPortsautodata($event.query,).subscribe(
+      (response) => {
+        this.selected = response;
+        response.map(item => ({
+          locationId: item.locationId,
+          locationName: item.locationName,
+        }));
+      }
+    );
+  }
+  filterCountry(event) {
+    let filtered: any[] = [];
+    let query = event.query;
+    for (let i = 0; i < this.LocationPortList.length; i++) {
+      let country = this.LocationPortList[i];
+      if (country.fullName.toLowerCase()
+        .indexOf(query.toLowerCase()) == 0) {
+        filtered.push(country);
+        //this.selectedLocationPort.push(country.locationId);
+      }
+    }
+    this.filteredCountries = filtered;
+  }
+  loadPortList() {
+    this.shipmasterService.GetPortList(0)
+      .subscribe(response => {
+        this.LocationPortList = response.data.map(item => ({
+          locationId: item.locationId,
+          fullName: `${item.locationName} - ${item.countryName}`,
+        }));
 
-    });
-}
-searchComponents($event: any) {
-  this.shipmasterService.loadComponentautodataWithoutVessel($event.query).subscribe(
-    (response) => {
-      this.selected = response;
-    }
-  );
-}
-getEngPosts(event) {
-  this.scefm.shipComponentId.setValue(event.shipComponentId);
-  this.CertificateExplorerSearchForm.controls.shipComponentId.setValue(event.shipComponentId);
-}
+      });
+  }
+  searchComponents($event: any) {
+    this.shipmasterService.loadComponentautodataWithoutVessel($event.query).subscribe(
+      (response) => {
+        this.selected = response;
+      }
+    );
+  }
+  getEngPosts(event) {
+    this.scefm.shipComponentId.setValue(event.shipComponentId);
+    this.CertificateExplorerSearchForm.controls.shipComponentId.setValue(event.shipComponentId);
+  }
 
-loadFlagData(){
-  this.shipmasterService.getFlagStates(0)
-  .subscribe((response) => {
-    if (response.status) {
-      this.flags = response.data;
-    } else {
-      this.flags = [];
+  loadFlagData() {
+    this.shipmasterService.getFlagStates(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.flags = response.data;
+        } else {
+          this.flags = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  onChangeCertificate(value) {
+    if (value == 'Port') {
+      this.ShowPortDropdown = true;
+      this.ShowComponentDropdown = false;
+      this.ShowFlagDropdown = false;
+      this.scefm.flagStatess.setValue('');
+      this.scefm.shipComponentName.setValue('');
+      this.scefm.shipComponentId.setValue('');
     }
-  },
-    (error) => {
-      console.log(error);
+    if (value == 'Flag') {
+      this.ShowFlagDropdown = true;
+      this.ShowPortDropdown = false;
+      this.ShowComponentDropdown = false;
+      this.scefm.shipComponentName.setValue('');
+      this.scefm.shipComponentId.setValue('');
+      this.scefm.portIds.setValue('');
+      this.scefm.portId.setValue('');
+    }
+    if (value == 'Equipment') {
+      this.ShowComponentDropdown = true;
+      this.ShowFlagDropdown = false;
+      this.ShowPortDropdown = false;
+      this.scefm.portIds.setValue('');
+      this.scefm.portId.setValue('');
+      this.scefm.flagStatess.setValue('');
+    }
+    if (value != 'Port' && value != 'Flag' && value != 'Equipment') {
+      this.ShowComponentDropdown = false;
+      this.ShowFlagDropdown = false;
+      this.ShowPortDropdown = false;
+      this.scefm.portIds.setValue('');
+      this.scefm.portId.setValue('');
+      this.scefm.flagStatess.setValue('');
+      this.scefm.shipComponentName.setValue('');
+      this.scefm.shipComponentId.setValue('');
+    }
+  }
+
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
+  exportAsXLSXDefect(data: any[]): void {
+    data.forEach((item) => {
+      if (item.issueDate)
+        item.issueDate = moment(new Date(item.issueDate)).format("DD-MMM-YYYY");
+      if (item.expiryDate)
+        item.expiryDate = moment(new Date(item.expiryDate)).format("DD-MMM-YYYY");
+      if (item.dueStart)
+        item.dueStart = moment(new Date(item.dueStart)).format("DD-MMM-YYYY");
+      if (item.dueEnd)
+        item.dueEnd = moment(new Date(item.dueEnd)).format("DD-MMM-YYYY");
+
+      delete item.isAttached, delete item.isDeleted, delete item.vesselId, delete item.certificateScheduleId, delete item.vesselCertificateId, delete item.certificateGroupId, delete item.shipComponetId
     })
-}
-
-onChangeCertificate(value){
-if(value=='Port')
-{
-  this.ShowPortDropdown=true;
-  this.ShowComponentDropdown=false;
-  this.ShowFlagDropdown=false;
-  this.scefm.flagStatess.setValue('');
-  this.scefm.shipComponentName.setValue('');
-  this.scefm.shipComponentId.setValue('');
-}
-if(value=='Flag')
-{
-  this.ShowFlagDropdown=true;
-  this.ShowPortDropdown=false;
-  this.ShowComponentDropdown=false;
-  this.scefm.shipComponentName.setValue('');
-  this.scefm.shipComponentId.setValue('');
-  this.scefm.portIds.setValue('');
-  this.scefm.portId.setValue('');
-}
-if(value=='Equipment')
-{
-  this.ShowComponentDropdown=true;
-  this.ShowFlagDropdown=false;
-  this.ShowPortDropdown=false;
-  this.scefm.portIds.setValue('');
-  this.scefm.portId.setValue('');
-  this.scefm.flagStatess.setValue('');
-}
-if(value!='Port' && value!='Flag' && value!='Equipment')
-{
-  this.ShowComponentDropdown=false;
-  this.ShowFlagDropdown=false;
-  this.ShowPortDropdown=false;
-  this.scefm.portIds.setValue('');
-  this.scefm.portId.setValue('');
-  this.scefm.flagStatess.setValue('');
-  this.scefm.shipComponentName.setValue('');
-  this.scefm.shipComponentId.setValue('');
-}
-}
-
-getLink(Id)
-{
-  return `${btoa(Id)}`; 
-}
-exportAsXLSXDefect(data: any[]): void {    
-      data.forEach((item) => {
-        if (item.issueDate)
-          item.issueDate = moment(new Date(item.issueDate)).format("DD-MMM-YYYY");
-        if (item.expiryDate)
-          item.expiryDate = moment(new Date(item.expiryDate)).format("DD-MMM-YYYY");
-        if (item.dueStart)
-          item.dueStart = moment(new Date(item.dueStart)).format("DD-MMM-YYYY");
-        if (item.dueEnd)
-          item.dueEnd = moment(new Date(item.dueEnd)).format("DD-MMM-YYYY");
-
-        delete item.isAttached, delete item.isDeleted, delete item.vesselId,delete item.certificateScheduleId, delete item.vesselCertificateId,  delete item.certificateGroupId, delete item.shipComponetId
-      })
-      this.exportExcelService.exportAsExcelFile(data, 'Certificate Details', 'Certificate Details');
-      this.ngxUiLoaderService.stop();
-    }
+    this.exportExcelService.exportAsExcelFile(data, 'Certificate Details', 'Certificate Details');
+    this.ngxUiLoaderService.stop();
+  }
 }
