@@ -534,7 +534,10 @@ export class WelcomeComponent implements OnInit {
 
   //#endregion
 
-
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
+  
   //#region Route To Different Modules
   routeToAccounts() {
     const token = localStorage.getItem('jwtToken');
