@@ -130,7 +130,7 @@
                   </a>
                 </li>
                 <li class="nav-item" routerLinkActive="active" id="users"><a class="nav-link active"
-                    [routerLink]="['/administration/users/'+getLink(0)]" aria-expanded="false">
+                    [routerLink]="['/administration/users/' + getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">User</span>
                     </div>
                   </a>
@@ -175,11 +175,15 @@
                 <div class="bg-white dark__bg-1000 rounded-3 py-2">
                   <a *ngIf="PMS_View" class="dropdown-item link-600 fw-medium" href="/pmsOverview/pmsOverview">PMS
                     Link</a>
-                  <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" href="#">QHSE Link</a>
-                  <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="#">Purchase Link</a>
-                  <a *ngIf="Crewlink_View" class="dropdown-item link-600 fw-medium" href="#">Crewlink</a>
+                  <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" (click)="routeToQHSE()">QHSE Link</a>
+                  <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" (click)="routeToPurchase()"
+                    target="_blank">Purchase Link</a>
+                  <a *ngIf="Account_View" class="dropdown-item link-600 fw-medium" (click)="routeToPurchase()"
+                    target="_blank">Account Link</a>
+                  <a *ngIf="Crewlink_View" class="dropdown-item link-600 fw-medium" href="https://www.crewlinkasm.com/"
+                    target="_blank">Crewlink</a>
                   <a *ngIf="Administration_View" class="dropdown-item link-600 fw-medium"
-                    href="administration">Administration</a>
+                    [routerLink]="['/administration/users/' + getLink(0)]">Administration</a>
                 </div>
               </div>
             </li>

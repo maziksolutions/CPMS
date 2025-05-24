@@ -334,6 +334,10 @@ export class RequisitionService {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveServiceType/`, jobType, httpOptions);
   }
 
+  deleteJobByData(jobData: any[]): Observable<any> {
+    return this.httpClient.post<string>(`${this.linkurl}DeleteJobByData/`, jobData, httpOptions);
+  }
+
   //#endregion
 
   getInventoryType(status): Observable<any> {

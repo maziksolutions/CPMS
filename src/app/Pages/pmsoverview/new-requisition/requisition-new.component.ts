@@ -2086,7 +2086,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.isDeletedvalue = false
     }
 
-
     this.requisitionService.getServiceType(status, this.reqId).subscribe(res => {
       if (res.status === true) {
         debugger
@@ -2168,25 +2167,20 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           }
         }
       })
-
     } else {
       this.swal.info('Select at least one row')
     }
   }
 
-
   CloseServiceModal() {
-
     this.serviceTypeForm.reset();
     this.serviceTypeForm.controls.serviceReqId.setValue('0');
     this.serviceTypeForm.controls.componentId.setValue('');
     (this.serviceTypeForm.controls.jobList as FormArray).clear();
     $('#add-service').modal('hide')
-
   }
 
   addJob() {
-
     const job = this.fb.group({
       jobId: [0],
       jobDescription: ['', Validators.required],
@@ -2200,15 +2194,50 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     const jobListFormArray = this.serviceTypeForm.get('jobList') as FormArray;
     jobListFormArray.push(job);
   }
-  // openServiceItem(id, pageName, tableName) {
 
-  //   if (!this.isDeletedvalue && !this.freezReq && this.rights.ammendRight && !this.isAssigneeUser && !this.lockAll) {
-  //     this.GetItemId = id;
-  //     $("#openAttachmentItem").modal('show');
-  //     this.loadItemAttachment(0, id, pageName, tableName);
-  //     // this.loadServiceAttachement(0, page, id);
-  //   }
-  // }
+  removeJob(index: number): void {
+    const jobList = this.serviceTypeForm.get('jobList') as FormArray;
+    const currentJob = jobList.at(index).value;
+    const jobIdToDelete = currentJob.jobId;
+
+    const existingJob = this.serviceTypeDataSource[0].jobList.find(
+      (job: any) => job.jobId === jobIdToDelete
+    );
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'Do you really want to delete this job?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result: any) => {
+      if (result.isConfirmed) {
+        if (existingJob) {
+          this.requisitionService.deleteJobByData(existingJob).subscribe({
+            next: (res: any) => {
+              if (res?.status) {
+                jobList.removeAt(index);
+                this.swal.success(res.message || 'Job successfully deleted.');
+              } else {
+                this.swal.error(res.message || 'Could not delete job.');
+              }
+            },
+            error: () => {
+              this.swal.error('Failed to communicate with server.');
+            }
+          });
+        } else {
+          if (jobList.length >= 1) {
+            jobList.removeAt(index);
+            this.swal.success('Job successfully removed.');
+          }
+        }
+      }
+    });
+  }
+
+
   formatAccountCodeList(value: string | string[]): string {
     if (Array.isArray(value)) {
       return value.map(String).join(',');

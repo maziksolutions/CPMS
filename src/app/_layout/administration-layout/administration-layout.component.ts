@@ -9,6 +9,7 @@ import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { environment } from 'src/environments/environment';
 
 export enum IdleUserTimes {
   IdleTime = 240000,
@@ -74,7 +75,8 @@ export class AdministrationLayoutComponent implements OnInit {
   //#endregion
 
   routeUrl: any; sepValid: boolean = false; private timeoutId: any; private countdownId: any; private countdownValue: number;
-  userInactive: Subject<any> = new Subject(); isConfigSection: boolean = false; isAdminSection: boolean = false;
+  userInactive: Subject<any> = new Subject(); isConfigSection: boolean = false; isAdminSection: boolean = false; accountUrl: string;
+  qhseUrl: string; techUrl: string; Account_View: boolean = false; purchaseUrl: string; targetLoc: string;
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private router: Router,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private fb: FormBuilder) {
@@ -110,6 +112,11 @@ export class AdministrationLayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.targetLoc = environment.location;
+    this.purchaseUrl = environment.purl;
+    this.accountUrl = environment.aurl;
+    this.qhseUrl = environment.qurl;
+    this.techUrl = environment.turl;
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({
       userId: [this.userId],
@@ -561,5 +568,34 @@ export class AdministrationLayoutComponent implements OnInit {
   }
   //#endregion
 
+
+  //#region Route To Different Modules
+  routeToQHSE() {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken) {
+      const baseUrl = this.qhseUrl + 'eForm/eFormsExplorer';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+      window.open(url);
+    }
+  }
+
+  routeToPurchase() {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+
+    if (token && refreshToken) {
+      const baseUrl = this.purchaseUrl + 'Requisition/RequisitionTracking';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+      window.open(url, '_blank');
+    }
+  }
+  //#endregion
 
 }

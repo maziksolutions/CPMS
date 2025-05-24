@@ -1224,12 +1224,11 @@
                         <h6 class="text-900 mb-2">Remarks</h6>
                         <input type="text" class="form-control form-small" formControlName="remarks" required>
                       </div>
-                      <!-- <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Attachment</h6>
-                        <div >
-                          <input class="form-control" id="" (change)="onFileChange($event, i)" type="file" formControlName="attachment"> 
-                        </div>
-                      </div> -->
+                      <div class="col-auto mb-3">
+                        <button type="button" class="btn btn-sm btn-danger mt-4" (click)="removeJob(i)">
+                          <i class="fas fa-trash-alt"></i>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
