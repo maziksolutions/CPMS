@@ -26,7 +26,7 @@ import { saveAs } from 'file-saver';
 import { DropdownFilterOptions } from 'primeng/dropdown';
 import { RightsModel } from '../../Models/page-rights';
 import { PurchaseLinkNavEnum, moduleEnum } from '../../Shared/rights-enum';
-import { catchError, filter, switchMap } from 'rxjs/operators';
+import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { WorkflowService } from 'src/app/services/workflow.service';
 import { GroupTemplateTree, response } from '../../Models/response-model';
 import { TreeNode } from 'primeng/api';
@@ -1411,10 +1411,15 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   //#region  PM Items
   getScrollHeight(): string {
-    const headerHeight = 44;
-    const rowHeight = 38;
+    debugger
+    const header = document.querySelector('.p-datatable-thead tr') as HTMLElement;
+    const row = document.querySelector('.p-datatable-tbody tr') as HTMLElement;
+
+    const headerHeight = header?.offsetHeight || 44;
+    const rowHeight = row?.offsetHeight || 38;
+
     const itemCount = this.itemDataSource?.length || 0;
-    const maxHeight = 282;
+    const maxHeight = 280;
     const bodyHeight = Math.min(itemCount * rowHeight, maxHeight);
 
     return (headerHeight + bodyHeight) + 'px';
@@ -1458,7 +1463,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.paginateData();
   }
   getSpareItems(itemType: string, ids: any, reqId: number) {
-    debugger
     this.Isfm.pageNumber.setValue(this.currentPage);
     this.Isfm.pageSize.setValue(this.pageSize);
     this.Isfm.vesselId.setValue(this.selectedVesselId)
@@ -1475,7 +1479,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     if (['Component', 'Spare'].includes(itemType)) {
       this.requisitionService.getReqItemsInfo(this.ItemsearchForm.value, excludedItemIds).subscribe({
         next: res => {
-          debugger
           this.totalItems = res.total;
           this.pageTotal = Math.ceil(res.total / this.pageSize);
           this.fullData = res.items;
@@ -1692,9 +1695,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     if (this.reqId)
       this.requisitionService.getItemsInfoByPaginator(this.ItemPaginationForm.value).subscribe({
         next: response => {
-          debugger
           this.itemDataSource = [];
           this.Itemflag = status;
+          this.cdr.detectChanges();
           this.itemDataSource = response.data.items.map(item => ({
             editMode: false,
             ...item
@@ -1713,10 +1716,20 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
               this.ShowUserName = true;
             }
           }
-          this.loaderService.setLoadingStatus(false)
-          setTimeout(() => {
+
+          this.zone.onStable.pipe(take(1)).subscribe(() => {
             this.scrollHeight = this.getScrollHeight();
-          }, 0);
+            window.dispatchEvent(new Event('resize'));
+          });
+
+          // setTimeout(() => {
+          //   this.scrollHeight = this.getScrollHeight();
+          //   if (this.dt1) {
+          //     this.dt1.resetScrollTop();
+          //   }
+          //   this.cdr.detectChanges();
+          // }, 5);
+          this.loaderService.setLoadingStatus(false);
         },
         error: err => {
           console.log(err)
@@ -1759,7 +1772,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     return pageTotal === 0 ? 0 : currentPage;
   }
   paginateData() {
-    debugger
     const start = (this.currentPage - 1) * this.pageSize;
     const end = start + this.pageSize;
     const pagedData = this.fullData.slice(start, end);
@@ -1779,7 +1791,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   getComponentDropdown(type: string, ids: any) {
     this.requisitionService.GetComponentDropdown(ids, type).subscribe({
       next: (res) => {
-        debugger
         if (res.status === true) {
           this.componentDropdownList = res.data;
           if (this.componentDropdownList.length == 1) {
@@ -1791,7 +1802,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     })
   }
   getComponentItems() {
-    debugger
     if (this.reqId) {
       this.currentPage = 1;
       let selectedItemsData: any[] = []
@@ -1806,7 +1816,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.addItemsPopUp = true
   }
   checkAddItems() {
-    debugger
     if (this.savedIds !== undefined && this.savedIds !== null && this.savedIds !== '') {
       this.getComponentDropdown(this.orderReferenceType, this.savedIds);
     } else {
@@ -1815,7 +1824,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   moveItemToRight(): void {
-    debugger
     const selectedItems = this.selectedLeftTableItems.length > 0
       ? this.selectedLeftTableItems
       : [this.leftTableDataSource[0]];

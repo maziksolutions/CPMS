@@ -413,21 +413,17 @@ export class SiteLayoutComponent implements OnInit {
       console.log(error);
     })
   }
-  loadRightsSetUp() {
-    debugger
-    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {
-      debugger
+  loadRightsSetUp() {    
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {      
       if (response.status) {
-        this.pmsSetupRights = response.data;
-        console.log(this.pmsSetupRights)
+        this.pmsSetupRights = response.data;        
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
         } else {
           // this.masterView = true;
         }
       }
-    }, (error) => {
-      debugger
+    }, (error) => {      
       console.log(error);
     })
   }

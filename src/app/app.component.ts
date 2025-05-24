@@ -27,11 +27,9 @@ export class AppComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    debugger
+  ngOnInit(): void {    
     // Check for presence of PMS redirect query params
-    this.route.queryParams.subscribe(params => {
-      debugger
+    this.route.queryParams.subscribe(params => {      
       const token = params['jwtToken'];
       const userId = params['userId'];
       const userName = params['userName'];
