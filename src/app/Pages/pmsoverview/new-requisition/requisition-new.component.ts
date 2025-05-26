@@ -1687,15 +1687,16 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.Ipfm.reqId.setValue(this.reqId);
     if (this.reqId)
       this.requisitionService.getItemsInfoByPaginator(this.ItemPaginationForm.value).subscribe({
-        next: response => {
+        next: response => {          
           this.itemDataSource = [];
           this.Itemflag = status;
-          this.cdr.detectChanges();
+
           this.itemDataSource = response.data.items.map(item => ({
             editMode: false,
             ...item
           }));
 
+          this.cdr.detectChanges();
           this.totalRecords = response.data.totalRecords
           let HideValue = this.itemDataSource.filter(x => (x.tempStatus === "NULL" || x.tempStatus === null) && x.tempData == true);
           if (HideValue.length > 0 && this.targetLoc === 'Office') {
@@ -1723,6 +1724,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           //   this.cdr.detectChanges();
           // }, 5);
           this.loaderService.setLoadingStatus(false);
+          this.cdr.detectChanges();
         },
         error: err => {
           console.log(err)
@@ -2203,7 +2205,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     jobListFormArray.push(job);
   }
 
-  removeJob(index: number): void {    
+  removeJob(index: number): void {
     const jobList = this.serviceTypeForm.get('jobList') as FormArray;
     const currentJob = jobList.at(index).value;
     const jobIdToDelete = currentJob.jobId;
