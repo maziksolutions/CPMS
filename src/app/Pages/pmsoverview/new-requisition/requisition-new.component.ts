@@ -1342,7 +1342,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   mapFormData(data: any) {
-
     return {
       requisitionId: data.requisitionId,
       originSite: data.originSite,
@@ -1365,7 +1364,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
   loadDeliveryInfo() {
     this.requisitionService.getDeliveryInfoByReqId(this.reqId).subscribe(res => {
-
       if (this.isDescription) {
         const addDescIcon = document.querySelector('.addDesc') as HTMLElement;
         if (addDescIcon) {
@@ -1374,13 +1372,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           // Add other styles as needed
         }
       }
-
-
       const deliveryInfoData = res.data;
-
       if (deliveryInfoData) {
-
-
         const delivery = this.RequisitionForm.get('delivery');
         delivery?.patchValue({
           delInfoId: deliveryInfoData.delInfoId,
@@ -2210,12 +2203,12 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     jobListFormArray.push(job);
   }
 
-  removeJob(index: number): void {
+  removeJob(index: number): void {    
     const jobList = this.serviceTypeForm.get('jobList') as FormArray;
     const currentJob = jobList.at(index).value;
     const jobIdToDelete = currentJob.jobId;
 
-    const existingJob = this.serviceTypeDataSource[0].jobList.find(
+    const existingJob = this.serviceTypeDataSource[0]?.jobList.find(
       (job: any) => job.jobId === jobIdToDelete
     );
 
@@ -5183,7 +5176,7 @@ ENDSEC;`;
           if (response.status === true) {
             this.swal.success('Review successfully completed.');
             this.loadData(0);
-            this.UserByRole();
+            // this.UserByRole();
             // window.location.reload();
           }
         })
