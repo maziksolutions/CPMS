@@ -222,7 +222,7 @@ export class SiteLayoutComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    this.getLocation();
+    // this.getLocation();
     this.loadVesselss();
     this.loadModules();
     this.loadName();
@@ -241,14 +241,14 @@ export class SiteLayoutComponent implements OnInit {
   }
 
 
-  getLocation() {
-    this.userManagementService.getloaction().subscribe((data) => {
-      this.loaction = data;
-      this.Countryname = this.loaction.country_name;
-      this.Ip = this.loaction.ip;
-      this.City = this.loaction.city;
-    });
-  }
+  // getLocation() {
+  //   this.userManagementService.getloaction().subscribe((data) => {
+  //     this.loaction = data;
+  //     this.Countryname = this.loaction.country_name;
+  //     this.Ip = this.loaction.ip;
+  //     this.City = this.loaction.city;
+  //   });
+  // }
 
 
   get fm() { return this.changePassForm.controls };
@@ -257,7 +257,7 @@ export class SiteLayoutComponent implements OnInit {
   get utfm() { return this.usertimelogForm.controls };
 
   ngAfterViewInit() {
-    this.getLocation();
+    // this.getLocation();
 
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
@@ -398,32 +398,34 @@ export class SiteLayoutComponent implements OnInit {
     })
   }
   loadRightsPms() {
-    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsMasterMenus.join(',')).subscribe((response) => {
-      console.log(response.data)
-      if (response.status) {
-        this.pmsMasterRights = response.data;
-        this.masterView = true;
-        // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
-        //    this.masterView = false;
-        // } else {
-        //    this.masterView = true;
-        // }
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsMasterMenus.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.pmsMasterRights = response.data;
+          this.masterView = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
       }
-    }, (error) => {
-      console.log(error);
     })
   }
-  loadRightsSetUp() {    
-    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {      
+  loadRightsSetUp() {
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {
       if (response.status) {
-        this.pmsSetupRights = response.data;        
+        this.pmsSetupRights = response.data;
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
         } else {
           // this.masterView = true;
         }
       }
-    }, (error) => {      
+    }, (error) => {
       console.log(error);
     })
   }

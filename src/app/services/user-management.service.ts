@@ -93,9 +93,9 @@ export class UserManagementService {
   }
 
 
-  getloaction() {
-    return this.httpClient.get(" https://www.geojs.io/json");
-  }
+  // getloaction() {
+  //   return this.httpClient.get("https://www.geojs.io/json");
+  // }
 
   AddUserActiveRecord(formData: any): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'AddUserActiveRecord', formData).pipe(catchError(this.handleError));

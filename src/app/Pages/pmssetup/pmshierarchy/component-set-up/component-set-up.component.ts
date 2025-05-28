@@ -202,27 +202,29 @@ export class ComponentSetUpComponent implements OnInit {
     })
     this.loadSetUpById();
     this.loadPositions();
-    this.loadStoragePositions();
-    this.loadMaker();
-    this.loadTemplateTree();
-    this.loadSpareAssembly();
-    this.loadResponsibility();
-    this.loadRights();
+     this.loadStoragePositions();
+     this.loadMaker();
+     this.loadTemplateTree();
+     this.loadSpareAssembly();
+     this.loadResponsibility();
+     this.loadRights();
   }
   get sfm() { return this.searchForm.controls };
 
   loadMaker() {
     this.typeService.getMakers(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.makers = response.data;
-        } else {
-          this.makers = [];
-        }
-      },
-        (error) => {
+      .subscribe({
+        next: (response) => {
+          if (response.status) {
+            this.makers = response.data;
+          } else {
+            this.makers = [];
+          }
+        },
+        error: (error) => {
           console.log(error);
-        })
+        }
+      })
   }
 
 
@@ -246,17 +248,18 @@ export class ComponentSetUpComponent implements OnInit {
 
 
   loadSetUpById() {
-    this.pmsHierarchyService.GetPMSSetUp(0, this.ShipId)
-      .subscribe((response) => {
+    this.pmsHierarchyService.GetPMSSetUp(0, this.ShipId).subscribe({
+      next: (response) => {
         if (response.status) {
           this.vesselDetail = response.data.filter(x => x.vesselId == this.ShipId)[0];
         } else {
           this.vesselDetail = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
 
@@ -287,6 +290,7 @@ export class ComponentSetUpComponent implements OnInit {
 
 
   public filter(filterText: string) {
+    debugger
     let filteredTreeData;
     if (filterText) {
       filteredTreeData = this.fullData.map(r => ({ ...r, group: r.subGroup?.filter(c => c.groupName?.toLocaleLowerCase().indexOf(filterText.toLocaleLowerCase()) > -1) }))
@@ -307,6 +311,7 @@ export class ComponentSetUpComponent implements OnInit {
   loadTemplateTree() {
     this.pmsHierarchyService.getTemplateTreeBySP(0)
       .subscribe((data: TemplateTree[]) => {
+        debugger
         this.fullData = data;
         this.dataSourceTree = this.transformData(data);
       });
@@ -448,11 +453,13 @@ export class ComponentSetUpComponent implements OnInit {
   loadPositions() {
     this.shipmasterService.getworkingPositions(0).subscribe({
       next: (response) => {
+        debugger
         if (response.status) {
           this.workingPositions = response.data;
         } else {
           this.workingPositions = [];
         }
+        console.log(this.workingPositions)
       },
       error: (error) => {
         console.log(error);

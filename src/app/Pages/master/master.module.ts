@@ -86,8 +86,7 @@ import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-
     VesselCertificateComponent,
     CertificateSchedulerComponent,
     IssuedByComponent,
-    OverdueActivityRatioComponent,
-    
+    OverdueActivityRatioComponent,    
   ],
   imports: [
     CommonModule,

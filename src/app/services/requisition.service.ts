@@ -89,7 +89,8 @@ export class RequisitionService {
 
   // Add New unit
   addRequisitionMaster(formData): Observable<any> {
-    return this.httpClient.post<any>(this.linkurl + 'addRequisitionMaster', formData)
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.post<any>(this.linkurl + 'addRequisitionMaster', formData, { headers: updatedHeaders })
       .pipe(catchError(this.handleError));
   }
 

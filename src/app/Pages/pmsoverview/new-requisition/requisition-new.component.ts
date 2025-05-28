@@ -522,17 +522,18 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     })
   }
   loadMaker() {
-    this.typemasterService.getMakers(0)
-      .subscribe((response) => {
+    this.typemasterService.getMakers(0).subscribe({
+      next: (response) => {
         if (response.status) {
           this.makers = response.data;
         } else {
           this.makers = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
   loadRights() {
@@ -1687,7 +1688,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.Ipfm.reqId.setValue(this.reqId);
     if (this.reqId)
       this.requisitionService.getItemsInfoByPaginator(this.ItemPaginationForm.value).subscribe({
-        next: response => {          
+        next: response => {
           this.itemDataSource = [];
           this.Itemflag = status;
 
@@ -2164,7 +2165,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           if (this.serviceflag === 0) {
             this.requisitionService.deleteService(numSelected).subscribe(result => {
               this.selectedservice = [];
-
               this.swal.success(message);
               this.loadServiceType(this.serviceflag);
             })
@@ -2232,6 +2232,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
               } else {
                 this.swal.error(res.message || 'Could not delete job.');
               }
+              this.loadServiceType(this.serviceflag);
             },
             error: () => {
               this.swal.error('Failed to communicate with server.');
@@ -2255,10 +2256,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     return value;
   }
 
-  autoSave(partName: string): void {
-    debugger
-    if (partName == 'header') {
-      debugger
+  autoSave(partName: string, updatedData?: any): void {    
+    if (partName == 'header') {      
       const formPart = this.RequisitionForm.get(partName);
       if (this.isRequisitionApproved) {
         const documentHeaderElement = document.getElementById('documentHeader') as HTMLHeadingElement;
@@ -2362,8 +2361,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         }
         if (payload) {
           this.requisitionService.addRequisitionMaster(payload).subscribe({
-            next: (data: any) => {
-              debugger
+            next: (data: any) => {              
               this.saveValue = ''
               this.reqId = data.data;
               if (this.reqId !== null && this.reqId !== 0 && this.reqId !== undefined) {
@@ -2462,30 +2460,23 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         }
       }
     }
-    else if (partName == 'items') {
+    else if (partName == 'items' && updatedData) {
       debugger
       if (this.reqId) {
-        const itemList = this.itemDataSource.map(item => {
-          if (item.itemsId != 0) {
-            const { editMode, ...rest } = item;
-            rest.vesselId = this.selectedVesselId
-            return rest;
-          } else {
-            const { editMode, ...rest } = item;
-            rest.vesselId = this.selectedVesselId
-            return rest;
-          }
-        })
-        this.loaderService.setLoadingStatus(true)
-        this.requisitionService.addItemsDataList(itemList, this.orderReferenceType).subscribe({
+        const itemToSend = {
+          ...updatedData,
+          vesselId: this.selectedVesselId
+        };
+
+        this.requisitionService.addItemsDataList([itemToSend], this.orderReferenceType).subscribe({
           next: res => {
-            if (res.message == "All items added" || res.message == "All items updated")
+            if (res.message == "All items added")
               this.swal.success('Added successfully.');
-            this.loaderService.setLoadingStatus(false)
+            else if (res.message == "All items updated")
+              this.swal.success('Updated successfully.');
           },
           error: err => {
             console.error('Service error:', err);
-            this.loaderService.setLoadingStatus(false)
           }
         });
       }
@@ -3093,7 +3084,7 @@ ENDSEC;`;
 
     if (this.dataStockReconciliation[0].tempData == true) {
 
-      this.autoSave('items')
+      this.autoSave('items', this.dataStockReconciliation[0])
     }
 
     this.dataStockReconciliation.forEach(data => {
@@ -3112,7 +3103,7 @@ ENDSEC;`;
       this.requisitionService.editRobData(dataToSend).subscribe(res => {
         if (res.status == true) {
           this.showRobPopUp = false;
-          this.autoSave('items')
+          this.autoSave('items', data)
         }
       })
     });
