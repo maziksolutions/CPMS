@@ -994,7 +994,7 @@
               </td>
 
               <td class="nowrap-off" *ngIf="isColumnVisible('ROB')" (click)="isDeletedvalue || !rights?.ammendRight || isAssigneeUser || 
-               requisitionFullData?.requisitionReview || lockAll ? null : openEditRob(data)" style="width: 8%;">
+               requisitionFullData?.requisitionReview || lockAll || data.tempData ? null : openEditRob(data)" style="width: 8%;">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <input pInputText type="text" [value]="data.rob === 0 ? '0.00' : data.rob" class="form-control"
@@ -1200,35 +1200,37 @@
                     Add</a>
 
                   <div formArrayName="jobList">
-                    <div *ngFor="let job of jobListControls; let i = index" class="row" [formGroupName]="i">
-                      <input type="hidden" formControlName="jobId">
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Job Description</h6>
-                        <input type="text" class="form-control form-small" formControlName="jobDescription" required>
-                      </div>
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Qty</h6>
-                        <input type="text" class="form-control form-small" formControlName="qty" placeholder="0.00"
-                          required pattern="^\d{1,6}(\.\d{0,2})?$" DecimalNumber onkeypress="formatQuantity($event)">
-                      </div>
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Unit</h6>
-                        <!-- <input type="text" class="form-control form-small" formControlName="unit" required> -->
-                        <select class="form-control  form-small  border-1 border-400" formControlName="unit" required>
-                          <option value="0" disabled>Select Unit</option>
-                          <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
-                          </option>
-                        </select>
+                    <div class="scrollable-container ps-2 pe-2">
+                      <div *ngFor="let job of jobListControls; let i = index" class="row" [formGroupName]="i">
+                        <input type="hidden" formControlName="jobId">
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Job Description</h6>
+                          <input type="text" class="form-control form-small" formControlName="jobDescription" required>
+                        </div>
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Qty</h6>
+                          <input type="text" class="form-control form-small" formControlName="qty" placeholder="0.00"
+                            required pattern="^\d{1,6}(\.\d{0,2})?$" DecimalNumber onkeypress="formatQuantity($event)">
+                        </div>
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Unit</h6>
+                          <!-- <input type="text" class="form-control form-small" formControlName="unit" required> -->
+                          <select class="form-control  form-small  border-1 border-400" formControlName="unit" required>
+                            <option value="0" disabled>Select Unit</option>
+                            <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
+                            </option>
+                          </select>
 
-                      </div>
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Remarks</h6>
-                        <input type="text" class="form-control form-small" formControlName="remarks" required>
-                      </div>
-                      <div class="col-auto mb-3">
-                        <button type="button" class="btn btn-sm btn-danger mt-4" (click)="removeJob(i)">
-                          <i class="fas fa-trash-alt"></i>
-                        </button>
+                        </div>
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Remarks</h6>
+                          <input type="text" class="form-control form-small" formControlName="remarks" required>
+                        </div>
+                        <div class="col-auto mb-3">
+                          <button type="button" class="btn btn-sm btn-danger mt-4" (click)="removeJob(i)">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>

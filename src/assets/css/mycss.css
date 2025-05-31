@@ -485,9 +485,9 @@ th {
   border: 1px solid var(--pms-input-border-color) !important;
 }
 
-.p-datatable-table {
+/* .p-datatable-table {
   border-collapse: separate !important;
-}
+} */
 
 .p-paginator {
   margin-top: 0 !important;

@@ -3093,7 +3093,7 @@ ENDSEC;`;
 
   //#region Edit ROB Pop Up Modal
   openEditRob(data) {
-
+    console.log(data)
     this.showRobPopUp = true
     this.type = data.spareId != null ? 'Spare' : data.storeId != null ? 'Store' : '';
     this.dataStockReconciliation = [data]
