@@ -81,7 +81,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   makers: any;
   flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
-  @ViewChild('attachments') fileInput: ElementRef;
+  @ViewChild('attachments') fileInput: ElementRef; 
+  @ViewChild('tableWrapper', { static: false }) tableWrapper!: ElementRef;
   RequisitionForm: FormGroup; serviceTypeForm: FormGroup; jobListForm: FormGroup; isRequisitionApproved: boolean = false;
   temporaryNumber: any;
   AddTempItemSpare: FormGroup;
@@ -96,7 +97,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   //ng prime
   leftTableDataSource: any[] = [];
   selectedLeftTableItems: any[] = [];
-  dt1: Table;
   rightTableDataSource: any[] = [];
   selectedRightTableItems: any[] = [];
   dt2: Table;
@@ -278,9 +278,10 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   displayServiceDialog: boolean = false; selectedJobs: any[]; Action: any; tempItems: number = 0; HitInput: string = "";
   componentItems: any[] = []; pmRequisitionData: any; componentDropdownList: any[] = []; selectedComponentName: any[] = [];
-  currentPage: number = 1; pageTotal: number = 0; totalRecords: number = 0; filteredData: any[] = []; pageSizeOptions: number[] = [20, 50, 100];
-  fullData: any; selectedComponentItems: any[] = []; currentIds: string = ''; pageSize: number = 20; totalItems: number = 0;
-  purchaseUrl: string;
+  currentPage: number = 1; pageTotal: number = 0; totalRecords: number = 0; filteredData: any[] = [];
+  pageSizeOptions: number[] = [20, 50, 100]; fullData: any; selectedComponentItems: any[] = []; currentIds: string = '';
+  pageSize: number = 20; totalItems: number = 0; purchaseUrl: string; fullItemsDatasource: any[] = []; filterItemsData: any[] = [];
+  filterPageTotal: number = 0; tableVisible: boolean = true;
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -482,7 +483,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.loadData(0);
     }
     else {
-
       this.vesselId = localStorage.getItem('searchVessel');
       if (this.vesselId && this.vesselId != '') {
         this.selectedVesselId = this.vesselId
@@ -1406,11 +1406,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   //#region  PM Items
   getScrollHeight(): string {
     debugger
-    const header = document.querySelector('.p-datatable-thead tr') as HTMLElement;
-    const row = document.querySelector('.p-datatable-tbody tr') as HTMLElement;
+    const headerRow = document.querySelector('.p-datatable-thead tr') as HTMLElement;
+    const bodyRow = document.querySelector('.p-datatable-tbody tr') as HTMLElement;
 
-    const headerHeight = header?.offsetHeight || 44;
-    const rowHeight = row?.offsetHeight || 38;
+    const headerHeight = headerRow && headerRow.getBoundingClientRect().height > 0 ? headerRow.getBoundingClientRect().height : 44;
+    const rowHeight = bodyRow && bodyRow.getBoundingClientRect().height > 0 ? bodyRow.getBoundingClientRect().height : 38;
 
     const itemCount = this.itemDataSource?.length || 0;
     const maxHeight = 280;
@@ -1651,6 +1651,30 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   //#region Items List View
+  onFilter(event: any) {
+    const filters = event.filters;
+    const isFilterEmpty = !filters || Object.keys(filters).length === 0 || Object.values(filters).every(arr =>
+      Array.isArray(arr) && arr.every(f => !f?.value)
+    );
+    if (isFilterEmpty) {      
+      this.tableVisible = false;
+      this.cdr.detectChanges();
+      this.itemDataSource = this.fullItemsDatasource;
+      this.totalRecords = this.filterPageTotal;
+
+      this.zone.onStable.pipe(take(1)).subscribe(() => {
+        this.scrollHeight = this.getScrollHeight();
+        window.dispatchEvent(new Event('resize'));
+        this.tableVisible = true;
+      });
+      this.cdr.detectChanges();
+    } else {
+      this.filterItemsData = this.sideNavService.filterData(this.fullItemsDatasource, filters);
+      this.itemDataSource = this.filterItemsData;
+      this.totalRecords = this.filterItemsData.length;
+    }
+  }
+
   getItemIndex(data: any): number {
     return this.itemDataSource.indexOf(data) + 1;
   }
@@ -1690,15 +1714,16 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.requisitionService.getItemsInfoByPaginator(this.ItemPaginationForm.value).subscribe({
         next: response => {
           this.itemDataSource = [];
+          this.fullItemsDatasource = [];
           this.Itemflag = status;
 
-          this.itemDataSource = response.data.items.map(item => ({
+          this.itemDataSource = this.fullItemsDatasource = response.data.items.map(item => ({
             editMode: false,
             ...item
           }));
 
           this.cdr.detectChanges();
-          this.totalRecords = response.data.totalRecords
+          this.totalRecords = this.filterPageTotal = response.data.totalRecords
           let HideValue = this.itemDataSource.filter(x => (x.tempStatus === "NULL" || x.tempStatus === null) && x.tempData == true);
           if (HideValue.length > 0 && this.targetLoc === 'Office') {
             this.tempItems = HideValue.length
@@ -1717,13 +1742,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             window.dispatchEvent(new Event('resize'));
           });
 
-          // setTimeout(() => {
-          //   this.scrollHeight = this.getScrollHeight();
-          //   if (this.dt1) {
-          //     this.dt1.resetScrollTop();
-          //   }
-          //   this.cdr.detectChanges();
-          // }, 5);
           this.loaderService.setLoadingStatus(false);
           this.cdr.detectChanges();
         },
@@ -2256,8 +2274,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     return value;
   }
 
-  autoSave(partName: string, updatedData?: any): void {    
-    if (partName == 'header') {      
+  autoSave(partName: string, updatedData?: any): void {
+    if (partName == 'header') {
       const formPart = this.RequisitionForm.get(partName);
       if (this.isRequisitionApproved) {
         const documentHeaderElement = document.getElementById('documentHeader') as HTMLHeadingElement;
@@ -2361,7 +2379,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         }
         if (payload) {
           this.requisitionService.addRequisitionMaster(payload).subscribe({
-            next: (data: any) => {              
+            next: (data: any) => {
               this.saveValue = ''
               this.reqId = data.data;
               if (this.reqId !== null && this.reqId !== 0 && this.reqId !== undefined) {
@@ -3485,13 +3503,6 @@ ENDSEC;`;
     else if (this.ActionStatus == 'Cancel') {
       value = this.WorkQueueTransCancel.find(x => x.workQueueTransitionId == id);
     }
-    // if(this.Action === 'Approved'){
-    //   const action = this.WorkQueueTransition.find(i => i.workQueueTransitionId === parseInt(id))
-    // }else if(this.Action === ''){
-
-    // }
-
-    // const action = this.WorkQueueTransition.find(i => i.workQueueTransitionId === parseInt(id))
     if (value) {
       this.wf.action.setValue(value.action);
       StageId = value.workQueueStateId
@@ -3539,10 +3550,7 @@ ENDSEC;`;
         else {
           // this.wf.assigneeTransitionDate.setValue(this.formatDate(this.requisitionFullData.targetDate));
           this.wf.assigneeTransitionDate.setValue(this.formatDate(new Date().toString()));
-
         }
-
-
       });
   }
   ReviewCloseModal() {
@@ -3592,10 +3600,6 @@ ENDSEC;`;
     const userId = this.WorkQueueTransitionRole.find(i => i.roleId === parseInt(this.WorkFlowForm.value.roleId))
 
   }
-
-
-
-
 
   onTransitionSubmit(form: any) {
 
