@@ -62,17 +62,40 @@
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a> -->
             
-              <a  class="px-1 m-r-1" (click)="genratePDF('PDF')"
+              <a  class="px-1 m-r-5 btn btn-primary" (click)="genratePDF('PDF')"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Pdf"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-solid fa-file-pdf"></i></a>
               
-              <a class="px-1 m-r-1" tooltipPosition="bottom" pTooltip="Modify Column"style="color: #1c4978;"
+              <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
            (click)="showDialog()"><i class="fas fa-columns"></i></a>
 
            <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
             <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
             </div>
-
+             <div class="dropdown font-sans-serif btn-reveal-trigger">
+                  <button pTooltip="Page help!" tooltipPosition="bottom" class="btn btn-primary dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
+                  <div class="dropdown-menu">                       
+                       
+                    <a class="dropdown-item" 
+                        type="button" data-bs-toggle="modal" aria-label="">
+                      <p style="margin-bottom:5px !important;">
+                      <span title="Not Due"> <i class="far fa-clock font-13 m-r-5  notDueHeader"></i>: Not Due </span></p>
+                    </a>
+                    <a class="dropdown-item" 
+                        type="button" data-bs-toggle="modal" aria-label="">
+                      <p style="margin-bottom:5px !important;">
+                      <p style="margin-bottom: 5px !important;" >
+                      <span title="Due"> <i class="far fa-clock font-13 m-r-5  dueHeader"></i>: Due in Window Period </span></p>
+                    </a>
+                    <a class="dropdown-item" 
+                        type="button" data-bs-toggle="modal" aria-label="">
+                      <p style="margin-bottom: 5px !important;">
+                      <span  title="Overdue"><i class="far fa-clock font-13 m-r-5  red"></i> : Over Due</span>
+                      </p>
+                    </a>
+                    
+                   </div>
+                </div>
           </div>
         </form>
       </div>
