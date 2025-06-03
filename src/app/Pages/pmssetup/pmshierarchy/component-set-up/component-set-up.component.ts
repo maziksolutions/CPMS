@@ -19,10 +19,10 @@ declare let $: any;
   templateUrl: './component-set-up.component.html',
   styleUrls: ['./component-set-up.component.css']
 })
-export class ComponentSetUpComponent implements OnInit{
-  dataSource:any[]; activeNode: any;
+export class ComponentSetUpComponent implements OnInit {
+  dataSource: any[]; activeNode: any;
   GroupName: string = ""; GroupCode: string = ""; ParentGroup: string = ""; InventoryType: string = ""; Consumables: string = ""; AccountCode: string = "";
-  selection:any[];page: number = 1; workingPositions: any; storagePositions: any;
+  selection: any[]; page: number = 1; workingPositions: any; storagePositions: any;
   ShiPmsId: any; flag; pageTotal: number; public dataSourceTree: any;
   Id: any; componentForm: FormGroup; updateCompForm: FormGroup;
   hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
@@ -32,7 +32,7 @@ export class ComponentSetUpComponent implements OnInit{
   deletetooltip: any;
   searchForm: FormGroup; updateSpareForm: FormGroup; JobEditForm: FormGroup;
   ComponentId: any;
-  footPrint: any;pageSize = 20; currentPage = 0;
+  footPrint: any; pageSize = 20; currentPage = 0;
   ShipId: any;
   shipComponentId: any;
   linkedJob: any;
@@ -45,223 +45,225 @@ export class ComponentSetUpComponent implements OnInit{
   nonrfvalue = 0; nonroutinevalue: any; alternatefrequencytype: any;
   spareAssemblies: any;
   startupAvg: any;
-errorMsg:any;
+  errorMsg: any;
   fullData: any;
-  rights:RightsModel;
-  searchString:any= '';
-  constructor(private router: Router, private fb: FormBuilder, 
-     private swal: SwalToastService, private route: ActivatedRoute, private pmsHierarchyService: PMSHierarchyService, private pmsService: PmsgroupService, private userManagementService: UserManagementService,
-    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService,  private typeService: TypemasterService) { }
+  rights: RightsModel;
+  searchString: any = '';
+  constructor(private router: Router, private fb: FormBuilder,
+    private swal: SwalToastService, private route: ActivatedRoute, private pmsHierarchyService: PMSHierarchyService, private pmsService: PmsgroupService, private userManagementService: UserManagementService,
+    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private typeService: TypemasterService) { }
 
-    ngOnInit(): void {
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
-      }
-      this.ShipId = atob(this.route.snapshot.paramMap.get('id')!);
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.pageSize],
-        status: ['0'],
-        keyword: [''],
-        vesselId: ['0']
-      });
-  
-      this.componentForm = this.fb.group({
-        shipComponentId: [0],
-        componentId: [0],
-        componentName: ['', [Validators.required]],
-        componentCode: ['', [Validators.required]],
-        componentTypeId: ['', [Validators.required]],
-        priorityId: ['', [Validators.required]],
-        referenceCode1: [''],
-        referenceCode2: [''],
-        referenceCode3: [''],
-        electronicCode: [''],
-        quantity: ['', [Validators.required]],
-        critical: [''],
-        environmentlyCritical: [''],
-        unitBased: [''],
-        rotate: [''],
-        ffa: [''],
-        lsa: [''],
-        ppe: [''],
-        spare: [''],
-        tools: [''],
-        instrument: [''],
-        calibrationEquipment: [''],
-        inactive: [''],
-        power: [''],
-        poles: [''],
-        rpm: [''],
-        volts: [''],
-        amPs: [''],
-        hz: [''],
-        firingOrder: [''],
-        frameType: [''],
-        specifications: [''],
-        makerId: [''],
-        dateofManufacture: [''],
-        categoryId: ['', [Validators.required]],
-        modelNo: [''],
-        drawingNo: [''],
-        serialNo: [''],
-        partNo: [''],
-        installationDate: [],
-        shipComponentName: [''],
-        vesselId: [''],
-        spareAssemblyId: ['']
-      });
-  
-      this.updateCompForm = this.fb.group({
-        shipComponentId: [0],
-        componentId: [0],
-        shipComponentName: ['', [Validators.required]],
-        shipComponentCode: ['', [Validators.required]],
-        componentTypeId: ['', [Validators.required]],
-        priorityId: ['', [Validators.required]],
-        referenceCode1: [''],
-        referenceCode2: [''],
-        referenceCode3: [''],
-        electronicCode: [''],
-        quantity: ['', [Validators.required]],
-        critical: [''],
-        environmentlyCritical: [''],
-        unitBased: [''],
-        rotate: [''],
-        ffa: [''],
-        lsa: [''],
-        ppe: [''],
-        spare: [''],
-        tools: [''],
-        instrument: [''],
-        calibrationEquipment: [''],
-        inactive: [''],
-        power: [''],
-        poles: [''],
-        rpm: [''],
-        volts: [''],
-        amPs: [''],
-        hz: [''],
-        firingOrder: [''],
-        frameType: [''],
-        specifications: [''],
-        makerId: [''],
-        dateofManufacture: [''],
-        categoryId: ['', [Validators.required]],
-        modelNo: [''],
-        drawingNo: [''],
-        serialNo: [''],
-        partNo: [''],
-        installationDate: [],
-        vesselId: [''],
-        storeLocationId: [''],
-        workLocationId: [''],
-        status: ['']
-      });
-  
-      this.JobEditForm = this.fb.group({
-        shipComponentJobLinkId: [0],
-        vesselId: [this.VesselId],
-        shipComponentId: [''],
-        shipMaintenanceId: [''],
-        jobCode: [''],
-        jobName: ['', [Validators.required]],
-        isInactive: ['', [Validators.required]],
-        isCritical: ['', [Validators.required]],
-        jobDescription: ['', [Validators.required]],
-        procedure: [''],
-        responsibilityId: ['0', [Validators.required]],
-        frequencyType: ['', [Validators.required]],
-        frequency: ['', [Validators.required]],
-        alternateFrequencyType: [''],
-        alternateFrequency: [''],
-        lastDoneDate: [''],
-        nextScheduleDate: [''],
-        estScheduleDate: [''],
-        windowStart: [''],
-        windowEnd: [''],
-        asRequired: [''],
-        companyApproval: [''],
-        techForm: [''],
-        task: [''],
-        manualWindow:['']
-      });
-  
-      this.updateSpareForm = this.fb.group({
-        shipComponentSpareId: [''],
-        shipComponentId: [''],
-        spareAssemblyId: ['', [Validators.required]],
-        shipSpareId: ['0', [Validators.required]],
-        drawingNo: [''],
-        partNo: ['0'],
-        modelNo: [''],
-        quantity: [''],
-        drgPosition: ['0']
-      })
-      this.loadSetUpById();
-      this.loadPositions();
-      this.loadStoragePositions();
-      this.loadMaker();
-      this.loadTemplateTree();
-      this.loadSpareAssembly();
-      this.loadResponsibility();
-      this.loadRights();
+  ngOnInit(): void {
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
     }
-    get sfm() { return this.searchForm.controls };
+    this.ShipId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.pageSize],
+      status: ['0'],
+      keyword: [''],
+      vesselId: ['0']
+    });
 
-    loadMaker() {
-      this.typeService.getMakers(0)
-        .subscribe((response) => {
+    this.componentForm = this.fb.group({
+      shipComponentId: [0],
+      componentId: [0],
+      componentName: ['', [Validators.required]],
+      componentCode: ['', [Validators.required]],
+      componentTypeId: ['', [Validators.required]],
+      priorityId: ['', [Validators.required]],
+      referenceCode1: [''],
+      referenceCode2: [''],
+      referenceCode3: [''],
+      electronicCode: [''],
+      quantity: ['', [Validators.required]],
+      critical: [''],
+      environmentlyCritical: [''],
+      unitBased: [''],
+      rotate: [''],
+      ffa: [''],
+      lsa: [''],
+      ppe: [''],
+      spare: [''],
+      tools: [''],
+      instrument: [''],
+      calibrationEquipment: [''],
+      inactive: [''],
+      power: [''],
+      poles: [''],
+      rpm: [''],
+      volts: [''],
+      amPs: [''],
+      hz: [''],
+      firingOrder: [''],
+      frameType: [''],
+      specifications: [''],
+      makerId: [''],
+      dateofManufacture: [''],
+      categoryId: ['', [Validators.required]],
+      modelNo: [''],
+      drawingNo: [''],
+      serialNo: [''],
+      partNo: [''],
+      installationDate: [],
+      shipComponentName: [''],
+      vesselId: [''],
+      spareAssemblyId: ['']
+    });
+
+    this.updateCompForm = this.fb.group({
+      shipComponentId: [0],
+      componentId: [0],
+      shipComponentName: ['', [Validators.required]],
+      shipComponentCode: ['', [Validators.required]],
+      componentTypeId: ['', [Validators.required]],
+      priorityId: ['', [Validators.required]],
+      referenceCode1: [''],
+      referenceCode2: [''],
+      referenceCode3: [''],
+      electronicCode: [''],
+      quantity: ['', [Validators.required]],
+      critical: [''],
+      environmentlyCritical: [''],
+      unitBased: [''],
+      rotate: [''],
+      ffa: [''],
+      lsa: [''],
+      ppe: [''],
+      spare: [''],
+      tools: [''],
+      instrument: [''],
+      calibrationEquipment: [''],
+      inactive: [''],
+      power: [''],
+      poles: [''],
+      rpm: [''],
+      volts: [''],
+      amPs: [''],
+      hz: [''],
+      firingOrder: [''],
+      frameType: [''],
+      specifications: [''],
+      makerId: [''],
+      dateofManufacture: [''],
+      categoryId: ['', [Validators.required]],
+      modelNo: [''],
+      drawingNo: [''],
+      serialNo: [''],
+      partNo: [''],
+      installationDate: [],
+      vesselId: [''],
+      storeLocationId: [''],
+      workLocationId: [''],
+      status: ['']
+    });
+
+    this.JobEditForm = this.fb.group({
+      shipComponentJobLinkId: [0],
+      vesselId: [this.VesselId],
+      shipComponentId: [''],
+      shipMaintenanceId: [''],
+      jobCode: [''],
+      jobName: ['', [Validators.required]],
+      isInactive: ['', [Validators.required]],
+      isCritical: ['', [Validators.required]],
+      jobDescription: ['', [Validators.required]],
+      procedure: [''],
+      responsibilityId: ['0', [Validators.required]],
+      frequencyType: ['', [Validators.required]],
+      frequency: ['', [Validators.required]],
+      alternateFrequencyType: [''],
+      alternateFrequency: [''],
+      lastDoneDate: [''],
+      nextScheduleDate: [''],
+      estScheduleDate: [''],
+      windowStart: [''],
+      windowEnd: [''],
+      asRequired: [''],
+      companyApproval: [''],
+      techForm: [''],
+      task: [''],
+      manualWindow: ['']
+    });
+
+    this.updateSpareForm = this.fb.group({
+      shipComponentSpareId: [''],
+      shipComponentId: [''],
+      spareAssemblyId: ['', [Validators.required]],
+      shipSpareId: ['0', [Validators.required]],
+      drawingNo: [''],
+      partNo: ['0'],
+      modelNo: [''],
+      quantity: [''],
+      drgPosition: ['0']
+    })
+    this.loadSetUpById();
+    this.loadPositions();
+     this.loadStoragePositions();
+     this.loadMaker();
+     this.loadTemplateTree();
+     this.loadSpareAssembly();
+     this.loadResponsibility();
+     this.loadRights();
+  }
+  get sfm() { return this.searchForm.controls };
+
+  loadMaker() {
+    this.typeService.getMakers(0)
+      .subscribe({
+        next: (response) => {
           if (response.status) {
             this.makers = response.data;
           } else {
             this.makers = [];
           }
         },
-          (error) => {
-            console.log(error);
-          })
-    }
-  
-  
-    loadRights(){
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsStepEnum.componentSetUp).subscribe((response)=>{
-  if(response.status){
-  this.rights=response.data;
-  }else{
-    this.rights=new RightsModel(); 
-    this.rights.addRight=this.rights.ammendRight=this.rights.deleteRight=this.rights.importRight=this.rights.viewRight=false;
-  }
-  if(!this.rights.viewRight){
-    alert('you have no view right')
-    this.router.navigate(['welcome']);
-  }
-      },(error)=>{
-  console.log(error);
+        error: (error) => {
+          console.log(error);
+        }
       })
-    } 
-  
-  
-  
-    loadSetUpById() {
-      this.pmsHierarchyService.GetPMSSetUp(0, this.ShipId)
-        .subscribe((response) => {
-          if (response.status) {
-            this.vesselDetail = response.data.filter(x => x.vesselId == this.ShipId)[0];
-          } else {
-            this.vesselDetail = [];
-          }
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
+  }
 
 
-      //#region Get Component Tree
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsStepEnum.componentSetUp).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+
+
+
+  loadSetUpById() {
+    this.pmsHierarchyService.GetPMSSetUp(0, this.ShipId).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.vesselDetail = response.data.filter(x => x.vesselId == this.ShipId)[0];
+        } else {
+          this.vesselDetail = [];
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
+
+  //#region Get Component Tree
   // filterChanged(x: any) {
   //   var filterText=x.target.value;
   //   this.filter(filterText);
@@ -278,7 +280,7 @@ errorMsg:any;
   //   const filteredSubTasks = elem.subTasks
   //     .filter(subTask => !subTask.endDate)
   //     .map(subTask => recurseOnSubTasks(subTask))
-    
+
   //   return {
   //     ...elem,
   //     subTasks: filteredSubTasks
@@ -288,17 +290,18 @@ errorMsg:any;
 
 
   public filter(filterText: string) {
-    let filteredTreeData;    
-    if (filterText) {         
-      filteredTreeData=this.fullData.map(r => ({...r, group: r.subGroup?.filter(c => c.groupName?.toLocaleLowerCase().indexOf(filterText.toLocaleLowerCase()) > -1)}))
-      .filter(r => r.subGroup?.length > 0);
+    debugger
+    let filteredTreeData;
+    if (filterText) {
+      filteredTreeData = this.fullData.map(r => ({ ...r, group: r.subGroup?.filter(c => c.groupName?.toLocaleLowerCase().indexOf(filterText.toLocaleLowerCase()) > -1) }))
+        .filter(r => r.subGroup?.length > 0);
 
       // filteredTreeData = this.fullData.filter(d =>  (d.subGroup?.groupName!=null && d.subGroup?.groupName!=undefined && d.subGroup?.groupName.toLocaleLowerCase().indexOf(filterText.toLocaleLowerCase()) > -1));      
-      
+
     } else {
       filteredTreeData = this.fullData;
     }
-     this.dataSourceTree.data=filteredTreeData;
+    this.dataSourceTree.data = filteredTreeData;
     // Build the tree nodes from Json object. The result is a list of `TodoItemNode` with nested
     // file node as children.
     // const data = this.bindData(filteredTreeData);
@@ -306,10 +309,11 @@ errorMsg:any;
 
   // define method
   loadTemplateTree() {
-    this.pmsHierarchyService.getTemplateTree()
-      .subscribe((data: TemplateTree[]) => {  
-        this.fullData=data;    
-        this.dataSourceTree=this.transformData(data);
+    this.pmsHierarchyService.getTemplateTreeBySP(0)
+      .subscribe((data: TemplateTree[]) => {
+        debugger
+        this.fullData = data;
+        this.dataSourceTree = this.transformData(data);
       });
   }
   transformData(data: TemplateTree[]): TreeNode[] {
@@ -355,30 +359,31 @@ errorMsg:any;
   //#region get component On Click
 
   GetComponentData(id) {
+    debugger
     if (this.ShipId <= 0 || this.ShipId == undefined) {
       this.swal.error('Please select vessel first');
     }
     else {
       this.ComponentId = id;
-      this.pmsService.GetComponentSetId(id)
-        .subscribe((response) => {
+      this.pmsService.GetComponentSetId(id).subscribe({
+        next: (response) => {
           if (response.status) {
             this.componentForm.patchValue(response.data);
             if (response.data.installationDate != null && response.data.installationDate != undefined)
               this.componentForm.controls.installationDate.setValue(response.data.installationDate.split("T")[0]);
           }
         },
-          (error) => {
-
-          });
+        error: (error) => {
+        }
+      });
       this.GetPMSFootPrint();
       this.linkedJob = [];
       this.linkedSpare = [];
     }
   }
   GetPMSFootPrint() {
-    this.pmsHierarchyService.GetPMSFootPrint(this.ComponentId, this.ShipId)
-      .subscribe((response) => {
+    this.pmsHierarchyService.GetPMSFootPrint(this.ComponentId, this.ShipId).subscribe({
+      next: (response) => {
         if (response.status) {
           this.footPrint = response.data;
         }
@@ -386,17 +391,17 @@ errorMsg:any;
           this.footPrint = [];
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+      }
+    });
   }
 
   GetLinkedJobs(id) {
     this.shipComponentId = id;
     $('tr').removeClass('activeRow');
     $('#' + id).parent().addClass('activeRow');
-    this.pmsHierarchyService.ShipLinkedJobs(id)
-      .subscribe((response) => {
+    this.pmsHierarchyService.ShipLinkedJobs(id).subscribe({
+      next: (response) => {
         if (response.status) {
           this.linkedJob = response.data;
         }
@@ -404,9 +409,9 @@ errorMsg:any;
           this.linkedJob = [];
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+      }
+    });
 
     this.GetLinkedSpares(id);
   }
@@ -420,7 +425,7 @@ errorMsg:any;
     if (this.ComponentId > 0)
       this.componentForm.controls.componentId.setValue(this.ComponentId);
     this.componentForm.controls.shipComponentName.setValue(this.componentForm.controls.componentName.value);
-    this.componentForm.controls.vesselId.setValue(this.ShipId);  
+    this.componentForm.controls.vesselId.setValue(this.ShipId);
     formData.append('data', JSON.stringify(this.componentForm.value));
 
     this.pmsHierarchyService.AddShipComponents(formData)
@@ -446,30 +451,34 @@ errorMsg:any;
   }
   //#endregion
   loadPositions() {
-    this.shipmasterService.getworkingPositions(0)
-      .subscribe((response) => {
+    this.shipmasterService.getworkingPositions(0).subscribe({
+      next: (response) => {
+        debugger
         if (response.status) {
           this.workingPositions = response.data;
         } else {
           this.workingPositions = [];
         }
+        console.log(this.workingPositions)
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
   loadStoragePositions() {
-    this.shipmasterService.getStoragePositions(0)
-      .subscribe((response) => {
+    this.shipmasterService.getStoragePositions(0).subscribe({
+      next: (response) => {
         if (response.status) {
           this.storagePositions = response.data;
         } else {
           this.storagePositions = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
   closeModal() {
@@ -486,7 +495,6 @@ errorMsg:any;
           this.closeModal();
           this.GetPMSFootPrint();
         }
-
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
           this.closeModal();
@@ -494,7 +502,6 @@ errorMsg:any;
         }
         else if (data.message == "exist") {
           this.swal.info('Data already exist.');
-
         }
         else if (data.message == "extra") {
           this.swal.info('Extra components are deleted successfully.');
@@ -507,16 +514,16 @@ errorMsg:any;
 
 
   updateShipComp(shipComponentId) {
-    this.shipmasterService.GetShipPmsComponentyId(shipComponentId)
-      .subscribe((response) => {
+    this.shipmasterService.GetShipPmsComponentyId(shipComponentId).subscribe({
+      next: (response) => {
         if (response.status) {
           this.updateCompForm.patchValue(response.data);
           this.updateCompForm.get('installationdate')?.patchValue(this.formatDate(response.data.installationDate));
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+      }
+    });
   }
 
   private formatDate(date) {
@@ -529,8 +536,8 @@ errorMsg:any;
     return [day, month, year].join('-');
   }
   GetLinkedSpares(id) {
-    this.pmsHierarchyService.ShipLinkedSpares(id)
-      .subscribe((response) => {
+    this.pmsHierarchyService.ShipLinkedSpares(id).subscribe({
+      next: (response) => {
         if (response.status) {
           this.linkedSpare = response.data;
         }
@@ -538,21 +545,21 @@ errorMsg:any;
           this.linkedSpare = [];
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+      }
+    });
   }
 
   updateShipSpare(Id) {
-    this.pmsHierarchyService.shipSparesById(Id)
-      .subscribe((response) => {
+    this.pmsHierarchyService.shipSparesById(Id).subscribe({
+      next: (response) => {
         if (response.status) {
           this.updateSpareForm.patchValue(response.data);
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+      }
+    });
   }
 
   closeSpareModal() {
@@ -581,8 +588,8 @@ errorMsg:any;
 
   //#region update Maintennance
   UpdateMaintenanceData(id, shipComponentId) {
-    this.shipmasterService.GetComponentJobLinkById(id)
-      .subscribe((response) => {
+    this.shipmasterService.GetComponentJobLinkById(id).subscribe({
+      next: (response) => {
         if (response.status) {
           this.JobEditForm.patchValue(response.data);
           this.JobEditForm.controls.jobName.setValue(response.data.maintenance?.jobName);
@@ -594,13 +601,11 @@ errorMsg:any;
 
           if (response.data.estScheduleDate != null && response.data.estScheduleDate != undefined)
             this.JobEditForm.controls.estScheduleDate.setValue(response.data.estScheduleDate.split("T")[0]);
-
-
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+      }
+    });
     //  $("#editJobModal").modal('show');
     this.loadCounterName(shipComponentId);
   }
@@ -663,88 +668,85 @@ errorMsg:any;
 
   //   this.calculateDue();
   // }
-  
-  calculatewindowsday(value) {        
-    if(this.alternatefrequencytype== 'null')
-    { 
-     this.alternatefrequencywps=0;
-     this.alternatefrequency=0;
-    }   
-    else{
-     if(this.alternatefrequency>0) {   
-       
-       var fq = this.alternatefrequency;
-       var finaldays = (fq * 3 / 100)/24;
-       this.alternatefrequencywps =  Math.ceil(finaldays);        
-       this.nonrfvalue = Math.ceil((fq * this.nonRoutinelimit / 100)/24);
-     } 
-     else
-     {
-       this.alternatefrequencywps=0;
-     }
-    }   
-    if(this.frequencytype== 'null')
-    {
-     this.frequencywps=0;           
-     this.frequency=0;
+
+  calculatewindowsday(value) {
+    if (this.alternatefrequencytype == 'null') {
+      this.alternatefrequencywps = 0;
+      this.alternatefrequency = 0;
     }
-    else{
-     var ftype = this.frequencytype;
-     var fq = this.frequency;
-     if (ftype == "Weekly" && fq != 0) {
-       var total = fq * 7;
-       var finaldays = total * 5 / 100;       
-       this.frequencywps = Math.ceil(finaldays); 
-       this.nonrvalue = Math.ceil(total * this.nonRoutinelimit / 100);
-     }
-     if (ftype == "Monthly" && fq != 0) {       
-       var total = fq * 30;
-       var finaldays = total * 5 / 100;
-       this.frequencywps = Math.ceil(finaldays);  
-       this.nonrvalue = Math.ceil(total * this.nonRoutinelimit / 100);
-     }
-     if (ftype == "Yearly" && fq != 0) {
-       var total = fq * 365;
-       var finaldays = total * 5 / 100;
-       this.frequencywps = Math.ceil(finaldays); 
-       this.nonrvalue = Math.ceil(total * this.nonRoutinelimit / 100);
-     }     
-   }   
-   
-   if (this.frequencywps != 0 && this.alternatefrequencywps != 0) {
-     this.windowperiodstart = (this.frequencywps>this.alternatefrequencywps)?this.alternatefrequencywps:this.frequencywps;
-     this.windowperiodend = (this.frequencywps>this.alternatefrequencywps)?this.alternatefrequencywps:this.frequencywps;
-     this.nonroutinevalue = (this.nonrvalue>this.nonrfvalue)?this.nonrfvalue:this.nonrvalue;
-   }
-   else if (this.frequencywps != 0) {
-     this.windowperiodstart = this.frequencywps;
-     this.windowperiodend = this.frequencywps;
-     this.nonroutinevalue = this.nonrvalue;
-   }
-   else if (this.alternatefrequencywps != 0) {
-     this.windowperiodstart = this.alternatefrequencywps;
-     this.windowperiodend = this.alternatefrequencywps;
-     this.nonroutinevalue = this.nonrfvalue;
-   }
-   else
-   {
-     this.windowperiodstart = 0;
-     this.windowperiodend = 0;
-     this.nonroutinevalue = 0;
-   }
- }
+    else {
+      if (this.alternatefrequency > 0) {
+
+        var fq = this.alternatefrequency;
+        var finaldays = (fq * 3 / 100) / 24;
+        this.alternatefrequencywps = Math.ceil(finaldays);
+        this.nonrfvalue = Math.ceil((fq * this.nonRoutinelimit / 100) / 24);
+      }
+      else {
+        this.alternatefrequencywps = 0;
+      }
+    }
+    if (this.frequencytype == 'null') {
+      this.frequencywps = 0;
+      this.frequency = 0;
+    }
+    else {
+      var ftype = this.frequencytype;
+      var fq = this.frequency;
+      if (ftype == "Weekly" && fq != 0) {
+        var total = fq * 7;
+        var finaldays = total * 5 / 100;
+        this.frequencywps = Math.ceil(finaldays);
+        this.nonrvalue = Math.ceil(total * this.nonRoutinelimit / 100);
+      }
+      if (ftype == "Monthly" && fq != 0) {
+        var total = fq * 30;
+        var finaldays = total * 5 / 100;
+        this.frequencywps = Math.ceil(finaldays);
+        this.nonrvalue = Math.ceil(total * this.nonRoutinelimit / 100);
+      }
+      if (ftype == "Yearly" && fq != 0) {
+        var total = fq * 365;
+        var finaldays = total * 5 / 100;
+        this.frequencywps = Math.ceil(finaldays);
+        this.nonrvalue = Math.ceil(total * this.nonRoutinelimit / 100);
+      }
+    }
+
+    if (this.frequencywps != 0 && this.alternatefrequencywps != 0) {
+      this.windowperiodstart = (this.frequencywps > this.alternatefrequencywps) ? this.alternatefrequencywps : this.frequencywps;
+      this.windowperiodend = (this.frequencywps > this.alternatefrequencywps) ? this.alternatefrequencywps : this.frequencywps;
+      this.nonroutinevalue = (this.nonrvalue > this.nonrfvalue) ? this.nonrfvalue : this.nonrvalue;
+    }
+    else if (this.frequencywps != 0) {
+      this.windowperiodstart = this.frequencywps;
+      this.windowperiodend = this.frequencywps;
+      this.nonroutinevalue = this.nonrvalue;
+    }
+    else if (this.alternatefrequencywps != 0) {
+      this.windowperiodstart = this.alternatefrequencywps;
+      this.windowperiodend = this.alternatefrequencywps;
+      this.nonroutinevalue = this.nonrfvalue;
+    }
+    else {
+      this.windowperiodstart = 0;
+      this.windowperiodend = 0;
+      this.nonroutinevalue = 0;
+    }
+  }
   loadResponsibility() {
-    this.userManagementService.getUserPostions(0)
-      .subscribe((response) => {
+    this.userManagementService.getUserPostions(0).subscribe({
+      next: (response) => {
         if (response.status) {
           this.responsibilities = response.data;
         } else {
           this.responsibilities = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
   onComponentJobEditSubmit() {
@@ -780,17 +782,18 @@ errorMsg:any;
   //#endregion
 
   loadSpareAssembly() {
-    this.shipmasterService.getspareAssembly(0)
-      .subscribe((response) => {
+    this.shipmasterService.getspareAssembly(0).subscribe({
+      next: (response) => {
         if (response.status) {
           this.spareAssemblies = response.data;
         } else {
           this.spareAssemblies = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
   //#region Calculate
@@ -831,8 +834,8 @@ errorMsg:any;
 
     var estDueDate;
     var altFrq = this.JobEditForm.controls.alternateFrequency.value;
-    if (this.startupAvg <= 0 || this.startupAvg==undefined) {
-      this.errorMsg='Counter based due date cannot be calculated as startup avg is missing.';
+    if (this.startupAvg <= 0 || this.startupAvg == undefined) {
+      this.errorMsg = 'Counter based due date cannot be calculated as startup avg is missing.';
     }
     else {
       if (altFrq > 0) {
@@ -855,93 +858,89 @@ errorMsg:any;
 
 
   loadCounterName(shipComponentId) {
-    this.shipmasterService.GetCounterName(0, shipComponentId)
-      .subscribe((response) => {
+    this.shipmasterService.GetCounterName(0, shipComponentId).subscribe({
+      next: (response) => {
         if (response.status) {
           this.startupAvg = response.data.map(item => item.counter.startupAverage);
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
   //#endregion
- //manual Window Period
- setManualWindow(event)
- {
-   if(event.currentTarget.checked==true)
-   {  
-     $("#windowStart").attr("readonly", false); 
-     $("#windowEnd").attr("readonly", false); 
-   }
-   else{
-     $("#windowStart").attr("readonly", true); 
-     $("#windowEnd").attr("readonly", true); 
-   }
- }
- checkData() {
-  const start = this.JobEditForm.controls.windowStart.value;
-  const result = Math.ceil(start)
-  this.JobEditForm.controls.windowStart.setValue(result)
-}
-checkEnd() {
-  const start = this.JobEditForm.controls.windowEnd.value;
-  const result = Math.ceil(start)
-  this.JobEditForm.controls.windowEnd.setValue(result)
-}
-
-checkAsRequired()
- {
-  if(this.JobEditForm.controls.asRequired.value == true)
-  {
-    this.JobEditForm.controls.frequency.disable();
-    this.JobEditForm.controls.frequency.reset();
-    this.JobEditForm.controls.frequencyType.disable();
-    this.JobEditForm.controls.frequencyType.reset();
-    this.JobEditForm.controls.alternateFrequencyType.disable();
-    this.JobEditForm.controls.alternateFrequencyType.reset();
-    this.JobEditForm.controls.alternateFrequency.disable();
-    this.JobEditForm.controls.alternateFrequency.reset();
-    
-    this.JobEditForm.controls.manualWindow.setValue(false);
-    this.windowperiodstart = 0;
-     this.windowperiodend = 0;
-     this.nonroutinevalue = 0;
+  //manual Window Period
+  setManualWindow(event) {
+    if (event.currentTarget.checked == true) {
+      $("#windowStart").attr("readonly", false);
+      $("#windowEnd").attr("readonly", false);
+    }
+    else {
+      $("#windowStart").attr("readonly", true);
+      $("#windowEnd").attr("readonly", true);
+    }
   }
-  else
-  {
-    this.JobEditForm.controls.frequency.enable();
-    this.JobEditForm.controls.frequencyType.enable();
-    this.JobEditForm.controls.alternateFrequencyType.enable();
-    this.JobEditForm.controls.alternateFrequency.enable();
-  }  
- }
+  checkData() {
+    const start = this.JobEditForm.controls.windowStart.value;
+    const result = Math.ceil(start)
+    this.JobEditForm.controls.windowStart.setValue(result)
+  }
+  checkEnd() {
+    const start = this.JobEditForm.controls.windowEnd.value;
+    const result = Math.ceil(start)
+    this.JobEditForm.controls.windowEnd.setValue(result)
+  }
+
+  checkAsRequired() {
+    if (this.JobEditForm.controls.asRequired.value == true) {
+      this.JobEditForm.controls.frequency.disable();
+      this.JobEditForm.controls.frequency.reset();
+      this.JobEditForm.controls.frequencyType.disable();
+      this.JobEditForm.controls.frequencyType.reset();
+      this.JobEditForm.controls.alternateFrequencyType.disable();
+      this.JobEditForm.controls.alternateFrequencyType.reset();
+      this.JobEditForm.controls.alternateFrequency.disable();
+      this.JobEditForm.controls.alternateFrequency.reset();
+
+      this.JobEditForm.controls.manualWindow.setValue(false);
+      this.windowperiodstart = 0;
+      this.windowperiodend = 0;
+      this.nonroutinevalue = 0;
+    }
+    else {
+      this.JobEditForm.controls.frequency.enable();
+      this.JobEditForm.controls.frequencyType.enable();
+      this.JobEditForm.controls.alternateFrequencyType.enable();
+      this.JobEditForm.controls.alternateFrequency.enable();
+    }
+  }
 
 
-//  filterParentNode(node: ExampleGroupFlatNode): boolean {
-//   if (
-//     !this.searchString ||
-//     node.groupName.toLowerCase().indexOf(this.searchString?.toLowerCase()) !==
-//       -1
-//   ) {
-//     return false
-//   }
-//   const descendants = this.treeControl.getDescendants(node)
+  //  filterParentNode(node: ExampleGroupFlatNode): boolean {
+  //   if (
+  //     !this.searchString ||
+  //     node.groupName.toLowerCase().indexOf(this.searchString?.toLowerCase()) !==
+  //       -1
+  //   ) {
+  //     return false
+  //   }
+  //   const descendants = this.treeControl.getDescendants(node)
 
-//   if (
-//     descendants.some(
-//       (descendantNode) =>
-//         descendantNode.groupName
-//           .toLowerCase()
-//           .indexOf(this.searchString?.toLowerCase()) !== -1
-//     )
-//   ) {
-//     return false
-//   }
+  //   if (
+  //     descendants.some(
+  //       (descendantNode) =>
+  //         descendantNode.groupName
+  //           .toLowerCase()
+  //           .indexOf(this.searchString?.toLowerCase()) !== -1
+  //     )
+  //   ) {
+  //     return false
+  //   }
 
-//   return true
-// }
+  //   return true
+  // }
 
   // search filter logic start
   filterLeafNode(node: ExampleGroupFlatNode): boolean {
@@ -950,6 +949,6 @@ checkAsRequired()
     }
     return node.groupName.toLowerCase()
       .indexOf(this.searchString?.toLowerCase()) === -1
-    
+
   }
 }
