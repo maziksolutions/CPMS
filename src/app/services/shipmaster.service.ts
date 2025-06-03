@@ -432,21 +432,31 @@ export class ShipmasterService {
 
   //#region  Ship Attachmets
 
-  getmattachment(status, pagename, mid): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
-  }
-  loadAllCommentsattachment(status, pagename, mid): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
-  }
-  archiveattachments(attachments: any[]): Observable<string> {
-    return this.httpClient.post<string>(`${this.linkurl}archiveattachment/`, attachments, httpOptions);
-  }
-  UnArchiveattachments(attachments: any[]): Observable<string> {
-    return this.httpClient.post<string>(`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);
-  }
-  addattachment(formData): Observable<any> {
-    return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
-  }
+getmattachment(status,pagename,mid): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
+}
+
+// getfiles(id): Observable<any> {  
+//   return this.httpClient.get<any[]>(`${this.linkurl}getfiles/${id}`, httpOptions);
+// }
+getfiles(id: number): Observable<Blob> {
+  return this.httpClient.get(`${this.linkurl}getfiles/${id}`, {
+    responseType: 'blob'
+  });
+}
+
+loadAllCommentsattachment(status,pagename,mid): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
+}
+archiveattachments(attachments: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveattachment/`, attachments, httpOptions);  
+}
+UnArchiveattachments(attachments: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);  
+}
+addattachment(formData): Observable<any> {
+  return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
+}
 
   GetattachmentById(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getattachmentbyid/' + id, httpOptions)

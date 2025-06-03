@@ -1446,8 +1446,9 @@
                                   <span *ngIf="docStatus.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.modifiedBy)}}</span>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
-                            </td>
+                                <a href="javascript:void(0)" (click)="openFile(data.shipAttachmentId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i *ngIf="data.fileDatabase != null" class="fas fa-paperclip"></i></a>
+                              <a href="javascript:void(0)" *ngIf="data.filePath" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i *ngIf="data.fileDatabase == null" class="fas fa-paperclip"></i></a>
+                              </td>
                             </tr>
                           </ng-template>
                           <ng-template pTemplate="emptymessage">

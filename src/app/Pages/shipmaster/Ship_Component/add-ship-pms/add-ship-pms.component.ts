@@ -1267,6 +1267,13 @@ onComponentJobEditSubmit() {
     this.loadUser();
 }
 
+openFile(id: number): void {
+  this.shipmasterService.getfiles(id).subscribe(blob => {
+    const fileURL = URL.createObjectURL(blob);
+    window.open(fileURL); // open in new browser tab
+  });
+}
+
 loadUser(){
   this.userManagementService.getLineManagers(0)
   .subscribe(response => {
