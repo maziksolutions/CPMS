@@ -420,6 +420,16 @@ GetComponentSpareList(formData): Observable<any> {
 getmattachment(status,pagename,mid): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
 }
+
+// getfiles(id): Observable<any> {  
+//   return this.httpClient.get<any[]>(`${this.linkurl}getfiles/${id}`, httpOptions);
+// }
+getfiles(id: number): Observable<Blob> {
+  return this.httpClient.get(`${this.linkurl}getfiles/${id}`, {
+    responseType: 'blob'
+  });
+}
+
 loadAllCommentsattachment(status,pagename,mid): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
 }

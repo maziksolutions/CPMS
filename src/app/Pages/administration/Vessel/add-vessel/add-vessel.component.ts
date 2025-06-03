@@ -233,6 +233,8 @@ export class AddVesselComponent implements OnInit{
         isOperational: [''],
         isPMSCompleted: [''],
         isCertificateLocked: [''],
+         syncthingCode: [''],
+        syncthingAPIKey: [''],
         
       });
       this.updateVesselForm = this.fb.group({
