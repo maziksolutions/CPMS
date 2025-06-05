@@ -32,7 +32,8 @@
                "src/app-config.json"
             ],
             "styles": [
-              "src/custom-theme.scss"
+              "src/custom-theme.scss",
+               "node_modules/primeicons/primeicons.css"
             ],
             "scripts": [
               
