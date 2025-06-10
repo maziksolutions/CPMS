@@ -463,25 +463,25 @@ export class InventoryExplorerComponent {
     }
 
   }
-  pageChanged(event: any, type, shipId) {
+  pageChanged(event: any, type, shipId) {    
     this.type = type;
     if (event == undefined) {
 
     }
     else {
       this.VesselId = shipId;
-      if (type == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+      if (type == 'Spare' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
         this.rows = event.rows;
         this.currentAassembPage = event.page;
         this.loadlistAssemblies(this.VesselId, this.activeAssembly);
       }
 
-      if (type == 'Component' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+      if (type == 'Component' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
         this.currentCompPage = event.page;
         this.pageSizeComp = event.rows;
         this.loadComponenthierarchy(this.ComponentId, this.ComponentType);
       }
-      if (type == 'Location' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+      if (type == 'Location' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
         this.currentLocationPage = event.page;
         this.pageSizeLocation = event.rows;
         this.GetPositionLinking(this.location, this.VesselId, this.locationId, '');
@@ -1218,8 +1218,7 @@ export class InventoryExplorerComponent {
   //   this.swal.info('The item is already added to the cart.');
   //   }
 
-  ClickOnAddToCart() {
-
+  ClickOnAddToCart() {    
     $(".test1").val('');
     if (this.isStore == false) {
       this.selectedShipIds = this.selection.filter(x => x.shipSpareId).map(x => x.shipSpareId);
