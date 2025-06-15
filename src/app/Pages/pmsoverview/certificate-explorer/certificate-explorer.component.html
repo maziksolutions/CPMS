@@ -225,7 +225,7 @@
                 <tr id="row{{data.vesselCertificateId}}" *ngFor="let data of certificateGroup.items"  [ngClass]="{'highlight': (VesselCertificateId==data.vesselCertificateId),}">
                 <td style="text-align: right; padding: 5px 0 !important;">                 
 
-                  <a *ngIf="data.isAttached" href="javascript:void(0)"  (click)="showAttachment(data.vesselCertificateId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
+                  <a *ngIf="data.isAttached" href="javascript:void(0)"  (click)="showAttachment(data.vesselCertificateHistoryId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
                     <i class="fa fa-folder" style="color: #5fbcfa; font-size: 14px;"></i> 
                   </a>
 
