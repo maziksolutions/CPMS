@@ -4847,132 +4847,13 @@ ENDSEC;`;
     }
   }
 
-  opentreeGroup(lineNo) {
-
-    this.loaderService.setLoadingStatus(true);
-    this.requisitionService.getGroupTemplateTree().subscribe(
-      (data: GroupTemplateTree[]) => {
-
-        const value = this.tempItemStore.value.filter(x => x.lineNo === lineNo);
-
-        if (value.length > 0 && value[0].groupId == "") {
-
-          const tempAddGroup = this.fb.group({
-            tempItemId: value[0].tempItemId,
-            lineNo: value[0].lineNo,
-            groupId: '',
-          });
-
-          this.addGroupItem.push(tempAddGroup);
-          this.tempItemGroupTree = this.transformGroupData(data, lineNo);
-
-          this.groupTreeVisible = true
-        } else {
-          this.groupTreeVisible = true;
-        }
-      },
-      (error: any) => {
-        console.error('Error fetching tree data:', error);
-      }
-    );
-    this.loaderService.setLoadingStatus(false);
-  }
+  
 
   get addGroupItem(): FormArray {
     return this.GroupAddForm.get("addGroupItem") as FormArray;
   }
 
-
-  transformGroupData(data: GroupTemplateTree[], lineNo): TreeNode[] {
-
-    return data.map(node => {
-
-      const treeNode: TreeNode = {
-        label: node.groupName,
-        leaf: node.type === "Group",
-        data: {
-          groupId: node.groupId,
-          groupName: node.groupName,
-          accountCode: node.groupAccountCode,
-          type: node.type,
-          subGroup: node.subGroup,
-          lineNo: lineNo
-        },
-        children: [],
-      };
-
-      if (node.subGroup) {
-        if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
-          treeNode.children = this.transformGroupData(Object.values(node.subGroup), lineNo);
-        } else {
-          treeNode.children = this.transformGroupData(node.subGroup, lineNo);
-        }
-      }
-
-      return treeNode;
-    });
-  }
-
-  onNodeSelect(node: any) {
-
-    this.selectedNode = node.node.data;
-
-    if (this.selectedNode != null) {
-      const mapped = Object.keys(this.selectedNode).map(key => ({
-        type: key,
-        value: this.selectedNode[key]
-      }));
-
-      let data = mapped.reduce((acc, item) => {
-        if (item.type === 'groupId') (acc as any).groupId = item.value;
-        if (item.type === 'groupName') (acc as any).groupName = item.value;
-        return acc;
-      }, {} as any);
-
-      let lineNo = mapped.reduce((acc, item) => {
-        if (item.type === 'lineNo') (acc as any).lineNo = item.value;
-        return item.value;
-      }, {} as any);
-
-      const addGroupItemArray = this.GroupAddForm.get('addGroupItem') as FormArray;
-
-      if (addGroupItemArray) {
-        if (addGroupItemArray.length > 0) {
-          const index = addGroupItemArray.controls.findIndex(control => {
-            return control.value.lineNo === lineNo;
-          });
-          const firstItem = addGroupItemArray.at(index) as FormGroup;
-          firstItem.patchValue({
-            groupId: data
-          });
-        }
-      }
-    }
-
-    if (this.GroupAddForm.valid) {
-      for (let data of this.GroupAddForm.value.addGroupItem) {
-        if (data.groupId == "") {
-          this.swal.error("Please select a Group Item.");
-          return;
-        }
-
-        const existingItemIndex = this.tempItemStore.value.findIndex(x => x.lineNo === data.lineNo);
-
-        if (existingItemIndex !== -1) {
-          const updatedItem = this.tempItemStore.at(existingItemIndex) as FormGroup;
-          updatedItem.patchValue({
-            groupId: data.groupId,
-          });
-        }
-      }
-    }
-    this.CloseGroupTree();
-  }
-
-  CloseGroupTree() {
-    this.groupTreeVisible = false;
-  }
-
+ 
 
   AddStoreIteminReject(lineNo, index) {
     this.pmsService.GetGroupId(this.requisitionFullData.orderReference).subscribe(

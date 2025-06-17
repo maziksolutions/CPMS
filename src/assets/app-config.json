@@ -1,0 +1,16 @@
+{ 
+	"apiurl": "https://localhost:44360/api/",
+	 "location" : "Office",
+	 "vesselId": 200,
+	 "vesselname" : "Sherlock",
+	 "workFlow": 1,
+	 "turl" : "https://localhost:44360/api/",
+	 "url" : "https://localhost:44360/",
+	 "purl": "https://stgpc.maziksolutions.com/",
+	 "aurl" : "https://stgpc.maziksolutions.com/",
+	  "qurl" : "https://stgpc.maziksolutions.com/",
+	 "DocHeader": 1,
+	 "ReqItems" : 1,
+	 "demo": "working"
+	
+}

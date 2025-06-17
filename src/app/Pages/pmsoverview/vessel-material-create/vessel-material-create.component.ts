@@ -37,7 +37,7 @@ export class VesselMaterialCreateComponent {
     { name: 'Received Package', tooltip: 'Number Of Package Received', index: 5 },
     { name: 'Status', tooltip: 'Status', index: 6 },
     { name: 'Remarks', tooltip: 'Remarks', index: 7 },
- 
+
   ]
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
@@ -47,7 +47,7 @@ export class VesselMaterialCreateComponent {
     { name: 'Job Description', tooltip: 'Job Description', index: 4 },
     { name: 'Job Status', tooltip: 'Job Status', index: 5 },
     { name: 'Unit', tooltip: 'Unit', index: 6 },
-    { name: 'RoB', tooltip: 'Remainig on Board', index:7 },
+    { name: 'RoB', tooltip: 'Remainig on Board', index: 7 },
     { name: 'Req Qty', tooltip: 'Requested Quantity', index: 8 },
     { name: 'PO Qty', tooltip: 'Purchase Order Quantity', index: 9 },
     { name: 'Remainig Qty', tooltip: 'Remaining Quantity', index: 10 },
@@ -133,7 +133,7 @@ export class VesselMaterialCreateComponent {
     this.materialReceiptService.getVesselMaterialReceiptById(materialId).subscribe({
       next: (res) => {
         if (res.status === true) {
-          
+
           this.MaterialReceipt = res.data
           // this.poId = res.data.poMasterId
           this.defaultOrderType = this.MaterialReceipt.defaultOrderType
@@ -155,7 +155,7 @@ export class VesselMaterialCreateComponent {
     this.deliveryInfoDatasource = []
     this.materialReceiptService.getVesselDeliveryInfoByMaterialRecId(id).subscribe(res => {
       if (res.status === true) {
-        
+
         const result = res.data
         result.forEach(element => {
           // element.vesselETA = new Date(element.vesselETA)
@@ -168,7 +168,7 @@ export class VesselMaterialCreateComponent {
   }
 
   BackButton() {
-    this.router.navigate(['/Requisition/vesselMaterialList']);
+    this.router.navigate(['/pmsOverview/vesselMaterialList']);
   }
   updateSave() {
 
@@ -205,31 +205,26 @@ export class VesselMaterialCreateComponent {
   }
 
   //#region  Delivery Info Section
-  getItems() {
+  getItems() {    
     if (this.defaultOrderType.toLowerCase() != "service") {
       this.materialReceiptService.GetVesselItemsData(this.MaterialReceiptId, 0).subscribe({
         next: (res) => {
           if (res.status === true) {
-            this.poItemDatasource = res.data
-            console.log(res.data)
+            this.poItemDatasource = res.data            
           }
         }
       })
-
     } else {
-
-      this.materialReceiptService.GetPOServiceJobData(this.MaterialReceiptId, 0).subscribe({
-        next: (res) => {
+      this.materialReceiptService.GetVesselPOServiceJobData(this.MaterialReceiptId, 0).subscribe({
+        next: (res) => {          
           if (res.status === true) {
             this.poItemDatasource = res.data
-            console.log(res.data)
           }
         }
       })
     }
   }
   addDeliveryInfo() {
-    
     this.showDelInfoDialog()
   }
   showDelInfoDialog() {
@@ -256,7 +251,7 @@ export class VesselMaterialCreateComponent {
   }
 
   loadDelInfoModifyColumn() {
-    
+
     let tableName = 'VesselMaterialDelInfo';
     let HeaderName = this.DelInfoHeaderName;
     this.purchaseService.GetVesselMaterialDelInfoModifyColumn(this.userId, tableName, HeaderName)
@@ -305,7 +300,7 @@ export class VesselMaterialCreateComponent {
     return date.toISOString().split('T')[0];
   }
   updateDelInfo(data) {
-    
+
     this.delInfoId = data.materialDelInfoId;
     this.delInfoHeader = 'Update Delivery Info'
     this.btn = 'Update'
@@ -353,7 +348,7 @@ export class VesselMaterialCreateComponent {
   }
 
   loadItems(matRecId) {
-    
+
     this.MaterialReceiptItems = []
     if (this.selectedDeliveryInfo.length === 1) {
       const data = this.selectedDeliveryInfo[0]
@@ -364,19 +359,31 @@ export class VesselMaterialCreateComponent {
       this.loadMatItems(matRecId, 0)
     }
     else {
-      // this.loadMatService(matRecId, 0);
+      this.loadMatService(matRecId, 0);
     }
   }
   loadMatItems(matRecId, delInfoId) {
-    
+
     this.materialReceiptService.getVesselMaterialItems(matRecId, delInfoId).subscribe({
       next: (res) => {
-        
         this.MaterialReceiptItems = res.data;
         this.isAllFullReceived = this.MaterialReceiptItems.every(i => i.remainingQty === 0)
       },
       error: (err) => {
-
+        console.log(err.message);
+      },
+      complete: () => {
+        console.log('Request completed.');
+      }
+    })
+  }
+  loadMatService(matRecId, delInfoId) {
+    this.materialReceiptService.getVesselMaterialServices(matRecId, delInfoId).subscribe({
+      next: (res) => {
+        this.MaterialReceiptItems = res.data;
+        this.isAllFullReceived = this.MaterialReceiptItems.every(i => i.remainingQty === 0)
+      },
+      error: (err) => {
         console.log(err.message);
       },
       complete: () => {
@@ -402,7 +409,7 @@ export class VesselMaterialCreateComponent {
   }
 
   search($event: any) {
-    
+
     this.typemasterService.loadautodata($event.query).subscribe(
       (response) => {
         this.selected = response;
@@ -415,7 +422,7 @@ export class VesselMaterialCreateComponent {
     this.selectedPort = locationName + ' , ' + CountryName;
   }
   formatQuantity(value: string) {
-    
+
     if (value === '') return 0;
 
     value = value.replace(/[^0-9.]/g, '');
@@ -447,7 +454,7 @@ export class VesselMaterialCreateComponent {
       })
   }
   saveDelInfo() {
-    
+
     if (this.defaultOrderType.toLowerCase() == 'service') {
       this.deliveryInfoForm.value.packagingReceiving = 0
     }

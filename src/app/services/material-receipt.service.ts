@@ -140,7 +140,10 @@ export class MaterialReceiptService {
     return this.httpClient.get<any>(`${this.linkurl}GetPOServiceJobData/${id}/${delInfoId}`, httpOptions)
       .pipe(catchError(this.handleError));
   }
-
+  GetVesselPOServiceJobData(id, delInfoId): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}GetVesselPOServiceJobData/${id}/${delInfoId}`, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
   //#endregion
 
   //#region Vessel Side Material Receipt page
@@ -171,6 +174,11 @@ export class MaterialReceiptService {
   }
   getVesselMaterialItems(matRecId, delInfoId): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getVesselMaterialRecItem/' + matRecId + "/" + delInfoId, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+  getVesselMaterialServices(matRecId, delInfoId): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getVesselMaterialRecServiceJob/' + matRecId + "/" + delInfoId, httpOptions)
       .pipe(catchError(this.handleError));
   }
 
