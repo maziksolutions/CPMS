@@ -1467,8 +1467,8 @@ getWorkOrder(id):Observable<any>{
   removeRenewalHistory(vesselCertificateHistoryId): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}removeRenewalHistory/${vesselCertificateHistoryId}`, httpOptions);
   }
-  removeCertAttachment(vesselCertificateHistoryId): Observable<any> {
-    return this.httpClient.post<any>(`${this.linkurl}removeCertAttachment/${vesselCertificateHistoryId}`, httpOptions);
+  removeCertAttachment(shipAttachmentId): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}removeCertAttachment/${shipAttachmentId}`, httpOptions);
   }
   //#endregion
 
