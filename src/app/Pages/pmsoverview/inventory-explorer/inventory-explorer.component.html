@@ -314,31 +314,32 @@
                       <div class="dropdown font-sans-serif btn-reveal-trigger">
                         <form [formGroup]="searchForm" style="float: right;">
 
-                          <input *ngIf="type.value=='Spare'" type="text" class="form-control form-small"
-                            (keydown.enter)="applyFilter(this.VesselId)" formControlName="keyword" placeholder="Search"
+                          <input type="text" class="form-control form-small"
+                            (keydown.enter)="applyFilter(this.VesselId, type.value)" formControlName="keyword"
+                            placeholder="Search"
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: 40%;"
                             #searchInput>
 
-                          <button *ngIf="type.value=='Spare'" class="btn btn-primary form-small m-r-5"
-                            (click)="applyFilter(this.VesselId)"
+                          <button class="btn btn-primary form-small m-r-5"
+                            (click)="applyFilter(this.VesselId, type.value)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-search"
                               aria-hidden="true"></i></button>
 
-                          <button *ngIf="type.value=='Spare'" class="btn btn-primary form-small m-r-5"
+                          <button class="btn btn-primary form-small m-r-5"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Clear Search Input"
-                            tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i
+                            tooltipPosition="bottom" (click)="clearSearchInput(type.value)" aria-label=""><i
                               class="fa fa-solid fa-eraser"></i></button>
 
-                          <input *ngIf="type.value=='Component'" type="text" class="form-control form-small"
+                          <!-- <input *ngIf="type.value=='Component'" type="text" class="form-control form-small"
                             (keydown.enter)="applyFilterComp(this.VesselId)" formControlName="keyword"
                             placeholder="Search"
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: 40%;"
-                            #searchInput>
+                            #searchInput> -->
 
-                          <button *ngIf="type.value=='Component'" class="btn btn-primary form-small m-r-5"
+                          <!-- <button *ngIf="type.value=='Component'" class="btn btn-primary form-small m-r-5"
                             (click)="applyFilterComp(this.VesselId)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
@@ -348,9 +349,9 @@
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Clear Search Input"
                             tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i
-                              class="fa fa-solid fa-eraser"></i></button>
+                              class="fa fa-solid fa-eraser"></i></button> -->
 
-
+                          <!-- 
                           <input *ngIf="type.value=='Store'" type="text" class="form-control form-small"
                             (keydown.enter)="applyFilterStore(this.VesselId)" formControlName="keyword"
                             placeholder="Search"
@@ -367,10 +368,10 @@
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Clear Search Input"
                             tooltipPosition="bottom" (click)="clearSearchInputStore()" aria-label=""><i
-                              class="fa fa-solid fa-eraser"></i></button>
+                              class="fa fa-solid fa-eraser"></i></button> -->
 
 
-                          <input *ngIf="type.value=='Location'" type="text" class="form-control form-small"
+                          <!-- <input *ngIf="type.value=='Location'" type="text" class="form-control form-small"
                             (keydown.enter)="applyFilterLocations(this.VesselId)" formControlName="keyword"
                             placeholder="Search"
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: 40%;"
@@ -386,7 +387,7 @@
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Clear Search Input"
                             tooltipPosition="bottom" (click)="clearSearchInput()" aria-label=""><i
-                              class="fa fa-solid fa-eraser"></i></button>
+                              class="fa fa-solid fa-eraser"></i></button> -->
 
 
 
@@ -408,8 +409,8 @@
                           <span class="m-r-5">|</span>
 
                           <a class="px-2 m-r-5" type="button" pTooltip="View Cart" tooltipPosition="bottom"
-                            (click)="ClickOnViewCart(this.VesselId)" data-bs-toggle="modal" aria-expanded="false"><i
-                              class="fa fa-list-alt text-secondary"></i></a>
+                            (click)="ClickOnViewCart(this.VesselId, roleId)" data-bs-toggle="modal"
+                            aria-expanded="false"><i class="fa fa-list-alt text-secondary"></i></a>
                           <span class="m-r-5">|</span>
                           <a class="px-2 m-r-5" *ngIf="type.value=='Spare'" style="color: green;" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
@@ -1254,139 +1255,322 @@
 </div>
 
 
-<div class="modal fade" id="viewCardModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
-  <div class="modal-dialog modal-xl mt-6" role="document">
-    <div class="modal-content border-0">
-      <form [formGroup]="RequisitionForm">
-        <div class="row mt-0">
-          <div class="modal-header">
-            <div class="col-xl-6 col-lg-12">
-              <h5 class="proper-case"><span class="fas fa-caret-right accordion-icon me-3"
-                  data-fa-transform="shrink-2"></span>View Cart</h5>
-            </div>
-            <div class="col-xl-6 col-lg-12">
-              <div class="float-end">
-                <div class="form-inline float-end mt-2">
-                  <form [formGroup]="searchFormViewCart">
-                    <input type="text" class="form-control form-small" formControlName="keyword"
-                      (keydown.enter)="applyFilterVC()" placeholder="Search"
-                      style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                    <button class="btn btn-primary form-small m-r-5" (click)="applyFilterVC()"
-                      style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                      data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
-                      tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-                    <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
-                      data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                      (click)="clearSearchInputVC()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                  </form>
 
+<p-dialog [(visible)]="cartItemModal" [modal]="true" [closable]="true" [style]="{ width: '60rem'}" [maximizable]="false"
+  [draggable]="false" [showHeader]="false" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
+  styleClass="custom-cart-inventory">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>View Cart</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="form-inline float-end mt-2">
 
+        <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add Requisition"
+          tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target="" aria-expanded="true" aria-controls=""><i
+            class="fas fa-plus text-primary"></i></a>
 
-                  <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="" type="button" (click)="CloseViewCartModal()" data-bs-original-title="Cancel"
-                    aria-label=""><i class="fas fa-ban"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-body" style="font-weight: 400;">
-          <div class="form">
-            <div class="table-responsive scrollbar">
-              <table id="tblrequisition"
-                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden table-striped">
-                <thead>
-                  <tr style="background-color: #d8e0e9; color: #fff;">
-                    <th>Component/Group</th>
-                    <th>Item Type</th>
-                    <th>Item Number</th>
-                    <th>Item Name</th>
-                    <th>Part Number</th>
-                    <th>Model Number</th>
-                    <th>Drawing Number</th>
-                    <th>Vessel Name</th>
-                    <th>Storage Position</th>
-                    <th pTooltip="Remaining on Board" tooltipPosition="bottom">ROB</th>
-                    <th>Required Quantity</th>
-                    <th>Edit/Delete</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of cartDataSource">
-                    <td pTooltip="{{returnUnique(item.shipComponentName)}}
-  {{item.groupName}}" tooltipPosition="bottom">
-                      {{returnUnique(item.shipComponentName)}}
-                      {{item.groupName}}
-                    </td>
-                    <b hidden>{{item.requisitionCartId}}</b>
-                    <td pTooltip="{{item.shipStoreId>0?'Store':'Spare'}}" tooltipPosition="bottom">
-                      {{item.shipStoreId>0?'Store':'Spare'}}</td>
-                    <td pTooltip="{{item.inventoryCode}} {{item.storePartNo}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.inventoryCode}} {{item.storePartNo}}</label>
-                    </td>
-                    <td pTooltip="{{item.inventoryName}} {{item.storeInventoryName}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.inventoryName}} {{item.storeInventoryName}}</label>
-                    </td>
-                    <td pTooltip="{{item.partNo}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.partNo}}</label>
-                    </td>
-                    <td pTooltip="{{item.shipComponentSparesLink?.modelNo}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.shipComponentSparesLink?.modelNo}}</label>
-                    </td>
-                    <td pTooltip="{{item.shipComponentSparesLink?.drawingNo}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.shipComponentSparesLink?.drawingNo}}</label>
-                    </td>
-                    <td pTooltip="{{item.vesselName}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.vesselName}}</label>
-                    </td>
-                    <td pTooltip="{{item.position}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.position}}</label>
-                    </td>
-                    <td pTooltip="{{item.rob}} {{item.storeROB}}" tooltipPosition="bottom">
-                      <label class="m-l-5">{{item.rob}} {{item.storeROB}}</label>
-                    </td>
-                    <td pTooltip="{{item.requiredQuantity}}" tooltipPosition="bottom">
-                      <!-- <label class="m-l-5">{{item.requiredQuantity}}</label> -->
-                      <input type="number" value="{{item.requiredQuantity}}" min="0"
-                        id='{{"requiredQuantity" + item.requisitionCartId}}'
-                        class="rob form-control form-small m-l-5 aaaa" disabled>
-                    </td>
-                    <td tooltipPosition="bottom">
-                      &nbsp;
+        <a class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="deleteRequisition()"
+          data-bs-placement="top" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i
+            class="fas fa-trash text-danger"></i></a>
 
-                      <a class="mr-2" data-toggle="tooltip" pTooltip="Edit"
-                        id='{{"editButton" + item.requisitionCartId}}' tooltipPosition="bottom"
-                        (click)="editClick(item.requisitionCartId)"><i class="fas fa-pencil-alt text-primary "></i></a>
-                      &nbsp;
-                      <a class="mr-2" style="display: none;" data-toggle="tooltip"
-                        id='{{"saveButton" + item.requisitionCartId}}' matTooltip="Save"
-                        (click)="SubmitRequisition(item.requisitionCartId)"><i
-                          class="fas fa-save text-primary "></i></a>
-                      &nbsp;
-                      <a class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-                        (click)="deleteRequisition(item.requisitionCartId)" data-bs-placement="top" pTooltip="Delete"
-                        tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
-                      <!-- <input type="number" id='{{"rob" + item.shipSpares?.shipSpareId}}'
-    class="rob form-control form-small m-l-5"> -->
-
-                    </td>
-                  </tr>
-                </tbody>
-
-              </table>
-              <p style="text-align: right;">Total records: {{ totalRecords }}</p>
-              <p-paginator [rows]="pageSizeVC" [totalRecords]="totalRecords"
-                (onPageChange)="onPageChangeVC($event)"></p-paginator>
-
-            </div>
-          </div>
-        </div>
-      </form>
+        <form [formGroup]="searchFormViewCart">
+          <input type="text" class="form-control form-small" formControlName="keyword"
+            (keydown.enter)="applyFilterVC($any($event.target).value)" placeholder="Search"
+            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          <button class="btn btn-primary form-small m-r-5" (click)="applyFilterVC(searchInput.value)"
+            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search"
+            tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+          <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+            (click)="clearSearchInputVC()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+        </form>
+        <button style="padding: 0rem 0rem;" (click)="CloseViewCartModal()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+      </div>
     </div>
   </div>
-</div>
+  <div class="modal-body" style="font-weight: 400;">
+    <div>
+      <div>
+        <div class="errorMsg"
+          style="margin-bottom: 5px; position: fixed; top: 50px; left: 10px; width: 100%; z-index: 1000;">
+          {{anyErrorMsg}}
+        </div>
+        <p-table [value]="cartDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
+          dataKey="requisitionCartId" [resizableColumns]="true" [showCurrentPageReport]="true"
+          [rowsPerPageOptions]="[200,400,600,1000]" responsiveLayout="stack" [rows]="200"
+          [(selection)]="selectedCartItem" [paginator]="true"
+          styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+          currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
+          <ng-template pTemplate="header">
+            <tr>
+              <th style="width:30px !important;">
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="dropType !== 'Store'">
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Component Name
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="dropType === 'Store'">
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Group Name
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Item Type
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Item Number
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Item Name
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="dropType !== 'Store'">
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Part Number
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="dropType === 'Store'">
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  IMPA Code
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Model Number
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="dropType !== 'Store'">
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Drawing Number
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Account Code
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Vessel Name
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Storage Position
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  ROB
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="shipComponentName" pResizableColumn>
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Required Quantity
+                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                </div>
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-data>
+            <tr>
+              <td>
+                <input type="checkbox" (change)="onCheckboxChange($event, data)" />
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.shipComponentName}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.shipComponentName">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.shipComponentName"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.type}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.type">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.type"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.inventoryCode}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.inventoryCode">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.inventoryCode"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.inventoryName}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.inventoryName">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.inventoryName"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.partNo}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.partNo">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.partNo"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.modelNo}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.modelNo">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.modelNo"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.drawingNo}}" tooltipPosition="left"
+                *ngIf="dropType !== 'Store'">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.drawingNo">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.drawingNo"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.accountCode}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.accountCode">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.accountCode"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.vesselName}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.vesselName">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.vesselName"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.position}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.position">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.position"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.rob}}" tooltipPosition="left">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.rob">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <span [innerHTML]="data.rob"></span>
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.requiredQuantity}}" tooltipPosition="left"
+                pEditableColumn>
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [ngModel]="data.requiredQuantity === 0 ? '' : data.requiredQuantity"
+                      (ngModelChange)="data.requiredQuantity = $event === '' ? 0 : formatQuantity($event)"
+                      class="form-control" [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9" DecimalNumber
+                      pattern="^\d{1,6}(\.\d{0,2})?$" [disabled]="!rights?.ammendRight" (change)="autoSave(data)"
+                      [ngClass]="{'highlight-required': data.requiredQuantity === 0}">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <input pInputText type="text" [value]="data.requiredQuantity === 0 ? '0.00' : data.requiredQuantity"
+                      [disabled]="!rights?.ammendRight" (change)="autoSave(data)" class="form-control"
+                      style="height: 26px;" [maxLength]="9" DecimalNumber
+                      [ngClass]="{'highlight-required': data.requiredQuantity === 0}">
+                  </ng-template>
+                </p-cellEditor>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+</p-dialog>
 
+<p-dialog header="Add Requisition" [(visible)]="addRequisitionModal" [draggable]="false" [modal]="true"
+  [style]="{ width: '30%' }">
+  <div class="modal-body" style="font-weight: 400;">
+    <div class="row">
+      <div class="col-lg mb-3">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h6 class="text-900 mb-0" style="white-space: nowrap;">Type</h6>
+          <fieldset class="form-group mb-0 flex-grow-1" [disabled]="!rights?.ammendRight">
+            <select class="form-control form-small form-select" [(ngModel)]="projectNameCodeId"
+              (change)="selectProjectCode()" required>
+              <option [value]="null" disabled>Select Type</option>
+              <option *ngFor="let item of projectNameAndcode" value="{{item.projectNameId}}">
+                {{item.projectName|titlecase }}-{{item.projectCode}}
+              </option>
+            </select>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>
 
 
 <div class="modal fade" id="openModalCompnentsLinkSpare" tabindex="-1" role="dialog"
