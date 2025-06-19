@@ -52,7 +52,8 @@ export class CertificateDetailComponent implements OnInit {
   urlToEdit: string | null;
   IssueDate: any;
   targetLoc: string;
-  IsCertificateLocked:boolean=false;
+  IsCertificateLocked:boolean=false;AtachmentIsDeleted:boolean=false;IsRenewed:boolean=false;
+  ShipAttachmentId: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
   ngOnDestroy() {
@@ -177,6 +178,7 @@ export class CertificateDetailComponent implements OnInit {
       locationName: [''],
       shipComponentName:[''],
       shipComponentId:[''],
+      isRenewed:[''],
     });
     this.targetLoc = environment.location;
     this.loadFlagData();
@@ -778,6 +780,7 @@ loadIssuedBy(){
     }
     const fmdata = new FormData();
     this.chfm.vesselId.setValue(this.VesselId);
+    this.chfm.isRenewed.setValue(this.IsRenewed);
     this.chfm.vesselCertificateId.setValue(this.VesselCertificateId);
     if (this.fileToUpload != null)
       fmdata.append('file', this.fileToUpload, this.fileToUpload.name);
@@ -789,7 +792,7 @@ loadIssuedBy(){
           this.fileInput.nativeElement.value = "";
           this.fileToUpload= new File([],'');
           this.swal.success('Updated successfully.');
-          this.CloseHistoryModal();         
+          this.CloseHistoryModal();   
           this.UpdateCertificateData(this.VesselCertificateId);
           this.loadRenewalHistory();
           this.viewPDF(null,null,null);
@@ -826,8 +829,10 @@ loadIssuedBy(){
       .subscribe((response) => {
         if (response.status) {
           this.CertificateHistory.patchValue(response.data);
+          this.ShipAttachmentId = response.data.shipAttachmentId;
+          this.IsRenewed = response.data.isRenewed;
           this.urlToEdit=(response.data.atachmentURL==null?null:(environment.url + response.data.atachmentURL));   
-          
+          this.AtachmentIsDeleted = response.data.atachmentIsDeleted;
           if (response.data.issueDate != null && response.data.issueDate != undefined)
             this.CertificateHistory.controls.issueDate.setValue(response.data.issueDate.split("T")[0]);
           if (response.data.expiryDate != null && response.data.expiryDate != undefined)
@@ -997,7 +1002,6 @@ loadIssuedBy(){
     this.shipmasterService.getRenewalHistory(this.VesselCertificateId)
       .subscribe(response => {
         if (response.status) {
-          console.log(response.data)
           var currentdata=response.data;
           this.portData = currentdata.filter(x=>x.locationName!=null && x.isEditable==true);
           this.flagData = currentdata.filter(x=>x.flagStateName!=null && x.isEditable==true);
