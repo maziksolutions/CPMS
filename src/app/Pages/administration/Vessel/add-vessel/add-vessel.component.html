@@ -9,9 +9,6 @@
                                 <th colspan="4">
                                     <h5 class="mb-3 mt-3">General Information
                                         <span class="float-end">
-                                            <button  type="button" class="btn btn-primary form-small  m-r-5" pTooltip="Access Rights"  
-                                            tooltipPosition="bottom" (click)="AccessRight()"><i class="fas fa-user-lock"></i></button>  
-
                                             <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
                                                 pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty">
                                                 <i class="fas fa-save"></i></button>
@@ -862,88 +859,3 @@
     </div>
 </div>
 
-
-
-<p-dialog [(visible)]="RightAccess" [modal]="true" [closable]="true" [style]="{ width: '77rem'}" header="Access Modules"
-    [maximizable]="false" [draggable]="false" (onHide)="RightAccess=false" styleClass="p-dialog-Vessel">
-
- <form (ngSubmit)="onSubmit(addVesselForm)" [formGroup]="addVesselForm">
-
-    <div class="row mt-2">
-        <div class="col-xl-12 col-lg-12">
-            <h4 class="card-title proper-case">PMS Module Exclusive Access</h4>
-        </div>
-
-        <hr class="mb-1">
-
-
-        <div class="col">
-            <label class="m-r-20">
-                <input type="checkbox" formControlName="isActive" class="custom-control-input m-r-5 position-relative"
-                    style="top: 2px;" />
-                Is Active?
-            </label>
-
-            <label class="m-r-20">
-                <input type="checkbox" formControlName="isOperational"
-                    class="custom-control-input m-r-5 position-relative" style="top: 2px;" />
-                Is Operational for documentation?
-            </label>
-
-            <label class="m-r-20">
-                <input type="checkbox" formControlName="isPMSCompleted"
-                    class="custom-control-input m-r-5 position-relative" style="top: 2px;" />
-                Is PMS Completed?
-            </label>
-
-            <label class="m-r-20">
-                <input type="checkbox" formControlName="isCertificateLocked"
-                    class="custom-control-input m-r-5 position-relative" style="top: 2px;" />
-                Certificate Renewal Lock on Vessel
-            </label>
-
-        </div>
-    </div>
-
-
-    <div class="row mt-2">
-        <div class="col-xl-12 col-lg-12">
-            <h4 class="card-title proper-case">Module Access</h4>
-        </div>
-        <hr class="mb-1">
-
-        <div class="col" style="margin: 1px;">
-            <span *ngFor="let item of selectedAccess">
-                <input type="checkbox" (change)="updateCheckbox($event)" [value]="item" [checked]="getChecked(item)"
-                    class="custom-control-input m-r-5 position-relative" style="top: 2px;">
-                <label class="m-r-20">{{item}}</label>
-            </span>
-        </div>
-    </div>
-
-    <div class="row mt-2">
-        <div class="col-xl-12 col-lg-12">
-            <h4 class="card-title proper-case">Purchase Access</h4>
-        </div>
-
-        <hr class="mb-1">
-
-        <div class="col" style="margin: 1px;">
-            <span *ngFor="let item of purchaseAccess">
-                <input type="checkbox"  (change)="updateCheckbox($event)" [value]="item" [checked]="getChecked(item)"
-                 class="custom-control-input m-r-5 position-relative" style="top: 2px;">
-                <label class="m-r-20">{{item}}</label>
-            </span>
-        </div>
-    </div>
-
-</form>
-
-<ng-template pTemplate="footer">
-    <button *ngIf="(rights?.ammendRight && VesselId > 0) || (rights?.addRight && VesselId === 0)"
-        class="btn btn-primary" (click)="onSubmit(addVesselForm)">
-      Save
-    </button>
-  </ng-template>
-
-</p-dialog>
