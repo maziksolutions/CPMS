@@ -18,6 +18,8 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import * as moment from 'moment';
+import { RequisitionService } from 'src/app/services/requisition.service';
+import { PurchaseMasterService } from 'src/app/services/purchase-master.service';
 declare var $, Swal: any;
 @Component({
   selector: 'app-inventory-explorer',
@@ -61,7 +63,7 @@ export class InventoryExplorerComponent {
   ComponentType: any; componentSpareTotal: number = 0;
   type: any;
   aaaNewROB: any;
-  aaaAddTCart: any; cartDataSource: any[];
+  aaaAddTCart: any; cartDataSource: any[] = []; selectedCartItem: any[] = [];
   totaldiff: number = 0;
   ShipSpareId: any; rowsCompnentsLinkSpare: number = 200;
   dropType: any; spareAssembliesDrop: any;
@@ -75,6 +77,7 @@ export class InventoryExplorerComponent {
   purchaseUrl: string;
   Location: any;
   DepartmentId: any;
+  roleId: any;
   toggleDataSource() {
     this.useDataSource1 = !this.useDataSource1;
   }
@@ -90,10 +93,16 @@ export class InventoryExplorerComponent {
   currentPageVC: number = 0; // The current page for pagination
   pageSizeVC: number = 200; // Items per page
   totalRecords: number = 0;
+  cartItemModal: boolean = false; addRequisitionModal: boolean = false; projectNameAndcode: any[];
+  projectNameCodeId: string | null = null; workflow: number; orderTypeId: number; anyErrorMsg: string = '';
+  private apiCalled = false; matchingAccountCodes: string[] = [];
 
-  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
-    private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef, private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService, private typemasterService: TypemasterService, private unitmasterService: UnitmasterService,
-    private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
+  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService, private reqService: RequisitionService,
+    private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,
+    private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,
+    private typemasterService: TypemasterService, private unitmasterService: UnitmasterService,
+    private shipmasterService: ShipmasterService, private pmsGroupService: PmsgroupService, private purService: PurchaseMasterService,
+    private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
@@ -110,10 +119,10 @@ export class InventoryExplorerComponent {
       this.router.navigateByUrl('/login');
     };
 
-
     if (environment.location == 'Vessel')
       this.vesselName = environment.vesselname;
 
+    this.workflow = environment.workflow;
 
     this.selectedIndex = -1;
     this.ShipSpareAssemblyId = atob(this.route.snapshot.paramMap.get('id')!);
@@ -225,6 +234,8 @@ export class InventoryExplorerComponent {
     // });
     this.searchFormViewCart = this.fb.group({
       shipId: [''],
+      roleId: [''],
+      type: [''],
       pageNumber: [''],
       pageSize: [''],
       keyword: [''],
@@ -249,6 +260,7 @@ export class InventoryExplorerComponent {
     this.loadShipComponent();
     this.loadInventoryType();
     this.loadGroupData();
+    this.loadUserRoleMap();
     // this.loadRequisitionCarts();
   }
   get rfm() { return this.RequisitionForm.controls };
@@ -273,6 +285,19 @@ export class InventoryExplorerComponent {
     }
     else
       this.VesselId = null;
+  }
+
+  loadUserRoleMap() {
+    this.roleId = ''
+    this.shipmasterService.getUserRoleMap().subscribe({
+      next: (res) => {
+        this.roleId = res.roleId
+        console.log('RoleId :- ', this.roleId)
+      },
+      error: err => {
+        this.swal.error(err)
+      }
+    })
   }
 
   loadRights() {
@@ -463,7 +488,7 @@ export class InventoryExplorerComponent {
     }
 
   }
-  pageChanged(event: any, type, shipId) {    
+  pageChanged(event: any, type, shipId) {
     this.type = type;
     if (event == undefined) {
 
@@ -719,19 +744,57 @@ export class InventoryExplorerComponent {
 
   }
 
-  applyFilter(shipId) {
+  applyFilter(shipId, type) {
+    debugger
     this.page = 1; this.currentPage = 0;
     this.VesselId = shipId;
-
-    if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-      this.pageTotal = 0;
-      this.dataSource = [];
+    switch (type) {
+      case "Spare":
+        if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+          this.pageTotal = 0;
+          this.dataSource = [];
+        }
+        else
+          this.loadlistAssembliesByKeyword(this.VesselId);
+        break;
+      case "Component":
+        if (this.dropType == 'Component' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+          this.pageTotal = 0;
+          this.dataSource = [];
+        }
+        else
+          this.loadlistAssembliesByKeyword(this.VesselId);
+        break;
+      case "Store":
+        if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+          this.pageTotal = 0;
+          this.dataSourceStore = [];
+        }
+        else
+          this.loadStoresKeyword(this.VesselId);
+        break;
+      case "Location":
+        if (this.dropType == 'Location' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+          this.pageTotal = 0;
+          this.dataSource = [];
+        }
+        else
+          this.loadlistAssembliesByKeyword(this.VesselId);
+        break;
+      default:
+        this.swal.error("Invalid type selected.");
+        break;
     }
-    else
-      this.loadlistAssembliesByKeyword(this.VesselId);
+
+    // if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+    //   this.pageTotal = 0;
+    //   this.dataSource = [];
+    // }
+    // else
+    //   this.loadlistAssembliesByKeyword(this.VesselId);
   }
 
-  clearSearchInput() {
+  clearSearchInput(type) {
     this.ssfm.keyword.setValue('');
     this.sfm.keyword.setValue('');
     this.pageTotal = 0;
@@ -1208,17 +1271,8 @@ export class InventoryExplorerComponent {
     this.selection = [];
     $("#addStoreCart").modal('hide');
   }
-  //   handleCheckboxChange(event: any,data){
-  //   // const validData =  this.requisitionCarts.filter(x=>x.shipSpareId==data.shipSpareId);
-  // // if(validData.length>0){
-  // this.dataStockReconciliation = this.selection.filter(y => 
-  //   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
-  //   this.isChecked=true;
-  //   this.selection = [...this.selection.slice(0, -1)];
-  //   this.swal.info('The item is already added to the cart.');
-  //   }
 
-  ClickOnAddToCart() {    
+  ClickOnAddToCart() {
     $(".test1").val('');
     if (this.isStore == false) {
       this.selectedShipIds = this.selection.filter(x => x.shipSpareId).map(x => x.shipSpareId);
@@ -1238,13 +1292,15 @@ export class InventoryExplorerComponent {
           cancelButtonText: 'No'
         }).then((result) => {
           if (result.value) {
+            debugger
             let cartJson: any[] = [];
             this.selection?.forEach((item) => {
               cartJson.push({
                 shipSpareId: item.shipSpareId,
                 shipComponentSpareId: item.shipComponentSpareId,
                 vesselId: localStorage.getItem('searchVessel'),
-                requiredQuantity: 0,
+                requiredQuantity: item.requiredQuantity ?? 0,
+                roleId: this.roleId,
                 createdBy: localStorage.getItem(Keys.userId)
               });
             });
@@ -1256,10 +1312,7 @@ export class InventoryExplorerComponent {
                 this.selection = [];
                 this.CloseAddToCartModal();
                 this.CloseStoreCart();
-                // this.CloseStockReconciliationModal();        
               }
-
-              // })
             });
 
           }
@@ -1290,7 +1343,8 @@ export class InventoryExplorerComponent {
                 shipStoreId: item.shipStoreId,
                 shipComponentSpareId: item.shipComponentSpareId,
                 vesselId: localStorage.getItem('searchVessel'),
-                requiredQuantity: 0,
+                requiredQuantity: item.requiredQuantity ?? 0,
+                roleId: this.roleId,
                 createdBy: localStorage.getItem(Keys.userId)
               });
             });
@@ -1302,85 +1356,52 @@ export class InventoryExplorerComponent {
                 this.selection = [];
                 this.CloseAddToCartModal();
                 this.CloseStoreCart();
-                // this.CloseStockReconciliationModal();        
               }
-
-              // })
             });
-
           }
         })
-
       }
-
-
-
-
-
-
-      // $("#addStoreCart").modal('show');
-      //   this.dataStoreReconciliation = this.selection.filter(y => 
-      //   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
-      // if(this.type == 'store'){
-      //  this.dataStockReconciliation =this.selection.filter(y => 
-      //   !this.requisitionCarts.some(x => x.shipStoreId === y.shipStoreId));
-      //  .filter(y => 
-      //   !this.requisitionCarts.some(x => x.shipStoreId != y.shipStoreId)
-      //);
-      // }
-
-
-      // Swal.fire({
-      //   title: 'Are you sure?',
-      //   text: 'you want to items add to cart',
-      //   icon: 'warning',
-      //   showCancelButton: true,
-      //   confirmButtonText: 'Yes',
-      //   cancelButtonText: 'No'
-      // }).then((result) => {
-      //   if (result.value) {
-      //     let cartJson: any[] = [];
-      //     this.selection?.forEach((item) => {
-      //     cartJson.push({
-      //       shipSpareId: item.shipSpareId,
-      //       shipComponentSpareId: item.shipComponentSpareId,
-      //       vesselId: localStorage.getItem('searchVessel'),
-      //       requiredQuantity: 0,
-      //       createdBy: localStorage.getItem(Keys.userId)
-      //     });
-      //   });
-      //     const formData = new FormData();
-      //     formData.append('data', JSON.stringify(cartJson));
-      //     this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
-      //       if (data.message) {
-      //         this.swal.success('Add to cart data updated successfully.')
-      //         this.selection = [];
-      //         this.CloseAddToCartModal();
-      //         this.CloseStoreCart();
-      //         this.loadRequisitionCarts();     
-      //       }
-      // });
-
-      //   }
-      // })
-
-
-
-
-
-      // }
     }
   }
 
-  ClickOnViewCart(shipId) {
-    this.sfvc.keyword.setValue('');
-    this.loadCartData(shipId);
-    $("#viewCardModal").modal('show');
+  ClickOnViewCart(shipId, roleId) {
+    debugger
+    if (this.dropType) {
+      this.sfvc.keyword.setValue('');
+      this.sfvc.roleId.setValue(roleId);
+      this.loadCartData(shipId);
+      this.LoadProjectnameAndcode()
+      if (this.dropType === 'Store') {
+        this.loadOrderType('Store')
+      } else {
+        this.loadOrderType('Spare')
+      }
+      this.cartItemModal = true;
+    } else {
+      this.swal.error('Please Select View By..')
+    }
+  }
+  loadOrderType(type) {
+    this.orderTypeId = 0;
+    this.purService.getOrderTypeId(type).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          this.orderTypeId = res.data
+        }
+      }
+    })
   }
   ViewCartModal() {
-    $("#viewCardModal").modal('hide');
+    this.cartItemModal = true;
   }
 
+  LoadProjectnameAndcode() {
+    this.purService.getProjectNCForReq(0).subscribe({
+      next: (res) => {
+        this.projectNameAndcode = res.data.filter(i => i.projectName !== 'Dispatch');
+      }
+    })
+  }
 
   SubmitAddToCart(VesselId, type) {
     var flag;
@@ -1451,88 +1472,45 @@ export class InventoryExplorerComponent {
     }
     this.CloseStoreCart();
   }
-  editClick(requisitionCartId: any) {
-    $("#requiredQuantity" + requisitionCartId).removeAttr('disabled');
-    $("#editButton" + requisitionCartId).hide();
-    $("#saveButton" + requisitionCartId).show();
-  }
 
-  SubmitRequisition(requisitionId) {
-    let RequisitionJson: any[] = [];
-    var flag;
-    // $("#tblrequisition tr").each(function () {
+  deleteRequisition() {
+    debugger
+    var message = "Data deleted successfully.";
+    var title = "you want to deleted data."
 
-    //   var requisitionId = $(this).find("b:first").html();
-    if (requisitionId > 0) {
+    if (this.selectedCartItem.length > 0) {
 
-      if ($('#requiredQuantity' + requisitionId).val() != null && $('#requiredQuantity' + requisitionId).val() != undefined && $('#requiredQuantity' + requisitionId).val() == '') {
-        flag = 'requiredQuantity Missing';
-        return;
+      const cartIds = this.selectedCartItem.map(i => i.requisitionCartId).join(',');
+      if (cartIds) {
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',          
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.shipmasterService.viewCardDelete(cartIds).subscribe(result => {
+              this.selection = [];
+              this.swal.success(message);
+              this.loadCartData(this.VesselId);
+            })
+          }
+        })
       }
-
-      RequisitionJson.push({
-        requisitionCartId: requisitionId,
-        requiredQuantity: $('#requiredQuantity' + requisitionId).val(),
-      })
-    }
-    // })
-
-    if (flag == 'requiredQuantity Missing') {
-      this.swal.error('RequiredQuantity is missing. Please enter RequiredQuantity.');
-      flag = '';
-    }
-    if ($('#requiredQuantity' + requisitionId).val() <= 0) {
-      this.swal.error('Please enter the value greater then 0');
-      return;
-    }
-    const formData = new FormData();
-    formData.append('data', JSON.stringify(RequisitionJson));
-    this.shipmasterService.RequiredQuantitySubmit(formData).subscribe(data => {
-      if (data.message) {
-        this.swal.success('Required Quantity Added Successfully.');
-        $("#requiredQuantity").prop("disabled", true);
-
-        this.loadCartData(this.VesselId);
-      }
-    })
-  }
-  deleteRequisition(requisitionCartId) {
-
-    var message = ""
-    var title = "";
-    // if (this.flag == 1) {
-    message = "Data deleted successfully.";
-    title = "you want to deleted data."
-
-    if (requisitionCartId > 0) {
-      Swal.fire({
-        title: 'Are you sure?',
-        text: title,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
-      }).then((result) => {
-        if (result.value) {
-          this.shipmasterService.viewCardDelete(requisitionCartId).subscribe(result => {
-            this.selection = [];
-            this.swal.success(message);
-            this.loadCartData(this.VesselId);
-          })
-
-        }
-      })
-
     } else {
       this.swal.info('Select at least one row')
     }
   }
   // loadlistAssemblies
   loadCartData(shipId) {
+    debugger
     this.ShipId = shipId;
     this.sfvc.shipId.setValue(shipId);
     this.sfvc.pageNumber.setValue(this.currentPageVC);
     this.sfvc.pageSize.setValue(this.pageSizeVC);
+    this.sfvc.type.setValue(this.dropType)
     this.shipmasterService.ViewCartlistsPagination(this.searchFormViewCart.value)
       .subscribe((response) => {
         if (response.status) {
@@ -1550,17 +1528,18 @@ export class InventoryExplorerComponent {
 
   clearSearchInputVC() {
     this.sfvc.keyword.setValue('');
-    this.applyFilterVC()
-  }
-  applyFilterVC() {
-    // this.page = 1;
-    this.currentPageVC = 0;
     this.loadCartData(this.ShipId);
-    // this.onPageChange(event);
+  }
+  applyFilterVC(query: string) {
+    debugger
+    this.currentPageVC = 0;
+    this.sfvc.keyword.setValue(query);
+    this.loadCartData(this.ShipId);
   }
   //#endregion
   CloseViewCartModal() {
-    $("#viewCardModal").modal('hide');
+    // $("#viewCardModal").modal('hide');
+    this.cartItemModal = false;
     this.cartDataSource = [];
   }
 
@@ -2000,17 +1979,7 @@ export class InventoryExplorerComponent {
           document.body.removeChild(a);
           this.ngxUiLoaderService.stop();
         });
-      // this.shipmasterService.Getexceldata(seletedvesselidexcel,exceltype)
-      //     .subscribe(response => {
-
-      //       if (response.data.length == 0)
-      //         this.swal.info('No data to Export');
-      //       else
-      //         this.exportAsXLSXData(JSON.parse(JSON.stringify(response.data)),exceltype,seletedvesselidexcel);
-      //     });
-
     }
-
   }
 
 
@@ -2049,5 +2018,148 @@ export class InventoryExplorerComponent {
     $('.treeDataClear').val('');
     this.loadGroupTree();
     this.dataSourceStore = [];
+  }
+
+  //#region  Create Requisition from Cart
+  formatQuantity(value: string) {
+    if (value === '') return 0;
+    value = value.replace(/[^0-9.]/g, '');
+    if (value.indexOf('.') !== -1) {
+      const parts = value.split('.');
+      value = parts[0].substring(0, 6);
+      value += '.' + (parts[1] ? parts[1].substring(0, 2) : '');
+    }
+    const integerPart = value.split('.')[0];
+    if (integerPart.length > 6) {
+      // this.swal.error("Quantity Received cannot exceed 6 digits before the decimal point.");
+      return;
+    }
+    return value;
+  }
+  autoSave(updatedData?: any): void {
+    debugger
+    const data = {
+      requisitionCartId: updatedData.requisitionCartId,
+      requiredQuantity: updatedData.requiredQuantity,
+    }
+    this.shipmasterService.RequiredQuantitySubmit(data).subscribe(data => {
+      if (data.message) {
+        this.swal.success('Required Quantity Added Successfully.');
+        $("#requiredQuantity").prop("disabled", true);
+
+        this.loadCartData(this.VesselId);
+      }
+    })
+  }
+  AddRequisition() {
+    if (this.selectedCartItem.length > 0) {
+      this.addRequisitionModal = true
+    } else {
+      this.swal.error('Please select cart item first...')
+    }
+  }
+  onCheckboxChange(event: any, data: any): void {
+    debugger
+    if (this.selectedCartItem.length === 0 && this.matchingAccountCodes.length === 0) {
+      this.matchingAccountCodes = [];
+      this.apiCalled = false;
+    }
+    const checkbox = event.target as HTMLInputElement;
+    const accountCode = data.accountCode
+    if (accountCode === null || accountCode === undefined || accountCode === '') {
+      if (checkbox.checked) {
+        this.selectedCartItem.push(data);
+      } else {
+        const index = this.selectedCartItem.findIndex(item => item.shipSpareId === data.shipSpareId);
+        if (index !== -1) {
+          this.selectedCartItem.splice(index, 1)
+        }
+      }
+      return; // Exit the function
+    } else {
+      if (checkbox.checked && !this.apiCalled && this.matchingAccountCodes.length <= 0) {
+        this.reqService.checkAccountCode(accountCode, this.orderTypeId).subscribe(async res => {
+          if (res.status === true) {
+            if (res.accounts.length > 0) {
+              await this.matchingAccountCodes.push(res.accounts)
+              if (this.matchingAccountCodes.length > 0) {
+                this.apiCalled = true
+                if (checkbox.checked) {
+                  this.selectedCartItem.push(data);
+                } else {
+                  const index = this.selectedCartItem.findIndex(item => item.shipSpareId === data.shipSpareId);
+                  if (index !== -1) {
+                    this.selectedCartItem.splice(index, 1)
+                  }
+                }
+              }
+            } else {
+              this.matchingAccountCodes.push(accountCode)
+              this.apiCalled = true
+              if (checkbox.checked) {
+                this.selectedCartItem.push(data);
+              } else {
+                const index = this.selectedCartItem.findIndex(item => item.shipSpareId === data.shipSpareId);
+                if (index !== -1) {
+                  this.selectedCartItem.splice(index, 1)
+                }
+              }
+            }
+          }
+        })
+      }
+      else {
+        const isInMatchingList = this.matchingAccountCodes.filter(i => i !== null).every(i => i.includes(accountCode?.toString()));
+        if (isInMatchingList) {
+          if (checkbox.checked) {
+            this.selectedCartItem.push(data);
+          } else {
+            const index = this.selectedCartItem.findIndex(item => item.shipSpareId === data.shipSpareId);
+            if (index !== -1) {
+              this.selectedCartItem.splice(index, 1)
+            }
+          }
+        } else {
+          checkbox.checked = false;
+          this.showErrorMsg()
+        }
+      }
+    }
+  }
+  showErrorMsg() {
+    this.anyErrorMsg = 'Item in this group cannot club with the previously selected item....';
+    setTimeout(() => {
+      this.anyErrorMsg = '';
+    }, 3000);
+  }
+  formatAccountCodeList(value: string | string[]): string {
+    if (Array.isArray(value)) {
+      return value.map(String).join(',');
+    }
+    return value;
+  }
+  selectProjectCode() {
+    debugger
+    this.addRequisitionModal = false;
+    if (this.selectedCartItem.length > 0) {
+      const data = {
+        originSite: this.targetLoc === 'Office' ? 'Office' : 'Vessel',
+        vesselId: this.VesselId,
+        projectNameCodeId: this.projectNameCodeId,
+        type: this.dropType === 'Store' ? 'Store' : 'Spare',
+        accountCodeList: this.formatAccountCodeList(this.matchingAccountCodes) || '',
+        roleId: this.roleId,
+        userId: this.userId,
+        workFlow: this.workflow,
+        cartItems: this.selectedCartItem
+      }
+      this.reqService.addRequisitionByCartItems(data).subscribe({
+        next: (res) => {
+          if (res.status === true) {
+            this.router.navigate(['/pmsOverview/RequisitionsNew', res.data]);
+          }
+        }
+      })
+    }
   }
 }

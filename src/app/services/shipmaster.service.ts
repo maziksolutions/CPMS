@@ -432,31 +432,31 @@ export class ShipmasterService {
 
   //#region  Ship Attachmets
 
-getmattachment(status,pagename,mid): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
-}
+  getmattachment(status, pagename, mid): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
+  }
 
-// getfiles(id): Observable<any> {  
-//   return this.httpClient.get<any[]>(`${this.linkurl}getfiles/${id}`, httpOptions);
-// }
-getfiles(id: number): Observable<Blob> {
-  return this.httpClient.get(`${this.linkurl}getfiles/${id}`, {
-    responseType: 'blob'
-  });
-}
+  // getfiles(id): Observable<any> {  
+  //   return this.httpClient.get<any[]>(`${this.linkurl}getfiles/${id}`, httpOptions);
+  // }
+  getfiles(id: number): Observable<Blob> {
+    return this.httpClient.get(`${this.linkurl}getfiles/${id}`, {
+      responseType: 'blob'
+    });
+  }
 
-loadAllCommentsattachment(status,pagename,mid): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
-}
-archiveattachments(attachments: any[]): Observable < string > {   
-  return this.httpClient.post<string> (`${this.linkurl}archiveattachment/`, attachments, httpOptions);  
-}
-UnArchiveattachments(attachments: any[]): Observable < string > {   
-  return this.httpClient.post<string> (`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);  
-}
-addattachment(formData): Observable<any> {
-  return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
-}
+  loadAllCommentsattachment(status, pagename, mid): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
+  }
+  archiveattachments(attachments: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveattachment/`, attachments, httpOptions);
+  }
+  UnArchiveattachments(attachments: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);
+  }
+  addattachment(formData): Observable<any> {
+    return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
+  }
 
   GetattachmentById(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getattachmentbyid/' + id, httpOptions)
@@ -480,9 +480,9 @@ addattachment(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}GetCounterName/${status}/${componentId}`, httpOptions);
   }
 
-GetCounterCompJobLinks(formData): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
-}
+  GetCounterCompJobLinks(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
+  }
 
 
   GetCounterJobLink(counterId): Observable<any> {
@@ -875,27 +875,27 @@ GetCounterCompJobLinks(formData): Observable<any> {
   GetCompletedWorkOrderList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-  return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
-}
+    return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+  }
 
-MaintenanceHistorySearch(formData): Observable<any> {
-  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
-  return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}`, httpOptions);
-}
+  MaintenanceHistorySearch(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}`, httpOptions);
+  }
 
 
-getjobCompletionbyid(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getjobCompletionbyid/' + id,httpOptions)
-  .pipe(catchError(this.handleError));
-}
-getComponentJob(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getComponentJob/' + id,httpOptions)
-  .pipe(catchError(this.handleError));
-}
-getWorkOrder(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id,httpOptions)
-  .pipe(catchError(this.handleError));
-}
+  getjobCompletionbyid(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getjobCompletionbyid/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+  getComponentJob(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getComponentJob/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+  getWorkOrder(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
 
   WorkOrderSpareSubmit(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}workOrderSpareSubmit`, formData);
@@ -1120,6 +1120,9 @@ getWorkOrder(id):Observable<any>{
 
 
   //#region  Add to cart
+  getUserRoleMap(): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getRoleMap`, httpOptions);
+  }
 
   SubmitAddToCakt(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}addToCart`, formData);
@@ -1133,7 +1136,8 @@ getWorkOrder(id):Observable<any>{
   }
 
   ViewCartlistsPagination(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}ViewCartlistsPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&ShipId=${formData.shipId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}ViewCartlistsPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &KeyWord=${formData.keyword}&ShipId=${formData.shipId}&RoleId=${formData.roleId}&Type=${formData.type}`, httpOptions);
   }
 
 
@@ -1141,8 +1145,8 @@ getWorkOrder(id):Observable<any>{
     return this.httpClient.post<any>(`${this.linkurl}requiredQuantitySubmit`, formData);
   }
 
-  viewCardDelete(requisitionCartId): Observable<any> {
-    return this.httpClient.post<any[]>(`${this.linkurl}viewCardDelete/${requisitionCartId}`, httpOptions);
+  viewCardDelete(requisitionCartIds): Observable<any> {
+    return this.httpClient.post<any[]>(`${this.linkurl}viewCardDelete/${requisitionCartIds}`, httpOptions);
   }
   getCartItemBySpareId(shipSpareId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getCartItemBySpareId/${shipSpareId}`, httpOptions);
@@ -1467,8 +1471,8 @@ getWorkOrder(id):Observable<any>{
   removeRenewalHistory(vesselCertificateHistoryId): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}removeRenewalHistory/${vesselCertificateHistoryId}`, httpOptions);
   }
-  removeCertAttachment(vesselCertificateHistoryId): Observable<any> {
-    return this.httpClient.post<any>(`${this.linkurl}removeCertAttachment/${vesselCertificateHistoryId}`, httpOptions);
+  removeCertAttachment(shipAttachmentId): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}removeCertAttachment/${shipAttachmentId}`, httpOptions);
   }
   //#endregion
 

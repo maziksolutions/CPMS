@@ -88,6 +88,12 @@ export class RequisitionService {
 
 
   // Add New unit
+  addRequisitionByCartItems(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.post<any>(this.linkurl + 'AddRequisitionByCartItems', formData, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
+
   addRequisitionMaster(formData): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     return this.httpClient.post<any>(this.linkurl + 'addRequisitionMaster', formData, { headers: updatedHeaders })
