@@ -286,7 +286,7 @@ export class AddVesselComponent implements OnInit{
 
     updateCheckbox(event: any) {
       let isChecked = event.target.checked;
-  
+
       if (isChecked) {
         this.selectedAccessModules.push(event.target.value);
       } else {
