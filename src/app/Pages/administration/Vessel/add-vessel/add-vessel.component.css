@@ -45,3 +45,16 @@ color: rgb(201, 31, 31) !important;
   ::ng-deep .p-dropdown-clear-icon {
   margin-top: -.45rem !important;
   }
+
+
+   ::ng-deep .p-dialog-Vessel .p-dialog-header {
+    height: 28px !important;
+    border: none !important;
+    background: var(--pms-300) !important;
+    color: var(--pms-1100) !important;
+}
+
+::ng-deep .p-dialog-Vessel .p-dialog-footer {
+padding: 1rem !important;
+border-top: 1px solid var(--pms-input-border-color) !important;
+}
