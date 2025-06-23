@@ -250,7 +250,7 @@
                     </div>
                     <!-- <hr class="mt-0">   -->
                     <p-treeTable #abcc [value]="dataSourceGroupTree" class="w-full md:w-30rem expand-tree"
-                      selectionMode="multiple" [globalFilterFields]="['groupName']">
+                      selectionMode="multiple" [globalFilterFields]="['groupName','impaCode']">
                       <ng-template pTemplate="caption">
                         <div class="flex justify-content-end align-items-center">
                           <div class="input-group">
@@ -1260,12 +1260,26 @@
   [draggable]="false" [showHeader]="false" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
   styleClass="custom-cart-inventory">
   <div class="modal-header px-0">
-    <div class="col-xl-6 col-lg-12">
+    <div class="col-xl-3 col-lg-12">
       <h5 class="modal-title"><b>View Cart</b>
       </h5>
     </div>
-    <div class="col-xl-6 col-lg-12">
+    <div class="col-xl-9 col-lg-12">
       <div class="form-inline float-end mt-2">
+        <input type="text" class="form-control form-small m-r-5" formControlName="keyword"
+          (keydown.enter)="applyFilterVC($any($event.target).value)" placeholder="Add new items...">
+
+        <form [formGroup]="searchFormViewCart">
+          <input type="text" class="form-control form-small" formControlName="keyword"
+            (keydown.enter)="applyFilterVC($any($event.target).value)" placeholder="Search..."
+            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          <button class="btn btn-primary form-small m-r-5" (click)="applyFilterVC(searchInput.value)"
+            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search"
+            tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+          <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+            (click)="clearSearchInputVC()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+        </form>
 
         <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add Requisition"
           tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target="" aria-expanded="true" aria-controls=""><i
@@ -1275,17 +1289,6 @@
           data-bs-placement="top" pTooltip="Delete" tooltipPosition="bottom" aria-label=""><i
             class="fas fa-trash text-danger"></i></a>
 
-        <form [formGroup]="searchFormViewCart">
-          <input type="text" class="form-control form-small" formControlName="keyword"
-            (keydown.enter)="applyFilterVC($any($event.target).value)" placeholder="Search"
-            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-          <button class="btn btn-primary form-small m-r-5" (click)="applyFilterVC(searchInput.value)"
-            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search"
-            tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-          <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
-            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-            (click)="clearSearchInputVC()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-        </form>
         <button style="padding: 0rem 0rem;" (click)="CloseViewCartModal()"
           class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
       </div>
@@ -1307,6 +1310,7 @@
           <ng-template pTemplate="header">
             <tr>
               <th style="width:30px !important;">
+                <input type="checkbox" [checked]="isAllSelected()" (change)="toggleSelectAll($event)">
               </th>
               <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="dropType !== 'Store'">
                 <div class="p-d-flex p-jc-between p-ai-center">
@@ -1411,7 +1415,7 @@
           <ng-template pTemplate="body" let-data>
             <tr>
               <td>
-                <input type="checkbox" (change)="onCheckboxChange($event, data)" />
+                <input type="checkbox" [checked]="isSelected(data)" (change)="onCheckboxChange($event, data)" />
               </td>
               <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.shipComponentName}}" tooltipPosition="left">
                 <p-cellEditor>

@@ -383,6 +383,7 @@ export class InventoryExplorerComponent {
           groupId: node.groupId,
           type: node.type,
           groupName: node.groupName,
+          impaCode: node.impaCode,
           subGroup: node.subGroup,
         },
       };
@@ -810,6 +811,7 @@ export class InventoryExplorerComponent {
     this.dataSourceStore = [];
   }
   loadlistAssembliesByKeyword(shipId: any) {
+    debugger
     this.selection = [];
     if (this.dropType == 'Spare') {
       this.ngxUiLoaderService.start();
@@ -1365,8 +1367,10 @@ export class InventoryExplorerComponent {
   }
 
   ClickOnViewCart(shipId, roleId) {
-    debugger
     if (this.dropType) {
+      this.selectedCartItem = []
+      this.matchingAccountCodes = []
+      this.apiCalled = false;
       this.sfvc.keyword.setValue('');
       this.sfvc.roleId.setValue(roleId);
       this.loadCartData(shipId);
@@ -1485,7 +1489,7 @@ export class InventoryExplorerComponent {
         Swal.fire({
           title: 'Are you sure?',
           text: title,
-          icon: 'warning',          
+          icon: 'warning',
           showCancelButton: true,
           confirmButtonText: 'Yes',
           cancelButtonText: 'No'
@@ -1505,7 +1509,6 @@ export class InventoryExplorerComponent {
   }
   // loadlistAssemblies
   loadCartData(shipId) {
-    debugger
     this.ShipId = shipId;
     this.sfvc.shipId.setValue(shipId);
     this.sfvc.pageNumber.setValue(this.currentPageVC);
@@ -2021,6 +2024,22 @@ export class InventoryExplorerComponent {
   }
 
   //#region  Create Requisition from Cart
+  isAllSelected(): boolean {
+    return this.cartDataSource?.length > 0 &&
+      this.selectedCartItem?.length === this.cartDataSource.length;
+  }
+  toggleSelectAll(event: any): void {
+    debugger
+    const checked = event.target.checked;
+    if (checked) {
+      this.selectedCartItem = [...this.cartDataSource];
+    } else {
+      this.selectedCartItem = [];
+    }
+  }
+  isSelected(row: any): boolean {
+    return this.selectedCartItem?.some(item => item.requisitionCartId === row.requisitionCartId);
+  }
   formatQuantity(value: string) {
     if (value === '') return 0;
     value = value.replace(/[^0-9.]/g, '');
