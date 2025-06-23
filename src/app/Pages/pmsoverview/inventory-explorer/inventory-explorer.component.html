@@ -1538,12 +1538,12 @@
                     <input pInputText type="text" [ngModel]="data.requiredQuantity === 0 ? '' : data.requiredQuantity"
                       (ngModelChange)="data.requiredQuantity = $event === '' ? 0 : formatQuantity($event)"
                       class="form-control" [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9" DecimalNumber
-                      pattern="^\d{1,6}(\.\d{0,2})?$" [disabled]="!rights?.ammendRight" (change)="autoSave(data)"
+                      pattern="^\d{1,6}(\.\d{0,2})?$" [disabled]="!rights.ammendRight" (change)="autoSave(data)"
                       [ngClass]="{'highlight-required': data.requiredQuantity === 0}">
                   </ng-template>
                   <ng-template pTemplate="output">
                     <input pInputText type="text" [value]="data.requiredQuantity === 0 ? '0.00' : data.requiredQuantity"
-                      [disabled]="!rights?.ammendRight" (change)="autoSave(data)" class="form-control"
+                      [disabled]="!rights.ammendRight" (change)="autoSave(data)" class="form-control"
                       style="height: 26px;" [maxLength]="9" DecimalNumber
                       [ngClass]="{'highlight-required': data.requiredQuantity === 0}">
                   </ng-template>
@@ -1564,7 +1564,7 @@
       <div class="col-lg mb-3">
         <div style="display: flex; align-items: center; gap: 10px;">
           <h6 class="text-900 mb-0" style="white-space: nowrap;">Type</h6>
-          <fieldset class="form-group mb-0 flex-grow-1" [disabled]="!rights?.ammendRight">
+          <fieldset class="form-group mb-0 flex-grow-1" [disabled]="!rights.ammendRight">
             <select class="form-control form-small form-select" [(ngModel)]="projectNameCodeId"
               (change)="selectProjectCode()" required>
               <option [value]="null" disabled>Select Type</option>
