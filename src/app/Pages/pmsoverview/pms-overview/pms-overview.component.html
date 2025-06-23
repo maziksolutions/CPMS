@@ -106,7 +106,7 @@
               <!-- <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small"> -->
               <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
                 <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree"
-                  selectionMode="multiple" [globalFilterFields]="['groupName']">
+                  selectionMode="multiple" [globalFilterFields]="['groupName']" [style]="{'overflow-anchor': 'none'}">
                   <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
                     <div class="flex justify-content-end align-items-center ">
                       <div class="input-group">
@@ -175,64 +175,63 @@
                 </div>
 
 
-      <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1">
-        <p-table #dt1 [value]="makers"  [rowHover]="true" [scrollable]="true" scrollHeight="70vh" dataKey="makerId" [resizableColumns]="true" [rows]="200"
-            responsiveLayout="stack"
-            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-            >
-              <ng-template pTemplate="header">
-                <tr >
-      
-                  <th pSortableColumn="makerName" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                    </div>      
-                  </th>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="body" let-data>
-                <tr [ngClass]="{'active-aseembly': data.makerId===activeMaker}">
-                <td>
-                    <a class="hover-link" (click)="loadDataByMaker(data.makerId)" pTooltip="{{data.makerName}}" tooltipPosition="bottom">{{data.makerName | titlecase
-            }}</a>    
-                </td>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage">
-                <tr>
-                  <td colspan="7" style="text-align: center;">No Data found.</td>
-                </tr>
-              </ng-template>
-            </p-table>
-      </div>
-                </form>
+                <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1">
+                  <p-table #dt1 [value]="makers" [rowHover]="true" [scrollable]="true" scrollHeight="70vh"
+                    dataKey="makerId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                    <ng-template pTemplate="header">
+                      <tr>
+
+                        <th pSortableColumn="makerName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr [ngClass]="{'active-aseembly': data.makerId===activeMaker}">
+                        <td>
+                          <a class="hover-link" (click)="loadDataByMaker(data.makerId)" pTooltip="{{data.makerName}}"
+                            tooltipPosition="bottom">{{data.makerName | titlecase
+                            }}</a>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+              </form>
             </div>
+          </div>
         </div>
-    </div>
-  </div>
-  </ng-template>
-  <ng-template pTemplate>
-    <div class="col flex align-items-center justify-content-center overflow-auto border">
-    <div  id="Div2">
-        <div class="card mb-3">
-            <div  class="card-body viewArea3 scrollbar">
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12">
-                        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="50vh" dataKey="shipComponentName" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack"
-                  styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                  >
-                  <ng-template pTemplate="header">
-                    <tr>
-                        <th pSortableColumn="vesselName" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                                Vessel
-                              <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="vesselName"></p-sortIcon>
-                            </div>      
-                          </th>
-          
-                      <th pSortableColumn="shipComponentName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
+      </div>
+    </ng-template>
+    <ng-template pTemplate>
+      <div class="col flex align-items-center justify-content-center overflow-auto border">
+        <div id="Div2">
+          <div class="card mb-3">
+            <div class="card-body viewArea3 scrollbar">
+              <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                  <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="50vh"
+                    dataKey="shipComponentName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                    styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th pSortableColumn="vesselName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Vessel
+                            <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="vesselName"></p-sortIcon>
+                          </div>
+                        </th>
+
+                        <th pSortableColumn="shipComponentName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
                             Component
                             <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
                             <p-sortIcon field="shipComponentName"></p-sortIcon>
@@ -303,59 +302,76 @@
                           <span [ngClass]="{'red':data.critical==true}" pTooltip="{{data.shipComponentCode}}"
                             tooltipPosition="bottom">
                             {{data.shipComponentCode}}</span>
-          
-                    </td>
-                    <td>
-                        <span class="spn" pTooltip="{{data.priorityName}}" tooltipPosition="bottom" >{{data.priorityName}} </span>
-                    </td>
-                    <td>
-                        <span class="spn"  pTooltip="{{data.componentType}}" tooltipPosition="bottom">{{data.componentType}} </span>
-                    </td>
-                    <td>
-                        <span class="spn" pTooltip="{{data.makerName}}" tooltipPosition="bottom" >{{data.makerName}} </span>
-                    </td>
-                    <td>
-                        <span class="spn" pTooltip="{{data.modelNo}}" tooltipPosition="bottom" >{{data.modelNo}} </span>
-                    </td>
-                    <td>
-                        <span class="spn"  pTooltip="{{data.storeLocationPosition}}" tooltipPosition="bottom">{{data.storeLocationPosition}} </span>
-                    </td>
-                    <td>
-                        <span class="spn" pTooltip="{{data.workLocationPosition}}" tooltipPosition="bottom" >{{data.workLocationPosition}} </span>
-                    </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-                <div class="flex justify-content-center">
-                    <p-paginator *ngIf="this.sfm.types.value=='Hierarchy' && this.SearchPagination != 'Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="pageSize"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
-                      </div>
-                      <div *ngIf="this.sfm.types.value=='Maker' && this.SearchPagination != 'Yes'" class="flex justify-content-center">
-                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalMaker}} entries" (onPageChange)="onPageChange($event)" [rows]="makerpageSize"  [totalRecords]="this.pageTotalMaker" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
-                          </div>
-                          <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
-                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
-                              </div>
-                    </div>
+
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.priorityName}}"
+                            tooltipPosition="bottom">{{data.priorityName}} </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.componentType}}"
+                            tooltipPosition="bottom">{{data.componentType}} </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.makerName}}" tooltipPosition="bottom">{{data.makerName}}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.modelNo}}" tooltipPosition="bottom">{{data.modelNo}}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.storeLocationPosition}}"
+                            tooltipPosition="bottom">{{data.storeLocationPosition}} </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.workLocationPosition}}"
+                            tooltipPosition="bottom">{{data.workLocationPosition}} </span>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <div class="flex justify-content-center">
+                    <p-paginator *ngIf="this.sfm.types.value=='Hierarchy' && this.SearchPagination != 'Yes'"
+                      [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries"
+                      (onPageChange)="onPageChange($event)" [rows]="pageSize" [totalRecords]="this.pageTotal"
+                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
-                  <hr class="mb-1 mt-0">
-                  <div class="tab-content">
-                    <div class="tab-pane preview-tab-pane active" role="tabpanel"
-            aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"
-            id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
-                    aria-selected="true">Name Plate</a></li>
-                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
-                    aria-selected="false">Maintenance</a></li>
-                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
-                    aria-selected="false">Spares</a></li>
-                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
-                    aria-selected="false">History</a></li>
+                  <div *ngIf="this.sfm.types.value=='Maker' && this.SearchPagination != 'Yes'"
+                    class="flex justify-content-center">
+                    <p-paginator [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalMaker}} entries"
+                      (onPageChange)="onPageChange($event)" [rows]="makerpageSize" [totalRecords]="this.pageTotalMaker"
+                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+                  <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
+                    <p-paginator [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries"
+                      (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS" [totalRecords]="this.pageTotal"
+                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+                </div>
+              </div>
+              <hr class="mb-1 mt-0">
+              <div class="tab-content">
+                <div class="tab-pane preview-tab-pane active" role="tabpanel"
+                  aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"
+                  id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+                  <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+                        aria-selected="true">Name Plate</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                        aria-selected="false">Maintenance</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
+                        aria-selected="false">Spares</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
+                        aria-selected="false">History</a></li>
                     <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab6" role="tab"
                         aria-selected="false">Defect</a></li>
                     <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab5" role="tab"
@@ -720,24 +736,24 @@
                     </div>
                     <div class="tab-pane fade" id="tab2" role="tabpanel">
 
-                      <p-table #dt1 [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobName" [resizableColumns]="true" [rows]="200"
-                      responsiveLayout="stack" [showCurrentPageReport]="true"
-                      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                      [paginator]="true"
-                      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [showPageLinks]="false" [showFirstLastIcon]="false"
-                      >
-                      <ng-template pTemplate="header">
-                        <tr>
-                            <th pSortableColumn="jobName" pResizableColumn >
-                                <div class="p-d-flex p-jc-between p-ai-center">
-                                    Name
-                                  <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                                  <p-sortIcon field="jobName"></p-sortIcon>
-                                </div>      
-                              </th>
-              
-                          <th pSortableColumn="jobCode" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
+                      <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                        dataKey="jobName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                        [showCurrentPageReport]="true"
+                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                        [showPageLinks]="false" [showFirstLastIcon]="false">
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <th pSortableColumn="jobName" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Name
+                                <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="jobName"></p-sortIcon>
+                              </div>
+                            </th>
+
+                            <th pSortableColumn="jobCode" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
                                 Code
                                 <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
                                 <p-sortIcon field="jobCode"></p-sortIcon>
@@ -774,73 +790,77 @@
                             <th pSortableColumn="nextScheduleDate" pResizableColumn>
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Due Date
-                              <p-columnFilter type="text" field="nextScheduleDate" display="menu"></p-columnFilter>
-                              <p-sortIcon field="nextScheduleDate"></p-sortIcon>
-                            </div>      
-                          </th>
-                          <th pSortableColumn="view" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                            </div>      
-                          </th>
-                        </tr>
-                      </ng-template>
-                      <ng-template pTemplate="body" let-data>
-                        <tr >
-                          <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
-                            <span> {{data.jobName}}</span>
-                        </td>
-                        <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
-                            <span>  {{data.jobCode}}</span>
-                        </td>
-                        <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
-                            <span> {{data.jobType}}</span>
-              
-                        </td>
-                        <td pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">
-                            <span> {{data.jobGroup}}</span>
-                        </td>
-                        <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
-                            <span> {{data.positionName}}</span>
-                        </td>
-                        <td>
-                            <span>{{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0 && data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}} </span> 
-                        </td>
-                        <td>
-                            {{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency) | date: 'dd-MMM-yyyy'}}  
-                        </td>
-                        <td>
-                            <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
-                            type="button" (click)="openMaintenance(data.shipComponentJobLinkId)" data-bs-toggle="modal"
-                            aria-expanded="false"><i class="fas fa-eye"></i></a>
-                        </td>
-                        </tr>
-                      </ng-template>
-                      <ng-template pTemplate="emptymessage">
-                        <tr>
-                          <td colspan="7" style="text-align: center;">No Data found.</td>
-                        </tr>
-                      </ng-template>
-                    </p-table>
-                  </div>
-                  <div class="tab-pane fade" id="tab3" role="tabpanel">
-                      <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="200"
-                      responsiveLayout="stack" [showCurrentPageReport]="true"
-                      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                      [paginator]="true"
-                      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [showPageLinks]="false" [showFirstLastIcon]="false"
-                      >
-                      <ng-template pTemplate="header">
-                        <tr>
-                            <th pSortableColumn="inventoryName" pResizableColumn >
-                                <div class="p-d-flex p-jc-between p-ai-center">
-                                    Name
-                                  <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
-                                  <p-sortIcon field="inventoryName"></p-sortIcon>
-                                </div>      
-                              </th>
-              
-                          <th pSortableColumn="inventoryCode" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
+                                <p-columnFilter type="text" field="nextScheduleDate" display="menu"></p-columnFilter>
+                                <p-sortIcon field="nextScheduleDate"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="view" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                              </div>
+                            </th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data>
+                          <tr>
+                            <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                              <span> {{data.jobName}}</span>
+                            </td>
+                            <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                              <span> {{data.jobCode}}</span>
+                            </td>
+                            <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
+                              <span> {{data.jobType}}</span>
+
+                            </td>
+                            <td pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">
+                              <span> {{data.jobGroup}}</span>
+                            </td>
+                            <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
+                              <span> {{data.positionName}}</span>
+                            </td>
+                            <td>
+                              <span>{{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0
+                                && data.alternateFrequency>0)?', ':''}}
+                                {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}}
+                              </span>
+                            </td>
+                            <td>
+                              {{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency)
+                              | date: 'dd-MMM-yyyy'}}
+                            </td>
+                            <td>
+                              <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
+                                type="button" (click)="openMaintenance(data.shipComponentJobLinkId)"
+                                data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye"></i></a>
+                            </td>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                          <tr>
+                            <td colspan="7" style="text-align: center;">No Data found.</td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                    <div class="tab-pane fade" id="tab3" role="tabpanel">
+                      <p-table #dt1 [value]="dataSpareSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                        dataKey="inventoryName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                        [showCurrentPageReport]="true"
+                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                        [showPageLinks]="false" [showFirstLastIcon]="false">
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <th pSortableColumn="inventoryName" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Name
+                                <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="inventoryName"></p-sortIcon>
+                              </div>
+                            </th>
+
+                            <th pSortableColumn="inventoryCode" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
                                 Code
                                 <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
                                 <p-sortIcon field="inventoryCode"></p-sortIcon>
@@ -877,50 +897,51 @@
                             <th pSortableColumn="drgPosition" pResizableColumn>
                               <div class="p-d-flex p-jc-between p-ai-center">
                                 Position
-                              <p-columnFilter type="text" field="drgPosition" display="menu"></p-columnFilter>
-                              <p-sortIcon field="drgPosition"></p-sortIcon>
-                            </div>      
-                          </th>
-                        </tr>
-                      </ng-template>
-                      <ng-template pTemplate="body" let-data>
-                        <tr >
-                          <td pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">
-                            <span>{{data.inventoryName}}</span>
-                        </td>
-                        <td pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
-                            <span>{{data.inventoryCode}}</span>
-                        </td>
-                        <td pTooltip="{{data.drawingNo}}" tooltipPosition="bottom">
-                            <span>{{data.drawingNo}}</span>
-              
-                        </td>
-                        <td pTooltip="{{data.partNo}}" tooltipPosition="bottom">
-                            <span>{{data.partNo}}</span>
-                        </td>
-                        <td pTooltip="{{data.modelNo}}" tooltipPosition="bottom">
-                            <span>{{data.modelNo}}</span>
-                        </td>
-                        <td>
-                            {{data.rob}}
-                        </td>
-                        <td>
-                            {{data.drgPosition}}
-                        </td>
-                        </tr>
-                      </ng-template>
-                      <ng-template pTemplate="emptymessage">
-                        <tr>
-                          <td colspan="7" style="text-align: center;">No Data found.</td>
-                        </tr>
-                      </ng-template>
-                    </p-table>
-                  </div>
-                  <div class="tab-pane fade" id="tab4" role="tabpanel">
-                    <div class="card mb-3">
-                      <div class="card-body">
-                            <p-table #dt1 [value]="dataCompletedSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
-                            responsiveLayout="stack"
+                                <p-columnFilter type="text" field="drgPosition" display="menu"></p-columnFilter>
+                                <p-sortIcon field="drgPosition"></p-sortIcon>
+                              </div>
+                            </th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data>
+                          <tr>
+                            <td pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">
+                              <span>{{data.inventoryName}}</span>
+                            </td>
+                            <td pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
+                              <span>{{data.inventoryCode}}</span>
+                            </td>
+                            <td pTooltip="{{data.drawingNo}}" tooltipPosition="bottom">
+                              <span>{{data.drawingNo}}</span>
+
+                            </td>
+                            <td pTooltip="{{data.partNo}}" tooltipPosition="bottom">
+                              <span>{{data.partNo}}</span>
+                            </td>
+                            <td pTooltip="{{data.modelNo}}" tooltipPosition="bottom">
+                              <span>{{data.modelNo}}</span>
+                            </td>
+                            <td>
+                              {{data.rob}}
+                            </td>
+                            <td>
+                              {{data.drgPosition}}
+                            </td>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                          <tr>
+                            <td colspan="7" style="text-align: center;">No Data found.</td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                    <div class="tab-pane fade" id="tab4" role="tabpanel">
+                      <div class="card mb-3">
+                        <div class="card-body">
+                          <p-table #dt1 [value]="dataCompletedSource" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
+                            [showCurrentPageReport]="true" responsiveLayout="stack"
                             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                             [paginator]="true"
                             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
@@ -1021,14 +1042,15 @@
                               </tr>
                             </ng-template>
                           </p-table>
+                        </div>
                       </div>
-                  </div>
-                  </div>
-                  <div class="tab-pane fade" id="tab5" role="tabpanel">
-                    <div class="row">
-                      <div class="col-xl-12 col-lg-12">
-                            <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
-                            responsiveLayout="stack"
+                    </div>
+                    <div class="tab-pane fade" id="tab5" role="tabpanel">
+                      <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                          <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="200"
+                            [showCurrentPageReport]="true" responsiveLayout="stack"
                             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                             [paginator]="true"
                             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
@@ -1090,71 +1112,74 @@
                             </ng-template>
                           </p-table>
 
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div class="tab-pane fade" id="tab6" role="tabpanel">
-                    <div class="row">
-                      <div class="col-xl-12 col-lg-12">
-                        <p-table #dt1 [value]="sepData"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
-                  <ng-template pTemplate="header">
-                    <tr>
-                  <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Vessel Name
-                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="vesselName"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Defect Number
-                      <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
-                      <p-sortIcon field="defectNumber"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Status
-                      <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
-                      <p-sortIcon field="defectStatus"></p-sortIcon>
-                    </div>      
-                  </th>
-                  <th pSortableColumn="targetDate" pResizableColumn >
-                    <div class="p-d-flex p-jc-between p-ai-center">
-                      Target
-                      <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
-                      <p-sortIcon field="targetDate"></p-sortIcon>
-                    </div>      
-                  </th>
-                </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-data>
-                  <tr>
-                  <td >
-                    {{data.vesselName}}   
-                </td>
-                <td >
-                    {{data.defectNumber}}
-                </td>
-                <td  >
-                  {{data.defectStatus}}
-              </td>
-              <td>
-               {{data.targetDate | date:'dd-MMM-yyyy'}}
-              </td>
-            </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-                <div class="row">
-                  <p style="text-align: right; margin-right: 20px;">Total = {{this.sepTotal}}</p>
-                </div>
-                      </div>
+                    <div class="tab-pane fade" id="tab6" role="tabpanel">
+                      <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                          <p-table #dt1 [value]="sepData" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
+                            responsiveLayout="stack"
+                            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
+                            <ng-template pTemplate="header">
+                              <tr>
+                                <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Vessel Name
+                                    <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="vesselName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Defect Number
+                                    <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="defectNumber"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Status
+                                    <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="defectStatus"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="targetDate" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Target
+                                    <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="targetDate"></p-sortIcon>
+                                  </div>
+                                </th>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                              <tr>
+                                <td>
+                                  {{data.vesselName}}
+                                </td>
+                                <td>
+                                  {{data.defectNumber}}
+                                </td>
+                                <td>
+                                  {{data.defectStatus}}
+                                </td>
+                                <td>
+                                  {{data.targetDate | date:'dd-MMM-yyyy'}}
+                                </td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="7" style="text-align: center;">No Data found.</td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
+                          <div class="row">
+                            <p style="text-align: right; margin-right: 20px;">Total = {{this.sepTotal}}</p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1500,30 +1525,30 @@
                 <fieldset class="form-group mb-0 bg-300 card-body">
                   <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
                   </div>
-                 <div style="height: 150px;">{{workOrderDetails?.overDueRemarks}}</div>            
-              </fieldset>
+                  <div style="height: 150px;">{{workOrderDetails?.overDueRemarks}}</div>
+                </fieldset>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="card mb-3">
+          <div class="card-header bg-light">
+            <div type="button" data-bs-toggle="collapse" data-bs-target="#check" aria-expanded="false"
+              aria-controls="check">
+              <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
+                  data-fa-transform="shrink-2"></span>Supporting Documents</h5>
             </div>
           </div>
-     
-      </div>
-</div>
-  
-  
-  <div class="card mb-3">
-    <div class="card-header bg-light">
-      <div type="button" data-bs-toggle="collapse" data-bs-target="#check" aria-expanded="false" aria-controls="check">
-        <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Supporting Documents</h5>
-  </div>
-    </div>
-    <hr class="m-0">
-    <div class="card-body fs--1 collapse" id="check"> 
-        <div class="row">
-          <div class="col-xl-12 col-lg-12">
-            <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack"
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                   
-                  >
+          <hr class="m-0">
+          <div class="card-body fs--1 collapse" id="check">
+            <div class="row">
+              <div class="col-xl-12 col-lg-12">
+                <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                  dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
                   <ng-template pTemplate="header">
                     <tr>
                       <th pSortableColumn="attachmentTypeName" pResizableColumn>
@@ -1600,84 +1625,82 @@
                 </div>
               </div>
 
-  </div>
-</div>
-  <hr class="m-0">
-  <div class="card-body fs--1 collapse" id="spare">
-        <p-table #dt1 [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="rob" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack"
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                  
-                  >
-                  <ng-template pTemplate="header">
-                    <tr>
-                        <th pSortableColumn="inventoryName" pResizableColumn >
-                            <div class="p-d-flex p-jc-between p-ai-center">
-                                Spares
-                              <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="inventoryName"></p-sortIcon>
-                            </div>      
-                          </th>
-          
-                      <th pSortableColumn="rob" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            ROB
-                          <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
-                          <p-sortIcon field="rob"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="drawingNumber" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Drawing No.
-                          <p-columnFilter type="text" field="drawingNumber" display="menu"></p-columnFilter>
-                          <p-sortIcon field="drawingNumber"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="partNo" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Part No.
-                          <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
-                          <p-sortIcon field="partNo"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="consumed" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
-                            Consumed
-                          <p-columnFilter type="text" field="consumed" display="menu"></p-columnFilter>
-                          <p-sortIcon field="consumed"></p-sortIcon>
-                        </div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <td>
-                        {{data.shipSpare?.inventoryName}}
-                    </td>
-                    <td>
-                        {{data.rob}}
-                    </td>
-                    <td>
-                        {{data.drawingNumber}}
-                    </td>
-                    <td>
-                        {{data.partNo}}
-                    </td>
-                    <td>
-                        {{data.consumed}}
-                    </td>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="emptymessage">
-                    <tr>
-                      <td colspan="7" style="text-align: center;">No Data found.</td>
-                    </tr>
-                  </ng-template>
-                </p-table>
-      </div> 
-      
-</div>
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body fs--1 collapse" id="spare">
+            <p-table #dt1 [value]="workSparesdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+              dataKey="rob" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="inventoryName" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Spares
+                      <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="inventoryName"></p-sortIcon>
+                    </div>
+                  </th>
+
+                  <th pSortableColumn="rob" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      ROB
+                      <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                      <p-sortIcon field="rob"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="drawingNumber" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Drawing No.
+                      <p-columnFilter type="text" field="drawingNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="drawingNumber"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="partNo" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Part No.
+                      <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                      <p-sortIcon field="partNo"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="consumed" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Consumed
+                      <p-columnFilter type="text" field="consumed" display="menu"></p-columnFilter>
+                      <p-sortIcon field="consumed"></p-sortIcon>
+                    </div>
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{data.shipSpare?.inventoryName}}
+                  </td>
+                  <td>
+                    {{data.rob}}
+                  </td>
+                  <td>
+                    {{data.drawingNumber}}
+                  </td>
+                  <td>
+                    {{data.partNo}}
+                  </td>
+                  <td>
+                    {{data.consumed}}
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+
         </div>
+      </div>
     </div>
   </div>
 </div>
