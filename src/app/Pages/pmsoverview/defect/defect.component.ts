@@ -693,7 +693,7 @@
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);
           //  alert(this.UnReadCount)
-          this.PageTotalDefectList = response.total;
+          this.PageTotalDefectList = response.total.total;
           this.PageTotalDefect = this.UnReadCount.length;
 
           this.openDefectCount = response.total.openDefect;

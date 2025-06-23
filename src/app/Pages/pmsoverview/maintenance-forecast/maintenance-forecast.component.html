@@ -2020,11 +2020,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     <div class="modal-content border-0">
       <form (ngSubmit)="JobPlanSubmit()" [formGroup]="JobPlanForm">
         <div class="modal-header">
-          <div class="col-xl-6 col-lg-12" >
+          <div class="col-xl-6" >
           <h5 class="modal-title">Maintenance Planning
           </h5>
         </div>
-        <div class="col-xl-6 col-lg-12">
+        <div class="col-xl-6">
           <div class="float-end">
             <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="JobPlanForm.invalid" data-bs-placement="top" type="submit"
             data-bs-original-title="Save" aria-label="" ><i class="fas fa-save"></i></button>   
@@ -2102,11 +2102,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     <div class="modal-content border-0">
       <form (ngSubmit)="JobPlanDirect()" [formGroup]="JobPlanForm">
         <div class="modal-header">
-          <div class="col-xl-6 col-lg-12" >
+          <div class="col-xl-6" >
           <h5 class="modal-title">Direct Maintenance Completion
           </h5>
         </div>
-        <div class="col-xl-6 col-lg-12">
+        <div class="col-xl-6">
           <div class="float-end">
             <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
             data-bs-original-title="Save" aria-label="" [disabled]="JobPlanForm.invalid"><i class="fas fa-save"></i></button>                               
@@ -2459,12 +2459,12 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     <div class="modal-content border-0">      
         <div class="modal-header">
 
-          <div class="col-xl-6 col-lg-12" >
+          <div class="col-xl-6 " >
             <h5 class="modal-title">Postpone maintenance approval
             </h5>
             </div>
 
-            <div class="col-xl-6 col-lg-12">
+            <div class="col-xl-6">
               <div class="float-end">
                 <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
                 data-bs-original-title="Save" aria-label="" (click)="ApprovePostpone()" ><i class="fas fa-save"></i></button>                               
