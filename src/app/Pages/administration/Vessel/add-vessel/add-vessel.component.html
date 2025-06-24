@@ -10,8 +10,8 @@
                                     <h5 class="mb-3 mt-3">General Information
                                         <span class="float-end">
                                             <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
-                                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty"><i
-                                                class="fas fa-save"></i></button>
+                                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty">
+                                                <i class="fas fa-save"></i></button>
                                             <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
                                                 class="fas fa-ban"></i></button>
                                             <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
@@ -840,52 +840,9 @@
                                         >
                                 </td>
                             </tr>
-                            <tr>
-                                <td>Is Active?</td>
-                                <td>
-                                    <input type="checkbox"  formControlName="isActive"
-                                        >
-                                    <!-- <mat-checkbox formControlName="isActive">&nbsp;</mat-checkbox> -->
-                                </td>
-                                <td>Is Operational for documentation?</td>
-                                <td>
-                                    <input type="checkbox"  formControlName="isOperational"
-                                        >
-                                    <!-- <mat-checkbox formControlName="isOperational">&nbsp;</mat-checkbox> -->
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Is PMS Completed?</td>
-                                <td>
-                                    <input type="checkbox"  formControlName="isPMSCompleted"
-                                        >
-                                </td> 
-                                <td>Certificate Renewal Lock on Vessel</td>
-                                <td>
-                                    <input type="checkbox"  formControlName="isCertificateLocked"
-                                        >
-                                    <!-- <mat-checkbox formControlName="isOperational">&nbsp;</mat-checkbox> -->
-                                </td>
-                            </tr>
                         </tbody>
                     </table>
-                    <div class="row mt-2">
-                        <div class="col-xl-6 col-lg-12">
-                          <h4 class="card-title proper-case">Module Access</h4>
-                        </div>
-                        <!-- <div class="col-xl-6 col-lg-12">
-                                
-                            </div> -->
-                      </div>
-                      <hr class="mb-1">
-                      <div class="row">
-                        <div class="col">
-                          <span *ngFor="let item of selectedAccess">
-                            <input type="checkbox" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
-                            <label class="m-r-20">{{item}}</label>
-                             </span>
-                        </div>
-                      </div>
+
                     <!-- <div class="row mb-4 mt-2">
                        
                         <div class="col-xl-12 col-lg-12">
@@ -901,3 +858,4 @@
                 </form>
     </div>
 </div>
+

@@ -271,7 +271,7 @@ export class AddVesselComponent implements OnInit{
 
     updateCheckbox(event: any) {
       let isChecked = event.target.checked;
-  
+  debugger
       if (isChecked) {
         this.selectedAccessModules.push(event.target.value);
       } else {
@@ -285,6 +285,7 @@ export class AddVesselComponent implements OnInit{
       this.selectedAccessModules = Array.from(new Set(arrFiltered)); //remove duplicate array
     }
     getChecked(item: string) {
+      
       let index = this.selectedAccessModules.findIndex(x => x == item);
       if (index != -1) {
         return true;
@@ -294,7 +295,7 @@ export class AddVesselComponent implements OnInit{
       }
     }
     onSubmit(form: any) {
-     
+     debugger
       this.submitted = true;
       if (this.addVesselForm.valid == false) {
         this.swal.error('Please enter data in required fields.')
@@ -534,4 +535,5 @@ export class AddVesselComponent implements OnInit{
   {
     return `${btoa(Id)}`; 
   }
+
 }
