@@ -1143,8 +1143,8 @@ this.DepartmentId = departmentId;
       flag = '';
     }
     else {
-      if (this.aaaNewROB <= 0) {
-        this.swal.error('Please enter New ROB greater then 0');
+      if (this.aaaNewROB < 0) {
+        this.swal.error('Please enter valid ROB.');
         return;
       }
       const formData = new FormData();
