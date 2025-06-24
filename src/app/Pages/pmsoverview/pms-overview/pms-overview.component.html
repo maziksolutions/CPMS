@@ -103,7 +103,8 @@
             <div class="card-body">                
                 <!-- <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small"> -->
                 <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
-                      <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
+                      <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" [style]="{'overflow-anchor': 'none'}"
+ selectionMode="multiple" [globalFilterFields]="['groupName']">
                         <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
                           <div class="flex justify-content-end align-items-center ">
                                   <div class="input-group">                                

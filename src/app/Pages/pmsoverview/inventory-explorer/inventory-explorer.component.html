@@ -143,7 +143,7 @@
                               <input type="text"  [(ngModel)]="searchString2"  placeholder="Search Hierarchy" class="form-control form-small">
                           </div> -->
                             </div>
-                            <p-treeTable #tts [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']" (onNodeExpand)="nodeExpand($event)">
+                            <p-treeTable #tts [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [style]="{'overflow-anchor': 'none'}" [globalFilterFields]="['groupName']" (onNodeExpand)="nodeExpand($event)">
                               <ng-template pTemplate="caption">
                                 <div class="flex justify-content-end align-items-center">
                                         <div class="input-group">                                
@@ -209,7 +209,7 @@
                             </div></div>
                             <hr class="mt-1 mb-1">
 
-<p-treeTable [value]="dataLocationTree" class="w-full md:w-30rem" selectionMode="multiple">
+<p-treeTable [value]="dataLocationTree" class="w-full md:w-30rem" [style]="{'overflow-anchor': 'none'}"  selectionMode="multiple">
                 <ng-template pTemplate="body" let-node let-rowData="rowData">
                     <tr [ttRow]="node">
                         <td style="margin: 2px; padding: 2px;">
@@ -239,7 +239,7 @@
                           </div>
                             </div>                            
                          <!-- <hr class="mt-0">   -->
-                        <p-treeTable #abcc [value]="dataSourceGroupTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [globalFilterFields]="['groupName']">
+                        <p-treeTable #abcc [value]="dataSourceGroupTree" class="w-full md:w-30rem expand-tree" selectionMode="multiple" [style]="{'overflow-anchor': 'none'}"  [globalFilterFields]="['groupName']">
                           <ng-template pTemplate="caption">
                             <div class="flex justify-content-end align-items-center">
                                     <div class="input-group">                                

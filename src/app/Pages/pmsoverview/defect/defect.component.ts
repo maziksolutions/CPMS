@@ -693,10 +693,10 @@
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);
           //  alert(this.UnReadCount)
-          this.PageTotalDefectList = response.total;
-          this.PageTotalDefect = this.UnReadCount.length;
+        this.PageTotalDefectList = response.total.total;
+        this.PageTotalDefect = this.UnReadCount.length;
 
-          this.openDefectCount = response.total.openDefect;
+        this.openDefectCount = response.total.openDefect;
         this.closeDefectCount = response.total.closeDefectCount;
         this.overdueDefectCount = response.total.overdueDefectCount;
         this.completedDefectCount =response.total.completedDefectCount;
