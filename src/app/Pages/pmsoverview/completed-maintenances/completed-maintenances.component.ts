@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+
+ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { RightsModel } from '../../Models/page-rights';
 import { Router } from '@angular/router';

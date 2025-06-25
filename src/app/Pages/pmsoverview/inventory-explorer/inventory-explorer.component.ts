@@ -470,18 +470,18 @@ export class InventoryExplorerComponent {
     }
     else {
       this.VesselId = shipId;
-      if (type == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+      if (type == 'Spare' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
         this.rows = event.rows;
         this.currentAassembPage = event.page;
         this.loadlistAssemblies(this.VesselId, this.activeAssembly);
       }
 
-      if (type == 'Component' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+      if (type == 'Component' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
         this.currentCompPage = event.page;
         this.pageSizeComp = event.rows;
         this.loadComponenthierarchy(this.ComponentId, this.ComponentType);
       }
-      if (type == 'Location' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+      if (type == 'Location' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
         this.currentLocationPage = event.page;
         this.pageSizeLocation = event.rows;
         this.GetPositionLinking(this.location, this.VesselId, this.locationId, '');
@@ -1159,8 +1159,8 @@ export class InventoryExplorerComponent {
       flag = '';
     }
     else {
-      if (this.aaaNewROB <= 0) {
-        this.swal.error('Please enter New ROB greater then 0');
+      if (this.aaaNewROB < 0) {
+        this.swal.error('Please enter valid ROB.');
         return;
       }
       const formData = new FormData();

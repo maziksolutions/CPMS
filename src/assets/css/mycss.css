@@ -531,9 +531,11 @@ th {
   .modal-content{
     border: 2px solid !important;
   }
+ 
 
-
-  
+  .p-datatable-scrollable-table>.p-datatable-thead {
+    z-index: 3 !important;
+}
  
   
 

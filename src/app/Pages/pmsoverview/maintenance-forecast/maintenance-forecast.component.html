@@ -2032,34 +2032,117 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     </div>
   </div>
 
-  <div class="modal fade" id="openModalPlan" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-    aria-hidden="true" data-bs-backdrop="static">
-    <div class="modal-dialog mt-6  modal-xl" role="document">
-      <div class="modal-content border-0">
-        <form (ngSubmit)="JobPlanSubmit()" [formGroup]="JobPlanForm">
-          <div class="modal-header">
-            <div class="col-xl-6 col-lg-12">
-              <h5 class="modal-title">Maintenance Planning
-              </h5>
-            </div>
-            <div class="col-xl-6 col-lg-12">
-              <div class="float-end">
-                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
-                  [disabled]="JobPlanForm.invalid" data-bs-placement="top" type="submit" data-bs-original-title="Save"
-                  aria-label=""><i class="fas fa-save"></i></button>
-                <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModalPlan()"
-                  data-mdb-dismiss="modal">
-                  <i class="fas fa-ban"></i>
-                </button>
-              </div>
+<div class="modal fade" id="openModalPlan" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <form (ngSubmit)="JobPlanSubmit()" [formGroup]="JobPlanForm">
+        <div class="modal-header">
+          <div class="col-xl-6" >
+          <h5 class="modal-title">Maintenance Planning
+          </h5>
+        </div>
+        <div class="col-xl-6">
+          <div class="float-end">
+            <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" [disabled]="JobPlanForm.invalid" data-bs-placement="top" type="submit"
+            data-bs-original-title="Save" aria-label="" ><i class="fas fa-save"></i></button>   
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModalPlan()" data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+              <table id="tblJobPlan"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <tr>
+                  <th>Maintenance</th>
+                  <th>Component</th>
+                  <th>Last Done Date</th>
+                  <th>Responsibility</th>
+                  <th>Target Date</th>
+                </tr>
+                <tr *ngFor="let planCrew of dataJobPlanSource"
+                  [ngClass]="{'sent':planCrew.maintenancePlanningId!=null}">
+                  <td>
+                    <label id="{{planCrew.shipComponentJobLinkId}}"
+                      class="m-l-5">{{planCrew.jobName}}</label>
+                    <span hidden>{{planCrew.shipMaintenanceId}}</span>
+                    <b hidden>{{planCrew.jobForcastId}}</b>                  
+                  </td>
+                  <td>
+                    {{planCrew.shipComponentName}}
+                    -{{planCrew.shipComponentCode}}
+                  </td>
+                  <td>{{planCrew.lastDoneDate | date:'dd-MMM-yyyy'}} 
+                    <span hidden id='{{"LastDone"+planCrew.shipComponentJobLinkId}}'>{{planCrew.lastDoneDate}}</span>
+                  </td>
+                 
+                  <td>
+                    <span id='{{"PrevRes"+planCrew.shipComponentJobLinkId}}'>{{planCrew.responisbility}}</span>
+                    <select class="m-l-5 form-control form-small form-select"
+                      id='{{"responsibilities"+planCrew.shipComponentJobLinkId}}'>
+                      <option value="0" disabled>Select Responsibility</option>
+                      <option value="{{planCrew.responsibilityId}}" selected="{{planCrew.responsibilityId}}">{{planCrew.userPosition}}</option>                      
+                      <option *ngFor="let item of responsibilities" value="{{item.userPositionId}}">
+                        {{item.positionName | titlecase}}
+                      </option>
+                    </select>
+                  </td>
+                  <td>
+                 <input type="date" id='{{"nextScheduleDate"+planCrew.shipComponentJobLinkId}}'
+                      class="form-control form-small abcd" style="border: 1px solid red;">
+                  </td>
+                </tr>
+              </table>
             </div>
 
           </div>
-          <div class="modal-body" style="font-weight: 400;">
-            <div class="form">
-              <div class="table-responsive scrollbar">
-                <table id="tblJobPlan"
-                  class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+        </div>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+          <!-- <button type="button" class="btn btn-secondary" (click)="closeModalPlan()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" [disabled]="JobPlanForm.invalid" class="btn btn-primary">Save</button> -->
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="openModalDirect" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6  modal-xl" role="document">
+    <div class="modal-content border-0">
+      <form (ngSubmit)="JobPlanDirect()" [formGroup]="JobPlanForm">
+        <div class="modal-header">
+          <div class="col-xl-6" >
+          <h5 class="modal-title">Direct Maintenance Completion
+          </h5>
+        </div>
+        <div class="col-xl-6">
+          <div class="float-end">
+            <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+            data-bs-original-title="Save" aria-label="" [disabled]="JobPlanForm.invalid"><i class="fas fa-save"></i></button>                               
+            
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModalDirect()" data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="table-responsive scrollbar">
+
+
+              <table id="tblDirectJobPlan"
+                class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                <thead>
                   <tr>
                     <th>Maintenance</th>
                     <th>Component</th>
@@ -2513,21 +2596,19 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
       <div class="modal-content border-0">
         <div class="modal-header">
 
-          <div class="col-xl-6 col-lg-12">
+          <div class="col-xl-6 " >
             <h5 class="modal-title">Postpone maintenance approval
             </h5>
           </div>
 
-          <div class="col-xl-6 col-lg-12">
-            <div class="float-end">
-              <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-                type="submit" data-bs-original-title="Save" aria-label="" (click)="ApprovePostpone()"><i
-                  class="fas fa-save"></i></button>
-
-              <button type="button" (click)="closePostponeApprove()" class="btn btn-danger form-small m-r-5"
-                data-mdb-dismiss="modal">
-                <i class="fas fa-ban"></i>
-              </button>
+            <div class="col-xl-6">
+              <div class="float-end">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" type="submit"
+                data-bs-original-title="Save" aria-label="" (click)="ApprovePostpone()" ><i class="fas fa-save"></i></button>                               
+                
+                <button type="button"  (click)="closePostponeApprove()" class="btn btn-danger form-small m-r-5" data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
 
             </div>
           </div>

@@ -94,7 +94,39 @@
     </div>
   </div>
 
-</div>
+  <div class="row g-0">
+    <p-splitter [panelSizes]="[25,70]" styleClass="mb-5">
+      <ng-template pTemplate>
+        <div class="col flex align-items-center justify-content-center overflow-auto border">
+    <div  id="Div1">
+        <div class="card overflow-hidden">
+            <div class="card-body">                
+                <!-- <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small"> -->
+                <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
+                      <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree" [style]="{'overflow-anchor': 'none'}"
+ selectionMode="multiple" [globalFilterFields]="['groupName']">
+                        <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
+                          <div class="flex justify-content-end align-items-center ">
+                                  <div class="input-group">                                
+                                    <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear" (input)="tt.filterGlobal($any($event.target).value, 'contains')"/> 
+                                    <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip" (click)="tt.filterGlobal('', 'contains')" (click)="CrearHierarchy()" 
+                                    data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"   aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                                </div>
+                               
+                          </div>
+                      </ng-template>
+                        <ng-template  pTemplate="body" let-node let-rowData="rowData">
+                            <tr [ttRow]="node">
+                                <td style="margin: 2px; padding: 2px;" (click)="activeNode = node" [ngClass]="{ 'active-node': activeNode === node}">
+                                    <ng-container>
+                                      <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                                    </ng-container>
+        
+                                    <span><a (click)="loadShipComponentList(rowData.groupId,'group')"><span style="cursor: pointer;"
+                                        *ngIf="rowData.type=='Group' && node.node.children.length > 0" pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                                        <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
+                                        {{rowData.groupName}}</span></a></span>
 
 <div class="row g-0">
   <p-splitter [panelSizes]="[25,70]" styleClass="mb-5">
