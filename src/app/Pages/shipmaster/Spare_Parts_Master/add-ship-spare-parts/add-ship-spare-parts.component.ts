@@ -41,7 +41,7 @@ export class AddShipSparePartsComponent implements OnInit{
   attachmentdataSource:any[]; attachmenttypelist : any;attachmentfrm : FormGroup;
   VesselName: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   atttachmentTotal: any;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,private unitmasterService: UnitmasterService,
     private pmsService: PmsgroupService,private userManagementService: UserManagementService,private router: Router,

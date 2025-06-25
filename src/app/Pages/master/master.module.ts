@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { MasterRoutingModule } from './master-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -87,8 +86,7 @@ import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-
     VesselCertificateComponent,
     CertificateSchedulerComponent,
     IssuedByComponent,
-    OverdueActivityRatioComponent,
-    
+    OverdueActivityRatioComponent,    
   ],
   imports: [
     CommonModule,

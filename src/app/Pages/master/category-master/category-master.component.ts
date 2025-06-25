@@ -23,8 +23,8 @@ export class CategoryMasterComponent implements OnInit {
   indLoading = false; page: number = 1;
   status: number = 0;deletetooltip:any;
   math: Math = Math;
-  size: number = 20;editAddModal: boolean;
-  categoryId: any; rows: number = 20;
+  size: number = 200;editAddModal: boolean;
+  categoryId: any; rows: number = 200;
   total: number;flag: number;
   selectedIndex: any;
   PageTotal: any;pageNumber: number = 0;

@@ -172,7 +172,7 @@
             </div>
             <div class="row">
               <div class="col-xl-12 col-lg-12">
-                <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionattachment" 
@@ -284,7 +284,7 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAttach}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotalAttach" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalAttach}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotalAttach" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                 </div>
 
               </div>
@@ -314,7 +314,7 @@
               </div>
             </div>
             <hr class="mb-0">
-                <p-table #dt1 [value]="dataSourceSpare"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSourceSpare"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryName" [resizableColumns]="true" [rows]="200"
                 responsiveLayout="stack"
                 styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                  
@@ -395,7 +395,7 @@
                 </ng-template>
               </p-table>
               <div class="flex justify-content-center">
-                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChangeSpare($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChangeSpare($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
             </div>
   </div>
           </div>

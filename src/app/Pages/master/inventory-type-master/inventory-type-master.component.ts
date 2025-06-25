@@ -22,7 +22,7 @@ export class InventoryTypeMasterComponent implements OnInit{
   InventoryTypefrm: FormGroup; flag; pkey: number = 0;
   dataSource:any[];  selectedIndex: any;
   selection:any[]; pageNumber: number = 0;
-  rows: number = 20; PageTotal: any;
+  rows: number = 200; PageTotal: any;
   rights: RightsModel; searchForm: FormGroup; currentPage = 0; page: number = 1;
   deletetooltip: any;   hierarchyComp: boolean = false;
   @ViewChild('searchInput') searchInput: ElementRef;

@@ -1,0 +1,373 @@
+<div class="errorMsg" style="margin-bottom: 5px; position: fixed; top: 50px; left: 10px; width: 100%; z-index: 1000;">
+    {{anyErrorMsg}}
+</div>
+<h4 class="d-flex justify-content-between align-items-center"
+    style="position: fixed; top: 60px; left: 20px; width: 90%; z-index: 1000; background-color: #ffffff;"
+    *ngIf="!loading">
+    <div class="form-inline float-start" style="margin-bottom: 0.6rem;">
+        <div class="flex justify-content-end align-items-center" *ngIf="ComponentType === 'Component'">
+            <div class="input-group">
+                <input type="text" pInputText placeholder="Search hierarchy" class="form-control"
+                    (input)="dt1.filterGlobal($any($event.target).value, 'contains')"
+                    [(ngModel)]="searchTermComponent" />
+            </div>
+        </div>
+        <div class="flex justify-content-end align-items-center" *ngIf="ComponentType === 'Group'">
+            <div class="input-group">
+                <input type="text" pInputText placeholder="Search hierarchy" class="form-control"
+                    [(ngModel)]="searchTermGroup" (input)="dt2.filterGlobal($any($event.target).value, 'contains')" />
+            </div>
+        </div>
+        <div class="flex justify-content-end align-items-center" *ngIf="['Store', 'Spare'].includes(ComponentType)">
+            <div class="input-group">
+                <input type="text" pInputText placeholder="Search...." class="form-control" [(ngModel)]="searchTermItem"
+                    (input)="spareItemSearch($any($event.target).value)" />
+            </div>
+        </div>
+        <button class="btn btn-primary form-small m-r-2"
+            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search Clear"
+            tooltipPosition="bottom" aria-label="" (click)="clearSearch()"><i
+                class="fa fa-solid fa-eraser"></i></button>
+    </div>
+</h4>
+<div class="scroll-wrapper" [ngSwitch]="ComponentType">
+
+    <!--  Component Tree Data Start Here-->
+    <div style="margin-bottom: 3rem;" *ngSwitchCase="'Component'">
+        <p-treeTable #dt1 [value]="dataSourceTree" [globalFilterFields]="['groupName']" [scrollable]="true"
+            [loading]="loading" (onNodeExpand)="onBeforeExpand($event)" (onNodeCollapse)="onBeforeExpand($event)"
+            [style]="{'overflow-anchor': 'none'}">
+            <ng-template pTemplate="body" let-node let-rowData="rowData">
+                <tr [ttRow]="node">
+                    <td style="margin: 2px; padding: 2px;">
+                        <ng-container *ngIf="node.node.children.length > 0">
+                            <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                        </ng-container>
+                        <ng-container *ngIf="node.node.children.length <= 0">
+                            <span style="display: inline-block; width: 36px;"></span>
+                        </ng-container>
+                        <ng-container
+                            *ngIf="node.node.data.type === 'SubComponent' || node.node.data.type==='Component'">
+                            <input type="checkbox"
+                                [ngClass]="{'ms-0': node.node.data.type === 'Component', 'ms-4': node.node.data.type === 'SubComponent' || node.node.children.length <= 0}"
+                                [checked]="isSelected(node.node.data)" (change)="toggleSelection($event, node)"
+                                [disabled]="shouldDisableCheckbox(node)" />
+                        </ng-container>
+                        <span class="ms-1" [ngClass]="{'parent-highlighted': isSelected(node.node.data)}">
+                            {{ rowData.groupName }}</span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-treeTable>
+    </div>
+    <!-- End Here-->
+
+    <!--  Spare Cart Item Table Data Start Here-->
+    <div style="margin-top: 0.1rem; overflow-y: auto !important; overflow-x: auto !important; margin-bottom: 3rem;"
+        *ngSwitchCase="'Spare'">
+        <p-table [value]="spareItemDataSource" [rowHover]="true" [(selection)]="selectedSpareItems"
+            dataKey="shipSpareId" [resizableColumns]="true" responsiveLayout="stack" [scrollable]="true"
+            scrollHeight="350px"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines custom-table">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width:30px !important;">
+                        <!-- <p-tableHeaderCheckbox></p-tableHeaderCheckbox> -->
+                    </th>
+                    <th pSortableColumn="inventoryName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Cart Item Name
+                            <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="inventoryName"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="shipComponentName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Component Name
+                            <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="shipComponentName"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="inventoryCode" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Item Code
+                            <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                            <p-sortIcon field="inventoryCode"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="requiredQuantity" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Required Qty
+                            <p-columnFilter type="text" field="requiredQuantity" display="menu"></p-columnFilter>
+                            <p-sortIcon field="requiredQuantity"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="minimumLevel" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Min Required
+                            <p-columnFilter type="text" field="minimumLevel" display="menu"></p-columnFilter>
+                            <p-sortIcon field="minimumLevel"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="spareAssembly?.drawingNo" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Drawing No
+                            <p-columnFilter type="text" field="spareAssembly?.drawingNo"
+                                display="menu"></p-columnFilter>
+                            <p-sortIcon field="spareAssembly?.drawingNo"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="partNo" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Part No
+                            <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                            <p-sortIcon field="partNo"></p-sortIcon>
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+                <tr>
+                    <td>
+                        <input type="checkbox" (change)="onCheckboxChange($event, data)" />
+                    </td>
+                    <td>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.inventoryName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.inventoryName}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text"
+                                    [(ngModel)]="data.spareAssembly.components.shipComponentName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.shipComponentName ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.inventoryCode}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.inventoryCode">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.inventoryCode}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+
+                    <td class="nowrap-off">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.requiredQuantity">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.requiredQuantity ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.minimumLevel">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.minimumLevel ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.spareAssembly?.drawingNo}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.spareAssembly.drawingNo">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.spareAssembly?.drawingNo ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.partNo}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.partNo">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.partNo ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    <!-- End Here-->
+
+    <!--  Group Tree Data Start Here-->
+    <div style="margin-bottom: 3rem;" *ngSwitchCase="'Group'">
+        <p-treeTable #dt2 [globalFilterFields]="['groupName']" [scrollable]="true" [value]="groupTableDataSource"
+            [loading]="loading" [style]="{'margin-top': '0.1rem', 'margin-bottom': '3rem','overflow-anchor': 'none'}">
+            <ng-template #body pTemplate="body" let-node let-rowData="rowData">
+                <tr [ttRow]="node">
+                    <td style="margin: 2px; padding: 2px;">
+                        <ng-container *ngIf="node.node.children.length > 0">
+                            <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                        </ng-container>
+                        <ng-container *ngIf="node.node.children.length <= 0">
+                            <span style="display: inline-block; width: 36px;"></span>
+                        </ng-container>
+                        <ng-container *ngIf="node.node.children.length <= 0">
+                            <input type="checkbox" class="ms-4" [checked]="isGroupSelected(node.node.data)"
+                                (change)="toggleGroupSelection($event, node)" />
+                        </ng-container>
+                        <span class="ms-1" [ngClass]="{'parent-highlighted': isGroupSelected(node.node.data)}">
+                            {{ rowData.groupName }}</span>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-treeTable>
+    </div>
+    <!-- End Here-->
+
+    <!--  Store Cart Item Table Data Start Here-->
+    <div style="margin-top: 0.1rem; overflow-y: auto !important; overflow-x: auto !important;" *ngSwitchDefault>
+        <p-table [value]="storeItemDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
+            [(selection)]="selectedStoreItems" dataKey="shipStoreId" [resizableColumns]="true" responsiveLayout="stack"
+            scrollDirection="both"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines custom-table mb-5">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width:50px !important;">
+                    </th>
+                    <th pSortableColumn="inventoryName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Cart Item Name
+                            <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="inventoryName"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="GroupName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Group Name
+                            <p-columnFilter type="text" field="GroupName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="GroupName"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            IMPA Code
+                        </div>
+                    </th>
+                    <th>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Required Qty
+                        </div>
+                    </th>
+                    <th>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Min Required
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+                <tr>
+                    <td>
+                        <input type="checkbox" (change)="onStoreCheckboxChange($event, data)" />
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.inventoryName}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.inventoryName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.inventoryName}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.group.groupName}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.group.groupName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.group.groupName}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.inventoryCode}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.inventoryCode">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.inventoryCode}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.requiredQuantity">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.requiredQuantity ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.minimumLevel">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.minimumLevel ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    <!-- End Here-->
+</div>
+<div class="footer bg-200">
+    <div>
+        <div style="text-align: center;" class="float-start" *ngIf="['Store', 'Spare'].includes(ComponentType)">
+            <button (click)="firstPage()" [disabled]="currentPage === 1" class="border-0 btn btn-primary"><i
+                    class="fas fa-angle-double-left"></i></button>
+            <button (click)="prevPage()" [disabled]="currentPage === 1" class="border-0 btn btn-primary"><i
+                    class="fas fa-angle-left"></i></button>
+            <span class="m-r-5 fw-bold">{{ formatPageNumber(currentPage, pageTotal) }} / {{pageTotal}}</span>
+            <button (click)="nextPage()" [disabled]="currentPage === pageTotal" class="border-0 btn btn-primary"><i
+                    class="fas fa-angle-right"></i></button>
+            <button (click)="lastPage()" [disabled]="currentPage === pageTotal" class="border-0 btn btn-primary"><i
+                    class="fas fa-angle-double-right"></i></button>
+            <select [(ngModel)]="pageSize" (change)="onPageSizeChange()" class="mx-2 px-2 py-1 rounded">
+                <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+            </select>
+            <span class="mx-2">
+                Showing {{ showingFrom }} to {{ showingTo }} of {{ totalRecords }} entries
+            </span>
+        </div>
+        <div class="float-end" style="margin-top: 10px !important;">
+            <button type="button" class="btn btn-primary" (click)="saveComponent()">Submit</button>
+        </div>
+    </div>
+</div>

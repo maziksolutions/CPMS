@@ -26,7 +26,7 @@ export class SpareAssemblysListComponent implements OnInit{
   targetLoc: string;page: number = 1;  PageTotal: number;
   rights:RightsModel;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,public dialog: DialogService, private exportExcelService: ExportExcelService,private userManagementService : UserManagementService,
     private swal: SwalToastService, private route: ActivatedRoute,private router:Router,
   private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService) 

@@ -9,12 +9,18 @@
                                 <th colspan="4">
                                     <h5 class="mb-3 mt-3">General Information
                                         <span class="float-end">
+                                           
                                             <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
                                                 pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty">
                                                 <i class="fas fa-save"></i></button>
                                             <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
                                                 class="fas fa-ban"></i></button>
-                                            <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                                                <a class="btn  form-small  m-r-4"pTooltip="Add" tooltipPosition="bottom" href="javascript:void(0)" type="button"
+                                                (click)="openModal()"
+                                                data-bs-toggle="modal" *ngIf="VesselId>0" aria-expanded="false"><i class="mb-2 fas fa-cog text-primary" style="font-size: 1.3rem;margin-top: -3px;"></i>
+    
+                                            </a>
+                                            <button type="button" class="btn btn-secondary " data-bs-toggle="tooltip"
                                             [routerLink]="['/administration/vesselRegister/'+getLink(this.VesselId)]" data-bs-placement="top" pTooltip="Go to Vessel Page" tooltipPosition="bottom"
                                              aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
                                               class="fas fa-arrow-left"></i></button></span>
@@ -818,44 +824,171 @@
                                     <input type="number"  min="0" class="form-control"
                                         formControlName="suezCabinBerth" placeholder="" >
                                 </td>
-                                <!-- <td>Pool</td>
-                                <td>
-                                    <select formControlName="poolId" class="form-control">
-                                        <option *ngFor="let pool of poolList" [value]="pool.poolId">
-                                            {{pool.poolName}}</option>
-                                    </select>
-                                </td> -->
-                            </tr>
-                            <tr>
                                 <td>GT Hour</td>
                                 <td>
                                     <input type="number" min="0" class="form-control" formControlName="gtHour"
                                         placeholder="">
                                 </td>
-                                <td>Transit Wages</td>
-                                <td>
-                                    <!-- <mat-checkbox formControlName="transitWageApplicable">Is Transit
-                                        Wage Applicable On Signon</mat-checkbox> -->
-                                        <input type="checkbox"  formControlName="transitWageApplicable"
-                                        >
-                                </td>
+                               
                             </tr>
-                        </tbody>
+                          <tr>
+                                <td>Syncthing Device Id</td>
+                                <td>
+                                    <input min="0" class="form-control"
+                                        formControlName="syncthingCode" placeholder="" >
+                                </td>
+                                <td>Syncthing API Key</td>
+                                <td>
+                                    <input min="0" class="form-control" formControlName="syncthingAPIKey"
+                                        placeholder="">
+                                </td>
+                               
+                            </tr>
                     </table>
-
-                    <!-- <div class="row mb-4 mt-2">
-                       
-                        <div class="col-xl-12 col-lg-12">
-                          <div class="float-end">
-                            <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
-                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty"><i
-                                class="fas fa-save"></i></button>
-                            <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
-                                class="fas fa-ban"></i></button>
-                          </div>
-                        </div>
-                      </div> -->
+                   
+                     
+                   
                 </form>
     </div>
+</div>
+
+
+<div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+aria-hidden="true">
+
+<div class="modal-dialog mt-6 model-xl" role="document" style="min-width: 70%;">
+  <div class="modal-content border-0">
+    <form [formGroup]="updateVesselForm" (ngSubmit)="onupdateVesselForm()">
+      <div class="modal-header">
+
+       <h4 style="font-weight: bold;">Other Details</h4>
+
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+        <div class="form">
+
+          
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                  <div class="form-check form-switch">
+                                    <label class="form-check-label text-bold-600" for="">Transit Wages</label>
+                                    <input class="form-check-input" id="" type="checkbox"
+                                      formControlName="transitWageApplicable">
+                                    
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="col-sm">
+                                <div class="form-group mb-0">
+                                  <div class="form-check form-switch">
+                                    <label class="form-check-label text-bold-600" for="">Allow Temporary Requisition Item</label>
+                                    <input class="form-check-input" id="" type="checkbox"
+                                      formControlName="allowTempItems">
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-sm">
+                                <div class="form-group mb-0">
+                                  <div class="form-check form-switch">
+                                    <label class="form-check-label text-bold-600" for="">Is Active?</label>
+                                    <input class="form-check-input" id="" type="checkbox"
+                                      formControlName="isActive">
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="form-group mb-0">
+                                  <div class="form-check form-switch">
+                                    <label class="form-check-label text-bold-600" for="">Is Operational for documentation?</label>
+                                    <input class="form-check-input" id="" type="checkbox"
+                                      formControlName="isOperational">
+                                    
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="col-sm">
+                                <div class="form-group mb-0">
+                                  <div class="form-check form-switch">
+                                    <label class="form-check-label text-bold-600" for="">Is PMS Completed?</label>
+                                    <input class="form-check-input" id="" type="checkbox"
+                                      formControlName="isPMSCompleted">
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-sm">
+                                <div class="form-group mb-0">
+                                  <div class="form-check form-switch">
+                                    <label class="form-check-label text-bold-600" for="">Certificate Renewal Lock on Vessel</label>
+                                    <input class="form-check-input" id="" type="checkbox"
+                                      formControlName="isCertificateLocked">
+                                    
+                                  </div>
+                                </div>
+                              </div>
+                        </div>
+
+          </div>
+        </div>
+      
+      
+<hr>
+      <div class="row mt-2">
+        <div class="col-xl-6 col-lg-12 ">
+          <h4 class="card-title proper-case" style="margin-left: 14px !important;">Module Access</h4>
+        </div>
+       
+      </div>
+      <hr>
+      <div class="row mt-2 "style="margin-left: 2px;">
+        <div class="col ">
+          <span *ngFor="let item of selectedAccess">
+            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
+            <label class="m-r-20">{{item}}</label>
+             </span>
+        </div>
+      </div>
+
+      <div class="row mt-2">
+        <div class="col-xl-6 col-lg-12 ">
+          <h4 class="card-title proper-case" style="margin-left: 14px !important;">Purchase Access</h4>
+        </div>
+       
+      </div>
+      <hr>
+      <div class="row mt-2 "style="margin-left: 2px;">
+        <div class="col ">
+          <span *ngFor="let item of purchaseAccess">
+            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
+            <label class="m-r-20">{{item}}</label>
+             </span>
+        </div>
+      </div>
+
+      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+  
+      <div class="col-xl-12 col-lg-12">
+        <div class="float-end">
+          <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+    data-bs-original-title="Save" aria-label="" style="width: 50px;"  [disabled]="updateVesselForm.invalid">Save</button>                               
+    
+    <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeModal()" data-mdb-dismiss="modal">
+      Cancel
+    </button>
+        </div>
+      </div>
+    </div> 
+
+    </form>
+    
+  </div>
+</div>
 </div>
 

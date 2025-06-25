@@ -14,20 +14,20 @@ export class LoginComponent implements OnInit {
   loginForm: FormGroup;
   userId: any;
   //#region UserTimeLog Data sets
-  LogInTime:any;
-  usertimelogForm:FormGroup;
-  loaction:any;
-  Countryname:any;
-  Ip:any;
-  City:any;
+  LogInTime: any;
+  usertimelogForm: FormGroup;
+  loaction: any;
+  Countryname: any;
+  Ip: any;
+  City: any;
   //#endregion
-           
-passwordFieldType: string = 'password';
-  constructor(private swal: SwalToastService,  
-      private userManagementService: UserManagementService,
-    private router: Router,private fb: FormBuilder,
+
+  passwordFieldType: string = 'password';
+  constructor(private swal: SwalToastService,
+    private userManagementService: UserManagementService,
+    private router: Router, private fb: FormBuilder,
     //  private authStatusService: AuthStatusService
-    ) { }
+  ) { }
   ngOnInit(): void {
     // this.userId = this.authStatusService.userId();
     this.loginForm = new FormGroup({
@@ -35,21 +35,21 @@ passwordFieldType: string = 'password';
       password: new FormControl('', Validators.required)
     })
 
-//#region UserTimeLog form
-this.usertimelogForm = this.fb.group({
-  userActiveRecordId: [0],
-  userId: [''],
-  module:["QHSE"],
-  loginTime:[''],
-  city:[''],
-  country:[''],
-  ip:[''],
-  timespent:[''],
-  logOutTime:[''],
-});
+    //#region UserTimeLog form
+    this.usertimelogForm = this.fb.group({
+      userActiveRecordId: [0],
+      userId: [''],
+      module: ["QHSE"],
+      loginTime: [''],
+      city: [''],
+      country: [''],
+      ip: [''],
+      timespent: [''],
+      logOutTime: [''],
+    });
 
-this.getLocation();
-//#endregion
+    this.getLocation();
+    //#endregion
 
   }
   get formControl() {
@@ -73,6 +73,7 @@ this.getLocation();
 
 
   loginHandler() {
+    localStorage.clear();
     if (this.formControl.userName.invalid) {
       this.swal.error('User name is required');
       return;
@@ -90,8 +91,8 @@ this.getLocation();
         localStorage.setItem(Keys.token, userDTO.token);
         localStorage.setItem(Keys.refreshtoken, userDTO.refreshToken);
         localStorage.setItem(Keys.logInTime, userDTO.logInTime);
-        const logintime = localStorage.getItem(Keys.logInTime);    
-        const UserId=   localStorage.getItem(Keys.userId); 
+        const logintime = localStorage.getItem(Keys.logInTime);
+        const UserId = localStorage.getItem(Keys.userId);
         this.utfm.userActiveRecordId.setValue(0);
         this.utfm.city.setValue(this.City);
         this.utfm.country.setValue(this.Countryname);
@@ -106,8 +107,8 @@ this.getLocation();
               //localStorage.removeItem(Keys.logInTime);
               console.log('Response:', response);
             },
-            
-);      
+
+          );
         this.router.navigateByUrl("/welcome");
       }
       else {

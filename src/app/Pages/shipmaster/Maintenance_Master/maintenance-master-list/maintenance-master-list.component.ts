@@ -31,8 +31,8 @@ export class MaintenanceMasterListComponent implements OnInit {
   targetLoc: string;
   rights:RightsModel;currentPageS = 0;
   pageNumber: number = 0;FilterToggle: string = '8';
-  rows: number = 20;ShipMaintenanceSearchForm:FormGroup;
-  jobcategorylist:any[];jobTypes:any[];jobGroups:any[];responsibilities:any[];Critical:boolean=false;Inactive:boolean=false;pageSizeSearch = 20;isSearch: boolean = false;FleetId:any; SearchPagination: string;
+  rows: number = 200;ShipMaintenanceSearchForm:FormGroup;
+  jobcategorylist:any[];jobTypes:any[];jobGroups:any[];responsibilities:any[];Critical:boolean=false;Inactive:boolean=false;pageSizeSearch = 200;isSearch: boolean = false;FleetId:any; SearchPagination: string;
   PageTotalS: number=0;
   constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,

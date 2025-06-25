@@ -25,7 +25,7 @@ export class ShipMaintenanceReferenceComponent implements OnInit{
   selection:any[]; vessels:any;
   flag; dataSource:any[]; PageTotal: number; rights: RightsModel;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService,private route: ActivatedRoute,private router:Router,private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,) { }
   ngOnDestroy() {
     $('#shipMaintenanceReference').removeClass('active');

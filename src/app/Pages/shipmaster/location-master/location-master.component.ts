@@ -50,7 +50,7 @@ export class LocationMasterComponent implements OnInit{
   VesselId: any;
   SelectedShipId: any;
   pageNumber: number = 0; pageNumberComp: number = 0; pageNumberSpare: number = 0;
-  rows: number = 20; rowsComp: number = 20; rowsSpare: number = 20;
+  rows: number = 200; rowsComp: number = 200; rowsSpare: number = 200;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private router:Router,
     private pmsHierarchyService: PMSHierarchyService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,
     private userManagementService: UserManagementService,private fb: FormBuilder,

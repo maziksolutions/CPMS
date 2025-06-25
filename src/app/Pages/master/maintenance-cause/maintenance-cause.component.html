@@ -76,14 +76,23 @@
                 <select class="form-control form-small form-select" id="basicSelect" formControlName="type"
                   maxlength="500" required>
                   <option value="" disabled>TYPE</option>                 
-                  <option value="ROUTINE">ROUTINE</option>
-                  <option value="BREAKDOWN">BREAKDOWN</option>                
+                  <option value="Preventive">Preventive</option>
+                  <option value="Corrective">Corrective</option>                
                 </select>
               </fieldset>
             </div>
+
           </div>
+
          
           <div class="row">
+            <div class="col-6">             
+              <fieldset class="form-group mb-0">
+                  <textarea rows="3" class="form-control" spellcheck="true" placeholder="Description" formControlName="description"
+                     maxlength="500"></textarea>
+                </fieldset>
+          </div>
+
             <div class="col-md-2">
               <button *ngIf="rights?.ammendRight || this.tfm.maintenanceCauseId.value=='0'" type="submit"
                 class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="causeForm.invalid || !causeForm.dirty"><i
@@ -100,7 +109,7 @@
   <div class="card mb-3">
   
     <div class="card-body">
-        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="maintenanceCause" [resizableColumns]="true" [rows]="20"
+        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="maintenanceCause" [resizableColumns]="true" [rows]="200"
         responsiveLayout="stack"
         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
          [(selection)]="selection" 
@@ -125,6 +134,13 @@
                   <p-sortIcon field="type"></p-sortIcon>
                 </div>      
               </th>
+              <th pSortableColumn="description" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Description
+                  <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                  <p-sortIcon field="description"></p-sortIcon>
+                </div>      
+              </th>
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-data>
@@ -140,6 +156,11 @@
             <td>
                 <span [ngClass]="{'red':data.isDeleted==true}" >{{data.type}}</span>
             </td>
+            <td>
+              <span [ngClass]="{'red':data.isDeleted==true}" >{{data.description}}</span>
+          </td>
+
+            
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
@@ -149,7 +170,7 @@
           </ng-template>
         </p-table>
         <div class="flex justify-content-center">
-            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
     </div>
     </div>
   </div>

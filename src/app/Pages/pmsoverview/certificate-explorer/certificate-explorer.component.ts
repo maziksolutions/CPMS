@@ -30,7 +30,7 @@ export class CertificateExplorerComponent implements OnInit {
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup; pageSizeS = 200; filteredCountries: any[];
   deletetooltip: any; pageNumber: number = 0; CertificateExplorerSearchForm: FormGroup; remarkstoShow: any;
   rows: number = 200; page: number = 1; categories: any[]; pageTotal: number = 0; pageSize = 200;
-  selection: any[]; PageTotal: any; OverDue: boolean = false; currentPageS = 0; urlToOpen: any = "";
+  selection: any[]; PageTotal: any; OverDue: boolean = false; currentPageS = 0; urlToOpen: any = ""; xza
   certificateGroups: any[]; Due: boolean = false; attachmentData: any[];
   FleetId: any; FilterToggle: string = '9'; certificateExplorers: any[]; ShowDate: boolean = false;
   dropdowncertificateGroupsSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -338,7 +338,7 @@ export class CertificateExplorerComponent implements OnInit {
 
             return 0;
           });
-          // console.log(response.data);
+          // console.log(response.data);         
           this.certificateData = this.groupByCategory(this.dataSource);
           // this.dataSource.paginator = this.paginator;
           setTimeout(() => {

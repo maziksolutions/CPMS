@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+
+ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { RightsModel } from '../../Models/page-rights';
 import { Router } from '@angular/router';
@@ -15,7 +16,6 @@ import * as moment from 'moment';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
-import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal,$: any;
 @Component({
   selector: 'app-completed-maintenances',
@@ -33,22 +33,22 @@ export class CompletedMaintenancesComponent implements OnInit{
   FleetId: any;
   fleetVessel: any;
   vesselName: string; pageNumber: number = 0;
-  rows: number = 20;
-  //#region  Side Search
-  MaintenanceSearchForm: FormGroup;
-  pageSize = 20;FilterToggle: string = '8';componentData: any;
+  rows: number = 200;
+
+//#region  Side Search
+componentData:any[]; rowsSearch: number = 200;
+maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9'; 
 dropdownComponentSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
-selectComponent: string[] = [];
-responsibilities:any;
- dropdownResponsibiltySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
- selectResponsibility: string[] = [];jobTypes:any[];jobGroups:any[];priorities: any;
-ComponentCritical: boolean = false;MaintenanceCritical: boolean = false;OverDue: boolean = false;Due: boolean = false; 
-ShowDate: boolean = false; InNext: boolean = false;isSideSearch: boolean;rowsSearch: number = 20;currentPage = 0; 
-SearchPagination: string;SimplePagination: string;PageTotalSearch: number = 0;
+selectDirectComponent: string[] = [];responsibilities:any[];
+
+dropdownResponsibiltySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+selectResponsibilityDirect: string[] = [];
+jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
+SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;currentPageSearch = 0;PageTotalSearch:number=0;
 //#endregion
 
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,
-    private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,private typemasterService: TypemasterService,) { }
+    private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,) { }
     ngOnInit(): void {
       $('#maintenanceForecast').removeClass('active');
       const userSession = localStorage.getItem(Keys.token);
@@ -71,49 +71,44 @@ SearchPagination: string;SimplePagination: string;PageTotalSearch: number = 0;
         excel:['']
   
       });
-      this.MaintenanceSearchForm= this.fb.group({
-      vessel: [''],
-      fleetId: [''],
-      componentIds: [''],
-      responsibility: [''],
-      group: [''],
-      jobTypeId: [''],
-      jobGroupId: [''],
-      frequencyType: [''],
-      priorityId: [''],
-      componentCritical: [''],
-      maintenanceCritical: [''],
-      filterType: [''],
-      pageNumber: [''],
-      pageSize: [this.pageSize],
-      responsibilityIds: [''],
-      components: [''],
-      dateType: [''],
-      dateTypeInput: ['0'],
-      fromDate: [''],
-      toDate: [''],
+
+      this.maintenanceHistorySearchForm = this.fb.group({
+        filterType: [''],
+        components: [''],
+        responsibilityIds: [''],
+        jobTypeId: [''],
+        jobGroupId: [''],
+        frequencyType: [''],
+        componentCritical: [''],
+        maintenanceCritical: [''],
+        pageNumber: [''],
+        pageSize: [this.pageSizeSearch],
+        vesselId: [''],
+        fleetId:[''],
+        componentIds: [''],
+        responsibilitySearch: [''],
       });
 
-       this.dropdownComponentSetting = {
-      singleSelection: false,
-      idField: 'componentId',
-      textField: 'componentName',
-      selectAllText: 'Select All',
-      unSelectAllText: 'UnSelect All',
-      itemsShowLimit: 1,
-      allowSearchFilter: true
-    };
-
- this.dropdownResponsibiltySetting = {
-      singleSelection: false,
-      idField: 'userPositionId',
-      textField: 'positionName',
-      selectAllText: 'Select All',
-      unSelectAllText: 'UnSelect All',
-      itemsShowLimit: 1,
-      allowSearchFilter: true
-    };
+      this.dropdownComponentSetting = {
+        singleSelection: false,
+        idField: 'componentId',
+        textField: 'componentName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 1,
+        allowSearchFilter: true
+      };
+      this.dropdownResponsibiltySetting = {
+        singleSelection: false,
+        idField: 'userPositionId',
+        textField: 'positionName',
+        selectAllText: 'Select All',
+        unSelectAllText: 'UnSelect All',
+        itemsShowLimit: 1,
+        allowSearchFilter: true
+      };
       this.loadRights(); 
+    
       //this.loadFleetVessels();
       if (environment.location=='Vessel') {
         this.VesselId = environment.vesselId;
@@ -149,8 +144,7 @@ SearchPagination: string;SimplePagination: string;PageTotalSearch: number = 0;
        
     }
     get sfm() { return this.searchForm.controls };
-     get ssfm() { return this.MaintenanceSearchForm.controls };
-  
+    get msfm() { return this.maintenanceHistorySearchForm.controls };
     ngAfterViewInit() {
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
@@ -160,6 +154,7 @@ SearchPagination: string;SimplePagination: string;PageTotalSearch: number = 0;
       }
       else {
           this.loadData(0);
+          
       }
     }
 
@@ -187,6 +182,7 @@ SearchPagination: string;SimplePagination: string;PageTotalSearch: number = 0;
   console.log(error);
       })
     } 
+    
     openModal(id) {
       $("#openModal").modal('show');
       this.getWorkOrder(id);
@@ -253,7 +249,7 @@ $("#openModalJSA").modal('hide');
           .subscribe((response) => {
             this.flag = status;
             this.SearchPagination = 'No';
-        this.SimplePagination = 'Yes';
+      this.SimplePagination = 'Yes';
           this.dataSource = response.data;
         this.PageTotal = response.total;
         });
@@ -346,295 +342,177 @@ exportAsXLSX(data: any[]): void {
     delete item.MaintenanceCause, delete item.MaintenanceCauseName, delete item.overDueRemarks, delete item.workOrderStatus
     delete item.cancellationDate,delete item.cancellationReasonId,delete item.cancellationRemarks,delete item.shipRecordId,delete item.responsibilityId,
     delete item.maintenanceCause,delete item.maintenanceCausename,delete item.completionRemarks,
-    
       delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
   })
   this.exportExcelService.exportAsExcelFile(data, 'Completed Maintenance', 'Completed Maintenance');
 }
 //#endregion
 
-
 //#region  Side Search
 
-loadComponents() {
-    this.pmsGroupService.GetComponent(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.componentData = response.data;
-        } else {
-          this.componentData = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
+SearchSubmit(){
+  if (environment.location == 'Vessel') {
+    this.VesselId = environment.vesselId;
+    this.msfm.vesselId.setValue(environment.vesselId);
+  }
+  if (localStorage.getItem('searchVessel')) {
+    this.msfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+    this.VesselId = localStorage.getItem('searchVessel');
+  }
+  if (localStorage.getItem('searchFleet')) {
+    this.msfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    this.FleetId = localStorage.getItem('searchFleet');
   }
 
-   loadResponsibility() {
-    this.userManagementService.getUserPostions(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.responsibilities = response.data.filter(x => x.siteRole == 'Vessel');
-        } else {
-          this.responsibilities = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
-loadJobType() {
-    this.unitmasterService.getJobTypes(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.jobTypes = response.data;
-        } else {
-          this.jobTypes = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
-loadJobGroup() {
-    this.unitmasterService.getJobGroups(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.jobGroups = response.data;
-        } else {
-          this.jobGroups = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-loadPriority() {
-    this.typemasterService.getPriorityList(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.priorities = response.data.filter(x => x.priorityType == 'Component');
-        } else {
-          this.priorities = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
-loadSearchData(){
-  this.loadPriority();
-  this.loadJobGroup();
-  this.loadJobType();
-  this.loadResponsibility();
-  this.loadComponents();
-}
-
-OnSubmitSearch() {
-this.isSideSearch = true;
-    if (this.ssfm.dateType.value == undefined || this.ssfm.dateType.value == false) {
-      this.ssfm.dateType.setValue(0);
-    }
-    if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
-      this.ssfm.dateType.setValue('OverDue');
-    }
-    if (this.Due == true && this.OverDue == true) {
-      this.ssfm.dateType.setValue('OverDue');
-    }
-    if (this.Due == true && this.OverDue == false) {
-      this.ssfm.dateType.setValue('DueJobs');
-    }
-    else if (this.OverDue == true && this.InNext == true) {
-      this.ssfm.dateType.setValue('OverMonth');
-      this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
-    }
-    else if (this.OverDue == true && this.ShowDate == true) {
-      this.ssfm.dateType.setValue('OverDate');
-      this.ssfm.dateTypeInput.setValue(0);
-    }
-    else if (this.OverDue == false) {
-      if (this.ShowDate == true) {
-        this.ssfm.dateType.setValue('Date');
-        this.ssfm.dateTypeInput.setValue(0);
-      }
-
-      else if (this.InNext == true) {
-        {
-          this.ssfm.dateType.setValue('Month');
-          this.ssfm.dateTypeInput.setValue(this.ssfm.dateTypeInput.value);
-        }
-      }
-    }
-    if (environment.location == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.ssfm.vessel.setValue(environment.vesselId);
-    }
-    if (localStorage.getItem('searchVessel')) {
-      this.ssfm.vessel.setValue(localStorage.getItem('searchVessel') as string);
-      this.VesselId = localStorage.getItem('searchVessel');
-    }
-    if (localStorage.getItem('searchFleet')) {
-      this.ssfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-      this.FleetId = localStorage.getItem('searchFleet');
-    }
-
-    this.ssfm.vessel.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    
-    this.ssfm.pageNumber.setValue(this.currentPage);
-    this.ssfm.pageSize.setValue(this.rowsSearch);
-
-    this.ssfm.componentIds.setValue(this.selectComponent.join(','));
-    this.ssfm.responsibility.setValue(this.selectResponsibility.join(','));
-this.shipmasterService.CompletedJobsSearch(this.MaintenanceSearchForm.value)
-      .subscribe((response) => {
-        this.SearchPagination = 'Yes';
-        this.SimplePagination = 'No';
-        this.dataSource = response.data;
-        this.PageTotalSearch = response.total;
-      })
+  this.msfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  this.msfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+  this.msfm.pageNumber.setValue(this.currentPageSearch);
+    this.msfm.pageSize.setValue(this.rowsSearch);
+    this.msfm.componentIds.setValue(this.selectDirectComponent.join(','));
+    this.msfm.responsibilitySearch.setValue(this.selectResponsibilityDirect.join(','));
+    this.shipmasterService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
+    .subscribe((response) => {
+      this.SearchPagination = 'Yes';
+      this.SimplePagination = 'No';
+      this.dataSource = response.data;
+      this.PageTotalSearch = response.total;
+    });
 
 }
+onPageChangeSearch(event: any) {
+  if (event == undefined) {
 
- onPageChangeSearch(event: any) {
-          if (event == undefined) {
-      
-          }
-          else {
-          this.rowsSearch =  event.rows;
-          this.currentPage =  event.page;
-          this.OnSubmitSearch();
-          }
-      }
-
-
-  ResetSearch() {
-this.FilterToggle = '8';
-    this.ShowDate = false;
-    // this.ShowDropDown = false;
-    this.InNext = false;
-    this.Due = false;
-    this.OverDue = false;
-    this.SearchPagination == 'Yes'
-    this.PageTotalSearch = 0;
-    $("#DueJobs").attr("checked", false);
-    $("#OverDues").attr("checked", false);
-    this.ssfm.filterType.setValue(8);
-    this.selectComponent = [];
-    this.ssfm.jobTypeId.setValue('');
-    this.ssfm.dateTypeInput.setValue(0);
-    this.ssfm.jobGroupId.setValue('');
-    // this.swofm.jobStatus.setValue('');
-    this.ssfm.dateType.setValue(0);
-    this.ssfm.frequencyType.setValue('');
-    this.ssfm.fromDate.setValue('');
-    this.ssfm.toDate.setValue('');
-    this.ssfm.responsibilityIds.setValue([]);
-    this.ssfm.components.setValue([]);
-    this.ssfm.priorityId.setValue('');
-    this.ComponentCritical = false;
-    this.MaintenanceCritical = false;
-    this.ssfm.componentCritical.setValue(false);
-    this.ssfm.maintenanceCritical.setValue(false);
+  }
+  else {
+  this.rowsSearch =  event.rows;
+  this.currentPageSearch =  event.page;
+  this.loadData(this.flag);
+  }
+}
+ResetSearch(){
+  this.SearchPagination == 'No';
+  
+  this.selectResponsibilityDirect = [];
+  this.selectResponsibilityDirect.length = 0;
+  this.selectDirectComponent.length = 0;
+  this.selectDirectComponent = [];
+  this.msfm.responsibilityIds.setValue([]);
+  this.msfm.components.setValue([]);
+  this.msfm.jobTypeId.setValue('');
+    this.msfm.jobGroupId.setValue('');
+    this.msfm.frequencyType.setValue('');
+    this.ComponentCritical=false;
+    this.MaintenanceCritical=false;
+    this.msfm.filterType.setValue('9');
     this.loadData(0);
-  }
-
- onComponentSelect(event: any) {
-    let isSelect = event.componentId;
-    if (isSelect) {
-      this.selectComponent.push(event.componentId);
-    }
-  }
-
-onComponentSelectAll(event: any) {
-    if (event)
-      this.selectComponent = event.map((x: { componentId: any; }) => x.componentId);
-  }
-
- onComponentDeSelect(event: any) {
-    let rindex = this.selectComponent.findIndex(componentId => componentId == event.componentId);
-    if (rindex != -1) {
-      this.selectComponent.splice(rindex, 1)
-    }
-  }
-
-onComponentDeSelectAll(event: any) {
-    this.selectComponent.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
+}
 
 
-onResponsibilySelect(event: any) {
-    let isSelect = event.userPositionId;
-    if (isSelect) {
-      this.selectResponsibility.push(event.userPositionId);
-    }
-  }
-onResponsibilySelectAll(event: any) {
-    if (event)
-      this.selectResponsibility = event.map((x: { userPositionId: any; }) => x.userPositionId);
-  }
 
-onResponsibilyDeSelect(event: any) {
-    let rindex = this.selectResponsibility.findIndex(userPositionId => userPositionId == event.userPositionId);
-    if (rindex != -1) {
-      this.selectResponsibility.splice(rindex, 1)
-    }
-  }
-onResponsibilyDeSelectAll(event: any) {
-    this.selectResponsibility.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
+loadComponents() {
+  this.pmsGroupService.GetComponent(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.componentData = response.data;
+      } else {
+        this.componentData = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
 
-
- RemoveDateInput() {
-    if ($('#OverDues').is(':checked')) {
-      this.OverDue = true;
-    }
-    else {
-      this.OverDue = false;
-    }
-
+loadResponsibility() {
+  this.userManagementService.getUserPostions(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.responsibilities = response.data.filter(x => x.siteRole == 'Vessel');
+      } else {
+        this.responsibilities = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+loadJobGroup() {
+  this.unitmasterService.getJobGroups(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.jobGroups = response.data;
+      } else {
+        this.jobGroups = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+loadJobType() {
+  this.unitmasterService.getJobTypes(0)
+    .subscribe((response) => {
+      if (response.status) {
+        this.jobTypes = response.data;
+      } else {
+        this.jobTypes = [];
+      }
+    },
+      (error) => {
+        console.log(error);
+      })
+}
+onDirectComponentSelect(event: any) {
+  let isSelect = event.componentId;
+  if (isSelect) {
+    this.selectDirectComponent.push(event.componentId);
   }
-
- ShowDropdown() {
-    if ($('#DueJobs').is(':checked')) {
-      this.Due = true;
-      this.ssfm.dateType.setValue('DueJobs');
-    }
-    else {
-      this.Due = false;
-    }
-    this.ShowDate = false;
-    this.InNext = false;
+}
+onDirectComponentSelectAll(event: any) {
+  if (event)
+    this.selectDirectComponent = event.map((x: { componentId: any; }) => x.componentId);
+}
+onDirectComponentDeSelect(event: any) {
+  let rindex = this.selectDirectComponent.findIndex(componentId => componentId == event.componentId);
+  if (rindex != -1) {
+    this.selectDirectComponent.splice(rindex, 1)
   }
+}
+onDirectComponentDeSelectAll(event: any) {
+  this.selectDirectComponent.length = 0;
+  // this.selectedCountries.splice(0, this.selectedCountries.length);
+}
 
-ShowDateInput() {
-    if ($('#DateRange').is(':checked')) {
-      this.ShowDate = true;
-      this.ssfm.dateTypeInput.setValue(0);
-    }
-    else {
-      this.ShowDate = false;
-    }
-    this.InNext = false;
-    this.InNext = false;
-    $("#InNext").attr("checked", false);
+onResponsibilyDirectSelect(event: any) {
+  let isSelect = event.userPositionId;
+  if (isSelect) {
+    this.selectResponsibilityDirect.push(event.userPositionId);
   }
+}
 
- ShowInput() {
-    if ($('#InNext').is(':checked')) {
-      this.InNext = true;
-    }
-    else {
-      this.InNext = false;
-    }
-    this.ShowDate = false;
-    $("#DateRange").attr("checked", false);
+onResponsibilyDirectSelectAll(event: any) {
+  if (event)
+    this.selectResponsibilityDirect = event.map((x: { userPositionId: any; }) => x.userPositionId);
+}
+onResponsibilyDirectDeSelect(event: any) {
+  let rindex = this.selectResponsibilityDirect.findIndex(userPositionId => userPositionId == event.userPositionId);
+  if (rindex != -1) {
+    this.selectResponsibilityDirect.splice(rindex, 1)
   }
+}
+onResponsibilyDirectDeSelectAll(event: any) {
+  this.selectResponsibilityDirect.length = 0;
+  // this.selectedCountries.splice(0, this.selectedCountries.length);
+}
+
+SideNavLoad(){
+  this.loadComponents();
+      this.loadResponsibility();
+      this.loadJobGroup();
+      this.loadJobType();
+}
+
 //#endregion
+
 
 }

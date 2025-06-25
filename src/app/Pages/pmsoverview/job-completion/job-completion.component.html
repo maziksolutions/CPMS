@@ -35,7 +35,7 @@
     <hr class="m-0">
     <div class="card-body fs--1 collapse show" id="dispatch">         
        <form [formGroup]="workOrderForm">  
-            <div class="row g-3 mb-1">        
+            <div class="row g-3">        
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Maintenance Name</label><br>
@@ -45,18 +45,10 @@
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Component Name</label><br>
-                  <small> {{workOrderDetails?.shipComponentJobLink?.components?.shipComponentName}}
+                  <small> {{workOrderDetails?.shipComponentJobLink?.components?.shipComponentName}}-{{workOrderDetails?.shipComponentJobLink?.components?.shipComponentCode}}
                  </small> 
                 </fieldset>
-              </div>
-              <div class="col-sm">
-                <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Component Code</label><br>
-                  <small> 
-                    {{workOrderDetails?.shipComponentJobLink?.components?.shipComponentCode}}</small>
-                </fieldset>
-              </div>        
-    
+              </div>   
           
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
@@ -66,10 +58,10 @@
                 </fieldset>
               </div> 
             </div>
-            <div class="row g-3 mb-1">         
+            <div class="row g-3 mt-1">         
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Component Condition</label>
+                  <label for="" class="m-b-5">Component Condition (before maintenance)</label>
                   <div class="dropdownwithset">
                     <p-dropdown 
                     [options]="compConditions"
@@ -95,7 +87,44 @@
                 </div>
                 </fieldset>
               </div>
-    
+
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Component Condition (after maintenance)</label>
+                  <div class="dropdownwithset">
+                    <p-dropdown 
+                    [options]="compConditions"
+                    optionLabel="componentCondition"
+                    dataKey="componentConditionId" 
+                     optionValue="componentConditionId"
+                    formControlName="componentConditionAfterId"
+                    [filter]="true"
+                    filterBy="componentCondition"
+                    [showClear]="true"
+                    placeholder="Select Condition">
+                    <ng-template pTemplate="compConditions" let-selectedOption>
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.componentCondition }}</div>
+                      </div>
+                  </ng-template>
+                  <ng-template let-country pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                        <div>{{ country.componentCondition }}</div>
+                    </div>
+                </ng-template>        
+                  </p-dropdown>
+                </div>
+                </fieldset>
+              </div>
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Symptoms of component (before or after maintenance)</label>
+                  <input type="text"  min="0" class="form-control form-small" formControlName="symptoms">
+                </fieldset>
+              </div>
+              
+</div>
+              <div class="row g-3 mt-1">  
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Time Taken(Hours)</label>
@@ -141,7 +170,7 @@
 
               
             </div>
-            <div class="row g-3 mb-3">
+            <div class="row g-3 mt-1 mb-3">
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Last Counter Reading</label>
@@ -175,8 +204,7 @@
                     </option>
                   </select>
                 </fieldset>
-              </div>
-              <div class="col-sm"></div>
+              </div>             
             </div>       
             <div class="row g-3 mb-1">
               <div class="col-sm">

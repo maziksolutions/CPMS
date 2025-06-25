@@ -1,4 +1,5 @@
-<div class="card px-3 py-2 mb-1">
+
+ <div class="card px-3 py-2 mb-1">
   
     <div class="position-relative">
       <div class="row">
@@ -53,7 +54,7 @@
 
   <div class="card mb-3">
     <div class="card-body">
-              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="20"
+              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   >
@@ -166,12 +167,12 @@
                     </tr>
                   </ng-template>
                 </p-table>
-                <div class="flex justify-content-center">
-                    <p-paginator *ngIf="SimplePagination == 'Yes'"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-
-                     <p-paginator *ngIf="SearchPagination == 'Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch"  [totalRecords]="this.PageTotalSearch" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
-
+                <div *ngIf="SimplePagination == 'Yes'" class="flex justify-content-center">
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                 </div>
+                <div *ngIf="SearchPagination == 'Yes'" class="flex justify-content-center">
+                  <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch"  [totalRecords]="this.PageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+              </div>
     </div>
 </div>
 
@@ -250,14 +251,31 @@
               </fieldset>
             </div> 
           </div>
-          <div class="row g-3 mb-1">         
+          <div class="row g-3 mt-1"> 
             <div class="col-sm">
               <fieldset class="form-group mb-0">
-                <label for="" class="m-b-5">Component Condition</label>   <br>            
+                <label for="" class="m-b-5">Component Condition (before  maintenance)</label>   <br>            
                 {{workOrderDetails?.componentCondition}} 
              
               </fieldset>
             </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Component Condition  (after  maintenance)</label>   <br>            
+                {{workOrderDetails?.componentConditionAfter}} 
+             
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Symptoms of component (before or after maintenance)</label>   <br>            
+                {{workOrderDetails?.symptoms}} 
+             
+              </fieldset>
+            </div>
+            </div>
+          <div class="row g-3 mt-1">         
+         
   
             <div class="col-sm">
               <fieldset class="form-group mb-0">
@@ -280,7 +298,7 @@
               </fieldset>
             </div>
           </div>
-          <div class="row g-3 mb-3">
+          <div class="row g-3 mt-1 mb-3">
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Last Counter Reading</label>   <br>           
@@ -299,8 +317,7 @@
                 <label for="" class="m-b-5">Maintenance Cause</label><br>
                 {{workOrderDetails?.maintenanceCausename}} 
               </fieldset>
-            </div>
-            <div class="col-sm"></div>
+            </div>          
           </div>       
           <div class="row g-3 mb-1">
             <div class="col-sm">
@@ -332,7 +349,7 @@
     <div class="card-body fs--1 collapse" id="check"> 
         <div class="row">
           <div class="col-xl-12 col-lg-12">
-            <p-table #table [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="20"
+            <p-table #table [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="attachmentTypeId" [resizableColumns]="true" [rows]="200"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             
@@ -420,7 +437,7 @@
 </div>
   <hr class="m-0">
   <div class="card-body fs--1 collapse" id="spare">     
-        <p-table #table [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderSpareId" [resizableColumns]="true" [rows]="20"
+        <p-table #table [value]="workSparesdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="workOrderSpareId" [resizableColumns]="true" [rows]="200"
         responsiveLayout="stack"
         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
         
@@ -572,12 +589,11 @@
 
 
 
-
-<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
-  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1" (click)="loadSearchData()">
+<a (click)="SideNavLoad()" class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" >
+  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
     <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
       <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
-    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
+    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end" >Search</small>
   </div>
 </a>
 
@@ -590,199 +606,125 @@
     <button class="btn-close btn-close-white z-index-1 mt-0" type="button" data-bs-dismiss="offcanvas"
       aria-label="Close"></button>
   </div>
-  <div  class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
-<form [formGroup]="MaintenanceSearchForm" (ngSubmit)="OnSubmitSearch()">
- <div class="py-2 px-3 bg-light border ">
-          <div class="form-group mb-0">
-            <p-radioButton class="m-r-10" [value]="8" [(ngModel)]="FilterToggle" formControlName="filterType"></p-radioButton>
-            <label class="form-group mb-0">Match All</label>
-            &nbsp;&nbsp;
-            <p-radioButton  [value]="9"  formControlName="filterType" class=" m-r-10"></p-radioButton>
-            <label class="form-group mb-0">Match Any</label>
-            
-
-          </div>
+  <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
+    <form [formGroup]="maintenanceHistorySearchForm" (ngSubmit)="SearchSubmit()">
+      <div class="py-2 px-3 bg-light border mb-2">
+        <div class="form-group mb-0">
+          <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <label class="form-group mb-0">Match All</label>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <p-radioButton  [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType" class=" m-r-10"></p-radioButton>
+          <label class="form-group mb-0">Match Any</label>
+        </div>
+  </div>
+  <hr>
+  <div class="row g-3 mb-3" >
+    <div class="col-sm">
+      <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" 
+      formControlName="components" class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onDirectComponentSelect($event)"
+        (onSelectAll)="onDirectComponentSelectAll($event)" (onDeSelect)="onDirectComponentDeSelect($event)"
+        (onDeSelectAll)="onDirectComponentDeSelectAll($event)"></ng-multiselect-dropdown>
     </div>
-<div class="row g-3 mb-3">
-  <div class="col-sm">
-        <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" 
-        formControlName="components" class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)"
-          (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
-          (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
-      </div>
-<div class="col-sm">
-        <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities" formControlName="responsibilityIds"
-          class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting" (onSelect)="onResponsibilySelect($event)"  
-          (onSelectAll)="onResponsibilySelectAll($event)" (onDeSelect)="onResponsibilyDeSelect($event)"
-          (onDeSelectAll)="onResponsibilyDeSelectAll($event)"></ng-multiselect-dropdown>
-      </div>
-</div>
-<div class="row g-3 mb-3">
-  <div class="col-sm">
-        <div class="dropdownwithset">
-          <p-dropdown 
-          [options]="jobTypes"
-          optionLabel="jobType"
-          dataKey="jobTypeId" 
-           optionValue="jobTypeId"
-          formControlName="jobTypeId"
-          [filter]="true"
-          filterBy="jobType"
-          [showClear]="true"
-          placeholder="Select Job Type">
-          <ng-template pTemplate="jobTypes" let-selectedOption>
-            <div class="flex align-items-center gap-2">
-                <div>{{ selectedOption.jobType }}</div>
-            </div>
-        </ng-template>
-        <ng-template let-country pTemplate="item">
-          <div class="flex align-items-center gap-2">
-              <div>{{ country.jobType }}</div>
-          </div>
-      </ng-template>        
-        </p-dropdown>
-      </div>
-      </div>
-      <div class="col-sm">
-        <div class="dropdownwithset">
-          <p-dropdown 
-          [options]="jobGroups"
-          optionLabel="jobGroup"
-          dataKey="jobGroupId" 
-           optionValue="jobGroupId"
-          formControlName="jobGroupId"
-          [filter]="true"
-          filterBy="jobGroup"
-          [showClear]="true"
-          placeholder="Select Job Group">
-          <ng-template pTemplate="jobGroups" let-selectedOption>
-            <div class="flex align-items-center gap-2">
-                <div>{{ selectedOption.jobGroup }}</div>
-            </div>
-        </ng-template>
-        <ng-template let-country pTemplate="item">
-          <div class="flex align-items-center gap-2">
-              <div>{{ country.jobGroup }}</div>
-          </div>
-      </ng-template>        
-        </p-dropdown>
-      </div>
-      </div>
-</div>
-<div class="row g-3 mb-3">
-  <!-- <div class="col-sm">
-        <fieldset class="form-group mb-0">
-          <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="jobStatus">
-            <option value="" selected="" disabled>Select Maintenance Status</option>
-            <option value="Planned">Planned</option>
-            <option value="Completed">Completed</option>
-            <option value="Postponed">Postponed</option>
-             <option value="Due">Due</option>
-          </select>
-        </fieldset>
-      </div> -->
-
-      <div class="col-sm">      
-        <fieldset class="form-group mb-0">
-          <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
-            <option value="" selected="" disabled>Select Frequency</option>
-            <option value="Hourly">Counter Based</option>
-            <option value="Weekly">Weekly</option>
-            <option value="Monthly">Monthly</option>
-             <option value="Yearly">Yearly</option>
-          </select>
-        </fieldset>
-      </div>
-
-      <div class="col-sm">
-    <div class="dropdownwithset">
+    <div class="col-sm">
+      <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities" formControlName="responsibilityIds"
+        class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting" (onSelect)="onResponsibilyDirectSelect($event)"  
+        (onSelectAll)="onResponsibilyDirectSelectAll($event)" (onDeSelect)="onResponsibilyDirectDeSelect($event)"
+        (onDeSelectAll)="onResponsibilyDirectDeSelectAll($event)"></ng-multiselect-dropdown>
+    </div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm">
+      <!-- <select class="form-control form-small form-select mb-d3" formControlName="jobTypeId">
+        <option selected="" value="" disabled>Select Job Type</option>
+        <option *ngFor="let item of jobTypes" value="{{item.jobTypeId}}">
+          {{item.jobType | titlecase}}
+        </option>
+      </select> -->
+      <div class="dropdownwithset">
         <p-dropdown 
-        [options]="priorities"
-        optionLabel="priorityName"
-        dataKey="priorityId" 
-         optionValue="priorityId"
-        formControlName="priorityId"
+        [options]="jobTypes"
+        optionLabel="jobType"
+        dataKey="jobTypeId" 
+         optionValue="jobTypeId"
+        formControlName="jobTypeId"
         [filter]="true"
-        filterBy="priorityName"
+        filterBy="jobType"
         [showClear]="true"
-        placeholder="Select Priority">
-        <ng-template pTemplate="priorities" let-selectedOption>
+        placeholder="Select Job Type">
+        <ng-template pTemplate="jobTypes" let-selectedOption>
           <div class="flex align-items-center gap-2">
-              <div>{{ selectedOption.priorityName }}</div>
+              <div>{{ selectedOption.jobType }}</div>
           </div>
       </ng-template>
       <ng-template let-country pTemplate="item">
         <div class="flex align-items-center gap-2">
-            <div>{{ country.priorityName }}</div>
+            <div>{{ country.jobType }}</div>
         </div>
     </ng-template>        
       </p-dropdown>
     </div>
+    </div>
+    <div class="col-sm">
+      <!-- <select class="form-control form-small form-select mb-d3"  formControlName="jobGroupId">
+        <option selected="" value="" disabled>Select Maintenance Group</option>
+        <option *ngFor="let item of jobGroups" value="{{item.jobGroupId}}">
+          {{item.jobGroup | titlecase}}
+        </option>
+      </select> -->
+      <div class="dropdownwithset">
+        <p-dropdown 
+        [options]="jobGroups"
+        optionLabel="jobGroup"
+        dataKey="jobGroupId" 
+         optionValue="jobGroupId"
+        formControlName="jobGroupId"
+        [filter]="true"
+        filterBy="jobGroup"
+        [showClear]="true"
+        placeholder="Select Maintenance Group">
+        <ng-template pTemplate="jobGroups" let-selectedOption>
+          <div class="flex align-items-center gap-2">
+              <div>{{ selectedOption.jobGroup }}</div>
+          </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+            <div>{{ country.jobGroup }}</div>
+        </div>
+    </ng-template>        
+      </p-dropdown>
+    </div>
+    </div>
   </div>
-</div>
-
- <div class="row g-3 mb-2">
-      <div class="col-sm">        
-        <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="componentCritical">
-        <label class="form-check-label text-bold-600 " for="">Component Critical</label> 
-      </div>
-      <div class="col-sm">
-        <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="MaintenanceCritical" formControlName="maintenanceCritical">
-        <label class="form-check-label text-bold-600" for="">Maintenance Critical</label> 
-      </div>
+  <div class="row g-3 mb-3" >
+    <div class="col-sm">      
+      <fieldset class="form-group mb-0">
+        <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
+          <option value="" selected="" disabled>Select Frequency</option>
+          <option value="Hourly">Counter Based</option>
+          <option value="Weekly">Weekly</option>
+          <option value="Monthly">Monthly</option>
+           <option value="Yearly">Yearly</option>
+        </select>
+      </fieldset>
     </div>
-
-<div class="py-2 px-3 bg-light border mb-2">
-<div class="row g-3 mb-0">
-      <div class="col-sm">        
-        <input class="form-check-input float-none m-l-0 m-r-5" id="OverDues" type="checkbox" (change)="RemoveDateInput()" [(ngModel)]="OverDue" > 
-        <label class="form-check-label text-bold-600 " for="">Over Due Jobs</label> 
-        &nbsp;&nbsp;&nbsp;
-        <input class="form-check-input float-none m-l-0 m-r-5" id="DueJobs" type="checkbox" (click)="ShowDropdown()" [(ngModel)]="Due" >
-        <label class="form-check-label text-bold-600 " for="">Due Jobs</label> 
-      </div>
-      <div *ngIf="this.Due==true" class="col-sm">        
-        <input class="form-check-input float-none m-l-0 m-r-5" id="DateRange" type="checkbox" (click)="ShowDateInput()" [(ngModel)]="ShowDate">
-        <label class="form-check-label text-bold-600 " for="">Date Range</label> 
-        &nbsp;&nbsp;&nbsp;
-        <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext" (click)="ShowInput()">
-        <label class="form-check-label text-bold-600 " for="">In Next</label> 
-      </div>
+    <div class="col-sm"> </div>
+  </div>
+  <div class="row g-3 mb-3" >
+    <div class="col-sm">        
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="ComponentCritical" formControlName="componentCritical">
+      <label class="form-check-label text-bold-600 " for="">Component Critical</label> 
     </div>
-<div *ngIf="this.InNext==true" class="row g-3 mb-1">
-      <div class="col-sm">
-        <label>Months</label>
-        <fieldset class="form-group mb-0">
-          <input class="form-control form-small" type="number" placeholder="Months"
-             formControlName="dateTypeInput">
-        </fieldset>
-      </div>
-      <div class="col-sm"></div>
-      <div class="col-sm"></div>
+    <div class="col-sm">
+      <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="MaintenanceCritical" formControlName="maintenanceCritical">
+      <label class="form-check-label text-bold-600" for="">Maintenance Critical</label> 
     </div>
-
-<div *ngIf="this.ShowDate==true" class="row g-3 mb-1">
-      <div class="col-sm" >
-        <label>From date</label>
-        <fieldset class="form-group mb-0">
-          <input class="form-control datetimepicker form-small m-r-10"  type="date"
-             formControlName="fromDate">
-        </fieldset>
-      </div>
-      <div class="col-sm" >
-        <label>To date</label>
-        <fieldset class="form-group mb-0">
-        <input class="form-control datetimepicker form-small m-r-5"  type="date"
-           formControlName="toDate"> </fieldset>
-      </div>
-      <div class="col-sm"></div>
-    </div>
-</div>
-<hr>
-<div class="float-end">
+  </div>
+  <hr>
+    <div class="float-end">
       <button type="submit" class="btn btn-primary m-r-5" data-bs-toggle="offcanvas" >Search</button>
       <button type="button" (click)="ResetSearch()" class="btn btn-secondary">Reset</button>
     </div>
-</form>
+    </form>
   </div>
 </div>

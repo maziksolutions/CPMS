@@ -821,7 +821,7 @@
                   <hr class="mb-2 mt-1">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12">
-                        <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="20"
+                        <p-table #dt1 [value]="dataSpareSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selectionSpare" 
@@ -931,7 +931,7 @@
                         </ng-template>
                       </p-table>
                       <div class="flex justify-content-center">
-                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                        <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                       </div>
                     </div>
                   </div>
@@ -970,7 +970,7 @@
                     <hr class="mb-2 mt-1">
                    <div class="row"> 
                       <div class="col-xl-12 col-lg-12">
-                    <p-table #dt1 [value]="dataSourceChild"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentId" [resizableColumns]="true" [rows]="20"
+                    <p-table #dt1 [value]="dataSourceChild"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentId" [resizableColumns]="true" [rows]="200"
                     responsiveLayout="stack"
                     styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                      
@@ -1042,7 +1042,7 @@
                     </ng-template>
                   </p-table>
                   <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.TotalPageComp}} entries" (onPageChange)="onPageChangeComp($event)" [rows]="rows"  [totalRecords]="this.TotalPageComp" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.TotalPageComp}} entries" (onPageChange)="onPageChangeComp($event)" [rows]="rows"  [totalRecords]="this.TotalPageComp" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                 </div>
                       </div>
         
@@ -1103,7 +1103,7 @@
                   <hr class="mb-2 mt-1">         
                   <div class="row">
                     <div class="col-xl-12 col-lg-12">
-                          <p-table #dt1 [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="20"
+                          <p-table #dt1 [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentJobLinkId" [resizableColumns]="true" [rows]="200"
                           responsiveLayout="stack"
                           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                            [(selection)]="selectionJob" 
@@ -1212,7 +1212,7 @@
                           </ng-template>
                         </p-table>
                         <div class="flex justify-content-center">
-                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal2}} entries" (onPageChange)="onPageChangeJob($event)" [rows]="rows"  [totalRecords]="this.PageTotal2" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal2}} entries" (onPageChange)="onPageChangeJob($event)" [rows]="rows"  [totalRecords]="this.PageTotal2" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                       </div>
 
                     </div>
@@ -1345,7 +1345,7 @@
                   <div class="row">
                       <div class="col-xl-12 col-lg-12">
 
-                          <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                          <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="200"
                           responsiveLayout="stack"
                           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                            [(selection)]="selectionattachment" 
@@ -1446,8 +1446,9 @@
                                   <span *ngIf="docStatus.value=='1'" [ngClass]="{'red':data.isDeleted==true}"> {{getUserName(data.modifiedBy)}}</span>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i class="fas fa-paperclip"></i></a>
-                            </td>
+                                <a href="javascript:void(0)" (click)="openFile(data.shipAttachmentId)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i *ngIf="data.fileDatabase != null" class="fas fa-paperclip"></i></a>
+                              <a href="javascript:void(0)" *ngIf="data.filePath" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom"><i *ngIf="data.fileDatabase == null" class="fas fa-paperclip"></i></a>
+                              </td>
                             </tr>
                           </ng-template>
                           <ng-template pTemplate="emptymessage">
@@ -1457,7 +1458,7 @@
                           </ng-template>
                         </p-table>
                         <div class="flex justify-content-center">
-                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.atttachmentTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.atttachmentTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                            <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.atttachmentTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.atttachmentTotal" [rowsPerPageOptions]="[ 200, 400,600,100]"></p-paginator>
                         </div>
                       </div>
                     </div>
@@ -1512,7 +1513,7 @@
             </div>
             <div class="row mb-2">
               <div class="col">
-                <p-table #dt1 [value]="dataSourceLinkedJob"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipMaintenanceId" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSourceLinkedJob"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipMaintenanceId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionLinkJob" 
@@ -1925,7 +1926,7 @@
               <div class="col">
                 <label>Spare Parts
                 </label> <br> 
-                <p-table #dt1 [value]="dataSourceAss"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipSpareId" [resizableColumns]="true" [rows]="20"
+                <p-table #dt1 [value]="dataSourceAss"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipSpareId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionAss" 

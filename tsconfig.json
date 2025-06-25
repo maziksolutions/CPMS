@@ -55,7 +55,7 @@
     "useDefineForClassFields": false,
     "lib": [
       "es2022",
-      "dom"
+      "DOM"
     ],
     "paths": {
       "exceljs": [

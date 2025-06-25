@@ -424,7 +424,7 @@
                       </div>
                     </div>
                     <hr class="mb-2 mt-1">
-              <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobType" [resizableColumns]="true" [rows]="20"
+              <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="jobType" [resizableColumns]="true" [rows]="200"
               responsiveLayout="stack"
               styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                
@@ -531,7 +531,7 @@
               </ng-template>
             </p-table>
             <div class="flex justify-content-center">
-              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.componentPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.componentPageTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.componentPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.componentPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
           </div>
                   </div>
 
@@ -697,7 +697,7 @@
                     <div class="row">
                       <div class="col-xl-12 col-lg-12">
                         <div class="col-xl-12 col-lg-12">
-                          <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="20"
+                          <p-table #dt1 [value]="attachmentdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="filename" [resizableColumns]="true" [rows]="200"
                           responsiveLayout="stack"
                           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                            [(selection)]="selectionattachment" 
@@ -809,7 +809,7 @@
                           </ng-template>
                         </p-table>
                         <div class="flex justify-content-center">
-                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.atttachmentTotal}} entries" (onPageChange)="onPageChangeAttach($event)" [rows]="rows"  [totalRecords]="this.atttachmentTotal" [rowsPerPageOptions]="[ 20, 40,60,100]"></p-paginator>
+                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.atttachmentTotal}} entries" (onPageChange)="onPageChangeAttach($event)" [rows]="rows"  [totalRecords]="this.atttachmentTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                       </div>
                       </div>
                     </div>

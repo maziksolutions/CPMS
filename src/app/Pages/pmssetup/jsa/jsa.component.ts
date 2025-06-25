@@ -21,7 +21,7 @@ export class JSAComponent implements OnInit{
   dataSource:any[];PageTotal: number;rights:RightsModel; searchForm: FormGroup;
   selection:any[];page: number = 1;
   pageNumber: number = 0;selectedIndex: number; 
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder,
     private swal: SwalToastService,private exportExcelService: ExportExcelService,private router:Router, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService,) { }
 

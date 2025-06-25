@@ -22,7 +22,7 @@ export class PriorityMasterComponent implements OnInit{
   dataSource:any[];selection:any[];rights:RightsModel;
   selectedIndex: any; page: number = 1;
   PageTotal: any; pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
     private swal: SwalToastService) { }
 

@@ -27,7 +27,7 @@ export class AddShipPmsComponent implements OnInit{
   selectionAss:any[];
   dataSourceChild:any[];  pageNumber: number = 0;
   componentSearchForm: FormGroup;
-  rows: number = 20;isMultiSelectDisable: boolean;
+  rows: number = 200;isMultiSelectDisable: boolean;
   dataSpareSource:any[]; selected: any[];
   selectionSpare:any[];  spares: any;  isLoading: boolean;
   flag; pkey: number = 0; Maintenanceflag;
@@ -1265,6 +1265,13 @@ onComponentJobEditSubmit() {
       this.atttachmentTotal = response.total;
     });
     this.loadUser();
+}
+
+openFile(id: number): void {
+  this.shipmasterService.getfiles(id).subscribe(blob => {
+    const fileURL = URL.createObjectURL(blob);
+    window.open(fileURL); // open in new browser tab
+  });
 }
 
 loadUser(){

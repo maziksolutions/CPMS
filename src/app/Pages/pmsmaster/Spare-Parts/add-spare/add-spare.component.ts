@@ -41,7 +41,7 @@ export class AddSpareComponent implements OnInit{
     listOfFiles: any[] = [];  fileToUpload: File;fileUrl;
     pageNumber: number = 0;
 
-    rows: number = 20;
+    rows: number = 200;
   attachTotal: any;
     constructor(private fb: FormBuilder, private route: ActivatedRoute,
       private exportExcelService: ExportExcelService, private router: Router,

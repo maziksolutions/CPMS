@@ -22,7 +22,7 @@ export class ReasonMasterComponent implements OnInit {
   dataSource:any[];rights: RightsModel; selection:any[];
   searchForm: FormGroup;selectedIndex: any;PageTotal: any;
   pageNumber: number = 0;
-  rows: number = 20;   page: number = 1;
+  rows: number = 200;   page: number = 1;
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService,public dialog: DialogService, private swal: SwalToastService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService) { }

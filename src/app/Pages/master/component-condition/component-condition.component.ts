@@ -22,7 +22,7 @@ export class ComponentConditionComponent implements OnInit{
   componentConditionForm: FormGroup; flag; pkey: number = 0;
   dataSource:any[]; rights:RightsModel; searchForm: FormGroup;
   deletetooltip:any; pageNumber: number = 0;
-   rows: number = 20;   page: number = 1;
+   rows: number = 200;   page: number = 1;
    selection:any[]; PageTotal: any;
    selectedIndex: number;
    constructor(private fb: FormBuilder,

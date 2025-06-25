@@ -30,7 +30,7 @@ export class ShipPMSSetUpComponent implements OnInit{
   deletetooltip: any;
   rights:RightsModel;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   constructor(private fb: FormBuilder, private router: Router,private userManagementService: UserManagementService,public dialog: DialogService,
     private hierarchyService: PMSHierarchyService, private exportExcelService: ExportExcelService, private swal: SwalToastService,private vesselManagementService:VesselManagementService) { }
 

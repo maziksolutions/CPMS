@@ -1,6 +1,6 @@
-import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
@@ -10,8 +10,8 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
-
-import { Injectable } from '@angular/core';
+import { VendorService } from 'src/app/services/vendor.service';
+import { RouteService } from 'src/app/services/route.service';
 
 export enum IdleUserTimes {
   IdleTime = 240000,
@@ -25,129 +25,92 @@ declare let Swal, PerfectScrollbar: any, $: any;
   styleUrls: ['./site-layout.component.css']
 })
 export class SiteLayoutComponent implements OnInit {
-  isDropdownEnabled : boolean = false;
-  userId: any;
-  moduleAccess: any;
-  PMS_View: boolean = false;
-  QHSE_View: boolean = false;
+  isDropdownEnabled: boolean = false; userId: any; moduleAccess: any; PMS_View: boolean = false; QHSE_View: boolean = false;
   masterMenus: string[] = Object.keys(registerNavEnum).map(key => registerNavEnum[key]);
   pmsMasterMenus: string[] = Object.keys(pmsMasterNavEnum).map(key => pmsMasterNavEnum[key]);
   pmsSetupMenus: string[] = Object.keys(pmsStepEnum).map(key => pmsStepEnum[key]);
-  Administration_View: boolean = false;
-  Purchase_View: boolean = false;
-  Crewlink_View: boolean = false;
-  private modules: any[] = [];
-  rights: RightsModel[] = [];
-  pmsMasterRights: RightsModel[] = [];
-  pmsSetupRights: RightsModel[] = [];
-  masterView: boolean = false;
-  notMatched: boolean = false;
-  userName: any;
-  designation: any;
-  changePassForm: FormGroup;
-  mouse_Enter: boolean = false;
-  fullName: any;
-  JoiningDate: any;
-  userCode: any;
-  DOB: any;
-  MobileNumber: any;
-  location: any;
-  email: any;
-  companyName: any;
-  currentRoute: string; xyzForm: FormGroup;
-  routeUrl: any;
-  abUrl: string;
-  crUrl: string;
-  selectVessel: string[] = [];
-  dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
-  vesselss: any;
-  vesselNull: string;
-  userFleetForm: FormGroup;
-  objProcR: any;
-  userFleetdataSource: any[];
-  // @ViewChild(MatPaginator, { static: false }) paginator: MatPaginator;
-  // @ViewChild(MatSort, { static: false }) sort: MatSort;
-  displayedColumns: string[] = ['fleetName', 'vessels'];
-  vesselIds: any;
-  vesselsName: any;
-  selectedVessel: string[] = [];
-  notifications: any;
-  userLoc: any;
-  targetLoc: string;
-  VesselId: any;
-  myFleet: any; defaultFleetId: any; vessels: any; fullVesselList: any;
-  purchaseUrl: string;
-  accountUrl: string;
+  Administration_View: boolean = false; Purchase_View: boolean = false; Crewlink_View: boolean = false;
+  private modules: any[] = []; rights: RightsModel[] = []; pmsMasterRights: RightsModel[] = [];
+  pmsSetupRights: RightsModel[] = []; masterView: boolean = false; notMatched: boolean = false; userName: any;
+  designation: any; changePassForm: FormGroup; mouse_Enter: boolean = false; fullName: any; JoiningDate: any; userCode: any;
+  DOB: any; MobileNumber: any; location: any; email: any; companyName: any; currentRoute: string; xyzForm: FormGroup;
+  routeUrl: any; abUrl: string; crUrl: string; selectVessel: string[] = [];
+  dropdownVesselSetting: {
+    singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string;
+    itemsShowLimit: number; allowSearchFilter: boolean;
+  };
+  vesselss: any; vesselNull: string; userFleetForm: FormGroup; objProcR: any; userFleetdataSource: any[];
+  displayedColumns: string[] = ['fleetName', 'vessels']; vesselIds: any; vesselsName: any; selectedVessel: string[] = [];
+  userLoc: any; targetLoc: string; VesselId: any; myFleet: any; defaultFleetId: any; vessels: any; fullVesselList: any;
+  purchaseUrl: string; accountUrl: string; sepValid: boolean = false; sepPassForm: FormGroup; userActivity; City: any; Minutues: any;
+  userInactive: Subject<any> = new Subject(); LogInTime: any; usertimelogForm: FormGroup; loaction: any; Countryname: any; Ip: any;
+  activeRouteResult: boolean = false; isConfigSection: boolean = false; isRegisterSection: boolean = false; isPmsMasterSection: boolean = false;
+  //#endregion
 
-  sepValid:boolean = false;
-  sepPassForm: FormGroup;
+  private timeoutId: any; private countdownId: any; private countdownValue: number;
 
-  userActivity;
-  userInactive: Subject<any> = new Subject();
-    //#region UserTimeLog Data sets
+  alertForm: FormGroup; alert: any; alertText: boolean = false; selectedAlerts: any[] = []; notifications: any[] = [];
+  selectedNotifications: any[]; qhseUrl: string; techUrl: string; Account_View: boolean = false; REST_View: boolean = false;
+  Tech_View: boolean = false; STEP_View: boolean = false;
 
-    LogInTime:any;
-    usertimelogForm:FormGroup;
-    loaction:any;
-    Countryname:any;
-    Ip:any;
-    City:any;
-    Minutues:any;
-    //#endregion
-
-  private timeoutId: any;
-  private countdownId: any;
-  private countdownValue: number;
-
-  
-
-
-  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private ActivatedRoute: ActivatedRoute,
+  constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
+    private ActivatedRoute: ActivatedRoute, private vendorService: VendorService, private activeRoute: RouteService,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
-
-
     if (this.sepValid) {
       this.startIdleTimer();
-    }   
+    }
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        const url = event.urlAfterRedirects;
+        this.isConfigSection = url.includes('/master/logs') ||
+          url.includes('/master/pages') ||
+          url.includes('/master/roleBasedAccessRights') ||
+          url.includes('/master/userBasedAccessRights') ||
+          url.includes('/master/FileExplorer') ||
+          url.includes('/master/configureemail') ||
+          url.includes('/master/certificateScheduler');
 
-    // this.setTimeout();
-    // this.userInactive.subscribe(() => {
+        this.isRegisterSection = url.includes('/master/jobType') ||
+          url.includes('/master/inventorytype') ||
+          url.includes('/master/attachmentType') ||
+          url.includes('/master/componentType') ||
+          url.includes('/master/componentCondition') ||
+          url.includes('/master/category') ||
+          url.includes('/master/jobGroup') ||
+          url.includes('/master/cause') ||
+          url.includes('/master/unitmaster') ||
+          url.includes('/master/reasonMaster') ||
+          url.includes('/master/priority') ||
+          url.includes('/master/classificationsociety') ||
+          url.includes('/master/maintenanceReference') ||
+          url.includes('/master/maintenanceProcedure') ||
+          url.includes('/master/makerMaster') ||
+          url.includes('/master/defectClassification') ||
+          url.includes('/master/flagState') ||
+          url.includes('/master/overdueActivityRatio');
 
-    //   console.log("Kirty")
-    //   localStorage.clear();
-    //   location.reload();      
-    // });
-
-    
+        this.isPmsMasterSection = url.includes('/PMSmaster/spareAssembly/') ||
+          url.includes('/PMSmaster/classificationSurvey') ||
+          url.includes('/PMSmaster/groupMaster') ||
+          url.includes('/PMSmaster/listmaintenance') ||
+          url.includes('/PMSmaster/component') ||
+          url.includes('/PMSmaster/spareparts') ||
+          url.includes('/PMSmaster/stores')
+      }
+    })
   }
 
-  // clearTimeout() {
-  //   if (this.userActivity) {
-  //     clearTimeout(this.userActivity);
-  //   }
-  // }
-
-  //  setTimeout() {
-  //     this.userActivity = setTimeout(() => this.userInactive.next(undefined), 120000);
-  //   //  this.userActivity = setTimeout(() => this.userInactive.next(undefined), 5000);      
-  //   }
-  
-  //   @HostListener('window:mousemove')
-  //   @HostListener('window:click')
-  //   @HostListener('window:keydown')
-  //   @HostListener('window:keyup')
-  //   @HostListener('window:wheel')
-  //   refreshUserState() {    
-  //     debugger
-  //       if (this.sepValid) {
-  //         this.clearTimeout();
-  //         this.setTimeout();
-  //       } else {
-  //         this.clearTimeout(); // Stop the timeout if sepValid is false
-  //       }      
-  //   } 
+  isMasterSectionActive(): string {
+    if (this.router.url.startsWith('/master')) {
+      return 'master';
+    } else if (this.router.url.startsWith('/PMSmaster')) {
+      return 'PMSmaster';
+    } else {
+      return '';
+    }
+  }
 
   @HostListener('window:mousemove')
   @HostListener('window:click')
@@ -166,17 +129,16 @@ export class SiteLayoutComponent implements OnInit {
   }
 
 
-   reset() {
+  reset() {
     clearTimeout(this.timeoutId);
     clearTimeout(this.countdownId);
     if (this.sepValid) {
-      
       this.startIdleTimer(); // Restart the idle timer only if sepValid is true
     }
   }
 
   startIdleTimer() {
-    
+
     if (!this.sepValid) return; // Ensure timer doesn't start if sepValid is false
 
     this.timeoutId = setTimeout(() => {
@@ -195,22 +157,26 @@ export class SiteLayoutComponent implements OnInit {
         console.log('User idle');
         this.userInactive.next(true);
         localStorage.clear();
-        location.reload();      
+        location.reload();
 
       }
     }, 1000);
   }
 
-
-
-  ngOnInit(): void {   
+  ngOnInit(): void {
     $(".disable-class").attr("disabled", false);
-    this.purchaseUrl=environment.purl; 
-    this.accountUrl=environment.aurl; 
-
     this.targetLoc = environment.location;
+    this.purchaseUrl = environment.purl;
+    this.accountUrl = environment.aurl;
+    this.qhseUrl = environment.qurl;
+    this.techUrl = environment.turl;
     this.userLoc = localStorage.getItem(Keys.site);
     this.userId = this.authStatusService.userId();
+
+    this.activeRoute.getCurrentRoute().subscribe((currentRoute) => {
+      this.activeRouteResult = this.router.url === '/Requisition/Requisitionslist' ||
+        this.router.url === '/Requisition/RequisitionTracking' || this.router.url === '/Requisition/Rfqlist';
+    })
 
     this.changePassForm = this.fb.group({
       userId: [this.userId],
@@ -230,21 +196,21 @@ export class SiteLayoutComponent implements OnInit {
     });
 
     this.sepPassForm = this.fb.group({
-      userId: [this.userId],      
+      userId: [this.userId],
       sepPassword: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/), Validators.minLength(8), Validators.maxLength(20)]],
-      
+
     })
     this.usertimelogForm = this.fb.group({
       userActiveRecordId: [0],
       userId: [''],
-      module:["PMS"],
-      loginTime:[''],
-      city:[''],
-      country:[''],
-      ip:[''],
-      timespent:[''],
-      logOutTime:[''],
-      minutes:[''],
+      module: ["PMS"],
+      loginTime: [''],
+      city: [''],
+      country: [''],
+      ip: [''],
+      timespent: [''],
+      logOutTime: [''],
+      minutes: [''],
     });
 
     this.dropdownVesselSetting = {
@@ -256,32 +222,33 @@ export class SiteLayoutComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
-    this.getLocation();
-    this.loadVesselss();    
+    // this.getLocation();
+    this.loadVesselss();
     this.loadModules();
     this.loadName();
     this.loadDesignation();
     this.loadNotifications();
     this.loadRightsPms();
-    this.loadRightsSetUp();    
-     this.loadRights();
-    this.loadSepValidation();   
-//#region UserTimeLog form
+    this.loadRightsSetUp();
+    this.loadRights();
+    this.loadSepValidation();
+    this.loadAlert();
+    //#region UserTimeLog form
 
 
-//#endregion
+    //#endregion
 
   }
 
 
-getLocation() {
-  this.userManagementService.getloaction().subscribe((data) => {
-    this.loaction=data;
-    this.Countryname=this.loaction.country_name;
-    this.Ip=this.loaction.ip;
-    this.City=this.loaction.city;
-  });
-}
+  // getLocation() {
+  //   this.userManagementService.getloaction().subscribe((data) => {
+  //     this.loaction = data;
+  //     this.Countryname = this.loaction.country_name;
+  //     this.Ip = this.loaction.ip;
+  //     this.City = this.loaction.city;
+  //   });
+  // }
 
 
   get fm() { return this.changePassForm.controls };
@@ -290,14 +257,14 @@ getLocation() {
   get utfm() { return this.usertimelogForm.controls };
 
   ngAfterViewInit() {
-    this.getLocation();
+    // this.getLocation();
 
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.xyzForm.controls.vesselId.setValue(this.VesselId);
       this.xyzForm.controls.vesselId.disable();
 
-      localStorage.setItem('searchVessel',environment.vesselId.toString());
+      localStorage.setItem('searchVessel', environment.vesselId.toString());
     }
     else {
 
@@ -310,10 +277,10 @@ getLocation() {
       else {
         this.xyzForm.controls.vesselId.setValue(0);
         this.VesselId = null;
-      }     
+      }
     }
   }
-  
+
   refreshVessel() {
     // this.loadUserFleetDatas();
     this.vesselNull = '0';
@@ -323,17 +290,16 @@ getLocation() {
     window.location.reload();
   }
 
-  loadSepValidation()  {
-    if(localStorage.getItem('sepValid'))
-      {
-        this.sepValid= Boolean(localStorage.getItem('sepValid'));
-      }
+  loadSepValidation() {
+    if (localStorage.getItem('sepValid')) {
+      this.sepValid = Boolean(localStorage.getItem('sepValid'));
+    }
   }
 
-  filteredData() {  
+  filteredData() {
     localStorage.removeItem('searchCompany');
     this.VesselId = this.sfm.vesselId.value;
-    localStorage.setItem('searchVessel', this.sfm.vesselId.value);    
+    localStorage.setItem('searchVessel', this.sfm.vesselId.value);
     window.location.reload();
   }
 
@@ -345,26 +311,24 @@ getLocation() {
           this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
           this.VesselId = null;
           var Ids = localStorage.getItem('searchFleet');
-          var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];          
-          if (vesselList != null && vesselList != undefined)
-            {
-            
-            if(this.fullVesselList!=null && this.fullVesselList!=undefined) {
-            localStorage.setItem('vesselList', vesselList);
-            this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-          }
-          else
-          {
-            this.vesselManagementService.getVessels(0)
-            .subscribe((response) => {
-              if (response.status) {
-                this.vessels = response.data.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-                this.fullVesselList = response.data;
-              } 
-            });
+          var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];
+          if (vesselList != null && vesselList != undefined) {
+
+            if (this.fullVesselList != null && this.fullVesselList != undefined) {
+              localStorage.setItem('vesselList', vesselList);
+              this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+            }
+            else {
+              this.vesselManagementService.getVessels(0)
+                .subscribe((response) => {
+                  if (response.status) {
+                    this.vessels = response.data.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
+                    this.fullVesselList = response.data;
+                  }
+                });
+            }
           }
         }
-      }
         else {
           if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
             this.defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
@@ -379,8 +343,8 @@ getLocation() {
               this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
             }
           }
-        }     
-  });
+        }
+      });
   }
 
   filteredVessels(id) {
@@ -390,37 +354,35 @@ getLocation() {
     localStorage.removeItem('searchVessel');
     this.VesselId = null;
     var vesselList = this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
-    if (vesselList != null && vesselList != undefined && this.fullVesselList.length>0) {
+    if (vesselList != null && vesselList != undefined && this.fullVesselList.length > 0) {
       localStorage.setItem('vesselList', vesselList);
       this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
     }
     window.location.reload();
   }
   loadVesselss() {
-    if(localStorage.getItem('vessels'))
-    {
+    if (localStorage.getItem('vessels')) {
       this.vessels = localStorage.getItem('vessels');
     }
-    else
-    {
-    this.vesselManagementService.getVessels(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.vessels = response.data;
-          localStorage.setItem('vessels', response.data);
-          this.fullVesselList = response.data;
-        } else {
-          this.vessels = [];
-          this.fullVesselList = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-      }
+    else {
+      this.vesselManagementService.getVessels(0)
+        .subscribe((response) => {
+          if (response.status) {
+            this.vessels = response.data;
+            localStorage.setItem('vessels', response.data);
+            this.fullVesselList = response.data;
+          } else {
+            this.vessels = [];
+            this.fullVesselList = [];
+          }
+        },
+          (error) => {
+            console.log(error);
+          })
+    }
   }
   loadRights() {
-    var masterUrls=this.masterMenus.join(',');    
+    var masterUrls = this.masterMenus.join(',');
     this.userManagementService.registerAccess().subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
@@ -436,26 +398,27 @@ getLocation() {
     })
   }
   loadRightsPms() {
-    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsMasterMenus.join(',')).subscribe((response) => {
-      console.log(response.data)
-      if (response.status) {
-        this.pmsMasterRights = response.data;
-        this.masterView = true;
-        // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
-        //    this.masterView = false;
-        // } else {
-        //    this.masterView = true;
-        // }
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsMasterMenus.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.pmsMasterRights = response.data;
+          this.masterView = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
       }
-    }, (error) => {
-      console.log(error);
     })
   }
   loadRightsSetUp() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {
       if (response.status) {
         this.pmsSetupRights = response.data;
-
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
         } else {
@@ -467,18 +430,26 @@ getLocation() {
     })
   }
   loadNotifications() {
-    this.userManagementService.getNotifications()
-      .subscribe((response) => {
-        this.notifications = response.data;
-      },
-        (error) => {
+    const modules = 'PMS,Purchase';
+    this.userManagementService.getNotifications(modules)
+      .subscribe({
+        next: (response) => {
+          if (response.status === true) {
+            (document.getElementById('navbarDropdownNotification') as HTMLElement).classList.add("notification-indicator");
+            this.notifications = response.data;
+          } else {
+            (document.getElementById('navbarDropdownNotification') as HTMLElement).classList.remove("notification-indicator");
+            this.notifications = response.data
+          }
+        },
+        error: (error) => {
           console.log(error);
-        })
+        }
+      })
   }
   loadModules() {
     let role = this.authStatusService.ModuleAccess();
     this.modules = role.split(',');
-
     if (this.modules.includes('PMS')) {
       this.PMS_View = true;
     }
@@ -496,7 +467,18 @@ getLocation() {
     if (this.modules.includes('Crewlink')) {
       this.Crewlink_View = true;
     }
-
+    if (this.modules.includes('Account')) {
+      this.Account_View = true;
+    }
+    if (this.modules.includes('STEP')) {
+      this.STEP_View = true;
+    }
+    if (this.modules.includes('Technical')) {
+      this.Tech_View = true;
+    }
+    if (this.modules.includes('RestHours')) {
+      this.REST_View = true;
+    }
   }
   loadName() {
     let userName = this.authStatusService.FullName();
@@ -564,23 +546,23 @@ getLocation() {
 
   logout() {
     const currentDate = new Date();
-    const logInTime = localStorage.getItem(Keys.logInTime);     
-    const logoutTime = currentDate.toLocaleTimeString();   
+    const logInTime = localStorage.getItem(Keys.logInTime);
+    const logoutTime = currentDate.toLocaleTimeString();
     const logInDate = new Date(`${currentDate.toLocaleDateString()} ${logInTime}`);
-    const logoutDate = new Date(`${currentDate.toLocaleDateString()} ${logoutTime}`);   
+    const logoutDate = new Date(`${currentDate.toLocaleDateString()} ${logoutTime}`);
     this.utfm.loginTime.setValue(logInTime);
     this.utfm.logOutTime.setValue(logoutTime);
-    const timeSpentMilliseconds = logoutDate.getTime() - logInDate.getTime(); 
+    const timeSpentMilliseconds = logoutDate.getTime() - logInDate.getTime();
     const minutes = Math.floor(timeSpentMilliseconds / 60000);
-    this.Minutues=minutes;
+    this.Minutues = minutes;
     const seconds = Math.floor((timeSpentMilliseconds % 60000) / 1000);
     const timespan = { minutes, seconds };
     this.UpdateusereEntryylog(timespan);
     this.clearLocalStorage();
     this.router.navigateByUrl('/login');
   }
-  
-UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
+
+  UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
     this.utfm.timespent.setValue(timespan);
     this.utfm.city.setValue(this.City);
     this.utfm.country.setValue(this.Countryname);
@@ -590,10 +572,10 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
     const formattedTime = `${timespan.minutes}:${timespan.seconds < 10 ? '0' + timespan.seconds : timespan.seconds}`;
     const formData = new FormData();
     formData.append('data', JSON.stringify({
-      ...this.usertimelogForm.value, 
-      timespent: formattedTime 
+      ...this.usertimelogForm.value,
+      timespent: formattedTime
     }));
-  
+
     this.userManagementService.UpdateUserActiveRecord(formData)
       .subscribe(
         response => {
@@ -605,8 +587,8 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
         }
       );
   }
-  
-  
+
+
   clearLocalStorage() {
     // Clear only the specific items instead of clearing everything
     localStorage.removeItem(Keys.token);
@@ -679,20 +661,19 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
       Swal.fire('Error', 'Please enter the password.', 'error');
       return;
     }
-    
+
     const enteredPassword = this.sepPassForm.get('sepPassword')?.value;
     const staticPassword = 'Admin@123';
 
-    if(enteredPassword === staticPassword) {        
-        this.sepValid = true;
-        let isSepValid = 'true';
-        localStorage.setItem('sepValid', isSepValid)
-        this.closeSEPModal();
-      }
-      else
-      {
-        this.swal.error("Password is incorrect.");
-      }
+    if (enteredPassword === staticPassword) {
+      this.sepValid = true;
+      let isSepValid = 'true';
+      localStorage.setItem('sepValid', isSepValid)
+      this.closeSEPModal();
+    }
+    else {
+      this.swal.error("Password is incorrect.");
+    }
     // const formData = new FormData();
     // formData.append('data', JSON.stringify(this.sepPassForm.value));
 
@@ -811,8 +792,8 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
   Updatedata(id) {
     (document.getElementById('collapseFleet') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapseFleet') as HTMLElement).classList.add("show");
-    this.userManagementService.getUserFleetById(id)
-      .subscribe((response) => {
+    this.userManagementService.getUserFleetById(id).subscribe({
+      next: (response) => {
         if (response.status) {
           this.userFleetForm.patchValue(response.data);
           var objDocR = [];
@@ -828,9 +809,10 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
           }
         }
       },
-        (error) => {
-
-        });
+      error: (error) => {
+        console.log(error)
+      }
+    });
   }
 
   //#endregion
@@ -857,19 +839,87 @@ UpdateusereEntryylog(timespan: { minutes: number, seconds: number }) {
     this.selectVessel.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
-  getLink(Id)
-  {
-    return `${btoa(Id)}`; 
+  getLink(Id) {
+    return `${btoa(Id)}`;
   }
-
-
   //#endregion
 
-  // //#region Hiding Vessel Dropdown & Fleet Dropdown
-  // hideHeaderDropDowns()
-  // {    
-  //   this.ActivatedRoute.pathFromRoot[1].snapshot.url[0].path
+  // #region  Alert & Notification
+  goToApprovalPage(data) {
+    if (data && data.moduleName && data.pageUrl) {
+      const modifiedUrl = data.pageUrl.replace('Requisition', 'pmsOverview');
+      this.router.navigate([modifiedUrl, data.tableId]);
+    }
+  }
+  clearAlert() {
+    if (this.selectedAlerts.length > 0) {
+      this.vendorService.archiveAlerts(this.selectedAlerts).subscribe(res => {
+        if (res) {
+          // this.selectedNotifications.length = 0
+          this.loadAlert()
+        }
+      })
+    }
+  }
+  loadAlert() {
+    this.alert = []
+    this.vendorService.getAlert('Purchase', 'tblPMRequisitions').subscribe(res => {
+      if (res.status === true) {
+        (document.getElementById('navbarDropdownAlert') as HTMLElement).classList.add("notification-indicator");
+        this.alert = res.data;
+      } else {
+        (document.getElementById('navbarDropdownAlert') as HTMLElement).classList.remove("notification-indicator");
+      }
+    })
+  }
+  goToNotificationPage(data) {
+    this.vendorService.updateNotification(data.notificationId).subscribe(res => {
+      if (res.status === true) {
+        this.loadNotifications();
+      }
+    })
+  }
+  clearNotification() {
+    if (this.selectedNotifications !== undefined) {
+      if (this.selectedNotifications.length > 0) {
+        this.vendorService.archiveNotifications(this.selectedNotifications).subscribe(res => {
+          if (res) {
+            this.selectedNotifications.length = 0
+            this.loadNotifications()
+          }
+        })
+      }
+    } else {
+      this.swal.error('Please Select Notification...');
+    }
+  }
 
-  // }
-  // //#endregion
+  //#region Route To Different Modules
+  routeToQHSE() {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (token && refreshToken) {
+      const baseUrl = this.qhseUrl + 'eForm/eFormsExplorer';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+      window.open(url);
+    }
+  }
+
+  routeToPurchase() {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+
+    if (token && refreshToken) {
+      const baseUrl = this.purchaseUrl + 'Requisition/RequisitionTracking';
+      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+      window.open(url, '_blank');
+    }
+  }
+
 }

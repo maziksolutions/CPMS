@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -29,6 +29,19 @@ import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.com
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { ChartModule } from 'primeng/chart';
+import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
+import { ConfigServiceService } from './services/config-service.service';
+
+
+
+const appInitializerFn = (configService: ConfigServiceService) => {
+  return () => {
+    return configService.setConfig();
+  };
+};
+
+
+
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
@@ -92,11 +105,11 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     BrowserAnimationsModule,
     BrowserModule,
     AppRoutingModule,
-    CommonModule,DialogModule ,
+    CommonModule, DialogModule,
     ReactiveFormsModule,
     FormsModule,
-    HttpClientModule,ChartModule,
-     NgMultiSelectDropDownModule.forRoot(),
+    HttpClientModule, ChartModule,
+    NgMultiSelectDropDownModule.forRoot(),
     JwtModule.forRoot({
       config: {
         tokenGetter: tokenGetter,
@@ -109,8 +122,19 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     NgxUiLoaderRouterModule,
   ],
-  providers: [DatePipe,{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },],
+  providers: [
+    ConfigServiceService,
+    {
+      provide: APP_INITIALIZER,
+      useFactory: appInitializerFn,
+      multi: true,
+      deps: [ConfigServiceService]
+    },
+    DatePipe, 
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptorService, multi: true },
+  ],
   bootstrap: [AppComponent],
-  exports:[ChartModule]
+  exports: [ChartModule]
 })
 export class AppModule { }

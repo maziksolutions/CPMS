@@ -116,6 +116,60 @@ export enum registerNavEnum {
   
   export enum moduleEnum {
     PMS = 'PMS',
-    ADMINISTRATION = 'ADMINISTRATION'
+    ADMINISTRATION = 'ADMINISTRATION',
+    PURCHASE = "PURCHASE"
+  }
+
+  export enum PurchaseMasterNavEnum {
+    Ordertype = 'Ordertype',
+    servicetype = 'servicetype',
+    servicecategory = 'service-category',
+    priority = 'priority',
+    ProjectName = 'ProjectName',
+    MaterialQuality = 'MaterialQuality',
+    ExceptionMaster = 'ExceptionMaster',
+    AttachmentType = 'AttachmentType',
+    AdditionalCost = 'additionalCost',
+    EmailMaster = 'email',
+    CompanyMaster = 'CompanyMasterlist',
+    QualityMaster = 'QualityMaster',
   }
   
+  export enum VendorManagementNavEnum {
+    VendorDetails = 'VendorDetails',
+    VendorRegistration = 'VendorRegistration'
+  }
+  
+  export enum WorkFlowMasterNavEnum {
+    wfevent = 'wfevent',
+    wfgroup = 'wfgroup',
+    wfworkflow = 'wfworkflow'
+  }
+  
+  export enum PurchaseLinkNavEnum {
+    Requisitionslist = 'Requisitionslist',
+    RequisitionsNew = 'RequisitionsNew',
+    DispatchRequisition = 'CreateDO',
+    RequisitionTracking = 'RequisitionTracking',
+    CreateInquiry = 'RfqCreate',
+    CreateDispatchInquiry = 'CreateDisRfq',
+    QuotComparision = 'QuotComparison',
+    DispatchQuoteComparision = 'DispatchQuoteComparision',
+    PurchaseOrderList = 'PurchaseOrder',
+    CreatePO = 'PurchaseOrderCreate',
+    CreteDispatchPo = 'DispatchPoCreate',
+    Rfqlist = 'Rfqlist',
+    materiallist = 'materiallist',
+    CreateMaterialReceipt = 'MaterialReceiptNew',
+    InvoiceList = 'InvoiceList',
+    CreateInvoice = 'createInvoice',
+    CreateCreditAmount = 'CreditNotes',
+    materiallistVessel = 'vesselMaterialList'
+  }
+
+  export enum RFQLinkNavEnum {
+    Rfqlist = 'Rfqlist',
+    RfqCreate = 'RfqCreate',
+    QuotationCompare = 'QuotComparison',
+    POlist = 'PurchaseOrder',
+  }

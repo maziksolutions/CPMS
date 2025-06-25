@@ -1,466 +1,509 @@
 <main class="main" id="top">
-    <div class="container-fluid" data-layout="container">
-  
-      <nav class="navbar navbar-light navbar-vertical navbar-expand-xl navbar-inverted">
-        <div class="d-flex align-items-center">
-          <div class="toggle-icon-wrapper">
-  
-            <button class="btn navbar-toggler-humburger-icon navbar-vertical-toggle" data-bs-toggle="tooltip"
-              data-bs-placement="left" title="Toggle Navigation"><span class="navbar-toggle-icon"><span
-                  class="toggle-line"></span></span></button>
-  
-          </div><a class="navbar-brand" href="welcome">
-            <div class="d-flex align-items-center py-2"><img class="me-2" src="assets/img/logo.png" alt="" width="40" />
-              <!-- <span class="font-sans-serif">PMS</span> -->
-            </div>
-          </a>
-        </div>
-        <div class="collapse navbar-collapse" id="navbarVerticalCollapse">
-          <div class="navbar-vertical-content scrollbar">
-            <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
-             <li routerLinkActive="active" class="nav-item" >
-               <a class="nav-link"  [routerLink]="['/pmsOverview/dashboard']" role="button" aria-expanded="false">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-chart-pie"></span></span><span class="nav-link-text ps-1">Dashboard</span>
-                  </div>
-                </a>
-              </li>
-  
-  
-              <li routerLinkActive="in" class="nav-item">
-                <!-- label-->
-                <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
-                  <div class="col-auto navbar-vertical-label">PMS
-                  </div>
-                  <div class="col ps-0">
-                    <hr class="mb-0 navbar-vertical-divider" />
-                  </div>
+  <div class="container-fluid" data-layout="container">
+
+    <nav class="navbar navbar-light navbar-vertical navbar-expand-xl navbar-inverted">
+      <div class="d-flex align-items-center">
+        <div class="toggle-icon-wrapper">
+
+          <button class="btn navbar-toggler-humburger-icon navbar-vertical-toggle" data-bs-toggle="tooltip"
+            data-bs-placement="left" title="Toggle Navigation"><span class="navbar-toggle-icon"><span
+                class="toggle-line"></span></span></button>
+
+        </div><a class="navbar-brand" href="welcome">
+          <div class="d-flex align-items-center py-2"><img class="me-2" src="assets/img/logo.png" alt="" width="40" />
+            <!-- <span class="font-sans-serif">PMS</span> -->
+          </div>
+        </a>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarVerticalCollapse">
+        <div class="navbar-vertical-content scrollbar">
+          <ul class="navbar-nav flex-column mb-3" id="navbarVerticalNav">
+            <li routerLinkActive="active" class="nav-item">
+              <a class="nav-link" [routerLink]="['/pmsOverview/dashboard']" role="button" aria-expanded="false">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-chart-pie"></span></span><span class="nav-link-text ps-1">Dashboard</span>
                 </div>
-                <a class="nav-link dropdown-indicator" href="#pms" role="button" data-bs-toggle="collapse"
-                  aria-expanded="true" aria-controls="pms">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS</span>
-                  </div>
-                </a>
-                <ul class="nav collapse" id="pms" routerLinkActive="in" [ngClass]="{'show': routeUrl=='pmsOverview'}">
-                  <li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"
-                      routerLink="/pmsOverview/pmsOverview" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Overview</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" class="nav-item" id="maintenanceForecast"><a class="nav-link"
-                      routerLink="/pmsOverview/maintenanceForecast" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Forecast</span>
-                      </div>
-                    </a>
-                  </li>
-                  
-                  <li routerLinkActive="active" class="nav-item" id="defect">                    
-                    <a class="nav-link"
-                    routerLink="/pmsOverview/defect" aria-expanded="false">
+              </a>
+            </li>
+
+
+            <li routerLinkActive="pmsOverview" class="nav-item">
+              <!-- label-->
+              <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+                <div class="col-auto navbar-vertical-label">PMS
+                </div>
+                <div class="col ps-0">
+                  <hr class="mb-0 navbar-vertical-divider" />
+                </div>
+              </div>
+              <a class="nav-link dropdown-indicator" href="#pms" role="button" data-bs-toggle="collapse"
+                [attr.aria-expanded]="routeUrl === 'pmsOverview'" aria-controls="pms">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS</span>
+                </div>
+              </a>
+              <ul class="nav collapse" id="pms" routerLinkActive="in" [ngClass]="{'show': routeUrl=='pmsOverview'}">
+                <li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"
+                    routerLink="/pmsOverview/pmsOverview" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Overview</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" class="nav-item" id="maintenanceForecast"><a class="nav-link"
+                    routerLink="/pmsOverview/maintenanceForecast" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Forecast</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item" id="defect">
+                  <a class="nav-link" routerLink="/pmsOverview/defect" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect</span>
                     </div>
                   </a>
                 </li>
-                  
-                  <li routerLinkActive="active" class="nav-item" id="counterUpdate"><a class="nav-link"
-                    [routerLink]="['/pmsOverview/counterUpdate/'+getLink(0)+'/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counter Update</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link"
-                      routerLink="/pmsOverview/completedMaintenances" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance History</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" id="InventoryExplorerMaster" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/pmsOverview/InventoryExplorer/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Inventory Explorer
-                        </span>
-                      </div>
-                    </a>
-                  </li>
-  
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link"
-                      routerLink="/pmsOverview/FileExplorer" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1"> File Explorer</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" class="nav-item"  id="certificateExplorer"><a class="nav-link" [routerLink]="['/pmsOverview/certificateExplorer/'+getLink(0)]"
+
+                <li routerLinkActive="active" class="nav-item" id="counterUpdate"><a class="nav-link"
+                    [routerLink]="['/pmsOverview/counterUpdate/'+getLink(0)+'/'+getLink(0)+'/'+getLink(0)]"
                     aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counter Update</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                    routerLink="/pmsOverview/completedMaintenances" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance History</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="InventoryExplorerMaster" class="nav-item"><a class="nav-link"
+                    [routerLink]="['/pmsOverview/InventoryExplorer/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Inventory Explorer
+                      </span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                    routerLink="/pmsOverview/FileExplorer" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1"> File Explorer</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" class="nav-item" id="certificateExplorer"><a class="nav-link"
+                    [routerLink]="['/pmsOverview/certificateExplorer/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Explorer</span>
                     </div>
                   </a>
                 </li>
 
-                <li *ngIf="this.sepValid === true" routerLinkActive="active" class="nav-item" id="sep">                    
-                  <a class="nav-link"
-                  routerLink="/pmsOverview/sep" aria-expanded="false">
-                  <div class="d-flex align-items-center"><span class="nav-link-text ps-1">SEP</span>
-                  </div>
-                </a>
-              </li>  
-                </ul>
-              </li>
-  
-              <li routerLinkActive="in" class="nav-item" *ngIf="userLoc=='Office'">
-                <!-- label-->
-                <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
-                  <div class="col-auto navbar-vertical-label">Master
-                  </div>
-                  <div class="col ps-0">
-                    <hr class="mb-0 navbar-vertical-divider" />
-                  </div>
+                <li routerLinkActive="active" class="nav-item" id="purchase-link"><a class="nav-link"
+                    routerLink="/pmsOverview/RequisitionTracking" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Purchase Tracking</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item" id="requisitionList"><a class="nav-link"
+                    routerLink="/pmsOverview/Requisitionslist" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Requisition</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item" id="materialList"><a class="nav-link"
+                    routerLink="/pmsOverview/materiallist" aria-expanded="false" *ngIf="targetLoc === 'Office'">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Material Receipt</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item" id="vesselMaterialList" *ngIf="targetLoc === 'Vessel'">
+                  <a class="nav-link" routerLink="/pmsOverview/vesselMaterialList" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Material Receipt</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li *ngIf="this.sepValid === true" routerLinkActive="active" class="nav-item" id="sep">
+                  <a class="nav-link" routerLink="/pmsOverview/sep" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">SEP</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li routerLinkActive="isMasterSectionActive()" class="nav-item" *ngIf="userLoc=='Office'">
+              <!-- label-->
+              <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+                <div class="col-auto navbar-vertical-label">Master
                 </div>
-                <a class="nav-link dropdown-indicator" href="#config" role="button" data-bs-toggle="collapse"
-                  aria-expanded="true" aria-controls="config">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-cog"></span></span><span class="nav-link-text ps-1">Configuration</span>
-                  </div>
-                </a>
-                <ul class="nav collapse" id="config" [ngClass]="{'show': routeUrl=='config'}">
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/logs"
+                <div class="col ps-0">
+                  <hr class="mb-0 navbar-vertical-divider" />
+                </div>
+              </div>
+              <!-- Configuration Section Start Here-->
+              <a class="nav-link dropdown-indicator" href="#config" role="button" data-bs-toggle="collapse"
+                [attr.aria-expanded]="isConfigSection" aria-controls="config">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-cog"></span></span><span class="nav-link-text ps-1">Configuration</span>
+                </div>
+              </a>
+              <ul class="nav collapse" id="config" [ngClass]="{'show': isConfigSection}">
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/logs"
                     aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Logs</span>
                     </div>
                   </a>
                 </li>
-                  <li routerLinkActive="active" id="pages" class="nav-item"><a class="nav-link" routerLink="/master/pages"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Pages</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link"
-                      routerLink="/master/roleBasedAccessRights" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Role Based Access</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link"
-                      routerLink="/master/userBasedAccessRights" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">User Based Access</span>
-                      </div>
-                    </a>
-                  </li>
-  
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/FileExplorer"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">File Configuration</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/configureemail"
+                <li routerLinkActive="active" id="pages" class="nav-item"><a class="nav-link" routerLink="/master/pages"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Pages</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                    routerLink="/master/roleBasedAccessRights" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Role Based Access</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                    routerLink="/master/userBasedAccessRights" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">User Based Access</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/FileExplorer"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">File Configuration</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/configureemail"
                     aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Email Configuration</span>
                     </div>
                   </a>
                 </li>
-                <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/master/certificateScheduler"
-                  aria-expanded="false">
-                  <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Scheduler</span>
-                  </div>
-                </a>
-              </li>
-                </ul>
-  
-  
-                <a class="nav-link dropdown-indicator" href="#register" role="button" data-bs-toggle="collapse"
-                  aria-expanded="true" aria-controls="register" *ngIf="masterView">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-user"></span></span><span class="nav-link-text ps-1">Register</span>
-                  </div>
-                </a>
-                <ul class="nav collapse" id="register" [ngClass]="{'show': routeUrl=='master'}">
-                  <li id="jobType"
-                    [ngClass]="{'active': (abUrl=='jobType' || abUrl=='attachmentType' || abUrl=='inventorytype'|| abUrl=='componentType' || abUrl=='defectType' )}"
-                    *ngIf="rights[0]?.viewRight" class="nav-item"><a class="nav-link" routerLink="/master/jobType"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Type Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
-                    <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
-                      <div class="d-flex align-items-center">
-                        <span class="nav-link-text ps-1">Component Condition</span>
-                      </div>
-                    </a>
-                  </li>
-  
-                  <li routerLinkActive="active" *ngIf="rights[5]?.viewRight" class="nav-item">
-                    <a class="nav-link" routerLink="/master/category" aria-expanded="false">
-                      <div class="d-flex align-items-center">
-                        <span class="nav-link-text ps-1">Category</span>
-                      </div>
-                    </a>
-                  </li>
-  
-                  <li routerLinkActive="active" *ngIf="rights[6]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/master/jobGroup" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Group</span>
-                      </div>
-                    </a>
-                  </li>
-  
-                  <li routerLinkActive="active" id="cause" class="nav-item"><a class="nav-link" routerLink="/master/cause"
-                      aria-expanded="false" *ngIf="rights[14]?.viewRight">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Cause</span>
-                      </div>
-                    </a>
-                  </li>
-  
-  
-                  <li routerLinkActive="active" *ngIf="rights[7]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/master/unitmaster" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Unit Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[13]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/master/reasonMaster" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Reason Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[8]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/master/priority" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Priority Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[9]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/master/classificationsociety" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Classification
-                          Society</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[10]?.viewRight" id="maintenanceReference" class="nav-item">
-                    <a class="nav-link" [routerLink]="['/master/maintenanceReference/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center">
-                        <span class="nav-link-text ps-1">Schedule Maintenance Reference</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[11]?.viewRight" id="maintenanceProcedure" class="nav-item">
-                    <a class="nav-link" [routerLink]="['/master/maintenanceProcedure/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center">
-                        <span class="nav-link-text ps-1">Safety Maintenance Procedure</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[12]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/master/makerMaster" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maker Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="rights[16]?.viewRight" class="nav-item"><a class="nav-link"
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                    routerLink="/master/certificateScheduler" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Scheduler</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+              <!-- Configuration Section End Here-->
+
+              <!-- Register Section Start Here-->
+              <a class="nav-link dropdown-indicator" href="#register" role="button" data-bs-toggle="collapse"
+                [attr.aria-expanded]="isRegisterSection" aria-controls="register" *ngIf="masterView">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-user"></span></span><span class="nav-link-text ps-1">Register</span>
+                </div>
+              </a>
+              <ul class="nav collapse" id="register" [ngClass]="{'show': isRegisterSection}">
+                <li id="jobType" routerLinkActive="active" *ngIf="rights[0]?.viewRight" class="nav-item"><a
+                    class="nav-link" routerLink="/master/jobType" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Type Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
+                  <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Component Condition</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" *ngIf="rights[5]?.viewRight" class="nav-item">
+                  <a class="nav-link" routerLink="/master/category" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Category</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" *ngIf="rights[6]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/jobGroup" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Group</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" id="cause" class="nav-item"><a class="nav-link" routerLink="/master/cause"
+                    aria-expanded="false" *ngIf="rights[14]?.viewRight">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Cause</span>
+                    </div>
+                  </a>
+                </li>
+
+
+                <li routerLinkActive="active" *ngIf="rights[7]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/unitmaster" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Unit Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[13]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/reasonMaster" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Reason Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[8]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/priority" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Priority Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[9]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/classificationsociety" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Classification
+                        Society</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[10]?.viewRight" id="maintenanceReference" class="nav-item">
+                  <a class="nav-link" [routerLink]="['/master/maintenanceReference/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Schedule Maintenance Reference</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[11]?.viewRight" id="maintenanceProcedure" class="nav-item">
+                  <a class="nav-link" [routerLink]="['/master/maintenanceProcedure/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Safety Maintenance Procedure</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[12]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/makerMaster" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maker Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[16]?.viewRight" class="nav-item"><a class="nav-link"
                     routerLink="/master/defectClassification" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect Classification</span>
                     </div>
                   </a>
                 </li>
-                <li id="flagState" [ngClass]="{'active': (crUrl=='flagState' || crUrl=='vesselCertificate' || crUrl=='issuedBy' )}" aria-expanded="false" *ngIf="rights[17]?.viewRight" class="nav-item">
-                  <a class="nav-link"
-                         routerLink="/master/flagState" aria-expanded="false"
-                         >
-                         <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Settings</span>
-                         </div>
-                       </a>
-                     </li>
-                         <li routerLinkActive="active" *ngIf="rights[18]?.viewRight" class="nav-item"><a class="nav-link"
-                          routerLink="/master/overdueActivityRatio" aria-expanded="false">
-                          <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Overdue Activity Ratio</span>
-                          </div>
-                        </a>
-                      </li>
+                <li id="flagState"
+                  [ngClass]="{'active': (crUrl=='flagState' || crUrl=='vesselCertificate' || crUrl=='issuedBy' )}"
+                  aria-expanded="false" *ngIf="rights[17]?.viewRight" class="nav-item">
+                  <a class="nav-link" routerLink="/master/flagState" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Certificate Settings</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[18]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/master/overdueActivityRatio" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Overdue Activity
+                        Ratio</span>
+                    </div>
+                  </a>
+                </li>
 
-                </ul>
-                <a class="nav-link dropdown-indicator" href="#master" role="button" data-bs-toggle="collapse"
-                  aria-expanded="false" aria-controls="master">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS Master</span>
-                  </div>
-                </a>
-                <ul class="nav collapse" id="master" >
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[0]?.viewRight" id="spareAssembly" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/PMSmaster/spareAssembly/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[1]?.viewRight" id="classificationSurvey" class="nav-item"><a class="nav-link"
-                      routerLink="/PMSmaster/classificationSurvey" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">CSM Maintenances</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[2]?.viewRight" class="nav-item"><a class="nav-link" routerLink="/PMSmaster/groupMaster"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Group Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[3]?.viewRight" id="listmaintenance" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/PMSmaster/listmaintenance/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[4]?.viewRight" id="component" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/PMSmaster/component/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[5]?.viewRight" id="spareparts" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/PMSmaster/spareparts/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Parts Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsMasterRights[6]?.viewRight" id="stores" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/PMSmaster/stores/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Store & Consumable</span>
-                      </div>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li routerLinkActive="in" class="nav-item">
-                <!-- label-->
-                <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
-                  <div class="col-auto navbar-vertical-label">Ship Master
-                  </div>
-                  <div class="col ps-0">
-                    <hr class="mb-0 navbar-vertical-divider" />
-                  </div>
+              </ul>
+              <!-- Register Section End Here-->
+
+              <!-- PMS Master Section Start Here-->
+              <a class="nav-link dropdown-indicator" href="#master" role="button" data-bs-toggle="collapse"
+                [attr.aria-expanded]="isPmsMasterSection" aria-controls="master">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS Master</span>
                 </div>
-                <a class="nav-link dropdown-indicator" href="#shipmaster" role="button" data-bs-toggle="collapse"
-                  aria-expanded="false" aria-controls="shipmaster">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-ship"></span></span><span class="nav-link-text ps-1">Ship Master</span>
-                  </div>
-                </a>
-                <ul class="nav collapse" id="shipmaster" [ngClass]="{'show': routeUrl=='shipmaster'}">
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/shipmaster/position"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Position Master</span>
-                      </div>
-                    </a>
-                  </li>
-  
-                  <li routerLinkActive="active" class="nav-item"><a class="nav-link"
-                      routerLink="/shipmaster/locationMaster" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Location Master</span>
-                      </div>
-                    </a>
-                  </li>
-  
-  
-  
-                  <li routerLinkActive="active" id="spareAssemblysList" class="nav-item"><a class="nav-link"
+              </a>
+              <ul class="nav collapse" id="master" [ngClass]="{'show': isPmsMasterSection}">
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[0]?.viewRight" id="spareAssembly" class="nav-item">
+                  <a class="nav-link" [routerLink]="['/PMSmaster/spareAssembly/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[1]?.viewRight" id="classificationSurvey"
+                  class="nav-item"><a class="nav-link" routerLink="/PMSmaster/classificationSurvey"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">CSM Maintenances</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[2]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/PMSmaster/groupMaster" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Group Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[3]?.viewRight" id="listmaintenance"
+                  class="nav-item"><a class="nav-link" [routerLink]="['/PMSmaster/listmaintenance/'+getLink(0)]"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[4]?.viewRight" id="component" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/PMSmaster/component/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[5]?.viewRight" id="spareparts" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/PMSmaster/spareparts/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Parts Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsMasterRights[6]?.viewRight" id="stores" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/PMSmaster/stores/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Store & Consumable</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+              <!-- PMS Master Section End Here-->
+            </li>
+
+            <!-- Ship Master Section Start Here-->
+            <li routerLinkActive="shipmaster" class="nav-item">
+              <!-- label-->
+              <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+                <div class="col-auto navbar-vertical-label">Ship Master
+                </div>
+                <div class="col ps-0">
+                  <hr class="mb-0 navbar-vertical-divider" />
+                </div>
+              </div>
+              <a class="nav-link dropdown-indicator" href="#shipmaster" role="button" data-bs-toggle="collapse"
+                [attr.aria-expanded]="routeUrl === 'shipmaster'" aria-controls="shipmaster">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-ship"></span></span><span class="nav-link-text ps-1">Ship Master</span>
+                </div>
+              </a>
+              <ul class="nav collapse" id="shipmaster" [ngClass]="{'show': routeUrl=='shipmaster'}">
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/shipmaster/position"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Position Master</span>
+                    </div>
+                  </a>
+                </li>
+
+                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                    routerLink="/shipmaster/locationMaster" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Location Master</span>
+                    </div>
+                  </a>
+                </li>
+
+
+
+                <li routerLinkActive="active" id="spareAssemblysList" class="nav-item"><a class="nav-link"
                     [routerLink]="['/shipmaster/spareAssemblysList/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" id="listShipPms" class="nav-item"><a class="nav-link"
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="listShipPms" class="nav-item"><a class="nav-link"
                     [routerLink]="['/shipmaster/listShipPms/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Components</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" id="counterMaster" class="nav-item"><a class="nav-link"
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Components</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="counterMaster" class="nav-item"><a class="nav-link"
                     [routerLink]="['/shipmaster/counterMaster/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counter Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" id="maintenanceMasterList" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/shipmaster/maintenanceMasterList/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Master</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" id="sparePartsMaster" class="nav-item"><a class="nav-link"
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counter Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="maintenanceMasterList" class="nav-item"><a class="nav-link"
+                    [routerLink]="['/shipmaster/maintenanceMasterList/'+getLink(0)+'/'+getLink(0)]"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Master</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="sparePartsMaster" class="nav-item"><a class="nav-link"
                     [routerLink]="['/shipmaster/sparePartsMaster/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Parts Master
-                        </span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" id="shipMaintenanceProcedure" class="nav-item"><a class="nav-link"
-                    [routerLink]="['/shipmaster/shipMaintenanceProcedure/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Operational Maintenance Procedure
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Parts Master
+                      </span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="shipMaintenanceProcedure" class="nav-item"><a class="nav-link"
+                    [routerLink]="['/shipmaster/shipMaintenanceProcedure/'+getLink(0)+'/'+getLink(0)]"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Operational Maintenance
+                        Procedure
                       </span>
                     </div>
                   </a>
                 </li>
                 <li routerLinkActive="active" id="shipMaintenanceReference" class="nav-item"><a class="nav-link"
-                  [routerLink]="['/shipmaster/shipMaintenanceReference/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
-                  <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Procedure Maintenance Reference
-                    </span>
-                  </div>
-                </a>
-              </li>
-                </ul>
-              </li>
-  
-  
-              <li routerLinkActive="in" class="nav-item" *ngIf="userLoc=='Office'">
-                <!-- label-->
-                <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
-                  <div class="col-auto navbar-vertical-label"> Setup
-                  </div>
-                  <div class="col ps-0">
-                    <hr class="mb-0 navbar-vertical-divider" />
-                  </div>
+                    [routerLink]="['/shipmaster/shipMaintenanceReference/'+getLink(0)+'/'+getLink(0)]"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Procedure Maintenance
+                        Reference
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <!-- Ship Master Section End Here-->
+
+            <!-- PMS Setup Section Start Here-->
+            <li routerLinkActive="in" class="nav-item" *ngIf="userLoc=='Office'">
+              <!-- label-->
+              <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+                <div class="col-auto navbar-vertical-label"> Setup
                 </div>
-                <a class="nav-link dropdown-indicator" href="#pmsSetup" role="button" data-bs-toggle="collapse"
-                  aria-expanded="false" aria-controls="pmsSetup">
-                  <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                        class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS Setup</span>
-                  </div>
-                </a>
-                <ul class="nav collapse" id="pmsSetup" [ngClass]="{'show': routeUrl=='pmsHierarchy'}">
-                  <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" id="pmsHierarchy" class="nav-item" ><a class="nav-link"
-                      routerLink="/pmsHierarchy/pmsTemplate" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Hierarchy</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsSetupRights[1]?.viewRight" class="nav-item"><a class="nav-link" routerLink="/pmsHierarchy/pmssetup"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Set-up</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsSetupRights[2]?.viewRight" class="nav-item"><a class="nav-link"
-                      routerLink="/pmsHierarchy/postponeConfigComponent" aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Postpone Config</span>
-                      </div>
-                    </a>
-                  </li>
-                  <li routerLinkActive="active" *ngIf="pmsSetupRights[3]?.viewRight" class="nav-item"><a class="nav-link" routerLink="/pmsHierarchy/jSAmaster"
-                      aria-expanded="false">
-                      <div class="d-flex align-items-center"><span class="nav-link-text ps-1">JSA Master</span>
-                      </div>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-  
-  
-  
-  
-              <!--  <li routerLinkActive="active" class="nav-item">                  
+                <div class="col ps-0">
+                  <hr class="mb-0 navbar-vertical-divider" />
+                </div>
+              </div>
+              <a class="nav-link dropdown-indicator" href="#pmsSetup" role="button" data-bs-toggle="collapse"
+                [attr.aria-expanded]="routeUrl === 'pmsHierarchy'" aria-controls="pmsSetup">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span
+                      class="fas fa-cog"></span></span><span class="nav-link-text ps-1">PMS Setup</span>
+                </div>
+              </a>
+              <ul class="nav collapse" id="pmsSetup" [ngClass]="{'show': routeUrl=='pmsHierarchy'}">
+                <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" id="pmsHierarchy" class="nav-item"><a
+                    class="nav-link" routerLink="/pmsHierarchy/pmsTemplate" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Hierarchy</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsSetupRights[1]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/pmsHierarchy/pmssetup" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Set-up</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsSetupRights[2]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/pmsHierarchy/postponeConfigComponent" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Postpone Config</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="pmsSetupRights[3]?.viewRight" class="nav-item"><a class="nav-link"
+                    routerLink="/pmsHierarchy/jSAmaster" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">JSA Master</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <!-- PMS Setup Section End Here-->
+
+
+
+            <!--  <li routerLinkActive="active" class="nav-item">                  
   <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
   <div class="col-auto navbar-vertical-label">User
   </div>
@@ -495,144 +538,239 @@
   </li>
   </ul>
   </li> -->
-            </ul>
-          </div>
+          </ul>
         </div>
-      </nav>
-      <div class="content">
-        <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand-lg" data-move-target="#navbarVerticalNav"
-          data-navbar-top="combo">
-  
-          <button class="btn navbar-toggler-humburger-icon navbar-toggler me-1 me-sm-3" type="button"
-            data-bs-toggle="collapse" data-bs-target="#navbarVerticalCollapse" aria-controls="navbarVerticalCollapse"
-            aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggle-icon"><span
-                class="toggle-line"></span></span></button>
-          <a class="navbar-brand me-1 me-sm-3" href="index.html">
-            <div class="d-flex align-items-center"><img class="me-2" src="assets/img/logo.png" alt="" width="40" />
-              <!-- <span class="font-sans-serif">PMS</span> -->
-            </div>
-          </a>
-          <div class="collapse navbar-collapse scrollbar" id="navbarStandard">
-            <ul class="navbar-nav" data-top-nav-dropdowns="data-top-nav-dropdowns">
-              <li routerLinkActive="active" class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#"
-                  role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
-                  id="dashboards">Modules</a>
-                <div class="dropdown-menu dropdown-menu-card border-0 mt-0" aria-labelledby="dashboards">
-                  <div class="bg-white dark__bg-1000 rounded-3 py-2">
-                    <a *ngIf="PMS_View" class="dropdown-item link-600 fw-medium" routerLink="/pmsOverview/pmsOverview">PMS Link</a>
-                    <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" href="#">QHSE Link</a>                   
-                    <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" href="{{purchaseUrl}}/login?pms={{userId}}" target="_blank">Purchase Link</a>
-                           
-                    <a *ngIf="Crewlink_View" class="dropdown-item link-600 fw-medium" href="#">Crewlink</a>
-  
-  
-                    <a *ngIf="Administration_View" class="dropdown-item link-600 fw-medium"
-                      href="administration">Administration</a>
-                  </div>
-                </div>
-              </li>
-            </ul>
+      </div>
+    </nav>
+    <div class="content">
+      <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand-lg" data-move-target="#navbarVerticalNav"
+        data-navbar-top="combo">
+
+        <button class="btn navbar-toggler-humburger-icon navbar-toggler me-1 me-sm-3" type="button"
+          data-bs-toggle="collapse" data-bs-target="#navbarVerticalCollapse" aria-controls="navbarVerticalCollapse"
+          aria-expanded="false" aria-label="Toggle Navigation"><span class="navbar-toggle-icon"><span
+              class="toggle-line"></span></span></button>
+        <a class="navbar-brand me-1 me-sm-3" href="index.html">
+          <div class="d-flex align-items-center"><img class="me-2" src="assets/img/logo.png" alt="" width="40" />
+            <!-- <span class="font-sans-serif">PMS</span> -->
           </div>
-          <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">            
-            <li routerLinkActive="active" class="nav-item me-3">
-              <form [formGroup]="xyzForm">                
-              <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'" id="headerFleet" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
+        </a>
+        <div class="collapse navbar-collapse scrollbar" id="navbarStandard">
+          <ul class="navbar-nav" data-top-nav-dropdowns="data-top-nav-dropdowns">
+            <li routerLinkActive="active" class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#"
+                role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                id="dashboards">Modules</a>
+              <div class="dropdown-menu dropdown-menu-card border-0 mt-0" aria-labelledby="dashboards">
+                <div class="bg-white dark__bg-1000 rounded-3 py-2">
+                  <a *ngIf="PMS_View" class="dropdown-item link-600 fw-medium" routerLink="/pmsOverview/pmsOverview">
+                    PMS Link</a>
+                  <a *ngIf="QHSE_View" class="dropdown-item link-600 fw-medium" (click)="routeToQHSE()">QHSE Link</a>
+                  <a *ngIf="Purchase_View" class="dropdown-item link-600 fw-medium" (click)="routeToPurchase()"
+                    target="_blank">Purchase Link</a>
+                  <a *ngIf="Account_View" class="dropdown-item link-600 fw-medium" (click)="routeToPurchase()"
+                    target="_blank">Account Link</a>
+                  <a *ngIf="Crewlink_View" class="dropdown-item link-600 fw-medium" href="https://www.crewlinkasm.com/"
+                    target="_blank">Crewlink</a>
+                  <a *ngIf="Administration_View" class="dropdown-item link-600 fw-medium"
+                    [routerLink]="['/administration/users/' + getLink(0)]">Administration</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
+          <li routerLinkActive="active" class="nav-item me-3">
+            <form [formGroup]="xyzForm" id="headerFleet">
+              <select
+                class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1"
+                style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'" formControlName="fleetId"
+                (change)="filteredVessels($any($event.target).value)">
                 <option selected="" value="" disabled>Select Vessel Group</option>
                 <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
                   {{item.fleetName | titlecase}}
                 </option>
-              </select> 
-
+              </select>
             </form>
-            </li>      
-              <li routerLinkActive="active" class="nav-item me-2">
-                <form [formGroup]="xyzForm">
-              <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'" id="headerVessel"  formControlName="vesselId" (change)="filteredData()">
+          </li>
+          <li routerLinkActive="active" class="nav-item me-2">
+            <form [formGroup]="xyzForm" id="headerVessel">
+              <select class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent
+                 shadow-none ps-1" style="background-position: right 0.1rem center;" *ngIf="targetLoc=='Office'"
+                formControlName="vesselId" (change)="filteredData()">
                 <option value="0" disabled>Select Ship</option>
                 <option *ngFor="let item of vessels" value="{{item.vesselId}}">
                   {{item.vesselName | titlecase}}
                 </option>
               </select>
             </form>
-            </li>
-&nbsp;
-            <li routerLinkActive="active" class="nav-item"  *ngIf="targetLoc=='Office'">
-           
-
-              <a class="nav-link px-0 fs-2 me-3" id="btnRefresh" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" *ngIf="targetLoc=='Office'" 
+          </li>
+          &nbsp;
+          <li routerLinkActive="active" class="nav-item" *ngIf="targetLoc=='Office'" id="btnRefresh">
+            <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
               aria-expanded="false" (click)="refreshVessel()">
               <div class="fas fa-sync" data-fa-transform="shrink-6"></div>
             </a>
-            </li>
-            <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span>
-            <li routerLinkActive="active" class="nav-item">
-              <div class="theme-control-toggle fa-icon-wait px-2">
-                <input class="form-check-input ms-0 theme-control-toggle-input" id="themeControlToggle" type="checkbox"
-                  data-theme-control="theme" value="dark" />
-                <label class="mb-0 theme-control-toggle-label theme-control-toggle-light" for="themeControlToggle"
-                  data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to light theme"><span
-                    class="fas fa-sun fs-0"></span></label>
-                <label class="mb-0 theme-control-toggle-label theme-control-toggle-dark" for="themeControlToggle"
-                  data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to dark theme"><span
-                    class="fas fa-moon fs-0"></span></label>
-              </div>
-            </li>
-  
-            <li class="nav-item dropdown">
-              <a class="nav-link notification-indicator notification-indicator-info px-0 fa-icon-wait" href="#"
-                id="navbarDropdownNotifications" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
-                aria-expanded="false">
-                <div class="fas fa-bell" data-fa-transform="shrink-6" style="font-size: 33px;"></div>
-              </a>
-  
-              <div class="dropdown-menu dropdown-menu-end py-0" aria-labelledby="navbarDropdownNotifications">
-                <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                  <div style="max-height: 40vh!important; overflow-y: scroll;">
-                  <div *ngFor="let item of notifications;">
-                    <a [routerLink]="[item.pageUrl]"
-                      class="dropdown-item">{{item.notification}}<small>({{item.count}})</small></a>
-                    <div class="dropdown-divider"></div>
-                  </div>
-                </div>
-                </div>
-              </div>
-  
-            </li>
-  
-            <li routerLinkActive="active" class="nav-item dropdown"><a class="nav-link pe-0" id="navbarDropdownUser"
-                href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <div class="avatar avatar-xl" (mouseenter)="mouseEnter('div a') ">
-                  <img class="rounded-circle" src="assets/img/avatar.png" alt="" />
-  
-                </div>
-              </a>
-              <div class="dropdown-menu dropdown-menu-end py-0" aria-labelledby="navbarDropdownUser">
-                <div class="bg-white dark__bg-1000 rounded-2 py-2">
-                  <a class="dropdown-item">{{userName}}<br><small>{{designation}}</small></a>
-                  <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="#changePassModal" data-bs-toggle="modal" aria-expanded="false">Change
-                    Password</a>
+          </li>
+          <span class="m-r-5" *ngIf="targetLoc=='Office'" id="headerLineId">|</span>
+          <li routerLinkActive="active" class="nav-item">
+            <div class="theme-control-toggle fa-icon-wait px-2">
+              <input class="form-check-input ms-0 theme-control-toggle-input" id="themeControlToggle" type="checkbox"
+                data-theme-control="theme" value="dark" />
+              <label class="mb-0 theme-control-toggle-label theme-control-toggle-light" for="themeControlToggle"
+                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to light theme"><span
+                  class="fas fa-sun fs-0"></span></label>
+              <label class="mb-0 theme-control-toggle-label theme-control-toggle-dark" for="themeControlToggle"
+                data-bs-toggle="tooltip" data-bs-placement="bottom" title="Switch to dark theme"><span
+                  class="fas fa-moon fs-0"></span></label>
+            </div>
+          </li>
 
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" *ngIf="this.sepValid === false" href="#SEPPassModal" data-bs-toggle="modal" aria-expanded="false">Support
-                     </a>
+          <!-- ALERT MESSAGE -->
+          <li routerLinkActive="active" class="nav-item dropdown">
+            <a class="nav-link notification-indicator-info px-0 fa-icon-wait" role="button" pTooltip="Alert"
+              tooltipPosition="bottom" id="navbarDropdownAlert" data-bs-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <span class="fa fa-exclamation-triangle fa-sm" data-fa-transform="shrink-6"
+                style="font-size: 29px;"></span></a>
 
-
-                  <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="#userProfileModal" data-bs-toggle="modal" aria-expanded="false">Profile
-                    &amp; account</a>
-                  <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" type="button" (click)="openFleetModal()" data-bs-toggle="modal"
-                    matTooltip="User Fleets" aria-expanded="false">Vessel Groups</a>
-                  <div class="dropdown-divider"></div>
-  
-                  <a class="dropdown-item" (click)="logout()">Logout</a>
+            <div class="dropdown-menu dropdown-menu-end py-0 resizable-dropdown" aria-labelledby="navbarDropdownAlert"
+              style="max-height: 80vh !important;">
+              <div class="card-header text-dark card-title" (click)="$event.stopPropagation()">Alert</div>
+              <div class="card-body pt-0 bg-white dark__bg-1000 rounded-2 alertTable">
+                <div *ngIf="alert.length != 0">
+                  <p-table [value]="alert" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 400px)"
+                    [(selection)]="selectedAlerts" dataKey="alertId" [customSort]="true">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th
+                          style="width:5px !important; padding: 0.1rem 0.5rem; background-color: var(--pms-table-bg) !important;">
+                          <p-tableHeaderCheckbox (click)="$event.stopPropagation()"></p-tableHeaderCheckbox>
+                        </th>
+                        <th style="padding: 0.1rem 0.5rem; background-color: var(--pms-table-bg) !important;
+                                 color: var(--pms-headings-color) !important; ">
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Select all
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <td style="background-color: var(--pms-table-bg) !important;">
+                          <p-tableCheckbox [value]="data" (click)="$event.stopPropagation()"></p-tableCheckbox>
+                        </td>
+                        <td style="background-color: var(--pms-table-bg) !important;">
+                          <a (click)="goToApprovalPage(data)" type="button"
+                            style="color: #2c7be5;text-decoration: none;">{{data.notification}}</a>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <a class="btn btn-primary mt-2" (click)="clearAlert()">Clear</a>
+                </div>
+                <div *ngIf="this.alert.length == 0">
+                  <table class="p-datatable-table p-datatable-scrollable-table ng-star-inserted">
+                    <tr>
+                      <td style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </table>
                 </div>
               </div>
-            </li>
-          </ul>
-        </nav>
-        <!-- <div class="card mb-3">
+            </div>
+          </li>
+          <!-- END -->
+
+          <!-- NOTIFICATION MESSAGE -->
+          <li routerLinkActive="active" class="nav-item dropdown">
+            <a class="nav-link notification-indicator-info px-0 fa-icon-wait" role="button" pTooltip="Notifications"
+              tooltipPosition="bottom" id="navbarDropdownNotification" data-bs-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false">
+              <span class="fas fa-bell fa-lg" data-fa-transform="shrink-6" style="font-size: 34px;"></span></a>
+
+            <div class="dropdown-menu dropdown-menu-end py-0 resizable-dropdown"
+              aria-labelledby="navbarDropdownNotification">
+              <div class="card-header text-dark card-title" (click)="$event.stopPropagation()">Notifications</div>
+              <div class="card-body dark__bg-1000 rounded-2 alertTable pt-0">
+                <div *ngIf="notifications?.length != 0">
+                  <p-table [value]="notifications" [rowHover]="true" [scrollable]="true"
+                    scrollHeight="calc(100vh - 400px)" [(selection)]="selectedNotifications" dataKey="notificationId"
+                    [customSort]="true">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th
+                          style="width:5px !important;padding: 0.1rem 0.5rem; background-color: var(--pms-table-bg) !important;">
+                          <p-tableHeaderCheckbox (click)="$event.stopPropagation()"></p-tableHeaderCheckbox>
+                        </th>
+                        <th style="padding: 0.1rem 0.5rem; background-color: var(--pms-table-bg) !important;
+                               color: var(--pms-headings-color) !important;">
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Select all
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <td style="background-color: var(--pms-table-bg) !important;">
+                          <p-tableCheckbox [value]="data" (click)="$event.stopPropagation()"></p-tableCheckbox>
+                        </td>
+                        <td style="background-color: var(--pms-table-bg) !important;">
+                          <a (click)="goToNotificationPage(data); $event.stopPropagation();" type="button"
+                            [ngClass]="{'text-danger': !data.isNotificationRead}"
+                            style="color: #2c7be5;text-decoration: none;">{{data.notification}}</a>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <a class="btn btn-primary mt-2" (click)="clearNotification(); $event.stopPropagation();">Clear</a>
+                </div>
+                <div *ngIf="notifications && notifications.length === 0">
+                  <table class="p-datatable-table p-datatable-scrollable-table ng-star-inserted">
+                    <tr>
+                      <td style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </li>
+          <!-- END -->
+
+          <li routerLinkActive="active" class="nav-item dropdown"><a class="nav-link pe-0" id="navbarDropdownUser"
+              href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <div class="avatar avatar-xl" (mouseenter)="mouseEnter('div a') ">
+                <img class="rounded-circle" src="assets/img/avatar.png" alt="" />
+
+              </div>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end py-0" aria-labelledby="navbarDropdownUser">
+              <div class="bg-white dark__bg-1000 rounded-2 py-2">
+                <a class="dropdown-item">{{userName}}<br><small>{{designation}}</small></a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#changePassModal" data-bs-toggle="modal" aria-expanded="false">Change
+                  Password</a>
+
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" *ngIf="this.sepValid === false" href="#SEPPassModal" data-bs-toggle="modal"
+                  aria-expanded="false">Support
+                </a>
+
+
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#userProfileModal" data-bs-toggle="modal" aria-expanded="false">Profile
+                  &amp; account</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" type="button" (click)="openFleetModal()" data-bs-toggle="modal"
+                  matTooltip="User Fleets" aria-expanded="false">Vessel Groups</a>
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" (click)="logout()">Logout</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <!-- <div class="card mb-3">
   <div class="card-body bg-light p-2">
   <ul class="nav nav-pills font-small-2">
    <li routerLinkActive="active"  class="nav-item"><a class="nav-link active p-2" routerLink="/master/category">Category Master</a></li>
@@ -645,25 +783,25 @@
   </ul>
   </div>
   </div> -->
-  
-        <router-outlet></router-outlet>
-  
-  
-        <footer class="footer">
-          <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
-            <div class="col-12 col-sm-auto text-center">
-              <p class="mb-0 text-600">Copyright © 2023, All rights reserved.</p>
-            </div>
+
+      <router-outlet></router-outlet>
+
+
+      <footer class="footer">
+        <div class="row g-0 justify-content-between fs--1 mt-4 mb-3">
+          <div class="col-12 col-sm-auto text-center">
+            <p class="mb-0 text-600">Copyright © 2023, All rights reserved.</p>
           </div>
-        </footer>
-      </div>
-  
-  
+        </div>
+      </footer>
     </div>
-  </main>
 
 
-  <div class="modal fade" id="changePassModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  </div>
+</main>
+
+
+<div class="modal fade" id="changePassModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true">
   <div class="modal-dialog mt-6" role="document">
     <div class="modal-content border-0">
@@ -679,7 +817,8 @@
               <div class="col-md-12 mb-2">
                 <div class="form-group">
                   <label>Old Password <span class="astrik">*</span></label>
-                  <input type="password" class="form-control" formControlName="oldPass" [value]="fm.oldPass.value">
+                  <input type="password" class="form-control" formControlName="oldPass" [value]="fm.oldPass.value"
+                    autocomplete="current-password">
                   <!-- <span *ngIf="fm.oldPass.invalid && (fm.oldPass.dirty || fm.oldPass.touched)" class="error-msg">old
 Password is required</span> -->
                 </div>
@@ -691,7 +830,7 @@ Password is required</span> -->
               <div class="col-md-12 mb-2">
                 <div class="form-group">
                   <label>New Password <span class="astrik">*</span></label>
-                  <input type="password" class="form-control" formControlName="newpassword">
+                  <input type="password" class="form-control" formControlName="newpassword" autocomplete="new-password">
                   <span *ngIf="fm.newpassword.errors?.required && (fm.newpassword.dirty || fm.newpassword.touched)"
                     class="error-msg">new password is required</span>
                   <span class="error-msg" style="color: maroon;"
@@ -707,9 +846,8 @@ Password is required</span> -->
               <div class="col-md-12 mb-2">
                 <div class="form-group">
                   <label>Confirm Password <span class="astrik">*</span></label>
-                  <input type="password" class="form-control" (input)="comparePwd()" formControlName="confirmpassword">
-
-
+                  <input type="password" class="form-control" (input)="comparePwd()" formControlName="confirmpassword"
+                    autocomplete="new-password">
                   <span class="error-msg" *ngIf="notMatched"> confirm password did not match
                   </span>
                 </div>
@@ -839,7 +977,7 @@ Password is required</span> -->
                   <div class="col-sm">
                     <fieldset class="form-group mb-0">
                       <input type="text" class="form-control form-small" required formControlName="fleetName" id="abc"
-                        placeholder="Fleet Name"  maxlength="30" noWhiteSpace>
+                        placeholder="Fleet Name" maxlength="30" noWhiteSpace>
                     </fieldset>
                   </div>
                   <div class="col-sm">
@@ -869,52 +1007,52 @@ Password is required</span> -->
             <div class="row">
               <div class="col-lg-12">
                 <div class="table-responsive scrollbar">
-                  <p-table #dt1 [value]="userFleetdataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="fleetName" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
-                  [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack" 
-                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                  [paginator]="true" 
-                   currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-                  >
+                  <p-table #dt1 [value]="userFleetdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                    dataKey="fleetName" [resizableColumns]="true" [rows]="20" [showCurrentPageReport]="true"
+                    [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
 
-                  <ng-template pTemplate="header">
-                    <tr>
-                      <!-- <th style="width:50px !important;">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <!-- <th style="width:50px !important;">
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                     </th> -->
-          
-                      <th pSortableColumn="fleetName" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
+
+                        <th pSortableColumn="fleetName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
                             Vessel Group Name
-                          <p-columnFilter type="text" field="fleetName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="fleetName"></p-sortIcon>
-                        </div>      
-                      </th>
-                      <th pSortableColumn="vessels" pResizableColumn >
-                        <div class="p-d-flex p-jc-between p-ai-center">
+                            <p-columnFilter type="text" field="fleetName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="fleetName"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="vessels" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
                             Vessel List
-                          <p-columnFilter type="text" field="vessels" display="menu"></p-columnFilter>
-                          <p-sortIcon field="vessels"></p-sortIcon>
-                        </div>      
-                      </th>
-                    </tr>
-                  </ng-template>
-                  <ng-template pTemplate="body" let-data>
-                    <tr>
-                      <!-- <td>
+                            <p-columnFilter type="text" field="vessels" display="menu"></p-columnFilter>
+                            <p-sortIcon field="vessels"></p-sortIcon>
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr>
+                        <!-- <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td> -->
 
-                    <td>
-                        <a (click)="Updatedata(data.userFleetId)" class="accordion-btn show px-2 m-r-5" type="button"
-                          data-bs-toggle="collapse" data-bs-target="#collapseFleet" aria-expanded="true"
-                          aria-controls="collapseFleet" *ngIf="data.fleetName!='Default Vessels'">{{data.fleetName}}</a>    
+                        <td>
+                          <a (click)="Updatedata(data.userFleetId)" class="accordion-btn show px-2 m-r-5" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#collapseFleet" aria-expanded="true"
+                            aria-controls="collapseFleet"
+                            *ngIf="data.fleetName!='Default Vessels'">{{data.fleetName}}</a>
                           <span *ngIf="data.fleetName=='Default Vessels'">{{data.fleetName}}</span>
-                    </td>
-                    <td>
-                        <span> {{getvessels(data.vessels)}}</span>          
-                    </td>
-                    </tr>
-                  </ng-template>
+                        </td>
+                        <td>
+                          <span> {{getvessels(data.vessels)}}</span>
+                        </td>
+                      </tr>
+                    </ng-template>
                   </p-table>
                 </div>
               </div>
@@ -930,37 +1068,37 @@ Password is required</span> -->
 
 
 <div class="modal fade" id="SEPPassModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-aria-hidden="true">
-<div class="modal-dialog mt-6" role="document">
-  <div class="modal-content border-0">
-    <form [formGroup]="sepPassForm" (ngSubmit)="addSEPHandler()">
-      <div class="modal-header">
-        <h5 class="modal-title" id="SEPPassLabel">Support Login
-          <!-- <small class="font-small">All fields marked with * are required</small> -->
-        </h5>
-      </div>
-      <div class="modal-body" style="font-weight: 400;">
-        <div class="form">
-         
+  aria-hidden="true">
+  <div class="modal-dialog mt-6" role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="sepPassForm" (ngSubmit)="addSEPHandler()">
+        <div class="modal-header">
+          <h5 class="modal-title" id="SEPPassLabel">Support Login
+            <!-- <small class="font-small">All fields marked with * are required</small> -->
+          </h5>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
 
-          <div class="row">
-            <div class="col-md-12 mb-2">
-              <div class="form-group">
-                <label>SEP Password <span class="astrik">*</span></label>
-                <input type="password" class="form-control disable-class" formControlName="sepPassword">                
+
+            <div class="row">
+              <div class="col-md-12 mb-2">
+                <div class="form-group">
+                  <label>SEP Password <span class="astrik">*</span></label>
+                  <input type="password" class="form-control disable-class" formControlName="sepPassword">
+                </div>
               </div>
             </div>
+
           </div>
-          
         </div>
-      </div>
-      <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
-        <button type="button" class="btn btn-secondary" (click)="closeSEPModal()" data-mdb-dismiss="modal">
-          Close
-        </button>
-        <button type="submit" class="btn btn-primary" [class.disabled]="sepPassForm.invalid">Submit</button>
-      </div>
-    </form>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+          <button type="button" class="btn btn-secondary" (click)="closeSEPModal()" data-mdb-dismiss="modal">
+            Close
+          </button>
+          <button type="submit" class="btn btn-primary" [class.disabled]="sepPassForm.invalid">Submit</button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
 </div>

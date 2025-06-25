@@ -25,7 +25,7 @@ export class AddShipMaintenanceProcedureComponent implements OnInit{
   @ViewChild('attachments') fileInput: ElementRef;rights: RightsModel;
   pageNumber: number = 0;
 
-  rows: number = 20;
+  rows: number = 200;
   atttachmentTotal: any;
   constructor(private fb: FormBuilder,private route: ActivatedRoute,private shipmasterService: ShipmasterService,private swal: SwalToastService,private userManagementService: UserManagementService,public typemasterservice:TypemasterService,private router: Router,) { }
 

@@ -28,12 +28,12 @@ export class CounterUpdateComponent implements OnInit {
   searchForm: FormGroup;
   fullVesselList: any;
   counterUpdateForm: FormGroup;
-  pageSizeOptions: number[] = [20, 40, 60, 100]; pageTotal: number;
+  pageSizeOptions: number[] = [200, 400, 600, 1000]; pageTotal: number;
   dataSource: any[];
   manualHours: any;
   myFleet: any;
   counterName: any;
-  pageSize = 20;
+  pageSize = 200;
   lastUpdateDate: any;
   defaultFleetId: any;
   currentCounter: any;
@@ -47,7 +47,7 @@ export class CounterUpdateComponent implements OnInit {
   SiteVesselName: string;
   lastUpdateDate2: any;
   pageNumber: number = 0;
-  rows: number = 20;
+  rows: number = 200;
   FleetId: string | null;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,private ngxUiLoaderService:NgxUiLoaderService) { }
@@ -332,16 +332,16 @@ export class CounterUpdateComponent implements OnInit {
     this.counterName = '';
     $("#openModal").modal('hide');
   }
-  onSubmit() {
-    
+
+  onSubmit() {    
     var duration = moment.duration(moment(this.cufm.counterUpdateDate.value).diff(moment(this.lastUpdateDate2)));
 
     var days = duration.asDays();
    
      var daysAvg=(this.cufm.currentCounter.value-this.lastCounter)/days
 
-    if (this.lastCounter >= this.cufm.currentCounter.value) {
-      this.swal.error('Please enter the current counter value greater then last counter');
+    if (this.lastCounter > this.cufm.currentCounter.value) {
+      this.swal.error('Current counter value cannot be less than previous counter value.');
       return;
     }
     // if (this.cufm.currentCounter.value-this.lastCounter>50000 ) {

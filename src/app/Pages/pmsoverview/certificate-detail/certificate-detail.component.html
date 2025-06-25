@@ -34,9 +34,10 @@
               <span style="color: #0066d9; font-weight: 800; float: right;">
                 <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{this.VesselName}}
 
-                <a type="button" *ngIf="ShowAddButton==true && targetLoc!='Vessel'" class="accordion-btn collapsed px-2 m-r-1"
-                  data-bs-toggle="tooltip" data-bs-placement="top" aria-label="" pTooltip="Add" (click)="openModal()"
-                  tooltipPosition="bottom"><i class="fas fa-plus text-primary"></i></a>
+                <a type="button" *ngIf="ShowAddButton==true && targetLoc!='Vessel'"
+                  class="accordion-btn collapsed px-2 m-r-1" data-bs-toggle="tooltip" data-bs-placement="top"
+                  aria-label="" pTooltip="Add" (click)="openModal()" tooltipPosition="bottom"><i
+                    class="fas fa-plus text-primary"></i></a>
               </span>
             </h4>
           </div>
@@ -101,10 +102,10 @@
                 <h6 class="text-900 mb-2">&nbsp;</h6>
                 <div class="form-check form-check-inline">
                   <input class="form-check-input" id="" type="checkbox" formControlName="isFlagStateSpecific" readonly>
-                  <label class="form-check-label" for="">Is Flag State Specific 
+                  <label class="form-check-label" for="">Is Flag State Specific
                     <!-- <b>
                       {{this.flagName?'('+this.flagName+')':''}}</b> -->
-                    </label>
+                  </label>
 
                 </div>
               </div>
@@ -139,89 +140,89 @@
             </div>
             <div class="row mb-1" *ngIf="this.crfm.isPortSpecific.value==true">
               <div class="col-md-12 mb-1">
-              <p-table #dt1 [value]="portData" [rowHover]="true" [scrollable]="true"dataKey="locationName" [resizableColumns]="true"
-        [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
-        styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
-        <ng-template pTemplate="header">
-          <tr>
-            <th pSortableColumn="actionType" pResizableColumn>
+                <p-table #dt1 [value]="portData" [rowHover]="true" [scrollable]="true" dataKey="locationName"
+                  [resizableColumns]="true" [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
+                  styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="actionType" pResizableColumn>
 
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Type
-                <p-columnFilter type="text" field="actionType" display="menu"></p-columnFilter>
-                <p-sortIcon field="actionType"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="locationName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Type
+                          <p-columnFilter type="text" field="actionType" display="menu"></p-columnFilter>
+                          <p-sortIcon field="actionType"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="locationName" pResizableColumn>
 
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Port
-                <p-columnFilter type="text" field="locationName" display="menu"></p-columnFilter>
-                <p-sortIcon field="locationName"></p-sortIcon>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Port
+                          <p-columnFilter type="text" field="locationName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="locationName"></p-sortIcon>
+                        </div>
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        {{data.actionType}}
+                      </td>
+                      <td>
+                        {{data.locationName}}
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
               </div>
-            </th>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-data>
-          <tr>
-            <td>
-              {{data.actionType}}      
-          </td>
-          <td>
-            {{data.locationName}}      
-        </td>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage">
-          <tr>
-            <td colspan="7" style="text-align: center;">No Data found.</td>
-          </tr>
-        </ng-template>
-        </p-table>
-          </div>
             </div>
             <div class="row mb-1" *ngIf="this.crfm.isFlagStateSpecific.value==true">
               <div class="col-md-12 mb-1">
-              <p-table #dt1 [value]="flagData" [rowHover]="true" [scrollable]="true"dataKey="flagStateName" [resizableColumns]="true"
-        [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
-        styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
-        <ng-template pTemplate="header">
-          <tr>
-            <th pSortableColumn="actionType" pResizableColumn>
+                <p-table #dt1 [value]="flagData" [rowHover]="true" [scrollable]="true" dataKey="flagStateName"
+                  [resizableColumns]="true" [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
+                  styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="actionType" pResizableColumn>
 
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Type
-                <p-columnFilter type="text" field="actionType" display="menu"></p-columnFilter>
-                <p-sortIcon field="actionType"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="flagStateName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Type
+                          <p-columnFilter type="text" field="actionType" display="menu"></p-columnFilter>
+                          <p-sortIcon field="actionType"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="flagStateName" pResizableColumn>
 
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Flag State
-                <p-columnFilter type="text" field="flagStateName" display="menu"></p-columnFilter>
-                <p-sortIcon field="flagStateName"></p-sortIcon>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Flag State
+                          <p-columnFilter type="text" field="flagStateName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="flagStateName"></p-sortIcon>
+                        </div>
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        {{data.actionType}}
+                      </td>
+                      <td>
+                        {{data.flagStateName}}
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
               </div>
-            </th>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-data>
-          <tr>
-            <td>
-              {{data.actionType}}      
-          </td>
-          <td>
-            {{data.flagStateName}}      
-        </td>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage">
-          <tr>
-            <td colspan="7" style="text-align: center;">No Data found.</td>
-          </tr>
-        </ng-template>
-        </p-table>
-      </div>
             </div>
 
 
@@ -251,9 +252,9 @@
 
               <p-table #dt1 [value]="dataSourceRenewalHistory" [rowHover]="true" [scrollable]="true"
                 scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateHistoryId" [resizableColumns]="true"
-                [rows]="10" responsiveLayout="stack" [showCurrentPageReport]="true"
+                [rows]="100" responsiveLayout="stack" [showCurrentPageReport]="true"
                 currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-                [rowsPerPageOptions]="[10,20,40,60]" responsiveLayout="stack" [paginator]="true"
+                [rowsPerPageOptions]="[100,200,400,600]" responsiveLayout="stack" [paginator]="true"
                 styleClass="minHeight p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
                 <ng-template pTemplate="header">
                   <tr>
@@ -298,8 +299,9 @@
                         <p-sortIcon field="actionType"></p-sortIcon>
                       </div>
                     </th>
-                    
-                    <th pSortableColumn="atachmentURL" pResizableColumn style="min-width: 70px !important;" *ngIf="(targetLoc!='Vessel' && IsCertificateLocked==true) || (targetLoc=='Vessel' && IsCertificateLocked!=true)">
+
+                    <th pSortableColumn="atachmentURL" pResizableColumn style="min-width: 70px !important;"
+                      *ngIf="(targetLoc!='Vessel' && IsCertificateLocked==true) || (targetLoc=='Vessel' && IsCertificateLocked!=true)">
                       <div class="p-d-flex p-jc-between p-ai-center">
                         Actions
                       </div>
@@ -307,8 +309,8 @@
                   </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
-                  <tr [ngClass]="{'highlight': (data.vesselCertificateHistoryId==selectedIndex)}"(click)="viewPDF(data.atachmentURL, data.remarks,data.vesselCertificateHistoryId)"
-                  >
+                  <tr [ngClass]="{'highlight': (data.vesselCertificateHistoryId==selectedIndex)}"
+                    (click)="viewPDF(data.atachmentURL, data.remarks,data.vesselCertificateHistoryId)">
                     <td>
                       {{data.certificateNumber}}
                     </td>
@@ -324,7 +326,8 @@
                     <td>
                       {{data.actionType}}
                     </td>
-                    <td *ngIf="(targetLoc!='Vessel' && IsCertificateLocked==true) || (targetLoc=='Vessel' && IsCertificateLocked!=true)">
+                    <td
+                      *ngIf="(targetLoc!='Vessel' && IsCertificateLocked==true) || (targetLoc=='Vessel' && IsCertificateLocked!=true)">
                       <button *ngIf="data.isEditable==true"
                         class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-pms-primary"
                         type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true"
@@ -341,20 +344,20 @@
 
                         <a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
                           data-bs-toggle="tooltip" *ngIf="data.isEditable==true" data-bs-placement="top" aria-label=""
-                           (click)="getEditModalHistory(data.vesselCertificateHistoryId)"
-                          ><i class="fas fa-edit text-primary"></i> Edit Certificate</a>
+                          (click)="getEditModalHistory(data.vesselCertificateHistoryId)"><i
+                            class="fas fa-edit text-primary"></i> Edit Certificate</a>
 
                         <a *ngIf="data.isEditable==true && targetLoc!='Vessel'" type="button"
                           class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
-                          data-bs-placement="top" aria-label="" 
-                          (click)="removeRenewalHistory(data.vesselCertificateHistoryId)" ><i
+                          data-bs-placement="top" aria-label=""
+                          (click)="removeRenewalHistory(data.vesselCertificateHistoryId)"><i
                             class="fas fa-trash text-danger me-2"></i>Remove Certificate</a>
 
                         <a *ngIf="data.isEditable==true" type="button"
                           class="accordion-btn collapsed px-2 m-r-1 dropdown-item" data-bs-toggle="tooltip"
-                          data-bs-placement="top" aria-label="" 
-                          (click)="getEditModalData(data.actionType,data.vesselCertificateHistoryId)"
-                          ><i class="fas fa-sync-alt me-2"></i>Renew Certificate</a>
+                          data-bs-placement="top" aria-label=""
+                          (click)="getEditModalData(data.actionType,data.vesselCertificateHistoryId)"><i
+                            class="fas fa-sync-alt me-2"></i>Renew Certificate</a>
                         <!-- <div class="dropdown-divider"></div> -->
                         <!-- <a class="dropdown-item" href="#">Stock Reconciliation</a> -->
                         <!-- <div class="dropdown-divider"></div> -->
@@ -362,7 +365,10 @@
                   <div class="dropdown-divider"></div>
                   <a class="dropdown-item" href="#">Auto New Requisition</a> -->
                       </div>
-
+<a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
+                          data-bs-toggle="tooltip" *ngIf="data.isEditable!=true" data-bs-placement="top" aria-label=""
+                          (click)="getEditModalHistory(data.vesselCertificateHistoryId)"><i
+                            class="fas fa-edit text-primary"></i></a>
 
                     </td>
                   </tr>
@@ -377,7 +383,7 @@
           </div>
         </div>
       </div>
-      <div class="col-md-5" >
+      <div class="col-md-5">
         <div class="row g-3 mt-3">
           <div class="col-md-12">
             <div class="card-header bg-light border">
@@ -387,14 +393,13 @@
                   </h5>
                 </div>
                 <div class="col-auto ms-auto">
-                   <a class="fs--2" *ngIf="urlToOpen!=null" href="{{urlToOpen}}" 
-                   target="_blank">Open in New tab </a>
+                  <a class="fs--2" *ngIf="urlToOpen!=null" href="{{urlToOpen}}" target="_blank">Open in New tab </a>
                 </div>
               </div>
             </div>
-            <div class="card-body text-center border abc">             
+            <div class="card-body text-center border abc">
               <p style="text-align: left; font-size: 0.90rem; padding: 10px;">Remarks: {{remarkstoShow}}</p>
-               
+
               <div class="row g-3 mt-3" style="min-height: 70vh !important">
                 <div class="col-md-12">
                   <iframe width="100%" height="100%" frameBorder="0" [src]="urlSafe"></iframe>
@@ -452,7 +457,7 @@
                   <h6 class="text-900 mb-2">Certificate Number</h6>
                   <input type="text" class="form-control form-small" formControlName="certificateNumber">
                 </div>
-               
+
 
 
 
@@ -476,52 +481,45 @@
 
                   </fieldset>
                 </div>
-                <div  *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
+                <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag</h6>
                   <fieldset class="form-group mb-0">
-                  <div class="dropdownwithset">
-                    <p-dropdown 
-                    [options]="flags"
-                    optionLabel="flagStateName"
-                    dataKey="flagStateId" 
-                     optionValue="flagStateId"
-                    formControlName="flagStateId"
-                    [filter]="true"
-                    filterBy="flagStateName"
-                    [showClear]="true"
-                    placeholder="Select Flag State Type">
-                    <ng-template pTemplate="flags" let-selectedOption>
-                      <div class="flex align-items-center gap-2">
-                          <div>{{ selectedOption.flagStateName }}</div>
-                      </div>
-                  </ng-template>
-                  <ng-template let-country pTemplate="item">
-                    <div class="flex align-items-center gap-2">
-                        <div>{{ country.flagStateName }}</div>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId"
+                        optionValue="flagStateId" formControlName="flagStateId" [filter]="true" filterBy="flagStateName"
+                        [showClear]="true" placeholder="Select Flag State Type">
+                        <ng-template pTemplate="flags" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.flagStateName }}</div>
+                          </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ country.flagStateName }}</div>
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
                     </div>
-                </ng-template>        
-                  </p-dropdown>
-                </div>
                   </fieldset>
                 </div>
 
-                <div  *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
+                <div *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Port</h6>
 
                   <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
                     <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
-                         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
-                         >
-                         <ng-template let-selected pTemplate="item">
-                             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-                                 <div>
-                                   {{selected.locationName}}
-                                 </div>
-                             </div>
-                         </ng-template>
-                     </p-autoComplete> 
-     
-                 </fieldset>
+                      styleClass="d-block dropdownwithset" [suggestions]="selected"
+                      (completeMethod)="searchPorts($event)" (onSelect)="getEngPostss($event.value)">
+                      <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                          <div>
+                            {{selected.locationName}}
+                          </div>
+                        </div>
+                      </ng-template>
+                    </p-autoComplete>
+
+                  </fieldset>
 
 
                 </div>
@@ -645,20 +643,18 @@
                     maxlength="5000" formControlName="intermediateRemarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
                 </div>
-                <div class="col-md-12 mb-3"
-                  *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true">
+                <div class="col-md-12 mb-3" *ngIf="this.fm.actionType.value=='Interim' && this.Initial==true">
                   <h6 class="text-900 mb-2">Interim Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Interim Remarks"
                     maxlength="5000" formControlName="renewalRemarks"></textarea>
                   <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
                 </div>
-                <div class="col-md-12 mb-3"
-                *ngIf="this.fm.actionType.value=='Short Term' && this.Shortterm==true">
-                <h6 class="text-900 mb-2">Short Term Remarks</h6>
-                <textarea class="form-control" style="min-height: 100px;" placeholder="Short Term Remarks"
-                  maxlength="5000" formControlName="renewalRemarks"></textarea>
-                <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
-              </div>
+                <div class="col-md-12 mb-3" *ngIf="this.fm.actionType.value=='Short Term' && this.Shortterm==true">
+                  <h6 class="text-900 mb-2">Short Term Remarks</h6>
+                  <textarea class="form-control" style="min-height: 100px;" placeholder="Short Term Remarks"
+                    maxlength="5000" formControlName="renewalRemarks"></textarea>
+                  <!-- <input type="text" class="form-control form-small" formControlName="intermediateRemarks" readonly> -->
+                </div>
 
 
               </div>
@@ -731,51 +727,51 @@
               </div>
               <div class="row">
                 <div *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Short Term'"
-                  class="col-md-6 mb-3">                
+                  class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Issue Date</h6>
                   <input type="date" class="form-control form-small" formControlName="issueDate"
                     [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
                 </div>
                 <div class="col-md-6 mb-3"
                   *ngIf="this.rfm.actionType.value=='Definitive' || this.rfm.actionType.value=='Short Term'">
-                  <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Expiry Date</h6>  
+                  <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Expiry Date</h6>
                   <input type="date" class="form-control form-small" formControlName="expiryDate">
                 </div>
                 <div *ngIf="this.rfm.actionType.value=='Annual' || this.rfm.actionType.value=='Intermediate'"
                   class="col-md-6 mb-3">
-                  <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Carried Date</h6>                
+                  <h6 class="text-900 mb-2">{{this.rfm.actionType.value}} Carried Date</h6>
                   <input type="date" class="form-control form-small" formControlName="issueDate"
                     [max]="currentDate | date:'yyyy-MM-dd'" (change)="CalculateDates()">
                 </div>
                 <div *ngIf="this.rfm.actionType.value=='Annual'|| this.rfm.actionType.value=='Intermediate'"
                   class="col-md-6 mb-3">
-                  <h6 class="text-900 mb-2">Next {{this.rfm.actionType.value}} Date</h6>                 
+                  <h6 class="text-900 mb-2">Next {{this.rfm.actionType.value}} Date</h6>
                   <input type="date" class="form-control form-small" formControlName="expiryDate">
                 </div>
               </div>
               <div class="row">
                 <div *ngIf="this.IsPortSpecific==true" class="col-md-6 mb-3">
-                  <fieldset  class="form-group mb-0">
+                  <fieldset class="form-group mb-0">
                     <h6 class="text-900 mb-2">Port</h6>
                     <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
-                         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
-                         >
-                         <ng-template let-selected pTemplate="item">
-                             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-                                 <div>
-                                   {{selected.locationName}}
-                                 </div>
-                             </div>
-                         </ng-template>
-                     </p-autoComplete> 
-     
-                 </fieldset>
+                      styleClass="d-block dropdownwithset" [suggestions]="selected"
+                      (completeMethod)="searchPorts($event)" (onSelect)="getEngPostss($event.value)">
+                      <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                          <div>
+                            {{selected.locationName}}
+                          </div>
+                        </div>
+                      </ng-template>
+                    </p-autoComplete>
+
+                  </fieldset>
                 </div>
-                
+
                 <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag State</h6>
                   <fieldset class="form-group mb-0">
-                  <!-- <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                    <!-- <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
                   formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
                   placeholder="Select Flag State Type">
                   <ng-template pTemplate="flags" let-selectedOption>
@@ -789,30 +785,23 @@
                     </div>
                   </ng-template>
                 </p-dropdown> -->
-                <div class="dropdownwithset">
-                <p-dropdown 
-                    [options]="flags"
-                    optionLabel="flagStateName"
-                    dataKey="flagStateId" 
-                     optionValue="flagStateId"
-                    formControlName="flagStateId"
-                    [filter]="true"
-                    filterBy="flagStateName"
-                    [showClear]="true"
-                    placeholder="Select Flag State Type">
-                    <ng-template pTemplate="flags" let-selectedOption>
-                      <div class="flex align-items-center gap-2">
-                          <div>{{ selectedOption.flagStateName }}</div>
-                      </div>
-                  </ng-template>
-                  <ng-template let-country pTemplate="item">
-                    <div class="flex align-items-center gap-2">
-                        <div>{{ country.flagStateName }}</div>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId"
+                        optionValue="flagStateId" formControlName="flagStateId" [filter]="true" filterBy="flagStateName"
+                        [showClear]="true" placeholder="Select Flag State Type">
+                        <ng-template pTemplate="flags" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.flagStateName }}</div>
+                          </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ country.flagStateName }}</div>
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
                     </div>
-                </ng-template>    
-                  </p-dropdown>
-                </div> 
-                </fieldset>
+                  </fieldset>
                 </div>
                 <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
                   <h6 class="text-900 mb-2">Ship Component</h6>
@@ -839,7 +828,7 @@
                   <h6 *ngIf="this.HasIntermediateType==true" class="text-900 mb-2">Intermediate Remarks</h6> -->
                   <h6 class="text-900 mb-2">Remarks</h6>
                   <textarea class="form-control" style="min-height: 100px;" placeholder="Remarks" maxlength="5000"
-                    formControlName="remarks"></textarea>                 
+                    formControlName="remarks"></textarea>
                 </div>
               </div>
 
@@ -854,7 +843,7 @@
             </form>
           </div>
         </div>
-      </div>      
+      </div>
     </div>
 
 
@@ -870,12 +859,12 @@
             <div class="col-xl-6 col-lg-12">
               <div class="form-inline float-end">
                 <button type="button" (click)="CloseHistoryModal()" class="btn btn-danger form-small m-r-5"
-                  data-mdb-dismiss="modal"> 
+                  data-mdb-dismiss="modal">
                   <i class="fas fa-ban"></i>
                 </button>
                 <button type="submit" (click)="onSubmitHistory()" class="btn btn-primary form-small m-r-5"
-                  data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid"
-                  id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
+                  data-bs-toggle="tooltip" [disabled]="CertificateHistory.invalid" id="btnSubmit"
+                  data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""><i
                     class="fas fa-save"></i></button>
               </div>
 
@@ -892,7 +881,7 @@
                 </div>
                 <div *ngIf="this.IsFlagStateSpecific==true" class="col-md-6 mb-3">
                   <h6 class="text-900 mb-2">Flag State</h6>
-                    <!-- <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
+                  <!-- <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId" optionValue="flagStateId"
                     formControlName="flagStateId" [filter]="true" filterBy="flagStateName" [showClear]="true"
                     placeholder="Select Flag State Type">
                     <ng-template pTemplate="flags" let-selectedOption>
@@ -908,29 +897,22 @@
                   </p-dropdown> -->
                   <fieldset class="form-group mb-0">
                     <div class="dropdownwithset">
-                  <p-dropdown 
-                    [options]="flags"
-                    optionLabel="flagStateName"
-                    dataKey="flagStateId" 
-                     optionValue="flagStateId"
-                    formControlName="flagStateId"
-                    [filter]="true"
-                    filterBy="flagStateName"
-                    [showClear]="true"
-                    placeholder="Select Flag State Type">
-                    <ng-template pTemplate="flags" let-selectedOption>
-                      <div class="flex align-items-center gap-2">
-                          <div>{{ selectedOption.flagStateName }}</div>
-                      </div>
-                  </ng-template>
-                  <ng-template let-country pTemplate="item">
-                    <div class="flex align-items-center gap-2">
-                        <div>{{ country.flagStateName }}</div>
+                      <p-dropdown [options]="flags" optionLabel="flagStateName" dataKey="flagStateId"
+                        optionValue="flagStateId" formControlName="flagStateId" [filter]="true" filterBy="flagStateName"
+                        [showClear]="true" placeholder="Select Flag State Type">
+                        <ng-template pTemplate="flags" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.flagStateName }}</div>
+                          </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ country.flagStateName }}</div>
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
                     </div>
-                </ng-template>        
-                  </p-dropdown>
-                </div>
-                </fieldset>
+                  </fieldset>
                 </div>
                 <div *ngIf="this.IsEquipment==true" class="col-md-4 mb-3">
                   <h6 class="text-900 mb-2">Ship Component</h6>
@@ -954,24 +936,24 @@
                   <fieldset *ngIf="this.IsPortSpecific==true" class="form-group mb-0">
                     <h6 class="text-900 mb-2">Port</h6>
                     <p-autoComplete field="location" [minLength]="3" formControlName="locationName"
-                         styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="searchPorts($event)"(onSelect)="getEngPostss($event.value)"
-                         >
-                         <ng-template let-selected pTemplate="item">
-                             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-                                 <div>
-                                   {{selected.locationName}}
-                                 </div>
-                             </div>
-                         </ng-template>
-                     </p-autoComplete> 
-     
-                 </fieldset>
+                      styleClass="d-block dropdownwithset" [suggestions]="selected"
+                      (completeMethod)="searchPorts($event)" (onSelect)="getEngPostss($event.value)">
+                      <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                          <div>
+                            {{selected.locationName}}
+                          </div>
+                        </div>
+                      </ng-template>
+                    </p-autoComplete>
+
+                  </fieldset>
                 </div>
               </div>
               <div class="row">
                 <div class="col-md-6 mb-3"
                   *ngIf="this.RenewalType==true || this.HasIntermediateType==true || this.HasAnnualType==true || this.ShorttermType==true || this.InterimType==true">
-              
+
                   <h6 *ngIf="this.InterimType==true" class="text-900 mb-2">Interim Issue Date</h6>
                   <h6 *ngIf="this.ShorttermType==true" class="text-900 mb-2">Short Term Issue Date</h6>
                   <h6 *ngIf="this.RenewalType==true" class="text-900 mb-2">Definitive Issue Date</h6>
@@ -999,8 +981,12 @@
                 </div>
               </div>
               <div class="row">
-                <div class="col-md" *ngIf="urlToEdit!=null">
-                  <h6 class="text-900 mb-2">Current Attached:</h6> <a href="{{urlToEdit}}" target="_blank" class="btn btn-primary form-small m-r-5"><i class="fas fa-file-pdf"></i></a>  <a class="btn btn-danger form-small" (click)="deleteAttachment(this.CertificateHistory.controls.vesselCertificateHistoryId.value)"> <i class="fas fa-trash"></i></a>
+                <div class="col-md" *ngIf="urlToEdit!=null && this.AtachmentIsDeleted!=true">
+                  <h6 class="text-900 mb-2">Current Attached:</h6> <a href="{{urlToEdit}}" target="_blank"
+                    class="btn btn-primary form-small m-r-5"><i class="fas fa-file-pdf"></i></a> <a
+                    class="btn btn-danger form-small"
+                    (click)="deleteAttachment(this.ShipAttachmentId)"> <i
+                      class="fas fa-trash"></i></a>
                 </div>
                 <div class="col-md">
                   <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
