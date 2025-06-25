@@ -1325,12 +1325,12 @@
 <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostponeApproval($event,postpone.defectId)" #defectApprovalfileInput
   multiple="true" />
                   </td>
-
+<td style="color: red !important;" colspan="4" *ngIf="postpone.status=='Closed'">Defect is closed.</td>
 <td style="color: green !important;" colspan="4" *ngIf="postpone.isPostpone==2">Postpone is approved.</td>
 <td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==3">Postpone is rejected.</td>
 <td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==1 && (postpone.postponeStatus=='Waiting For First Approval' &&  postpone.firstApproverId!=this.UserId )
 ">The approval is pending with <span>{{getUserName(postpone.firstApproverId)}}</span> to approve.</td>
-<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==4 && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId !=this.UserId )">The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</span> to approve.</td>
+<td style="color: red !important;" colspan="4" *ngIf="postpone.isPostpone==4 && postpone.status!='Closed' && (postpone.postponeStatus=='Waiting For Second Approval' &&  postpone.secondApproverId !=this.UserId )">The approval is pending with <span>{{getUserName(postpone.secondApproverId)}}</span> to approve.</td>
 
 
                   <!-- <td style="color: red !important;" colspan="3" *ngIf="postpone.isPostpone==1 ||
