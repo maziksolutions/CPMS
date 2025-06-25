@@ -337,9 +337,11 @@ if(this.targetLoc=='Vessel'){
           if(response.data.actionToRectify!='' || response.data.actionToRectify!=null){
             this.ActionToRectify = response.data.actionToRectify;
           }
-          if (response.data.targetDate != null){
-            this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');}
+          if (response.data.targetDate != null&& response.data.targetDate != 'null'){
+            this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');
             this.targetDate =response.data.targetDate.split('T')[0], 'dd-MM-yyyy';
+          }
+          
           if (response.data.rectifiedDate != null){
             this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
             this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';

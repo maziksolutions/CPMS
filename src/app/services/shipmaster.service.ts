@@ -938,14 +938,14 @@ CancelDefectPostpone(defectId): Observable<any> {
       &KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   }
 
-  MaintenanceHistorySearch(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}
-      &ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}
-      &JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&ComponentCritical=${formData.componentCritical}
-      &MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}
-      &PageSize=${formData.pageSize}`, httpOptions);
-  }
+MaintenanceHistorySearch(formData): Observable<any> {
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}`, httpOptions);
+}
+CompletedJobsSearch(formData): Observable<any> {
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vessel;
+  return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderSearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&WoComponentIds=${formData.componentIds}&ResponsibilityWorkOrder=${formData.responsibility}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}`, httpOptions);
+}
 
 
   getjobCompletionbyid(id): Observable<any> {

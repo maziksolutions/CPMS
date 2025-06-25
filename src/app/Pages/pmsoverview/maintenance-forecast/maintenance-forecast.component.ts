@@ -634,7 +634,8 @@ export class MaintenanceForecastComponent implements OnInit {
       $('.nav-tabs a[href="#tab3"]').tab('show');
       $('#tablink3').addClass('active');
       this.activeTab = 'tab3';
-    }
+      this.loadWorkOrder(0);
+    }   
     else {
       //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show');
