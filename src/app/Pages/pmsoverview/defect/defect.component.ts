@@ -693,7 +693,7 @@
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);
           //  alert(this.UnReadCount)
-          this.PageTotalDefectList = response.total
+          this.PageTotalDefectList = response.total.total;
           this.PageTotalDefect = this.UnReadCount.length;
 
           this.openDefectCount = response.data[0].openDefect;
@@ -890,6 +890,7 @@
       if (this.selectionDefect.length > 0) {
         $("#openModalDefectPostpone").modal('show');
         this.dataDefectPostpone = this.selectionDefect;
+        console.log(this.dataDefectPostpone)
         this.fileListDefectPostpone= [];
       }
   

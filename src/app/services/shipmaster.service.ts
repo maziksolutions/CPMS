@@ -649,6 +649,12 @@ export class ShipmasterService {
     return this.httpClient.get<any>(this.linkurl + 'GetDefectyById/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
+
+CancelDefectPostpone(defectId): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'CancelDefectPostpone/' + defectId, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
   loadComponentautodata(query: string, vesselId) {
     return this.httpClient.get<any[]>(`${this.linkurl}searchShipComponents/${query}/${vesselId}`, httpOptions);
   }
