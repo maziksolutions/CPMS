@@ -379,7 +379,7 @@
                 aria-controls=""><i class="fas fa-plus text-primary addDesc"></i></a>
             </div>
             <p-table [value]="descriptionData" [rowHover]="true" [scrollable]="true" scrollHeight="600px"
-              responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+              responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               [paginator]="false">
               <ng-template pTemplate="header">
                 <tr>
@@ -532,7 +532,7 @@
             Expected Delivery Date</h6>
           <h6 class="text-900 mb-2" *ngIf="defaultOrderType[0] === 'Service'">Expected Date</h6>
           <input type="date" class="mb-0 form-control" formControlName="expectedDeliveryDate" #inputexpectedDeliveryDate
-            (blur)="requisitionFullData?.requisitionReview == true ? null : autoSave('delivery')"
+            (change)="requisitionFullData?.requisitionReview == true ? null : onDateChanged( $event)"
             name="expectedDeliveryDate" (input)="onChangeInput('expectedDeliveryDate')"
             [readonly]="!rights?.ammendRight || isAssigneeUser || lockAll ||  requisitionFullData?.requisitionReview"
             [min]="getDeliveryDate()" />
@@ -542,7 +542,7 @@
           <h6 class="text-900 mb-2">Vessel ETA</h6>
           <input type="date" class="mb-0  form-control" formControlName="vesselETA"
             [readonly]="!rights?.ammendRight || isAssigneeUser || lockAll ||  requisitionFullData?.requisitionReview"
-            #inputvesselETA (blur)="requisitionFullData?.requisitionReview == true ? null : autoSave('delivery')"
+            #inputvesselETA (change)="requisitionFullData?.requisitionReview == true ? null : onDateChanged( $event)"
             name="vesselETA" (input)="onChangeInput('vesselETA')" />
         </div>
 
@@ -551,7 +551,7 @@
           <h6 class="text-900 mb-2">Vessel ETD</h6>
           <input type="date" class="mb-0 form-control" formControlName="vesselETB"
             [readonly]="!rights?.ammendRight || isAssigneeUser || lockAll ||  requisitionFullData?.requisitionReview || !inputvesselETA.value"
-            #inputvesselETD (blur)="requisitionFullData?.requisitionReview == true ? null : autoSave('delivery')"
+            #inputvesselETD (change)="requisitionFullData?.requisitionReview == true ? null : onDateChanged( $event)"
             name="vesselETB" (input)="onChangeInput('vesselETB')" [min]="getMinVesselETBDate(inputvesselETA.value)" />
         </div>
       </div>
@@ -625,8 +625,9 @@
     <div class="tab-content">
       <div class="tab-pane preview-tab-pane active position-relative" role="tabpanel" id="list-view">
         <p-table [value]="itemDataSource" [rowHover]="true" [virtualScroll]="true" [scrollable]="true"
-          [(selection)]="selectedItems" responsiveLayout="stack" [scrollHeight]="scrollHeight" [resizableColumns]="true"
-          dataKey="itemsId" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines scroll-item">
+          (onFilter)="onFilter($event)" [(selection)]="selectedItems" responsiveLayout="stack"
+          [scrollHeight]="scrollHeight" [resizableColumns]="true" dataKey="itemsId" *ngIf="tableVisible"
+          styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines scroll-item">
 
           <ng-template pTemplate="header">
             <tr>
@@ -993,7 +994,8 @@
               </td>
 
               <td class="nowrap-off" *ngIf="isColumnVisible('ROB')" (click)="isDeletedvalue || !rights?.ammendRight || isAssigneeUser || 
-               requisitionFullData?.requisitionReview || lockAll ? null : openEditRob(data)" style="width: 8%;">
+               requisitionFullData?.requisitionReview || lockAll || data.tempData ? null : openEditRob(data)"
+                style="width: 8%;">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <input pInputText type="text" [value]="data.rob === 0 ? '0.00' : data.rob" class="form-control"
@@ -1017,12 +1019,12 @@
                       [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9" DecimalNumber
                       pattern="^\d{1,6}(\.\d{0,2})?$"
                       [disabled]="!rights?.ammendRight || isDeletedvalue || isAssigneeUser || lockAll || requisitionFullData?.requisitionReview"
-                      (change)="autoSave('items')" [ngClass]="{'highlight-required': data.reqQty === 0}">
+                      (change)="autoSave('items',data)" [ngClass]="{'highlight-required': data.reqQty === 0}">
                   </ng-template>
                   <ng-template pTemplate="output">
                     <input pInputText type="text" [value]="data.reqQty === 0 ? '0.00' : data.reqQty"
                       [disabled]="!rights?.ammendRight || isDeletedvalue || isAssigneeUser || lockAll || requisitionFullData?.requisitionReview"
-                      (change)="autoSave('items')" class="form-control" style="height: 26px;" [maxLength]="9"
+                      (change)="autoSave('items',data)" class="form-control" style="height: 26px;" [maxLength]="9"
                       DecimalNumber [ngClass]="{'highlight-required': data.reqQty === 0}">
                   </ng-template>
                 </p-cellEditor>
@@ -1047,7 +1049,7 @@
                       <select class="form-control  form-small  border-1 border-400"
                         [ngClass]="{'highlight-required': data.unit === '0'}"
                         [disabled]="!rights?.ammendRight || isDeletedvalue || isAssigneeUser || lockAll || requisitionFullData?.requisitionReview"
-                        [(ngModel)]="data.unit" [required]="data.unit === '0'" (ngModelChange)="autoSave('items')">
+                        [(ngModel)]="data.unit" [required]="data.unit === '0'" (ngModelChange)="autoSave('items',data)">
                         <option value="0" disabled>Select Unit</option>
                         <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
                         </option>
@@ -1080,7 +1082,7 @@
                   <ng-template pTemplate="input">
                     <textarea pInputTextarea [(ngModel)]="data.itemRemarks"
                       [disabled]="!rights?.ammendRight || isDeletedvalue || rfqId > 0 || isAssigneeUser || lockAll"
-                      (change)="autoSave('items')" class="form-control" style="height: 26px;"></textarea>
+                      (change)="autoSave('items',data)" class="form-control" style="height: 26px;"></textarea>
                   </ng-template>
                   <ng-template pTemplate="output">
                     <textarea pInputTextarea [(ngModel)]="data.itemRemarks"
@@ -1199,37 +1201,38 @@
                     Add</a>
 
                   <div formArrayName="jobList">
-                    <div *ngFor="let job of jobListControls; let i = index" class="row" [formGroupName]="i">
-                      <input type="hidden" formControlName="jobId">
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Job Description</h6>
-                        <input type="text" class="form-control form-small" formControlName="jobDescription" required>
-                      </div>
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Qty</h6>
-                        <input type="text" class="form-control form-small" formControlName="qty" placeholder="0.00"
-                          required pattern="^\d{1,6}(\.\d{0,2})?$" DecimalNumber onkeypress="formatQuantity($event)">
-                      </div>
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Unit</h6>
-                        <!-- <input type="text" class="form-control form-small" formControlName="unit" required> -->
-                        <select class="form-control  form-small  border-1 border-400" formControlName="unit" required>
-                          <option value="0" disabled>Select Unit</option>
-                          <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
-                          </option>
-                        </select>
-
-                      </div>
-                      <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Remarks</h6>
-                        <input type="text" class="form-control form-small" formControlName="remarks" required>
-                      </div>
-                      <!-- <div class="col-lg mb-3">
-                        <h6 class="text-900 mb-2">Attachment</h6>
-                        <div >
-                          <input class="form-control" id="" (change)="onFileChange($event, i)" type="file" formControlName="attachment"> 
+                    <div class="scrollable-container ps-2 pe-2">
+                      <div *ngFor="let job of jobListControls; let i = index" class="row" [formGroupName]="i">
+                        <input type="hidden" formControlName="jobId">
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Job Description</h6>
+                          <input type="text" class="form-control form-small" formControlName="jobDescription" required>
                         </div>
-                      </div> -->
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Qty</h6>
+                          <input type="text" class="form-control form-small" formControlName="qty" placeholder="0.00"
+                            required pattern="^\d{1,6}(\.\d{0,2})?$" DecimalNumber onkeypress="formatQuantity($event)">
+                        </div>
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Unit</h6>
+                          <!-- <input type="text" class="form-control form-small" formControlName="unit" required> -->
+                          <select class="form-control  form-small  border-1 border-400" formControlName="unit" required>
+                            <option value="0" disabled>Select Unit</option>
+                            <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
+                            </option>
+                          </select>
+
+                        </div>
+                        <div class="col-lg mb-3">
+                          <h6 class="text-900 mb-2">Remarks</h6>
+                          <input type="text" class="form-control form-small" formControlName="remarks" required>
+                        </div>
+                        <div class="col-auto mb-3">
+                          <button type="button" class="btn btn-sm btn-danger mt-4" (click)="removeJob(i)">
+                            <i class="fas fa-trash-alt"></i>
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1571,7 +1574,7 @@
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateServiceSave()">Submit</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5 dialog-btn" (click)="updateServiceSave()">Submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -1618,7 +1621,7 @@
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateSave()">Submit</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5 dialog-btn" (click)="updateSave()">Submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -1918,7 +1921,8 @@
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5" (click)="SubmitStockReconciliation()">Submit</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5 dialog-btn"
+      (click)="SubmitStockReconciliation()">Submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -2796,13 +2800,12 @@
         </ng-template>
       </p-table>
       <div class="p-dialog-footer pt-4 px-0 pb-0">
-        <button type="submit" pButton label="Approve Requisition Items" class="p-button-primary"></button>
+        <button type="submit" pButton label="Approve Requisition Items" class="p-button-primary dialog-btn"></button>
       </div>
     </div>
   </form>
 </p-dialog>
 <!-- END -->
-
 
 <!--Modal TempItemsData Show Office side Store Approval-->
 <p-dialog [(visible)]="addModalOfficeStoreItem" [modal]="true" [style]="{'width':'97vw'}"
@@ -2812,14 +2815,11 @@
     <div class="col-xl-6 col-lg-12">
       <h5 class="modal-title"><b>Approve Temporary Store Items</b>
       </h5>
-
     </div>
     <div class="col-xl-6 col-lg-12">
       <div class="float-end">
-
         <button style="padding: 0rem 0rem;" (click)="CloseStoreTempItemsOffice()"
           class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-
       </div>
     </div>
   </div>
@@ -2829,7 +2829,6 @@
       <p-table #gldStore [value]="tempItemStore.controls" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
         [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
-
         <ng-template pTemplate="header">
           <tr>
             <th style="width:50px !important;">Sr.No</th>
@@ -2853,13 +2852,9 @@
             </th>
           </tr>
         </ng-template>
-
-
         <ng-template pTemplate="body" let-rowData let-i="rowIndex">
-
           <tr [formGroupName]="i">
             <td>{{ i + 1 }}</td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -2872,7 +2867,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -2885,7 +2879,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -2896,7 +2889,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td pTooltip="{{rowData.value.makerReference}}" tooltipPosition="left" style="overflow: hidden !important;">
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -2909,7 +2901,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -2922,18 +2913,7 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
-              <!-- <p-autoComplete field="groupName" [minLength]="3" formControlName="groupId"
-              styleClass="d-block dropdownthswiet" [suggestions]="selected"
-              (completeMethod)="searchGroups($event)">
-              <ng-template let-selected pTemplate="item">
-                <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-                  <div>{{ selected.groupName }}</div>
-                </div>
-              </ng-template>
-            </p-autoComplete>  -->
-
               <p-autoComplete [(ngModel)]="rowData.value.groupId" [dropdown]="false" [suggestions]="selectGroup"
                 [minLength]="3" (completeMethod)="searchGroups($event)" styleClass="d-block dropdownwithset"
                 [placeholder]="tempGroupItemPlaceHolder" field="groupNameAndCode" (onSelect)="onGroupSelect($event,i)"
@@ -2946,25 +2926,17 @@
                   </div>
                 </ng-template>
               </p-autoComplete>
-
-              <!-- <a (click)="opentreeGroup(rowData.value.lineNo)" pTooltip="Add Group" tooltipPosition="top">
-                <i class="fas fa-user-plus"></i></a> -->
-
-              <!-- {{ rowData.value.groupId.groupName }} -->
             </td>
           </tr>
         </ng-template>
-
-
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="6" style="text-align: center;">No Data found.</td>
           </tr>
         </ng-template>
       </p-table>
-
       <div class="p-dialog-footer pt-4 px-0 pb-0">
-        <button type="submit" pButton label="Approve Requisition Item" class="p-mr-2"></button>
+        <button type="submit" pButton label="Approve Requisition Item" class="p-mr-2 dialog-btn"></button>
       </div>
     </div>
   </form>
@@ -2980,14 +2952,11 @@
     <div class="col-xl-6 col-lg-12">
       <h5 class="modal-title"><b>Reject Temp Items</b>
       </h5>
-
     </div>
     <div class="col-xl-6 col-lg-12">
       <div class="float-end">
-
         <button style="padding: 0rem 0rem;" (click)="CloserejectItems()"
           class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-
       </div>
     </div>
   </div>
@@ -2997,7 +2966,6 @@
       <p-table #gldStore [value]="tempItemReject.controls" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
         [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
-
         <ng-template pTemplate="header">
           <tr>
             <th style="width:50px !important;">Sr.No</th>
@@ -3016,9 +2984,6 @@
             <th pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">Drawing No</div>
             </th>
-            <!-- <th pResizableColumn>
-              <div class="p-d-flex p-jc-between p-ai-center">Remark</div>
-            </th> -->
             <th pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">Maker</div>
             </th>
@@ -3033,11 +2998,9 @@
             </th>
           </tr>
         </ng-template>
-
         <ng-template pTemplate="body" let-rowData let-i="rowIndex">
           <tr [formGroupName]="i">
             <td>{{ i + 1 }}</td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3048,7 +3011,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3059,7 +3021,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3070,7 +3031,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3083,7 +3043,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3094,18 +3053,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-            <!-- 
-            <td>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" formControlName="itemRemarks">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{ rowData.value.itemRemarks }}
-                </ng-template>
-              </p-cellEditor>
-            </td> -->
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3116,7 +3063,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
             <td>
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3127,64 +3073,49 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-
-
             <td>
               <input type="text" class="form-control" formControlName="comment" style="width: 167px;" required="true" />
             </td>
-
             <td>
               <a (click)="AddSpareIteminReject(rowData.value.lineNo,i)" type="button" tooltipPosition="top"
                 pTooltip="Add spare Item"><i class="fas fa-ship"></i></a>
-
-
-
             </td>
           </tr>
         </ng-template>
-
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="6" style="text-align: center;">No Data found.</td>
           </tr>
         </ng-template>
       </p-table>
-
       <div class="p-dialog-footer pt-4 px-0 pb-0">
-        <button type="submit" pButton label="Reject Requisition Item" class="p-mr-2"></button>
+        <button type="submit" pButton label="Reject Requisition Item" class="p-mr-2 dialog-btn"></button>
       </div>
     </div>
   </form>
 </p-dialog>
 <!--END-->
 
-
 <!--Modal TempItemsData Show Office side Rejected-->
 <p-dialog [(visible)]="rejectModalOfficeStoreItem" [modal]="true" [showHeader]="false" [style]="{width: '97vw'}"
   [closable]="false" [baseZIndex]="10000" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }">
-
   <div class="modal-header px-0">
     <div class="col-xl-6 col-lg-12">
       <h5 class="modal-title"><b>Reject Temp Items Store</b>
       </h5>
-
     </div>
     <div class="col-xl-6 col-lg-12">
       <div class="float-end">
-
         <button style="padding: 0rem 0rem;" (click)="CloserejectStoreItems()"
           class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-
       </div>
     </div>
   </div>
-
   <form (ngSubmit)="onSubmitTempStoreItemsReject()" [formGroup]="TempStoreItemRejectForm">
     <div formArrayName="tempStoreItemReject">
       <p-table #gldStore [value]="tempStoreItemReject.controls" [rowHover]="true" [scrollable]="true"
         scrollHeight="350px" [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
-
         <ng-template pTemplate="header">
           <tr>
             <th style="width:50px !important;">Sr.No</th>
@@ -3214,7 +3145,6 @@
             </th>
           </tr>
         </ng-template>
-
         <ng-template pTemplate="body" let-rowData let-i="rowIndex">
           <tr [formGroupName]="i">
             <td>{{ i + 1 }}</td>
@@ -3285,29 +3215,20 @@
               <input type="text" class="form-control" formControlName="comment" style="width: 167px;" required="true" />
             </td>
             <td>
-
               <a (click)="AddStoreIteminReject(rowData.value.lineNo,i)" type="button" tooltipPosition="top"
                 pTooltip="Add Store Item"><i class="fas fa-store"></i></a>
-              <!-- {{ rowData.value.inventoryName }}  -->
-
             </td>
-
-
-
           </tr>
         </ng-template>
-
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="10" style="text-align: center;">No Data found.</td>
           </tr>
         </ng-template>
       </p-table>
-
       <div class="p-dialog-footer pt-4 px-0 pb-0">
-        <button type="submit" pButton label="Reject Requisition Item" class="me-1"></button>
+        <button type="submit" pButton label="Reject Requisition Item" class="me-1 dialog-btn"></button>
       </div>
-
     </div>
   </form>
 </p-dialog>
@@ -3316,33 +3237,26 @@
 <!--Add Spare in Reject -->
 <p-dialog [(visible)]="rejectSpareAdd" [modal]="true" [style]="{'width':'97vw'}" [breakpoints]="{'960px': '90vw'}"
   [closable]="false" [draggable]="false" [showHeader]="false">
-
   <div class="modal-header px-0">
     <div class="col-xl-6 col-lg-12">
       <h5 class="modal-title"><b>Reject Spare Add</b>
       </h5>
-
     </div>
     <div class="col-xl-6 col-lg-12">
       <div class="float-end">
-
         <button style="padding: 0rem 0rem;" (click)="CloseSpareIteminReject()"
           class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-
       </div>
     </div>
   </div>
-
   <form (ngSubmit)="onAddSpareItemsReject()" [formGroup]="SpareAddRejectForm">
     <div formArrayName="addSpareItemReject">
       <p-table #gldStore [value]="addSpareItemReject.controls" [rowHover]="true" [scrollable]="true"
         scrollHeight="350px" [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
-
         <ng-template pTemplate="header">
           <tr>
             <th style="width:50px !important;">Sr.No</th>
-
             <th pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Hierarchy Component</div>
             </th>
@@ -3352,21 +3266,15 @@
             <th pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">Spare Assembly</div>
             </th>
-
             <th pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">ShipSpare Items</div>
             </th>
-
-
           </tr>
         </ng-template>
-
         <ng-template pTemplate="body" let-rowData let-i="rowIndex">
           <tr *ngIf="selectedIndexRejectSpareAdd === i" [formGroupName]="i">
             <td>{{ i + 1 }}</td>
-
             <td>
-
               <p-autoComplete [(ngModel)]="selectedHierarchy[i]" [dropdown]="false" [suggestions]="filteredHierarchy"
                 [minLength]="3" (completeMethod)="filterHierarchyMaster($event)" styleClass="d-block dropdownwithset "
                 [placeholder]="PlaceholderSpareHierarchy" formControlName="shipComponentId" [required]="true"
@@ -3379,11 +3287,8 @@
                   </div>
                 </ng-template>
               </p-autoComplete>
-
             </td>
-
             <td>
-
               <p-autoComplete [(ngModel)]="selectedrejectShipComp[i]" [dropdown]="false"
                 [suggestions]="RejectShipComponent" [minLength]="3"
                 (completeMethod)="RejectedShipCompFilter($event,rowData.value.lineNo)"
@@ -3397,11 +3302,8 @@
                   </div>
                 </ng-template>
               </p-autoComplete>
-
             </td>
-
             <td>
-
               <p-autoComplete [(ngModel)]="RejectShipSpareAssembly[i]" [dropdown]="false"
                 [suggestions]="selectedSpareAssembly" [minLength]="3" (completeMethod)="RejectSpareAssembly($event,i)"
                 styleClass="d-block dropdownwithset " [placeholder]="PlaceholderSpare"
@@ -3414,11 +3316,8 @@
                   </div>
                 </ng-template>
               </p-autoComplete>
-
             </td>
-
             <td>
-
               <p-autoComplete [(ngModel)]="selectedSpareItem[i]" [dropdown]="false" [suggestions]="filteredSpare"
                 [minLength]="3" (completeMethod)="filterSpareMaster($event,i)" styleClass="d-block dropdownwithset "
                 [placeholder]="PlaceholderSpare" formControlName="shipspareId" [required]="true" field="inventoryName"
@@ -3432,71 +3331,21 @@
                 </ng-template>
               </p-autoComplete>
             </td>
-
           </tr>
         </ng-template>
-
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="6" style="text-align: center;">No Data found.</td>
           </tr>
         </ng-template>
       </p-table>
-
       <div class="p-dialog-footer pt-4 px-0 pb-0">
-        <button type="submit" pButton label="Submit" class="p-mr-2"></button>
+        <button type="submit" pButton label="Submit" class="p-mr-2 dialog-btn"></button>
       </div>
     </div>
   </form>
 </p-dialog>
 <!--End-->
-
-<!--Tree Group popup-->
-<p-dialog [(visible)]="groupTreeVisible" [modal]="true" [style]="{'width':'35vw','height': '70vh'}"
-  [breakpoints]="{'960px': '90vw'}" [closable]="false" [draggable]="false" [showHeader]="false"
-  class="custom-dialogTempItem">
-
-  <div class="modal-header px-0">
-    <div class="col-xl-6 col-lg-12">
-      <h5 class="modal-title"><b>Groups</b>
-      </h5>
-    </div>
-
-    <div class="col-xl-6 col-lg-12">
-      <div class="float-end">
-        <button style="padding: 0rem 0rem;" (click)="CloseGroupTree()"
-          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-      </div>
-    </div>
-  </div>
-
-  <form [formGroup]="GroupAddForm">
-    <div formArrayName="addGroupItem">
-      <div class="p-dialog-content custom-dialogTempItem">
-        <p-treeTable #dt3 [globalFilterFields]="['groupName']" [value]="tempItemGroupTree" [scrollable]="true">
-          <ng-template pTemplate="body" let-node let-rowData="rowData" let-i="rowIndex">
-            <tr [ttRow]="node" (click)="onNodeSelect(node)" [ngClass]="{'grouptreehover-row': true}">
-              <td style="margin: 2px; padding: 2px;">
-                <ng-container *ngIf="node.node.children.length > 0">
-                  <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
-                </ng-container>
-                <ng-container *ngIf="node.node.children.length <= 0">
-                  <span style="display: inline-block; width: 36px;"></span>
-                </ng-container>
-
-                <span class="ms-1">
-                  {{ rowData.groupName }}</span>
-              </td>
-            </tr>
-          </ng-template>
-        </p-treeTable>
-      </div>
-    </div>
-  </form>
-
-</p-dialog>
-<!--END-->
-
 
 <!--Add Store in Reject -->
 <p-dialog [(visible)]="rejectStoreAdd" [modal]="true" [style]="{'width':'97vw'}" [breakpoints]="{'960px': '90vw'}"
@@ -3505,54 +3354,28 @@
     <div class="col-xl-6 col-lg-12">
       <h5 class="modal-title"><b>Reject Store Add</b>
       </h5>
-
     </div>
     <div class="col-xl-6 col-lg-12">
       <div class="float-end">
-
         <button style="padding: 0rem 0rem;" (click)="CloseStoreIteminReject()"
           class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-
       </div>
     </div>
   </div>
-
   <form (ngSubmit)="onAddStoreItemsReject()" [formGroup]="StoreAddRejectForm">
     <div formArrayName="addStoreItemReject">
-
-      <!-- <div class="p-2" style="width: 20%;">
-
-        <p-autoComplete [dropdown]="false" [forceSelection]="true" [suggestions]="selectedstore"
-          (completeMethod)="filterStoreMaster($event)" (onSelect)="SelectStoreItem($event,0)"
-          styleClass="d-block dropdownwithset" [placeholder]="PlaceholderStore" formControlName="shipStoreId"
-          [required]="true" field="inventoryName" appendTo="body">
-          <ng-template let-selected pTemplate="item">
-            <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
-              <div>
-                {{selected.inventoryName}}
-              </div>
-            </div>
-          </ng-template>
-        </p-autoComplete>
-      </div> -->
-
-
       <div class="p-2" style="width: 20%;">
         <input type="text" class="d-block dropdownwithset form-control" placeholder="{{PlaceholderStore}}"
           formControlName="shipStoreId" [required]="true" (input)="filterStoreMaster($event)"
           style="font-size: 0.75rem; width: 100%;" />
       </div>
-
       <p-table #gldStore [value]="selectedstore" [rowHover]="true" [scrollable]="true" [(selection)]="selectedStoreVal"
         scrollHeight="350px" [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
-
         <ng-template pTemplate="header">
           <tr>
             <th style="width: 4rem"></th>
             <th style="width:50px !important;">Sr.No</th>
-
-
             <th pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Inventory Name</div>
             </th>
@@ -3570,17 +3393,12 @@
             </th>
           </tr>
         </ng-template>
-
         <ng-template pTemplate="body" let-rowData let-i="rowIndex">
-
           <tr>
-
             <td>
               <p-tableRadioButton [value]="rowData" class="pcheckboxset"></p-tableRadioButton>
             </td>
-
             <td>{{ i + 1 }}</td>
-
             <td style="overflow: hidden !important;">
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3590,9 +3408,7 @@
                   {{ rowData.inventoryName }}
                 </ng-template>
               </p-cellEditor>
-
             </td>
-
             <td style="overflow: hidden !important;">
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -3602,7 +3418,6 @@
                   {{ rowData.inventoryCode }}
                 </ng-template>
               </p-cellEditor>
-
             </td>
             <td style="overflow: hidden !important;">
               <p-cellEditor>
@@ -3613,7 +3428,6 @@
                   {{ rowData.group.groupName }}
                 </ng-template>
               </p-cellEditor>
-
             </td>
             <td style="overflow: hidden !important;">
               <p-cellEditor>
@@ -3624,7 +3438,6 @@
                   {{ rowData.makerReference }}
                 </ng-template>
               </p-cellEditor>
-
             </td>
             <td>
               <p-cellEditor>
@@ -3638,16 +3451,14 @@
             </td>
           </tr>
         </ng-template>
-
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="6" style="text-align: center;">No Data found.</td>
           </tr>
         </ng-template>
       </p-table>
-
       <div class="p-dialog-footer pt-4 px-0 pb-0">
-        <button type="submit" pButton label="Submit" class="p-mr-2"></button>
+        <button type="submit" pButton label="Submit" class="p-mr-2 dialog-btn"></button>
       </div>
     </div>
   </form>

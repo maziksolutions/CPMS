@@ -831,7 +831,19 @@
                                 </td>
                                
                             </tr>
-                          
+                          <tr>
+                                <td>Syncthing Device Id</td>
+                                <td>
+                                    <input min="0" class="form-control"
+                                        formControlName="syncthingCode" placeholder="" >
+                                </td>
+                                <td>Syncthing API Key</td>
+                                <td>
+                                    <input min="0" class="form-control" formControlName="syncthingAPIKey"
+                                        placeholder="">
+                                </td>
+                               
+                            </tr>
                     </table>
                    
                      
@@ -922,12 +934,10 @@ aria-hidden="true">
                                 </div>
                               </div>
                         </div>
-                   
-                
-           
+
           </div>
         </div>
-     
+      
       
 <hr>
       <div class="row mt-2">
@@ -945,6 +955,23 @@ aria-hidden="true">
              </span>
         </div>
       </div>
+
+      <div class="row mt-2">
+        <div class="col-xl-6 col-lg-12 ">
+          <h4 class="card-title proper-case" style="margin-left: 14px !important;">Purchase Access</h4>
+        </div>
+       
+      </div>
+      <hr>
+      <div class="row mt-2 "style="margin-left: 2px;">
+        <div class="col ">
+          <span *ngFor="let item of purchaseAccess">
+            <input type="checkbox" style="padding-bottom: 5px;margin-top: 10px;" (change)="updateCheckbox($event)"  [value]="item" [checked]="getChecked(item)" class="custom-control-input m-r-5 position-relative" style="top: 2px;">
+            <label class="m-r-20">{{item}}</label>
+             </span>
+        </div>
+      </div>
+
       <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
   
       <div class="col-xl-12 col-lg-12">

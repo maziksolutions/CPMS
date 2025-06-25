@@ -36,6 +36,7 @@ export class AddVesselComponent implements OnInit{
   rights: RightsModel;private selectedAccessModules: any[] = [];
   VesselImageFile: File; imageName: string = '';uploadImg: string = "Choose Image";
   selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];
+  purchaseAccess: string[] = ['Create Requisition Temporary Spare Allow' ,'Create Requisition Temporary Store Allow'];
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private vesselManagementService: VesselManagementService,
     private unitMasterService: UnitmasterService, private route: ActivatedRoute, private router: Router, private administrationService: UserManagementService,
@@ -233,6 +234,8 @@ export class AddVesselComponent implements OnInit{
         isOperational: [''],
         isPMSCompleted: [''],
         isCertificateLocked: [''],
+         syncthingCode: [''],
+        syncthingAPIKey: [''],
         
       });
       this.updateVesselForm = this.fb.group({
@@ -284,7 +287,6 @@ export class AddVesselComponent implements OnInit{
 
     updateCheckbox(event: any) {
       let isChecked = event.target.checked;
-  debugger
       if (isChecked) {
         this.selectedAccessModules.push(event.target.value);
       } else {

@@ -1,7 +1,6 @@
 import { Injectable, Renderer2, RendererFactory2 } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
-import { PmsgroupService } from './pmsgroup.service';
 
 declare var SideNavi: any;
 @Injectable({
@@ -25,7 +24,7 @@ export class SideNavService {
   private vendorMasterStatusSubject: BehaviorSubject<string> = new BehaviorSubject<string>('');
   private finalApprovalStatus: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private approverStatus: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private componentName: BehaviorSubject<string> = new BehaviorSubject<string>(''); 
+  private componentName: BehaviorSubject<string> = new BehaviorSubject<string>('');
 
   private vendorInfoId: BehaviorSubject<number> = new BehaviorSubject<number>(0);
 
@@ -58,6 +57,94 @@ export class SideNavService {
     if (this.sideNavInitialized) {
       this.sideNavInitialized = false;
     }
+  }
+
+  isValidDate(value: any): boolean {
+    return value instanceof Date && !isNaN(value.getTime());
+  }
+
+  isDateField(value: any): boolean {
+    return this.isValidDate(new Date(value));
+  }
+
+  isValidDateField(value: any): boolean {
+    if (value instanceof Date) return true;
+
+    if (typeof value === 'string') {
+      const parsed = Date.parse(value);
+      const isLikelyDate = /^\d{4}-\d{2}-\d{2}/.test(value); // e.g., "2025-05-23"
+      return !isNaN(parsed) && isLikelyDate;
+    }
+
+    return false;
+  }
+
+  filterData(fullData: any[], filters: any): any[] {
+    if (!fullData || fullData.length === 0) return [];
+
+    // Get all unique fields from the dataset
+    const allFields = new Set<string>();
+    fullData.forEach(item => {
+      Object.keys(item || {}).forEach(key => allFields.add(key));
+    });
+
+    // Dynamically detect date fields based on any row having a valid date
+    const dateFields = Array.from(allFields).filter(field =>
+      fullData.some(item => this.isValidDateField(item?.[field]))
+    );
+
+    const isDateField = (field: string): boolean => dateFields.includes(field);
+
+    const matchFunctions: { [key: string]: (itemValue: any, filterValue: any) => boolean } = {
+      startsWith: (itemValue: string, filterValue: string) => itemValue?.startsWith?.(filterValue),
+      contains: (itemValue: string, filterValue: string) => itemValue?.includes?.(filterValue),
+      notContains: (itemValue: string, filterValue: string) => !itemValue?.includes?.(filterValue),
+      endsWith: (itemValue: string, filterValue: string) => itemValue?.endsWith?.(filterValue),
+      equals: (itemValue: string, filterValue: string) => itemValue === filterValue,
+      notEquals: (itemValue: string, filterValue: string) => itemValue !== filterValue,
+
+      dateIs: (itemValue: Date, filterValue: Date) =>
+        itemValue?.toDateString?.() === filterValue?.toDateString?.(),
+      dateIsNot: (itemValue: Date, filterValue: Date) =>
+        itemValue?.toDateString?.() !== filterValue?.toDateString?.(),
+      dateBefore: (itemValue: Date, filterValue: Date) =>
+        itemValue < filterValue,
+      dateAfter: (itemValue: Date, filterValue: Date) =>
+        itemValue > filterValue
+    };
+
+    return fullData.filter(item => {      
+      for (const field in filters) {
+        const conditions = filters[field];
+        if (!conditions || !Array.isArray(conditions)) continue;
+
+        const isDate = isDateField(field);
+
+        for (const cond of conditions) {
+          const matchMode = cond.matchMode;
+          const matchFn = matchFunctions[matchMode];
+          if (!matchFn) continue;
+
+          let itemValue = item[field];
+          let filterValue = cond.value;
+
+          // Skip filtering if filter value is null/undefined/empty
+          if (filterValue === null || filterValue === undefined || filterValue === '') continue;
+
+          if (isDate) {
+            itemValue = new Date(itemValue);
+            filterValue = new Date(filterValue);
+            if (!itemValue || !filterValue) return false;
+          } else {
+            itemValue = (itemValue || '').toString().toLowerCase();
+            filterValue = (filterValue || '').toString().toLowerCase();
+          }
+
+          if (!matchFn(itemValue, filterValue)) return false;
+        }
+      }
+      return true;
+    });
   }
 
   show() {

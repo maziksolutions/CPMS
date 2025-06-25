@@ -15,7 +15,6 @@ import { EditorModule } from 'primeng/editor';
 import { PaginatorModule } from 'primeng/paginator';
 import { TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
-import { DirectivesModule } from 'src/app/directives.module';
 import { MasterRoutingModule } from '../master/master-routing.module';
 import { CounterUpdateComponent } from './Counter_Update/counter-update/counter-update.component';
 import { AddCounterUpdateComponent } from './Counter_Update/add-counter-update/add-counter-update.component';
@@ -58,6 +57,7 @@ import { VesselMaterialListComponent } from './vessel-material-list/vessel-mater
 import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
 import { NgxUiLoaderModule } from 'ngx-ui-loader';
 import { SideNavService } from 'src/app/services/sidenavi-service';
+import { DirectivesModule } from 'src/app/directives.module';
 
 @NgModule({
   declarations: [
@@ -99,7 +99,7 @@ import { SideNavService } from 'src/app/services/sidenavi-service';
     TreeTableModule,
     ReactiveFormsModule,
     HttpClientModule,
-    DirectivesModule,
+    // DirectivesModule,
     CheckboxModule,
     CustomSharedModule,
     DynamicDialogModule,

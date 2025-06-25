@@ -7,7 +7,6 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
 import { Keys } from '../Shared/localKeys';
-import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { VendorService } from 'src/app/services/vendor.service';
 import { RouteService } from 'src/app/services/route.service';
 declare let Swal, PerfectScrollbar: any, $: any;
@@ -82,16 +81,10 @@ export class WelcomeComponent implements OnInit {
   ) { }
   ngOnInit(): void {
     this.targetLoc = environment.location;
-    if (this.targetLoc === 'Office') {
-      this.purchaseUrl = environment.purl;
-    } else if (this.targetLoc === 'Vessel') {
-      this.purchaseUrl = environment.purl;
-    }
+    this.purchaseUrl = environment.purl;
     this.accountUrl = environment.aurl;
     this.qhseUrl = environment.qurl;
     this.techUrl = environment.turl;
-
-
 
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({
@@ -541,7 +534,10 @@ export class WelcomeComponent implements OnInit {
 
   //#endregion
 
-
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
+  
   //#region Route To Different Modules
   routeToAccounts() {
     const token = localStorage.getItem('jwtToken');

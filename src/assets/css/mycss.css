@@ -14,19 +14,21 @@ body
 span {
   font-size: 0.90rem !important;
 }
-.navbar-vertical.navbar-inverted .navbar-nav .nav-item .nav-link
-{
+
+.navbar-vertical.navbar-inverted .navbar-nav .nav-item .nav-link {
   color: #e2e2e2 !important;
 }
 
 .navbar-vertical.navbar-inverted .navbar-nav .nav-item .navbar-vertical-label {
   color: #bad1ff;
 }
-body, .nav-tabs .nav-link  {
+
+body,
+.nav-tabs .nav-link {
   color: var(--pms-1100);
 }
-.p-datatable.p-datatable-sm .p-datatable-thead>tr>th
-{
+
+.p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
   background-color: var(--pms-body-bg);
 }
 
@@ -42,281 +44,280 @@ body, .nav-tabs .nav-link  {
 
 
 
- 
- 
- .cdk-overlay-container {
-   z-index: 9999 !important;
- }
 
- multiselect-item-checkbox {
-   width: 11px !important;
-   height: 11px !important;
- }
 
- dropdown-multiselect__caret {
-   line-height: 13px !important;
- }
+.cdk-overlay-container {
+  z-index: 9999 !important;
+}
 
- .ng-multiselect-dropdown span {
-   font-size: 0.90rem !important;
- }
+multiselect-item-checkbox {
+  width: 11px !important;
+  height: 11px !important;
+}
 
- ::ng-deep .dropdown-btn {
-   padding: 3px 15px !important;
-   border: 1px solid var(--pms-input-border-color) !important;
-   background: #fff !important;
- }
+dropdown-multiselect__caret {
+  line-height: 13px !important;
+}
 
- /* span {
+.ng-multiselect-dropdown span {
+  font-size: 0.90rem !important;
+}
+
+::ng-deep .dropdown-btn {
+  padding: 3px 15px !important;
+  border: 1px solid var(--pms-input-border-color) !important;
+  background: #fff !important;
+}
+
+/* span {
    font-size: 0.90rem;
  } */
 
- .selected-item {
-   max-width: 250px !important;
- }
+.selected-item {
+  max-width: 250px !important;
+}
 
- .ellipsis-text {
-   white-space: nowrap;
-   overflow: hidden;
-   text-overflow: ellipsis;
-   max-width: 100px;
-   /* Set your desired max-width */
-   display: inline-block;
-   /* Ensures the ellipsis works correctly */
- }
+.ellipsis-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+  /* Set your desired max-width */
+  display: inline-block;
+  /* Ensures the ellipsis works correctly */
+}
 
- .ellipsis-text:hover {
-   overflow: visible;
-   white-space: normal;
- }
-
-
-
-
- .p-autocomplete-loader {
-   position: absolute;
-   top: 25%;
-   margin-top: -0.5rem;
- }
-
- .inline-flex {
-   display: inline-flex !important;
- }
-
- .p-multiselect {
-
-   width: 100%;
-   padding: 0.3125rem 1rem;
-   font-size: 0.90rem;
-   font-weight: 400;
-   line-height: 1.2;
-   color: var(--pms-input-color);
-   background-color: var(--pms-input-bg);
-   background-clip: padding-box;
-   border: 1px solid var(--pms-input-border-color);
-   -webkit-appearance: none;
-   -moz-appearance: none;
-   appearance: none;
-   border-radius: 0.25rem;
-   -webkit-box-shadow: var(--pms-box-shadow-inset);
-   box-shadow: var(--pms-box-shadow-inset);
-   -webkit-transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
-   transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
-   -o-transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
- }
-
- .p-multiselect:focus {
-   color: var(--pms-input-color);
-   background-color: var(--pms-input-bg);
-   border-color: var(--pms-input-focus-border-color);
-   outline: 0;
-   -webkit-box-shadow: var(--pms-box-shadow-inset), 0 0 0 0.25rem rgba(44, 123, 229, 0.25);
-   box-shadow: var(--pms-box-shadow-inset), 0 0 0 0.25rem rgba(44, 123, 229, 0.25);
- }
-
- .p-multiselect .p-multiselect-label {
-   padding: 0 !important;
- }
-
- searchicon {
-   display: none;
- }
-
- .dynamicDialog,
- .p-dialog .p-dialog-header .p-dialog-title {
-   font-weight: 600;
-   font-size: 1.25rem !important;
- }
-
- /* 4.3.2024 */
+.ellipsis-text:hover {
+  overflow: visible;
+  white-space: normal;
+}
 
 
 
 
- .p-paginator {
-   justify-content: right !important;
+.p-autocomplete-loader {
+  position: absolute;
+  top: 25%;
+  margin-top: -0.5rem;
+}
 
- }
+.inline-flex {
+  display: inline-flex !important;
+}
 
- .p-datatable.p-datatable-sm .p-datatable-tbody>tr>td {
-   padding: 0.1rem 0.5rem;
- }
+.p-multiselect {
 
- .p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
-   padding: 0.1rem 0.5rem;
- }
+  width: 100%;
+  padding: 0.3125rem 1rem;
+  font-size: 0.90rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--pms-input-color);
+  background-color: var(--pms-input-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--pms-input-border-color);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0.25rem;
+  -webkit-box-shadow: var(--pms-box-shadow-inset);
+  box-shadow: var(--pms-box-shadow-inset);
+  -webkit-transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+  transition: border-color 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+  -o-transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
+}
 
- .pi {
-   font-size: 0.90rem;
- }
+.p-multiselect:focus {
+  color: var(--pms-input-color);
+  background-color: var(--pms-input-bg);
+  border-color: var(--pms-input-focus-border-color);
+  outline: 0;
+  -webkit-box-shadow: var(--pms-box-shadow-inset), 0 0 0 0.25rem rgba(44, 123, 229, 0.25);
+  box-shadow: var(--pms-box-shadow-inset), 0 0 0 0.25rem rgba(44, 123, 229, 0.25);
+}
 
- :host ::ng-deep .col-one {
-   width: 10%;
- }
+.p-multiselect .p-multiselect-label {
+  padding: 0 !important;
+}
 
- .p-column-filter-menu-button {
-   opacity: 0.5;
- }
+searchicon {
+  display: none;
+}
 
- .p-column-filter-menu-button-open {
-   opacity: 1;
- }
-
- .p-sortable-column .pi-filter-icon {
-   width: 0.7rem;
-   height: 0.7rem;
- }
-
- .p-sortable-column .p-sortable-column-icon {
-   width: 0.7rem;
-   height: 0.7rem;
-   opacity: 0.5;
-   margin-top: -2px;
-   margin-left: 0rem;
- }
-
- :host ::ng-deep .p-highlight .p-sortable-column-icon {
-   opacity: 1;
- }
+.dynamicDialog,
+.p-dialog .p-dialog-header .p-dialog-title {
+  font-weight: 600;
+  font-size: 1.25rem !important;
+}
+/* 4.3.2024 */
 
 
- /* .p-inputtext {
+
+
+.p-paginator {
+  justify-content: right !important;
+
+}
+
+.p-datatable.p-datatable-sm .p-datatable-tbody>tr>td {
+  padding: 0.1rem 0.5rem;
+}
+
+.p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
+  padding: 0.1rem 0.5rem;
+}
+
+.pi {
+  font-size: 0.90rem;
+}
+
+:host ::ng-deep .col-one {
+  width: 10%;
+}
+
+.p-column-filter-menu-button {
+  opacity: 0.5;
+}
+
+.p-column-filter-menu-button-open {
+  opacity: 1;
+}
+
+.p-sortable-column .pi-filter-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.p-sortable-column .p-sortable-column-icon {
+  width: 0.7rem;
+  height: 0.7rem;
+  opacity: 0.5;
+  margin-top: -2px;
+  margin-left: 0rem;
+}
+
+:host ::ng-deep .p-highlight .p-sortable-column-icon {
+  opacity: 1;
+}
+
+
+/* .p-inputtext {
    padding: 0.3125rem 1rem;
    font-size: 0.75rem;
  } */
 
 
- .p-autocomplete-loader {
-   position: absolute;
-   top: 25%;
-   margin-top: -0.5rem;
- }
+.p-autocomplete-loader {
+  position: absolute;
+  top: 25%;
+  margin-top: -0.5rem;
+}
 
- .p-button.p-button-sm {
-   height: calc(1.5rem + 2px) !important;
-   padding: 0.3125rem 0.75rem;
-   font-size: 0.90rem;
-   border-radius: 0.25rem;
- }
+.p-button.p-button-sm {
+  height: calc(1.5rem + 2px) !important;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.90rem;
+  border-radius: 0.25rem;
+}
 
- .p-column-filter-overlay-menu .p-column-filter-add-rule {
-   padding: 0 1rem;
- }
+.p-column-filter-overlay-menu .p-column-filter-add-rule {
+  padding: 0 1rem;
+}
 
- .p-dropdown-panel {
-   font-size: 0.90rem;
- }
+.p-dropdown-panel {
+  font-size: 0.90rem;
+}
 
- ::ng-deep .p-dropdown-items-wrapper ul {
-   margin-bottom: 0;
- }
+::ng-deep .p-dropdown-items-wrapper ul {
+  margin-bottom: 0;
+}
 
- .p-paginator .p-paginator-current {
-   font-size: 0.90rem;
- }
+.p-paginator .p-paginator-current {
+  font-size: 0.90rem;
+}
 
- .p-paginator {
-   /* border-top: 1px solid #eeeeee; */
-   margin-top: 2px;
- }
+.p-paginator {
+  /* border-top: 1px solid #eeeeee; */
+  margin-top: 2px;
+}
 
- ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
-   min-width: 2rem;
-   height: 2rem;
-   font-size: 0.90rem;
- }
+::ng-deep .p-paginator .p-paginator-pages .p-paginator-page {
+  min-width: 2rem;
+  height: 2rem;
+  font-size: 0.90rem;
+}
 
- .v-disabled .form-check-input:disabled {
-   pointer-events: none;
-   -webkit-filter: none;
-   filter: none;
-   opacity: 1;
- }
+.v-disabled .form-check-input:disabled {
+  pointer-events: none;
+  -webkit-filter: none;
+  filter: none;
+  opacity: 1;
+}
 
- thead,
- tbody,
- tfoot,
- tr,
- td,
- th {
-   /* border: 1px solid #e2e2e2 !important; */
-   border: 1px solid var(--pms-input-border-color) !important;
-   background-color: var(--pms-table-bg);     
-   color: var(--pms-headings-color)  !important;
- }
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+  /* border: 1px solid #e2e2e2 !important; */
+  border: 1px solid var(--pms-input-border-color) !important;
+  background-color: var(--pms-table-bg);
+  color: var(--pms-headings-color) !important;
+}
 
- .nowrap-off {
-   white-space: nowrap;
-   overflow: hidden;
-   text-overflow: ellipsis;
-   max-width: 50px;
- }
+.nowrap-off {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 50px;
+}
 
- .nowrap-off2 {
-   white-space: nowrap;
-   overflow: hidden;
-   text-overflow: ellipsis;
-   max-width: 100px;
- }
+.nowrap-off2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
 
- .red {
-   color: red;
-   /* Change the color to your preferred red color */
-   /* You can add more styles as needed */
- }
-
-
- .p-autocomplete-loader {
-   position: absolute;
-   top: 25%;
-   margin-top: -0.5rem;
- }
-
- .p-button.p-button-sm {
-   height: calc(1.5rem + 2px) !important;
-   padding: 0.3125rem 0.75rem;
-   font-size: 0.90rem;
-   border-radius: 0.25rem;
- }
-
- input.ng-invalid {
-   border: 1px rgb(255 185 185) solid;
- }
+.red {
+  color: red;
+  /* Change the color to your preferred red color */
+  /* You can add more styles as needed */
+}
 
 
- .p-autocomplete-loader {
-   position: absolute;
-   top: 25%;
-   margin-top: -0.5rem;
- }
+.p-autocomplete-loader {
+  position: absolute;
+  top: 25%;
+  margin-top: -0.5rem;
+}
 
- .dropdownwithset .p-dropdown {
+.p-button.p-button-sm {
+  height: calc(1.5rem + 2px) !important;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.90rem;
+  border-radius: 0.25rem;
+}
+
+input.ng-invalid {
+  border: 1px rgb(255 185 185) solid;
+}
+
+
+.p-autocomplete-loader {
+  position: absolute;
+  top: 25%;
+  margin-top: -0.5rem;
+}
+
+.dropdownwithset .p-dropdown {
   width: 100%;
- }
+}
 
- .dropdownwithset .p-inputtext {
+.dropdownwithset .p-inputtext {
   display: block;
   width: 100%;
   padding: 0.3125rem 1rem;
@@ -340,28 +341,27 @@ body, .nav-tabs .nav-link  {
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
 }
 
-.p-splitter
-{
+.p-splitter {
   background-color: var(--pms-table-bg) !important;
 }
- .p-component {
+
+.p-component {
   font-size: .85rem !important;
   /* background-color: var(--pms-table-bg) !important;      */
-  color: var(--pms-headings-color)  !important;
+  color: var(--pms-headings-color);
   border-color: var(--pms-input-border-color) !important;
 }
 
 .form-select {
-  background-color: var(--pms-table-bg);     
-  color: var(--pms-headings-color)  !important;
+  background-color: var(--pms-table-bg);
+  color: var(--pms-headings-color) !important;
   border-color: var(--pms-input-border-color) !important;
 }
 
 
-.p-treetable .p-treetable-header
-{
-  background-color: var(--pms-table-bg) !important;     
-  color: var(--pms-headings-color)  !important;
+.p-treetable .p-treetable-header {
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
   border: 1px solid var(--pms-input-border-color) !important;
 }
 
@@ -369,12 +369,13 @@ body, .nav-tabs .nav-link  {
   font-size: small;
   background-color: #154876;
 }
+
 ::-webkit-scrollbar {
   width: 10px;
   cursor: pointer;
 }
 
- ::-webkit-scrollbar:horizontal {
+::-webkit-scrollbar:horizontal {
   width: 10px;
   height: 10px;
   cursor: pointer;
@@ -396,120 +397,115 @@ body, .nav-tabs .nav-link  {
   border-radius: 10px;
   cursor: pointer;
 }
+
 td {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 50px;
-  background-color: var(--pms-table-bg) !important;     
-  color: var(--pms-headings-color)  !important;
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
 }
-select.ng-invalid
-{
+
+select.ng-invalid {
   border: 1px rgb(255 185 185) solid !important;
 }
-.ng-invalid > .p-multiselect
-{
- border:  1px rgb(255 185 185) solid !important;
-}
-.ng-invalid > .p-dropdown
-{
- border:  1px rgb(255 185 185) solid !important;
-}
-textarea.ng-invalid
-{
- border: 1px rgb(255 185 185) solid !important;
+
+.ng-invalid>.p-multiselect {
+  border: 1px rgb(255 185 185) solid !important;
 }
 
-.ng-invalid > .p-component>.p-inputtext
-{
- border:  1px rgb(255 185 185) solid !important;
+.ng-invalid>.p-dropdown {
+  border: 1px rgb(255 185 185) solid !important;
+}
+
+textarea.ng-invalid {
+  border: 1px rgb(255 185 185) solid !important;
+}
+
+.ng-invalid>.p-component>.p-inputtext {
+  border: 1px rgb(255 185 185) solid !important;
 }
 
 
- thead {
+thead {
   border-collapse: collapse;
   border-top: 1px solid #ccc !important;
 }
+
 tr {
-  border-top:0px !important;
+  border-top: 0px !important;
 }
+
 th {
-  border-top:0px !important;
+  border-top: 0px !important;
 }
-.p-checkbox .p-checkbox-box{
+
+.p-checkbox .p-checkbox-box {
   width: 17px !important;
   height: 17px !important;
   border: 1px solid #ced4da !important;
 }
 
-.p-datatable.p-datatable-sm .p-datatable-tbody>tr>td
-{
+.p-datatable.p-datatable-sm .p-datatable-tbody>tr>td {
   border: 1px solid var(--pms-input-border-color) !important;
   border-bottom: none !important;
   border-right: none !important;
-  background-color: var(--pms-table-bg);     
-  color: var(--pms-headings-color)  !important;
+  background-color: var(--pms-table-bg);
+  color: var(--pms-headings-color) !important;
 }
 
-.p-datatable.p-datatable-sm .p-datatable-thead>tr>th
-{
+.p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
   border: 1px solid var(--pms-input-border-color) !important;
   border-bottom: none !important;
   border-right: none !important;
-  background-color: var(--pms-table-bg) !important;     
-  color: var(--pms-headings-color)  !important;
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
 }
 
-.p-paginator
-{  
-  background-color: var(--pms-table-bg) !important;     
-  color: var(--pms-headings-color)  !important;
+.p-paginator {
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
 }
+
 /* .p-checkbox .p-checkbox-box
 {
   width: 17px !important;
   height: 17px !important;
 } */
 
-.p-accordion .p-accordion-content{
-  background-color: var(--pms-table-bg) !important;     
-  color: var(--pms-headings-color)  !important;
+.p-accordion .p-accordion-content {
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
 }
 
-.p-accordion .p-accordion-header .p-accordion-header-link
-{
-  background-color: var(--pms-table-bg) !important;     
-  color: var(--pms-headings-color)  !important;
+.p-accordion .p-accordion-header .p-accordion-header-link {
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
   border: 1px solid var(--pms-input-border-color) !important;
 }
 
-.p-datatable-table{
+/* .p-datatable-table {
   border-collapse: separate !important;
-}
-.p-paginator
-{
+} */
+
+.p-paginator {
   margin-top: 0 !important;
   padding: 0.2rem 0.5rem !important;
   border: 1px solid;
 }
-.p-paginator .p-dropdown
-{
+
+.p-paginator .p-dropdown {
   height: 1.7rem !important;
 }
-.btn{
-  padding: 0.2525rem 0.4rem !important; 
-}
-.nav-tabs .nav-link
-  {
-    font-size: 0.9rem !important;
-  }
 
- .p-inputtext
-  {
-    padding: 0.2rem  0.5rem !important;
-    font-size: 0.90rem !important;
-  }
+.btn {
+  padding: 0.2525rem 0.4rem !important;
+}
+
+.nav-tabs .nav-link {
+  font-size: 0.9rem !important;
+}
 
   .p-dropdown-trigger
   {
@@ -538,5 +534,29 @@ th {
 }
  
   
+.p-inputtext {
+  padding: 0.2rem 0.5rem !important;
+  font-size: 0.90rem !important;
+}
 
+.p-dropdown-trigger {
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
+  border: 1px solid var(--pms-input-border-color) !important;
+}
 
+.highlight td {
+  /* background-color: var(--pms-gray-300)  !important; */
+  background-color: #8cb6fa !important;
+  outline: none;
+}
+
+.highlight {
+  /* background-color: var(--pms-gray-300)  !important; */
+  background-color: #8cb6fa !important;
+  outline: none;
+}
+
+.modal-content {
+  border: 2px solid !important;
+}

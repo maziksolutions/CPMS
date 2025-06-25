@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Table } from 'primeng/table';
@@ -11,6 +11,7 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import { WorkflowService } from 'src/app/services/workflow.service';
 import { RequisitionService } from 'src/app/services/requisition.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { SideNavService } from 'src/app/services/sidenavi-service';
 
 @Component({
   selector: 'app-purchase-tracking',
@@ -27,6 +28,7 @@ export class PurchaseTrackingComponent implements OnInit {
   rowsPerPageOptions: number[] = [200, 400, 600, 1000]; selectedMaterialReceipt: string = "0"; displayDialog: boolean = false; page: number;
   VesselGroupId: string | null; VesselId: any; emailForm: FormGroup; fleetVessel: any; fullVesselList: any; FleetId: any; Vessels: any;
   AssigneeValue: number; showCcBccFields = false;
+  fullDatasource: any[] = []; filterData: any[] = []; filterPageTotal: number = 0;
 
   RequisitionHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
@@ -50,7 +52,7 @@ export class PurchaseTrackingComponent implements OnInit {
   constructor(private fb: FormBuilder, private swal: SwalToastService, private cdr: ChangeDetectorRef, private route: Router,
     private purchaseService: PurchaseMasterService, private authStatusService: AuthStatusService, private activeroute: ActivatedRoute,
     private vesselService: VesselManagementService, private workflowservice: WorkflowService, private requisitionService: RequisitionService,
-    private exportExcelService: ExportExcelService,
+    private exportExcelService: ExportExcelService, private elRef: ElementRef, private sideNavService: SideNavService,
   ) { }
 
   ngOnInit() {
@@ -147,6 +149,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.workflowservice.Getshowstage(0)
       .subscribe(response => {
         this.stages = response;
+        console.log(this.stages)
       });
   }
   LoadOrdertype() {
@@ -188,14 +191,6 @@ export class PurchaseTrackingComponent implements OnInit {
       }
       this.loadData(0);
     }
-
-    // if (this.targetLoc == 'Office') {
-
-    // } else {
-    //   this.VesselId = environment.vesselId
-    //   this.pageNumber = 0;
-    //   this.loadData(0);
-    // }
   }
   Assignee(userId) {
     this.requisitionService.getRoleList(userId)
@@ -207,7 +202,22 @@ export class PurchaseTrackingComponent implements OnInit {
       })
   }
 
+  onFilter(event: any) {
+    const filters = event.filters;
+
+    this.filterData = this.sideNavService.filterData(this.fullDatasource, filters);
+
+    if (this.filterData.length >= this.fullDatasource.length) {
+      this.dataSource = this.fullDatasource
+      this.PageTotal = this.filterPageTotal;
+    } else {
+      this.dataSource = this.filterData
+      this.PageTotal = this.filterData.length;
+    }
+  }
+
   loadData(status: number) {
+    debugger
     this.selectedReqTypes = [];
     if (localStorage.getItem('searchVessel')) {
       this.VesselId = environment.vesselId;
@@ -278,10 +288,7 @@ export class PurchaseTrackingComponent implements OnInit {
           }
         }
 
-        this.dataSource = response.data;
-        console.log(this.dataSource)
-        this.dataSource.forEach(i => {
-
+        response.data.forEach(i => {
           if (i.requisitionCreateDate)
             i.requisitionCreateDate = new Date(i.requisitionCreateDate)
           if (i.poDate)
@@ -291,8 +298,10 @@ export class PurchaseTrackingComponent implements OnInit {
           if (i.invoiceDueDate)
             i.invoiceDueDate = new Date(i.invoiceDueDate)
         });
-
+        this.dataSource = response.data;
+        this.fullDatasource = response.data;
         this.PageTotal = response.total;
+        this.filterPageTotal = response.total;
         // this.pageSize = response.pageSize; 
         // this.pageNumber = response.page || 0;
       });
@@ -371,21 +380,36 @@ export class PurchaseTrackingComponent implements OnInit {
     this.isMenuOpen = !this.isMenuOpen;
   }
   isStageOpen(stage: any): boolean {
-    return this.openStages.has(stage.eventId);
+    const data = this.openStages.has(stage.eventId);
+    return data
   }
   toggleStage(stage: any) {
     if (this.openStages.has(stage.eventId)) {
-      this.openStages.delete(stage.eventId);
+      this.openStages.clear();
     } else {
+      this.openStages.clear();
       this.openStages.add(stage.eventId);
     }
     this.cdr.detectChanges();
+  }
+
+  @HostListener('document:click', ['$event'])
+  CloseMenu(event: Event) {
+    const target = event.target as HTMLElement;
+    const menuElement = this.elRef.nativeElement.querySelector('#menu-cnt');
+    const buttonElement = this.elRef.nativeElement.querySelector('#menu-ctn');
+
+    if (menuElement && buttonElement && !menuElement.contains(target) && !buttonElement.contains(target)) {
+      this.isMenuOpen = false;
+      this.openStages.clear();
+    }
   }
   SelectStageItem(item: any) {
     this.selectedStage = item.stateName;
     this.sfm.stage.setValue(this.selectedStage);
     this.loadRequisitionTrackModifyColumn();
     this.loadData(0);
+    this.openStages.clear();
     this.isMenuOpen = false
   }
   loadRequisitionTrackModifyColumn() {

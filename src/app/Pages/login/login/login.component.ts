@@ -29,7 +29,6 @@ export class LoginComponent implements OnInit {
     //  private authStatusService: AuthStatusService
   ) { }
   ngOnInit(): void {
-    debugger
     // this.userId = this.authStatusService.userId();
     this.loginForm = new FormGroup({
       userName: new FormControl('', Validators.required),
@@ -74,6 +73,7 @@ export class LoginComponent implements OnInit {
 
 
   loginHandler() {
+    localStorage.clear();
     if (this.formControl.userName.invalid) {
       this.swal.error('User name is required');
       return;

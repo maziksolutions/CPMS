@@ -345,7 +345,7 @@ export class VesselMaterialListComponent {
 
   EditMaterialReceipt(MaterialData) {
     
-    this.route.navigate(['/Requisition/vesselMaterial', MaterialData.materialRecId]);
+    this.route.navigate(['/pmsOverview/vesselMaterial', MaterialData.materialRecId]);
   }
 
   updateSave() {

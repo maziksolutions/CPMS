@@ -373,3 +373,13 @@
   .col-md-4 {
     width: 100% !important;
   }
+
+  .scrollable-container {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  ::ng-deep .dialog-btn {
+    color: #fff !important;
+  }

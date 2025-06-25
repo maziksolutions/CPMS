@@ -569,12 +569,10 @@
                     target="_blank">Purchase Link</a>
                   <a *ngIf="Account_View" class="dropdown-item link-600 fw-medium" (click)="routeToPurchase()"
                     target="_blank">Account Link</a>
-
                   <a *ngIf="Crewlink_View" class="dropdown-item link-600 fw-medium" href="https://www.crewlinkasm.com/"
                     target="_blank">Crewlink</a>
-
                   <a *ngIf="Administration_View" class="dropdown-item link-600 fw-medium"
-                    href="administration">Administration</a>
+                    [routerLink]="['/administration/users/' + getLink(0)]">Administration</a>
                 </div>
               </div>
             </li>

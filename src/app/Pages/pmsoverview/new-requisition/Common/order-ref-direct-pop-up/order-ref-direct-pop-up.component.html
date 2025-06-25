@@ -35,7 +35,8 @@
     <!--  Component Tree Data Start Here-->
     <div style="margin-bottom: 3rem;" *ngSwitchCase="'Component'">
         <p-treeTable #dt1 [value]="dataSourceTree" [globalFilterFields]="['groupName']" [scrollable]="true"
-            [loading]="loading" (onNodeExpand)="onBeforeExpand($event)" (onNodeCollapse)="onBeforeExpand($event)">
+            [loading]="loading" (onNodeExpand)="onBeforeExpand($event)" (onNodeCollapse)="onBeforeExpand($event)"
+            [style]="{'overflow-anchor': 'none'}">
             <ng-template pTemplate="body" let-node let-rowData="rowData">
                 <tr [ttRow]="node">
                     <td style="margin: 2px; padding: 2px;">
@@ -216,7 +217,7 @@
     <!--  Group Tree Data Start Here-->
     <div style="margin-bottom: 3rem;" *ngSwitchCase="'Group'">
         <p-treeTable #dt2 [globalFilterFields]="['groupName']" [scrollable]="true" [value]="groupTableDataSource"
-            [loading]="loading" [style]="{'margin-top': '0.1rem', 'margin-bottom': '3rem'}">
+            [loading]="loading" [style]="{'margin-top': '0.1rem', 'margin-bottom': '3rem','overflow-anchor': 'none'}">
             <ng-template #body pTemplate="body" let-node let-rowData="rowData">
                 <tr [ttRow]="node">
                     <td style="margin: 2px; padding: 2px;">

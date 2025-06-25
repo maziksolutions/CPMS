@@ -26,6 +26,7 @@ export interface ExampleFlatNode {
 export interface TemplateTree {
   groupName: string;
   groupId: number;
+  impaCode:string;
   type: string;
   subGroup: TemplateTree[];
 }

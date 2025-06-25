@@ -435,6 +435,16 @@ export class ShipmasterService {
   getmattachment(status, pagename, mid): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getattachment/${status}/${pagename}/${mid}`, httpOptions);
   }
+
+  // getfiles(id): Observable<any> {  
+  //   return this.httpClient.get<any[]>(`${this.linkurl}getfiles/${id}`, httpOptions);
+  // }
+  getfiles(id: number): Observable<Blob> {
+    return this.httpClient.get(`${this.linkurl}getfiles/${id}`, {
+      responseType: 'blob'
+    });
+  }
+
   loadAllCommentsattachment(status, pagename, mid): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getAllCommentsattachment/${status}/${pagename}/${mid}`, httpOptions);
   }
@@ -470,9 +480,9 @@ export class ShipmasterService {
     return this.httpClient.get<any[]>(`${this.linkurl}GetCounterName/${status}/${componentId}`, httpOptions);
   }
 
-GetCounterCompJobLinks(formData): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
-}
+  GetCounterCompJobLinks(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
+  }
 
 
   GetCounterJobLink(counterId): Observable<any> {
@@ -576,24 +586,36 @@ GetCounterCompJobLinks(formData): Observable<any> {
   PostponeSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselPO;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}PostponeSearch?PoVesselIds=${vesselId}&PoComponentIds=${formData.poComponentIds}&FleetId=${formData.fleetId}&ResponsibilityPostpone=${formData.responsibilityPostpone}&GroupPostpone=${formData.groupPostpone}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&DryDock=${formData.dryDock}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}PostponeSearch?PoVesselIds=${vesselId}&PoComponentIds=${formData.poComponentIds}
+      &FleetId=${formData.fleetId}&ResponsibilityPostpone=${formData.responsibilityPostpone}&GroupPostpone=${formData.groupPostpone}
+      &JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}
+      &FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}
+      &MaintenanceCritical=${formData.maintenanceCritical}&DryDock=${formData.dryDock}&FromDate=${formData.fromDate}
+      &ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
   }
   GetPostPoneJobs(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}postponeJobs?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}postponeJobs?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}
+      &ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}
+      &VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   }
 
   //#region  Defect Management
 
   getDefectList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&DefectStatus=${formData.defectStatus}&DueStatus=${formData.dueStatus}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}
+      &Excel=${formData.excel}&DefectStatus=${formData.defectStatus}&DueStatus=${formData.dueStatus}`, httpOptions);
   }
   ReverseDefectStatus(defectId: any): Observable<string> {
     return this.httpClient.post<string>(this.linkurl + 'reverseDefectStatus/' + defectId, httpOptions);
   }
   getSEPDefectList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}SepDefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&isChanged=${formData.isChanged}&Type=${formData.type}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}SepDefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}
+      &isChanged=${formData.isChanged}&Type=${formData.type}`, httpOptions);
   }
   getSEPListByComp(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getSEPListByComp/${id}`, httpOptions);
@@ -674,11 +696,15 @@ GetCounterCompJobLinks(formData): Observable<any> {
   //#region  Defect Postpone
 
   GetPostPoneDefects(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}postponeDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}postponeDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}
+      &Excel=${formData.excel}`, httpOptions);
   }
 
   GetSEPPostPoneDefects(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}postponeSEPDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}postponeSEPDefects?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}
+      &Excel=${formData.excel}`, httpOptions);
   }
 
   DefectStatusOpen(id): Observable<any> {
@@ -705,7 +731,8 @@ GetCounterCompJobLinks(formData): Observable<any> {
   // }
 
   AddCloseDefectSubmit(formData): Observable<any> {
-    return this.httpClient.post<any[]>(`${this.linkurl}CloseDefectSubmit?DefectId=${formData.defectId}&RectifiedDate=${formData.rectifiedDate}&Remarks=${formData.remarks}&Site=${formData.site}`, httpOptions);
+    return this.httpClient.post<any[]>(`${this.linkurl}CloseDefectSubmit?DefectId=${formData.defectId}
+      &RectifiedDate=${formData.rectifiedDate}&Remarks=${formData.remarks}&Site=${formData.site}`, httpOptions);
   }
 
   GetDefectComments(vesselId, defectId): Observable<any> {
@@ -730,7 +757,11 @@ GetCounterCompJobLinks(formData): Observable<any> {
 
   ComponentSearch(formData): Observable<any> {
     var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}&ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}&ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}&MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${vesselIds}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}
+      &ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}
+      &ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}
+      &MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}`, httpOptions);
   }
   //#endregion
 
@@ -738,19 +769,28 @@ GetCounterCompJobLinks(formData): Observable<any> {
   //#region  Inventory Side Search
   InventorySpareSearch(formData): Observable<any> {
     // var vesselId=environment.location=='Vessel'?null:formData.vessel;
-    return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}
+      &InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}
+      &ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}
+      &PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}
+      &Hazardous=${formData.hazardous}`, httpOptions);
   }
 
   InventoryStoreSearch(formData): Observable<any> {
     // var vesselId=environment.location=='Vessel'?null:formData.vessel;
-    return this.httpClient.get<any[]>(`${this.linkurl}InventoryStoreSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&Critical=${formData.critical}&FilterType=${formData.filterType}&PartNumber=${formData.partNo}&InventoryName=${formData.inventoryName}&InventoryTypeId=${formData.inventoryTypeId}&GroupId=${formData.groupId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}InventoryStoreSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${formData.vesselId}&Critical=${formData.critical}&FilterType=${formData.filterType}&PartNumber=${formData.partNo}
+      &InventoryName=${formData.inventoryName}&InventoryTypeId=${formData.inventoryTypeId}&GroupId=${formData.groupId}`, httpOptions);
   }
 
   //#endregion
 
 
   GetmaintenanceForecastSideNav(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceForecastSideNav?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&jobTypeId=${formData.jobTypeId}&jobGroupId=${formData.jobGroupId}&critical=${formData.critical}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceForecastSideNav?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${formData.status}&jobTypeId=${formData.jobTypeId}&jobGroupId=${formData.jobGroupId}
+      &critical=${formData.critical}`, httpOptions);
   }
   GetmaintenanceDirectComplete(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
@@ -762,29 +802,43 @@ GetCounterCompJobLinks(formData): Observable<any> {
   GetmaintenanceDirectCompleteCard(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteCard?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&JobType=${formData.jobType}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteCard?PageNumber=${formData.pageNumber}
+      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}
+      &KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&JobType=${formData.jobType}
+      &Excel=${formData.excel}`, httpOptions);
   }
   GetmaintenanceDirectByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}GetmaintenanceDirectByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}GetmaintenanceDirectByCalender?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}
+      &Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
   GetMtoPByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
+      &Excel=${formData.excel}`, httpOptions);
   }
   GetWOByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}GetWOByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}GetWOByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
+      &Excel=${formData.excel}`, httpOptions);
   }
   GetPostponeByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}GetPostponeByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}GetPostponeByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
+      &Excel=${formData.excel}`, httpOptions);
   }
   GetmaintenanceDirectCalender(formData): Observable<any> {
 
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : (formData.vesselId == null || formData.vesselId == undefined ? 0 : formData.vesselId);
-    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCalender?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SelectDueDate=${formData.selectDueDate}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCalender?PageNumber=${formData.pageNumber}
+      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}
+      &KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}
+      &SelectDueDate=${formData.selectDueDate}`, httpOptions);
   }
   LoadDueCountsCalender(id, today, fleetId): Observable<any> {
 
@@ -806,7 +860,9 @@ GetCounterCompJobLinks(formData): Observable<any> {
   }
   GetDueCount(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}getDueCount?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&CurrentDate=${formData.currentDate}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getDueCount?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}
+      &ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}
+      &VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&CurrentDate=${formData.currentDate}`, httpOptions);
   }
 
   submitCancelJob(formData): Observable<any> {
@@ -845,7 +901,9 @@ GetCounterCompJobLinks(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getShipChildComponent/${id}`, httpOptions);
   }
   GetShipChildComponentss(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getShipChildComponentss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getShipChildComponentss?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}
+      &FleetId=${formData.fleetId}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
   }
 
   //#region  Work Order
@@ -853,11 +911,15 @@ GetCounterCompJobLinks(formData): Observable<any> {
   GetWorkOrderList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}
+      &Excel=${formData.excel}`, httpOptions);
   }
   GetWorkOrderListCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderListsCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SelectDueDate=${formData.selectDueDate}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderListsCalender?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}
+      &FleetId=${formData.fleetId}&Excel=${formData.excel}&SelectDueDate=${formData.selectDueDate}`, httpOptions);
   }
   // GetWorkOrderList(formData): Observable<any> {
   //   return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
@@ -865,8 +927,10 @@ GetCounterCompJobLinks(formData): Observable<any> {
   GetCompletedWorkOrderList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-  return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
-}
+    return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}
+      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}
+      &KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+  }
 
 MaintenanceHistorySearch(formData): Observable<any> {
   var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
@@ -878,18 +942,18 @@ CompletedJobsSearch(formData): Observable<any> {
 }
 
 
-getjobCompletionbyid(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getjobCompletionbyid/' + id,httpOptions)
-  .pipe(catchError(this.handleError));
-}
-getComponentJob(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getComponentJob/' + id,httpOptions)
-  .pipe(catchError(this.handleError));
-}
-getWorkOrder(id):Observable<any>{  
-  return  this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id,httpOptions)
-  .pipe(catchError(this.handleError));
-}
+  getjobCompletionbyid(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getjobCompletionbyid/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+  getComponentJob(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getComponentJob/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+  getWorkOrder(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
 
   WorkOrderSpareSubmit(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}workOrderSpareSubmit`, formData);
@@ -930,11 +994,14 @@ getWorkOrder(id):Observable<any>{
 
   //#region  Ship Spare Assemblys
   getspareAssemblys(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#', '%23'), formData.keyword.replace('&', '%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword.replace('#', '%23'), formData.keyword.replace('&', '%26')}
+      &VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
   }
 
   ExcelspareAssemblys(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}excelspareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}excelspareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}`, httpOptions);
   }
   getspareAssembly(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblies/${status}`, httpOptions);
@@ -953,38 +1020,50 @@ getWorkOrder(id):Observable<any>{
       .pipe(catchError(this.handleError));
   }
   GetAssemblySpares(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}assemblySpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}assemblySpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&KeyWord=${formData.keyword}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}`, httpOptions);
 
     //test
 
   }
   //#region  Inventoryexplore
   Getspareassemblylist(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}sparebyAssembly?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Keyword=${formData.keyword}&ShipId=${formData.shipId}&SpareId=${formData.spareId}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}sparebyAssembly?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Keyword=${formData.keyword}&ShipId=${formData.shipId}&SpareId=${formData.spareId}&VesselId=${formData.vesselId}
+      &Excel=${formData.excel}`, httpOptions);
   }
   GetspareassemblylistByKeyword(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}sparebyAssemblyByKeyword?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Keyword=${formData.keyword}&ShipId=${formData.shipId}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}sparebyAssemblyByKeyword?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Keyword=${formData.keyword}&ShipId=${formData.shipId}&VesselId=${formData.vesselId}
+      &Excel=${formData.excel}`, httpOptions);
   }
   getStores(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getStores?ShipId=${formData.shipId}&GroupId=${formData.groupId}&PageSize=${formData.pageSize}&PageNumber=${formData.pageNumber}&Excel=${formData.excel}&Keyword=${formData.keyword}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getStores?ShipId=${formData.shipId}&GroupId=${formData.groupId}
+      &PageSize=${formData.pageSize}&PageNumber=${formData.pageNumber}&Excel=${formData.excel}&Keyword=${formData.keyword}`, httpOptions);
   }
   getStoresByKeyword(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getStoresByKeyword?ShipId=${formData.shipId}&PageSize=${formData.pageSize}&PageNumber=${formData.pageNumber}&Keyword=${formData.keyword}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getStoresByKeyword?ShipId=${formData.shipId}&PageSize=${formData.pageSize}
+      &PageNumber=${formData.pageNumber}&Keyword=${formData.keyword}`, httpOptions);
   }
   // getStores(shipId,groupId,formData): Observable<any> {  
   //   return this.httpClient.get<any[]>(`${this.linkurl}getStores/${shipId}/${groupId}/${formData.pageNumber}/${formData.pageSize}/${formData.excel}`, httpOptions);
   // }
 
   getItemsByLocation(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getItemsByLocation?ShipId=${formData.shipId}&LocationId=${formData.locationId}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Excel=${formData.excel}&Keyword=${formData.keyword}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getItemsByLocation?ShipId=${formData.shipId}&LocationId=${formData.locationId}
+      &PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Excel=${formData.excel}&Keyword=${formData.keyword}`, httpOptions);
   }
 
 
   GetInventoryexploreHierarchy(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}&Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}
+      &Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
   }
   GetInventoryexploreHierarchyByKeyword(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}&Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}
+      &type=${formData.type}&Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
   }
 
   Getexceldata(seletedvesselidexcel, exceltype): Observable<any> {
@@ -1114,6 +1193,9 @@ getWorkOrder(id):Observable<any>{
 
 
   //#region  Add to cart
+  getUserRoleMap(): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getRoleMap`, httpOptions);
+  }
 
   SubmitAddToCakt(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}addToCart`, formData);
@@ -1127,7 +1209,8 @@ getWorkOrder(id):Observable<any>{
   }
 
   ViewCartlistsPagination(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}ViewCartlistsPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&ShipId=${formData.shipId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}ViewCartlistsPagination?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &KeyWord=${formData.keyword}&ShipId=${formData.shipId}&RoleId=${formData.roleId}&Type=${formData.type}`, httpOptions);
   }
 
 
@@ -1135,8 +1218,8 @@ getWorkOrder(id):Observable<any>{
     return this.httpClient.post<any>(`${this.linkurl}requiredQuantitySubmit`, formData);
   }
 
-  viewCardDelete(requisitionCartId): Observable<any> {
-    return this.httpClient.post<any[]>(`${this.linkurl}viewCardDelete/${requisitionCartId}`, httpOptions);
+  viewCardDelete(requisitionCartIds): Observable<any> {
+    return this.httpClient.post<any[]>(`${this.linkurl}viewCardDelete/${requisitionCartIds}`, httpOptions);
   }
   getCartItemBySpareId(shipSpareId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getCartItemBySpareId/${shipSpareId}`, httpOptions);
@@ -1461,8 +1544,8 @@ getWorkOrder(id):Observable<any>{
   removeRenewalHistory(vesselCertificateHistoryId): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}removeRenewalHistory/${vesselCertificateHistoryId}`, httpOptions);
   }
-  removeCertAttachment(vesselCertificateHistoryId): Observable<any> {
-    return this.httpClient.post<any>(`${this.linkurl}removeCertAttachment/${vesselCertificateHistoryId}`, httpOptions);
+  removeCertAttachment(shipAttachmentId): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}removeCertAttachment/${shipAttachmentId}`, httpOptions);
   }
   //#endregion
 

@@ -389,6 +389,9 @@ export class PurchaseMasterService {
   //#endregion
 
   //#region Order Type
+  getOrderTypeId(type): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getOrderTypeId/${type}`, httpOptions);
+  }
   getOrderTypesByPaginator(formData): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     return this.httpClient.get<any[]>(`${this.linkurl}GetOrderTypesByPaginator?PageNumber=${formData.pageNumber}
@@ -397,12 +400,10 @@ export class PurchaseMasterService {
   getOrderTypes(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterOrderType/${status}`, httpOptions);
   }
-
   getOrderTypeById(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getOrderTypeById/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
-
   addOrderType(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addOrderType', formData)
       .pipe(catchError(this.handleError));

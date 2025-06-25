@@ -23,6 +23,7 @@ import { Keys } from '../../Shared/localKeys';
 import { WorkflowService } from 'src/app/services/workflow.service';
 import { moduleEnum } from '../../Shared/rights-enum';
 import { PurchaseLinkNavEnum } from '../../Models/rights-enum';
+import { SideNavService } from 'src/app/services/sidenavi-service';
 
 declare var $: any; declare let Swal, PerfectScrollbar: any;
 @Component({
@@ -72,16 +73,11 @@ export class RequisitionListComponent implements OnInit {
     { label: 'Date is before', value: 'Date is before' },
     { label: 'Date is after', value: 'Date is after' },
   ];
-  OrderTypeData: any;
-  AssigneeDisplay: string;
-  categoryDisplay: string;
-  fromDateDisplay: string | null;
-  ToDateDisplay: string | null;
-  TypeDataDisplay: string;
-  HazCriDisplay: string | null;
+  OrderTypeData: any; AssigneeDisplay: string; categoryDisplay: string; fromDateDisplay: string | null;
+  ToDateDisplay: string | null; TypeDataDisplay: string; HazCriDisplay: string | null;
+  fullDatasource: any[] = []; filterData: any[] = []; filterPageTotal: number = 0;
 
-
-  constructor(private activeroute: ActivatedRoute, private route: Router, private fb: FormBuilder,
+  constructor(private activeroute: ActivatedRoute, private route: Router, private fb: FormBuilder, private sideNavService: SideNavService,
     private authStatusService: AuthStatusService, private routeService: RouteService, private filterService: FilterService,
     private userManagementService: UserManagementService, private vesselService: VesselManagementService, private wfService: WorkflowService,
     private requisitionService: RequisitionService, private swal: SwalToastService, private exportExcelService: ExportExcelService,
@@ -548,12 +544,22 @@ export class RequisitionListComponent implements OnInit {
       })
   }
 
-  loadData(status: number) {
-    debugger
-    // if (this.sfm.keyword.value == "") {
-    //   this.ngxUiLoaderService.start();
-    // }
+  onFilter(event: any) {
+    const filters = event.filters;
 
+    this.filterData = this.sideNavService.filterData(this.fullDatasource, filters);
+
+    if (this.filterData.length >= this.fullDatasource.length) {
+      this.dataSource1 = this.fullDatasource
+      this.PageTotal = this.filterPageTotal;
+    } else {
+      this.dataSource1 = this.filterData
+      this.PageTotal = this.filterData.length;
+    }
+  }
+
+
+  loadData(status: number) {
     this.selectedReqTypes = [];
 
     if (this.targetLoc == 'Vessel') {
@@ -642,9 +648,7 @@ export class RequisitionListComponent implements OnInit {
         if (this.targetLoc == "Vessel") {
           this.sfm.vesselId.setValue(environment.vesselId)
         }
-        this.dataSource1 = response.data;
-        this.dataSource1.forEach(i => {
-
+        response.data.forEach(i => {
           if (i.reqRecvDate)
             i.reqRecvDate = new Date(i.reqRecvDate)
           if (i.recDate)
@@ -656,11 +660,6 @@ export class RequisitionListComponent implements OnInit {
           if (i.vesselETB)
             i.vesselETB = new Date(i.vesselETB)
         })
-        // this.dataSource1.forEach(item => {
-        //   
-        //   item.recDate = new Date(item.recDate);
-        //   item.reqRecvDate = new Date(item.reqRecvDate)
-        // });
 
         if (localStorage.getItem('AssigneeValue')) {
           const val = localStorage.getItem('AssigneeValue');
@@ -679,28 +678,10 @@ export class RequisitionListComponent implements OnInit {
           if (storedRows !== null)
             this.pageSize = parseInt(storedRows, 10);
         }
-
-        let value = this.AssigneeValue;
-        if (value > 0) {
-
-          this.requisitionService.getRoleList(value)
-            .subscribe(response => {
-              let roleIdList = response.data.map(x => x.roleId)
-              this.dataSource1 = this.dataSource1?.filter(x => roleIdList.includes(x.roleId));
-            })
-        }
-        else if (value == -1) {
-          this.sfm.assignee.setValue(this.AssigneeValue);
-        }
-        else {
-          this.sfm.assignee.setValue(this.userId);
-        }
-
+        this.dataSource1 = response.data;
+        this.fullDatasource = response.data;
         this.PageTotal = response.total;
-        if (this.sfm.keyword.value == "") {
-          this.ngxUiLoaderService.stop();
-        }
-
+        this.filterPageTotal = response.total;
       });
   }
 
