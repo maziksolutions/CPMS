@@ -291,8 +291,7 @@ export class InventoryExplorerComponent {
     this.roleId = ''
     this.shipmasterService.getUserRoleMap().subscribe({
       next: (res) => {
-        this.roleId = res.roleId
-        console.log('RoleId :- ', this.roleId)
+        this.roleId = res.roleId;
       },
       error: err => {
         this.swal.error(err)
@@ -399,7 +398,6 @@ export class InventoryExplorerComponent {
   }
 
   loadGroupTree() {
-    debugger
     this.ComponentPageTotal = 0;
     this.ngxUiLoaderService.start();
     this.pmsHierarchyService.getGroupTreeBySP().subscribe({
@@ -531,7 +529,6 @@ export class InventoryExplorerComponent {
 
 
   LoadHierarchy(type: any) {
-    debugger
     this.dataSource = [];
     this.dataSourceStore = [];
     this.dropType = type;
@@ -746,7 +743,6 @@ export class InventoryExplorerComponent {
   }
 
   applyFilter(shipId, type) {
-    debugger
     this.page = 1; this.currentPage = 0;
     this.VesselId = shipId;
     switch (type) {
@@ -811,7 +807,6 @@ export class InventoryExplorerComponent {
     this.dataSourceStore = [];
   }
   loadlistAssembliesByKeyword(shipId: any) {
-    debugger
     this.selection = [];
     if (this.dropType == 'Spare') {
       this.ngxUiLoaderService.start();
@@ -850,7 +845,6 @@ export class InventoryExplorerComponent {
         .subscribe((response) => {
           if (response.status) {
             this.dataSource = response.data;
-            console.log(response.data)
             this.ComponentPageTotal = response.total;
             //this.selection=[];
           }
@@ -1294,7 +1288,6 @@ export class InventoryExplorerComponent {
           cancelButtonText: 'No'
         }).then((result) => {
           if (result.value) {
-            debugger
             let cartJson: any[] = [];
             this.selection?.forEach((item) => {
               cartJson.push({
@@ -1478,7 +1471,6 @@ export class InventoryExplorerComponent {
   }
 
   deleteRequisition() {
-    debugger
     var message = "Data deleted successfully.";
     var title = "you want to deleted data."
 
@@ -1534,7 +1526,6 @@ export class InventoryExplorerComponent {
     this.loadCartData(this.ShipId);
   }
   applyFilterVC(query: string) {
-    debugger
     this.currentPageVC = 0;
     this.sfvc.keyword.setValue(query);
     this.loadCartData(this.ShipId);
@@ -2024,12 +2015,17 @@ export class InventoryExplorerComponent {
   }
 
   //#region  Create Requisition from Cart
+
+  searchAndShowPopup(inputValue: string): void {
+    const keyword = inputValue.trim();
+    if (!keyword) return;
+  }
+
   isAllSelected(): boolean {
     return this.cartDataSource?.length > 0 &&
       this.selectedCartItem?.length === this.cartDataSource.length;
   }
   toggleSelectAll(event: any): void {
-    debugger
     const checked = event.target.checked;
     if (checked) {
       this.selectedCartItem = [...this.cartDataSource];
@@ -2056,7 +2052,6 @@ export class InventoryExplorerComponent {
     return value;
   }
   autoSave(updatedData?: any): void {
-    debugger
     const data = {
       requisitionCartId: updatedData.requisitionCartId,
       requiredQuantity: updatedData.requiredQuantity,
@@ -2078,7 +2073,6 @@ export class InventoryExplorerComponent {
     }
   }
   onCheckboxChange(event: any, data: any): void {
-    debugger
     if (this.selectedCartItem.length === 0 && this.matchingAccountCodes.length === 0) {
       this.matchingAccountCodes = [];
       this.apiCalled = false;
@@ -2158,7 +2152,6 @@ export class InventoryExplorerComponent {
     return value;
   }
   selectProjectCode() {
-    debugger
     this.addRequisitionModal = false;
     if (this.selectedCartItem.length > 0) {
       const data = {
