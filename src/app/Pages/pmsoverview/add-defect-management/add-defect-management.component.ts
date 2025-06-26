@@ -744,6 +744,7 @@ if(this.isPostponeDefect==4|| this.isPostponeDefect==1){
               this.swal.success(message);
               // this.loadData(this.flag);
               $("#CloseDefectModal").modal('show');
+              this.UpdateDefectData(this.DefectId);
     this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
     $('#remarks123').val('');
             })
