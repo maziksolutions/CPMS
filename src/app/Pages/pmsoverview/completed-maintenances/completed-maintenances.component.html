@@ -31,6 +31,14 @@
                 <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
                 </div>
               <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->&nbsp;
+
+<select class="form-control form-small form-select" formControlName="type" (change)="loadData($any($event.target).value)">
+            <option selected="" value="All">All Data</option>
+            <option value="DirectCompleted">Direct Completed Maintenance</option>
+            <option value="MaintenanceToPlan">Maintenance To Plan</option>
+          </select>
+
+
               <input type="text" class="form-control form-small" placeholder="Search" 
                 style="border-top-right-radius: 0; border-bottom-right-radius: 0px" (keydown.enter)="filteredData()"
                 formControlName="keyword">

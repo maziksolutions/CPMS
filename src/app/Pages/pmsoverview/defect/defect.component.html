@@ -949,14 +949,14 @@
                     </td>
                     <td> {{item.shipComponentName}}</td>
                     <td>{{item.targetDate |date:'dd-MMM-yyyy'}} </td>
-                    <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'" >
+                    <td *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'" >
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+item.defectId}}'
                       class="form-control form-small abcd"/>
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>  
                                       
                     
-                      <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'">
+                      <td *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'">
                         <select class="m-l-5 form-control form-small form-select"
                           id='{{"defectAssigneTo"+item.defectId}}'>
                           <option value="" selected disabled>Select User</option>
@@ -966,7 +966,7 @@
                         </select>
                         <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                       </td>  
-                      <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'">
+                      <td *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'">
                       <select  class="m-l-5 form-control form-small form-select"
                         id='{{"defectPostponeReason"+item.defectId}}'>
                         <option value="" selected disabled>Select Reason</option>
@@ -976,11 +976,11 @@
                       </select>
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>                   
-                    <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'">
+                    <td *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'">
                       <textarea  rows="1" id='{{"defectPostponeRemarks"+item.defectId}}' class="form-control m-l-5" ></textarea> 
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>
-                    <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'">
+                    <td *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'">
                       <!-- <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i>
                         Select New File</a>
                       <input style="display: none"  #attachments type="file"
@@ -991,8 +991,8 @@
                         <input style="display: none" #attachments type="file" (change)="FileSelectDefectPostpone($event,item.defectId)" #defectPostponefileInput
                           multiple="true" />
                     </td>
-                    <td style="color: green !important;" colspan="4" *ngIf="item.isPostpone==2">Postpone is Approved.</td>
-                    <td style="color: red !important;" colspan="3" *ngIf="item.isPostpone==3">Postpone is Rejected.</td>
+                    <!-- <td style="color: green !important;" colspan="4" *ngIf="item.isPostpone==2">Postpone is Approved.</td>
+                    <td style="color: red !important;" colspan="3" *ngIf="item.isPostpone==3">Postpone is Rejected.</td> -->
                     <td style="color: red !important;" colspan="4" *ngIf="item.defectStatus=='Closed' || (item.isPostpone==1 || item.isPostpone==4)">Postpone not allowed for this defect (Either closed or postpone already in progress.).</td>
                   </tr>
                 </tbody>

@@ -327,7 +327,6 @@ export class PmsOverviewComponent implements OnInit {
   }
 
   loadTemplateTree(type) {
-    debugger
     this.ngxUiLoaderService.start();
     if (type == 'NoCode') {
       $('#btnHide').hide();
@@ -405,8 +404,6 @@ export class PmsOverviewComponent implements OnInit {
         .subscribe({
           next: (data: TemplateTree[]) => {
             if (data.length > 0) {
-              debugger
-              console.log('Template Tree :-', data)
               this.firstGroupId = data[0]["groupId"];
               this.activeMaker = data[0]["groupId"];
 
@@ -471,7 +468,6 @@ export class PmsOverviewComponent implements OnInit {
             }
           },
           error: err => {
-            debugger
             console.log(err)
             this.ngxUiLoaderService.stop();
           }
