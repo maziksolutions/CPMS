@@ -890,7 +890,6 @@
       if (this.selectionDefect.length > 0) {
         $("#openModalDefectPostpone").modal('show');
         this.dataDefectPostpone = this.selectionDefect;
-        console.log(this.dataDefectPostpone)
         this.fileListDefectPostpone= [];
       }
   
