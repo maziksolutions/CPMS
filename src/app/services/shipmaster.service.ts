@@ -934,8 +934,7 @@ CancelDefectPostpone(defectId): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
     return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}
-      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}
-      &KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   }
 
 MaintenanceHistorySearch(formData): Observable<any> {

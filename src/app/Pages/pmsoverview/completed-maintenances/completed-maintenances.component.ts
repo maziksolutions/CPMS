@@ -68,7 +68,8 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
         fromDate:[''],
         toDate:[''],
         fleetId:[''],
-        excel:['']
+        excel:[''],
+        type:['All']
   
       });
 
@@ -239,7 +240,7 @@ $("#openModalJSA").modal('hide');
         }
   
     loadData(status: number) {
-      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageNumber.setValue(this.pageNumber); 
       this.sfm.pageSize.setValue(this.rows);
       this.VesselId = localStorage.getItem('searchVessel');
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
