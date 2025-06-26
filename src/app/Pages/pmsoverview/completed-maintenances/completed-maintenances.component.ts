@@ -16,6 +16,7 @@ import * as moment from 'moment';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-completed-maintenances',
@@ -48,7 +49,7 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
 //#endregion
 
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,
-    private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,) { }
+    private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,private ngxUiLoaderService: NgxUiLoaderService) { }
     ngOnInit(): void {
       $('#maintenanceForecast').removeClass('active');
       const userSession = localStorage.getItem(Keys.token);
@@ -240,6 +241,7 @@ $("#openModalJSA").modal('hide');
         }
   
     loadData(status: number) {
+      this.ngxUiLoaderService.start();
       this.sfm.pageNumber.setValue(this.pageNumber); 
       this.sfm.pageSize.setValue(this.rows);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -253,6 +255,7 @@ $("#openModalJSA").modal('hide');
       this.SimplePagination = 'Yes';
           this.dataSource = response.data;
         this.PageTotal = response.total;
+        this.ngxUiLoaderService.stop();
         });
         }
         onPageChange(event: any) {
@@ -352,6 +355,7 @@ exportAsXLSX(data: any[]): void {
 //#region  Side Search
 
 SearchSubmit(){
+  this.ngxUiLoaderService.start();
   if (environment.location == 'Vessel') {
     this.VesselId = environment.vesselId;
     this.msfm.vesselId.setValue(environment.vesselId);
@@ -377,8 +381,9 @@ SearchSubmit(){
       this.SimplePagination = 'No';
       this.dataSource = response.data;
       this.PageTotalSearch = response.total;
+      this.ngxUiLoaderService.stop();
     });
-
+ 
 }
 onPageChangeSearch(event: any) {
   if (event == undefined) {
