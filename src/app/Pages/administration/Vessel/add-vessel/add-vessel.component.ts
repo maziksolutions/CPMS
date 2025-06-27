@@ -252,8 +252,8 @@ export class AddVesselComponent implements OnInit{
       this.loadCompany(); 
       this.loadShipTypes();
       this.loadClassifications();
-      this.loadEngineTypes();
-      this.loadEngineModels();
+      // this.loadEngineTypes();
+      // this.loadEngineModels();
       this.loadECDISs();
       this.loadCountry();
       // this.loadSeaport(); 
@@ -287,7 +287,6 @@ export class AddVesselComponent implements OnInit{
 
     updateCheckbox(event: any) {
       let isChecked = event.target.checked;
-
       if (isChecked) {
         this.selectedAccessModules.push(event.target.value);
       } else {
@@ -301,6 +300,7 @@ export class AddVesselComponent implements OnInit{
       this.selectedAccessModules = Array.from(new Set(arrFiltered)); //remove duplicate array
     }
     getChecked(item: string) {
+      
       let index = this.selectedAccessModules.findIndex(x => x == item);
       if (index != -1) {
         return true;
@@ -310,7 +310,7 @@ export class AddVesselComponent implements OnInit{
       }
     }
     onSubmit(form: any) {
-     
+     debugger
       this.submitted = true;
       if (this.addVesselForm.valid == false) {
         this.swal.error('Please enter data in required fields.')

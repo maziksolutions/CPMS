@@ -11,8 +11,8 @@
                                         <span class="float-end">
                                            
                                             <button *ngIf="rights?.ammendRight && VesselId >0 || rights?.addRight && VesselId==0" class="btn btn-primary form-small  m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" 
-                                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty"><i
-                                                class="fas fa-save"></i></button>
+                                                pTooltip="Save" tooltipPosition="bottom" aria-label="" [disabled]="addVesselForm.invalid || !addVesselForm.dirty">
+                                                <i class="fas fa-save"></i></button>
                                             <button class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()" aria-label=""><i
                                                 class="fas fa-ban"></i></button>
                                                 <a class="btn  form-small  m-r-4"pTooltip="Add" tooltipPosition="bottom" href="javascript:void(0)" type="button"

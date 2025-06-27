@@ -693,20 +693,20 @@
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);
           //  alert(this.UnReadCount)
-          this.PageTotalDefectList = response.total
-          this.PageTotalDefect = this.UnReadCount.length;
+        this.PageTotalDefectList = response.total.total;
+        this.PageTotalDefect = this.UnReadCount.length;
 
-          this.openDefectCount = response.data[0].openDefect;
-        this.closeDefectCount = response.data[0].closeDefectCount;
-        this.overdueDefectCount = response.data[0].overdueDefectCount;
-        this.completedDefectCount = response.data[0].completedDefectCount;
-        this.totalDefectCount = response.data[0].totalDefectCount;
+        this.openDefectCount = response.total.openDefect;
+        this.closeDefectCount = response.total.closeDefectCount;
+        this.overdueDefectCount = response.total.overdueDefectCount;
+        this.completedDefectCount =response.total.completedDefectCount;
+        this.totalDefectCount = response.total.totalDefectCount;
 
-        this.criticalOpenDefect = response.data[0].criticalOpenDefect;
-        this.criticalCloseDefectCount = response.data[0].criticalCloseDefectCount;
-        this.criticalOverdueDefectCount = response.data[0].criticalOverdueDefectCount;
-        this.criticalCompletedDefectCount = response.data[0].criticalCompletedDefectCount;
-        this.totalCriticalDefectCount = response.data[0].totalCriticalDefectCount;
+        this.criticalOpenDefect = response.total.criticalOpenDefect;
+        this.criticalCloseDefectCount = response.total.criticalCloseDefectCount;
+        this.criticalOverdueDefectCount = response.total.criticalOverdueDefectCount;
+        this.criticalCompletedDefectCount = response.total.criticalCompletedDefectCount;
+        this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
         });
     }
   

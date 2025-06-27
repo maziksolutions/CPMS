@@ -291,8 +291,7 @@ export class InventoryExplorerComponent {
     this.roleId = ''
     this.shipmasterService.getUserRoleMap().subscribe({
       next: (res) => {
-        this.roleId = res.roleId
-        console.log('RoleId :- ', this.roleId)
+        this.roleId = res.roleId;
       },
       error: err => {
         this.swal.error(err)
@@ -383,6 +382,7 @@ export class InventoryExplorerComponent {
           groupId: node.groupId,
           type: node.type,
           groupName: node.groupName,
+          impaCode: node.impaCode,
           subGroup: node.subGroup,
         },
       };
@@ -398,7 +398,6 @@ export class InventoryExplorerComponent {
   }
 
   loadGroupTree() {
-    debugger
     this.ComponentPageTotal = 0;
     this.ngxUiLoaderService.start();
     this.pmsHierarchyService.getGroupTreeBySP().subscribe({
@@ -530,7 +529,6 @@ export class InventoryExplorerComponent {
 
 
   LoadHierarchy(type: any) {
-    debugger
     this.dataSource = [];
     this.dataSourceStore = [];
     this.dropType = type;
@@ -745,7 +743,6 @@ export class InventoryExplorerComponent {
   }
 
   applyFilter(shipId, type) {
-    debugger
     this.page = 1; this.currentPage = 0;
     this.VesselId = shipId;
     switch (type) {
@@ -848,7 +845,6 @@ export class InventoryExplorerComponent {
         .subscribe((response) => {
           if (response.status) {
             this.dataSource = response.data;
-            console.log(response.data)
             this.ComponentPageTotal = response.total;
             //this.selection=[];
           }
@@ -1222,8 +1218,8 @@ export class InventoryExplorerComponent {
       flag = '';
     }
     else {
-      if (this.aaaNewROB <= 0) {
-        this.swal.error('Please enter New ROB greater then 0');
+      if (this.aaaNewROB < 0) {
+        this.swal.error('Please enter valid ROB.');
         return;
       }
       const formData = new FormData();
@@ -1292,7 +1288,6 @@ export class InventoryExplorerComponent {
           cancelButtonText: 'No'
         }).then((result) => {
           if (result.value) {
-            debugger
             let cartJson: any[] = [];
             this.selection?.forEach((item) => {
               cartJson.push({
@@ -1365,8 +1360,10 @@ export class InventoryExplorerComponent {
   }
 
   ClickOnViewCart(shipId, roleId) {
-    debugger
     if (this.dropType) {
+      this.selectedCartItem = []
+      this.matchingAccountCodes = []
+      this.apiCalled = false;
       this.sfvc.keyword.setValue('');
       this.sfvc.roleId.setValue(roleId);
       this.loadCartData(shipId);
@@ -1474,7 +1471,6 @@ export class InventoryExplorerComponent {
   }
 
   deleteRequisition() {
-    debugger
     var message = "Data deleted successfully.";
     var title = "you want to deleted data."
 
@@ -1485,7 +1481,7 @@ export class InventoryExplorerComponent {
         Swal.fire({
           title: 'Are you sure?',
           text: title,
-          icon: 'warning',          
+          icon: 'warning',
           showCancelButton: true,
           confirmButtonText: 'Yes',
           cancelButtonText: 'No'
@@ -1505,7 +1501,6 @@ export class InventoryExplorerComponent {
   }
   // loadlistAssemblies
   loadCartData(shipId) {
-    debugger
     this.ShipId = shipId;
     this.sfvc.shipId.setValue(shipId);
     this.sfvc.pageNumber.setValue(this.currentPageVC);
@@ -1531,7 +1526,6 @@ export class InventoryExplorerComponent {
     this.loadCartData(this.ShipId);
   }
   applyFilterVC(query: string) {
-    debugger
     this.currentPageVC = 0;
     this.sfvc.keyword.setValue(query);
     this.loadCartData(this.ShipId);
@@ -2021,6 +2015,27 @@ export class InventoryExplorerComponent {
   }
 
   //#region  Create Requisition from Cart
+
+  searchAndShowPopup(inputValue: string): void {
+    const keyword = inputValue.trim();
+    if (!keyword) return;
+  }
+
+  isAllSelected(): boolean {
+    return this.cartDataSource?.length > 0 &&
+      this.selectedCartItem?.length === this.cartDataSource.length;
+  }
+  toggleSelectAll(event: any): void {
+    const checked = event.target.checked;
+    if (checked) {
+      this.selectedCartItem = [...this.cartDataSource];
+    } else {
+      this.selectedCartItem = [];
+    }
+  }
+  isSelected(row: any): boolean {
+    return this.selectedCartItem?.some(item => item.requisitionCartId === row.requisitionCartId);
+  }
   formatQuantity(value: string) {
     if (value === '') return 0;
     value = value.replace(/[^0-9.]/g, '');
@@ -2037,7 +2052,6 @@ export class InventoryExplorerComponent {
     return value;
   }
   autoSave(updatedData?: any): void {
-    debugger
     const data = {
       requisitionCartId: updatedData.requisitionCartId,
       requiredQuantity: updatedData.requiredQuantity,
@@ -2059,7 +2073,6 @@ export class InventoryExplorerComponent {
     }
   }
   onCheckboxChange(event: any, data: any): void {
-    debugger
     if (this.selectedCartItem.length === 0 && this.matchingAccountCodes.length === 0) {
       this.matchingAccountCodes = [];
       this.apiCalled = false;
@@ -2139,7 +2152,6 @@ export class InventoryExplorerComponent {
     return value;
   }
   selectProjectCode() {
-    debugger
     this.addRequisitionModal = false;
     if (this.selectedCartItem.length > 0) {
       const data = {

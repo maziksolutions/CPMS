@@ -13,3 +13,7 @@ label{
     max-height: 80vh !important;
     overflow-y: scroll;
 }
+.offcanvas-end
+  {
+   min-width: 37% !important;
+  }

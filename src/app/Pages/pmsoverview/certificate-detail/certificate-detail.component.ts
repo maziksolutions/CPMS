@@ -465,7 +465,6 @@ loadIssuedBy(){
     if(this.rfm.actionType.value=='Annual'){
       this.HasAnnualType = true;
     }
-    debugger
     //if (this.fm.renewalPeriod.value != null && this.Definitive == true && this.rfm.actionType.value=='Definitive') {
       if (this.fm.renewalPeriod.value != null && this.rfm.actionType.value=='Definitive') {
       this.rfm.issueDate.setValue(this.rfm.issueDate.value);

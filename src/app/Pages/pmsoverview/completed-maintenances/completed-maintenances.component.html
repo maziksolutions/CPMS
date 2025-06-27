@@ -1,4 +1,5 @@
-<div class="card px-3 py-2 mb-1">
+
+ <div class="card px-3 py-2 mb-1">
   
     <div class="position-relative">
       <div class="row">
@@ -30,6 +31,14 @@
                 <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
                 </div>
               <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->&nbsp;
+
+<select class="form-control form-small form-select" formControlName="type" (change)="loadData($any($event.target).value)">
+            <option selected="" value="All">All Data</option>
+            <option value="DirectCompleted">Direct Completed Maintenance</option>
+            <option value="MaintenanceToPlan">Maintenance To Plan</option>
+          </select>
+
+
               <input type="text" class="form-control form-small" placeholder="Search" 
                 style="border-top-right-radius: 0; border-bottom-right-radius: 0px" (keydown.enter)="filteredData()"
                 formControlName="keyword">
@@ -588,7 +597,7 @@
 
 
 
-<a (click)="SideNavLoad()" class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" style="display: none;">
+<a (click)="SideNavLoad()" class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" >
   <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
     <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
       <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
