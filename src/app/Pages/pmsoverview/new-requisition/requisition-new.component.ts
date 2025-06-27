@@ -1216,7 +1216,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   getReqData(id) {
     this.requisitionService.getRequisitionById(id)
       .subscribe(response => {
-        debugger
         this.saveValue = ''; this.savedIds = ''
         const requisitionData = response.data;
         const formPart = this.RequisitionForm.get('header');

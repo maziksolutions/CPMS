@@ -64,16 +64,19 @@
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target=""
             aria-expanded="true" aria-controls=""><i class="fas fa-plus text-primary"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='0' || rights?.deleteRight && docStatus.value=='2'"
+          <a *ngIf="rights?.deleteRight && docStatus.value=='0' && searchForm.get('assignee')?.value == userId
+                     || rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
             class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top"
             pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
-          <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button"
-            data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
-            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+          
+            <a *ngIf="rights?.deleteRight && docStatus.value=='1' && searchForm.get('assignee')?.value == userId" class="px-2 m-r-1"
+              type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button"
-            data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
-            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+          <a *ngIf="rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId" class="px-2 m-r-1"
+            type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+            tooltipPosition="bottom" aria-label="">
+            <i class="fas fa-trash-restore text-primary"></i></a>
 
           <div class="dropdown" *ngIf="rights?.importRight">
             <a class="form-small px-1 m-r-5" type="button" id="dropdownMenuButton" pTooltip="Export Excel"
@@ -92,7 +95,8 @@
             pTooltip="Export Excel" (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
             <i class="fas fa-file-excel text-success"></i></a> -->
 
-          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="RTO" *ngIf="targetLoc == 'Office'"
+          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="RTO" 
+            *ngIf="targetLoc == 'Office' && searchForm.get('assignee')?.value == userId"
             (click)="downloadNotepad()" aria-label=""><i class="fas fa-file-alt"></i></a>
 
           <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
