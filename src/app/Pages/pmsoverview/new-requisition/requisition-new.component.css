@@ -383,3 +383,8 @@
   ::ng-deep .dialog-btn {
     color: #fff !important;
   }
+
+  ::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody>tr>.ExistTempHighlight {
+    color: var(--pms-warning) !important;
+    font-weight: bold !important;
+  }

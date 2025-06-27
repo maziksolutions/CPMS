@@ -35,6 +35,15 @@ export class SwalToastService {
           title:message
         })
       }
+   warning(message: string) {
+    this.toast.fire({
+      icon: 'warning',
+      title: message,
+      timer: 20000,
+      showCloseButton: true
+    });
+  }
+
       infoPopUp(message:string){
         Swal.fire({
           title:'Alert!',

@@ -283,6 +283,16 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   pageSize: number = 20; totalItems: number = 0; purchaseUrl: string; fullItemsDatasource: any[] = []; filterItemsData: any[] = [];
   filterPageTotal: number = 0; tableVisible: boolean = true;
 
+
+  ExistTempItem: boolean = false;
+  TempFilterData: any;
+  selectedExistItem: any[];
+  TempExist: boolean = false;
+  ExistItemValue: any[] = [];
+  MaxDetaildisplay: any = false;
+  TempAddRight: any;
+  CategoryType: any;
+
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
     private pmsService: PmsgroupService, private authStatusService: AuthStatusService, private userService: UserManagementService,
@@ -1206,9 +1216,12 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   getReqData(id) {
     this.requisitionService.getRequisitionById(id)
       .subscribe(response => {
+        debugger
         this.saveValue = ''; this.savedIds = ''
         const requisitionData = response.data;
         const formPart = this.RequisitionForm.get('header');
+        this.TempAddRight = response.data.vessel.moduleAccess;
+        this.CategoryType = response.data.pmOrderType.defaultOrderType;
         this.approvestatus = requisitionData.approvedReq;
         this.finallyHeader = requisitionData.documentHeader;
         this.vesselId = requisitionData.vesselId;
@@ -3993,8 +4006,17 @@ ENDSEC;`;
 
   //#region TempItem
 
+   ClearGroupTempItems() {
+
+    this.ExistTempItem = false;
+    this.tempItemsStore = [];
+    this.TempStoreItemsForm.reset();
+  }
+
   TempItemsAdd() {
     this.tempItemsStore = [];
+    this.ExistTempItem = false;
+    this.MaxDetaildisplay = false;
 
     if (this.requisitionFullData.orderReferenceType == 'Group' || this.requisitionFullData.orderReferenceType == 'Store') {
       this.TempStoreItemsForm.controls.unit.setValue('')
@@ -4011,12 +4033,14 @@ ENDSEC;`;
     this.tempItemsStore = [];
     this.TempItemsForm.reset();
     $("#addModalEGL").modal('hide');
+        this.loadItemsData(0);
   }
 
   CloseGroupTempItems() {
     this.tempItemsStore = [];
     this.TempStoreItemsForm.reset();
     $("#addModalEGLStore").modal('hide');
+      this.loadItemsData(0);
   }
 
   onSubmitTempItems(form: any) {
@@ -5141,5 +5165,140 @@ ENDSEC;`;
       }
     })
   }
+
+//#region TEMP ITEM
+
+  FilterTempItem(FormValue) {
+
+    this.TempFilterData = FormValue.value
+    this.requisitionService.TempItemsExisting(this.reqId, this.TempFilterData).subscribe(response => {
+
+      if (response.message != "0") {
+        this.ExistTempItem = true;
+      }
+      else {
+        this.ExistTempItem = false;
+      }
+    });
+  }
+
+  Existpopup() {
+
+    const Type = this.requisitionFullData?.pmOrderType?.defaultOrderType;
+    let data: any = null;
+
+    if (Type?.toLowerCase() === "store") {
+      data = this.TempStoreItemsForm.value;
+    } else if (Type?.toLowerCase() === "spare") {
+      data = this.TempItemsForm.value;
+    }
+
+    if (data.unit === "" && data.reqQty === "" || data.unit == null && data.reqQty == null) {
+      this.swal.error('First select the unit and enter the quantity, then click the button.');
+      return;
+    }
+
+    if (data.unit === "" || data.unit == null) {
+      this.swal.error('First select the Unit, then click the button.')
+      return;
+    }
+
+    if (data.reqQty === "" || data.reqQty == null) {
+      this.swal.error('First enter the required quantity, then click the button.')
+      return;
+    }
+
+    this.requisitionService.getExistingItems(this.reqId, data).subscribe(response => {
+
+      if (response.data != null) {
+        this.selectedExistItem = [];
+        this.TempExist = true
+        this.ExistItemValue = response.data;
+
+        this.ExistItemValue = this.ExistItemValue.map(item => ({
+          ...item,
+          uniqueKey: item.storeId ?? item.spareId
+        }));
+      }
+      else {
+        this.selectedExistItem = [];
+        this.ExistItemValue = [];
+      }
+
+    })
+  }
+
+    isFieldMatched(fieldName: string, itemValue: any): boolean {
+    const Type = this.requisitionFullData?.pmOrderType?.defaultOrderType;
+    let data: any = null;
+
+    if (Type?.toLowerCase() === "store") {
+      data = this.TempStoreItemsForm.value;
+    } else if (Type?.toLowerCase() === "spare") {
+      data = this.TempItemsForm.value;
+    }
+
+    const formValue = data[fieldName];
+    if (!formValue || !itemValue) return false;
+
+    const normalizedFormValue = this.normalizeStringSafe(formValue.toString());
+    const normalizedItemValue = this.normalizeStringSafe(itemValue.toString());
+
+    return normalizedFormValue === normalizedItemValue;
+  }
+
+    normalizeStringSafe(input: string): string {
+    return input?.normalize('NFKD')
+      .replace(/−|–|—/g, '-') // Replace various dashes with normal hyphen
+      .trim()
+      .toLowerCase() || '';
+  }
+
+
+    DirectStoreItem() {
+
+    if (this.selectedExistItem.length == 0) {
+      this.swal.error('Please select the item before clicking on Submit Items.')
+      return;
+    }
+
+    Swal.fire({
+      icon: 'info',
+      title: 'Confirm Item Storage',
+      text: 'Are you sure you want to store the selected item(s) in this requisition?',
+      confirmButtonText: 'Yes, Store Items'
+    }).then(result => {
+      if (result.isConfirmed) {
+        this.requisitionService.ExistItemsStoreDirect(this.selectedExistItem).subscribe(response => {
+
+          const message = response.message;
+          const status = response.status;
+
+          switch (status) {
+            case 1:
+              this.swal.success(message);
+              break;
+            case 2:
+              this.swal.warning(message);
+              break;
+            case 0:
+              this.swal.info(message);
+              break;
+            default:
+              this.swal.error(message);
+              break;
+          }
+          this.TempStoreItemsForm.reset();
+          this.TempItemsForm.reset();
+          this.TempExist = false;
+          this.ExistTempItem = false;
+        });
+      }
+    });
+  }
+
+//#endregion
+
+
 
 }
