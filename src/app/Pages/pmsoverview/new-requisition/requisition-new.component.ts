@@ -1416,16 +1416,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   //#region  PM Items
-  getScrollHeight(): string {
-    debugger
-    const headerRow = document.querySelector('.p-datatable-thead tr') as HTMLElement;
-    const bodyRow = document.querySelector('.p-datatable-tbody tr') as HTMLElement;
-
-    const headerHeight = headerRow && headerRow.getBoundingClientRect().height > 0 ? headerRow.getBoundingClientRect().height : 44;
-    const rowHeight = bodyRow && bodyRow.getBoundingClientRect().height > 0 ? bodyRow.getBoundingClientRect().height : 38;
-
+   getScrollHeight(): string {
+    const headerHeight = 36.188;
+    const rowHeight = 35;
     const itemCount = this.itemDataSource?.length || 0;
-    const maxHeight = 280;
+    const maxHeight = 282;
     const bodyHeight = Math.min(itemCount * rowHeight, maxHeight);
 
     return (headerHeight + bodyHeight) + 'px';
@@ -1749,10 +1744,10 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             }
           }
 
-          this.zone.onStable.pipe(take(1)).subscribe(() => {
-            this.scrollHeight = this.getScrollHeight();
-            window.dispatchEvent(new Event('resize'));
-          });
+             this.zone.onStable.pipe(take(1)).subscribe(() => {
+              this.scrollHeight = this.getScrollHeight();
+              window.dispatchEvent(new Event('resize'));
+            });
 
           this.loaderService.setLoadingStatus(false);
           this.cdr.detectChanges();

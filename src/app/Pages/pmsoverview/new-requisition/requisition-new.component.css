@@ -388,3 +388,8 @@
     color: var(--pms-warning) !important;
     font-weight: bold !important;
   }
+
+  ::ng-deep #items .p-datatable .p-datatable-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}

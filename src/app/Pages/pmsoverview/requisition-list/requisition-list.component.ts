@@ -776,7 +776,18 @@ export class RequisitionListComponent implements OnInit {
 
     const id = this.selectedReqTypes.filter(x => this.wfStatus != '' && (x.status == "Approved" || x.status == this.wfStatus));
     for (let i = 0; i < id.length; i++) {
-      this.ReqData = this.dataSource1.filter(x => x.requisitionId == id[i].requisitionId);
+           this.ReqData = this.dataSource1.filter(x => x.requisitionId == id[i].requisitionId);
+debugger
+      // Check for unreviewed requisitions
+      if (this.ReqData.length > 0 && this.ReqData[0].requisitionReview === false) {
+        const header = this.ReqData[0].documentHeader || "Unknown";
+        this.swal.error(
+          `'${header}' is a temporary item. Please complete and review it before downloading the RTO file.`
+        );
+        continue; // Skip this iteration
+      }
+
+      this.ReqData = this.dataSource1.filter(x => x.requisitionId == id[i].requisitionId && x.requisitionReview == true);
 
       var CompDetails = "";
 
