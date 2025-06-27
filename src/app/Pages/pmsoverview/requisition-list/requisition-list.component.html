@@ -378,7 +378,7 @@
                 class="fas fa-exclamation-triangle text-danger ms-1"></i></a>
           </td> -->
 
-          <td>
+          <td [ngClass]="{ 'highlight': selectedPMSReqIds.includes(data.requisitionId)}">
             <p-tableCheckbox [value]="data" pReorderableRowHandle></p-tableCheckbox>
             <a pTooltip="Hazardous Spare"> <i *ngIf="data.isAnyHazardous == true"
                 class="fas fa-radiation text-danger"></i></a>
@@ -386,7 +386,8 @@
                 class="fas fa-exclamation-triangle text-danger ms-1"></i></a>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.vesselName}}" *ngIf="isColumnVisible('Vessel Name')"
+          <td [ngClass]="{'red': data.isDeleted ,'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           pTooltip="{{data.vesselName}}" *ngIf="isColumnVisible('Vessel Name')"
             tooltipPosition="bottom">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -398,8 +399,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Requisition Number')">
-
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           *ngIf="isColumnVisible('Requisition Number')">
             <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}"
               (click)="editRequisition(data.requisitionId,data.isDeleted, data.orderType)" type="button"
               pTooltip="{{data.documentHeader}}" tooltipPosition="left">{{data.documentHeader}}</a>
@@ -408,7 +409,8 @@
               tooltipPosition="left">{{data.documentHeader}}</span>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.status}}" *ngIf="isColumnVisible('Status')"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          pTooltip="{{data.status}}" *ngIf="isColumnVisible('Status')"
             tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -420,7 +422,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.assignee}}" *ngIf="isColumnVisible('Assignee')"
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           pTooltip="{{data.assignee}}" *ngIf="isColumnVisible('Assignee')"
             tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -432,7 +435,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Req Received Date')">
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          *ngIf="isColumnVisible('Req Received Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text">
@@ -444,7 +448,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Req Create Date')">
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          *ngIf="isColumnVisible('Req Create Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.recDate">
@@ -455,7 +460,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.preference}}" *ngIf="isColumnVisible('Priority')"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          pTooltip="{{data.preference}}" *ngIf="isColumnVisible('Priority')"
             tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -467,7 +473,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.orderReferenceNames}}"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          pTooltip="{{data.orderReferenceNames}}"
             *ngIf="isColumnVisible('Description')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -479,7 +486,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Origin')">
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           *ngIf="isColumnVisible('Origin')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.originSite">
@@ -490,7 +498,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.departmentName}}"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+            pTooltip="{{data.departmentName}}"
             *ngIf="isColumnVisible('Department')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -502,7 +511,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.projectNameCode}}" *ngIf="isColumnVisible('Type')"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          pTooltip="{{data.projectNameCode}}" *ngIf="isColumnVisible('Type')"
             tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -514,7 +524,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.orderType}}" *ngIf="isColumnVisible('Category')"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           pTooltip="{{data.orderType}}" *ngIf="isColumnVisible('Category')"
             tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -526,7 +537,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.remarks}}" *ngIf="isColumnVisible('Remarks')"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           pTooltip="{{data.remarks}}" *ngIf="isColumnVisible('Remarks')"
             tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -561,7 +573,8 @@
             </p-cellEditor>
           </td> -->
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.deliverySiteNames}}"
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           pTooltip="{{data.deliverySiteNames}}"
             *ngIf="isColumnVisible('Delivery Site')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
@@ -573,7 +586,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Expected Delivery Date')">
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
+           *ngIf="isColumnVisible('Expected Delivery Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.expectedDeliveryDate">
@@ -584,7 +598,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Vessel ETA')">
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          *ngIf="isColumnVisible('Vessel ETA')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.vesselETA">
@@ -595,7 +610,8 @@
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('Vessel ETB')">
+          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
+          *ngIf="isColumnVisible('Vessel ETB')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.vesselETB">
