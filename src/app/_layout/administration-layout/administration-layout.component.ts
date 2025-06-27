@@ -80,7 +80,7 @@ export class AdministrationLayoutComponent implements OnInit {
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private router: Router,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private fb: FormBuilder) {
-    debugger
+    
     var url = window.location.href;
     this.routeUrl = url.split('//')[1].split('/')[1].toString();
     if (this.sepValid) {
