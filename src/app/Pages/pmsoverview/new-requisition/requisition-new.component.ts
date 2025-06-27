@@ -145,6 +145,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   selectedGroups: any; selectedComIds: any; selectedComponentIds: any; vesselId: any; Itemflag: number = 0; serviceflag: number = 0;
   selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any; scrollHeight: string = '';
   rowsPerPageOptions: number[] = [200, 400, 600, 1000]; itemPageNumber: number = 0; itemRow: number = 200; ItemPaginationForm: FormGroup;
+  departmentlist:any[];
+
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Attachments', tooltip: 'Attachments', index: 1 },
@@ -292,6 +294,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   MaxDetaildisplay: any = false;
   TempAddRight: any;
   CategoryType: any;
+  fullTransitionRole: any;
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -356,6 +359,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       assigneeTransitionDate: ['', Validators.required],
       comment: ['', Validators.required],
       requisitionId: [''],
+      departmentId: [{ value: 0, disabled: true }],
       action: ['']
     })
 
@@ -477,6 +481,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
     this.sideNavService.setActiveComponent(true);
     this.loadScript('assets/js/SideNavi.js');
+
+    this.WorkFlowForm.get('assignee')?.valueChanges.subscribe(selectedOption => {
+      this.updateCommentValidator(selectedOption);
+    });
+
   }
 
   get wf() { return this.WorkFlowForm.controls }
@@ -513,6 +522,19 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.displayRemarks = true
     }
   }
+
+  updateCommentValidator(selectedOption: any) {
+    const commentControl = this.WorkFlowForm.get('comment');
+
+    if (this.requisitionFullData.roleId === selectedOption?.userRole?.roleId) {
+      commentControl?.clearValidators();
+    } else {
+      commentControl?.setValidators([Validators.required]);
+    }
+
+    commentControl?.updateValueAndValidity();
+  }
+
   loadRemarks(id) {
     this.remarkList = []
     this.requisitionService.getAllRemarks(id, 'Requisition').subscribe(res => {
@@ -2562,7 +2584,14 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       }
       $('#transit').modal('show');
 
-      if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && form.value.comment != "") {
+      const commentControl = this.WorkFlowForm.get('comment');
+
+      if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && commentControl?.invalid) {
+        return this.swal.error('Please fill in the comment field.')
+      }
+
+
+      if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && commentControl?.valid) {
         var jsonObj = {
           roleId: form.value.assignee.roleId,
           userId: form.value.assignee.userId,
@@ -3488,6 +3517,19 @@ ENDSEC;`;
     })
   }
 
+   selectDep(event: Event) {
+  this.wf.assignee.setValue('');
+  const id = +(event.target as HTMLSelectElement).value; 
+  if (id === 0) {
+    this.WorkQueueTransitionRole = this.fullTransitionRole;
+  } else {
+    
+    this.WorkQueueTransitionRole = this.fullTransitionRole.filter(
+      role => role.departmentId === id
+    );
+  }
+}
+
   loadWorkQTR(event) {
 
     const id = (event.target as HTMLSelectElement).value;
@@ -3518,7 +3560,16 @@ ENDSEC;`;
     this.workflowservice.getWQTransitionUserRole(StageId, reqId)
       .subscribe(response => {
 
-        this.WorkQueueTransitionRole = response.data;
+        this.WorkQueueTransitionRole = this.fullTransitionRole = response.data;
+          this.departmentlist = Array.from(
+          new Map(
+            this.WorkQueueTransitionRole
+          ?.filter(x => x?.departmentLists) 
+             .map(x => [x.departmentLists.departmentId, x.departmentLists]) 
+          ).values()
+          );
+
+this.wf.departmentId.enable();
         let value: any[] = [];
         this.MaxAssigneedate = "";
 
