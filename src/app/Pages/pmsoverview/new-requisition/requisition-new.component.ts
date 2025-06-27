@@ -2560,6 +2560,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.ActionStatus = Action;
         this.wf.workQueueTransitionId.setValue('');
         this.wf.assignee.setValue('');
+        this.wf.departmentId.setValue('0');
         this.wf.assigneeTransitionDate.setValue(this.formatDate(new Date().toString()));
         this.wf.comment.setValue('');
         this.WorkQueueTransitionRole = [];

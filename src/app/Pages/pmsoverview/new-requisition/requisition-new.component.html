@@ -133,7 +133,7 @@
                           <div class="col-lg">
                           <h6 class="text-900 mb-2">Department</h6>
                           <fieldset class="form-group mb-0">
-                            <select class="form-control form-small form-select" formControlName="departmentId"
+                            <select class="form-control form-select" formControlName="departmentId"
                               (change)="selectDep($event)">
                               <option value="0" selected> Select Department</option>
                               <option *ngFor="let item of departmentlist" value="{{item.departmentId}}">
@@ -145,11 +145,30 @@
 
                         <div class="col-lg mb-3">
                           <h6 class="text-900 mb-2">Assignee</h6>
-                          <select class="form-control  form-select" formControlName="assignee" required>
+                          <!-- <select class="form-control  form-select" formControlName="assignee" required>
                             <option value="" disabled>Select Assignee</option>
                             <option *ngFor="let item of WorkQueueTransitionRole" [ngValue]="item">
                               {{item.userRole?.roleName}}</option>
-                          </select>
+                          </select> -->
+
+                           <p-dropdown class="small-filter-dropdown" [options]="WorkQueueTransitionRole" [style]="{'width': '30vh'}"
+                            optionLabel="userRole.roleName" formControlName="assignee" placeholder="Select Assignee"
+                            [filter]="true" filterBy="userRole.roleName" [showClear]="true" [autoDisplayFirst]="false">
+
+                            <ng-template pTemplate="selectedItem" let-selectedOption>
+                              <div *ngIf="selectedOption">
+                                {{ selectedOption.userRole?.roleName }}
+                              </div>
+                            </ng-template>
+
+                            <ng-template pTemplate="item" let-item>
+                              <div>
+                                {{ item.userRole?.roleName }}
+                              </div>
+                            </ng-template>
+
+                          </p-dropdown>
+
                         </div>
                         <div class="col-lg mb-3" *ngIf="AssigneeDateHide == true">
                           <fieldset class="form-group mb-0" [disabled]="undisabled == false">
