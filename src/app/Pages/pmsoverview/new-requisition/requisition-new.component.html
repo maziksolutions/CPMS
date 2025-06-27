@@ -129,6 +129,20 @@
                               {{item.workQueueStateName}}</option>
                           </select>
                         </div>
+
+                          <div class="col-lg">
+                          <h6 class="text-900 mb-2">Department</h6>
+                          <fieldset class="form-group mb-0">
+                            <select class="form-control form-small form-select" formControlName="departmentId"
+                              (change)="selectDep($event)">
+                              <option value="0" selected> Select Department</option>
+                              <option *ngFor="let item of departmentlist" value="{{item.departmentId}}">
+                                {{item.departmentName | titlecase}}
+                              </option>
+                            </select>
+                          </fieldset>
+                        </div>
+
                         <div class="col-lg mb-3">
                           <h6 class="text-900 mb-2">Assignee</h6>
                           <select class="form-control  form-select" formControlName="assignee" required>
