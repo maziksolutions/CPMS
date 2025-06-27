@@ -594,7 +594,11 @@
             aria-label=""><i class="fas fa-plus text-primary"></i></a>
 
           <a *ngIf="deletetooltip == 'Archive' && ReqItems == 1 && rights?.ammendRight && !isAssigneeUser && targetLoc == 'Vessel' 
-          && !freezReq && !lockAll" class="px-1 m-r-5" type="button" pTooltip="Add Temp Items" tooltipPosition="top"
+          && !freezReq && !lockAll && 
+                    (
+                        (CategoryType.toLowerCase() === 'store' && TempAddRight?.includes('Create Requisition Temporary Store Allow')) ||
+                        (CategoryType.toLowerCase() === 'spare' && TempAddRight?.includes('Create Requisition Temporary Spare Allow'))
+                      )" class="px-1 m-r-5" type="button" pTooltip="Add Temp Items" tooltipPosition="top"
             (click)="TempItemsAdd()" aria-label=""><i class="fas fa-plus-circle text-primary"></i> </a>
 
           <!-- && TempItemIcon == false && ShowIcon===false -->
@@ -1927,7 +1931,6 @@
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
 
-
 <!-- Modal TempItemsData -->
 <div class="modal fade" id="addModalEGL" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -1940,21 +1943,28 @@
         </div>
         <div class="col-xl-6 col-lg-12">
           <div class="float-end">
-
             <button style="padding: 0rem 0rem;" (click)="CloseTempItems()"
               class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
-
           </div>
         </div>
       </div>
 
       <div class="modal-body" style="font-weight: 400;">
+
+        <div class="card-header border bg-light mb-3 ng-star-inserted py-2 rounded" *ngIf="ExistTempItem">
+          <p class="fw-bold text-danger mb-0 font-small-3">Item Already Exists
+            <a type="button" (click)="Existpopup()" class="btn btn-primary btn-sm">Click Here</a>
+          </p>
+        </div>
+
+
         <form (ngSubmit)="onSubmitTempItems(TempItemsForm)" [formGroup]="TempItemsForm">
           <div class="row g-3">
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Item Name</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small " formControlName="itemName">
+                <input type="text" class="form-control form-small " formControlName="itemName"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
             <div class="col-lg mb-3">
@@ -1991,28 +2001,32 @@
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Maker Name</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small" formControlName="maker">
+                <input type="text" class="form-control form-small" formControlName="maker"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
 
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Maker Reference</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small" formControlName="makerReference">
+                <input type="text" class="form-control form-small" formControlName="makerReference"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
 
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Model</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small" formControlName="model">
+                <input type="text" class="form-control form-small" formControlName="model"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
 
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Part Number</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small " formControlName="partNo" [maxlength]="25">
+                <input type="text" class="form-control form-small " formControlName="partNo" [maxlength]="25"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
 
@@ -2023,14 +2037,16 @@
             <div class="col-lg-3 mb-3">
               <h6 class="text-900 mb-1">Drawing Number</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small " formControlName="drawingNo">
+                <input type="text" class="form-control form-small " formControlName="drawingNo"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
 
             <div class="col-lg-3 mb-3">
               <h6 class="text-900 mb-1">Serial Number</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small " formControlName="serialNumber">
+                <input type="text" class="form-control form-small " formControlName="serialNumber"
+                  (blur)="FilterTempItem(TempItemsForm)">
               </fieldset>
             </div>
 
@@ -2055,13 +2071,9 @@
 
               </div>
             </div>
-
-
           </div>
         </form>
         <hr class="mb-3">
-
-
         <p-table #gld1 [value]="tempItemsStore" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
           [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
           styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
@@ -2252,11 +2264,7 @@
                     {{ data.itemRemarks }}
                   </ng-template>
                 </p-cellEditor>
-
               </td>
-
-
-
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
@@ -2268,7 +2276,7 @@
 
       </div>
       <div class="modal-footer">
-        <button type="button" (click)="MultiTempItempAdd()" class="btn btn-primary me-1" aria-label="">Submit</button>
+        <button type="button" (click)="MultiTempItempAdd()" class="btn btn-primary me-1 dialog-btn">Submit</button>
       </div>
     </div>
   </div>
@@ -2295,13 +2303,22 @@
         </div>
       </div>
 
+
       <div class="modal-body" style="font-weight: 400;">
+        <div class="card-header border bg-light mb-3 ng-star-inserted py-2 rounded" *ngIf="ExistTempItem">
+          <p class="fw-bold text-danger mb-0 font-small-3">Item Already Exists
+            <a type="button" (click)="Existpopup()" class="btn btn-primary btn-sm">Click Here</a>
+          </p>
+        </div>
+
+
         <form (ngSubmit)="onSubmitStoreTempItems(TempStoreItemsForm)" [formGroup]="TempStoreItemsForm">
           <div class="row g-3">
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Item Name</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small " formControlName="itemName">
+                <input type="text" class="form-control form-small " formControlName="itemName"
+                  (blur)="FilterTempItem(TempStoreItemsForm)">
               </fieldset>
             </div>
             <div class="col-lg mb-3">
@@ -2339,34 +2356,31 @@
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">Maker Reference</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small" formControlName="makerReference">
+                <input type="text" class="form-control form-small" formControlName="makerReference"
+                  (blur)="FilterTempItem(TempStoreItemsForm)">
               </fieldset>
             </div>
 
             <div class="col-lg mb-3">
               <h6 class="text-900 mb-1">IMPA Number</h6>
               <fieldset class="form-group mb-0">
-                <input type="text" class="form-control form-small " formControlName="partNo" [maxlength]="25">
+                <input type="text" class="form-control form-small " formControlName="partNo" [maxlength]="25"
+                  (blur)="FilterTempItem(TempStoreItemsForm)">
               </fieldset>
             </div>
-
             <div class="col-lg-3 mb-3">
               <h6 class="text-900 mb-1">Description</h6>
               <fieldset class="form-group mb-0">
                 <input type="text" class="form-control form-small " formControlName="description">
               </fieldset>
             </div>
-
             <div class="col-lg-3 mb-3">
               <h6 class="text-900 mb-1">Remarks</h6>
               <fieldset class="form-group mb-0">
                 <input type="text" class="form-control form-small " formControlName="itemRemarks">
               </fieldset>
             </div>
-
           </div>
-
-
           <div class="row mb-3">
             <div class="col-auto">
               <div class="form-inline">
@@ -2376,16 +2390,14 @@
                   data-bs-original-title="Save" aria-label=""><i class="fas fa-save"></i></button>
 
                 <button type="button" class="btn btn-danger form-small" data-bs-toggle="tooltip" data-bs-placement="top"
-                  title="" data-bs-original-title="Cancel" aria-label=""><i class="fas fa-ban"></i></button>
+                  (click)="ClearGroupTempItems()" title="" data-bs-original-title="Cancel" aria-label=""><i
+                    class="fas fa-ban"></i></button>
 
               </div>
             </div>
-
-
           </div>
         </form>
         <hr class="mb-3">
-
 
         <p-table #gld1 [value]="tempItemsStore" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
           [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
@@ -2436,7 +2448,6 @@
                   Remark
                 </div>
               </th>
-
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
@@ -2546,7 +2557,7 @@
 
       </div>
       <div class="modal-footer">
-        <button type="button" (click)="MultiTempItempAdd()" class="btn btn-primary me-1" aria-label="">Submit</button>
+        <button type="button" (click)="MultiTempItempAdd()" class="btn btn-primary me-1 dialog-btn">Submit</button>
       </div>
     </div>
   </div>
@@ -3984,3 +3995,219 @@
   </p-footer>
 </p-dialog>
 <!--End -->
+
+
+<p-dialog [(visible)]="TempExist" [modal]="true" [closable]="true" [style]="{ width: '77rem'}" header="Exists Item"
+  [maximizable]="false" [draggable]="false" (onHide)="TempExist=false">
+
+
+  <p-table [value]="ExistItemValue" [rowHover]="true" [scrollable]="true" scrollHeight="450px" selectionMode="single"
+    [rowHover]="true" [(selection)]="selectedExistItem" dataKey="uniqueKey" [resizableColumns]="true"
+    responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines num-select">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:50px !important;height: 28px !important;">
+          <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+        </th>
+
+        <th pSortableColumn="itemName" pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center"
+            *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+            Part Name
+          </div>
+          <div class="p-d-flex p-jc-between p-ai-center"
+            *ngIf="orderReferenceType==='Store' || orderReferenceType==='Group'">
+            Item Name
+          </div>
+        </th>
+
+        <th pSortableColumn="componentName" pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center"
+            *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+            Component Name
+          </div>
+          <div class="p-d-flex p-jc-between p-ai-center"
+            *ngIf="orderReferenceType==='Store' || orderReferenceType==='Group'">
+            Group Name
+          </div>
+        </th>
+
+        <th pSortableColumn="partNo" pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center"
+            *ngIf="orderReferenceType ==='Store' || orderReferenceType === 'Group'">
+            IMPA code
+          </div>
+
+          <div class="p-d-flex p-jc-between p-ai-center"
+            *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+            Part No.
+          </div>
+        </th>
+
+        <!-- <th pSortableColumn="partPositionNumber" pResizableColumn
+          *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+          <div class="p-d-flex p-jc-between p-ai-center">
+            Position Number
+          </div>
+        </th> -->
+
+        <th pSortableColumn="dwg" pResizableColumn
+          *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+          <div class="p-d-flex p-jc-between p-ai-center">
+            DWG
+          </div>
+        </th>
+
+        <th pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center">
+            ROB
+          </div>
+        </th>
+
+        <th pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center">
+            Qty
+          </div>
+        </th>
+
+        <th pSortableColumn="unit" pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center">
+            Unit
+          </div>
+        </th>
+
+        <th pSortableColumn="makerReference" pResizableColumn>
+          <div class="p-d-flex p-jc-between p-ai-center">
+            Maker Reference
+          </div>
+        </th>
+
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data>
+      <tr>
+        <td>
+          <p-tableCheckbox [value]="data"></p-tableCheckbox>
+        </td>
+        <td class="nowrap-off" pTooltip="{{data.itemName}}" tooltipPosition="left"
+          [ngClass]="{'ExistTempHighlight': isFieldMatched('itemName', data.itemName)}">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.itemName">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.itemName ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td class="nowrap-off" pTooltip="{{data.componentName}}" tooltipPosition="left"
+          [ngClass]="{'ExistTempHighlight': isFieldMatched('componentName', data.componentName)}">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.componentName">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.componentName ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+        <td [ngClass]="{'ExistTempHighlight': isFieldMatched('partNo', data.partNo)}">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.partNo">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.partNo ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <!-- <td class="nowrap-off" pTooltip="{{data.partPositionNumber}}" tooltipPosition="left"
+          *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'"
+          [ngClass]="{'ExistTempHighlight': isFieldMatched('partPositionNumber', data.partPositionNumber)}">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.partPositionNumber">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.partPositionNumber ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+        </td> -->
+
+        <td class="nowrap-off" pTooltip="{{data.dwg}}" tooltipPosition="left"
+          *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'"
+          [ngClass]="{'ExistTempHighlight': isFieldMatched('drawingNo', data.dwg)}">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.dwg">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.dwg ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td>
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.rob">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.rob ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td class="nowrap-off" pTooltip="{{ data.reqQty }}" tooltipPosition="left" style="width: 6%">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.reqQty">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.reqQty == 0 ? '0.00' : data.reqQty}}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td class="nowrap-off" pTooltip="{{ data.unit == ''?'Select Unit': data.unit}}" tooltipPosition="left">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.unit">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.unit == '' ? '-' : data.unit }}
+            </ng-template>
+          </p-cellEditor>
+        </td>
+
+        <td [ngClass]="{'ExistTempHighlight': isFieldMatched('makerReference', data.makerReference)}">
+          <p-cellEditor>
+            <ng-template pTemplate="input">
+              <input pInputText type="text" [(ngModel)]="data.makerReference">
+            </ng-template>
+            <ng-template pTemplate="output">
+              {{data.makerReference ?? '-'}}
+            </ng-template>
+          </p-cellEditor>
+
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" style="text-align: center;">No Data found.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-footer styleClass="footer bg-300">
+    <div class="mt-2">
+      <div class="float-end" style="margin-top: 10px !important;">
+        <button type="button" class="btn btn-primary me-1" aria-label="" (click)="DirectStoreItem()">Submit
+          Items</button>
+      </div>
+    </div>
+  </p-footer>
+
+</p-dialog>

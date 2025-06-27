@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router,NavigationStart, Event as NavigationEvent  } from '@angular/router';
 import { Table } from 'primeng/table';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
@@ -24,6 +24,7 @@ import { WorkflowService } from 'src/app/services/workflow.service';
 import { moduleEnum } from '../../Shared/rights-enum';
 import { PurchaseLinkNavEnum } from '../../Models/rights-enum';
 import { SideNavService } from 'src/app/services/sidenavi-service';
+import { filter } from 'rxjs/operators';
 
 declare var $: any; declare let Swal, PerfectScrollbar: any;
 @Component({
@@ -44,6 +45,8 @@ export class RequisitionListComponent implements OnInit {
     'orderReferenceNames', 'originSite', 'pmProjectNameCode.projectName', 'deliverySiteNames', 'pmOrderType.orderTypes'];
   rights: RightsModel; fileDes: string; fleetVessel: any; fullVesselList: any; page: number; currentPage: number; PageTotal: any;
   pageNumber: number = 1; FleetId: any; rows: number = 20; searchForm: FormGroup; VesselGroupId: any; modifiycolumnList: any;
+
+selectedPMSReqIds: number[] = [];
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
@@ -91,6 +94,31 @@ export class RequisitionListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    const saved = localStorage.getItem('selectedPMSReqIds');
+    if (saved) {
+
+      this.selectedPMSReqIds = JSON.parse(saved);
+    }
+
+    // Now route change detection logic
+    this.route.events
+      .pipe(filter((event: NavigationEvent) => event instanceof NavigationStart))
+      .subscribe((event: NavigationEvent) => {
+        const nav = event as NavigationStart;
+        const nextUrl = nav.url;
+
+        const allowKeep =
+          /^\/pmsOverview\/RequisitionsNew(\/\d+)?$/.test(nextUrl) ||
+          nextUrl === '/pmsOverview/Requisitionslist';
+
+        if (!allowKeep) {
+          localStorage.removeItem('selectedPMSReqIds');
+          this.selectedPMSReqIds = [];
+        }
+      });
+
+
     const userSession = localStorage.getItem(Keys.token);
     this.userId = this.authStatusService.userId();
     if (this.userId === 'userId')
@@ -420,6 +448,9 @@ export class RequisitionListComponent implements OnInit {
 
   editRequisition(id: any, isDeleted, orderType): void {
     debugger
+   this.selectedPMSReqIds = [id]; // Replace existing with new one
+    localStorage.setItem('selectedPMSReqIds', JSON.stringify(this.selectedPMSReqIds));
+
     if (isDeleted == false) {
       if (orderType !== 'Dispatch') {
         this.route.navigate(['/pmsOverview/RequisitionsNew', id]);
@@ -776,7 +807,18 @@ export class RequisitionListComponent implements OnInit {
 
     const id = this.selectedReqTypes.filter(x => this.wfStatus != '' && (x.status == "Approved" || x.status == this.wfStatus));
     for (let i = 0; i < id.length; i++) {
-      this.ReqData = this.dataSource1.filter(x => x.requisitionId == id[i].requisitionId);
+           this.ReqData = this.dataSource1.filter(x => x.requisitionId == id[i].requisitionId);
+debugger
+      // Check for unreviewed requisitions
+      if (this.ReqData.length > 0 && this.ReqData[0].requisitionReview === false) {
+        const header = this.ReqData[0].documentHeader || "Unknown";
+        this.swal.error(
+          `'${header}' is a temporary item. Please complete and review it before downloading the RTO file.`
+        );
+        continue; // Skip this iteration
+      }
+
+      this.ReqData = this.dataSource1.filter(x => x.requisitionId == id[i].requisitionId && x.requisitionReview == true);
 
       var CompDetails = "";
 

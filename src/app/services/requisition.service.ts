@@ -544,6 +544,43 @@ export class RequisitionService {
   }
   //#endregion
 
+//#TEMP ITEM
+  getExistingItems(reqId: number, data: any): Observable<any> {
+    const cleanedData = { ...data };
+    Object.keys(cleanedData).forEach(key => {
+      if (
+        cleanedData[key] === null ||
+        cleanedData[key] === undefined ||
+        cleanedData[key] === ''
+      ) {
+        delete cleanedData[key];
+      }
+    });
+    const params = new HttpParams({
+      fromObject: cleanedData
+    });
+    return this.httpClient.get<any>(`${this.linkurl}getExistingItems/${reqId}`, { params });
+  }
+
+  TempItemsExisting(reqId, Temp: any): Observable<{ message: string }> {
+    const cleanedTemp = { ...Temp };
+    if (
+      cleanedTemp.tempItemsId === null ||
+      cleanedTemp.tempItemsId === '' ||
+      cleanedTemp.tempItemsId === undefined
+    ) {
+      delete cleanedTemp.tempItemsId;
+      Temp.tempItemsId = 0;
+    }
+    return this.httpClient.post<{ message: string }>(`${this.linkurl}tempItemsExisting/${reqId}/`, Temp).pipe(catchError(this.handleError));;
+  }
+
+    ExistItemsStoreDirect(data: any[]): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}existItemsStoreDirect/`, data, httpOptions);
+  }
+
+//#END TEMP ITEM
+
   private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
       console.error('An error occurred:', error.error.message);
