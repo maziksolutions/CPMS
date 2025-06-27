@@ -80,11 +80,18 @@ export class WelcomeComponent implements OnInit {
     private vesselManagementService: VesselManagementService, private vendorService: VendorService,
   ) { }
   ngOnInit(): void {
+    const token = localStorage.getItem('jwtToken');
+    const userId = localStorage.getItem('userId');
+    const userName = localStorage.getItem('userName');
+    const refreshToken = localStorage.getItem('refreshToken');
+     
+    const param = `login?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${userName}&refreshToken=${encodeURIComponent(refreshToken || '')}`
     this.targetLoc = environment.location;
-    this.purchaseUrl = environment.purl;
-    this.accountUrl = environment.aurl;
-    this.qhseUrl = environment.qurl;
-    this.techUrl = environment.turl;
+    this.purchaseUrl = `${environment.purl}${param}`;
+    this.accountUrl =`${environment.aurl}${param}`; 
+    this.qhseUrl =`${environment.qurl}${param}`;
+    
+    this.techUrl = `${environment.turl}${param}`; 
 
     this.userId = this.authStatusService.userId();
     this.changePassForm = this.fb.group({
@@ -540,57 +547,62 @@ export class WelcomeComponent implements OnInit {
   
   //#region Route To Different Modules
   routeToAccounts() {
-    const token = localStorage.getItem('jwtToken');
-    const userId = localStorage.getItem('userId');
-    const userName = localStorage.getItem('userName');
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken) {
-      const baseUrl = this.accountUrl + 'master/accountcodename';
-      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
-        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
-      window.open(url);
-    }
+    window.open(this.accountUrl);
+    // const token = localStorage.getItem('jwtToken');
+    // const userId = localStorage.getItem('userId');
+    // const userName = localStorage.getItem('userName');
+    // const refreshToken = localStorage.getItem('refreshToken');
+    // if (token && refreshToken) {
+    //   const baseUrl = this.accountUrl + 'master/accountcodename';
+    //   const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+    //     &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+    //   window.open(url);
+    // }
   }
 
   routeTotech() {
-    const token = localStorage.getItem('jwtToken');
-    const userId = localStorage.getItem('userId');
-    const userName = localStorage.getItem('userName');
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken) {
-      const baseUrl = this.techUrl + 'master/budget';
-      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
-        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
-      window.open(url);
-    }
+    window.open(this.techUrl)
+    // const token = localStorage.getItem('jwtToken');
+    // const userId = localStorage.getItem('userId');
+    // const userName = localStorage.getItem('userName');
+    // const refreshToken = localStorage.getItem('refreshToken');
+    // if (token && refreshToken) {
+    //   const baseUrl = this.techUrl + 'master/budget';
+    //   const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+    //     &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+    //   window.open(url);
+    // }
   }
 
 
   routeToPurchase() {
-    const token = localStorage.getItem('jwtToken');
-    const userId = localStorage.getItem('userId');
-    const userName = localStorage.getItem('userName');
-    const refreshToken = localStorage.getItem('refreshToken');
+    window.open(this.purchaseUrl)
+    // const token = localStorage.getItem('jwtToken');
+    // const userId = localStorage.getItem('userId');
+    // const userName = localStorage.getItem('userName');
+    // const refreshToken = localStorage.getItem('refreshToken');
 
-    if (token && refreshToken) {
-      const baseUrl = this.purchaseUrl + 'Requisition/RequisitionTracking';
-      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
-        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
-      window.open(url, '_blank');
-    }
+    // if (token && refreshToken) {
+    //   const baseUrl = this.purchaseUrl + 'Requisition/RequisitionTracking';
+    //   const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+    //     &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+    //   window.open(url, '_blank');
+    // }
   }
 
   routeToQHSE() {
-    const token = localStorage.getItem('jwtToken');
-    const userId = localStorage.getItem('userId');
-    const userName = localStorage.getItem('userName');
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (token && refreshToken) {
-      const baseUrl = this.qhseUrl + 'eForm/eFormsExplorer';
-      const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
-        &refreshToken=${encodeURIComponent(refreshToken || '')}`;
-      window.open(url);
-    }
+    window.open(this.qhseUrl)
+    // const token = localStorage.getItem('jwtToken');
+    // const userId = localStorage.getItem('userId');
+    // const userName = localStorage.getItem('userName');
+    // const refreshToken = localStorage.getItem('refreshToken');
+    // if (token && refreshToken) {
+    //   debugger
+    //   // const baseUrl = this.qhseUrl + 'login';
+    //   // const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
+    //   //   &refreshToken=${encodeURIComponent(refreshToken || '')}`;
+    //   window.open(this.qhseUrl);
+    // }
   }
   //#endregion
 
