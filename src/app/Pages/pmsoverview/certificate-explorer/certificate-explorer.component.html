@@ -62,17 +62,40 @@
               data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a> -->
             
-              <a  class="px-1 m-r-1" (click)="genratePDF('PDF')"
+              <a  class="px-1 m-r-5 btn btn-primary" (click)="genratePDF('PDF')"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Pdf"
               tooltipPosition="bottom" aria-label=""><i class="fas fa-solid fa-file-pdf"></i></a>
               
-              <a class="px-1 m-r-1" tooltipPosition="bottom" pTooltip="Modify Column"style="color: #1c4978;"
+              <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
            (click)="showDialog()"><i class="fas fa-columns"></i></a>
 
            <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
             <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
             </div>
-
+             <div class="dropdown font-sans-serif btn-reveal-trigger">
+                  <button pTooltip="Page help!" tooltipPosition="bottom" class="btn btn-primary dropdown-toggle dropdown-caret-none btn-reveal" type="button" id="" data-bs-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><i class="fa fa-info" aria-hidden="true"></i></button>
+                  <div class="dropdown-menu">                       
+                       
+                    <a class="dropdown-item" 
+                        type="button" data-bs-toggle="modal" aria-label="">
+                      <p style="margin-bottom:5px !important;">
+                      <span title="Not Due"> <i class="far fa-clock font-13 m-r-5  notDueHeader"></i>: Not Due </span></p>
+                    </a>
+                    <a class="dropdown-item" 
+                        type="button" data-bs-toggle="modal" aria-label="">
+                      <p style="margin-bottom:5px !important;">
+                      <p style="margin-bottom: 5px !important;" >
+                      <span title="Due"> <i class="far fa-clock font-13 m-r-5  dueHeader"></i>: Due in Window Period </span></p>
+                    </a>
+                    <a class="dropdown-item" 
+                        type="button" data-bs-toggle="modal" aria-label="">
+                      <p style="margin-bottom: 5px !important;">
+                      <span  title="Overdue"><i class="far fa-clock font-13 m-r-5  red"></i> : Over Due</span>
+                      </p>
+                    </a>
+                    
+                   </div>
+                </div>
           </div>
         </form>
       </div>
@@ -81,13 +104,13 @@
 
 </div>
 <div class="card mb-3">
-  <div class="card-body">
+  <div class="card-body noborder">
     <p-table #dt1 [value]="certificateData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)"
       dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
-      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border" [(selection)]="selection">
+      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines " [(selection)]="selection">
       <ng-template pTemplate="header">
         <tr>
-          <th style="width:120px !important;" pResizableColumn>
+          <th pResizableColumn>
           </th>
        
           <th pSortableColumn="type" pResizableColumn *ngIf="isColumnVisible('Type')">
@@ -150,7 +173,7 @@
               <button
                 pButton
                 class="p-button-text p-button-sm"
-                style="margin-left: -8px !important;"
+                style="margin-left: -8px !important; border: none;"
                 [icon]="group.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
                 (click)="toggleGroup(group)">
               </button>
@@ -160,16 +183,16 @@
           <ng-container *ngIf="this.sfm.vesselId.value>0 || group.expanded">
           <ng-container *ngFor="let group of group.groups">
             <tr>
-              <td colspan="11" class="backgroundTd">
+              <td colspan="11" class="backgroundTh">
                 <div class="form-inline">
                   <button
             pButton
             class="p-button-text p-button-sm"
-            style="margin-left: 20px !important;"
+            style="margin-left: -8px !important; border: none;"
             [icon]="group.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
             (click)="toggleGroupInVessel(group)">
           </button>
-                 <span style="font-weight: 500;"> {{ group.groupName }}</span>
+                 <span style="font-weight: 700;"> {{ group.groupName }}</span>
                 </div>
               </td>
             </tr>
@@ -182,28 +205,32 @@
                 <button
                   pButton 
                   class="p-button-text p-button-sm" 
-                  style="margin-left: 40px !important;"
+                  style="margin-left: -8px !important; border: none;"
                   [icon]="certificateGroup.expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
                   (click)="toggleCertificateGroup(certificateGroup)">
                 </button>
                 <span> <a [routerLink]="['/pmsOverview/certificateDetail/'+getLink(certificateGroup.vesselCertificateId)]">  {{ certificateGroup.certificate }}</a> </span>
 
-                <div *ngFor="let data of certificateGroup.items;">
+                <!-- <div *ngFor="let data of certificateGroup.items;">
                   <span *ngIf="data.type" style="margin-left: 10px;">
                     <span class="badge"  [ngClass]="{'OverdueHeader':data.expiryStatus=='Overdue', 'dueHeader':data.expiryStatus=='Due','notDueHeader':data.expiryStatus!='Due' && data.expiryStatus!='Overdue'}" >{{ data.type }} : {{ data.expiryDate | date: 'dd-MMM-yyyy' }}</span>
                   </span>
-                </div>
+                </div> -->
 
               </div>
               </td>
             </tr>
         
             <ng-container *ngIf="certificateGroup.expanded">
-                <tr *ngFor="let data of certificateGroup.items"  [ngClass]="{'highlight': (VesselCertificateId==data.vesselCertificateId),}">
-                <td style="text-align: right;">
-                  <a *ngIf="data.isAttached" href="javascript:void(0)"  (click)="showAttachment(data.vesselCertificateId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
-                    <i class="fas fa-paperclip"></i>
+                <tr id="row{{data.vesselCertificateId}}" *ngFor="let data of certificateGroup.items"  [ngClass]="{'highlight': (VesselCertificateId==data.vesselCertificateId),}">
+                <td style="text-align: right; padding: 5px 0 !important;">                 
+
+                  <a *ngIf="data.isAttached" href="javascript:void(0)"  (click)="showAttachment(data.vesselCertificateHistoryId, data.type)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
+                    <i class="fa fa-folder" style="color: #5fbcfa; font-size: 14px;"></i> 
                   </a>
+
+                  <i class="far fa-clock m-l-5 m-r-5" *ngIf="data.type!='' && data.type!=null" [ngClass]="{'red':data.expiryStatus=='Overdue', 'dueHeader':data.expiryStatus=='Due','notDueHeader':data.expiryStatus!='Due' && data.expiryStatus!='Overdue'}"
+                  aria-hidden="true" style="font-size: 14px; "></i>
                 </td>
                 <td *ngIf="isColumnVisible('Type')">
                   <span [ngClass]="{'red':data.isDeleted,'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}" pTooltip="{{data.type}}" tooltipPosition="bottom">{{data.type}}</span>
@@ -215,7 +242,7 @@
                   <span [ngClass]="{'red':data.isDeleted}">{{data.issueDate | date: 'dd-MMM-yyyy'}}</span>
                 </td>
                 <td *ngIf="isColumnVisible('DueDate')">
-                  <span [ngClass]="{'red':data.isDeleted,'overdue':data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}">{{data.expiryDate | date: 'dd-MMM-yyyy'}}</span>
+                  <span [ngClass]="{'red':data.isDeleted || data.expiryStatus=='Overdue', 'due':data.expiryStatus=='Due'}"> {{data.expiryDate | date: 'dd-MMM-yyyy'}} </span>
                 </td>
                 <td *ngIf="isColumnVisible('DuePeriod')">
                   <span [ngClass]="{'red':data.isDeleted}">{{data.dueStart | date: 'dd-MMM-yyyy'}} - {{data.dueEnd | date: 'dd-MMM-yyyy'}}</span>

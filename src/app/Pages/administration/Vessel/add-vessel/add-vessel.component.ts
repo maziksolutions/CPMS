@@ -252,8 +252,8 @@ export class AddVesselComponent implements OnInit{
       this.loadCompany(); 
       this.loadShipTypes();
       this.loadClassifications();
-      this.loadEngineTypes();
-      this.loadEngineModels();
+      // this.loadEngineTypes();
+      // this.loadEngineModels();
       this.loadECDISs();
       this.loadCountry();
       // this.loadSeaport(); 
@@ -287,7 +287,6 @@ export class AddVesselComponent implements OnInit{
 
     updateCheckbox(event: any) {
       let isChecked = event.target.checked;
-
       if (isChecked) {
         this.selectedAccessModules.push(event.target.value);
       } else {
@@ -301,6 +300,7 @@ export class AddVesselComponent implements OnInit{
       this.selectedAccessModules = Array.from(new Set(arrFiltered)); //remove duplicate array
     }
     getChecked(item: string) {
+      
       let index = this.selectedAccessModules.findIndex(x => x == item);
       if (index != -1) {
         return true;
@@ -310,7 +310,6 @@ export class AddVesselComponent implements OnInit{
       }
     }
     onSubmit(form: any) {
-     
       this.submitted = true;
       if (this.addVesselForm.valid == false) {
         this.swal.error('Please enter data in required fields.')
@@ -384,16 +383,16 @@ export class AddVesselComponent implements OnInit{
     }
 
 
-    close() {
-      this.addVesselForm.reset();
-      this.addVesselForm.controls.vesselId.setValue(0);
-      this.addVesselForm.controls.shipId.setValue(0);
-      this.addVesselForm.controls.classificationId.setValue(0);
-      this.addVesselForm.controls.engineTypeId.setValue(0);
-      this.addVesselForm.controls.engineModelId.setValue(0);
-      this.addVesselForm.controls.eCDIS1.setValue(0);
-      this.router.navigateByUrl('/administration/vesselRegister');
-    }
+    // close() {
+    //   this.addVesselForm.reset();
+    //   this.addVesselForm.controls.vesselId.setValue(0);
+    //   this.addVesselForm.controls.shipId.setValue(0);
+    //   this.addVesselForm.controls.classificationId.setValue(0);
+    //   this.addVesselForm.controls.engineTypeId.setValue(0);
+    //   this.addVesselForm.controls.engineModelId.setValue(0);
+    //   this.addVesselForm.controls.eCDIS1.setValue(0);
+    //   this.router.navigateByUrl('/administration/vesselRegister');
+    // }
   
     clear() {
       this.addVesselForm.reset();
@@ -402,7 +401,7 @@ export class AddVesselComponent implements OnInit{
       this.addVesselForm.controls.classificationId.setValue(0);
       this.addVesselForm.controls.engineTypeId.setValue(0);
       this.addVesselForm.controls.engineModelId.setValue(0);
-      this.addVesselForm.controls.eCDIS1.setValue(0);
+      this.addVesselForm.controls.ecdiS1.setValue(0);
     }
   
     loadShipTypes() {
@@ -529,10 +528,7 @@ export class AddVesselComponent implements OnInit{
     // (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.vesselManagementService.getVesselById(id)
       .subscribe((response) => {
-        console.log(response);
         if (response.status) {
-          
-        console.log(response.status);
           if (response.data.moduleAccess != null) {
             this.selectedAccessModules = response.data.moduleAccess.split(',');
 
@@ -582,7 +578,8 @@ export class AddVesselComponent implements OnInit{
               // this.router.navigateByUrl('/administration/vesselRegister/'+btoa(this.VesselId));
               this.clear();    
                
-              this.closeModal();    
+              this.closeModal();   
+               this.Updatedata(this.VesselId);   
             }
 
             else if (response.message == "duplicate") {

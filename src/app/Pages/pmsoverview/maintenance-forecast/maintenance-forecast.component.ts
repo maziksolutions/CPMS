@@ -301,7 +301,6 @@ export class MaintenanceForecastComponent implements OnInit {
 
 
   ngOnInit(): void {
-    debugger
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -629,12 +628,12 @@ export class MaintenanceForecastComponent implements OnInit {
 
 
   ngAfterViewInit() {
-    debugger
     if (localStorage.getItem('JC') == 'True') {
       $('.nav-tabs a[href="#tab3"]').tab('show');
       $('#tablink3').addClass('active');
       this.activeTab = 'tab3';
-    }
+      this.loadWorkOrder(0);
+    }   
     else {
       //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show');
@@ -1263,7 +1262,6 @@ export class MaintenanceForecastComponent implements OnInit {
 
   //#region  WorkorderSearch
   OnSubmitWorkOrderSearch(form: any) {
-    debugger
     this.isDirectSearch = true;
     if (this.swofm.dateType.value == undefined || this.swofm.dateType.value == false) {
       this.swofm.dateType.setValue(0);
@@ -1334,7 +1332,6 @@ export class MaintenanceForecastComponent implements OnInit {
     localStorage.setItem('searchWorkOrder', JSON.stringify(this.WorkOrderSearchForm.getRawValue()));
     this.shipmasterService.WorkOrderCompleteSearch(this.WorkOrderSearchForm.value)
       .subscribe((response) => {
-        debugger
         this.SearchPaginationSearchWO = 'Yes';
         this.SearchPaginationWO = 'No';
         this.CalendarPaginationWO = 'No';
@@ -4299,7 +4296,6 @@ export class MaintenanceForecastComponent implements OnInit {
   // }
 
   filteredVessels() {
-    debugger
     this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');

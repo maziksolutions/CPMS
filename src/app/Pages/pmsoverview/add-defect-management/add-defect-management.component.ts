@@ -321,7 +321,6 @@ if(this.targetLoc=='Vessel'){
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
-        console.log(response.data)
         if (response.status) {
           this.checkValue();
           this.defectForm.patchValue(response.data);
@@ -338,9 +337,11 @@ if(this.targetLoc=='Vessel'){
           if(response.data.actionToRectify!='' || response.data.actionToRectify!=null){
             this.ActionToRectify = response.data.actionToRectify;
           }
-          if (response.data.targetDate != null){
-            this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');}
+          if (response.data.targetDate != null&& response.data.targetDate != 'null'){
+            this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');
             this.targetDate =response.data.targetDate.split('T')[0], 'dd-MM-yyyy';
+          }
+          
           if (response.data.rectifiedDate != null){
             this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
             this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
@@ -722,10 +723,41 @@ if(this.cfm.remarksDate.value>this.currentDate){
       return;
     }    
 
-    $("#CloseDefectModal").modal('show');
+if(this.isPostponeDefect==4|| this.isPostponeDefect==1){
+    
+      var message = ""
+      var title = "";
+  
+        message = "Postponement is canceled successfully.";
+        title = "The process for postponing this defect is currently ongoing."
+  
+        Swal.fire({
+          title: 'Do you want the postponement to be canceled?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.shipmasterService.CancelDefectPostpone(this.DefectId).subscribe(result => {
+              this.swal.success(message);
+              // this.loadData(this.flag);
+              $("#CloseDefectModal").modal('show');
+              this.UpdateDefectData(this.DefectId);
+    this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
+    $('#remarks123').val('');
+            })
+          }
+        })
+  }else{
+$("#CloseDefectModal").modal('show');
     this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
     $('#remarks123').val('');
   }
+
+  }
+
   
   
   editComment(defectRemarkId, remarks, remarksDate) {

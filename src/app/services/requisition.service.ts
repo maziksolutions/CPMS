@@ -5,6 +5,7 @@ import { catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { ComponentTemplateTree, GroupTemplateTree, } from '../Pages/Models/response-model';
 import { ColumnConfiguration, defaultColumnConfiguration } from '../Pages/Models/req-column-configuration';
+import { ReplaySubject  } from 'rxjs';
 
 const httpOptions = {
   headers: new HttpHeaders({
@@ -18,6 +19,15 @@ const httpOptions = {
   providedIn: 'root'
 })
 export class RequisitionService {
+
+   private HiteStatus = new ReplaySubject<any>(1);
+  MaxRequested$ = this.HiteStatus.asObservable();
+
+  private HiteQuery = new ReplaySubject<any>(1);
+  QueryRequested$ = this.HiteQuery.asObservable();
+
+  private HiteDelete = new ReplaySubject<any>(1);
+  DeleteRequested$ = this.HiteDelete.asObservable();
 
   private selectedItemsSubject = new BehaviorSubject<{
     displayValue: string; saveValue: string, orderReferenceType: string,
@@ -543,6 +553,56 @@ export class RequisitionService {
     );
   }
   //#endregion
+
+//#TEMP ITEM
+  getExistingItems(reqId: number, data: any): Observable<any> {
+    const cleanedData = { ...data };
+    Object.keys(cleanedData).forEach(key => {
+      if (
+        cleanedData[key] === null ||
+        cleanedData[key] === undefined ||
+        cleanedData[key] === ''
+      ) {
+        delete cleanedData[key];
+      }
+    });
+    const params = new HttpParams({
+      fromObject: cleanedData
+    });
+    return this.httpClient.get<any>(`${this.linkurl}getExistingItems/${reqId}`, { params });
+  }
+
+  TempItemsExisting(reqId, Temp: any): Observable<{ message: string }> {
+    const cleanedTemp = { ...Temp };
+    if (
+      cleanedTemp.tempItemsId === null ||
+      cleanedTemp.tempItemsId === '' ||
+      cleanedTemp.tempItemsId === undefined
+    ) {
+      delete cleanedTemp.tempItemsId;
+      Temp.tempItemsId = 0;
+    }
+    return this.httpClient.post<{ message: string }>(`${this.linkurl}tempItemsExisting/${reqId}/`, Temp).pipe(catchError(this.handleError));;
+  }
+
+    ExistItemsStoreDirect(data: any[]): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}existItemsStoreDirect/`, data, httpOptions);
+  }
+
+//#END TEMP ITEM
+
+  MaxLoadDetail(status: any) {
+    this.HiteStatus.next(status);
+  }
+
+  MaxSearchItem(query: string){
+      this.HiteQuery.next(query);
+  }
+
+  MaxDeleteItem(value: string){
+     this.HiteDelete.next(value);
+  }
+
 
   private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

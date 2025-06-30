@@ -12,9 +12,9 @@
     width: 18rem;
   }
 
-  :host ::ng-deep .modal-body .p-dropdown {
+  /* :host ::ng-deep .modal-body .p-dropdown {
     width: auto;
-  }
+  } */
 
   :host ::ng-deep .p-component {
     font-size: 0.8rem !important;
@@ -383,3 +383,43 @@
   ::ng-deep .dialog-btn {
     color: #fff !important;
   }
+
+  ::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody>tr>.ExistTempHighlight {
+    color: var(--pms-warning) !important;
+    font-weight: bold !important;
+  }
+
+  ::ng-deep #items .p-datatable .p-datatable-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+::ng-deep .dialogDetailLine {
+    max-height:unset !important;
+}
+
+  :host ::ng-deep .modal-body .p-dropdown {
+    width: auto;
+    display: flex;
+    align-items: center;               
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 0.8rem !important;
+  }
+
+ ::ng-deep .small-filter-dropdown .p-dropdown-filter {
+  font-size: 18px;     
+  height: 24px;        
+  padding: 2px 6px;    
+}
+
+
+::ng-deep .small-filter-dropdown .p-component>.p-inputtext {
+    border: 0px !important;
+        padding: 0.5rem 0.5rem !important;
+}
+
+::ng-deep .small-filter-dropdown .p-dropdown-trigger {
+    border: 0px !important;
+}
+

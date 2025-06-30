@@ -507,6 +507,33 @@ th {
   font-size: 0.9rem !important;
 }
 
+  .p-dropdown-trigger
+  {
+    background-color: var(--pms-table-bg) !important;     
+    color: var(--pms-headings-color)  !important;
+    border: 1px solid var(--pms-input-border-color) !important;
+  }
+  
+  .highlight td{
+    /* background-color: var(--pms-gray-300)  !important; */
+    background-color:#8cb6fa !important;
+    outline: none;
+  }
+  .highlight {
+    /* background-color: var(--pms-gray-300)  !important; */
+    background-color:#8cb6fa !important;
+    outline: none;
+  }
+  .modal-content{
+    border: 2px solid !important;
+  }
+ 
+
+  .p-datatable-scrollable-table>.p-datatable-thead {
+    z-index: 3 !important;
+}
+ 
+  
 .p-inputtext {
   padding: 0.2rem 0.5rem !important;
   font-size: 0.90rem !important;
