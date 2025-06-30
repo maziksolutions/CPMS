@@ -58,6 +58,7 @@ import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-m
 import { NgxUiLoaderModule } from 'ngx-ui-loader';
 import { SideNavService } from 'src/app/services/sidenavi-service';
 import { DirectivesModule } from 'src/app/directives.module';
+import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
 
 @NgModule({
   declarations: [
@@ -86,6 +87,7 @@ import { DirectivesModule } from 'src/app/directives.module';
     MaterialReceiptComponent,
     VesselMaterialListComponent,
     VesselMaterialCreateComponent,
+    MaxDetailsLineReqComponent
   ],
   imports: [
     CommonModule,
@@ -122,7 +124,6 @@ import { DirectivesModule } from 'src/app/directives.module';
       provide: DateAdapter,
       useFactory: adapterFactory,
     }),
-
     MasterRoutingModule, NgMultiSelectDropDownModule.forRoot(),
   ],
   providers: [
