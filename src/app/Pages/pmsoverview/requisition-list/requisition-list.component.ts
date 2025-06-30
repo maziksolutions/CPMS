@@ -667,8 +667,11 @@ selectedPMSReqIds: number[] = [];
     if (this.sfm.isOpen.value == "0") {
       this.TypeDataDisplay = "Open Data"
     }
-    else {
+    else if (this.sfm.isOpen.value == "1") {
       this.TypeDataDisplay = "Close Data"
+    }
+    else {
+      this.TypeDataDisplay = "All Data"
     }
 
     this.sfm.excel.setValue('');

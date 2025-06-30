@@ -1,0 +1,7 @@
+/* ::ng-deep .DetailLinetable .p-datatable-wrapper {
+    max-height: calc(100vh - 12.2rem);
+} */
+
+  .highlight-required {
+    border-color: rgb(255 185 185) !important;
+  }
