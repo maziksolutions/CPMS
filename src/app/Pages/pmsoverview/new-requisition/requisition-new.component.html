@@ -103,8 +103,8 @@
                       </div>
                     </div>
                     <div class="modal-body mt-0 scrollbar-visible">
-                      <div class="row">
-                        <div class="col-lg mb-3">
+                      <div class="row g-3 mb-3">
+                        <div class="col-lg">
                           <h6 class="text-900 mb-2">To Stage</h6>
                           <select *ngIf="HideTransationBeforeManual == true" class="form-control  form-select"
                             #wQTransition formControlName="workQueueTransitionId" (change)="loadWorkQTR($event)"
@@ -129,15 +129,48 @@
                               {{item.workQueueStateName}}</option>
                           </select>
                         </div>
-                        <div class="col-lg mb-3">
+
+                          <div class="col-lg">
+                          <h6 class="text-900 mb-2">Department</h6>
+                          <fieldset class="form-group mb-0">
+                            <select class="form-control form-select" formControlName="departmentId"
+                              (change)="selectDep($event)">
+                              <option value="0" selected> Select Department</option>
+                              <option *ngFor="let item of departmentlist" value="{{item.departmentId}}">
+                                {{item.departmentName | titlecase}}
+                              </option>
+                            </select>
+                          </fieldset>
+                        </div>
+
+                        <div class="col-lg">
                           <h6 class="text-900 mb-2">Assignee</h6>
-                          <select class="form-control  form-select" formControlName="assignee" required>
+                          <!-- <select class="form-control  form-select" formControlName="assignee" required>
                             <option value="" disabled>Select Assignee</option>
                             <option *ngFor="let item of WorkQueueTransitionRole" [ngValue]="item">
                               {{item.userRole?.roleName}}</option>
-                          </select>
+                          </select> -->
+
+                           <p-dropdown class="small-filter-dropdown" [options]="WorkQueueTransitionRole"
+                            optionLabel="userRole.roleName" formControlName="assignee" placeholder="Select Assignee"
+                            [filter]="true" filterBy="userRole.roleName" [showClear]="true" [autoDisplayFirst]="false">
+
+                            <ng-template pTemplate="selectedItem" let-selectedOption>
+                              <div *ngIf="selectedOption">
+                                {{ selectedOption.userRole?.roleName }}
+                              </div>
+                            </ng-template>
+
+                            <ng-template pTemplate="item" let-item>
+                              <div>
+                                {{ item.userRole?.roleName }}
+                              </div>
+                            </ng-template>
+
+                          </p-dropdown>
+
                         </div>
-                        <div class="col-lg mb-3" *ngIf="AssigneeDateHide == true">
+                        <div class="col-lg" *ngIf="AssigneeDateHide == true">
                           <fieldset class="form-group mb-0" [disabled]="undisabled == false">
                             <h6 class="text-900 mb-2">Target Date</h6>
                             <input type="date" class="mb-0 form-control" formControlName="assigneeTransitionDate"
@@ -146,8 +179,8 @@
                           </fieldset>
                         </div>
                       </div>
-                      <div class="row">
-                        <div class="col-lg mb-3">
+                      <div class="row g-3">
+                        <div class="col-lg">
                           <h6 class="text-900 mb-2">Comments</h6>
                           <textarea class="form-control" rows="5" formControlName="comment"></textarea>
                         </div>
@@ -564,14 +597,30 @@
 <div class="card mb-3" *ngIf="reqId !== undefined && (defaultOrderType[0]==='Spare' || defaultOrderType[0]==='Store')">
   <div class="card-header bg-light">
     <div class="row">
-      <div class="col-lg-4">
+      <div class="col-auto">
         <div class="col-md-4 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#items"
           aria-expanded="false" aria-controls="items">
           <h5 class="mb-0 d-inline-block"><span class="fas fa-caret-right accordion-icon me-3"
               data-fa-transform="shrink-2"></span>Detail Lines</h5>
         </div>
       </div>
-      <div class="col-lg-8">
+
+        <div class="col-auto">
+        <div class="mb-0 d-inline-block">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="itemFilter" id="allItems" value="all" checked
+              (change)="onRadioFilterChange('all')">
+            <label class="form-check-label" for="allItems">All</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="itemFilter" id="tempItems" value="temporary"
+              (change)="onRadioFilterChange('temporary')">
+            <label class="form-check-label" for="tempItems">Temporary</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-auto ms-auto">
         <div class="form-inline float-end">
           <select class="form-small form-select px-1 m-r-5" (change)="loadItemsData($any($event.target).value)"
             style="width: 140px; float: left;">
@@ -617,7 +666,13 @@
             pTooltip="{{deletetooltip}}" tooltipPosition="top" (click)="deleteItems()" aria-label=""><i
               class="fas fa-trash text-danger IteamIcon"></i></a>
 
-          <a class="form-small text-primary float-end" type="button" pTooltip="Modify Column" tooltipPosition="top"
+              
+          <a class="text-primary px-2 m-r-1" type="button" pTooltip="Expand to Full View" tooltipPosition="bottom"
+            (click)="MaximizableDetail()" aria-label="">
+            <img src="../../../../assets/img/maximize.png" width="14px" style="padding-bottom: 4px;">
+          </a>
+
+          <a class="form-small text-primary float-end" type="button" pTooltip="Modify Column" tooltipPosition="left"
             (click)="showDialog()" aria-label=""><i class="fas fa-columns"></i>
           </a>
         </div>
@@ -684,6 +739,15 @@
                   Part Number / IMPA Code
                   <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
                   <p-sortIcon field="partNo"></p-sortIcon>
+                </div>
+              </th>
+
+                <th pSortableColumn="partPositionNumber" pResizableColumn *ngIf="isColumnVisible('Position Number')"
+                pTooltip="Position Number" tooltipPosition="top">
+                <div class="p-d-flex p-jc-between p-ai-center">
+                  Position Number
+                  <p-columnFilter type="text" field="partPositionNumber" display="menu"></p-columnFilter>
+                  <p-sortIcon field="partPositionNumber"></p-sortIcon>
                 </div>
               </th>
 
@@ -887,6 +951,29 @@
                     {{ data.partNo ?? '-' }}
                   </ng-template>
                 </p-cellEditor>
+              </td>
+
+              <td class="nowrap-off" pTooltip="{{ data.partPositionNumber}}" *ngIf="isColumnVisible('Position Number')"
+                tooltipPosition="left">
+
+                <p-cellEditor *ngIf="targetLoc === 'Office'">
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.partPositionNumber" class="form-control"
+                      [disabled]="!rights?.ammendRight || isDeletedvalue || isAssigneeUser || lockAll || requisitionFullData?.requisitionReview">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    <input pInputText type="text" [(ngModel)]="data.partPositionNumber" class="form-control"
+                      (change)="ChangeItemFiled(data ,'Position Number')"
+                      [disabled]="!rights?.ammendRight || isDeletedvalue || isAssigneeUser || lockAll || requisitionFullData?.requisitionReview">
+                  </ng-template>
+                </p-cellEditor>
+
+                <p-cellEditor *ngIf="targetLoc === 'Vessel'">
+                  <ng-template pTemplate="output">
+                    {{ data.partPositionNumber ?? '-' }}
+                  </ng-template>
+                </p-cellEditor>
+
               </td>
 
               <td class="nowrap-off" pTooltip="{{ data.dwg }}" *ngIf="isColumnVisible('DWG')" tooltipPosition="left">
@@ -3664,6 +3751,15 @@
                   </div>
                 </th>
 
+                  <th pSortableColumn="partPositionNumber" pResizableColumn
+                    *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Position Number
+                      <p-columnFilter type="text" field="partPositionNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="partPositionNumber"></p-sortIcon>
+                    </div>
+                  </th>
+
                 <th pSortableColumn="dwg" pResizableColumn
                   *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
                   <div class="p-d-flex p-jc-between p-ai-center">
@@ -3744,6 +3840,18 @@
                     </ng-template>
                   </p-cellEditor>
                 </td>
+
+              <td class="nowrap-off" pTooltip="{{data.partPositionNumber}}" tooltipPosition="left"
+                *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
+                <p-cellEditor>
+                  <ng-template pTemplate="input">
+                    <input pInputText type="text" [(ngModel)]="data.partPositionNumber">
+                  </ng-template>
+                  <ng-template pTemplate="output">
+                    {{data.partPositionNumber ?? '-'}}
+                  </ng-template>
+                </p-cellEditor>
+              </td>
 
                 <td class="nowrap-off" pTooltip="{{data.dwg}}" tooltipPosition="left"
                   *ngIf="orderReferenceType==='Spare' || orderReferenceType==='Component'">
@@ -4211,3 +4319,90 @@
   </p-footer>
 
 </p-dialog>
+
+
+<!-- MAX Detail Line -->
+
+<p-dialog [(visible)]="MaxDetaildisplay" [modal]="true" [closable]="false" [style]="{ width: '100vw', height: '100vh' }"
+  styleClass="dialogDetailLine" [contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }" [maximizable]="false"
+  [draggable]="false" (onHide)="MaxDetaildisplay=false">
+
+  <ng-template pTemplate="header">
+    <div class="card-header bg-light w-100 border py-2">
+      <div class="row">
+        <div class="col-auto">
+          <h5><b>Detail Lines</b></h5>
+        </div>
+
+
+    <div class="col-auto ms-auto">
+        <div class="form-inline float-end">
+          <select class="form-small form-select px-1 m-r-5" (change)="MAXLoadItemsData($any($event.target).value)"
+            style="width: 140px; float: left;">
+            <option selected="" value="0">Active Data</option>
+            <option value="1">Archive Data</option>
+          </select>
+
+            <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
+          <input pInputText type="text" class="form-control form-small"
+            (input)="MAXOnSearchItem($any($event.target).value)" placeholder="Search" #searchInput>
+
+          <span class="p-l-10 p-r-10 mm-t-3"></span>
+
+            <a *ngIf="!freezReq && MaxDetailstatus !== '1' && rights?.ammendRight && !isAssigneeUser && !lockAll"
+              class="px-1 m-r-5" type="button" pTooltip="Add Items" tooltipPosition="top" (click)="addItems()"
+              aria-label=""><i class="fas fa-plus text-primary" style="font-size: 0.9rem !important;"></i></a>
+
+          <a *ngIf="MaxDetailstatus !== '1' && ReqItems == 1 && rights?.ammendRight && !isAssigneeUser && targetLoc == 'Vessel' 
+          && !freezReq && !lockAll && 
+          (
+                        (CategoryType.toLowerCase() === 'store' && TempAddRight?.includes('Create Requisition Temporary Store Allow')) ||
+                        (CategoryType.toLowerCase() === 'spare' && TempAddRight?.includes('Create Requisition Temporary Spare Allow'))
+                      )"  
+                      class="px-1 m-r-5" type="button" pTooltip="Add Temp Items" tooltipPosition="top"
+            (click)="TempItemsAdd()" aria-label=""><i class="fas fa-plus-circle text-primary" style="font-size: 0.9rem !important;"></i> </a>
+
+          <!-- && TempItemIcon == false && ShowIcon===false -->
+
+          <!-- <a *ngIf="(deletetooltip == 'Archive' && ReqItems == 1 && targetLoc == 'Office' && !TempItemIcon && !lockAll && !isAssigneeUser) ||
+         (deletetooltip == 'Archive' && ReqItems == 1 && targetLoc == 'Office' && tempItems > 0 && !isAssigneeUser)"
+            class="px-1 m-r-5" type="button" pTooltip="Approval Temp Items" tooltipPosition="top"
+            (click)="TempItemsApproveOffice()" aria-label=""><i class="fas fa-check text-primary" style="font-size: 0.9rem !important;"></i> </a> -->
+
+          <!-- && TempItemIcon == false && ShowIcon===false -->
+
+          <!-- <a *ngIf="(deletetooltip == 'Archive'  && ReqItems == 1 && targetLoc == 'Office' && !TempItemIcon && !lockAll && !isAssigneeUser) ||
+                  (deletetooltip == 'Archive' && ReqItems == 1 && targetLoc == 'Office' && tempItems > 0 && !isAssigneeUser)"
+            class="px-1 m-r-5" type="button" pTooltip="Rejected Temp Items" tooltipPosition="top"
+            (click)="TempItemsRejectOffice()" aria-label=""><i class="fas fa-times text-danger" style="font-size: 0.9rem !important;"></i>
+          </a> -->
+
+          <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll" class="px-2 m-r-1" type="button"
+            pTooltip="{{deletetooltip}}" tooltipPosition="top" (click)="MaxDeleteItems('maxdelete')" aria-label="">
+            <i class="fas fa-trash text-danger MaxIcon" style="font-size: 0.9rem !important;"></i>
+          </a>
+
+
+
+            <a type="button" (click)="CloseMaxDetail()" class="px-1 m-r-5">
+              <img src="../../../../assets/img/minimize.png" width="14px" style="padding-bottom: 2px;">
+            </a>
+
+
+
+            <a *ngIf="MaxDetailstatus !== '1'" class="text-primary px-2" type="button" pTooltip="Modify Column" tooltipPosition="top"
+              (click)="showDialog()" aria-label=""><i class="fas fa-columns" style="font-size: 0.9rem !important;"></i>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  <app-max-details-line-req [reqId]="this.reqId" [orderReferenceType]="this.orderReferenceType" [lockAll]="this.lockAll"
+   [requisitionFullData]="this.requisitionFullData" [isAssigneeUser]="this.isAssigneeUser" [selectedVesselId]="this.selectedVesselId" *ngIf="MaxDetaildisplay">
+  </app-max-details-line-req>
+</p-dialog>
+
+<!--End MAX Detail Line-->
