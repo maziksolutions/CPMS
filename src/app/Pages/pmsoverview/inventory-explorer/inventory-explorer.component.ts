@@ -78,6 +78,7 @@ export class InventoryExplorerComponent {
   Location: any;
   DepartmentId: any;
   roleId: any;
+  AddToCartDatasource: any[] = [];
   toggleDataSource() {
     this.useDataSource1 = !this.useDataSource1;
   }
@@ -95,7 +96,9 @@ export class InventoryExplorerComponent {
   totalRecords: number = 0;
   cartItemModal: boolean = false; addRequisitionModal: boolean = false; projectNameAndcode: any[];
   projectNameCodeId: string | null = null; workflow: number; orderTypeId: number; anyErrorMsg: string = '';
-  private apiCalled = false; matchingAccountCodes: string[] = [];
+  private apiCalled = false; matchingAccountCodes: string[] = []; cartHeaderName: string = ''; addToCartModalDialog: boolean = false;
+  cartItemSelected: any; pageSizeOptions: number[] = [20, 50, 100]; cartCurrentPage: number = 1; cartPageSize: number = 20;
+  totalCartRecords: number = 0; cartPageTotal: number = 0; fullData: any[] = []; filteredCartData: any[] = [];
 
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService, private reqService: RequisitionService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,
@@ -105,6 +108,7 @@ export class InventoryExplorerComponent {
     private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
+    debugger
     $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
     if (this.targetLoc === 'Office') {
@@ -135,12 +139,12 @@ export class InventoryExplorerComponent {
       pageSize: [this.pageSize],
       status: ['0'],
       vesselId: ['0'],
-      componentId: ['0'],
       type: [''],
       keyword: [''],
       shipId: [''],
-      locationId: [''],
       spareId: [''],
+      componentId: ['0'],
+      locationId: [''],
       groupId: [''],
       excel: ['']
     });
@@ -152,37 +156,10 @@ export class InventoryExplorerComponent {
       type: [''],
       keyword: [''],
       shipId: [''],
-      spareId: [''],
+      spareId: ['0'],
+      componentId: ['0'],
+      locationId: ['0'],
       excel: ['']
-    });
-    this.SpareSideSearchForm = this.fb.group({
-      vesselId: [localStorage.getItem('searchVessel')],
-      filterType: [''],
-      inventoryCode: [''],
-      inventoryName: [''],
-      partNumber: [''],
-      shipSpareAssemblyId: [''],
-      priorityId: [''],
-      categoryId: [''],
-      positionId: [''],
-      shipComponentId: [''],
-      critical: [''],
-      hazardous: [''],
-      pageNumber: [''],
-      pageSize: [this.pageSize]
-
-    });
-    this.StoreSideSearchForm = this.fb.group({
-      vesselId: [localStorage.getItem('searchVessel')],
-      filterType: [''],
-      partNo: [''],
-      inventoryName: [''],
-      inventoryTypeId: [''],
-      groupId: [''],
-      critical: [''],
-      pageNumber: [''],
-      pageSize: [this.pageSize]
-
     });
     this.ComponentSearchForm = this.fb.group({
       pageNumber: [''],
@@ -205,6 +182,33 @@ export class InventoryExplorerComponent {
       shipId: [''],
       locationId: [''],
       excel: ['']
+    });
+    this.SpareSideSearchForm = this.fb.group({
+      vesselId: [localStorage.getItem('searchVessel')],
+      filterType: [''],
+      inventoryCode: [''],
+      inventoryName: [''],
+      partNumber: [''],
+      shipSpareAssemblyId: [''],
+      priorityId: [''],
+      categoryId: [''],
+      positionId: [''],
+      shipComponentId: [''],
+      critical: [''],
+      hazardous: [''],
+      pageNumber: [''],
+      pageSize: [this.pageSize]
+    });
+    this.StoreSideSearchForm = this.fb.group({
+      vesselId: [localStorage.getItem('searchVessel')],
+      filterType: [''],
+      partNo: [''],
+      inventoryName: [''],
+      inventoryTypeId: [''],
+      groupId: [''],
+      critical: [''],
+      pageNumber: [''],
+      pageSize: [this.pageSize]
     });
     this.StoreSearchForm = this.fb.group({
       pageNumber: [''],
@@ -241,9 +245,6 @@ export class InventoryExplorerComponent {
       keyword: [''],
     });
 
-
-
-
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -274,6 +275,7 @@ export class InventoryExplorerComponent {
   get sfvc() { return this.searchFormViewCart.controls };
 
   ngAfterViewInit() {
+    debugger
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(this.VesselId);
@@ -294,6 +296,7 @@ export class InventoryExplorerComponent {
         this.roleId = res.roleId;
       },
       error: err => {
+        debugger
         this.swal.error(err)
       }
     })
@@ -424,43 +427,6 @@ export class InventoryExplorerComponent {
     this.loadlistAssemblies(this.VesselId, this.activeAssembly);
     //   // this.loadComponenthierarchy(0, this.searchForm.controls.type.value);
   }
-  // pageChangedSpare(event: any, type){
-  //   this.type = type;
-  //   this.VesselId = this.ssfm.vesselId.value;
-  //   if (event == undefined) {
-
-  //   }
-  //   else {
-  //     this.rows = event.rows;
-  //     this.currentAassembPage = event.page;
-  //      this.loadlistAssemblies(this.VesselId,this.activeAssembly);
-  //     }
-  //   }
-
-  //   pageChangedComponent(event: any, type){
-  //     this.type = type;
-  //     this.VesselId = this.csfm.vesselId.value;
-  //     if (event == undefined) {
-
-  //     }
-  //     else {
-  //       this.pageSizeComp = event.rows;
-  //     this.currentCompPage = event.page;
-  //       this.loadComponenthierarchy(this.ComponentId,this.ComponentType);
-  //       }
-  //     }
-  //     pageChangedLocation(event: any, type){
-  //       this.type = type;
-  //       this.VesselId = this.lsfm.vesselId.value;
-  //       if (event == undefined) {
-
-  //       }
-  //       else {
-  //         this.pageSizeLocation = event.rows;
-  //         this.currentLocationPage = event.page;
-  //           this.GetPositionLinking(this.location,this.VesselId,this.locationId,'');
-  //         }
-  //       }
 
   pageChangedKeyword(event: any, type, shipId) {
     if (event == undefined) {
@@ -485,33 +451,315 @@ export class InventoryExplorerComponent {
         this.loadlistAssembliesByKeyword(this.VesselId);
       }
     }
-
   }
-  pageChanged(event: any, type, shipId) {
-    this.type = type;
-    if (event == undefined) {
 
+  //#region Search Filtration...
+  clearSearchInput(type) {
+    debugger
+    this.ssfm.keyword.setValue('');
+    this.sfm.keyword.setValue('');
+    this.pageTotal = 0;
+    this.ComponentPageTotal = 0;
+    this.LocationPageTotal = 0;
+    this.dataSource = [];
+    if (this.dropType === 'Spare') {
+      this.loadlistAssemblies(this.VesselId, this.activeAssembly)
+    }
+    else if (this.dropType === 'Component') {
+      this.loadComponenthierarchy(this.ComponentId, 'group')
+    }
+    else if (this.dropType === 'Location') {
+      this.GetPositionLinking(this.location, this.VesselId, this.locationId, 'Child');
+    }
+    else if (this.dropType === 'Store') {
+      if (this.GroupId > 0) {
+        this.loadStores(this.VesselId, this.GroupId)
+      } else {
+        this.pageStoreTotal = 0;
+        this.dataSourceStore = [];
+      }
+    }
+  }
+  applyFilter(query: string) {
+    debugger
+    this.page = 1; this.currentPage = 0;
+    this.ssfm.keyword.setValue(query);
+    switch (this.dropType) {
+      case "Spare":
+        if (this.dropType == 'Spare' && this.activeAssembly) {
+          this.pageTotal = 0;
+          this.dataSource = [];
+          this.loadlistAssemblies(this.VesselId, this.activeAssembly);
+        }
+        else
+          this.loadlistAssembliesByKeyword(this.VesselId);
+        break;
+      case "Component":
+        if (this.dropType == 'Component' && this.ComponentId) {
+          this.pageTotal = 0;
+          this.dataSource = [];
+          this.loadComponenthierarchy(this.ComponentId, this.ComponentType);
+        }
+        else {
+          this.currentCompPage = 0;
+          this.loadlistAssembliesByKeyword(this.VesselId);
+        }
+        break;
+      case "Store":
+        if (this.dropType == 'Store' && this.GroupId) {
+          this.pageStoreTotal = 0;
+          this.dataSourceStore = [];
+          this.loadStores(this.VesselId, this.GroupId)
+        }
+        else
+          this.loadStores(this.VesselId, 0)
+        break;
+      case "Location":
+        if (this.dropType == 'Location' && this.locationId) {
+          this.pageTotal = 0;
+          this.dataSource = [];
+          this.GetPositionLinking(this.location, this.VesselId, this.locationId, '');
+        }
+        else
+          this.loadlistAssembliesByKeyword(this.VesselId);
+        break;
+      default:
+        this.swal.error("Invalid type selected.");
+        break;
+    }
+  }
+
+  pageChanged(event: any, type, shipId) {
+    debugger
+    if (!event) return;
+
+    this.type = type;
+    this.VesselId = shipId;
+    this.rows = event.rows;
+    this.currentCompPage = event.page;
+    const hasKeyword = this.sfm.keyword.value?.trim() !== '';
+
+    switch (type) {
+      case "Spare":
+        hasKeyword
+          ? this.loadlistAssembliesByKeyword(this.VesselId)
+          : this.loadlistAssemblies(this.VesselId, this.activeAssembly);
+        break;
+
+      case "Component":
+        hasKeyword
+          ? this.loadlistAssembliesByKeyword(this.VesselId)
+          : this.loadComponenthierarchy(this.ComponentId, this.ComponentType);
+        break;
+
+      case "Location":
+        hasKeyword
+          ? this.loadlistAssembliesByKeyword(this.VesselId)
+          : this.GetPositionLinking(this.location, this.VesselId, this.locationId, '');
+        break;
+
+      default:
+        console.warn("Unknown page type:", type);
+        break;
+    }
+  }
+  loadlistAssembliesByKeyword(shipId: any) {
+    debugger
+    this.selection = [];
+
+    // Common setup
+    this.ngxUiLoaderService.start();
+    this.ssfm.pageNumber.setValue(this.currentCompPage);
+    this.ssfm.pageSize.setValue(this.pageSize);
+    this.ssfm.shipId.setValue(shipId);
+    this.ssfm.keyword.setValue(this.sfm.keyword.value);
+    this.ssfm.excel.setValue('False');
+
+    // Type-specific setup
+    switch (this.dropType) {
+      case 'Spare':
+        this.viewDivs('hierarchy');
+        this.pageTotal = 0;
+        break;
+
+      case 'Component':
+        this.ComponentPageTotal = 0;
+        this.isStore = false;
+        break;
+
+      case 'Location':
+        this.viewDivs('hierarchy');
+        break;
+
+      default:
+        console.warn('Unknown dropType:', this.dropType);
+        this.ngxUiLoaderService.stop();
+        return;
+    }
+
+    // API call and response handling
+    this.shipmasterService.GetspareassemblylistByKeyword(this.SpareSearchForm.getRawValue()).subscribe({
+      next: (response) => {
+        this.ngxUiLoaderService.stop();
+        if (response.status) {
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+        } else {
+          this.dataSource = [];
+          this.pageTotal = 0;
+        }
+      },
+      error: (error) => {
+        console.error(error);
+        this.ngxUiLoaderService.stop();
+      }
+    });
+  }
+
+  //Load Assembly related Spares
+  loadlistAssemblies(shipId: any, spareId: any) {
+    this.pageTotal = 0;
+    this.pageTotalSideSearch = 0;
+    this.SearchPagination = 'No';
+    this.viewDivs('hierarchy')
+    this.activeAssembly = spareId;
+    this.ssfm.pageNumber.setValue(this.currentAassembPage);
+    this.ssfm.pageSize.setValue(this.rows);
+    this.ssfm.shipId.setValue(shipId);
+    this.ssfm.spareId.setValue(spareId);
+    this.ssfm.excel.setValue('False');
+    this.ngxUiLoaderService.start();
+    this.shipmasterService.Getspareassemblylist(this.SpareSearchForm.getRawValue()).subscribe({
+      next: (response) => {
+        this.ngxUiLoaderService.stop();
+        if (response.status) {
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+        } else {
+          this.dataSource = [];
+          this.pageTotal = 0;
+        }
+      },
+      error: (error) => {
+        console.log(error);
+        this.ngxUiLoaderService.stop();
+      }
+    })
+  }
+  //#endregion
+
+  //#region Load Component Hierarchy
+  loadComponenthierarchy(id, type) {
+    debugger
+    this.selection = [];
+    this.isStore = false;
+    this.viewDivs('hierarchy');
+    this.ssfm.componentId.setValue(id);
+    this.ComponentId = id;
+    this.ssfm.type.setValue(type);
+    this.ComponentType = type;
+    this.ssfm.pageNumber.setValue(this.currentCompPage);
+    this.ssfm.pageSize.setValue(this.pageSizeComp);
+    this.ssfm.vesselId.setValue(this.VesselId);
+
+    if (this.ssfm.vesselId.value == undefined) {
+      this.ssfm.vesselId.setValue(0);
+    }
+    this.ssfm.excel.setValue('False');
+    this.shipmasterService.GetInventoryexploreHierarchy(this.SpareSearchForm.value).subscribe({
+      next: response => {
+        if (response.status) {
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+          // this.dataSource.paginator = this.mainDirect;
+        }
+        else {
+          this.dataSource = [];
+          this.pageTotal = 0
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+  //#endregion
+
+  //Load positions related Spares
+  GetPositionLinking(location, shipId, id, type) {
+    this.location = location;
+    this.VesselId = localStorage.getItem('searchVessel');
+    this.locationId = id;
+    this.locationType = type;
+    if (location == 'Work') {
+      this.isStore = false;
+      this.lsfm.type.setValue(false);
     }
     else {
-      this.VesselId = shipId;
-      if (type == 'Spare' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
-        this.rows = event.rows;
-        this.currentAassembPage = event.page;
-        this.loadlistAssemblies(this.VesselId, this.activeAssembly);
-      }
-
-      if (type == 'Component' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
-        this.currentCompPage = event.page;
-        this.pageSizeComp = event.rows;
-        this.loadComponenthierarchy(this.ComponentId, this.ComponentType);
-      }
-      if (type == 'Location' && (this.sfm.keyword.value == null || this.sfm.keyword.value == '')) {
-        this.currentLocationPage = event.page;
-        this.pageSizeLocation = event.rows;
-        this.GetPositionLinking(this.location, this.VesselId, this.locationId, '');
-      }
+      this.isStore = true;
+      this.lsfm.type.setValue(true);
     }
+    this.viewDivs('hierarchy')
+    this.ssfm.pageNumber.setValue(this.currentCompPage);
+    this.ssfm.pageSize.setValue(this.pageSize);
+    this.ssfm.shipId.setValue(shipId);
+    this.ssfm.locationId.setValue(id);
+    this.ssfm.excel.setValue('False');
+    this.shipmasterService.getItemsByLocation(this.SpareSearchForm.value).subscribe({
+      next: (response) => {
+        debugger
+        if (response.status) {
+          this.dataSource = response.data;
+          this.pageTotal = response.total;
+        }
+        else {
+          this.dataSource = [];
+          this.pageTotal = 0;
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
+  //#endregion
+
+  //#region Load Store Items
+  loadStores(shipId: any, groupId: any) {
+    debugger
+    this.pageStoreTotal = 0;
+    this.pageStoreTotalSideSearch = 0;
+    this.SearchPaginationStore = 'No';
+    this.selection = [];
+    this.isStore = true;
+    this.viewDivs('hierarchy')
+    this.VesselId = shipId;
+    this.activeGroup = groupId;
+    this.GroupId = groupId;
+    this.page = 1; this.currentPage = 0;
+    this.stfm.pageNumber.setValue(this.pageNumberStore);
+    this.stfm.pageSize.setValue(this.pageSizeStore);
+    this.stfm.shipId.setValue(shipId);
+    this.stfm.groupId.setValue(groupId);
+    this.stfm.keyword.setValue(this.ssfm.keyword.value);
+    this.stfm.excel.setValue('False');
+    this.shipmasterService.getStoresByKeyword(this.StoreSearchForm.value).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.dataSourceStore = response.data;
+          this.pageStoreTotal = response.total;
+        }
+        else {
+          this.dataSourceStore = [];
+          this.pageStoreTotal = 0
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+  //#endregion  
 
   loadSearchHierarchy(type: any) {
     if (type == 'Spare') {
@@ -526,12 +774,14 @@ export class InventoryExplorerComponent {
 
   }
 
-
-
   LoadHierarchy(type: any) {
+    debugger
     this.dataSource = [];
     this.dataSourceStore = [];
     this.dropType = type;
+    this.pageTotal = 0
+    this.activeAssembly = this.ComponentId = this.locationId = this.GroupId = 0;
+
     //this.selection=[];
     // this.VesselId = shipId;
     // this.pageTotal = 0;
@@ -639,35 +889,7 @@ export class InventoryExplorerComponent {
     this.loadStoreGroups(shipId);
   }
 
-  //Load Assembly  related Spares
-  loadlistAssemblies(shipId: any, spareId: any) {
-    this.pageTotal = 0;
-    this.pageTotalSideSearch = 0;
-    this.SearchPagination = 'No';
-    this.viewDivs('hierarchy')
-    this.activeAssembly = spareId;
-    // this.page = 1;
-    this.ssfm.pageNumber.setValue(this.currentAassembPage);
-    this.ssfm.pageSize.setValue(this.rows);
-    this.ssfm.shipId.setValue(shipId);
-    this.ssfm.spareId.setValue(spareId);
-    this.ssfm.excel.setValue('False');
-    this.ssfm.keyword.setValue(this.sfm.keyword.value);
-    this.shipmasterService.Getspareassemblylist(this.SpareSearchForm.getRawValue())
-      .subscribe((response) => {
-        if (response.status) {
-          this.dataSource = response.data;
-          this.pageTotal = response.total;
-          //this.selection=[];
-        }
-        else
-          this.dataSource = [];
-        //this.selection=[];
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
+
 
   RequisitionPage() {
     this.router.navigateByUrl("/pmsOverview/Requisition");
@@ -684,37 +906,6 @@ export class InventoryExplorerComponent {
     }
   }
   //Load Assembly  related Spares
-  loadStores(shipId: any, groupId: any) {
-    this.pageStoreTotal = 0;
-    this.pageStoreTotalSideSearch = 0;
-    this.SearchPaginationStore = 'No';
-    this.selection = [];
-    this.isStore = true;
-    this.viewDivs('hierarchy')
-    this.VesselId = shipId;
-    this.activeGroup = groupId;
-    this.GroupId = groupId;
-    this.page = 1; this.currentPage = 0;
-    this.stfm.pageNumber.setValue(this.pageNumberStore);
-    this.stfm.pageSize.setValue(this.pageSizeStore);
-    this.stfm.shipId.setValue(shipId);
-    this.stfm.groupId.setValue(groupId);
-    this.stfm.keyword.setValue(this.sfm.keyword.value);
-    this.stfm.excel.setValue('False');
-    this.shipmasterService.getStores(this.StoreSearchForm.value)
-      .subscribe((response) => {
-        if (response.status) {
-          this.dataSourceStore = response.data;
-          this.pageStoreTotal = response.total;
-        }
-        else
-          this.dataSourceStore = [];
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
   applyFilterComp(shipId) {
     this.page = 1; this.currentPage = 0;
     this.VesselId = shipId;
@@ -741,195 +932,12 @@ export class InventoryExplorerComponent {
     // this.GetPositionLinking(this.location,this.VesselId,this.locationId,this.locationType);
 
   }
-
-  applyFilter(shipId, type) {
-    this.page = 1; this.currentPage = 0;
-    this.VesselId = shipId;
-    switch (type) {
-      case "Spare":
-        if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-          this.pageTotal = 0;
-          this.dataSource = [];
-        }
-        else
-          this.loadlistAssembliesByKeyword(this.VesselId);
-        break;
-      case "Component":
-        if (this.dropType == 'Component' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-          this.pageTotal = 0;
-          this.dataSource = [];
-        }
-        else
-          this.loadlistAssembliesByKeyword(this.VesselId);
-        break;
-      case "Store":
-        if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-          this.pageTotal = 0;
-          this.dataSourceStore = [];
-        }
-        else
-          this.loadStoresKeyword(this.VesselId);
-        break;
-      case "Location":
-        if (this.dropType == 'Location' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-          this.pageTotal = 0;
-          this.dataSource = [];
-        }
-        else
-          this.loadlistAssembliesByKeyword(this.VesselId);
-        break;
-      default:
-        this.swal.error("Invalid type selected.");
-        break;
-    }
-
-    // if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-    //   this.pageTotal = 0;
-    //   this.dataSource = [];
-    // }
-    // else
-    //   this.loadlistAssembliesByKeyword(this.VesselId);
-  }
-
-  clearSearchInput(type) {
-    this.ssfm.keyword.setValue('');
-    this.sfm.keyword.setValue('');
-    this.pageTotal = 0;
-    this.ComponentPageTotal = 0;
-    this.LocationPageTotal = 0;
-    this.dataSource = [];
-  }
   clearSearchInputStore() {
     this.ssfm.keyword.setValue('');
     this.sfm.keyword.setValue('');
     this.pageTotal = 0;
     this.pageStoreTotal = 0;
     this.dataSourceStore = [];
-  }
-  loadlistAssembliesByKeyword(shipId: any) {
-    this.selection = [];
-    if (this.dropType == 'Spare') {
-      this.ngxUiLoaderService.start();
-      this.pageTotal = 0;
-      this.viewDivs('hierarchy');
-      this.ssfm.pageNumber.setValue(this.currentAassembSearchPage);
-      this.ssfm.pageSize.setValue(this.rowsKey);
-      this.ssfm.shipId.setValue(shipId);
-      this.ssfm.excel.setValue('False');
-      this.ssfm.keyword.setValue(this.sfm.keyword.value);
-      this.shipmasterService.GetspareassemblylistByKeyword(this.SpareSearchForm.getRawValue())
-        .subscribe((response) => {
-          if (response.status) {
-            this.dataSource = response.data;
-            this.pageTotal = response.total;
-            //this.selection=[];
-            this.ngxUiLoaderService.stop();
-          }
-          else
-            this.dataSource = [];
-          //this.selection=[];
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-    if (this.dropType == 'Component') {
-      this.ComponentPageTotal = 0;
-      this.csfm.pageNumber.setValue(this.currentCompSearchPage);
-      this.csfm.pageSize.setValue(this.pageSizeCompKey);
-      this.csfm.shipId.setValue(shipId);
-      this.csfm.keyword.setValue(this.sfm.keyword.value);
-      this.csfm.excel.setValue('False');
-      this.isStore = false;
-      this.shipmasterService.GetspareassemblylistByKeyword(this.ComponentSearchForm.value)
-        .subscribe((response) => {
-          if (response.status) {
-            this.dataSource = response.data;
-            this.ComponentPageTotal = response.total;
-            //this.selection=[];
-          }
-          else
-            this.dataSource = [];
-          //this.selection=[];
-        },
-          (error) => {
-            console.log(error);
-          })
-
-    }
-    if (this.dropType == 'Location') {
-
-      this.viewDivs('hierarchy')
-      // this.page = 1; this.currentPage = 0;
-      this.lsfm.pageNumber.setValue(this.currentLocationPageKey);
-      this.lsfm.pageSize.setValue(this.pageSizeLocationKey);
-      this.lsfm.shipId.setValue(shipId);
-      this.lsfm.excel.setValue('False');
-      this.lsfm.keyword.setValue(this.sfm.keyword.value);
-      this.shipmasterService.GetspareassemblylistByKeyword(this.LocationSearchForm.value)
-        .subscribe((response) => {
-          if (response.status) {
-            this.dataSource = response.data;
-            this.LocationPageTotal = response.total;
-            // this.dataSource.paginator = this.mainDirect;
-          }
-          else
-            this.dataSource = [];
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-  }
-  applyFilterStore(shipId) {
-    this.page = 1; this.currentPage = 0;
-    this.VesselId = shipId;
-    if (this.dropType == 'Spare' && this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
-      this.pageStoreTotal = 0;
-      this.dataSourceStore = [];
-    }
-    else
-      this.loadStoresKeyword(this.VesselId);
-  }
-
-
-  pageChangedStoreKeyword(event: any, type, shipId) {
-    if (event == undefined) {
-
-    }
-    else {
-
-      this.VesselId = shipId;
-      if (type == 'Store' && this.sfm.keyword.value != '') {
-        this.pageSizeStoreKey = event.rows;
-        this.pageNumberStoreKey = event.page;
-        this.loadStoresKeyword(this.VesselId);
-      }
-    }
-  }
-  loadStoresKeyword(shipId) {
-    this.pageStoreTotal = 0;
-    this.selection = [];
-    this.isStore = true;
-    this.viewDivs('hierarchy')
-    this.ShipId = shipId;
-    this.page = 1; this.currentPage = 0;
-    this.stfm.pageNumber.setValue(this.pageNumberStoreKey);
-    this.stfm.pageSize.setValue(this.pageSizeStoreKey);
-    this.stfm.shipId.setValue(shipId);
-    this.stfm.keyword.setValue(this.sfm.keyword.value);
-    this.shipmasterService.getStoresByKeyword(this.StoreSearchForm.value)
-      .subscribe((response) => {
-        if (response.status) {
-          this.dataSourceStore = response.data;
-          this.pageStoreTotal = response.total;
-        }
-        else
-          this.dataSourceStore = [];
-      },
-        (error) => {
-          console.log(error);
-        })
   }
 
   applyFilterLocation(shipId) {
@@ -941,39 +949,6 @@ export class InventoryExplorerComponent {
     // this.page = 1; this.currentPage = 0;  
     //this.loadComponenthierarchy(this.ComponentId,this.ComponentType)
     this.loadlistAssembliesByKeyword(this.VesselId)
-  }
-
-  loadComponenthierarchy(id, type) {
-    this.selection = [];
-    this.isStore = false;
-    this.viewDivs('hierarchy');
-    this.csfm.componentId.setValue(id);
-    this.ComponentId = id;
-    this.csfm.type.setValue(type);
-    this.ComponentType = type;
-    // this.page = 1; this.currentPage = 0;
-    this.csfm.pageNumber.setValue(this.currentCompPage);
-    this.csfm.pageSize.setValue(this.pageSizeComp);
-    this.csfm.vesselId.setValue(this.VesselId);
-    this.csfm.keyword.setValue(this.sfm.keyword.value);
-
-    if (this.csfm.vesselId.value == undefined) {
-      this.csfm.vesselId.setValue(0);
-    }
-    this.csfm.excel.setValue('False');
-    this.shipmasterService.GetInventoryexploreHierarchy(this.ComponentSearchForm.value)
-      .subscribe(response => {
-        if (response.status) {
-          this.dataSource = response.data;
-          this.ComponentPageTotal = response.total;
-          // this.dataSource.paginator = this.mainDirect;
-        }
-        else
-          this.dataSource = [];
-      },
-        (error) => {
-          console.log(error);
-        })
   }
   //Show Hide Divs On Click
 
@@ -1054,45 +1029,6 @@ export class InventoryExplorerComponent {
       return treeNode;
     });
   }
-  //Get positions
-  GetPositionLinking(location, shipId, id, type) {
-    this.LocationPageTotal = 0;
-    this.location = location;
-    this.VesselId = localStorage.getItem('searchVessel');
-    this.locationId = id;
-    this.locationType = type;
-    if (location == 'Work') {
-      this.isStore = false;
-      this.lsfm.type.setValue(false);
-    }
-    else {
-      this.isStore = true;
-      this.lsfm.type.setValue(true);
-    }
-
-    this.viewDivs('hierarchy')
-    // this.page = 1; this.currentPage = 0;
-    this.lsfm.pageNumber.setValue(this.currentLocationPage);
-    this.lsfm.pageSize.setValue(this.pageSizeLocation);
-    this.lsfm.locationId.setValue(id);
-    this.lsfm.shipId.setValue(this.VesselId);
-    this.lsfm.excel.setValue('False');
-    this.lsfm.keyword.setValue(this.sfm.keyword.value);
-    this.shipmasterService.getItemsByLocation(this.LocationSearchForm.value)
-      .subscribe((response) => {
-        if (response.status) {
-          this.dataSource = response.data;
-          this.LocationPageTotal = response.total;
-          // this.dataSource.paginator = this.mainDirect;
-        }
-        else
-          this.dataSource = [];
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-  //#endregion
 
   onPageChangeCompnentsLinkSpare(event: any) {
     if (event == undefined) {
@@ -1518,8 +1454,6 @@ export class InventoryExplorerComponent {
     this.currentPageVC = event.page;
     this.loadCartData(this.ShipId); // Load data for the selected page
   }
-
-
 
   clearSearchInputVC() {
     this.sfvc.keyword.setValue('');
@@ -1976,8 +1910,6 @@ export class InventoryExplorerComponent {
     }
   }
 
-
-
   exportAsXLSXData(data: any[], exceltype, seletedvesselidexcel): void {
     var vesselSelected = this.vessels.filter(x => x.vesselId == seletedvesselidexcel)[0].vesselName;
     data = data.map(item => ({
@@ -1985,7 +1917,6 @@ export class InventoryExplorerComponent {
     }));
 
     this.exportExcelService.exportAsExcelFile(data,
-
 
       exceltype == "CriticalSpare"
         ? 'Critical Spare Report '
@@ -1999,7 +1930,6 @@ export class InventoryExplorerComponent {
   }
 
   CrearHierarchy() {
-
     this.activeNode = null;
     $('.treeDataClear').val('');
     //  this.loadLocationTree(this.ShipId,this.Location,this.DepartmentId);
@@ -2014,11 +1944,170 @@ export class InventoryExplorerComponent {
     this.dataSourceStore = [];
   }
 
-  //#region  Create Requisition from Cart
 
-  searchAndShowPopup(inputValue: string): void {
-    const keyword = inputValue.trim();
-    if (!keyword) return;
+  //#region  Create Requisition from Cart
+  searchAndShowPopup(keyword: string) {
+    if (!keyword.trim()) return;
+    this.sfm.keyword.setValue(keyword);
+    this.applyFilterAddToCart(this.VesselId, this.dropType)
+  }
+  applyFilterAddToCart(shipId, type) {
+    this.cartPageSize = 20; this.cartCurrentPage = 0;
+    this.VesselId = shipId; this.AddToCartDatasource = [];
+    if (type === 'Store') {
+      this.cartHeaderName = 'Store Items'
+      if (this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+        this.pageTotal = 0;
+      }
+      else
+        this.loadStoresForAddCart(this.VesselId, 0);
+    } else {
+      this.cartHeaderName = 'Spare Items'
+      if (this.sfm.keyword.value == null || this.sfm.keyword.value == '') {
+        this.pageTotal = 0;
+      }
+      else
+        this.loadSpareForAddCart(this.VesselId, 0);
+    }
+    this.addToCartModalDialog = true
+  }
+  firstPage() {
+    this.cartCurrentPage = 1; // Set current page to 1
+    if (this.dropType === 'Store')
+      this.loadStoresForAddCart(this.VesselId, 0)
+    else
+      this.loadSpareForAddCart(this.VesselId, 0);
+  }
+  prevPage() {
+    if (this.cartCurrentPage > 1) {
+      this.cartCurrentPage--;
+      if (this.dropType === 'Store')
+        this.loadStoresForAddCart(this.VesselId, 0)
+      else
+        this.loadSpareForAddCart(this.VesselId, 0);
+    }
+  }
+  nextPage() {
+    if (this.cartCurrentPage < this.cartPageTotal) {
+      this.cartCurrentPage++;
+      if (this.dropType === 'Store')
+        this.loadStoresForAddCart(this.VesselId, 0)
+      else
+        this.loadSpareForAddCart(this.VesselId, 0);
+    }
+  }
+  lastPage() {
+    this.cartCurrentPage = this.cartPageTotal;
+    if (this.dropType === 'Store')
+      this.loadStoresForAddCart(this.VesselId, 0)
+    else
+      this.loadSpareForAddCart(this.VesselId, 0);
+  }
+  formatPageNumber(cartCurrentPage: number, cartPageTotal: number): number {
+    return cartPageTotal === 0 ? 0 : cartCurrentPage;
+  }
+  onPageSizeChange() {
+    this.cartCurrentPage = 1;
+    this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
+    if (this.dropType === 'Store')
+      this.loadStoresForAddCart(this.VesselId, 0)
+    else
+      this.loadSpareForAddCart(this.VesselId, 0);
+  }
+  get showingFrom(): number {
+    return (this.cartCurrentPage - 1) * this.cartPageSize + 1;
+  }
+  get showingTo(): number {
+    const to = this.cartCurrentPage * this.cartPageSize;
+    return to > this.totalCartRecords ? this.totalCartRecords : to;
+  }
+  addToCartItem() {
+    debugger
+    if (this.cartItemSelected.length == null || this.cartItemSelected.length == 0) {
+      this.swal.info('Select at least one row')
+      return;
+    }
+    else {
+      let cartJson: any[] = [];
+      this.cartItemSelected?.forEach((item) => {
+        cartJson.push({
+          shipStoreId: item.shipStoreId,
+          shipSpareId: item.shipSpareId,
+          shipComponentSpareId: item.shipComponentSpareId,
+          vesselId: localStorage.getItem('searchVessel'),
+          requiredQuantity: item.requiredQuantity ?? 0,
+          roleId: this.roleId,
+          createdBy: localStorage.getItem(Keys.userId)
+        });
+      });
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(cartJson));
+      this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
+        if (data.message) {
+          this.swal.success('data Add to cart successfully.')
+          this.cartItemSelected = [];
+          this.addToCartModalDialog = false;
+          this.ClickOnViewCart(this.VesselId, this.roleId)
+        }
+      });
+    }
+  }
+  loadStoresForAddCart(shipId, groupId) {
+    this.pageStoreTotal = 0;
+    this.selection = [];
+    this.isStore = true;
+    this.viewDivs('hierarchy')
+    this.page = 1; this.currentPage = 0;
+    this.stfm.pageNumber.setValue(this.cartCurrentPage);
+    this.stfm.pageSize.setValue(this.cartPageSize);
+    this.stfm.shipId.setValue(shipId);
+    this.stfm.groupId.setValue(groupId);
+    this.stfm.keyword.setValue(this.sfm.keyword.value);
+    this.stfm.excel.setValue('False');
+    this.shipmasterService.getStoresByKeyword(this.StoreSearchForm.value).subscribe({
+      next: (response) => {
+        debugger
+        this.AddToCartDatasource = response.data;
+        this.totalCartRecords = response.total
+        this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
+        console.log(this.AddToCartDatasource)
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+  loadSpareForAddCart(shipId, groupId) {
+    debugger
+    this.pageStoreTotal = 0; this.isStore = false;
+    this.ngxUiLoaderService.start();
+    this.page = 1; this.currentPage = 0;
+    this.stfm.pageNumber.setValue(this.cartCurrentPage);
+    this.stfm.pageSize.setValue(this.cartPageSize);
+    this.stfm.shipId.setValue(shipId);
+    this.stfm.groupId.setValue(groupId);
+    this.stfm.keyword.setValue(this.sfm.keyword.value);
+    this.stfm.excel.setValue('False');
+
+    // API call and response handling
+    this.shipmasterService.GetspareassemblylistByKeyword(this.StoreSearchForm.value).subscribe({
+      next: (response) => {
+        this.ngxUiLoaderService.stop();
+        if (response.status) {
+          this.AddToCartDatasource = response.data;
+          this.totalCartRecords = response.total
+          this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
+        } else {
+          this.dataSource = [];
+          this.totalCartRecords = 0
+          this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
+        }
+      },
+      error: (error) => {
+        console.error(error);
+        this.ngxUiLoaderService.stop();
+      }
+    });
   }
 
   isAllSelected(): boolean {
