@@ -491,8 +491,14 @@ export class InventoryExplorerComponent {
           this.dataSource = [];
           this.loadlistAssemblies(this.VesselId, this.activeAssembly);
         }
-        else
-          this.loadlistAssembliesByKeyword(this.VesselId);
+        else {
+          if (query !== '')
+            this.loadlistAssembliesByKeyword(this.VesselId);
+          else {
+            this.pageTotal = 0;
+            this.dataSource = [];
+          }
+        }
         break;
       case "Component":
         if (this.dropType == 'Component' && this.ComponentId) {
@@ -501,8 +507,12 @@ export class InventoryExplorerComponent {
           this.loadComponenthierarchy(this.ComponentId, this.ComponentType);
         }
         else {
-          this.currentCompPage = 0;
-          this.loadlistAssembliesByKeyword(this.VesselId);
+          if (query !== '')
+            this.loadlistAssembliesByKeyword(this.VesselId);
+          else {
+            this.pageTotal = 0;
+            this.dataSource = [];
+          }
         }
         break;
       case "Store":
@@ -511,8 +521,14 @@ export class InventoryExplorerComponent {
           this.dataSourceStore = [];
           this.loadStores(this.VesselId, this.GroupId)
         }
-        else
-          this.loadStores(this.VesselId, 0)
+        else {
+          if (query !== '')
+            this.loadStores(this.VesselId, 0)
+          else {
+            this.pageStoreTotal = 0;
+            this.dataSourceStore = [];
+          }
+        }
         break;
       case "Location":
         if (this.dropType == 'Location' && this.locationId) {
@@ -520,8 +536,14 @@ export class InventoryExplorerComponent {
           this.dataSource = [];
           this.GetPositionLinking(this.location, this.VesselId, this.locationId, '');
         }
-        else
-          this.loadlistAssembliesByKeyword(this.VesselId);
+        else {
+          if (query !== '')
+            this.loadlistAssembliesByKeyword(this.VesselId);
+          else {
+            this.pageTotal = 0;
+            this.dataSource = [];
+          }
+        }
         break;
       default:
         this.swal.error("Invalid type selected.");
@@ -572,9 +594,7 @@ export class InventoryExplorerComponent {
     this.ssfm.pageNumber.setValue(this.currentCompPage);
     this.ssfm.pageSize.setValue(this.pageSize);
     this.ssfm.shipId.setValue(shipId);
-    this.ssfm.keyword.setValue(this.sfm.keyword.value);
     this.ssfm.excel.setValue('False');
-
     // Type-specific setup
     switch (this.dropType) {
       case 'Spare':
@@ -781,6 +801,7 @@ export class InventoryExplorerComponent {
     this.dropType = type;
     this.pageTotal = 0
     this.activeAssembly = this.ComponentId = this.locationId = this.GroupId = 0;
+    this.ssfm.keyword.setValue('');
 
     //this.selection=[];
     // this.VesselId = shipId;
