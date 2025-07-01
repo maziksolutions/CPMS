@@ -111,7 +111,7 @@ export enum registerNavEnum {
     FileExplorer = 'FileExplorer',
     certificateExplorer= 'certificateExplorer',
     sep= 'sep',
-  
+    dashboard= 'dashboard',
   }
   
   export enum moduleEnum {
