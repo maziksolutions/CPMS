@@ -856,7 +856,7 @@
     }
     exportAsXLSXDefect(data: any[]): void {
       data = data.map(item => ({
-        VesselName: item.vesselName, DefectNumber:  item.defectNumber, Description: item.defectDescription,
+        VesselName: item.vesselName, DefectNumber:  item.defectNumber, Description: item.defectDescription,Reason:item.reasonName,
         ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
         DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
         RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"), JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
