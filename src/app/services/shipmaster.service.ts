@@ -608,6 +608,14 @@ export class ShipmasterService {
       &Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}
       &Excel=${formData.excel}&DefectStatus=${formData.defectStatus}&DueStatus=${formData.dueStatus}`, httpOptions);
   }
+
+ getDefectListNew(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'DefectPaginate', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+
+
   ReverseDefectStatus(defectId: any): Observable<string> {
     return this.httpClient.post<string>(this.linkurl + 'reverseDefectStatus/' + defectId, httpOptions);
   }
