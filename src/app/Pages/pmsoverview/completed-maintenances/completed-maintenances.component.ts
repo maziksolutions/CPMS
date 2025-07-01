@@ -147,18 +147,18 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
     }
     get sfm() { return this.searchForm.controls };
     get msfm() { return this.maintenanceHistorySearchForm.controls };
-    ngAfterViewInit() {
-      if (this.targetLoc == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.searchForm.controls.vesselId.setValue(environment.vesselId);
-        this.searchForm.controls.vesselId.disable();
-        this.loadData(0);
-      }
-      else {
-          this.loadData(0);
+    // ngAfterViewInit() {
+    //   if (this.targetLoc == 'Vessel') {
+    //     this.VesselId = environment.vesselId;
+    //     this.searchForm.controls.vesselId.setValue(environment.vesselId);
+    //     this.searchForm.controls.vesselId.disable();
+    //     this.loadData(0);
+    //   }
+    //   else {
+    //       this.loadData(0);
           
-      }
-    }
+    //   }
+    // }
 
     loadattachment(id) {    
       this.shipmasterService.getmattachment(0, 'Work Order', id)
