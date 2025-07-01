@@ -332,7 +332,7 @@
               <fieldset class="form-group mb-0 bg-300 card-body">
                <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
                </div>
-                <div style="height: 150px;">{{workOrderDetails?.completionRemarks}}</div>
+                <div style="height: 150px;" [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
               </fieldset>
             </div>
             <div class="col-sm">

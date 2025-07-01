@@ -4794,4 +4794,16 @@ export class MaintenanceForecastComponent implements OnInit {
     else
       return '';
   }
+
+formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  // Line break after each period `.`
+  // remarks = remarks.replace(/\.\s*/g, '.<br>');
+
+  // Line break before each dash `-`
+  remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
+  return remarks;
+}
+
+
 }

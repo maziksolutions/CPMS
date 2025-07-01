@@ -520,5 +520,8 @@ SideNavLoad(){
 
 //#endregion
 
-
+formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/-\s*/g, '<br>- ');
+}
 }
