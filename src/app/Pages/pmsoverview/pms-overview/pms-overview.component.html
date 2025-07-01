@@ -1516,14 +1516,14 @@
                 <fieldset class="form-group mb-0 bg-300 card-body">
                   <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
                   </div>
-                  <div style="height: 150px;">{{workOrderDetails?.completionRemarks}}</div>
+                  <div style="height: 150px;"  [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
                 </fieldset>
               </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0 bg-300 card-body">
                   <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
                   </div>
-                  <div style="height: 150px;">{{workOrderDetails?.overDueRemarks}}</div>
+                  <div style="height: 150px;" [innerHTML]="formatRemarks(workOrderDetails?.overDueRemarks)"></div>
                 </fieldset>
               </div>
             </div>
@@ -1901,17 +1901,15 @@
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
                     <div class='divProc' style="min-height: 300px;">
-                      <h6>Safety Procedure</h6>
+                      <h5>Safety Procedure</h5>
                       <div id='divSaf'>
                         <span *ngFor="let item of SafetyProcedureData">
-                          <label>{{item}}</label>
-                          &nbsp; </span>
+                          <div [innerHTML]="formatRemarks(item)"></div></span>
                       </div>
-                      <h6>Operational Procedure</h6>
+                      <h5>Operational Procedure</h5>
                       <div id='divOp'>
                         <span *ngFor="let item of OperationalProcedureData">
-                          <label> {{item}}</label><br>
-                          &nbsp; </span>
+                          <div [innerHTML]="formatRemarks(item)"></div></span>
                       </div>
                     </div>
                   </fieldset>
