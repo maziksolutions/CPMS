@@ -1,6 +1,6 @@
 <!-- <app-sidenavi-right></app-sidenavi-right> -->
 
-<div class="card px-3 py-2 mb-1">
+<div class="card px-3 py-2 mb-3">
   <div class="position-relative">
     <div class="row">
       <div class="col-lg-4">
@@ -26,8 +26,8 @@
       <div class="col-lg-6">
         <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
           aria-expanded="false" aria-controls="search-filter">
-          <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
-            Main Filter
+          <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
+            Filter
             <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
               ({{AssigneeDisplay}} ,
               {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
@@ -40,7 +40,7 @@
         </div>
       </div>
       <div class="col-lg-6">
-        <div class="form-inline float-end">
+        <div class="form-inline float-end ">
 
           <select class="form-control form-small form-select" #docStatus (change)="loadData($any($event.target).value)"
             style="width: 140px;">
@@ -50,8 +50,9 @@
           </select>
           <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-          <input pInputText type="text" class="form-control form-small" (input)="onSearch($any($event.target).value)"
-            placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          <input pInputText type="text" class="form-control form-small"
+            (input)="searchSubject.next($any($event.target).value)" placeholder="Search"
+            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
           &nbsp;
           <button class="btn btn-primary form-small m-r-2"
             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search Clear"
@@ -64,19 +65,20 @@
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target=""
             aria-expanded="true" aria-controls=""><i class="fas fa-plus text-primary"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='0' && searchForm.get('assignee')?.value == userId
-                     || rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
+          <a *ngIf="rights?.deleteRight && docStatus.value=='0'   && searchForm.get('assignee')?.value == userId 
+          || rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
             class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top"
             pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
-          
-            <a *ngIf="rights?.deleteRight && docStatus.value=='1' && searchForm.get('assignee')?.value == userId" class="px-2 m-r-1"
-              type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
-              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId" class="px-2 m-r-1"
-            type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
-            tooltipPosition="bottom" aria-label="">
-            <i class="fas fa-trash-restore text-primary"></i></a>
+          <a *ngIf="rights?.deleteRight && docStatus.value=='1' && searchForm.get('assignee')?.value == userId"
+            class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top"
+            pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+              class="fas fa-trash-restore text-primary"></i></a>
+
+          <a *ngIf="rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
+            class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top"
+            pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+              class="fas fa-trash-restore text-primary"></i></a>
 
           <div class="dropdown" *ngIf="rights?.importRight">
             <a class="form-small px-1 m-r-5" type="button" id="dropdownMenuButton" pTooltip="Export Excel"
@@ -91,13 +93,10 @@
               </li>
             </ul>
           </div>
-          <!-- <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" tooltipPosition="bottom"
-            pTooltip="Export Excel" (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
-            <i class="fas fa-file-excel text-success"></i></a> -->
 
-          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="RTO" 
-            *ngIf="targetLoc == 'Office' && searchForm.get('assignee')?.value == userId"
-            (click)="downloadNotepad()" aria-label=""><i class="fas fa-file-alt"></i></a>
+          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="RTO"
+            *ngIf="targetLoc == 'Office'  && searchForm.get('assignee')?.value == userId" (click)="downloadNotepad()"
+            aria-label=""><i class="fas fa-file-alt"></i></a>
 
           <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
             (click)="showDialog()"><i class="fas fa-columns"></i>
@@ -121,7 +120,6 @@
               <option value="-1" selected>Assignee To All</option>
             </select>
           </div>
-
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Category</label>
           <div class="col-sm-4">
             <select class="form-control form-small form-select" [(ngModel)]="selecteCategory"
@@ -134,22 +132,19 @@
           </div>
         </div>
         <div class="row g-3 mb-3">
-
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="fromDate">From Date</label>
           <div class="col-sm-4">
             <input type="date" class="form-control datetimepicker form-small m-r-10" formControlName="fromDate">
           </div>
-
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Open/Close Data</label>
           <div class="col-sm-4">
             <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
               <option selected="" value="0">Open Data</option>
               <option value="1">Close Data</option>
+               <option value="2">All Data</option>
             </select>
           </div>
-
         </div>
-
         <div class="row g-3 mb-3">
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="toDate">To Date</label>
           <div class="col-sm-4">
@@ -157,7 +152,6 @@
               [min]="searchForm.get('fromDate')?.value" (change)="applyFilter($any($event.target).value, 'Todate')"
               [max]="maxDate">
           </div>
-
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Hazardous/Critical</label>
           <div class="col-sm-4">
             <select class="form-control form-small form-select" formControlName="hazCri">
@@ -167,7 +161,6 @@
             </select>
           </div>
         </div>
-
         <div class="row g-3 mb-3">
           <div class="col-sm-12">
             <div class="form-inline float-end mt-2">
@@ -176,8 +169,6 @@
             </div>
           </div>
         </div>
-
-
       </form>
     </div>
   </div>
@@ -192,29 +183,10 @@
 
       <ng-template pTemplate="header">
         <tr>
-          <!-- <th class="column-icons">
-          </th> -->
           <th pSortableColumn="Checkbox" style="padding-right: 30px;">
             <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
             <p-sortIcon field="Checkbox"></p-sortIcon>
           </th>
-          <!-- <ng-container *ngFor="let column of columnConfiguration">
-                        <th *ngIf="column.isVisible" [pSortableColumn]="column.field" [pSelectableRow]="column.position"
-                            [resizeColumn]="true" pResizableColumn styleClass="p-d-flex p-jc-between p-ai-center">
-                            <ng-container *ngIf="sortableColumns.includes(column.columnName)">
-
-                            </ng-container>
-                            <ng-container *ngIf="!sortableColumns.includes(column.columnName)">
-                                {{ column.columnName }}
-
-                                <p-columnFilter type="text" [field]="column.field" *ngIf="column.field != 'documentHeader' && 
-                                column.field != 'recDate' && column.field != 'receivedDate'"
-                                    display="menu"></p-columnFilter>
-                                <p-sortIcon [field]="column.field"></p-sortIcon>
-                            </ng-container>
-                        </th>
-                    </ng-container> -->
-
           <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('Vessel Name')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel Name
@@ -222,7 +194,6 @@
               <p-sortIcon field="vesselName"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="documentHeader" pResizableColumn *ngIf="isColumnVisible('Requisition Number')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Requisition Number &nbsp;&nbsp;
@@ -230,7 +201,6 @@
               <p-sortIcon field="documentHeader"></p-sortIcon>&nbsp;&nbsp;&nbsp;
             </div>
           </th>
-
           <th pSortableColumn="status" pResizableColumn *ngIf="isColumnVisible('Status')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Status
@@ -238,7 +208,6 @@
               <p-sortIcon field="status"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="assignee" pResizableColumn *ngIf="isColumnVisible('Assignee')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Assignee
@@ -246,7 +215,6 @@
               <p-sortIcon field="assignee"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="reqRecvDate" pResizableColumn *ngIf="isColumnVisible('Req Received Date')"
             pTooltip="Requisition Received Date" tooltipPosition="top">
             <div class="p-d-flex p-jc-between p-ai-center">
@@ -255,7 +223,6 @@
               <p-sortIcon field="reqRecvDate"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="recDate" pResizableColumn *ngIf="isColumnVisible('Req Create Date')"
             pTooltip="Requisition Create Date" tooltipPosition="top">
             <div class="p-d-flex p-jc-between p-ai-center">
@@ -264,7 +231,6 @@
               <p-sortIcon field="recDate"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="preference" pResizableColumn *ngIf="isColumnVisible('Priority')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Priority
@@ -272,7 +238,6 @@
               <p-sortIcon field="preference"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="orderReferenceNames" pResizableColumn *ngIf="isColumnVisible('Description')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Description
@@ -280,7 +245,6 @@
               <p-sortIcon field="orderReferenceNames"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="originSite" pResizableColumn *ngIf="isColumnVisible('Origin')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Origin
@@ -288,7 +252,6 @@
               <p-sortIcon field="originSite"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="departmentName" pResizableColumn *ngIf="isColumnVisible('Department')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Department
@@ -296,7 +259,6 @@
               <p-sortIcon field="departmentName"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="projectNameCode" pResizableColumn *ngIf="isColumnVisible('Type')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Type
@@ -304,7 +266,6 @@
               <p-sortIcon field="projectNameCode"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="orderType" pResizableColumn *ngIf="isColumnVisible('Category')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Category
@@ -312,7 +273,6 @@
               <p-sortIcon field="orderType"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="remarks" pResizableColumn *ngIf="isColumnVisible('Remarks')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Remarks
@@ -320,19 +280,6 @@
               <p-sortIcon field="remarks"></p-sortIcon>
             </div>
           </th>
-
-          <!-- <th pSortableColumn="companyName" pResizableColumn *ngIf="isColumnVisible('AccountName')">
-            <div class="p-d-flex p-jc-between p-ai-center">
-              Account Name
-            </div>
-          </th> -->
-
-          <!-- <th pSortableColumn="companyName" pResizableColumn *ngIf="isColumnVisible('AccountCode')">
-            <div class="p-d-flex p-jc-between p-ai-center">
-              Account Code
-            </div>
-          </th> -->
-
           <th pSortableColumn="deliverySiteNames" pResizableColumn *ngIf="isColumnVisible('Delivery Site')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Delivery Site
@@ -340,7 +287,6 @@
               <p-sortIcon field="deliverySiteNames"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="expectedDeliveryDate" pResizableColumn *ngIf="isColumnVisible('Expected Delivery Date')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Expected Delivery Date
@@ -348,7 +294,6 @@
               <p-sortIcon field="expectedDeliveryDate"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="vesselETA" pResizableColumn *ngIf="isColumnVisible('Vessel ETA')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel ETA
@@ -356,7 +301,6 @@
               <p-sortIcon field="vesselETA"></p-sortIcon>
             </div>
           </th>
-
           <th pSortableColumn="vesselETB" pResizableColumn *ngIf="isColumnVisible('Vessel ETB')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel ETB
@@ -364,21 +308,12 @@
               <p-sortIcon field="vesselETB"></p-sortIcon>
             </div>
           </th>
-
         </tr>
       </ng-template>
 
       <ng-template pTemplate="body" let-data let-i="rowIndex">
         <tr [pReorderableRow]="i">
-
-          <!-- <td class="column-icons">
-            <a pTooltip="Hazardous Spare"> <i *ngIf="data.isAnyCritical ==true"
-                class="fas fa-radiation text-danger"></i></a>
-            <a pTooltip="Critical Spare"><i *ngIf="data.isAnyHazardous ==true"
-                class="fas fa-exclamation-triangle text-danger ms-1"></i></a>
-          </td> -->
-
-          <td [ngClass]="{ 'highlight': selectedPMSReqIds.includes(data.requisitionId)}">
+          <td [ngClass]="{ 'highlight': selectedRequisitionIds.includes(data.requisitionId)}">
             <p-tableCheckbox [value]="data" pReorderableRowHandle></p-tableCheckbox>
             <a pTooltip="Hazardous Spare"> <i *ngIf="data.isAnyHazardous == true"
                 class="fas fa-radiation text-danger"></i></a>
@@ -386,435 +321,205 @@
                 class="fas fa-exclamation-triangle text-danger ms-1"></i></a>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted ,'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           pTooltip="{{data.vesselName}}" *ngIf="isColumnVisible('Vessel Name')"
-            tooltipPosition="bottom">
-            <p-cellEditor>
-              <ng-template pTemplate="input">
-                <input pInputText type="text" [(ngModel)]="data.vesselName">
-              </ng-template>
-              <ng-template pTemplate="output">
-                {{ data.vesselName ?? '-' }}
-              </ng-template>
-            </p-cellEditor>
+          <td *ngIf="isColumnVisible('Vessel Name')"
+            [ngClass]="{ 'highlight': selectedRequisitionIds.includes(data.requisitionId)}">
+            <span [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.vesselName}}" tooltipPosition="bottom"
+              [innerHTML]="data.vesselName | highlight:searchKeyword">
+            </span>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           *ngIf="isColumnVisible('Requisition Number')">
-            <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}"
-              (click)="editRequisition(data.requisitionId,data.isDeleted, data.orderType)" type="button"
-              pTooltip="{{data.documentHeader}}" tooltipPosition="left">{{data.documentHeader}}</a>
+          <td [ngClass]="{'red': data.isDeleted ,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Requisition Number')" style="min-width: 200px; max-width: 400px;">
+            <a *ngIf="rights.ammendRight" [ngClass]="{
+               'red': data.isDeleted,
+               'temp-item': data.isAnyTempItem,
+                }" (click)="editRequisition(data.requisitionId, data.isDeleted, data.orderType)" type="button"
+              pTooltip="{{data.documentHeader}}" tooltipPosition="left">
+              <span [innerHTML]="data.documentHeader | highlight:searchKeyword"></span>
+            </a>
 
-            <span *ngIf="!rights.ammendRight" pTooltip="{{data.documentHeader}}"
-              tooltipPosition="left">{{data.documentHeader}}</span>
+            <a *ngIf="rights.ammendRight && data.isAnyTempItem" (click)="OpenTempItem(data.requisitionId)"
+              class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top" pTooltip="View Temp Items"><i
+                class="fas fa-eye"></i></a>
+
+            <span *ngIf="!rights.ammendRight" pTooltip="{{data.documentHeader}}" tooltipPosition="left"
+              [innerHTML]="data.documentHeader | highlight:searchKeyword">
+            </span>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          pTooltip="{{data.status}}" *ngIf="isColumnVisible('Status')"
-            tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted ,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.status}}" *ngIf="isColumnVisible('Status')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.status">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.status}}
+                <span [innerHTML]="data.status | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           pTooltip="{{data.assignee}}" *ngIf="isColumnVisible('Assignee')"
-            tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted ,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.assignee}}" *ngIf="isColumnVisible('Assignee')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.assignee">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.assignee ?? '-'}}
+                <span [innerHTML]="data.assignee | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          *ngIf="isColumnVisible('Req Received Date')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Req Received Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.reqRecvDate | date:'dd-MM-yyyy'}}
-                <!-- {{data.reqRecvDate}} -->
+                <span [innerHTML]="((data.reqRecvDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
               </ng-template>
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          *ngIf="isColumnVisible('Req Create Date')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Req Create Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.recDate">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.recDate | date:'dd-MM-yyyy'}}
+                <span [innerHTML]="((data.recDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          pTooltip="{{data.preference}}" *ngIf="isColumnVisible('Priority')"
-            tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.preference}}" *ngIf="isColumnVisible('Priority')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.preference">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.preference ?? '-'}}
+                <span [innerHTML]="data.preference | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          pTooltip="{{data.orderReferenceNames}}"
-            *ngIf="isColumnVisible('Description')" tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.orderReferenceNames}}" *ngIf="isColumnVisible('Description')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.orderReferenceNames">
               </ng-template>
               <ng-template pTemplate="output">
-                <span class="nowrap-off">{{data.orderReferenceNames ?? '-'}}</span>
+                <span class="nowrap-off" [innerHTML]="data.orderReferenceNames | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           *ngIf="isColumnVisible('Origin')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Origin')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.originSite">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.originSite ?? '-'}}
+                <span [innerHTML]="data.originSite | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-            pTooltip="{{data.departmentName}}"
-            *ngIf="isColumnVisible('Department')" tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.departmentName}}" *ngIf="isColumnVisible('Department')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.departmentName">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.departmentName ?? '-'}}
+                <span [innerHTML]="data.departmentName | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          pTooltip="{{data.projectNameCode}}" *ngIf="isColumnVisible('Type')"
-            tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.projectNameCode}}" *ngIf="isColumnVisible('Type')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.projectNameCode">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.projectNameCode ?? '-'}}
+                <span [innerHTML]="data.projectNameCode | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           pTooltip="{{data.orderType}}" *ngIf="isColumnVisible('Category')"
-            tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.orderType}}" *ngIf="isColumnVisible('Category')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.orderType">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.orderType ?? '-'}}
+                <span [innerHTML]="data.orderType | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           pTooltip="{{data.remarks}}" *ngIf="isColumnVisible('Remarks')"
-            tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.remarks}}" *ngIf="isColumnVisible('Remarks')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.remarks">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.remarks ?? '-'}}
+                <span [innerHTML]="data.remarks | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <!-- <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('AccountName')">
-            <p-cellEditor>
-              <ng-template pTemplate="input">
-                <input pInputText type="text">
-              </ng-template>
-              <ng-template pTemplate="output">
-                {{'-'}}
-              </ng-template>
-            </p-cellEditor>
-          </td> -->
-
-
-          <!-- <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('AccountCode')">
-            <p-cellEditor>
-              <ng-template pTemplate="input">
-                <input pInputText type="text">
-              </ng-template>
-              <ng-template pTemplate="output">
-                {{'-'}}
-              </ng-template>
-            </p-cellEditor>
-          </td> -->
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           pTooltip="{{data.deliverySiteNames}}"
-            *ngIf="isColumnVisible('Delivery Site')" tooltipPosition="left">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            pTooltip="{{data.deliverySiteNames}}" *ngIf="isColumnVisible('Delivery Site')" tooltipPosition="left">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.deliverySiteNames">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.deliverySiteNames !== null || data.deliverySiteNames !== '' ? data.deliverySiteNames : '-' }}
+                <span [innerHTML]="data.deliverySiteNames | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}"
-           *ngIf="isColumnVisible('Expected Delivery Date')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Expected Delivery Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.expectedDeliveryDate">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.expectedDeliveryDate | date:'dd-MM-yyyy'}}
+                <span [innerHTML]="((data.expectedDeliveryDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          *ngIf="isColumnVisible('Vessel ETA')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Vessel ETA')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.vesselETA">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.vesselETA | date:'dd-MM-yyyy'}}
+                <span [innerHTML]="((data.vesselETA | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <td [ngClass]="{'red': data.isDeleted, 'highlight': selectedPMSReqIds.includes(data.requisitionId)}" 
-          *ngIf="isColumnVisible('Vessel ETB')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Vessel ETB')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.vesselETB">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.vesselETB | date:'dd-MM-yyyy'}}
+                <span [innerHTML]="((data.vesselETB | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
               </ng-template>
             </p-cellEditor>
           </td>
-
-          <!-- <td [ngClass]="{'red': data.isDeleted}"  pTooltip="{{data.itemName}}" *ngIf="isColumnVisible('ItemName')"
-                    tooltipPosition="left">
-                      <p-cellEditor>
-                        <ng-template pTemplate="input">
-                          <input pInputText type="text" [(ngModel)]="data.itemName">
-                        </ng-template>
-                        <ng-template pTemplate="output">
-                            {{data.itemName ?? '-'}}
-                        </ng-template>
-                      </p-cellEditor>
-                    </td>
-
-                    <td [ngClass]="{'red': data.isDeleted}"  pTooltip="{{data.componentName}}" *ngIf="isColumnVisible('ShipComponentName')"
-                    tooltipPosition="left">
-                      <p-cellEditor>
-                        <ng-template pTemplate="input">
-                          <input pInputText type="text" [(ngModel)]="data.componentName">
-                        </ng-template>
-                        <ng-template pTemplate="output">
-                            {{data.componentName ?? '-'}}
-                        </ng-template>
-                      </p-cellEditor>
-                    </td>
-
-                    <td [ngClass]="{'red': data.isDeleted}" *ngIf="isColumnVisible('ReqQty')">
-                      <p-cellEditor>
-                        <ng-template pTemplate="input">
-                          <input pInputText type="text" [(ngModel)]="data.reqQty">
-                        </ng-template>
-                        <ng-template pTemplate="output">
-                            {{data.reqQty ?? '-'}}
-                        </ng-template>
-                      </p-cellEditor>
-                    </td>
-
-                    <td [ngClass]="{'red': data.isDeleted}"  pTooltip="{{data.unit}}" *ngIf="isColumnVisible('Unit')"
-                    tooltipPosition="left">
-                      <p-cellEditor>
-                        <ng-template pTemplate="input">
-                          <input pInputText type="text" [(ngModel)]="data.unit">
-                        </ng-template>
-                        <ng-template pTemplate="output">
-                            {{data.unit ?? '-'}}
-                        </ng-template>
-                      </p-cellEditor>
-                    </td> -->
-
-          <!-- <ng-container *ngFor="let column of columnConfiguration">
-                        <ng-container *ngIf="column.isVisible">
-                            <td [ngClass]="{'red': data.isDeleted}">
-                                <ng-container [ngSwitch]="column.columnName">
-                                    <ng-container *ngSwitchCase="'Vessel Name'">
-                                        {{ data.vesselName ?? '-' }}
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Requisition No'">
-
-                                        <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}"
-                                            (click)="editRequisition(data.requisitionId,data.isDeleted)" type="button"
-                                            pTooltip="{{data.documentHeader}}"
-                                            tooltipPosition="left">{{data.documentHeader}}</a>
-
-                                        <span *ngIf="!rights.ammendRight" pTooltip="{{data.documentHeader}}"
-                                            tooltipPosition="left">{{data.documentHeader}}</span>
-
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Status'">
-                                        <p-cellEditor>
-                                            <ng-template pTemplate="input">
-                                                <input pInputText type="text" [(ngModel)]="data.status">
-                                            </ng-template>
-                                            <ng-template pTemplate="output">
-                                                {{data.status}}
-                                            </ng-template>
-                                        </p-cellEditor>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Req.Rec.Date'">
-                                        <p-cellEditor>
-                                            <ng-template pTemplate="input">
-                                                <input pInputText type="text" [(ngModel)]="data.recDate">
-                                            </ng-template>
-                                            <ng-template pTemplate="output">
-                                                {{'-'}}
-                                            </ng-template>
-                                        </p-cellEditor>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Req.Crt.Date'">
-                                        <p-cellEditor>
-                                            <ng-template pTemplate="input">
-                                                <input pInputText type="text" [(ngModel)]="data.recDate">
-                                            </ng-template>
-                                            <ng-template pTemplate="output">
-                                                {{data.recDate | date :'dd-MMM-yyyy'}}
-                                            </ng-template>
-                                        </p-cellEditor>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Priority'">
-                                        <p-cellEditor pTooltip="{{data.preference}}" tooltipPosition="left">
-                                            <ng-template pTemplate="input">
-                                                <input pInputText type="text" [(ngModel)]="data.preference">
-                                            </ng-template>
-                                            <ng-template pTemplate="output">
-                                                {{data.preference ?? '-'}}
-                                            </ng-template>
-                                        </p-cellEditor>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Description'">
-                                        <div class="nowrap-off2" pTooltip="{{data.orderReferenceNames}}"
-                                            tooltipPosition="left">
-                                            <p-cellEditor>
-                                                <ng-template pTemplate="input">
-                                                    <input pInputText type="text"
-                                                        [(ngModel)]="data.orderReferenceNames[column.columnName]">
-                                                </ng-template>
-                                                <ng-template pTemplate="output">
-                                                    <span class="nowrap-off">{{data.orderReferenceNames ?? '-'}}</span>
-                                                </ng-template>
-                                            </p-cellEditor>
-                                        </div>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Origin'">
-                                        <p-cellEditor pTooltip="{{data.originSite}}" tooltipPosition="left">
-                                            <ng-template pTemplate="input">
-                                                <input pInputText type="text" [(ngModel)]="data.originSite">
-                                            </ng-template>
-                                            <ng-template pTemplate="output">
-                                                {{data.originSite ?? '-'}}
-                                            </ng-template>
-                                        </p-cellEditor>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Department'">
-                                        <div class="nowrap-off2">
-                                            <p-cellEditor pTooltip="{{data.departmentName}}" tooltipPosition="left">
-                                                <ng-template pTemplate="input">
-                                                    <input pInputText type="text" [(ngModel)]="data.departmentName">
-                                                </ng-template>
-                                                <ng-template pTemplate="output">
-                                                    {{data.departmentName ?? '-'}}
-                                                </ng-template>
-                                            </p-cellEditor>
-                                        </div>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Type'">
-                                        <div class="nowrap-off2">
-                                            <p-cellEditor pTooltip="{{data.projectNameCode}}" tooltipPosition="left">
-                                                <ng-template pTemplate="input">
-                                                    <input pInputText type="text" [(ngModel)]="data.projectNameCode">
-                                                </ng-template>
-                                                <ng-template pTemplate="output">
-                                                    {{data.projectNameCode ?? '-'}}
-                                                </ng-template>
-                                            </p-cellEditor>
-                                        </div>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Category'">
-                                        <div class="nowrap-off2">
-                                            <p-cellEditor pTooltip="{{data.orderType}}" tooltipPosition="left">
-                                                <ng-template pTemplate="input">
-                                                    <input pInputText type="text" [(ngModel)]="data.orderType">
-                                                </ng-template>
-                                                <ng-template pTemplate="output">
-                                                    {{data.orderType ?? '-'}}
-                                                </ng-template>
-                                            </p-cellEditor>
-                                        </div>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Delivery Site'">
-                                        <div class="nowrap-off2">
-                                            <p-cellEditor pTooltip="{{data.deliverySiteNames}}" tooltipPosition="left">
-                                                <ng-template pTemplate="input">
-                                                    <input pInputText type="text" [(ngModel)]="data.deliverySiteNames">
-                                                </ng-template>
-                                                <ng-template pTemplate="output">
-                                                    {{data.deliverySiteNames ?? '-'}}
-                                                </ng-template>
-                                            </p-cellEditor>
-                                        </div>
-                                    </ng-container>
-                                    <ng-container *ngSwitchCase="'Act.Code/Name'">
-                                        <div class="nowrap-off2">
-                                            <p-cellEditor pTooltip="" tooltipPosition="left" pReorderableRowHandle>
-                                                <ng-template pTemplate="input">
-                                                    <input pInputText type="text" [(ngModel)]="data.deliverySiteNames">
-                                                </ng-template>
-                                                <ng-template pTemplate="output">
-                                                    {{'-'}}
-                                                </ng-template>
-                                            </p-cellEditor>
-                                        </div>
-                                    </ng-container>
-                                </ng-container>
-                            </td>
-                        </ng-container>
-                    </ng-container> -->
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
@@ -837,7 +542,7 @@
   <!-- Dialog content goes here -->
   <div class="dialog-content">
     <div class="column-grid">
-      <p-table [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true"
+      <p-table [value]="columnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true"
         responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
         [paginator]="false">
         <ng-template pTemplate="header">
@@ -863,7 +568,6 @@
               <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
                 [(ngModel)]="data.visible">
             </td>
-
           </tr>
         </ng-template>
       </p-table>
@@ -871,7 +575,1159 @@
     </div>
   </div>
   <p-footer>
-    <p-button styleClass="btn btn-primary form-small m-r-5 dialog-btn" (click)="updateSave()">Submit</p-button>
+    <p-button styleClass="btn btn-primary form-small m-r-5 mt-2" (click)="updateSave()">submit</p-button>
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
+
+<!-- Temp Items Showing Pop Up Start Here-->
+<p-dialog [(visible)]="displayItemDialog" [draggable]="false" [modal]="true" [style]="{ width: '50%' }"
+  (onHide)="loadData(this.flag)">
+  <ng-template pTemplate="header">
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <span class="fw-bold fs-2">Detail Lines</span>
+
+      <div class="d-flex align-items-center">
+        <a class="px-1 m-r-5" type="button" pTooltip="Approval Temp Items" tooltipPosition="top"
+          (click)="TempItemsApproveOffice()"><i class="fas fa-check text-primary"></i> </a>
+
+        <a class="px-1 m-r-5" type="button" pTooltip="Rejected Temp Items" tooltipPosition="top"
+          (click)="TempItemsRejectOffice()"><i class="fas fa-times text-danger"></i> </a>
+
+        <a class="text-primary px-2 m-r-1" type="button" pTooltip="Modify Column" tooltipPosition="top"
+          (click)="showTempItemDialog()"><i class="fas fa-columns"></i>
+        </a>
+      </div>
+    </div>
+  </ng-template>
+  <div class="card-header m-0 p-0">
+    <p-table [value]="itemDataSource" [reorderableColumns]="true" [rowHover]="true" dataKey="itemsId"
+      [scrollable]="true" [(selection)]="selectedItems" responsiveLayout="stack" [resizableColumns]="true"
+      (onFilter)="onFilter($event)"
+      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines scroll-item">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:50px !important;">
+            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+          </th>
+          <th *ngIf="isItemColumnVisible('Attachments')" tooltipPosition="top" pTooltip="Attachments"
+            class="column-icons">
+            Attachments
+          </th>
+          <th pSortableColumn="lineNo" pResizableColumn *ngIf="isItemColumnVisible('LN')" pTooltip="Line Number"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              LN
+              <p-sortIcon field="lineNo"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="itemName" pResizableColumn *ngIf="isItemColumnVisible('Item Name')" pTooltip="Item Name"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Item Name
+              <p-columnFilter type="text" field="itemName" display="menu"></p-columnFilter>
+              <p-sortIcon field="itemName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="componentName" pResizableColumn *ngIf="isItemColumnVisible('SCN/Group Name')"
+            pTooltip="Ship Component Name / Group Name" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              SCN / Group Name
+              <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
+              <p-sortIcon field="componentName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="itemCode" pResizableColumn *ngIf="isItemColumnVisible('Item Code')" pTooltip="Item Code"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Item Code
+              <p-columnFilter type="text" field="itemCode" display="menu"></p-columnFilter>
+              <p-sortIcon field="itemCode"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="partNo" pResizableColumn *ngIf="isItemColumnVisible('Part Number / IMPA Code')"
+            pTooltip="Part Number / IMPA Code" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Part Number / IMPA Code
+              <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+              <p-sortIcon field="partNo"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="dwg" pResizableColumn *ngIf="isItemColumnVisible('DWG')" pTooltip="Drawing Number"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">
+              DWG
+              <p-columnFilter type="text" field="dwg" display="menu"></p-columnFilter>
+              <p-sortIcon field="dwg"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="maker" pResizableColumn *ngIf="isItemColumnVisible('Make')" pTooltip="Maker"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Make
+              <p-columnFilter type="text" field="maker" display="menu"></p-columnFilter>
+              <p-sortIcon field="maker"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="makerReference" pResizableColumn *ngIf="isItemColumnVisible('Maker Reference')"
+            pTooltip="Maker Reference" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Maker Reference
+              <p-columnFilter type="text" field="makerReference" display="menu"></p-columnFilter>
+              <p-sortIcon field="makerReference"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="model" pResizableColumn *ngIf="isItemColumnVisible('Model')" pTooltip="Model Number"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">
+              Model
+              <p-columnFilter type="text" field="model" display="menu"></p-columnFilter>
+              <p-sortIcon field="model"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="lastDeliveredDate" pResizableColumn *ngIf="isItemColumnVisible('LDD')"
+            pTooltip="Last Delivery Date" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              LDD
+              <p-columnFilter type="text" field="lastDeliveredDate" display="menu"></p-columnFilter>
+              <p-sortIcon field="lastDeliveredDate"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="lastDeliveredQty" pResizableColumn *ngIf="isItemColumnVisible('LDQ')"
+            pTooltip="Last Delivered Quantity" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              LDQ
+              <p-columnFilter type="text" field="lastDeliveredQty" display="menu"></p-columnFilter>
+              <p-sortIcon field="lastDeliveredQty"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="lastDlQty" pResizableColumn *ngIf="isItemColumnVisible('QOO')"
+            pTooltip="Quantity On Order" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              QOO
+              <p-columnFilter type="text" field="lastDlQty" display="menu"></p-columnFilter>
+              <p-sortIcon field="lastDlQty"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="rob" pResizableColumn *ngIf="isItemColumnVisible('ROB')" pTooltip="Remainig On Board"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              ROB
+              <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+              <p-sortIcon field="rob"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="reqQty" pResizableColumn *ngIf="isItemColumnVisible('Req Qty')"
+            pTooltip="Required Quantity" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Req Qty
+              <p-columnFilter type="text" field="reqQty" display="menu"></p-columnFilter>
+              <p-sortIcon field="reqQty"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="unit" pResizableColumn *ngIf="isItemColumnVisible('Unit')" pTooltip="Unit"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Unit
+              <p-columnFilter type="text" field="unit" display="menu"></p-columnFilter>
+              <p-sortIcon field="unit"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="makerReference" pResizableColumn *ngIf="isItemColumnVisible('OtherSpecs')"
+            pTooltip="Other Specifications" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              OtherSpecs
+              <p-columnFilter type="text" field="makerReference" display="menu"></p-columnFilter>
+              <p-sortIcon field="makerReference"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="itemRemarks" pResizableColumn *ngIf="isItemColumnVisible('Remarks')" pTooltip="Remarks"
+            tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Remarks
+              <p-columnFilter type="text" field="itemRemarks" display="menu"></p-columnFilter>
+              <p-sortIcon field="itemRemarks"></p-sortIcon>
+            </div>
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-data let-i="index" let-columns="columns">
+        <tr [pReorderableRow]="i" [ngClass]="{'highlightItemData': data.tempData == true,'rejected-row': data.tempStatus === 'Rejected', 
+            'disabled-row': data.tempStatus === 'Rejected' || data.tempStatus === 'Approved'}">
+          <td>
+            <div *ngIf="data.tempStatus == null">
+              <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            </div>
+            <div *ngIf="data.tempStatus != null">
+              <a class="px-1 m-r-5" type="button" style="color: #154876;"
+                (click)="RoleBackTempValue(data.itemsId,data.tempStatus)">
+                <i class="fas fa-undo"></i></a>
+            </div>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.attachents }}" *ngIf="isItemColumnVisible('Attachments')"
+            tooltipPosition="left" style="max-width: 350px !important;">
+            <div class="column-icons d-inline">
+              <a pTooltip="Hazardous Spare"> <i *ngIf="data.isAnyHazardous ==true"
+                  class="fas fa-radiation text-danger"></i></a>
+              <a pTooltip="Critical Spare"><i *ngIf="data.isAnyCritical ==true"
+                  class="fas fa-exclamation-triangle text-danger ms-1"></i></a>
+            </div>
+
+            <div *ngIf="data.tempStatus != null">
+              <span><i *ngIf="data.tempStatus == 'Approved'" title="Approve"
+                  class="far fa-check-circle text-success fa-1x"></i></span>
+              <span><i *ngIf="data.tempStatus == 'Rejected'" title="Reject"
+                  class="far fa-times-circle text-danger fa-1x"></i></span>
+
+            </div>
+          </td>
+          <td style="width: 5px;" *ngIf="isItemColumnVisible('LN')">
+            {{ data.lineNo}} </td>
+
+          <td class="nowrap-off" pTooltip="{{ data.itemName }}" *ngIf="isItemColumnVisible('Item Name')"
+            tooltipPosition="left" style="width: 10%;">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.itemName ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.componentName }}" *ngIf="isItemColumnVisible('SCN/Group Name')"
+            tooltipPosition="left" style="width: 13%;">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.componentName ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.itemCode }}" *ngIf="isItemColumnVisible('Item Code')"
+            tooltipPosition="left" style="width: 12%;">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.itemCode ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.partNo}}" *ngIf="isItemColumnVisible('Part Number / IMPA Code')"
+            tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.partNo ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.dwg }}" *ngIf="isItemColumnVisible('DWG')" tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.dwg ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.maker}}" *ngIf="isItemColumnVisible('Make')" tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.maker ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.makerReference}}" *ngIf="isItemColumnVisible('Maker Reference')"
+            tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.makerReference ?? '-'}}</span>
+          </td>
+
+          <td class="nowrap-off" pTooltip="{{ data.model}}" *ngIf="isItemColumnVisible('Model')" tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.model ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.lastDeliveredDate | date:'dd-MMM-yyyy' }}"
+            *ngIf="isItemColumnVisible('LDD')" tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.lastDeliveredDate | date:'dd-MMM-yyyy'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.lastDeliveredQty}}" *ngIf="isItemColumnVisible('LDQ')"
+            tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.lastDeliveredQty ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.qoo}}" *ngIf="isItemColumnVisible('QOO')" tooltipPosition="left">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.qoo ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" *ngIf="isItemColumnVisible('ROB')" style="width: 8%;">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.rob ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" pTooltip="{{ data.reqQty }}" *ngIf="isItemColumnVisible('Req Qty')"
+            tooltipPosition="left" style="width: 6%" pEditableColumn>
+            <span [ngClass]="{'red': data.isDeleted}">{{data.reqQty ?? '-'}}</span>
+          </td>
+          <td class="nowrap-off" *ngIf="isItemColumnVisible('Unit')"
+            pTooltip="{{ data.unit == '0'?'Select Unit': data.unit}}" tooltipPosition="left" style="width: 15%;">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <select class="form-control  form-small  border-1 border-400"
+                  [ngClass]="{'highlight-required': data.unit === '0'}" [disabled]="true" [(ngModel)]="data.unit"
+                  [required]="data.unit === '0'">
+                  <option value="0" disabled>Select Unit</option>
+                  <option *ngFor="let item of unitMasterList" [value]="item.shortCode">{{ item.shortCode }}
+                  </option>
+                </select>
+              </ng-template>
+              <ng-template pTemplate="output">
+                <select class="form-control  form-small  border-1 border-400"
+                  [ngClass]="{'highlight-required': data.unit === '0'}" [disabled]="true" [(ngModel)]="data.unit"
+                  [required]="data.unit === '0'">
+                  <option value="0" disabled>Select Unit</option>
+                  <option *ngFor="let item of unitMasterList" [value]="item.shortCode">{{ item.shortCode }}
+                  </option>
+                </select>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td *ngIf="isItemColumnVisible('OtherSpecs')" class="nowrap-off" pTooltip="{{ data.makerReference ? data.makerReference + '-' : '' }}
+                    {{ data.material ? data.material + '-' : '' }}
+                    {{ data.description ? data.description + '-' : '' }}
+                    {{ data.remarks ? data.remarks : '' }}" tooltipPosition="left">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input pInputText type="text" [(ngModel)]="data.otherSpecs">
+              </ng-template>
+              <ng-template pTemplate="output">
+                <span>{{ data.makerReference ? data.makerReference + '-' : '' }}
+                  {{ data.material ? data.material + '-' : '' }}
+                  {{ data.description ? data.description + '-' : '' }}
+                  {{ data.remarks ? data.remarks : '' }}</span>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td pTooltip="{{ data.itemRemarks}}" tooltipPosition="left" *ngIf="isItemColumnVisible('Remarks')"
+            pEditableColumn style="width: 20%;">
+            <span [ngClass]="{'red': data.isDeleted}">{{data.itemRemarks ?? '-'}}</span>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="11" style="text-align: center;">No Data found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-dialog>
+<!-- Temp Items Showing Pop Up End Here-->
+
+<!-- Modal TempItemsData Show Office side Spare Approval -->
+<p-dialog [showHeader]="false" [(visible)]="addModalOfficeItem" [modal]="true"
+  [breakpoints]="{'768px': '90vw', '1024px': '70vw'}" [closable]="false" [draggable]="false" [baseZIndex]="10000"
+  id="addModalOfficeItem" [style]="{'width': '90%'}">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>Approve Items</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="float-end">
+        <button style="padding: 0rem 0rem;" (click)="CloseSpareTempItemsOffice()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+      </div>
+    </div>
+  </div>
+  <form (ngSubmit)="onSubmitTempItemsOfficeSpare()" [formGroup]="AddTempItemSpare">
+    <div formArrayName="tempItemSpare">
+      <p-table #gldO1 [value]="tempItemSpare.controls" [rowHover]="true" [scrollable]="true" scrollHeight="70vh"
+        [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
+        styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width:50px !important;">Sr.No</th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Item Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" pTooltip="Required Quantity">R.Qty.</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 70px;">Ship Component</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Part No</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 40px;">Drawing No</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 55px;">Maker</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 57px;">Maker Reference</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 57px;">Model</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Hierarchy Component</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Ship Component</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Spare Assembly</div>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+          <tr [formGroupName]="i">
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="output">{{ rowData.value.lineNo }}</ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="itemName"
+                    [(ngModel)]="rowData.value.itemName" required="true" style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="itemName"
+                    [(ngModel)]="rowData.value.itemName" required="true" style="padding: 0.400rem 0.2rem;"
+                    pTooltip="{{rowData.value.itemName}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor pTooltip="{{ rowData.value.reqQty }} {{ rowData.value.unit }}" tooltipPosition="left">
+                <ng-template pTemplate="output">
+                  {{ rowData.value.reqQty }} {{ rowData.value.unit }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="componentName"
+                    [(ngModel)]="rowData.value.componentName" required="true" style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="componentName"
+                    [(ngModel)]="rowData.value.componentName" required="true" style="padding: 0.400rem 0.2rem;"
+                    pTooltip="{{rowData.value.componentName}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="partNo"
+                    [(ngModel)]="rowData.value.partNo" [maxlength]="25" required="true"
+                    style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="partNo"
+                    [(ngModel)]="rowData.value.partNo" [maxlength]="25" required="true"
+                    style="padding: 0.400rem 0.2rem;" pTooltip="{{rowData.value.partNo}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="drawingNo"
+                    [(ngModel)]="rowData.value.drawingNo" required="true" style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="drawingNo"
+                    [(ngModel)]="rowData.value.drawingNo" required="true" style="padding: 0.400rem 0.2rem;"
+                    pTooltip="{{rowData.value.drawingNo}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="maker"
+                    [(ngModel)]="rowData.value.maker" required="true" style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="maker"
+                    [(ngModel)]="rowData.value.maker" required="true" style="padding: 0.400rem 0.2rem;"
+                    pTooltip="{{rowData.value.maker}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="makerReference"
+                    [(ngModel)]="rowData.value.makerReference" required="true" style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="makerReference"
+                    [(ngModel)]="rowData.value.makerReference" required="true" style="padding: 0.400rem 0.2rem;"
+                    pTooltip="{{rowData.value.makerReference}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" class="form-control" formControlName="model"
+                    [(ngModel)]="rowData.value.model" required="true" style="padding: 0.400rem 0.2rem;">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" class="form-control" formControlName="model"
+                    [(ngModel)]="rowData.value.model" required="true" style="padding: 0.400rem 0.2rem;"
+                    pTooltip="{{rowData.value.model}}" tooltipPosition="left">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-multiSelect [options]="filteredComponent" [(ngModel)]="selectedComp[i]" class="multiDropdown"
+                placeholder="Search Hierarchy" optionLabel="componentCode" (onFilter)="searchComponents2($event)"
+                [filter]="true" formControlName="shipComponentId" filterPlaceHolder="Search Hierarchy"
+                styleClass="dropdownwithset" appendTo="body">
+                <ng-template let-value pTemplate="selectedItems">
+                  <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
+                    <div>{{ option.componentCode }}</div>
+                  </div>
+                  <div *ngIf="!value || value.length === 0">Select Hierarchy</div>
+                </ng-template>
+                <ng-template let-items pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ items.componentCode }}</div>
+                  </div>
+                </ng-template>
+              </p-multiSelect>
+            </td>
+            <td>
+              <p-multiSelect [options]="filteredShipComponent" [(ngModel)]="selectedShipComp[i]" class="multiDropdown"
+                (onClick)="ShipComponentAfterFilter(i)" placeholder="Search Hierarchy" optionLabel="shipComponentName"
+                formControlName="childComponentId" filterPlaceHolder="Search Component" styleClass="dropdownwithset"
+                appendTo="body">
+                <ng-template let-value pTemplate="selectedItems">
+                  <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
+                    <div>{{ option.shipComponentName }}</div>
+                  </div>
+                  <div *ngIf="!value || value.length === 0">Select Component</div>
+                </ng-template>
+                <ng-template let-items pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ items.shipComponentName }}</div>
+                  </div>
+                </ng-template>
+              </p-multiSelect>
+            </td>
+            <td>
+              <p-multiSelect [options]="selected" class="multiDropdown" [(ngModel)]="selectedShipSpareAssembly[i]"
+                placeholder="Search Hierarchy" optionLabel="spareAssembly" (onFilter)="searchSpareAssembly($event)"
+                [filter]="true" formControlName="shipSpareAssemblyId" filterPlaceHolder="Search Spare Assembly"
+                styleClass="dropdownwithset" appendTo="body">
+                <ng-template let-value pTemplate="selectedItems">
+                  <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
+                    <div>{{ option.spareAssembly }}</div>
+                  </div>
+                  <div *ngIf="!value || value.length === 0">Select Spare Assembly</div>
+                </ng-template>
+                <ng-template let-items pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ items.spareAssembly }}</div>
+                  </div>
+                </ng-template>
+              </p-multiSelect>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="p-dialog-footer pt-4 px-0 pb-0">
+        <button type="submit" pButton label="Approve Requisition Items" class="p-button-primary"></button>
+      </div>
+    </div>
+  </form>
+</p-dialog>
+<!-- END -->
+
+<!--Modal TempItemsData Show Office side Store Approval-->
+<p-dialog [(visible)]="addModalOfficeStoreItem" [modal]="true" [style]="{'width':'97vw'}"
+  [breakpoints]="{'960px': '90vw'}" [closable]="false" [draggable]="false" [showHeader]="false">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>Approve Temporary Store Items</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="float-end">
+        <button style="padding: 0rem 0rem;" (click)="CloseStoreTempItemsOffice()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+      </div>
+    </div>
+  </div>
+  <form (ngSubmit)="onSubmitTempItemsOfficeStore()" [formGroup]="AddTempItemStore">
+    <div formArrayName="tempItemStore">
+      <p-table #gldStore [value]="tempItemStore.controls" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
+        [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
+        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width:50px !important;">Sr.No</th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Item Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Group Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">ReqQty</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Maker Reference</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">IMPA Code</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Group Name</div>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+          <tr [formGroupName]="i">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="itemName" class="form-control"
+                    [(ngModel)]="rowData.value.itemName" required="true">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" formControlName="itemName" class="form-control"
+                    [(ngModel)]="rowData.value.itemName" required="true">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="componentName" class="form-control"
+                    [(ngModel)]="rowData.value.componentName" required="true">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" formControlName="componentName" class="form-control"
+                    [(ngModel)]="rowData.value.componentName" required="true">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="reqQty">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.reqQty }} {{ rowData.value.unit }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td pTooltip="{{rowData.value.makerReference}}" tooltipPosition="left" style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="makerReference" class="form-control"
+                    [(ngModel)]="rowData.value.makerReference" required="true">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" formControlName="makerReference" class="form-control"
+                    [(ngModel)]="rowData.value.makerReference" required="true">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="impa" class="form-control"
+                    [(ngModel)]="rowData.value.impa" [maxlength]="25" required="true">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" formControlName="impa" class="form-control"
+                    [(ngModel)]="rowData.value.impa" [maxlength]="25" required="true">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-autoComplete [(ngModel)]="rowData.value.groupId" [dropdown]="false" [suggestions]="selectGroup"
+                [minLength]="3" (completeMethod)="searchGroups($event)" styleClass="d-block dropdownwithset"
+                [placeholder]="tempGroupItemPlaceHolder" field="groupNameAndCode" (onSelect)="onGroupSelect($event,i)"
+                appendTo="body">
+                <ng-template let-selected pTemplate="item">
+                  <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                    <div>
+                      {{selected.groupName}} - {{selected.groupCode}}
+                    </div>
+                  </div>
+                </ng-template>
+              </p-autoComplete>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="p-dialog-footer pt-4 px-0 pb-0">
+        <button type="submit" pButton label="Approve Requisition Item" class="p-mr-2"></button>
+      </div>
+    </div>
+  </form>
+</p-dialog>
+<!--END-->
+
+<!--Modal TempItemsData Show Office side Rejected-->
+<p-dialog [(visible)]="rejectModalOfficeItem" [modal]="true" [style]="{'width':'97vw'}"
+  [breakpoints]="{'960px': '90vw'}" [closable]="false" [draggable]="false" [showHeader]="false">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>Reject Temp Items</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="float-end">
+        <button style="padding: 0rem 0rem;" (click)="CloserejectItems()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+      </div>
+    </div>
+  </div>
+
+  <form (ngSubmit)="onSubmitTempItemsReject()" [formGroup]="TempItemRejectForm">
+    <div formArrayName="tempItemReject">
+      <p-table #gldStore [value]="tempItemReject.controls" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
+        [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
+        styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width:50px !important;">Sr.No</th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Item Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" pTooltip="Required Quantity">ReqQty</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Ship Component</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Part No</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Drawing No</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Maker</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Model</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 72px;">Comment</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">ShipSpare Items</div>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+          <tr [formGroupName]="i">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="itemName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{rowData.value.itemName}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="reqQty">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.reqQty }} &nbsp; {{ rowData.value.unit }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="componentName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{rowData.value.componentName}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="partNo" class="form-control"
+                    [(ngModel)]="rowData.value.partNo" [maxlength]="25" required="true">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" formControlName="partNo" class="form-control"
+                    [(ngModel)]="rowData.value.partNo" [maxlength]="25" required="true">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="drawingNo">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{rowData.value.drawingNo}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="maker">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{rowData.value.maker}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="model">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{rowData.value.model}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="comment" style="width: 167px;" required="true" />
+            </td>
+            <td>
+              <a (click)="AddSpareIteminReject(rowData.value.lineNo,i)" type="button" tooltipPosition="top"
+                pTooltip="Add spare Item"><i class="fas fa-ship"></i> {{ rowData.get('shipSpareName')?.value }}
+              </a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="p-dialog-footer pt-4 px-0 pb-0">
+        <button type="submit" pButton label="Reject Requisition Item" class="p-mr-2"></button>
+      </div>
+    </div>
+  </form>
+</p-dialog>
+<!--END-->
+
+<!--Modal TempItemsData Show Office side Rejected-->
+<p-dialog [(visible)]="rejectModalOfficeStoreItem" [modal]="true" [showHeader]="false" [style]="{width: '97vw'}"
+  [closable]="false" [baseZIndex]="10000" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>Reject Temp Items Store</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="float-end">
+        <button style="padding: 0rem 0rem;" (click)="CloserejectStoreItems()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+
+      </div>
+    </div>
+  </div>
+  <form (ngSubmit)="onSubmitTempStoreItemsReject()" [formGroup]="TempStoreItemRejectForm">
+    <div formArrayName="tempStoreItemReject">
+      <p-table #gldStore [value]="tempStoreItemReject.controls" [rowHover]="true" [scrollable]="true"
+        scrollHeight="350px" [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
+        styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width:50px !important;">Sr.No</th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Item Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" pTooltip="Required Quantity">ReqQty</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Group Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">IMPA No</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Remark</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Maker Reference</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 72px;">Comment</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">Ship Store Items</div>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+          <tr [formGroupName]="i">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="itemName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.itemName }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="reqQty">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.reqQty }} &nbsp; {{ rowData.value.unit }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="groupName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.groupName }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="partNo" class="form-control"
+                    [(ngModel)]="rowData.value.partNo" [maxlength]="25" required="true">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" formControlName="partNo" class="form-control"
+                    [(ngModel)]="rowData.value.partNo" [maxlength]="25" required="true">
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="itemRemarks">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.itemRemarks }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="makerReference">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.value.makerReference }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="comment" style="width: 167px;" required="true" />
+            </td>
+            <td>
+              <a (click)="AddStoreIteminReject(rowData.value.lineNo,i)" type="button" tooltipPosition="top"
+                pTooltip="Add Store Item"><i class="fas fa-store"></i>{{ rowData.get('shipStoreName')?.value }}</a>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="10" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="p-dialog-footer pt-4 px-0 pb-0">
+        <button type="submit" pButton label="Reject Requisition Item" class="me-1"></button>
+      </div>
+    </div>
+  </form>
+</p-dialog>
+<!--END-->
+
+<!--Add Store in Reject -->
+<p-dialog [(visible)]="rejectStoreAdd" [modal]="true" [style]="{'width':'97vw'}" [breakpoints]="{'960px': '90vw'}"
+  [closable]="false" [draggable]="false" [showHeader]="false">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>Reject Store Add</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="float-end">
+        <button style="padding: 0rem 0rem;" (click)="CloseStoreIteminReject()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+      </div>
+    </div>
+  </div>
+  <form (ngSubmit)="onAddStoreItemsReject()" [formGroup]="StoreAddRejectForm">
+    <div formArrayName="addStoreItemReject">
+      <div class="p-2" style="width: 20%;">
+        <input type="text" class="d-block dropdownwithset form-control" placeholder="{{PlaceholderStore}}"
+          formControlName="shipStoreId" [required]="true" (input)="filterStoreMaster($event)"
+          style="font-size: 0.75rem; width: 100%;" />
+      </div>
+      <p-table #gldStore [value]="selectedstore" [rowHover]="true" [scrollable]="true" [(selection)]="selectedStoreVal"
+        scrollHeight="350px" [resizableColumns]="true" [showCurrentPageReport]="true" responsiveLayout="stack"
+        styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines table-responsive">
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 4rem"></th>
+            <th style="width:50px !important;">Sr.No</th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Inventory Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Inventory Code</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Group Name</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">Maker Reference</div>
+            </th>
+            <th pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center" style="width: 100px;">IMPA Number</div>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-i="rowIndex">
+          <tr>
+            <td>
+              <p-tableRadioButton [value]="rowData" class="pcheckboxset"></p-tableRadioButton>
+            </td>
+            <td>{{ i + 1 }}</td>
+            <td style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="inventoryName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.inventoryName }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="inventoryCode">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.inventoryCode }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="groupName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.group.groupName }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td style="overflow: hidden !important;">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="makerReference">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.makerReference }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" formControlName="impaNo">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{ rowData.partNo }}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="6" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="p-dialog-footer pt-4 px-0 pb-0">
+        <button type="submit" pButton label="Submit" class="p-mr-2"></button>
+      </div>
+    </div>
+  </form>
+</p-dialog>
+<!--End-->
+
+<!--Add Spare in Reject -->
+<p-dialog [(visible)]="rejectSpareAdd" [modal]="true" [style]="{'width':'97vw'}" [breakpoints]="{'960px': '90vw'}"
+  [closable]="false" [draggable]="false" [showHeader]="false">
+  <div class="modal-header px-0">
+    <div class="col-xl-6 col-lg-12">
+      <h5 class="modal-title"><b>Reject Spare Add</b>
+      </h5>
+    </div>
+    <div class="col-xl-6 col-lg-12">
+      <div class="float-end">
+        <button style="padding: 0rem 0rem;" (click)="CloseSpareIteminReject()"
+          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+      </div>
+    </div>
+  </div>
+  <form (ngSubmit)="onAddSpareItemsReject()" [formGroup]="SpareAddRejectForm">
+    <div class="p-2" style="width: 20%;">
+      <p-autoComplete #spareAutoRef [dropdown]="false" [suggestions]="filteredShipSpares" [minLength]="3"
+        (completeMethod)="filterSpareMasterData($event)" styleClass="d-block dropdownwithset "
+        [placeholder]="PlaceholderSpare" field="inventoryName" appendTo="body" (onSelect)="onSpareSelected($event)">
+        <ng-template let-selected pTemplate="item">
+          <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+            <div>
+              {{selected.inventoryName}}
+            </div>
+          </div>
+        </ng-template>
+      </p-autoComplete>
+    </div>
+    <div class="row">
+      <div class="col-lg mb-3">
+        <h6 class="text-900 mb-2">Hierarchy Component</h6>
+        <p-dropdown [options]="componentsList" formControlName="componentId" optionLabel="componentName"
+          optionValue="componentId" placeholder="Select Component" styleClass="p-dropdown-sm dropdownwithset"
+          [style]="{'width': '100%', 'font-size': '0.75rem'}" appendTo="body" [readonly]="true" [disabled]="true">
+        </p-dropdown>
+      </div>
+      <div class="col-lg mb-3">
+        <h6 class="text-900 mb-2">Ship Component</h6>
+        <p-dropdown [options]="childComponentsList" formControlName="childComponentId" optionLabel="childComponentName"
+          optionValue="childComponentId" placeholder="Select Child Component" styleClass="p-dropdown-sm dropdownwithset"
+          [style]="{'width': '100%', 'font-size': '0.75rem'}" appendTo="body">
+        </p-dropdown>
+      </div>
+      <div class="col-lg mb-3">
+        <h6 class="text-900 mb-2">Spare Assembly</h6>
+        <p-dropdown [options]="spareAssemblyList" formControlName="spareAssemblyId" optionLabel="spareAssemblyName"
+          optionValue="spareAssemblyId" placeholder="Select Spare Assembly" styleClass="p-dropdown-sm dropdownwithset"
+          [style]="{'width': '100%', 'font-size': '0.75rem'}" appendTo="body">
+        </p-dropdown>
+      </div>
+      <div class="col-lg mb-3">
+        <h6 class="text-900 mb-2">ShipSpare Items</h6>
+        <p-dropdown [options]="shipSpareList" formControlName="shipSpareId" optionLabel="inventoryName"
+          optionValue="shipSpareId" placeholder="Select Spare Item" styleClass="p-dropdown-sm dropdownwithset"
+          [style]="{'width': '100%', 'font-size': '0.75rem'}" appendTo="body">
+        </p-dropdown>
+      </div>
+    </div>
+    <div class="p-dialog-footer pt-4 px-0 pb-0">
+      <button type="submit" pButton label="Submit" class="p-mr-2"></button>
+    </div>
+  </form>
+</p-dialog>
+<!--End-->

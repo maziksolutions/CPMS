@@ -1588,5 +1588,8 @@ export class PmsOverviewComponent implements OnInit {
     })
     this.exportExcelService.exportAsExcelFile(data, "OverDueReport", 'Overdue Report');
   }
-
+formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/-\s*/g, '<br>- ');
+}
 }

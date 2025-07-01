@@ -1,4 +1,4 @@
-<div class="card px-3 py-2 mb-1">
+<div class="card px-3 py-2 mb-3">
     <div class="position-relative">
         <div class="row">
             <div class="col-lg-4">
@@ -50,7 +50,7 @@
 
                     <input pInputText type="text" class="form-control form-small"
                         style="border-top-right-radius: 0; border-bottom-right-radius: 0px"
-                        (input)="onSearch($any($event.target).value)" placeholder="Search" #searchInput>
+                        (input)="searchSubject.next($any($event.target).value)" placeholder="Search" #searchInput>
                     &nbsp;
                     <button class="btn btn-primary form-small m-r-2" type="button" pTooltip="Search Clear"
                         style="border-top-left-radius: 0; border-bottom-left-radius: 0px" tooltipPosition="bottom"
@@ -193,7 +193,7 @@
 
                     <div class="form-check form-check-inline" *ngFor="let track of tracks">
                         <input class="form-check-input" type="radio" id="{{track.value}}" name="tracking"
-                            [(ngModel)]="selectedTrack" [value]="track.value">
+                            [(ngModel)]="selectedTrack" [value]="track.value" (change)="onTrackChange($event)">
                         <label class="form-check-label" for="{{track.value}}">{{track.label}}</label>
                     </div>
                 </div>
@@ -223,6 +223,14 @@
                             Requisition Number
                             <p-columnFilter type="text" field="requisitionNumber" display="menu"></p-columnFilter>
                             <p-sortIcon field="requisitionNumber"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="poNumber" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Purchase Number')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Purchase Number
+                            <p-columnFilter type="text" field="poNumber" display="menu"></p-columnFilter>
+                            <p-sortIcon field="poNumber"></p-sortIcon>
                         </div>
                     </th>
                     <th pSortableColumn="rfqHeader" pResizableColumn
@@ -277,6 +285,14 @@
                             <p-sortIcon field="requisitionCreateDate"></p-sortIcon>
                         </div>
                     </th>
+                    <th pSortableColumn="poDate" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('PO Create Date')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            PO Create Date
+                            <p-columnFilter type="date" field="poDate" display="menu"></p-columnFilter>
+                            <p-sortIcon field="poDate"></p-sortIcon>
+                        </div>
+                    </th>
                     <th pSortableColumn="description" pResizableColumn *ngIf="isColumnVisible('Description')">
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Description
@@ -313,6 +329,127 @@
                             <p-sortIcon field="category"></p-sortIcon>
                         </div>
                     </th>
+                    <th pSortableColumn="poAmountWithCurrency" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('PO Amount and Currency')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            PO Amount and Currency
+                            <p-columnFilter type="text" field="poAmountWithCurrency" display="menu"></p-columnFilter>
+                            <p-sortIcon field="poAmountWithCurrency"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="poAmountInBC" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('PO Amount in Base Currency')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            PO Amount in Base Currency
+                            <p-columnFilter type="text" field="poAmountInBC" display="menu"></p-columnFilter>
+                            <p-sortIcon field="poAmountInBC"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="suppllier" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Suppllier')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Suppllier
+                            <p-columnFilter type="text" field="suppllier" display="menu"></p-columnFilter>
+                            <p-sortIcon field="suppllier"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="vendorRefference" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Vendor Refference')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Vendor Refference
+                            <p-columnFilter type="text" field="vendorRefference" display="menu"></p-columnFilter>
+                            <p-sortIcon field="vendorRefference"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="radinessDate" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Radiness Date')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Radiness Date
+                            <p-columnFilter type="date" field="radinessDate" display="menu"></p-columnFilter>
+                            <p-sortIcon field="radinessDate"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="orderAvailabilityLocation" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Order Availability Location')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Order Availability Location
+                            <p-columnFilter type="text" field="orderAvailabilityLocation"
+                                display="menu"></p-columnFilter>
+                            <p-sortIcon field="orderAvailabilityLocation"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="airwayBillNo" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Airway Bill No')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Airway Bill No
+                            <p-columnFilter type="text" field="airwayBillNo" display="menu"></p-columnFilter>
+                            <p-sortIcon field="airwayBillNo"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="estimatedArrivlTime" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Estimated Arrival Time')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Estimated Arrival Time
+                            <p-columnFilter type="text" field="estimatedArrivlTime" display="menu"></p-columnFilter>
+                            <p-sortIcon field="estimatedArrivlTime"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="orderOrigin" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Order Origin')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Order Origin
+                            <p-columnFilter type="text" field="orderOrigin" display="menu"></p-columnFilter>
+                            <p-sortIcon field="orderOrigin"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="orderDeleveryLocation" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Order Delevery Location')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Order Delevery Location
+                            <p-columnFilter type="text" field="orderDeleveryLocation" display="menu"></p-columnFilter>
+                            <p-sortIcon field="orderDeleveryLocation"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="invoiceNo" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice No')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Invoice No
+                            <p-columnFilter type="text" field="invoiceNo" display="menu"></p-columnFilter>
+                            <p-sortIcon field="invoiceNo"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="invoiceCurrency" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Currency')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Invoice Currency
+                            <p-columnFilter type="text" field="invoiceCurrency" display="menu"></p-columnFilter>
+                            <p-sortIcon field="invoiceCurrency"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="invoiceStatus" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Status')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Invoice Status
+                            <p-columnFilter type="text" field="invoiceStatus" display="menu"></p-columnFilter>
+                            <p-sortIcon field="invoiceStatus"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="invoiceDueDate" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Due Date')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Invoice Due Date
+                            <p-columnFilter type="date" field="invoiceDueDate" display="menu"></p-columnFilter>
+                            <p-sortIcon field="invoiceDueDate"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="invoiceAmountInBC" pResizableColumn
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Amount In Base Currency')">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Invoice Amount In Base Currency
+                            <p-columnFilter type="text" field="invoiceAmountInBC" display="menu"></p-columnFilter>
+                            <p-sortIcon field="invoiceAmountInBC"></p-sortIcon>
+                        </div>
+                    </th>
                     <th pSortableColumn="accountCode" pResizableColumn *ngIf="isColumnVisible('Account Code')">
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Account Code
@@ -331,44 +468,63 @@
                     </th>
                 </tr>
             </ng-template>
+
             <ng-template pTemplate="body" let-data>
                 <tr>
+
                     <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
+
                         <a pTooltip="Hazardous Spare"> <i *ngIf="data.isAnyHazardous ==true"
                                 class="fas fa-radiation text-danger"></i></a>
                         <a pTooltip="Critical Spare"><i *ngIf="data.isAnyCritical ==true"
                                 class="fas fa-exclamation-triangle text-danger ms-1"></i></a>
+
                     </td>
+
                     <td pTooltip="{{data.vesselName}}" tooltipPosition="left" *ngIf="isColumnVisible('Vessel Name')">
                         <p-cellEditor>
                             <ng-template pTemplate="input">
                                 <input pInputText type="text" [(ngModel)]="data.vesselName">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.vesselName}}
+                                <span [innerHTML]="data.vesselName | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
+
                     <td pTooltip="{{data.requisitionNumber}}" tooltipPosition="left"
                         *ngIf="selectedTrack === 'Requisition Track' && isColumnVisible('Requisition Number')">
+
                         <a type="button" (click)="EditRequisition(data)" aria-controls=""
                             [ngClass]="{'red': data.isDeleted , 'aStyle': !data.isDeleted}">
-                            {{data.requisitionNumber}}</a>
+                            <span [innerHTML]="data.requisitionNumber | highlight:searchKeyword"></span>
+                        </a>
                     </td>
+
+                    <td pTooltip="{{data.poNumber}}" tooltipPosition="left"
+                        *ngIf="selectedTrack === 'PO Track' && isColumnVisible('PO Create Date')">
+                        <span [innerHTML]="data.poNumber | highlight:searchKeyword"></span>
+                    </td>
+
+                    <td pTooltip="{{data.referenceDocument}}" tooltipPosition="left"
+                        *ngIf="isColumnVisible('Reference Document')">
+                        <a style="color: #2c7be5;margin-left: 8px;" type="button"
+                            *ngIf="targetLoc === 'Office' && selectedTrack === 'PO Track'"
+                            (click)="EditRequisition(data)">
+                            <span [innerHTML]="data.requisitionNumber | highlight:searchKeyword"></span> </a>
+
+                        <a style="color: #191a1a;margin-left: 8px;"
+                            *ngIf="targetLoc === 'Vessel' && selectedTrack === 'PO Track'">
+                            <span [innerHTML]="data.requisitionNumber | highlight:searchKeyword"></span> </a>
+                        <br *ngIf="selectedTrack === 'PO Track'">
+                    </td>
+
                     <td *ngIf="selectedTrack === 'Requisition Track' && targetLoc === 'Office' && isColumnVisible('RFQ Number')"
                         pTooltip="{{data.rfqHeader}}" tooltipPosition="left">
-                        <p-cellEditor>
-                            <ng-template pTemplate="input">
-                                <input pInputText type="text" [(ngModel)]="data.rfqHeader">
-                            </ng-template>
-                            <ng-template pTemplate="output">
-                                {{data.rfqHeader}}
-                            </ng-template>
-                        </p-cellEditor>
-                        <!-- <a [ngClass]="{'red': data.isDeleted , 'aStyle': !data.isDeleted}"
-                            type="button">{{data.rfqHeader}} </a> -->
+                        <span [innerHTML]="data.rfqHeader | highlight:searchKeyword"></span>
                     </td>
+
                     <td
                         *ngIf="selectedTrack === 'Requisition Track'  && targetLoc === 'Office' && isColumnVisible('PO Number')">
                         <fieldset *ngIf="data.poData.length > 0">
@@ -376,7 +532,8 @@
                                 <option value="0" disabled>Select PO Number</option>
                                 <option [ngClass]="{'red': data.isDeleted , 'aStyle': !data.isDeleted}"
                                     *ngFor="let item of data.poData" value="{{item.poMasterId}}">
-                                    {{item.poHeader}}</option>
+                                    <span [innerHTML]="item.poHeader | highlight:searchKeyword"></span>
+                                </option>
                             </select>
                         </fieldset>
                     </td>
@@ -387,7 +544,8 @@
                                 <option value="0" disabled>Select Material Receipt Number</option>
                                 <option [ngClass]="{'red': data.isDeleted , 'aStyle': !data.isDeleted}"
                                     *ngFor="let item of data.materialReceipt" value="{{item.materialRecId}}">
-                                    {{item.poHeader}}</option>
+                                    <span [innerHTML]="item.poHeader | highlight:searchKeyword"></span>
+                                </option>
                             </select>
                         </fieldset>
                     </td>
@@ -398,7 +556,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.currentStatus}}
+                                <span [innerHTML]="data.currentStatus | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -409,7 +567,7 @@
                                 <input pInputText type="text" [(ngModel)]="data.assignee">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.assignee ?? '-'}}
+                                <span [innerHTML]="data.assignee | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -420,7 +578,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.originSite}}
+                                <span [innerHTML]="data.originSite | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -431,7 +589,21 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.requisitionCreateDate | date:'dd-MM-yyyy'}}
+                                <span
+                                    [innerHTML]="((data.requisitionCreateDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                                </span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td [ngClass]="" pTooltip="{{data.poDate}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('PO Create Date')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="((data.poDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                                </span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -442,7 +614,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.description}}
+                                <span [innerHTML]="data.description | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -452,7 +624,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.priority}}
+                                <span [innerHTML]="data.priority | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -463,7 +635,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.department}}
+                                <span [innerHTML]="data.department | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -473,7 +645,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.type}}
+                                <span [innerHTML]="data.type | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -483,7 +655,176 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.category}}
+                                <span [innerHTML]="data.category | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.poAmountWithCurrency}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('PO Amount and Currency')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.poAmountWithCurrency | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.poAmountInBC}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('PO Amount in Base Currency')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.poAmountInBC | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.suppllier}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Suppllier')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.suppllier | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.vendorRefference}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Vendor Refference')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.vendorRefference | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.radinessDate}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Radiness Date')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span
+                                    [innerHTML]="((data.radinessDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                                </span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.orderAvailabilityLocation}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Order Availability Location')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.orderAvailabilityLocation | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.airwayBillNo}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Airway Bill No')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.airwayBillNo | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.estimatedArrivlTime}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Estimated Arrival Time')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.estimatedArrivlTime | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.orderOrigin}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Order Origin')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.orderOrigin | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.orderDeleveryLocation}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Order Delevery Location')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.orderDeleveryLocation | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.invoiceNo}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice No')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.invoiceNo | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.invoiceCurrency}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Currency')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.invoiceCurrency | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.invoiceStatus}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Status')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.invoiceStatus | highlight:searchKeyword"></span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.invoiceDueDate}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Due Date')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span
+                                    [innerHTML]="((data.invoiceDueDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                                </span>
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td pTooltip="{{data.invoiceAmountInBC}}" tooltipPosition="left"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Invoice Amount In Base Currency')">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                <span [innerHTML]="data.invoiceAmountInBC | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -493,7 +834,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.accountCode ?? '-'}}
+                                <span [innerHTML]="data.accountCode | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -504,7 +845,7 @@
                                 <input pInputText type="text">
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{data.deliveryRequestedDatePort ?? '-'}}
+                                <span [innerHTML]="data.deliveryRequestedDatePort | highlight:searchKeyword"></span>
                             </ng-template>
                         </p-cellEditor>
                     </td>
@@ -522,7 +863,6 @@
             [rowsPerPageOptions]="rowsPerPageOptions" (onPageChange)="onPageChange($event)" />
     </div>
 </div>
-
 
 <!--Modify Columns Pop Up View Start Here-->
 <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"
@@ -564,7 +904,7 @@
         </div>
     </div>
     <p-footer>
-        <p-button styleClass="btn btn-primary form-small m-r-5 dialog-btn" (click)="updateSave()">Submit</p-button>
+        <p-button styleClass="btn btn-primary form-small m-r-5 mt-2" (click)="updateSave()">submit</p-button>
     </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->

@@ -123,7 +123,7 @@ export class ImportDataComponent implements OnInit{
     }
     else if(this.config.data.tablename == "tblMaintenanceMaster")
     {
-      this.importexcelservice.importmaintenancemaster(formData).subscribe(response =>{  
+      this.importexcelservice.importmaintenancemaster(formData).subscribe(response =>{         
         if (response.status == "-10") {          
           this.swal.error('Data is not imported. Please check the error. ' + response.Message);
         }
@@ -188,11 +188,18 @@ if(response.data.length >0)
               this.swal.success('Data has been imported successfully.');
               this.dialogRef.close('success');
         }
-if(response.data.length >0)
+if(response.data.table1.length >0 || response.data.table2.length >0)
+{ const wb: XLSX.WorkBook = XLSX.utils.book_new();       
+  if(response.data.table1.length > 0)
+  {
+  const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(response.data.table1);
+   XLSX.utils.book_append_sheet(wb, ws, 'Ship Maintenance Master');
+  }
+if(response.data.table2.length > 0)
 {
-  const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(response.data);
-        const wb: XLSX.WorkBook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Maintenance');
+  const linkingws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(response.data.table2);
+   XLSX.utils.book_append_sheet(wb, linkingws, 'Job Component Link');
+  }
         XLSX.writeFile(wb, "Ship Maintenance Master.xlsx");          
 }
             })
