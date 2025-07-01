@@ -1,3 +1,32 @@
 ::ng-deep .dialog-btn {
     color: #fff !important;
 }
+
+.temp-item {
+    color: var(--pms-warning) !important;
+    font-weight: bold;
+}
+
+::ng-deep .p-datatable.p-datatable-sm .p-datatable-tbody .highlightItemData>td {
+    background-color: rgb(247 191 121) !important;
+    color: black !important;
+}
+
+.rejected-row {
+    text-decoration: line-through;
+    color: red;
+}
+
+.disabled-row {
+    pointer-events: none;
+}
+
+.disabled-row a {
+    pointer-events: auto;
+}
+
+:host ::ng-deep .p-button {
+    background-color: #154876;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}

@@ -379,6 +379,9 @@ export class ShipmasterService {
   getPositioninMaterial(type, vesselId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}GetPositioninMaterial/${type}/${vesselId}`, httpOptions);
   }
+  getShipSpareData(shipSpareId: number, vesselId) {
+    return this.httpClient.get<any[]>(`${this.linkurl}getShipSpareData?shipSpareId=${shipSpareId}&vesselId=${vesselId}`, httpOptions);
+  }
   //#endregion
 
 

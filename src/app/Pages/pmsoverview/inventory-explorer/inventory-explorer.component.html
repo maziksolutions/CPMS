@@ -321,8 +321,7 @@
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px; display: inline; width: 40%;"
                             #searchInput>
 
-                          <button class="btn btn-primary form-small m-r-5"
-                            (click)="applyFilter(searchInput.value)"
+                          <button class="btn btn-primary form-small m-r-5" (click)="applyFilter(searchInput.value)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-search"
@@ -514,8 +513,7 @@
 
                           <a class="show px-2 m-r-5" type="button" data-bs-toggle="collapse"
                             (click)="ViewDivsStock('stock',data.shipSpareId)" data-bs-target="#collapse1"
-                            aria-expanded="true" aria-controls="collapse1" pTooltip="{{data.inventoryCode}}"
-                            tooltipPosition="bottom">
+                            aria-expanded="true" aria-controls="collapse1">
 
                             <span>{{data.inventoryName==''||
                               data.inventoryName==null?'-':data.inventoryName}}</span></a>
@@ -1505,7 +1503,7 @@
             <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
             <p-sortIcon field="inventoryName"></p-sortIcon>
           </div>
-        </th>       
+        </th>
         <th pSortableColumn="inventoryName" pResizableColumn *ngIf="dropType === 'Store'">
           <div class="p-d-flex p-jc-between p-ai-center">
             Group<br>Code
@@ -1590,10 +1588,12 @@
           <span>{{data.inventoryName==''||
             data.inventoryName==null?'-':data.inventoryName}}</span>
         </td>
-        <td pTooltip="{{data.groupName==''|| data.groupName==null?'-':data.groupName}}" tooltipPosition="bottom" *ngIf="dropType === 'Store'">
+        <td pTooltip="{{data.groupName==''|| data.groupName==null?'-':data.groupName}}" tooltipPosition="bottom"
+          *ngIf="dropType === 'Store'">
           <span>{{data.groupName==''|| data.groupName==null?'-':data.groupName}}</span>
         </td>
-        <td pTooltip="{{data.groupCode==''|| data.groupCode==null?'-':data.groupCode}}" tooltipPosition="bottom" *ngIf="dropType === 'Store'">
+        <td pTooltip="{{data.groupCode==''|| data.groupCode==null?'-':data.groupCode}}" tooltipPosition="bottom"
+          *ngIf="dropType === 'Store'">
           <span>{{data.groupCode==''|| data.groupCode==null?'-':data.groupCode}}</span>
         </td>
         <td pTooltip="{{data.partNo==''|| data.partNo==null?'-':data.partNo}}" tooltipPosition="bottom">
