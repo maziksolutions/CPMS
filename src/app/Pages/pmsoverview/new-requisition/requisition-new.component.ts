@@ -146,7 +146,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any; scrollHeight: string = '';
   rowsPerPageOptions: number[] = [200, 400, 600, 1000]; itemPageNumber: number = 0; itemRow: number = 200; ItemPaginationForm: FormGroup;
   departmentlist:any[];
-
+  FitlerDetailLineData: string = 'all';
+  MaxDetailstatus: any;
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Attachments', tooltip: 'Attachments', index: 1 },
@@ -155,18 +156,19 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     { name: 'SCN/Group Name', tooltip: 'Ship Component Name / Group Name', index: 4 },
     { name: 'Item Code', tooltip: 'Item Code', index: 5 },
     { name: 'Part Number / IMPA Code', tooltip: 'Part Number / IMPA Code', index: 6 },
-    { name: 'DWG', tooltip: 'Drawing Number', index: 7 },
-    { name: 'Make', tooltip: 'Maker', index: 8 },
-    { name: 'Maker Reference', tooltip: 'Maker Reference', index: 9 },
-    { name: 'Model', tooltip: 'Model Number', index: 10 },
-    { name: 'LDD', tooltip: 'Last Delivery Date', index: 11 },
-    { name: 'LDQ', tooltip: 'Last Delivered Quantity', index: 12 },
-    { name: 'QOO', tooltip: 'Quantity On Order', index: 13 },
-    { name: 'ROB', tooltip: 'Remainig On Board', index: 14 },
-    { name: 'Req Qty', tooltip: 'Required Quantity', index: 15 },
-    { name: 'Unit', tooltip: 'Unit', index: 16 },
-    { name: 'OtherSpecs', tooltip: 'Other Specifications', index: 17 },
-    { name: 'Remarks', tooltip: 'Remarks', index: 18 },
+     { name: 'Position Number', tooltip: 'Position Number', index: 7 },
+    { name: 'DWG', tooltip: 'Drawing Number', index: 8 },
+    { name: 'Make', tooltip: 'Maker', index: 9 },
+    { name: 'Maker Reference', tooltip: 'Maker Reference', index: 10 },
+    { name: 'Model', tooltip: 'Model Number', index: 11 },
+    { name: 'LDD', tooltip: 'Last Delivery Date', index: 12 },
+    { name: 'LDQ', tooltip: 'Last Delivered Quantity', index: 13 },
+    { name: 'QOO', tooltip: 'Quantity On Order', index: 14 },
+    { name: 'ROB', tooltip: 'Remainig On Board', index: 15 },
+    { name: 'Req Qty', tooltip: 'Required Quantity', index: 16 },
+    { name: 'Unit', tooltip: 'Unit', index: 17 },
+    { name: 'OtherSpecs', tooltip: 'Other Specifications', index: 18 },
+    { name: 'Remarks', tooltip: 'Remarks', index: 19 },
   ];
 
   modifiycolumnList: any;
@@ -1744,15 +1746,22 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         next: response => {
           this.itemDataSource = [];
           this.fullItemsDatasource = [];
+           this.cdr.detectChanges();
           this.Itemflag = status;
-
-          this.itemDataSource = this.fullItemsDatasource = response.data.items.map(item => ({
+debugger
+           this.fullItemsDatasource = response.data.items.map(item => ({
             editMode: false,
             ...item
           }));
 
-          this.cdr.detectChanges();
-          this.totalRecords = this.filterPageTotal = response.data.totalRecords
+             if (this.FitlerDetailLineData === 'temporary') {
+              this.itemDataSource = this.fullItemsDatasource.filter(item => item.tempData === true);
+            } else if (this.FitlerDetailLineData === 'all') {
+              this.itemDataSource = this.fullItemsDatasource;
+            }
+
+         
+          this.totalRecords = this.filterPageTotal = this.itemDataSource.length
           let HideValue = this.itemDataSource.filter(x => (x.tempStatus === "NULL" || x.tempStatus === null) && x.tempData == true);
           if (HideValue.length > 0 && this.targetLoc === 'Office') {
             this.tempItems = HideValue.length
@@ -1772,7 +1781,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             });
 
           this.loaderService.setLoadingStatus(false);
-          this.cdr.detectChanges();
+         
         },
         error: err => {
           console.log(err)
@@ -1963,6 +1972,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           this.itemDataSource = [];
           this.rightTableDataSource = [];
           this.loadItemsData(this.Itemflag);
+
+          if (this.MaxDetaildisplay == true) {
+            this.MAXLoadItemsData(0);
+          }
+
         }
         this.addItemsPopUp = false;
         this.loaderService.setLoadingStatus(false)
@@ -2560,6 +2574,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.ActionStatus = Action;
         this.wf.workQueueTransitionId.setValue('');
         this.wf.assignee.setValue('');
+        this.wf.departmentId.setValue('0');
         this.wf.assigneeTransitionDate.setValue(this.formatDate(new Date().toString()));
         this.wf.comment.setValue('');
         this.WorkQueueTransitionRole = [];
@@ -3475,6 +3490,11 @@ ENDSEC;`;
       this.displayDialog = false
       this.router.navigate(['/pmsOverview', 'RequisitionsNew', this.reqId]);
       this.loadData(0);
+
+      if (this.MaxDetaildisplay == true) {
+        this.MAXLoadItemsData(0);
+      }
+
     })
   }
 
@@ -5344,6 +5364,45 @@ this.wf.departmentId.enable();
 
 //#endregion
 
+  MaximizableDetail() {
+    this.MaxDeleteItems(null);
+    this.MaxDetaildisplay = true;
+  }
 
+  CloseMaxDetail() {
+    this.loadItemsData(0);
+    this.MaxDetaildisplay = false;
+  }
+
+  onRadioFilterChange(value) {
+    this.FitlerDetailLineData = value;
+    this.loadItemsData(0);
+  }
+
+    MAXLoadItemsData(status: number) {
+debugger
+  const iconElement = document.querySelector('.MaxIcon') as HTMLElement;
+
+  if (iconElement) {
+    if (status == 1) {
+      this.MaxDetailstatus = status
+      iconElement.classList.add("fa-trash-restore", "text-primary");
+      iconElement.classList.remove("fa-trash", "text-danger");
+    } else {
+      this.MaxDetailstatus = status
+      iconElement.classList.add("fa-trash", "text-danger");
+      iconElement.classList.remove("fa-trash-restore", "text-primary");
+    }
+  }  
+    this.requisitionService.MaxLoadDetail(status);
+  }
+
+  MAXOnSearchItem(query: string) {
+    this.requisitionService.MaxSearchItem(query);
+  }
+
+  MaxDeleteItems(value){
+   this.requisitionService.MaxDeleteItem(value); 
+  }
 
 }
