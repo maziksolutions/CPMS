@@ -68,7 +68,7 @@
                   >
                   <ng-template pTemplate="header">
                     <tr>
-                      <th pSortableColumn="action" pResizableColumn >
+                      <th style="min-width:60px !important;" pSortableColumn="action" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                           &nbsp;
                           <!-- <p-columnFilter type="text" field="action" display="menu"></p-columnFilter>
@@ -214,11 +214,11 @@
       <h5 class="card-title proper-case" *ngIf="this.workOrderDetails?.targetDate!=null"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Work Order No: {{workOrderDetails?.workOrderNo}} (Planned Maintenance)</h5>
     </div>
     <div class="col-xl-2 col-lg-12"> 
-      <a href="javascript:void(0)" (click)="openJSA(workOrderDetails.workOrderId)" pTooltip="JSA Details" tooltipPosition="bottom" type="button" 
+      <a href="javascript:void(0)" *ngIf="this.workOrderDetails?.plannedDate!=null" (click)="openJSA(workOrderDetails.workOrderId)" pTooltip="JSA Details" tooltipPosition="bottom" type="button" 
                                  class="px-2  m-r-3"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-list" aria-hidden="true"></i>
-                                </a> <small>JSA Detail</small>    
+                                </a> <small *ngIf="this.workOrderDetails?.plannedDate!=null">JSA Detail</small>    
       </div>
     </div>
   </div> 
