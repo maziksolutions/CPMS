@@ -533,4 +533,21 @@ formatRemarks(remarks: string): string {
   if (!remarks) return '';
   return remarks.replace(/-\s*/g, '<br>- ');
 }
+
+checkDates() {
+  const fromDate = this.msfm.fromDate.value;
+  const toDate = this.msfm.toDate.value;
+
+  if (fromDate && toDate) {
+    const from = new Date(fromDate);
+    const to = new Date(toDate);
+
+    if (to < from) {
+      this.swal.info('To date must be greater than or equal to From date');
+      this.msfm.toDate.setValue(null);
+    }
+  }
+}
+
+
 }
