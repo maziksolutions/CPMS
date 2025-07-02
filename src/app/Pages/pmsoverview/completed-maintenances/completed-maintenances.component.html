@@ -708,7 +708,7 @@
     <div class="col-sm">      
       <fieldset class="form-group mb-0">
         <select class="form-control form-small form-select" id="basicSelect"  maxlength="500" formControlName="frequencyType">
-          <option value="" selected="" disabled>Select Frequency</option>
+          <option value="" selected="" disabled>Select Frequency Type</option>
           <option value="Hourly">Counter Based</option>
           <option value="Weekly">Weekly</option>
           <option value="Monthly">Monthly</option>
@@ -716,7 +716,27 @@
         </select>
       </fieldset>
     </div>
-    <div class="col-sm"> </div>
+  <div class="col-sm">
+              <!-- <label>Frequency</label> -->
+              <fieldset class="form-group mb-0">
+                <input class="form-control form-small" min="0" type="number" placeholder="Frequency"
+                  formControlName="frequency">
+              </fieldset>
+            </div>
+  </div>
+  <div class="row g-3 mb-3" >
+    <div class="col-sm">
+              <label>From date</label>
+              <fieldset class="form-group mb-0">
+                <input class="form-control datetimepicker form-small m-r-10" type="date" formControlName="fromDate">
+              </fieldset>
+            </div>
+            <div class="col-sm">
+              <label>To date</label>
+              <fieldset class="form-group mb-0">
+                <input class="form-control datetimepicker form-small m-r-5" type="date" formControlName="toDate">
+              </fieldset>
+            </div>
   </div>
   <div class="row g-3 mb-3" >
     <div class="col-sm">        

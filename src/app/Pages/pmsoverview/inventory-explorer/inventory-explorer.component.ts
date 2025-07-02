@@ -110,7 +110,6 @@ export class InventoryExplorerComponent {
     private vesselManagementService: VesselManagementService, private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
-    debugger
     $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
     if (this.targetLoc === 'Office') {
@@ -277,7 +276,7 @@ export class InventoryExplorerComponent {
   get sfvc() { return this.searchFormViewCart.controls };
 
   ngAfterViewInit() {
-    debugger
+    
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(this.VesselId);
@@ -298,7 +297,7 @@ export class InventoryExplorerComponent {
         this.roleId = res.roleId;
       },
       error: err => {
-        debugger
+        
         this.swal.error(err)
       }
     })
@@ -457,7 +456,7 @@ export class InventoryExplorerComponent {
 
   //#region Search Filtration...
   clearSearchInput(type) {
-    debugger
+    
     this.ssfm.keyword.setValue('');
     this.sfm.keyword.setValue('');
     this.pageTotal = 0;
@@ -483,7 +482,7 @@ export class InventoryExplorerComponent {
     }
   }
   applyFilter(query: string) {
-    debugger
+    
     this.isKeywordSearch = true
     if (this.SearchPagination) {
       this.SearchReset()
@@ -561,7 +560,7 @@ export class InventoryExplorerComponent {
   }
 
   pageChanged(event: any, type, shipId) {
-    debugger
+    
     if (!event) return;
 
     if (this.SearchPagination) {
@@ -601,7 +600,7 @@ export class InventoryExplorerComponent {
     }
   }
   loadlistAssembliesByKeyword(shipId: any) {
-    debugger
+    
     this.selection = [];
 
     // Common setup
@@ -690,7 +689,7 @@ export class InventoryExplorerComponent {
 
   //#region Load Component Hierarchy
   loadComponenthierarchy(id, type) {
-    debugger
+    
     this.selection = [];
     this.isStore = false;
     if (this.SearchPagination) {
@@ -759,7 +758,7 @@ export class InventoryExplorerComponent {
     this.ssfm.excel.setValue('False');
     this.shipmasterService.getItemsByLocation(this.SpareSearchForm.value).subscribe({
       next: (response) => {
-        debugger
+        
         if (response.status) {
           this.dataSource = response.data;
           this.pageTotal = response.total;
@@ -778,7 +777,7 @@ export class InventoryExplorerComponent {
 
   //#region Load Store Items
   loadStores(shipId: any, groupId: any) {
-    debugger
+    
     this.pageStoreTotal = 0;
     this.pageStoreTotalSideSearch = 0;
     if (this.SearchPagination) {
@@ -832,7 +831,7 @@ export class InventoryExplorerComponent {
   }
 
   LoadHierarchy(type: any) {
-    debugger
+    
     this.dataSource = [];
     this.dataSourceStore = [];
     this.dropType = type;
@@ -1739,7 +1738,7 @@ export class InventoryExplorerComponent {
       })
   }
   SearchStoreSubmit() {
-    debugger
+    
     this.activeAssembly = 0;
     this.storesfm.pageNumber.setValue(this.currentPageStore);
     this.storesfm.pageSize.setValue(this.pageSizeStores);
@@ -1748,7 +1747,7 @@ export class InventoryExplorerComponent {
     this.shipmasterService.InventoryStoreSearch(this.StoreSideSearchForm.value)
       .subscribe({
         next: (response) => {
-          debugger
+          
           this.SearchPaginationStore = true;
           this.dataSourceStore = response.data;
           this.pageStoreTotal = response.total;
@@ -2050,7 +2049,7 @@ export class InventoryExplorerComponent {
     return to > this.totalCartRecords ? this.totalCartRecords : to;
   }
   addToCartItem() {
-    debugger
+    
     if (this.cartItemSelected.length == null || this.cartItemSelected.length == 0) {
       this.swal.info('Select at least one row')
       return;
@@ -2094,7 +2093,7 @@ export class InventoryExplorerComponent {
     this.stfm.excel.setValue('False');
     this.shipmasterService.getStoresByKeyword(this.StoreSearchForm.value).subscribe({
       next: (response) => {
-        debugger
+        
         this.AddToCartDatasource = response.data;
         this.totalCartRecords = response.total
         this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
@@ -2106,7 +2105,7 @@ export class InventoryExplorerComponent {
     })
   }
   loadSpareForAddCart(shipId, groupId) {
-    debugger
+    
     this.pageStoreTotal = 0; this.isStore = false;
     this.ngxUiLoaderService.start();
     this.page = 1; this.currentPage = 0;

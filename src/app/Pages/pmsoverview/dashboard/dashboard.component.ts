@@ -71,8 +71,7 @@ ngAfterViewInit()
 }
 
 SearchData()
-{  
-  
+{   
     
     if(localStorage.getItem('searchVessel'))
     {
@@ -185,13 +184,13 @@ onvesselSelect(event: any) {
              borderColor: documentStyle.getPropertyValue('--black-500'),
              tension: 0.4
            },
-         {
+           {
           label: 'Company Max. TMSA KPI level (%)',
           data: data.map(x=>x.companyTMSA),
           fill: false,
           borderColor: documentStyle.getPropertyValue('--green-500'),
           tension: 0.4
-      }
+            }
         ]
     };
      }

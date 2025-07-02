@@ -591,6 +591,7 @@ export class WelcomeComponent implements OnInit {
   }
 
   routeToQHSE() {
+    
     window.open(this.qhseUrl)
     // const token = localStorage.getItem('jwtToken');
     // const userId = localStorage.getItem('userId');
