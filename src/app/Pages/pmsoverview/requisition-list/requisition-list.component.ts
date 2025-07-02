@@ -79,6 +79,7 @@ selectedPMSReqIds: number[] = [];
   OrderTypeData: any; AssigneeDisplay: string; categoryDisplay: string; fromDateDisplay: string | null;
   ToDateDisplay: string | null; TypeDataDisplay: string; HazCriDisplay: string | null;
   fullDatasource: any[] = []; filterData: any[] = []; filterPageTotal: number = 0;
+  TempDataDisplay: string;
 
   constructor(private activeroute: ActivatedRoute, private route: Router, private fb: FormBuilder, private sideNavService: SideNavService,
     private authStatusService: AuthStatusService, private routeService: RouteService, private filterService: FilterService,
@@ -162,6 +163,7 @@ selectedPMSReqIds: number[] = [];
       pageNumber: [''],
       status: ['0'],
       isOpen: ['0'],
+      isTemp: ['0'],
       pageSize: [this.pageSize],
       keyword: [''],
       excel: [''],
@@ -545,9 +547,11 @@ selectedPMSReqIds: number[] = [];
     this.sfm.fromDate.setValue(form.value.fromDate);
     this.sfm.category.setValue(form.value.category);
     this.sfm.isOpen.setValue(form.value.isOpen);
+    this.sfm.isTemp.setValue(form.value.isTemp);
     this.sfm.hazCri.setValue(form.value.hazCri)
 
     localStorage.setItem('isOpen', form.value.isOpen);
+    localStorage.setItem('isTemp', form.value.isTemp);
     localStorage.setItem('Category', form.value.category);
     localStorage.setItem('hazCri', form.value.hazCri);
 
@@ -645,6 +649,10 @@ selectedPMSReqIds: number[] = [];
       this.sfm.isOpen.setValue(localStorage.getItem('isOpen'));
     }
 
+    if (localStorage.getItem('isTemp')) {
+      this.sfm.isTemp.setValue(localStorage.getItem('isTemp'));
+    }
+
     if (localStorage.getItem('fromDate')) {
       this.fromDateDisplay = localStorage.getItem('fromDate')
     }
@@ -672,6 +680,13 @@ selectedPMSReqIds: number[] = [];
     }
     else {
       this.TypeDataDisplay = "All Data"
+    }
+
+   if (this.sfm.isTemp.value == "1") {
+      this.TempDataDisplay = "Temporary Requisition"
+    }
+    else {
+      this.TempDataDisplay = ""
     }
 
     this.sfm.excel.setValue('');
@@ -1015,6 +1030,7 @@ ENDSEC;`;
     localStorage.removeItem('Category');
     localStorage.removeItem('CategoryName');
     localStorage.removeItem('isOpen');
+    localStorage.removeItem('isTemp');
     localStorage.removeItem('hazCri');
 
     this.AssigneeValue = 0;
@@ -1025,6 +1041,7 @@ ENDSEC;`;
 
     this.sfm.hazCri.setValue('0');
     this.sfm.isOpen.setValue(0)
+    this.sfm.isTemp.setValue('0');
     this.sfm.fromDate.setValue(this.formatDate(firstDayOfYear))
     this.sfm.toDate.setValue(this.formatDate(today))
     this.sfm.assignee.setValue(this.userId)
@@ -1132,6 +1149,9 @@ ENDSEC;`;
     if (localStorage.getItem('isOpen')) {
       this.sfm.isOpen.setValue(localStorage.getItem('isOpen'));
     }
+    if (localStorage.getItem('isTemp')) {
+      this.sfm.isTemp.setValue(localStorage.getItem('isTemp'));
+    }
     if (localStorage.getItem('fromDate')) {
       this.fromDateDisplay = localStorage.getItem('fromDate')
     }
@@ -1154,6 +1174,14 @@ ENDSEC;`;
     else {
       this.TypeDataDisplay = "Close Data"
     }
+
+    if (this.sfm.isTemp.value == "1") {
+      this.TempDataDisplay = "Temporary Requisition"
+    }
+    else {
+      this.TempDataDisplay = ""
+    }
+
     this.sfm.excel.setValue('Excel');
 
     this.requisitionService.GetRequisitionMasterList(this.searchForm.getRawValue())
