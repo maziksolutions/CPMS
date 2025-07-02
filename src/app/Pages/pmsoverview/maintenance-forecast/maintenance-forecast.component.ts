@@ -4795,15 +4795,19 @@ export class MaintenanceForecastComponent implements OnInit {
       return '';
   }
 
+// formatRemarks(remarks: string): string {
+//   if (!remarks) return '';
+//   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
+//   return remarks;
+// }
 formatRemarks(remarks: string): string {
   if (!remarks) return '';
-  // Line break after each period `.`
-  // remarks = remarks.replace(/\.\s*/g, '.<br>');
 
-  // Line break before each dash `-`
-  remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
-  return remarks;
+  // Break input by dash and trim each part
+  const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+
+  // Rebuild with each item on new line prefixed by dash
+  return parts.map(part => `- ${part}`).join('<br>');
 }
-
 
 }
