@@ -57,7 +57,6 @@ import { VesselMaterialListComponent } from './vessel-material-list/vessel-mater
 import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
 import { NgxUiLoaderModule } from 'ngx-ui-loader';
 import { SideNavService } from 'src/app/services/sidenavi-service';
-import { DirectivesModule } from 'src/app/directives.module';
 import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
 
 @NgModule({

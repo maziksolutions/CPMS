@@ -379,6 +379,9 @@ export class ShipmasterService {
   getPositioninMaterial(type, vesselId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}GetPositioninMaterial/${type}/${vesselId}`, httpOptions);
   }
+  getShipSpareData(shipSpareId: number, vesselId) {
+    return this.httpClient.get<any[]>(`${this.linkurl}getShipSpareData?shipSpareId=${shipSpareId}&vesselId=${vesselId}`, httpOptions);
+  }
   //#endregion
 
 
@@ -602,21 +605,38 @@ export class ShipmasterService {
 
   //#region  Defect Management
 
-  getDefectList(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}
-      &Excel=${formData.excel}&DefectStatus=${formData.defectStatus}&DueStatus=${formData.dueStatus}`, httpOptions);
-  }
+  // getDefectList(formData): Observable<any> {
+  //   var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+  //   return this.httpClient.get<any[]>(`${this.linkurl}DefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+  //     &Status=${formData.status}&KeyWord=${formData.keyword}&Type=${formData.type}&VesselId=${vesselId}&FleetId=${formData.fleetId}
+  //     &Excel=${formData.excel}&DefectStatus=${formData.defectStatus}&DueStatus=${formData.dueStatus}`, httpOptions);
+  // }
+
+ getDefectList(formData: any): Observable<any> {
+  formData.vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+  return this.httpClient.get<any>(this.linkurl + 'DefectPaginate', { params: formData })
+    .pipe(catchError(this.handleError));
+}
+
+
+
   ReverseDefectStatus(defectId: any): Observable<string> {
     return this.httpClient.post<string>(this.linkurl + 'reverseDefectStatus/' + defectId, httpOptions);
   }
-  getSEPDefectList(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}SepDefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}
-      &isChanged=${formData.isChanged}&Type=${formData.type}`, httpOptions);
-  }
+  // getSEPDefectList(formData): Observable<any> {
+  //   var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+  //   return this.httpClient.get<any[]>(`${this.linkurl}SepDefectPaginate?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+  //     &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}
+  //     &isChanged=${formData.isChanged}&Type=${formData.type}`, httpOptions);
+  // }
+
+
+getSEPDefectList(formData: any): Observable<any> {
+  formData.vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+  return this.httpClient.get<any>(this.linkurl + 'SepDefectPaginate', { params: formData })
+    .pipe(catchError(this.handleError));
+}
+
   getSEPListByComp(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getSEPListByComp/${id}`, httpOptions);
   }

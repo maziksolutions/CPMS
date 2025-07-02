@@ -1965,8 +1965,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <!-- <small class="text-primary fw-bold">{{MaintenanceForecast?.safetyProcedure}}
                         </small> -->
                           <span *ngFor="let item of SafetyProcedureData">
-                            <label>{{item}}</label>
-                            &nbsp; </span>
+<div [innerHTML]="formatRemarks(item)"></div>
+                            <!-- <label>{{item}}</label> -->
+                         </span>
                         </div>
                         <h6>Operational Procedure</h6>
                         <div id='divOp'>
@@ -1974,8 +1975,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         </small> -->
 
                           <span *ngFor="let item of OperationalProcedureData">
-                            <label> {{item}}</label><br>
-                            &nbsp; </span>
+                            <div [innerHTML]="formatRemarks(item)"></div> </span>
                         </div>
                       </div>
                     </fieldset>
@@ -2483,14 +2483,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   <h6>Safety Procedure</h6>
                   <div id='divSaf'>
                     <span *ngFor="let item of SafetyProcedureData">
-                      <label>{{item}}</label>
-                      &nbsp; </span>
+                       <div [innerHTML]="formatRemarks(item)"></div>
+                      <!-- <label [innerHTML]="formatRemarks(item)"></label> -->
+                       </span>
                   </div>
                   <h6>Operational Procedure</h6>
                   <div id='divOp'>
                     <span *ngFor="let item of OperationalProcedureData">
-                      <label> {{item}}</label><br>
-                      &nbsp; </span>
+                          <div [innerHTML]="formatRemarks(item)"></div> </span>
                   </div>
                 </div>
               </div>

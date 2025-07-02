@@ -18,6 +18,16 @@ export class PurchaseMasterService {
   constructor(private httpClient: HttpClient) { }
 
   //#region  ModifiyColumn
+  GetOrCreateModifiedColumns(userId: string, tableName: string, headerList: { name: string; tooltip: string; index: number }[]):
+    Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetOrCreateModifiedColumns/${userId}/${tableName}`,
+      { headers: new HttpHeaders().set('HeaderName', JSON.stringify(headerList)) });
+  }
+
+  GetOrUpdateModifyColumn(formData: any): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}GetOrUpdateModifyColumn/`, formData, httpOptions);
+  }
+
   getModifyColumn(userId, tableName, HeaderName): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}GetModifyColumn/${userId}/${tableName}`,
       { headers: new HttpHeaders().set('HeaderName', JSON.stringify(HeaderName)) });

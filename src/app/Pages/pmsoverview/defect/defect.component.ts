@@ -663,6 +663,7 @@
     //#region  Defect
   
     loadDefectData(status: number) {
+      this.ngxUiLoaderService.start();
       this.selectionDefect = [];
       this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
       this.defectForm.controls.pageSize.setValue(this.rowsDefect);
@@ -687,7 +688,8 @@
       this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
       this.defectForm.controls.excel.setValue('False');
       this.defectForm.controls.type.setValue('Defect');
-      this.shipmasterService.getDefectList(this.defectForm.value)
+      const formData = this.defectForm.value;
+      this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
           this.defectFlag = status;
           this.dataSourceDefect = response.data;
@@ -707,6 +709,7 @@
         this.criticalOverdueDefectCount = response.total.criticalOverdueDefectCount;
         this.criticalCompletedDefectCount = response.total.criticalCompletedDefectCount;
         this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
+         this.ngxUiLoaderService.stop();
         });
     }
   
@@ -1203,6 +1206,7 @@
   //#region Defect Postpone
   
   loadDefectPostpone(status: number) {
+    this.ngxUiLoaderService.start();
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -1224,6 +1228,7 @@
         this.postponeDefectsDataSource = response.data;
         this.postponeDefectPageTotal = response.total;
         //this.JobPostponeId = response.data.jobPostponeId;
+        this.ngxUiLoaderService.stop();
       },
   
   

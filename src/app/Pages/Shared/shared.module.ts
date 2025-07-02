@@ -8,6 +8,7 @@ import { StrictNumberOnlyDirective } from './StrictNumberOnlyDirective';
 import { TruncateWordsPipe } from './truncate-words.pipe';
 import { StrictDecimalNumberDirective } from './strict-decimal-number-directive';
 import { DirectivesModule } from 'src/app/directives.module';
+import { HighlightPipe } from './highlight.pipe';
 
 
 
@@ -17,6 +18,7 @@ import { DirectivesModule } from 'src/app/directives.module';
     StrictNumberOnlyDirective,
     StrictDecimalNumberDirective,
     TruncateWordsPipe,
+    HighlightPipe
   ],
   imports: [
     CommonModule,
@@ -28,7 +30,8 @@ import { DirectivesModule } from 'src/app/directives.module';
     SidenaviRightComponent,
     StrictNumberOnlyDirective,
     StrictDecimalNumberDirective,
-    TruncateWordsPipe
+    TruncateWordsPipe,
+    HighlightPipe
   ]
 })
 export class CustomSharedModule { }
