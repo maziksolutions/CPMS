@@ -34,7 +34,8 @@
               <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
               <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
               {{TypeDataDisplay}}
-              {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}})
+              {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}}
+              {{TempDataDisplay == '0' ? '' : ',' + TempDataDisplay}})
             </p>
           </h5>
         </div>
