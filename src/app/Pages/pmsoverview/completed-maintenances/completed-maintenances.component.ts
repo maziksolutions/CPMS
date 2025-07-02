@@ -41,7 +41,7 @@ componentData:any[]; rowsSearch: number = 200;
 maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9'; 
 dropdownComponentSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectDirectComponent: string[] = [];responsibilities:any[];
-
+today: string;
 dropdownResponsibiltySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectResponsibilityDirect: string[] = [];
 jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
@@ -112,6 +112,8 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
         itemsShowLimit: 1,
         allowSearchFilter: true
       };
+      const now = new Date();
+  this.today = now.toISOString().split('T')[0];
       this.loadRights(); 
     
       //this.loadFleetVessels();
