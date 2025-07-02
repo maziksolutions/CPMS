@@ -728,13 +728,13 @@
     <div class="col-sm">
               <label>From date</label>
               <fieldset class="form-group mb-0">
-                <input class="form-control datetimepicker form-small m-r-10" type="date" formControlName="fromDate">
+                <input #date class="form-control datetimepicker form-small m-r-10" [max]="today" type="date" formControlName="fromDate" (change)="checkDates()">
               </fieldset>
             </div>
             <div class="col-sm">
               <label>To date</label>
               <fieldset class="form-group mb-0">
-                <input class="form-control datetimepicker form-small m-r-5" type="date" formControlName="toDate">
+                <input class="form-control datetimepicker form-small m-r-5" (change)="checkDates()" [max]="today" type="date" formControlName="toDate">
               </fieldset>
             </div>
   </div>
