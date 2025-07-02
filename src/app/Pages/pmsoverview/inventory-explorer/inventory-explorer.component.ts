@@ -957,13 +957,19 @@ export class InventoryExplorerComponent {
   }
   onPageChangeStore(event: any, shipId) {
     this.VesselId = shipId;
-    if (event == undefined) {
+    if (this.SearchPaginationStore) {
+      this.currentPageStore = event.page;
+      this.pageSizeStores = event.rows;
+      this.SearchStoreSubmit()
+    } else {
+      if (event == undefined) {
 
-    }
-    else {
-      this.pageSizeStore = event.rows;
-      this.pageNumberStore = event.page;
-      this.loadStores(this.VesselId, this.GroupId)
+      }
+      else {
+        this.pageSizeStore = event.rows;
+        this.pageNumberStore = event.page;
+        this.loadStores(this.VesselId, this.GroupId)
+      }
     }
   }
   //Load Assembly  related Spares
