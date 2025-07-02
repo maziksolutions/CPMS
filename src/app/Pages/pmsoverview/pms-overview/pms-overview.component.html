@@ -1937,17 +1937,19 @@
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
                     <div class='divProc' style="min-height: 300px;">
-                      <h6>Document Reference</h6>
+                      <h5>Document Reference</h5>
                       <div id='divSaf'>
                         <span>
-                          <label>{{MaintenanceForecast?.documentReference}}</label>
-                          &nbsp; </span>
+                          <div [innerHTML]="formatRemarks(MaintenanceForecast?.documentReference)"></div></span>
+                          <!-- <label>{{MaintenanceForecast?.documentReference}}</label>
+                           </span> -->
                       </div>
-                      <h6>Procedure Reference</h6>
+                      <h5>Procedure Reference</h5>
                       <div id='divOp'>
                         <span>
-                          <label> {{MaintenanceForecast?.scheduleReference}}</label><br>
-                          &nbsp; </span>
+                           <div [innerHTML]="formatRemarks(MaintenanceForecast?.scheduleReference)"></div>
+                          <!-- <label> {{MaintenanceForecast?.scheduleReference}}</label><br> -->
+                           </span>
                       </div>
                     </div>
                   </fieldset>

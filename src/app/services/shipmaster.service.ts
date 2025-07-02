@@ -950,16 +950,21 @@ getSEPDefectList(formData: any): Observable<any> {
   // GetWorkOrderList(formData): Observable<any> {
   //   return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   //  }
-  GetCompletedWorkOrderList(formData): Observable<any> {
+  // GetCompletedWorkOrderList(formData): Observable<any> {
+  //   var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+
+  //   return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}
+  //     &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+  // }
+GetCompletedWorkOrderList(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderLists?PageNumber=${formData.pageNumber}
+    return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderListBySP?PageNumber=${formData.pageNumber}
       &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   }
-
   MaintenanceHistorySearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearch?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}`, httpOptions);
   }
   CompletedJobsSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vessel;

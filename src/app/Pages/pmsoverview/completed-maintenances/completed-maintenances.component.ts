@@ -81,6 +81,9 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
         jobTypeId: [''],
         jobGroupId: [''],
         frequencyType: [''],
+        frequency: [''],
+        fromDate: [''],
+        toDate: [''],
         componentCritical: [''],
         maintenanceCritical: [''],
         pageNumber: [''],
@@ -405,8 +408,12 @@ ResetSearch(){
   this.msfm.responsibilityIds.setValue([]);
   this.msfm.components.setValue([]);
   this.msfm.jobTypeId.setValue('');
-    this.msfm.jobGroupId.setValue('');
-    this.msfm.frequencyType.setValue('');
+  this.msfm.jobGroupId.setValue('');
+  this.msfm.frequencyType.setValue('');
+  this.msfm.frequency.setValue('');
+  this.msfm.fromDate.setValue('');
+  this.msfm.toDate.setValue('');
+     
     this.ComponentCritical=false;
     this.MaintenanceCritical=false;
     this.msfm.filterType.setValue('9');
