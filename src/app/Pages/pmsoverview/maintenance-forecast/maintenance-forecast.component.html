@@ -2174,7 +2174,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         -{{planCrew.shipComponentCode}}
                       </td>
                       <td>
-                        <input type="date" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
+                        <input type="date" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
                           style="border: 1px solid red;" class="form-control form-small abcd">
                       </td>
                       <td>
