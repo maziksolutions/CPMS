@@ -37,7 +37,7 @@
             <option value="DirectCompleted">Direct Completed Maintenance</option>
             <option value="MaintenanceToPlan">Maintenance To Plan</option>
           </select>
-
+&nbsp;
 
               <input type="text" class="form-control form-small" placeholder="Search" 
                 style="border-top-right-radius: 0; border-bottom-right-radius: 0px" (keydown.enter)="filteredData()"
@@ -113,7 +113,7 @@
                       </th>
                       <th pSortableColumn="positionName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
-                            Responisbility
+                            Responsibility 
                           <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
                           <p-sortIcon field="positionName"></p-sortIcon>
                         </div>      
@@ -728,13 +728,13 @@
     <div class="col-sm">
               <label>From date</label>
               <fieldset class="form-group mb-0">
-                <input class="form-control datetimepicker form-small m-r-10" type="date" formControlName="fromDate">
+                <input #date required class="form-control datetimepicker form-small m-r-10" [max]="today" type="date" formControlName="fromDate" (change)="checkDates()">
               </fieldset>
             </div>
             <div class="col-sm">
               <label>To date</label>
               <fieldset class="form-group mb-0">
-                <input class="form-control datetimepicker form-small m-r-5" type="date" formControlName="toDate">
+                <input required class="form-control datetimepicker form-small m-r-5" (change)="checkDates()" [max]="today" type="date" formControlName="toDate">
               </fieldset>
             </div>
   </div>

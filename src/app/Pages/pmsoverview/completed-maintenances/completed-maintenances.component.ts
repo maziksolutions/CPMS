@@ -41,13 +41,13 @@ componentData:any[]; rowsSearch: number = 200;
 maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9'; 
 dropdownComponentSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectDirectComponent: string[] = [];responsibilities:any[];
-
+today: string;
 dropdownResponsibiltySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectResponsibilityDirect: string[] = [];
 jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
 SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;currentPageSearch = 0;PageTotalSearch:number=0;
 //#endregion
-
+FormattedFromDate:any;FormattedToDate:any
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,
     private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,private ngxUiLoaderService: NgxUiLoaderService) { }
     ngOnInit(): void {
@@ -58,7 +58,19 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
         this.swal.infoPopUp("Your session has expired. please log in again to continue")
         this.router.navigateByUrl('/login');
       }
-  
+    const currentDate = new Date();
+    const pastDate = new Date();
+    pastDate.setMonth(currentDate.getMonth() - 6);
+
+this.today = this.formatDate(currentDate);
+    const formattedFromDate = this.formatDate(pastDate);
+    const formattedToDate = this.formatDate(currentDate);
+this.FormattedFromDate = this.formatDate(pastDate);
+   this.FormattedToDate = this.formatDate(currentDate);
+
+    // futureDate.setMonth();
+    //  this.maintenanceHistorySearchForm.controls.fromDate.setValue(fromDate);
+    //    this.maintenanceHistorySearchForm.controls.toDate.setValue(toDate);
       this.targetLoc=environment.location;     
       this.searchForm = this.fb.group({
         pageNumber: [''],
@@ -82,8 +94,8 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
         jobGroupId: [''],
         frequencyType: [''],
         frequency: [''],
-        fromDate: [''],
-        toDate: [''],
+        fromDate: [formattedFromDate],
+        toDate: [formattedToDate],
         componentCritical: [''],
         maintenanceCritical: [''],
         pageNumber: [''],
@@ -112,6 +124,8 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
         itemsShowLimit: 1,
         allowSearchFilter: true
       };
+      const now = new Date();
+  this.today = now.toISOString().split('T')[0];
       this.loadRights(); 
     
       //this.loadFleetVessels();
@@ -146,7 +160,7 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
       
       this.searchForm.controls.fleetId.setValue('0');
       this.searchForm.controls.vesselId.setValue('0');
-       
+      
     }
     get sfm() { return this.searchForm.controls };
     get msfm() { return this.maintenanceHistorySearchForm.controls };
@@ -162,7 +176,12 @@ SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;current
           
     //   }
     // }
-
+formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = ('0' + (date.getMonth() + 1)).slice(-2);
+    const day = ('0' + date.getDate()).slice(-2);
+    return `${year}-${month}-${day}`;
+  }
     loadattachment(id) {    
       this.shipmasterService.getmattachment(0, 'Work Order', id)
         .subscribe(response => {
@@ -411,8 +430,8 @@ ResetSearch(){
   this.msfm.jobGroupId.setValue('');
   this.msfm.frequencyType.setValue('');
   this.msfm.frequency.setValue('');
-  this.msfm.fromDate.setValue('');
-  this.msfm.toDate.setValue('');
+  this.msfm.fromDate.setValue(this.FormattedFromDate);
+  this.msfm.toDate.setValue(this.FormattedToDate);
      
     this.ComponentCritical=false;
     this.MaintenanceCritical=false;
@@ -531,4 +550,27 @@ formatRemarks(remarks: string): string {
   if (!remarks) return '';
   return remarks.replace(/-\s*/g, '<br>- ');
 }
+
+checkDates() {
+  const fromDate = this.msfm.fromDate.value;
+  const toDate = this.msfm.toDate.value;
+
+  if (fromDate && toDate) {
+    const from = new Date(fromDate);
+    const to = new Date(toDate);
+
+    if (to < from) {
+      this.swal.info('To date must be greater than or equal to From date');
+      this.msfm.toDate.setValue(null);
+    }
+  }
+if(fromDate=='' || toDate==''){
+  this.msfm.fromDate.setValue(this.FormattedFromDate);
+   this.msfm.toDate.setValue(this.FormattedToDate);
+  return;
+}
+
+}
+
+
 }

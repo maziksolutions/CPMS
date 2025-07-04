@@ -192,7 +192,7 @@ export class MaintenanceForecastComponent implements OnInit {
   jobGroups: any;
   priorities: any;
   jsaData: any;
-  jsaJobData: any;
+  jsaJobData: any;todayDirect: string;
   WorkOrderNo: any;
   directPageCalenTotal: number = 0;
   dateRange: number;
@@ -309,6 +309,9 @@ export class MaintenanceForecastComponent implements OnInit {
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
     this.UserId = this.authStatusService.userId();
+
+const currentDate = new Date();
+this.todayDirect = this.formatDate(currentDate);
     // if (localStorage.getItem('JC') == 'True')
     // {
     //   $('#tab3').addClass('active show'); 
@@ -4809,5 +4812,10 @@ formatRemarks(remarks: string): string {
   // Rebuild with each item on new line prefixed by dash
   return parts.map(part => `- ${part}`).join('<br>');
 }
-
+formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = ('0' + (date.getMonth() + 1)).slice(-2);
+    const day = ('0' + date.getDate()).slice(-2);
+    return `${year}-${month}-${day}`;
+  }
 }

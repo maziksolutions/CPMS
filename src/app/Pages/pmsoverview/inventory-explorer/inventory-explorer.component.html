@@ -938,7 +938,7 @@
   </div>
 </div>
 
-<div class="modal fade" id="addStoreReconciliation" tabindex="-1" role="dialog"
+<!-- <div class="modal fade" id="addStoreReconciliation" tabindex="-1" role="dialog"
   aria-labelledby="authentication-modal-label" aria-hidden="true">
   <div class="modal-dialog modal-xl mt-6" role="document">
     <div class="modal-content border-0">
@@ -959,9 +959,6 @@
                     class="fas fa-ban"></i></button>
               </div>
             </div>
-            <!-- <h5 class="modal-title" id="changePassLabel">Stock Reconciliation -->
-            <!-- <small class="font-small">All fields marked with * are required</small> -->
-            <!-- </h5> -->
           </div>
         </div>
         <div class="modal-body" style="font-weight: 400;">
@@ -1007,15 +1004,11 @@
           </div>
         </div>
         <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
-          <!-- <button type="button" class="btn btn-secondary"  data-mdb-dismiss="modal">
-            Close
-          </button>
-          <button type="submit" (click)="SubmitStockReconciliation(ship.value)" class="btn btn-primary">Save</button> -->
         </div>
       </form>
     </div>
   </div>
-</div>
+</div> -->
 
 <!-- addStoreToCart -->
 <div class="modal fade" id="addToCartModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
@@ -2053,11 +2046,11 @@
   </div>
 </div>
 
-<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" (click)="SideNavLoad(type.value)">
   <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
     <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
       <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
     </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"
-      (click)="SideNavLoad(type.value)">Search</small>
+      >Search</small>
   </div>
 </a>
