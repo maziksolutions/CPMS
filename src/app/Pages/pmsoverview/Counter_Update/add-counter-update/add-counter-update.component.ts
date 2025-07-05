@@ -314,7 +314,7 @@ export class AddCounterUpdateComponent {
   }
 
   compareDesc( a, b ) {
-    return b.counterUpdateId - a.counterUpdateId
+    return b.counterUpdateDate - a.counterUpdateDate
   }
 
 
