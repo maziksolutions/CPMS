@@ -322,11 +322,17 @@ if(this.targetLoc=='Vessel'){
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
         if (response.status) {
-          this.checkValue();
+          
           this.defectForm.patchValue(response.data);
           this.isPostponeDefect = response.data.isPostpone;
           this.defectNumber = response.data.defectNumber;
           this.defectStatus = response.data.defectStatus;
+         if (response.data.jobAssignedType=='Vessel' || this.targetLoc == 'Vessel'){
+          this.VesselSelect == true;
+         }else{
+this.VesselSelect == false;
+         }
+         this.checkValue();
           if(response.data.shipComponentId != null){
           this.shipComponentName = response.data.shipComponentMaster.shipComponentName;
         }

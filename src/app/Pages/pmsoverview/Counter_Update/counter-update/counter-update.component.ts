@@ -73,8 +73,8 @@ export class CounterUpdateComponent implements OnInit {
     this.CounterId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id= atob(this.route.snapshot.paramMap.get('id')!); 
 
-    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);  
-    this.VesselGroupId = atob(this.route.snapshot.paramMap.get('vesselGroupId')!);
+    // this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);  
+    // this.VesselGroupId = atob(this.route.snapshot.paramMap.get('vesselGroupId')!);
    
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -196,7 +196,7 @@ export class CounterUpdateComponent implements OnInit {
     this.sfm.pageSize.setValue(this.rows);
     }
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.sfm.fleetId.value);
+    this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
 
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()));

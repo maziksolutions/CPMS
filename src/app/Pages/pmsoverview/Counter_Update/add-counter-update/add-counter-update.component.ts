@@ -314,12 +314,12 @@ export class AddCounterUpdateComponent {
   }
 
   compareDesc( a, b ) {
-    return b.counterUpdateId - a.counterUpdateId
+    return b.counterUpdateDate - a.counterUpdateDate
   }
 
 
 compare( a, b ) {
-  return a.counterUpdateId - b.counterUpdateId
+  return a.counterUpdateDate - b.counterUpdateDate
 }
   LoadCounterChart(x: any) {       
     this.newdata= x.sort(this.compare);

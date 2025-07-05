@@ -3115,6 +3115,7 @@ this.todayDirect = this.formatDate(currentDate);
   //#region  Work Order
 
   loadWorkOrder(status: number) {
+    this.ngxUiLoaderService.start();
     (document.getElementById('calenderWO') as HTMLElement).classList.remove("show");
     this.VesselId = localStorage.getItem('searchVessel');
     if (localStorage.getItem('searchVessel')) {
@@ -3140,6 +3141,7 @@ this.todayDirect = this.formatDate(currentDate);
         this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
         this.dataWorkOrder = response.data;
         this.workOrderPageTotal = response.total;
+        this.ngxUiLoaderService.stop();
       },
         (error) => {
           console.log(error);
@@ -3877,6 +3879,7 @@ this.todayDirect = this.formatDate(currentDate);
   //#region  Job Postpone Tab
 
   loadJobPostpone(status: number) {
+    this.ngxUiLoaderService.start();
     (document.getElementById('calenderPostpone') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -3901,6 +3904,7 @@ this.todayDirect = this.formatDate(currentDate);
         this.postponeDataSource = response.data;
         this.postponePageTotal = response.total;
         //this.JobPostponeId = response.data.jobPostponeId;
+        this.ngxUiLoaderService.stop();
       },
 
 

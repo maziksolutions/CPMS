@@ -299,7 +299,7 @@
             <h6 class="text-900 mb-1">Job Assigned On</h6>
 
             <select class="form-control form-small form-select" (change)="checkValue()"
-              formControlName="jobAssignedType" required>
+              formControlName="jobAssignedType" required [(ngModel)]="VesselSelect">
               <option value="" disabled>Select</option>
               <option value="Vessel">Vessel</option>
               <option value="Office">Office</option>
