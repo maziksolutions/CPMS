@@ -183,7 +183,7 @@
                 </a>
               </div>
             </div>
-            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Purchase_View}">
+            <div class="col-md mt-6 mt-lg-0" [ngClass]="{'hide': !Purchase_View}" *ngIf="targetLoc=='Office'">
               <div class="card card-span h-100">
                 <a (click)="routeToPurchase()" type="button">
                   <div class="card-span-img"><span class="fas fa-money-check-alt fs-3 text-primary"></span></div>
