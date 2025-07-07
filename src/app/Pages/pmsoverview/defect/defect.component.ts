@@ -251,6 +251,7 @@
         this.VesselId = environment.vesselId;
         this.vesselName = environment.vesselname;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
+        this.defectForm.controls.vesselId.setValue(environment.vesselId);
       }
       
       this.loadFleetVessels();
@@ -262,6 +263,8 @@
       this.loadPriority();  
       this.searchForm.controls.fleetId.setValue('0');
       this.searchForm.controls.vesselId.setValue('0');
+      this.defectForm.controls.fleetId.setValue('0');
+      this.defectForm.controls.vesselId.setValue('0');
       this.defectForm.controls.defectStatus.setValue('All');
       this.defectForm.controls.dueStatus.setValue('All');
     }  
@@ -292,6 +295,7 @@
       else {   
        // this.loadUserFleetData();    
        this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
+       this.defectForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));  
        if (localStorage.getItem('DefPost') == 'True') {
        this.loadDefectPostpone(0);
        }
@@ -304,7 +308,7 @@
 
     get sfm() { return this.searchForm.controls };
     get datfm() { return this.defectAttachmentfrm.controls };
-    // get dfm() { return this.defectForm.controls };
+     get dfm() { return this.defectForm.controls };
     get dpfm() { return this.defectPostponeForm.controls }; 
     
     //#endregion
@@ -626,6 +630,7 @@
   
     filteredVessels() {
       this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.dfm.fleetId.setValue(localStorage.getItem('searchFleet'));
       this.VesselId = localStorage.getItem('searchVessel');
       var vesselList = localStorage.getItem('vesselList');
       //var vesselList =  this.myFleet.filter(x => x.userFleetId == id)[0]["vessels"];
@@ -664,13 +669,23 @@
   
     loadDefectData(status: number) {
       this.ngxUiLoaderService.start();
+    if (this.Id != '0') {
+      this.defectForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
+      this.pageNumber = this.dfm.pageNumber.value;
+      this.rows = this.dfm.pageSize.value;
+      this.Id = '0';
+      this.defectForm.controls.excel.setValue('False');
+      this.defectForm.controls.type.setValue('Defect');
+    }
+
+
       this.selectionDefect = [];
       this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
       this.defectForm.controls.pageSize.setValue(this.rowsDefect);
       //this.defectForm.controls.rights.setValue(this.showHiddenRights);
       if (localStorage.getItem('searchVessel')) {
         this.defectForm.controls.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
       if (localStorage.getItem('searchFleet')) {
@@ -688,6 +703,7 @@
       this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
       this.defectForm.controls.excel.setValue('False');
       this.defectForm.controls.type.setValue('Defect');
+      localStorage.setItem('searchData', JSON.stringify(this.defectForm.getRawValue()))
       const formData = this.defectForm.value;
       this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
@@ -1207,6 +1223,16 @@
   
   loadDefectPostpone(status: number) {
     this.ngxUiLoaderService.start();
+
+if (this.Id != '0') {
+      this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchDataPostpone') as string));
+      this.pageNumberDefectPostpone = this.sfm.pageNumber.value;
+      this.rowsDefectPostpone = this.sfm.pageSize.value;
+      this.Id = '0';
+      this.searchForm.controls.excel.setValue('False');
+    }
+
+
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -1221,6 +1247,7 @@
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
+      localStorage.setItem('searchDataPostpone', JSON.stringify(this.searchForm.getRawValue()))
     this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
       .subscribe((response) => {
         this.flagDefectPostpone = status;
