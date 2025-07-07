@@ -205,14 +205,14 @@ if(this.targetLoc=='Vessel'){
 
      $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
-    $("select").attr("disabled", true);
+    // $("select").attr("disabled", true);
     $('#compLoadAttach').prop('disabled', false);
     $("textarea").attr("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
     $("#btnBack").attr("disabled", false);
-    $("#headerVessel").prop("disabled", false);
-    $("#headerFleet").prop("disabled", false);
+    // $("#headerVessel").prop("disabled", false);
+    // $("#headerFleet").prop("disabled", false);
     // $("#remarks").prop("disabled", false);
     $("#rectifiedDate").prop("disabled", false);
     
@@ -322,11 +322,17 @@ if(this.targetLoc=='Vessel'){
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
         if (response.status) {
-          this.checkValue();
+          
           this.defectForm.patchValue(response.data);
           this.isPostponeDefect = response.data.isPostpone;
           this.defectNumber = response.data.defectNumber;
           this.defectStatus = response.data.defectStatus;
+         if (response.data.jobAssignedType=='Vessel' || this.targetLoc == 'Vessel'){
+          this.VesselSelect == true;
+         }else{
+this.VesselSelect == false;
+         }
+         this.checkValue();
           if(response.data.shipComponentId != null){
           this.shipComponentName = response.data.shipComponentMaster.shipComponentName;
         }
@@ -1672,5 +1678,8 @@ ReverseDefectStatus(){
         })
       }
     }) 
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

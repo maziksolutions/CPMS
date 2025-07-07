@@ -4,7 +4,7 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
-import { moduleEnum, pmsMasterNavEnum, pmsStepEnum, registerNavEnum } from 'src/app/Pages/Shared/rights-enum';
+import { configurationEnum, moduleEnum, pmsMasterNavEnum, pmsOverviewEnum, pmsStepEnum, registerNavEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
@@ -28,9 +28,18 @@ export class SiteLayoutComponent implements OnInit {
   isDropdownEnabled: boolean = false; userId: any; moduleAccess: any; PMS_View: boolean = false; QHSE_View: boolean = false;
   masterMenus: string[] = Object.keys(registerNavEnum).map(key => registerNavEnum[key]);
   pmsMasterMenus: string[] = Object.keys(pmsMasterNavEnum).map(key => pmsMasterNavEnum[key]);
+  pmsConfigEnums: string[] = Object.keys(configurationEnum).map(key => configurationEnum[key]);
+  pmsOverviewEnum: string[] = Object.keys(pmsOverviewEnum).map(key => pmsOverviewEnum[key]);
+  shipMasterMenus: string[] = Object.keys(shipMasterEnum).map(key => shipMasterEnum[key]);
+
   pmsSetupMenus: string[] = Object.keys(pmsStepEnum).map(key => pmsStepEnum[key]);
   Administration_View: boolean = false; Purchase_View: boolean = false; Crewlink_View: boolean = false;
   private modules: any[] = []; rights: RightsModel[] = []; pmsMasterRights: RightsModel[] = [];
+
+  pmsOverViewRights: RightsModel[] = [];
+  pmsConfig: RightsModel[] = [];
+  shipPMS: RightsModel[] = [];
+
   pmsSetupRights: RightsModel[] = []; masterView: boolean = false; notMatched: boolean = false; userName: any;
   designation: any; changePassForm: FormGroup; mouse_Enter: boolean = false; fullName: any; JoiningDate: any; userCode: any;
   DOB: any; MobileNumber: any; location: any; email: any; companyName: any; currentRoute: string; xyzForm: FormGroup;
@@ -52,6 +61,8 @@ export class SiteLayoutComponent implements OnInit {
   alertForm: FormGroup; alert: any; alertText: boolean = false; selectedAlerts: any[] = []; notifications: any[] = [];
   selectedNotifications: any[]; qhseUrl: string; techUrl: string; Account_View: boolean = false; REST_View: boolean = false;
   Tech_View: boolean = false; STEP_View: boolean = false;
+  pmsOverview: boolean;
+  showAlerts: boolean;
 
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     private ActivatedRoute: ActivatedRoute, private vendorService: VendorService, private activeRoute: RouteService,
@@ -164,6 +175,7 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.showAlerts=false
     $(".disable-class").attr("disabled", false);
     this.targetLoc = environment.location;
     this.purchaseUrl = environment.purl;
@@ -228,6 +240,9 @@ export class SiteLayoutComponent implements OnInit {
     this.loadName();
     this.loadDesignation();
     this.loadNotifications();
+    this.loadRightsPmsOverView();
+     this.loadRightsShipPms();
+    this.loadRightsConfig();
     this.loadRightsPms();
     this.loadRightsSetUp();
     this.loadRights();
@@ -415,6 +430,49 @@ export class SiteLayoutComponent implements OnInit {
       }
     })
   }
+
+loadRightsShipPms() {
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.shipMasterMenus.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.shipPMS = response.data;
+         // this.masterView = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
+
+
+    loadRightsPmsOverView() {
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsOverviewEnum.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.pmsOverViewRights = response.data;
+          this.pmsOverview = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
+  
+  
   loadRightsSetUp() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {
       if (response.status) {
@@ -429,6 +487,24 @@ export class SiteLayoutComponent implements OnInit {
       console.log(error);
     })
   }
+
+loadRightsConfig() {
+    this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsConfigEnums.join(',')).subscribe((response) => {
+      if (response.status) {
+        this.pmsConfig = response.data;
+        if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
+          // this.masterView = false;
+        } else {
+          // this.masterView = true;
+        }
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+
+
+
   loadNotifications() {
     const modules = 'PMS,Purchase';
     this.userManagementService.getNotifications(modules)

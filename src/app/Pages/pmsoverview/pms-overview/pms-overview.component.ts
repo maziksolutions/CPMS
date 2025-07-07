@@ -1588,8 +1588,18 @@ export class PmsOverviewComponent implements OnInit {
     })
     this.exportExcelService.exportAsExcelFile(data, "OverDueReport", 'Overdue Report');
   }
+// formatRemarks(remarks: string): string {
+//   if (!remarks) return '';
+//   return remarks.replace(/-\s*/g, '<br>- ');
+// }.
+
 formatRemarks(remarks: string): string {
   if (!remarks) return '';
-  return remarks.replace(/-\s*/g, '<br>- ');
+
+  // Break input by dash and trim each part
+  const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+
+  // Rebuild with each item on new line prefixed by dash
+  return parts.map(part => `- ${part}`).join('<br>');
 }
 }

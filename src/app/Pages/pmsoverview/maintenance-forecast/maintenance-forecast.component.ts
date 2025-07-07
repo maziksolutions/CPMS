@@ -192,7 +192,7 @@ export class MaintenanceForecastComponent implements OnInit {
   jobGroups: any;
   priorities: any;
   jsaData: any;
-  jsaJobData: any;
+  jsaJobData: any;todayDirect: string;
   WorkOrderNo: any;
   directPageCalenTotal: number = 0;
   dateRange: number;
@@ -309,6 +309,9 @@ export class MaintenanceForecastComponent implements OnInit {
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
     this.UserId = this.authStatusService.userId();
+
+const currentDate = new Date();
+this.todayDirect = this.formatDate(currentDate);
     // if (localStorage.getItem('JC') == 'True')
     // {
     //   $('#tab3').addClass('active show'); 
@@ -3112,6 +3115,7 @@ export class MaintenanceForecastComponent implements OnInit {
   //#region  Work Order
 
   loadWorkOrder(status: number) {
+    this.ngxUiLoaderService.start();
     (document.getElementById('calenderWO') as HTMLElement).classList.remove("show");
     this.VesselId = localStorage.getItem('searchVessel');
     if (localStorage.getItem('searchVessel')) {
@@ -3137,6 +3141,7 @@ export class MaintenanceForecastComponent implements OnInit {
         this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
         this.dataWorkOrder = response.data;
         this.workOrderPageTotal = response.total;
+        this.ngxUiLoaderService.stop();
       },
         (error) => {
           console.log(error);
@@ -3874,6 +3879,7 @@ export class MaintenanceForecastComponent implements OnInit {
   //#region  Job Postpone Tab
 
   loadJobPostpone(status: number) {
+    this.ngxUiLoaderService.start();
     (document.getElementById('calenderPostpone') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -3898,6 +3904,7 @@ export class MaintenanceForecastComponent implements OnInit {
         this.postponeDataSource = response.data;
         this.postponePageTotal = response.total;
         //this.JobPostponeId = response.data.jobPostponeId;
+        this.ngxUiLoaderService.stop();
       },
 
 
@@ -4795,15 +4802,24 @@ export class MaintenanceForecastComponent implements OnInit {
       return '';
   }
 
+// formatRemarks(remarks: string): string {
+//   if (!remarks) return '';
+//   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
+//   return remarks;
+// }
 formatRemarks(remarks: string): string {
   if (!remarks) return '';
-  // Line break after each period `.`
-  // remarks = remarks.replace(/\.\s*/g, '.<br>');
 
-  // Line break before each dash `-`
-  remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
-  return remarks;
+  // Break input by dash and trim each part
+  const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+
+  // Rebuild with each item on new line prefixed by dash
+  return parts.map(part => `- ${part}`).join('<br>');
 }
-
-
+formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = ('0' + (date.getMonth() + 1)).slice(-2);
+    const day = ('0' + date.getDate()).slice(-2);
+    return `${year}-${month}-${day}`;
+  }
 }

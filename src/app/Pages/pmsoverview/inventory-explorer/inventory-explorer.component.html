@@ -354,22 +354,9 @@
                             (click)="ClickOnViewCart(this.VesselId, roleId)" data-bs-toggle="modal"
                             aria-expanded="false"><i class="fa fa-list-alt text-secondary"></i></a>
                           <span class="m-r-5">|</span>
-                          <a class="px-2 m-r-5" *ngIf="type.value=='Spare'" style="color: green;" type="button"
-                            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                            formControlName="excel" (click)="generateExcel()" aria-label=""><i
-                              class="fas fa-file-excel"></i></a>
-                          <a class="px-2 m-r-5" *ngIf="type.value=='Store'" style="color: green;" type="button"
-                            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                            formControlName="excel" (click)="generateExcelStore()" aria-label=""><i
-                              class="fas fa-file-excel"></i></a>
-                          <a class="px-2 m-r-5" *ngIf="type.value=='Component'" style="color: green;" type="button"
-                            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                            formControlName="excel" (click)="generateExcelComponent()" aria-label=""><i
-                              class="fas fa-file-excel"></i></a>
-                          <a class="px-2 m-r-5" *ngIf="type.value=='Location'" style="color: green;" type="button"
-                            data-bs-toggle="tooltip" data-bs-placement="top" mpTooltip="Excel" tooltipPosition="bottom"
-                            formControlName="excel" (click)="generateExcelLocation()" aria-label=""><i
-                              class="fas fa-file-excel"></i></a>
+                          <a class="px-2 m-r-5" style="color: green;" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" formControlName="excel"
+                            (click)="generateExcel(type.value)" aria-label=""><i class="fas fa-file-excel"></i></a>                        
                           <span class="m-r-5">|</span>
                           <button
                             class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-pms-primary"
@@ -537,22 +524,18 @@
                         <td>
                           {{data.minimumLevel==''||data.minimumLevel==null?'-':data.minimumLevel}}
                         </td>
-                        <!-- <td>
-                            {{data.reOrderQty==''|| data.reOrderQty==null?'-':data.reOrderQty}}
-                          </td> -->
                         <td>
                           {{data.quantityOrder==''||data.quantityOrder==null?'-':data.quantityOrder}}
                         </td>
                         <td>
                           {{data.lastDeliveredDate==''|| data.lastDeliveredDate==null?'-':data.lastDeliveredDate |
-                          date:'dd-MMM-yyyy'}}
+                          date:'dd-MM-yyyy'}}
                         </td>
                         <td>
                           {{data.lastDeliveredQuantity==''||
                           data.lastDeliveredQuantity==null?'-':data.lastDeliveredQuantity}}
                         </td>
                         <td>
-
                         </td>
                         <td>
                           {{data.rob==''||data.rob==null?'-':data.rob}}
@@ -677,7 +660,7 @@
                         </td>
                         <td>
                           {{data.lastDeliveredDate == '' || data.lastDeliveredDate==null ?'-' : data.lastDeliveredDate
-                          | date:'dd-MMM-yyyy'}}
+                          | date:'dd-MM-yyyy'}}
                         </td>
                         <td>
                           {{data.lastDeliveredQuantity==''||data.lastDeliveredQuantity==null?'-':data.lastDeliveredQuantity}}
@@ -942,7 +925,7 @@
   </div>
 </div>
 
-<div class="modal fade" id="addStoreReconciliation" tabindex="-1" role="dialog"
+<!-- <div class="modal fade" id="addStoreReconciliation" tabindex="-1" role="dialog"
   aria-labelledby="authentication-modal-label" aria-hidden="true">
   <div class="modal-dialog modal-xl mt-6" role="document">
     <div class="modal-content border-0">
@@ -963,9 +946,6 @@
                     class="fas fa-ban"></i></button>
               </div>
             </div>
-            <!-- <h5 class="modal-title" id="changePassLabel">Stock Reconciliation -->
-            <!-- <small class="font-small">All fields marked with * are required</small> -->
-            <!-- </h5> -->
           </div>
         </div>
         <div class="modal-body" style="font-weight: 400;">
@@ -1011,15 +991,11 @@
           </div>
         </div>
         <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
-          <!-- <button type="button" class="btn btn-secondary"  data-mdb-dismiss="modal">
-            Close
-          </button>
-          <button type="submit" (click)="SubmitStockReconciliation(ship.value)" class="btn btn-primary">Save</button> -->
         </div>
       </form>
     </div>
   </div>
-</div>
+</div> -->
 
 <!-- addStoreToCart -->
 <div class="modal fade" id="addToCartModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
@@ -2057,11 +2033,10 @@
   </div>
 </div>
 
-<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas" (click)="SideNavLoad(type.value)">
   <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
     <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
       <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
-    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"
-      (click)="SideNavLoad(type.value)">Search</small>
+    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end">Search</small>
   </div>
 </a>
