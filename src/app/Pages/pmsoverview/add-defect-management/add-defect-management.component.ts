@@ -1679,4 +1679,7 @@ ReverseDefectStatus(){
       }
     }) 
 }
+getLink(Id) {
+  return `${btoa(Id)}`;
+}
 }
