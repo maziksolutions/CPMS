@@ -59,7 +59,9 @@
                 </li>
 
                 <li routerLinkActive="active" class="nav-item" id="defect" *ngIf="pmsOverViewRights[0]?.viewRight">
-                  <a class="nav-link" routerLink="/pmsOverview/defect" aria-expanded="false">
+                  <a class="nav-link"  aria-expanded="false"
+                  [routerLink]="['/pmsOverview/defect/'+getLink(0)]"
+                  >
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Defect</span>
                     </div>
                   </a>

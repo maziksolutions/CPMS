@@ -569,3 +569,13 @@ th {
 .modal-content {
   border: 2px solid !important;
 }
+
+.welcome-page {
+  height: calc(100vh - 160px);
+}
+
+@media (max-width:768px) {
+  .welcome-page {
+    height: auto;
+  }
+}

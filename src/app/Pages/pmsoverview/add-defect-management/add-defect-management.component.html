@@ -85,8 +85,9 @@
             (click)="ReverseDefectStatus()" type="button"><i class="fas fa-undo"></i></a>
 
           <button type="button" id="btnBack" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-            [routerLink]="['/pmsOverview/defect']" data-bs-placement="top" pTooltip="Go to defect list"
-            tooltipPosition="bottom" aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"><i
+            [routerLink]="['/pmsOverview/defect/'+getLink(DefectId)]" data-bs-placement="top" pTooltip="Go to defect list"
+            tooltipPosition="bottom" aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"
+            ><i
               class="fas fa-arrow-left"></i></button>
 
         </div>
