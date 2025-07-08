@@ -1637,7 +1637,7 @@ ChangeToSEP() {
       if (result.value) {
         this.shipmasterService.defectToSEP(this.DefectId).subscribe(result => {         
           this.swal.success(message);
-          this.router.navigate(['/pmsOverview/defect']); 
+          this.router.navigate(['/pmsOverview/defect/'+ this.getLink(0)]); 
         })
       }
     }) 

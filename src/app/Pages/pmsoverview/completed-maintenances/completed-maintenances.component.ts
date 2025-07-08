@@ -214,7 +214,7 @@ formatDate(date: Date): string {
       },(error)=>{
   console.log(error);
       })
-    } 
+    }  
     
     openModal(id) {
       $("#openModal").modal('show');
@@ -640,7 +640,14 @@ loadComponentJobLinkById(ShipComponentJobLinkId) {
       })
   }
 
-
+ getCode(str) {
+    if (str != null && str != undefined) {
+      let newString = str.substring(str.length - 3);
+      return newString;
+    }
+    else
+      return '';
+  }
 
 
 //#endregion
