@@ -1197,6 +1197,7 @@ ENDSEC;`;
     localStorage.removeItem('isOpen');
     localStorage.removeItem('isTemp');
     localStorage.removeItem('hazCri');
+    localStorage.removeItem('department');
 
     this.AssigneeValue = 0;
     this.selecteCategory = "0";
@@ -1204,6 +1205,7 @@ ENDSEC;`;
     this.categoryDisplay = "";
     this.HazCriDisplay = "";
 
+    this.sfm.department.setValue('0');
     this.sfm.hazCri.setValue('0');
     this.sfm.isOpen.setValue(0)
     this.sfm.isTemp.setValue('0');
@@ -1369,6 +1371,12 @@ ENDSEC;`;
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
+
+    if (localStorage.getItem('department')) {
+      this.sfm.department.setValue(localStorage.getItem('department'));
+    }
+
+
     if (this.sfm.assignee.value == "-1") {
       this.AssigneeDisplay = "Assignee To All"
     }
