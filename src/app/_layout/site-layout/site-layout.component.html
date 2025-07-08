@@ -112,11 +112,11 @@
                 </li>
 
                 <li routerLinkActive="active" class="nav-item" id="requisitionList"><a class="nav-link"
-                    routerLink="/pmsOverview/Requisitionslist" aria-expanded="false">
+                    routerLink="/pmsOverview/Requisitionslist" aria-expanded="false" *ngIf="targetLoc=='Vessel'">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Requisition</span>
                     </div>
                   </a>
-                </li>
+                </li>           
 
                 <!-- <li routerLinkActive="active" class="nav-item" id="materialList"><a class="nav-link"
                     routerLink="/pmsOverview/materiallist" aria-expanded="false" *ngIf="targetLoc=='Office'">
