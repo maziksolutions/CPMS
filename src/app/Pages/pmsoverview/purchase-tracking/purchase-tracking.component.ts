@@ -14,6 +14,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SideNavService } from 'src/app/services/sidenavi-service';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { UserManagementService } from 'src/app/services/user-management.service';
 
 @Component({
   selector: 'app-purchase-tracking',
@@ -118,12 +119,13 @@ export class PurchaseTrackingComponent implements OnInit {
   fromDateDisplay: string | null; ToDateDisplay: string | null; categoryDisplay: string; AssigneeDisplay: string;
   HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = [];
   searchKeyword: string;
+  Departments: any;
 
   constructor(private workflowservice: WorkflowService, private elRef: ElementRef, private authStatusService: AuthStatusService,
     private requisitionService: RequisitionService, private activeroute: ActivatedRoute, private fb: FormBuilder,
     private vesselService: VesselManagementService, private route: Router, private purchaseService: PurchaseMasterService,
     private swal: SwalToastService, private exportExcelService: ExportExcelService, private cdr: ChangeDetectorRef,
-    private sideNavService: SideNavService) { }
+    private sideNavService: SideNavService,private userManagementService: UserManagementService,) { }
 
 
   ngOnInit(): void {
@@ -170,6 +172,7 @@ export class PurchaseTrackingComponent implements OnInit {
       category: [''],
       targetLoc: [environment.location],
       hazCri: ['0'],
+      department: ['0'],
     });
 
     this.emailForm = this.fb.group({
@@ -183,9 +186,11 @@ export class PurchaseTrackingComponent implements OnInit {
 
 
     this.loadRequisitionTrackModifyColumn();
+    this.LoadDepartment();
     this.loadFleetVessels();
     this.LoadShowStage();
     this.LoadOrdertype();
+    
 
     this.searchForm.valueChanges.subscribe(values => {
       localStorage.setItem('fromDate', values.fromDate);
@@ -207,6 +212,14 @@ export class PurchaseTrackingComponent implements OnInit {
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+  }
+
+
+    LoadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe(response => {
+        this.Departments = response.data;
+      })
   }
 
   private formatDate(dateString: string | Date): string {
@@ -399,11 +412,14 @@ export class PurchaseTrackingComponent implements OnInit {
     localStorage.removeItem('CategoryName');
     localStorage.removeItem('isOpen');
     localStorage.removeItem('hazCri');
+    localStorage.removeItem('department');
+    
     this.selectedStage = '0';
     this.sfm.stage.setValue(this.selectedStage);
     this.sfm.fromDate.setValue(this.formatDate(firstDayOfYear))
     this.sfm.toDate.setValue(this.formatDate(today))
     this.sfm.hazCri.setValue('0');
+    this.sfm.department.setValue('0');
     this.AssigneeValue = 0;
     this.assignee = this.userId;
     this.selecteCategory = "0";
@@ -432,10 +448,13 @@ export class PurchaseTrackingComponent implements OnInit {
     this.sfm.toDate.setValue(form.value.toDate);
     this.sfm.fromDate.setValue(form.value.fromDate);
     this.sfm.category.setValue(form.value.category);
-    this.sfm.hazCri.setValue(form.value.hazCri)
+    this.sfm.hazCri.setValue(form.value.hazCri);
+    this.sfm.department.setValue(form.value.department);
+
 
     localStorage.setItem('Category', form.value.category);
     localStorage.setItem('hazCri', form.value.hazCri);
+    localStorage.setItem('department', form.value.department);
 
     const cat = this.OrderType.filter(x => x.orderTypeId == form.value.category);
     if (cat.length > 0) {
@@ -489,7 +508,10 @@ export class PurchaseTrackingComponent implements OnInit {
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
-
+ 
+    if (localStorage.getItem('department')) {
+     this.sfm.department.setValue(localStorage.getItem('department'));
+    }
 
     if (this.assignee == "-1") {
       this.AssigneeDisplay = "Assignee To All"
@@ -656,6 +678,10 @@ export class PurchaseTrackingComponent implements OnInit {
     if (localStorage.getItem('hazCri')) {
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
+    }
+
+    if (localStorage.getItem('department')) {
+       this.sfm.department.setValue(localStorage.getItem('department'));
     }
 
     if (this.assignee == "-1") {
