@@ -111,6 +111,13 @@
                           <p-sortIcon field="plannedDate"></p-sortIcon>
                         </div>      
                       </th>
+                      <th pSortableColumn="intervalSort" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Frequency & Interval
+                          <p-columnFilter type="text" field="intervalSort" display="menu"></p-columnFilter>
+                          <p-sortIcon field="intervalSort"></p-sortIcon>
+                        </div>      
+                      </th>
                       <th pSortableColumn="positionName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Responsibility 
@@ -132,7 +139,7 @@
                           <p-sortIcon field="nonRoutine"></p-sortIcon>
                         </div>      
                       </th>
-                     
+                      
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
@@ -151,12 +158,24 @@
                     <td pTooltip="{{data.jobName}}" tooltipPosition="bottom" >
                         <span>{{data.jobName}}</span>
                     </td>
-                    <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+<td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}"
+                        tooltipPosition="bottom">
+                          {{data.shipComponentName}}
+                          - {{getCode(data.shipComponentCode)}}
+                      </td>
+
+
+                    <!-- <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}</span>
-                    </td>
+                    </td> -->
                     <td>
                         {{data.plannedDate | date:'dd-MMM-yyyy'}}
                     </td>
+                    <td>
+                        {{data.frequency>0?(data.frequency+' '+data.frequencyType):''}} {{(data.frequency>0 &&
+                        data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+'
+                        '+data.alternateFrequencyType):''}}
+                      </td>
                     <td>
                         {{data.positionName}}
                     </td>
