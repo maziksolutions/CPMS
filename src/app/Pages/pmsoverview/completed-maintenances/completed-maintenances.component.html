@@ -61,8 +61,10 @@
   </div>
 
   <div class="card mb-3">
-    <div class="card-body">
-              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
+    <div class="card-body" id="items">
+<p-table #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))"           
+[virtualScroll]="true" [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" 
+dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [totalRecords]="totalRecords" [paginator]="true" 
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   >

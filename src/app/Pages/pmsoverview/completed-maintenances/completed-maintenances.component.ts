@@ -35,7 +35,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   fleetVessel: any;
   vesselName: string; pageNumber: number = 0;
   rows: number = 200;
-
+  totalRecords = 0;
 //#region  Side Search
 componentData:any[]; rowsSearch: number = 200;
 maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9'; 
@@ -47,13 +47,10 @@ selectResponsibilityDirect: string[] = [];
 jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
 SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;currentPageSearch = 0;PageTotalSearch:number=0;
 //#endregion
-
 MaintenanceForecast: any;JobCritical: any;CriticalToggle: any;DocumentReferenceData: any;
-  SafetyProcedureData: any;
-  OperationalProcedureData: any;
-  ProcedureReferenceData: any;
-
-
+SafetyProcedureData: any;
+OperationalProcedureData: any;
+ProcedureReferenceData: any;
 
 
 FormattedFromDate:any;FormattedToDate:any
@@ -185,6 +182,19 @@ this.FormattedFromDate = this.formatDate(pastDate);
           
     //   }
     // }
+
+loadLazyData(event: any) {
+  if (event.first === 0) {
+  this.pageNumber = 1;
+}
+   if(event.rows !=0){
+  this.pageNumber = Math.floor(event.first / event.rows) + 1;
+ 
+  this.rows = event.rows;
+  }
+  this.loadData(0);  // This will send correct PageNumber and PageSize
+}
+
 formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
