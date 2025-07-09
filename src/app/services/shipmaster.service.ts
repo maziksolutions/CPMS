@@ -994,6 +994,10 @@ GetCompletedWorkOrderList(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}completedjobs?id=${id}`, httpOptions);
   }
 
+GetCompletedjobsByJobForcastId(id): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}completedjobsByJobForcastId?id=${id}`, httpOptions);
+  }
+
   //#endregion
 
   GetDefectPostponeDetailById(id): Observable<any> {

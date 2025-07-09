@@ -279,6 +279,7 @@ export class MaintenanceForecastComponent implements OnInit {
   UnReadCount: any[];
   DefectVesselId: any;
   IsRedirect: boolean;
+  maintenanceHistoryData:any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -976,6 +977,7 @@ this.todayDirect = this.formatDate(currentDate);
     // if(localStorage.getItem('searchVessel')){
     //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
     //    }
+  
     this.isDirectSearch = false;
     this.activeTab = tab;
     this.currentPage = 0;
@@ -1054,7 +1056,10 @@ this.todayDirect = this.formatDate(currentDate);
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
     }
-
+  const element = document.getElementById('dispatch4');
+  if (element && element.classList.contains('show')) {
+    element.classList.remove('show');
+  }
   }
 
   RemoveDateInput() {
@@ -1852,6 +1857,13 @@ this.todayDirect = this.formatDate(currentDate);
   }
 
   openModal(id) {
+
+  const element = document.getElementById('dispatch4');
+  if (element && element.classList.contains('show')) {
+    element.classList.remove('show');
+  }
+
+
     $("#openModal").modal('show');
     this.jobForCastId = id;
     this.loadComponentJobLinkById(id);
@@ -1884,7 +1896,6 @@ this.todayDirect = this.formatDate(currentDate);
       .subscribe((response) => {
         if (response.status) {
           this.MaintenanceForecast = response.data;
-
           this.JobCritical = response.data?.isCritical;
           this.CriticalToggle = response.data?.isCritical;
 
@@ -4822,4 +4833,26 @@ formatDate(date: Date): string {
     const day = ('0' + date.getDate()).slice(-2);
     return `${year}-${month}-${day}`;
   }
+
+getMaintenanceHistory(id){
+
+  this.maintenanceHistoryData = [];
+this.shipmasterService.GetCompletedjobsByJobForcastId(id)
+      .subscribe((response) => {
+        if(response.status){
+        this.maintenanceHistoryData = response.data;
+}
+else{
+  this.maintenanceHistoryData = [];
+}
+
+
+      });
+
+
+
+}
+
+
+
 }
