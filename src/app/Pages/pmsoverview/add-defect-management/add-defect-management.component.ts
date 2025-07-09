@@ -205,14 +205,14 @@ if(this.targetLoc=='Vessel'){
 
      $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
-    $("select").attr("disabled", true);
+    // $("select").attr("disabled", true);
     $('#compLoadAttach').prop('disabled', false);
     $("textarea").attr("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
     $("#btnBack").attr("disabled", false);
-    $("#headerVessel").prop("disabled", false);
-    $("#headerFleet").prop("disabled", false);
+    // $("#headerVessel").prop("disabled", false);
+    // $("#headerFleet").prop("disabled", false);
     // $("#remarks").prop("disabled", false);
     $("#rectifiedDate").prop("disabled", false);
     
@@ -1637,7 +1637,7 @@ ChangeToSEP() {
       if (result.value) {
         this.shipmasterService.defectToSEP(this.DefectId).subscribe(result => {         
           this.swal.success(message);
-          this.router.navigate(['/pmsOverview/defect']); 
+          this.router.navigate(['/pmsOverview/defect/'+ this.getLink(0)]); 
         })
       }
     }) 
@@ -1678,5 +1678,8 @@ ReverseDefectStatus(){
         })
       }
     }) 
+}
+getLink(Id) {
+  return `${btoa(Id)}`;
 }
 }

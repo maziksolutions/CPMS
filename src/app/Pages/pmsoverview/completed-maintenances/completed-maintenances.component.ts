@@ -47,6 +47,15 @@ selectResponsibilityDirect: string[] = [];
 jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
 SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;currentPageSearch = 0;PageTotalSearch:number=0;
 //#endregion
+
+MaintenanceForecast: any;JobCritical: any;CriticalToggle: any;DocumentReferenceData: any;
+  SafetyProcedureData: any;
+  OperationalProcedureData: any;
+  ProcedureReferenceData: any;
+
+
+
+
 FormattedFromDate:any;FormattedToDate:any
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,
     private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,private ngxUiLoaderService: NgxUiLoaderService) { }
@@ -205,7 +214,7 @@ formatDate(date: Date): string {
       },(error)=>{
   console.log(error);
       })
-    } 
+    }  
     
     openModal(id) {
       $("#openModal").modal('show');
@@ -571,6 +580,77 @@ if(fromDate=='' || toDate==''){
 }
 
 }
+
+//#region JobDetail Popup
+
+openModalJobDetail(id){
+this.loadComponentJobLinkById(id);
+ $("#openModalJobDetail").modal('show');
+    }
+
+
+    CloseJobDetail() {
+      $("#openModalJobDetail").modal('hide');
+    }
+
+
+loadComponentJobLinkById(ShipComponentJobLinkId) {
+    this.shipmasterService.GetmaintenanceForecastById(ShipComponentJobLinkId)
+      .subscribe((response) => {
+        if (response.status) {
+          this.MaintenanceForecast = response.data;
+
+          this.JobCritical = response.data?.isCritical;
+          this.CriticalToggle = response.data?.isCritical;
+
+          // if (response.data.safetyProcedure != null && response.data.safetyProcedure != '') {
+
+          //   var SafetyProcedure = response.data.safetyProcedure.split(',');
+          //   this.SafetyProcedureData = this.ProcedureData.filter(x => SafetyProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
+          this.SafetyProcedureData = response.data?.safetyProcedure.replace(/\//g, ' ').split('*');
+          // }
+
+          // if (response.data.operationalProcedure != null && response.data.operationalProcedure != '') {
+          //   var OpProcedure = response.data.operationalProcedure.split(',');
+          // this.OperationalProcedureData = this.ProcedureData.filter(x => OpProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
+
+          this.OperationalProcedureData = response.data?.operationalProcedure.replace(/\//g, ' ').split('*');
+
+          // }
+
+          // if (response.data.documentReference != null && response.data.documentReference != '') {
+          //   var DocReference = response.data.documentReference.split(',');
+          //   this.ProcedureReferenceData = this.ReferenceData.filter(x => DocReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
+          this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');
+          // }
+          // if (response.data.procedureReference != null && response.data.procedureReference != '') {
+          //   var ProReference = response.data.procedureReference.split(',');
+          //   this.DocumentReferenceData = this.ReferenceData.filter(x => ProReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
+          this.DocumentReferenceData = response.data?.scheduleReference.replace(/\//g, ' ').split('*');
+
+
+          // }
+
+          // console.log( this.SafetyProcedureData )
+          // 
+        }
+        else {
+          this.MaintenanceForecast = null;
+        }
+      })
+  }
+
+ getCode(str) {
+    if (str != null && str != undefined) {
+      let newString = str.substring(str.length - 3);
+      return newString;
+    }
+    else
+      return '';
+  }
+
+
+//#endregion
 
 
 }

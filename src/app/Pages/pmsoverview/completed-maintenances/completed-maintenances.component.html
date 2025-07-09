@@ -111,6 +111,13 @@
                           <p-sortIcon field="plannedDate"></p-sortIcon>
                         </div>      
                       </th>
+                      <th pSortableColumn="intervalSort" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Frequency & Interval
+                          <p-columnFilter type="text" field="intervalSort" display="menu"></p-columnFilter>
+                          <p-sortIcon field="intervalSort"></p-sortIcon>
+                        </div>      
+                      </th>
                       <th pSortableColumn="positionName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Responsibility 
@@ -132,7 +139,7 @@
                           <p-sortIcon field="nonRoutine"></p-sortIcon>
                         </div>      
                       </th>
-                     
+                      
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
@@ -151,12 +158,24 @@
                     <td pTooltip="{{data.jobName}}" tooltipPosition="bottom" >
                         <span>{{data.jobName}}</span>
                     </td>
-                    <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+<td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}"
+                        tooltipPosition="bottom">
+                          {{data.shipComponentName}}
+                          - {{getCode(data.shipComponentCode)}}
+                      </td>
+
+
+                    <!-- <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}</span>
-                    </td>
+                    </td> -->
                     <td>
                         {{data.plannedDate | date:'dd-MMM-yyyy'}}
                     </td>
+                    <td>
+                        {{data.frequency>0?(data.frequency+' '+data.frequencyType):''}} {{(data.frequency>0 &&
+                        data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+'
+                        '+data.alternateFrequencyType):''}}
+                      </td>
                     <td>
                         {{data.positionName}}
                     </td>
@@ -192,7 +211,7 @@
     <div class="modal-content border-0">    
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
-          <h5 class="modal-title">Maintenance Detail
+          <h5 class="modal-title">Maintenance History Detail
           </h5> 
         </div>
         <div class="col-xl-6 col-lg-12">
@@ -218,7 +237,12 @@
                                  class="px-2  m-r-3"
                                   data-bs-toggle="modal" aria-expanded="false">
                                   <i class="fa fa-list" aria-hidden="true"></i>
-                                </a> <small *ngIf="this.workOrderDetails?.plannedDate!=null">JSA Detail</small>    
+                                </a> <small *ngIf="this.workOrderDetails?.plannedDate!=null">JSA Detail</small> 
+                                <span *ngIf="this.workOrderDetails?.plannedDate!=null" class="p-l-10 p-r-10 mm-t-3">|</span>
+                                
+ <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Maintenance Detail" tooltipPosition="bottom" 
+                        type="button" (click)="openModalJobDetail(workOrderDetails.shipComponentJobLinkId)" data-bs-toggle="modal"
+                        aria-expanded="false"><i class="fas fa-eye"></i></a><small>Job Detail</small> 
       </div>
     </div>
   </div> 
@@ -522,6 +546,288 @@
     </div>
   </div>
 </div>
+
+
+
+ <div class="modal fade" id="openModalJobDetail" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+    aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog mt-6 modal-xl " role="document">
+      <div class="modal-content border-0">
+        <form [formGroup]="searchForm">
+
+          <div class="modal-header">
+            <div class="col-xl-6 col-lg-12">
+              <h5 class="modal-title ">Maintenance Detail: <span class="text-primary">
+                  <b>{{MaintenanceForecast?.jobDescription | titlecase}}</b></span>
+              </h5>
+            </div>
+            <div class="col-xl-6 col-lg-12">
+              <div class="float-end">
+                <button type="button" class="btn btn-danger form-small m-r-5" (click)="openModal(this.WorkOrderId)" (click)="CloseJobDetail()"
+                  data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- <div class="modal-header">
+          <h5 class="modal-title text-primary">Maintenance Detail: {{MaintenanceForecast?.maintenance?.jobDescription | titlecase}}
+          </h5>
+
+        </div> -->
+          <div class="modal-body" style="font-weight: 400;">
+
+            <div class="card mb-3">
+              <div class="card-header bg-light">
+
+                <div class="row mt-0">
+                  <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
+                    aria-expanded="true" aria-controls="dispatch">
+                    <h5 class=" proper-case" style="font-size: medium;"><span
+                        class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Detail</h5>
+                  </div>
+                </div>
+              </div>
+              <hr class="m-0">
+              <div class="card-body fs--1 collapse show" id="dispatch">
+                <div class="row g-3 mb-1">
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Job Code</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.jobCode}} </small>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Job Name</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.jobName}} </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Component Code</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.shipComponentCode}}
+                      </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Component Name</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.shipComponentName}}
+                        -{{MaintenanceForecast?.shipComponentCode}}
+                      </small>
+                    </fieldset>
+                  </div>
+
+
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Job Category</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.categoryName}}
+                      </small>
+                    </fieldset>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-1">
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Responsiblity</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.positionName}} </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Job Type</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.jobType}}
+                      </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Job Group</label>
+                      <br><small class="text-primary fw-bold">{{MaintenanceForecast?.jobGroup}}
+                      </small>
+                    </fieldset>
+                  </div>
+
+
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Window Start Period</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.windowStart}} </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Window End Period</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.windowEnd}} </small>
+                    </fieldset>
+                  </div>
+                </div>
+                <div class="row g-3 mb-1">
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Last Done Date</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.lastDoneDate |
+                        date:'dd-MMM-yyyy'}}
+                      </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+
+
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Next Schedule Date</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.nextScheduleDate |
+                        date:'dd-MMM-yyyy'}}
+                      </small>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Calendar Frequency</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.frequencyType}} </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Interval</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.frequency}} </small>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Counter</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.alternateFrequencyType}} </small>
+                    </fieldset>
+                  </div>
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Interval</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.alternateFrequency}} </small>
+                    </fieldset>
+                  </div>
+
+
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <label for="" class="m-b-5">Priority</label>
+                      <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.priorityName}}
+                      </small>
+                    </fieldset>
+                  </div>
+
+                </div>
+                <!-- <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Description</label>
+                    <textarea class="form-control" id="" rows="3"
+                      readonly>{{MaintenanceForecast?.maintenance?.jobDescription}}</textarea>
+                  </fieldset>
+                </div>
+              </div> -->
+              </div>
+            </div>
+
+
+
+            <div class="card mb-3">
+              <div class="card-header bg-light">
+
+                <div class="row mt-0">
+                  <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch2"
+                    aria-expanded="false" aria-controls="dispatch2">
+                    <h5 class="proper-case" style="font-size: medium;"><span
+                        class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
+                      Procedure</h5>
+                  </div>
+                </div>
+              </div>
+              <hr class="m-0">
+              <div class="card-body fs--1 collapse" id="dispatch2">
+                <div class="row g-3 mb-1">
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <div class='divProc' style="min-height: 300px;">
+                        <h6>Safety Procedure</h6>
+                        <div id='divSaf'>
+                          <!-- <small class="text-primary fw-bold">{{MaintenanceForecast?.safetyProcedure}}
+                        </small> -->
+                          <span *ngFor="let item of SafetyProcedureData">
+<div [innerHTML]="formatRemarks(item)"></div>
+                            <!-- <label>{{item}}</label> -->
+                         </span>
+                        </div>
+                        <h6>Operational Procedure</h6>
+                        <div id='divOp'>
+                          <!-- <small class="text-primary fw-bold">{{MaintenanceForecast?.operationalProcedure}}
+                        </small> -->
+
+                          <span *ngFor="let item of OperationalProcedureData">
+                            <div [innerHTML]="formatRemarks(item)"></div> </span>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mb-3">
+              <div class="card-header bg-light">
+
+                <div class="row mt-0">
+                  <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch3"
+                    aria-expanded="false" aria-controls="dispatch3">
+                    <h5 class="proper-case" style="font-size: medium;"><span
+                        class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
+                      Reference</h5>
+                  </div>
+                </div>
+              </div>
+              <hr class="m-0">
+              <div class="card-body fs--1 collapse" id="dispatch3">
+
+                <div class="row g-3 mb-1">
+                  <div class="col-sm">
+                    <fieldset class="form-group mb-0">
+                      <div class='divProc' style="min-height: 300px;">
+                        <h6>Document Reference</h6>
+                        <div id='divSaf'>
+                          <!-- <small class="text-primary fw-bold">{{MaintenanceForecast?.documentReference}}
+                        </small> -->
+                          <span *ngFor="let item of DocumentReferenceData">
+                            <label>{{item}}</label>
+                            &nbsp; </span>
+                        </div>
+                        <h6>Procedure Reference</h6>
+                        <div id='divOp'>
+                          <!-- <small class="text-primary fw-bold">{{MaintenanceForecast?.scheduleReference}}
+                        </small> -->
+
+                          <span *ngFor="let item of ProcedureReferenceData">
+                            <label> {{item}}</label><br>
+                            &nbsp; </span>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
 
 
 <div class="modal fade" id="openModalJSA" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">

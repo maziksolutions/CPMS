@@ -204,3 +204,8 @@ font-weight: 600;
 ::ng-deep .p-dropdown-clear-icon {
 margin-top: -.45rem !important;
 }
+
+.highlight{
+    background-color: #8d7c5970 !important;
+    outline: none;
+  }
