@@ -132,6 +132,7 @@ export class RequisitionListComponent implements OnInit {
   spareAssemblyList: any[] = []; shipSpareList: any[] = [];
   selectedRequisitionIds: number[] = [];
   tableName: string;
+  Departments: any;
   constructor(private sideNavService: SideNavService, private activeroute: ActivatedRoute, private route: Router, private fb: FormBuilder,
     private authStatusService: AuthStatusService, private routeService: RouteService, private filterService: FilterService,
     private userManagementService: UserManagementService, private vesselService: VesselManagementService, private wfService: WorkflowService,
@@ -152,6 +153,9 @@ export class RequisitionListComponent implements OnInit {
 
       this.selectedRequisitionIds = JSON.parse(saved);
     }
+
+
+     
 
     // Now route change detection logic
     this.route.events
@@ -316,6 +320,7 @@ export class RequisitionListComponent implements OnInit {
     this.loadItemModifyColumn()
     this.loadFleetVessels();
     this.LoadOrdertype();
+    this.LoadDepartment();
     // this.loadItem();
     // this.loadServiceType();
     this.loadScript('assets/js/SideNavi.js');
@@ -333,6 +338,14 @@ export class RequisitionListComponent implements OnInit {
         this.onSearch(keyword);      // Call your search method
       });
   }
+
+ LoadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe(response => {
+        this.Departments = response.data;
+      })
+  }
+
 
   get sfm() { return this.searchForm.controls };
   get Ipfm() { return this.ItemPaginationForm.controls };
