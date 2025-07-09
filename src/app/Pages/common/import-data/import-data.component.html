@@ -1,5 +1,6 @@
 <h1 p-dialog-title>{{config.data.modalTitle}}</h1>
 <div p-dialog-content>
+    <p style="color: #fb0808">{{errormessage}}</p>
 <form [formGroup]="importfrm" (ngSubmit)="Importdata()">
     <div class="row">
         <div class="col">
