@@ -350,7 +350,7 @@
               <span [innerHTML]="data.documentHeader | highlight:searchKeyword"></span>
             </a>
 
-            <a *ngIf="rights.ammendRight && data.isAnyTempItem" (click)="OpenTempItem(data.requisitionId)"
+            <a *ngIf="rights.ammendRight && data.isAnyTempItem && targetLoc=='Office'" (click)="OpenTempItem(data.requisitionId)"
               class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top" pTooltip="View Temp Items"><i
                 class="fas fa-eye"></i></a>
 

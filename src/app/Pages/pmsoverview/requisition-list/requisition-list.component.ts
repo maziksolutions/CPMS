@@ -104,7 +104,7 @@ export class RequisitionListComponent implements OnInit {
     { label: 'Date is before', value: 'Date is before' },
     { label: 'Date is after', value: 'Date is after' },
   ];
-   
+
   TempDataDisplay: string;
   OrderTypeData: any; AssigneeDisplay: string; categoryDisplay: string; fromDateDisplay: string | null; ToDateDisplay: string | null;
   TypeDataDisplay: string; HazCriDisplay: string | null; fullDatasource: any[] = []; filterData: any[] = []; reqData: any;
@@ -224,6 +224,7 @@ export class RequisitionListComponent implements OnInit {
       targetLoc: [environment.location],
       category: [''],
       hazCri: ['0'],
+      department: ['0'],
     });
 
     this.ItemPaginationForm = this.fb.group({
@@ -688,8 +689,10 @@ export class RequisitionListComponent implements OnInit {
     this.sfm.category.setValue(form.value.category);
     this.sfm.isOpen.setValue(form.value.isOpen);
     this.sfm.isTemp.setValue(form.value.isTemp);
-    this.sfm.hazCri.setValue(form.value.hazCri)
+    this.sfm.hazCri.setValue(form.value.hazCri);
+    this.sfm.department.setValue(form.value.department);
 
+    localStorage.setItem('department', form.value.department);
     localStorage.setItem('isOpen', form.value.isOpen);
     localStorage.setItem('isTemp', form.value.isTemp);
     localStorage.setItem('Category', form.value.category);
@@ -722,7 +725,6 @@ export class RequisitionListComponent implements OnInit {
   }
 
   loadData(status: number) {
-    debugger
     if (this.sfm.keyword.value == "") {
       this.ngxUiLoaderService.start();
     }
@@ -783,6 +785,10 @@ export class RequisitionListComponent implements OnInit {
       this.sfm.isTemp.setValue(localStorage.getItem('isTemp'));
     }
 
+    if (localStorage.getItem('department')) {
+      this.sfm.department.setValue(localStorage.getItem('department'));
+    }
+
     if (localStorage.getItem('fromDate')) {
       this.fromDateDisplay = localStorage.getItem('fromDate')
     }
@@ -812,7 +818,7 @@ export class RequisitionListComponent implements OnInit {
       this.TypeDataDisplay = "All Data"
     }
 
-   if (this.sfm.isTemp.value == "1") {
+    if (this.sfm.isTemp.value == "1") {
       this.TempDataDisplay = "Temporary Requisition"
     }
     else {
@@ -1191,6 +1197,7 @@ ENDSEC;`;
     localStorage.removeItem('isOpen');
     localStorage.removeItem('isTemp');
     localStorage.removeItem('hazCri');
+    localStorage.removeItem('department');
 
     this.AssigneeValue = 0;
     this.selecteCategory = "0";
@@ -1198,6 +1205,7 @@ ENDSEC;`;
     this.categoryDisplay = "";
     this.HazCriDisplay = "";
 
+    this.sfm.department.setValue('0');
     this.sfm.hazCri.setValue('0');
     this.sfm.isOpen.setValue(0)
     this.sfm.isTemp.setValue('0');
@@ -1363,6 +1371,12 @@ ENDSEC;`;
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
+
+    if (localStorage.getItem('department')) {
+      this.sfm.department.setValue(localStorage.getItem('department'));
+    }
+
+
     if (this.sfm.assignee.value == "-1") {
       this.AssigneeDisplay = "Assignee To All"
     }

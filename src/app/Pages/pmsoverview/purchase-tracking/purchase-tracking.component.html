@@ -130,6 +130,16 @@
                         </select>
                     </div>
 
+                 <label class="col-sm-2 col-form-label py-0 font-small-3">Department</label>
+                    <div class="col-sm-4">
+                        <select class="form-control form-small form-select" formControlName="department">
+                            <option value="0" selected disabled>Select Department</option>
+                            <option *ngFor="let item of Departments" value="{{item.departmentId}}">
+                                {{item.departmentName | titlecase}}
+                            </option>
+                        </select>
+                    </div>
+
                 </div>
 
                 <div class="row g-3 mb-3">
