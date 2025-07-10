@@ -263,13 +263,14 @@
             <h6 class="text-900 mb-1">Identified Date</h6>
             <fieldset class="form-group mb-0">
               <input type="date" class="form-control form-small" (change)="fillTargetDate()" placeholder=""
-                formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
             </fieldset>
           </div>
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-1">Target Date</h6>
             <fieldset class="form-group mb-0">
-              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate">
+              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate" onkeydown="return false;"
+                [min]="defectForm.get('identifiedDate').value">
             </fieldset>
           </div>
           <!-- <div class="col-lg mb-2">
@@ -1126,7 +1127,7 @@
             <div class="row mb-3">
               <div class="col">
                 <input type="date" class="form-control form-small" placeholder="Comment Date" id="abc"
-                  formControlName="remarksDate" maxlength="10" required noWhiteSpace>
+                  formControlName="remarksDate" maxlength="10" required noWhiteSpace onkeydown="return false;">
               </div>
             </div>
 
@@ -1179,7 +1180,7 @@
                 <h6 class="text-900 mb-1">Rectified Date</h6>
                 <fieldset class="form-group mb-0">
                   <input type="date" class="form-control form-small" id="rectifiedDate" placeholder=""
-                    formControlName="rectifiedDate" [max]="currentDate | date:'yyyy-MM-dd'">
+                    formControlName="rectifiedDate" [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
                 </fieldset>
               </div>
 
@@ -1269,7 +1270,7 @@
                     <td>{{this.targetDate |date:'dd-MMM-yyyy'}} </td>
                     <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+this.DefectId}}'
-                        class="form-control form-small abcd" />
+                        class="form-control form-small abcd" onkeydown="return false;"/>
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>
 

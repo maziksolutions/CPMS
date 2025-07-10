@@ -951,7 +951,7 @@
                     <td>{{item.targetDate |date:'dd-MMM-yyyy'}} </td>
                     <td *ngIf="(item.isPostpone==null || item.isPostpone==2 || item.isPostpone==3) && item.defectStatus!='Closed'" >
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+item.defectId}}'
-                      class="form-control form-small abcd"/>
+                      class="form-control form-small abcd" onkeydown="return false;"/>
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>  
                                       
@@ -1063,7 +1063,7 @@
                     <td>{{item.targetDate |date:'dd-MMM-yyyy'}} </td>
                     <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed'" >
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+item.defectId}}' [value]="postponeDate"
-                      class="form-control form-small abcd"/>
+                      class="form-control form-small abcd" onkeydown="return false;"/>
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td> 
                     <td *ngIf="item.isPostpone==null && item.defectStatus!='Closed' && IsSecondApprover!=true">
