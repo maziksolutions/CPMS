@@ -53,6 +53,9 @@ export class CounterUpdateComponent implements OnInit {
 groupedCounters: any[] = [];
 displayedCounters: any[] = [];
 isScrollable: boolean = false;
+  LongTimeNoEntry: any;
+  MaximumPerDayAverageHrs: any;
+  MaximumRHRCounterUpdate: any;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,private ngxUiLoaderService:NgxUiLoaderService) { }
 
@@ -268,7 +271,13 @@ loadLazyData(event: any) {
   //         console.log(error);
   //       })
   // }
-  openModal(id, manualHours, counterName, vesselName, vesselId) {   
+  openModal(id, manualHours, counterName, vesselName, vesselId,LongTimeNoEntry,
+MaximumPerDayAverageHrs,
+MaximumRHRCounterUpdate) {  
+
+  this.LongTimeNoEntry=LongTimeNoEntry;
+this.MaximumPerDayAverageHrs=MaximumPerDayAverageHrs;
+this.MaximumRHRCounterUpdate =MaximumRHRCounterUpdate;
     this.VesselId = vesselId;
     this.counterName = counterName;
     this.vesselName = vesselName;
@@ -384,18 +393,18 @@ loadLazyData(event: any) {
       this.swal.error('Current counter value cannot be less than previous counter value.');
       return;
     }
-    // if (this.cufm.currentCounter.value-this.lastCounter>50000 ) {
-    //   this.swal.error('The difference between the previous counter value and the current counter value cannot exceed 800. Please enter the previous date value.');
-    //   return;
-    // }
+    if (this.cufm.currentCounter.value-this.lastCounter>this.MaximumRHRCounterUpdate ) {
+      this.swal.error('The difference between the previous counter value and the current counter value cannot exceed maximum RHR counter update limit. Please enter valid data.');
+      return;
+    }
 
     // if (this.cufm.currentCounter.value-this.lastCounter>50000 ) {
     //   this.swal.error('The difference between the previous counter value and the current counter value cannot exceed 800. Please enter the previous date value.');
     //   return;
     // }
 
-    if (daysAvg>24) {
-      this.swal.error('The average of the two counter values exceeds 24 hours per day. Please enter a valid value.');
+    if (daysAvg>this.MaximumPerDayAverageHrs) {
+      this.swal.error('The average of the two counter values exceeds maximum per day average. Please enter a valid value.');
       return;
     }
 
