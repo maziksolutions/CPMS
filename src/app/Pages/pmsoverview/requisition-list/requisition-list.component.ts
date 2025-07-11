@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router, NavigationStart, Event as NavigationEvent } from '@angular/router';
 import { Table } from 'primeng/table';
@@ -43,6 +43,7 @@ export class RequisitionListComponent implements OnInit {
   //ng prime
   dataSource1: any[]; selectedReqTypes: any[]; @ViewChild('dt1') dt1: Table;
   @ViewChild('spareAutoRef') spareAutoRef: any;
+  @ViewChildren('colFilter') columnFilters!: QueryList<any>;
   //end
   flag; Itemflag; pkey: number = 0; @ViewChild('searchInput') searchInput: ElementRef; requisitionList: any;
   deletetooltip: any; targetLoc: string; currentRoute: string; VesselId: any; myFleet: any; pageSize: number = 200;
@@ -105,7 +106,6 @@ export class RequisitionListComponent implements OnInit {
     { label: 'Date is after', value: 'Date is after' },
   ];
 
-  TempDataDisplay: string;
   OrderTypeData: any; AssigneeDisplay: string; categoryDisplay: string; fromDateDisplay: string | null; ToDateDisplay: string | null;
   TypeDataDisplay: string; HazCriDisplay: string | null; fullDatasource: any[] = []; filterData: any[] = []; reqData: any;
   searchKeyword: string; displayItemDialog: boolean = false; unitMasterList: any[] = []; itemDataSource: any[] = [];
@@ -129,9 +129,9 @@ export class RequisitionListComponent implements OnInit {
   filteredHierarchy: any[]; RejectShipComponent: any; selectedSpareAssembly: any[]; filteredSpare: any[] = [];
   selectedSpareItem: { shipSpareId: number, inventoryName: string }[] = []; shipSpareData: any; filteredShipSpares: any[];
   sparesData: any[] = []; selectedSpares: any; componentsList: any[] = []; childComponentsList: any[] = [];
-  spareAssemblyList: any[] = []; shipSpareList: any[] = [];
-  selectedRequisitionIds: number[] = [];
-  tableName: string;
+  spareAssemblyList: any[] = []; shipSpareList: any[] = []; selectedRequisitionIds: number[] = []; tableName: string;
+  TempDataDisplay: string; currentEditingLineNo: any; columnName: string = ''; keyword: any; Departments: any;
+
   constructor(private sideNavService: SideNavService, private activeroute: ActivatedRoute, private route: Router, private fb: FormBuilder,
     private authStatusService: AuthStatusService, private routeService: RouteService, private filterService: FilterService,
     private userManagementService: UserManagementService, private vesselService: VesselManagementService, private wfService: WorkflowService,
@@ -217,6 +217,7 @@ export class RequisitionListComponent implements OnInit {
       isTemp: ['0'],
       pageSize: [this.pageSize],
       keyword: [''],
+      columnName: [''],
       excel: [''],
       vesselId: ['0'],
       assignee: [''],
@@ -312,6 +313,7 @@ export class RequisitionListComponent implements OnInit {
     });
 
     this.loadRights();
+    this.LoadDepartment();
     this.loadReqModifyColumn();
     this.loadItemModifyColumn()
     this.loadFleetVessels();
@@ -348,8 +350,14 @@ export class RequisitionListComponent implements OnInit {
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().split('T')[0];
   }
+  LoadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe(response => {
+        this.Departments = response.data;
+      })
+  }
   onPageChange(event: any) {
-
+    debugger
     this.pageNumber = event.page;
     this.rows = event.rows;
     localStorage.setItem('Requisitionrows', JSON.stringify(event.rows));
@@ -442,6 +450,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   ngAfterViewInit() {
+    debugger
     if (this.targetLoc == 'Vessel') {
       if (this.workflow === 1)
         this.searchForm.controls.assignee.setValue(this.userId);
@@ -449,7 +458,8 @@ export class RequisitionListComponent implements OnInit {
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
-      this.loadData(0);
+      this.flag = 0
+      this.onPageChange({ page: 0, rows: this.pageSize });
     }
     else {
       if (this.workflow === 1)
@@ -912,6 +922,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   filteredData() {
+    debugger
     this.VesselId = this.sfm.vesselId.value;
     localStorage.setItem('searchVessels', this.VesselId);
     this.page = 1; this.currentPage = 0;
@@ -919,6 +930,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   filteredVessels(id) {
+    debugger
     this.FleetId = id;
     //this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel');
@@ -935,19 +947,14 @@ export class RequisitionListComponent implements OnInit {
 
 
   AssigneeFiltervalueWith(Val) {
-
+    debugger
     this.AssigneeValue = parseInt(Val);
-
     if (this.AssigneeValue != -1) {
-
       this.requisitionService.getRoleList(this.AssigneeValue)
         .subscribe(response => {
           let roleIdList = response.data.map(x => x.roleId)
-
           this.dataSource1 = this.dataSource1?.filter(x => roleIdList.includes(x.roleId));
-
           localStorage.setItem('AssigneeValue', this.AssigneeValue.toString());
-
         })
     }
     else {
@@ -1172,19 +1179,36 @@ ENDSEC;`;
         saveAs(blob, filesaveName);
       });
     });
-
-    // });
-
   }
 
-  ClearSearch(searchInput: HTMLInputElement) {
+  onSearchColumnName(event: any) {
+    debugger
+    const selectedColumn = event.target.value;
+    this.searchForm.get('columnName')?.setValue(selectedColumn);
+    this.keyword = this.searchForm.get('keyword')?.value;
+    if (this.columnName && this.keyword.length > 0) {
+      this.loadData(0);
+    }
+  }
+
+  ClearSearch(searchInput: HTMLInputElement, openStatus: HTMLSelectElement) {
     this.searchKeyword = '';
     searchInput.value = '';
+    this.columnName = '';
     this.sfm.keyword.setValue('');
-    this.loadData(0);
+    this.sfm.columnName.setValue('');
+    localStorage.removeItem('searchKeyword');
+    this.columnFilters.forEach(filter => {
+      if (filter?.overlayVisible) {
+        filter.hide();
+      }
+    });
+    this.dt1.clear();
+    this.clearFilter(openStatus);
   }
 
   clearFilter(openStatus: HTMLSelectElement) {
+    debugger
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -1212,6 +1236,7 @@ ENDSEC;`;
     this.sfm.fromDate.setValue(this.formatDate(firstDayOfYear))
     this.sfm.toDate.setValue(this.formatDate(today))
     this.sfm.assignee.setValue(this.userId)
+    this.sfm.category.setValue(0);
     this.loadData(0);
   }
 
@@ -1410,6 +1435,7 @@ ENDSEC;`;
   }
 
   onSearch(query: string) {
+    debugger
     this.searchKeyword = query.toLowerCase();
     this.sfm.keyword.setValue(query);
     this.loadData(this.flag);

@@ -103,9 +103,7 @@ export class PurchaseTrackingComponent implements OnInit {
     { name: 'Invoice Due Date', tooltip: 'Invoice Due Date', index: 24 },
     { name: 'Invoice Amount In Base Currency', tooltip: 'Invoice Amount In Base Currency', index: 25 },
     { name: 'Account Code', tooltip: 'Account Code', index: 26 },
-
   ];
-
 
   modifiycolumnList: any; displayDialog: boolean = false;
 
@@ -118,14 +116,13 @@ export class PurchaseTrackingComponent implements OnInit {
   emailForm: FormGroup; emailDialog: boolean = false; showCcBccFields = false; maxDate: string = '';
   fromDateDisplay: string | null; ToDateDisplay: string | null; categoryDisplay: string; AssigneeDisplay: string;
   HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = [];
-  searchKeyword: string;
-  Departments: any;
+  searchKeyword: string; columnName: string = ''; keyword: any; Departments: any; TypeDataDisplay: string;
 
   constructor(private workflowservice: WorkflowService, private elRef: ElementRef, private authStatusService: AuthStatusService,
     private requisitionService: RequisitionService, private activeroute: ActivatedRoute, private fb: FormBuilder,
     private vesselService: VesselManagementService, private route: Router, private purchaseService: PurchaseMasterService,
     private swal: SwalToastService, private exportExcelService: ExportExcelService, private cdr: ChangeDetectorRef,
-    private sideNavService: SideNavService,private userManagementService: UserManagementService,) { }
+    private sideNavService: SideNavService, private userManagementService: UserManagementService,) { }
 
 
   ngOnInit(): void {
@@ -161,6 +158,7 @@ export class PurchaseTrackingComponent implements OnInit {
       toDate: [this.formatDate(toDate)],
       pageNumber: [''],
       status: ['0'],
+      isOpen: ['0'],
       pageSize: [this.pageSize],
       keyword: [''],
       excel: [''],
@@ -190,7 +188,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.loadFleetVessels();
     this.LoadShowStage();
     this.LoadOrdertype();
-    
+
 
     this.searchForm.valueChanges.subscribe(values => {
       localStorage.setItem('fromDate', values.fromDate);
@@ -215,7 +213,7 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
 
-    LoadDepartment() {
+  LoadDepartment() {
     this.userManagementService.getDepartment(0)
       .subscribe(response => {
         this.Departments = response.data;
@@ -395,6 +393,15 @@ export class PurchaseTrackingComponent implements OnInit {
     this.isMenuOpen = false
   }
 
+  onSearchColumnName(event: any) {
+    const selectedColumn = event.target.value;
+    this.searchForm.get('columnName')?.setValue(selectedColumn);
+    this.keyword = this.searchForm.get('keyword')?.value;
+    if (this.columnName && this.keyword.length > 0) {
+      this.loadData(0);
+    }
+  }
+
   ClearSearch(searchInput: HTMLInputElement) {
     this.searchKeyword = '';
     searchInput.value = '';
@@ -402,7 +409,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.loadData(0);
   }
 
-  clearFilter() {
+  clearFilter(openStatus: HTMLSelectElement) {
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -413,13 +420,15 @@ export class PurchaseTrackingComponent implements OnInit {
     localStorage.removeItem('isOpen');
     localStorage.removeItem('hazCri');
     localStorage.removeItem('department');
-    
+
     this.selectedStage = '0';
+    openStatus.value = '0';
     this.sfm.stage.setValue(this.selectedStage);
     this.sfm.fromDate.setValue(this.formatDate(firstDayOfYear))
     this.sfm.toDate.setValue(this.formatDate(today))
     this.sfm.hazCri.setValue('0');
     this.sfm.department.setValue('0');
+    this.sfm.isOpen.setValue(0)
     this.AssigneeValue = 0;
     this.assignee = this.userId;
     this.selecteCategory = "0";
@@ -448,11 +457,13 @@ export class PurchaseTrackingComponent implements OnInit {
     this.sfm.toDate.setValue(form.value.toDate);
     this.sfm.fromDate.setValue(form.value.fromDate);
     this.sfm.category.setValue(form.value.category);
+    this.sfm.isOpen.setValue(form.value.isOpen);
     this.sfm.hazCri.setValue(form.value.hazCri);
     this.sfm.department.setValue(form.value.department);
 
 
     localStorage.setItem('Category', form.value.category);
+    localStorage.setItem('isOpen', form.value.isOpen);
     localStorage.setItem('hazCri', form.value.hazCri);
     localStorage.setItem('department', form.value.department);
 
@@ -489,6 +500,10 @@ export class PurchaseTrackingComponent implements OnInit {
       this.categoryDisplay = `${localStorage.getItem('CategoryName')}`;
     }
 
+    if (localStorage.getItem('isOpen')) {
+      this.sfm.isOpen.setValue(localStorage.getItem('isOpen'));
+    }
+
     if (localStorage.getItem('AssigneeValue')) {
       this.sfm.roleId.setValue(localStorage.getItem('AssigneeValue'))
     }
@@ -508,9 +523,9 @@ export class PurchaseTrackingComponent implements OnInit {
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
- 
+
     if (localStorage.getItem('department')) {
-     this.sfm.department.setValue(localStorage.getItem('department'));
+      this.sfm.department.setValue(localStorage.getItem('department'));
     }
 
     if (this.assignee == "-1") {
@@ -518,6 +533,16 @@ export class PurchaseTrackingComponent implements OnInit {
     }
     else {
       this.AssigneeDisplay = "Assignee To Me"
+    }
+
+    if (this.sfm.isOpen.value == "0") {
+      this.TypeDataDisplay = "Open Data"
+    }
+    else if (this.sfm.isOpen.value == "1") {
+      this.TypeDataDisplay = "Close Data"
+    }
+    else {
+      this.TypeDataDisplay = "All Data"
     }
 
     this.sfm.pageNumber.setValue(this.pageNumber + 1);
@@ -681,7 +706,7 @@ export class PurchaseTrackingComponent implements OnInit {
     }
 
     if (localStorage.getItem('department')) {
-       this.sfm.department.setValue(localStorage.getItem('department'));
+      this.sfm.department.setValue(localStorage.getItem('department'));
     }
 
     if (this.assignee == "-1") {

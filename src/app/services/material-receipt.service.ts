@@ -151,7 +151,9 @@ export class MaterialReceiptService {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
     return this.httpClient.get<any[]>(`${this.linkurl}VesselMaterialReceiptLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-    &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}`,
+    &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}
+    &category=${formData.category}&isOpen=${formData.isOpen}&fromDate=${formData.fromDate}&toDate=${formData.toDate}
+    &assignee=${formData.assignee}&department=${formData.department}`,
       httpOptions);
   }
 
