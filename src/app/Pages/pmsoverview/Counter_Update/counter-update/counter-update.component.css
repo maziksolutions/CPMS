@@ -4,7 +4,7 @@ small, .small
 }
 
 ::ng-deep .p-scroller {
-    height: 420px !important;
+    height:calc(100vh - 255px)!important;
 }
 
 
