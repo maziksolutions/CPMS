@@ -1032,9 +1032,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     if (orderType != undefined) {
       if (!this.isDescription) {
         if (orderType === 'Spare' || orderType === 'Service') {
-          const isSpareDataEmpty = this.spareItemDataSource?.length === 0;
-          if (orderType === 'Spare') {
-            if (isSpareDataEmpty) {
+          // const isSpareDataEmpty = this.spareItemDataSource?.length === 0;
+          // if (orderType === 'Spare') {
+            // if (isSpareDataEmpty) {
               dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
                 width: '800px',
                 header: "Component Description",
@@ -1047,41 +1047,41 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
                   savedIds: this.savedIds, vesselId: this.selectedVesselId
                 }
               });
-            } else {
-              const selectedCartItems = this.itemDataSource
-              dialogRef = this.dialog.open(OrderRefPopUpComponent, {
-                width: '20vw',
-                header: "Order Description",
-                contentStyle: { "overflow": "auto" },
-                styleClass: 'customDialog',
-                baseZIndex: 10000,
-                data: {
-                  orderType: orderType, spareTableData: this.spareItemDataSource, selectedComponentIds: this.selectedIds,
-                  componentType: 'Component', dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId,
-                  selectedCartItems: selectedCartItems, display: this.dialogDisplay = true, selectedComIds: this.selectedComponentIds,
-                  selectedAccountCode: this.selectedAccountCode, selectedItems: this.itemdata, savedIds: this.savedIds,
-                  vesselId: this.selectedVesselId
-                }
-              });
-            }
-          } else if (orderType === 'Service') {
-            // if (isSpareDataEmpty) {
-            dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
-              width: '800px',
-              header: "Component Description",
-              contentStyle: { "overflow": "auto" },
-              baseZIndex: 10000,
-              styleClass: 'dynamicDialog',
-              data: {
-                componentType: 'Component', orderType: orderType, selectedComponentIds: this.selectedIds, selectedItems: this.itemdata,
-                dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId, selectedComIds: this.selectedComponentIds,
-                savedIds: this.savedIds, vesselId: this.selectedVesselId
-              }
-            });
-          }
+            // } else {
+            //   const selectedCartItems = this.itemDataSource
+            //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
+            //     width: '20vw',
+            //     header: "Order Description",
+            //     contentStyle: { "overflow": "auto" },
+            //     styleClass: 'customDialog',
+            //     baseZIndex: 10000,
+            //     data: {
+            //       orderType: orderType, spareTableData: this.spareItemDataSource, selectedComponentIds: this.selectedIds,
+            //       componentType: 'Component', dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId,
+            //       selectedCartItems: selectedCartItems, display: this.dialogDisplay = true, selectedComIds: this.selectedComponentIds,
+            //       selectedAccountCode: this.selectedAccountCode, selectedItems: this.itemdata, savedIds: this.savedIds,
+            //       vesselId: this.selectedVesselId
+            //     }
+            //   });
+            // }
+          // } else if (orderType === 'Service') {
+          //   // if (isSpareDataEmpty) {
+          //   dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
+          //     width: '800px',
+          //     header: "Component Description",
+          //     contentStyle: { "overflow": "auto" },
+          //     baseZIndex: 10000,
+          //     styleClass: 'dynamicDialog',
+          //     data: {
+          //       componentType: 'Component', orderType: orderType, selectedComponentIds: this.selectedIds, selectedItems: this.itemdata,
+          //       dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId, selectedComIds: this.selectedComponentIds,
+          //       savedIds: this.savedIds, vesselId: this.selectedVesselId
+          //     }
+          //   });
+          // }
         } else {
-          const isStoreDataEmpty = this.storeItemDataSource.length === 0;
-          if (isStoreDataEmpty) {
+          // const isStoreDataEmpty = this.storeItemDataSource.length === 0;
+          // if (isStoreDataEmpty) {
             dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
               width: '100vh',
               modal: true,
@@ -1094,21 +1094,21 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
                 savedIds: this.savedIds
               }
             });
-          } else {
-            const selectedCartItems = this.itemDataSource
-            dialogRef = this.dialog.open(OrderRefPopUpComponent, {
-              width: '20vw',
-              header: "Order Description",
-              contentStyle: { "max-height": "80vh", "overflow": "auto" },
-              styleClass: 'customDialog',
-              baseZIndex: 10000,
-              data: {
-                orderType: orderType, groupTableData: this.groupTreeData, vesselId: this.selectedVesselId,
-                storeTableData: this.storeItemDataSource, orderTypeId: this.selectedOrderTypeId, selectedAccountCode: this.selectedAccountCode,
-                selectedCartItems: selectedCartItems, selectedGrpId: this.saveValue, selectedGroups: this.selectedGroups, savedIds: this.savedIds
-              }
-            });
-          }
+          // } else {
+          //   const selectedCartItems = this.itemDataSource
+          //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
+          //     width: '20vw',
+          //     header: "Order Description",
+          //     contentStyle: { "max-height": "80vh", "overflow": "auto" },
+          //     styleClass: 'customDialog',
+          //     baseZIndex: 10000,
+          //     data: {
+          //       orderType: orderType, groupTableData: this.groupTreeData, vesselId: this.selectedVesselId,
+          //       storeTableData: this.storeItemDataSource, orderTypeId: this.selectedOrderTypeId, selectedAccountCode: this.selectedAccountCode,
+          //       selectedCartItems: selectedCartItems, selectedGrpId: this.saveValue, selectedGroups: this.selectedGroups, savedIds: this.savedIds
+          //     }
+          //   });
+          // }
         }
       }
     }
