@@ -15,6 +15,7 @@ import * as moment from 'moment';
 import { Keys } from '../../../Shared/localKeys';
 import { moduleEnum, pmsOverviewEnum } from '../../../Shared/rights-enum';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { LazyLoadEvent } from 'primeng/api';
 declare let $: any;
 @Component({
   selector: 'app-counter-update',
@@ -47,8 +48,11 @@ export class CounterUpdateComponent implements OnInit {
   SiteVesselName: string;
   lastUpdateDate2: any;
   pageNumber: number = 0;
-  rows: number = 200;
+  rows: number = 200;loadingScroll = false;
   FleetId: string | null;
+groupedCounters: any[] = [];
+displayedCounters: any[] = [];
+isScrollable: boolean = false;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,private ngxUiLoaderService:NgxUiLoaderService) { }
 
@@ -114,6 +118,19 @@ export class CounterUpdateComponent implements OnInit {
     this.counterUpdateForm.controls.counterUpdateDate.setValue(this.currentDate);
     // this.searchForm.controls.fleetId.setValue('0');
     // this.searchForm.controls.vesselId.setValue('0');
+
+
+const initialEvent: LazyLoadEvent = {
+    first: 0,
+    rows: this.rows, // current default page size
+    sortField: '',
+    sortOrder: 1,
+    filters: {}
+  };
+
+  this.loadLazyData(initialEvent);
+
+
   }
 
   get sfm() { return this.searchForm.controls };
@@ -121,18 +138,24 @@ export class CounterUpdateComponent implements OnInit {
 
 
   ngAfterViewInit() {
+    const initialEvent: LazyLoadEvent = {
+    first: 0,
+    rows: this.rows, // current default page size
+    sortField: '',
+    sortOrder: 1,
+    filters: {}
+  };
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
-      // this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
-       this.loaddata(0);
+      this.loadLazyData(initialEvent);
     }
     else {
       if (localStorage.getItem('searchVessel')) {
         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
         this.VesselId = localStorage.getItem('searchVessel');
-        this.loaddata(0);
+        this.loadLazyData(initialEvent);
       }
       else {
         this.VesselId =null;
@@ -140,7 +163,7 @@ export class CounterUpdateComponent implements OnInit {
       if(localStorage.getItem('searchFleet')){
         this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
         this.FleetId = localStorage.getItem('searchFleet');
-        this.loaddata(0);
+         this.loadLazyData(initialEvent);
       }
       else{
         this.FleetId = null;
@@ -182,10 +205,24 @@ export class CounterUpdateComponent implements OnInit {
     this.filteredData()
   }
 
+
+loadLazyData(event: any) {
+  if (event.first === 0) {
+  this.pageNumber = 1;
+}
+   if(event.rows !=0){
+  this.pageNumber = Math.floor(event.first / event.rows) + 1;
+ 
+  this.rows = event.rows;
+  }
+  this.loaddata(0);  // This will send correct PageNumber and PageSize
+
+
+}
   loaddata(status: number) {
-    
+    this.ngxUiLoaderService.start();
+    this.isScrollable = true;
     if (this.Id!='0') {    
-      
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
       this.pageNumber = this.sfm.pageNumber.value;
       this.rows = this.sfm.pageSize.value;
@@ -205,14 +242,17 @@ export class CounterUpdateComponent implements OnInit {
         if (response.status) {
           this.dataSource = response.data;
           this.pageTotal = response.total;
-          this.counters = response.data;
-
+            //  this.counters = response.data;
+//  this.groupCounters();
         } else {
           this.dataSource = [];
           this.counters = [];
         }
+        this.ngxUiLoaderService.stop();
       });
   }
+
+
   // loadFleetVessels() {
   //   this.vesselManagementService.getVessels(0)
   //     .subscribe((response) => {
@@ -441,14 +481,15 @@ export class CounterUpdateComponent implements OnInit {
 
   onPageChange(event: any) {
     if (event == undefined) {
-
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loaddata(0);
-    }
+      
+          }
+          else {
+          this.rows =  event.rows;
+          this.pageNumber =  event.page;
+          this.loadLazyData(event);
+          }
   }
+
   getLink(Id)
 {
   return `${btoa(Id)}`; 
