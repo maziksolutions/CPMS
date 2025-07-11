@@ -23,7 +23,7 @@
 <div class="card mb-1">
   <div class="card-header bg-light">
     <div class="row flex-between-center">
-      <div class="col-lg-6">
+      <div class="col-lg-4">
         <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
           aria-expanded="false" aria-controls="search-filter">
           <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
@@ -32,7 +32,7 @@
               ({{AssigneeDisplay}} ,
               {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
               <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
-              <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
+              <br /><b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
               {{TypeDataDisplay}}
               {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}}
               {{TempDataDisplay == '0' ? '' : ',' + TempDataDisplay}})
@@ -40,7 +40,7 @@
           </h5>
         </div>
       </div>
-      <div class="col-lg-6">
+      <div class="col-lg-8">
         <div class="form-inline float-end ">
 
           <select class="form-control form-small form-select" #docStatus (change)="loadData($any($event.target).value)"
@@ -51,14 +51,23 @@
           </select>
           <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
+          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 140px;"
+            (change)="onSearchColumnName($event)">
+            <option selected="" value="" disabled>Select Header Name</option>
+            <option *ngFor="let item of HeaderName" value="{{item.name}}">
+              {{item.name | titlecase}}
+            </option>
+          </select>
+          <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
           <input pInputText type="text" class="form-control form-small"
             (input)="searchSubject.next($any($event.target).value)" placeholder="Search"
             style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
           &nbsp;
           <button class="btn btn-primary form-small m-r-2"
             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search Clear"
-            tooltipPosition="bottom" (click)="ClearSearch(searchInput)" data-bs-original-title="Search" aria-label=""><i
-              class="fa fa-solid fa-eraser"></i></button>
+            tooltipPosition="bottom" (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search"
+            aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
 
           <span class="p-l-10 p-r-3 mm-t-3">|</span>
 
@@ -142,7 +151,7 @@
             <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
               <option selected="" value="0">Open Data</option>
               <option value="1">Close Data</option>
-               <option value="2">All Data</option>
+              <option value="2">All Data</option>
             </select>
           </div>
         </div>
@@ -163,12 +172,21 @@
           </div>
         </div>
 
-          <div class="row g-3 mb-3">
+        <div class="row g-3 mb-3">
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Temporary</label>
           <div class="col-sm-4">
             <select class="form-control form-small form-select" formControlName="isTemp">
-              <option value="0" selected >All Requisition</option>
+              <option value="0" selected>All Requisition</option>
               <option value="1">Temporary Requisition</option>
+            </select>
+          </div>
+          <label class="col-sm-2 col-form-label py-0 font-small-3">Department</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" formControlName="department">
+              <option value="0" selected disabled>Select Department</option>
+              <option *ngFor="let item of Departments" value="{{item.departmentId}}">
+                {{item.departmentName | titlecase}}
+              </option>
             </select>
           </div>
         </div>
@@ -350,9 +368,9 @@
               <span [innerHTML]="data.documentHeader | highlight:searchKeyword"></span>
             </a>
 
-            <a *ngIf="rights.ammendRight && data.isAnyTempItem && targetLoc=='Office'" (click)="OpenTempItem(data.requisitionId)"
-              class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top" pTooltip="View Temp Items"><i
-                class="fas fa-eye"></i></a>
+            <a *ngIf="rights.ammendRight && data.isAnyTempItem && targetLoc=='Office'"
+              (click)="OpenTempItem(data.requisitionId)" class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top"
+              pTooltip="View Temp Items"><i class="fas fa-eye"></i></a>
 
             <span *ngIf="!rights.ammendRight" pTooltip="{{data.documentHeader}}" tooltipPosition="left"
               [innerHTML]="data.documentHeader | highlight:searchKeyword">
