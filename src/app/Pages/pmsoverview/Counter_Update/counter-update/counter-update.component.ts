@@ -91,7 +91,9 @@ isScrollable: boolean = false;
       keyword: [''],
       vesselId: ['0'],
       fleetId: [''],
-      excel: ['']
+      excel: [''],
+  //     sortField: [''],
+  // sortOrder: [''],
     });
     this.counterUpdateForm = this.fb.group({
       counterUpdateId: [0],
@@ -218,6 +220,15 @@ loadLazyData(event: any) {
  
   this.rows = event.rows;
   }
+ // Set sorting fields
+  // const sortField = event.sortField || '';
+  // const sortOrder = event.sortOrder === 1 ? 'asc' : event.sortOrder === -1 ? 'desc' : '';
+
+  // Store in form or variables
+  // this.sfm.sortField.setValue(sortField);
+  // this.sfm.sortOrder.setValue(sortOrder);
+
+
   this.loaddata(0);  // This will send correct PageNumber and PageSize
 
 
@@ -235,6 +246,11 @@ loadLazyData(event: any) {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     }
+
+// Add sort field and order explicitly
+  // this.sfm.sortField.setValue(this.sfm.sortField.value || '');
+  // this.sfm.sortOrder.setValue(this.sfm.sortOrder.value || '');
+
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
@@ -245,7 +261,7 @@ loadLazyData(event: any) {
         if (response.status) {
           this.dataSource = response.data;
           this.pageTotal = response.total;
-            //  this.counters = response.data;
+              this.counters = response.data;
 //  this.groupCounters();
         } else {
           this.dataSource = [];

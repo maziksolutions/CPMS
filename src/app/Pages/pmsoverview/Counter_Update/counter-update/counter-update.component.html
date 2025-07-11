@@ -72,7 +72,7 @@
          <!-- <div class="row g-3 mb-3" style="max-height: calc(100vh - 305px); overflow: auto;"> -->
           <div class="row g-3 mb-3">
           <cdk-virtual-scroll-viewport itemSize="50" class="viewport">
-  <div *cdkVirtualFor="let item of dataSource" class="col-lg-4"  style="float: left; padding: 10px;">
+  <div *cdkVirtualFor="let item of counters" class="col-lg-4"  style="float: left; padding: 10px;">
 
 
  <div class="card overflow-hidden" style="min-width: 12rem">
@@ -143,7 +143,7 @@ item.maximumRHRCounterUpdate)"
           </div>         -->
         <!-- </div>  -->
         <div class="flex justify-content-center">
-          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)"  [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
       </div>
       </div>
       </div>
@@ -168,44 +168,44 @@ item.maximumRHRCounterUpdate)"
                 <th pSortableColumn="vesselName" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Vessel
-                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                      <p-sortIcon field="vesselName"></p-sortIcon>
+                      <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter> -->
+                      <!-- <p-sortIcon field="vesselName"></p-sortIcon> -->
                     </div>      
                   </th>
     
                 <th pSortableColumn="counterName" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Counter Name
-                    <p-columnFilter type="text" field="counterName" display="menu"></p-columnFilter>
-                    <p-sortIcon field="counterName"></p-sortIcon>
+                    <!-- <p-columnFilter type="text" field="counterName" display="menu"></p-columnFilter> -->
+                    <!-- <p-sortIcon field="counterName"></p-sortIcon> -->
                   </div>      
                 </th>
                 <th pSortableColumn="counterUpdateDate" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Update Date
-                    <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
-                    <p-sortIcon field="counterUpdateDate"></p-sortIcon>
+                    <!-- <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter> -->
+                    <!-- <p-sortIcon field="counterUpdateDate"></p-sortIcon> -->
                   </div>      
                 </th>
                 <th pSortableColumn="currentCounter" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Current Counter
-                    <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter>
-                    <p-sortIcon field="currentCounter"></p-sortIcon>
+                    <!-- <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter> -->
+                    <!-- <p-sortIcon field="currentCounter"></p-sortIcon> -->
                   </div>      
                 </th>
                 <th pSortableColumn="runningAverage" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Running Average
-                      <p-columnFilter type="text" field="runningAverage" display="menu"></p-columnFilter>
-                      <p-sortIcon field="runningAverage"></p-sortIcon>
+                      <!-- <p-columnFilter type="text" field="runningAverage" display="menu"></p-columnFilter> -->
+                      <!-- <p-sortIcon field="runningAverage"></p-sortIcon> -->
                     </div>      
                   </th>
                   <th pSortableColumn="cumulativeAverage" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Cumulative Average
-                      <p-columnFilter type="text" field="cumulativeAverage" display="menu"></p-columnFilter>
-                      <p-sortIcon field="cumulativeAverage"></p-sortIcon>
+                      <!-- <p-columnFilter type="text" field="cumulativeAverage" display="menu"></p-columnFilter> -->
+                      <!-- <p-sortIcon field="cumulativeAverage"></p-sortIcon> -->
                     </div>      
                   </th>
                   <th pSortableColumn="edit" pResizableColumn >
