@@ -19,7 +19,7 @@
                     </select>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                    <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 140px;"
+                    <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 12.10rem;"
                         (change)="onSearchColumnName($event)"
                         *ngIf="selectedTrack === 'Requisition Track' && isColumnVisible('Requisition Number')">
                         <option selected="" value="" disabled>Select Header Name</option>
@@ -27,7 +27,7 @@
                             {{item.name | titlecase}}
                         </option>
                     </select>
-                    <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 140px;"
+                    <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 12.10rem;"
                         (change)="onSearchColumnName($event)"
                         *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Purchase Number')">
                         <option selected="" value="" disabled>Select Header Name</option>
