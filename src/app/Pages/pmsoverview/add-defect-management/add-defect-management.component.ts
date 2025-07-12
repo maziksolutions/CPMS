@@ -169,7 +169,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadUser();
     this.loadReasonMasterofDefect();
     this.loadSepValidation();
-   this.loadReason();
+    this.loadReason();
 
 
 
@@ -490,6 +490,11 @@ this.shipmasterService.DefectStatusOpen(id)
   onSubmit() {
   if (this.defectForm.invalid) {
     this.swal.error("Please enter all mandatory fields.")
+    return;
+  }
+
+  if (this.dfm.identifiedDate.value>new Date()) {
+    this.swal.error("Please enter valid identification date. It cannot be in future")
     return;
   }
   
