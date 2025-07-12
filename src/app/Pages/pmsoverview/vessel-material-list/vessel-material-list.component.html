@@ -18,38 +18,143 @@
 </div>
 
 <div class="card mb-1">
-  <div class="row flex-between-center m-2">
-    <div class="col-lg-12 flex-between-center">
-      <div class="form-inline float-end">
+  <div class="card-header bg-light">
+    <div class="row flex-between-center">
+      <div class="col-lg-6">
+        <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
+          aria-expanded="false" aria-controls="search-filter">
+          <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
+            Main Filter
+            <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+              ({{AssigneeDisplay}} ,
+              {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
+              <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
+              <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
+              {{TypeDataDisplay}})
+            </p>
+          </h5>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="form-inline float-end mb-2">
+          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 140px;"
+            (change)="onSearchColumnName($event)">
+            <option selected="" value="" disabled>Select Header Name</option>
+            <option *ngFor="let item of HeaderName" value="{{item.name}}">
+              {{item.name | titlecase}}
+            </option>
+          </select>
+          <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-        <input pInputText type="text" class="form-control form-small"
-          (input)="dt1.filterGlobal($any($event.target).value, 'contains')" placeholder="Search"
-          style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-        &nbsp;
-        <button class="btn btn-primary form-small m-r-5"
-          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Reset All"
-          tooltipPosition="bottom" (click)="cleartb(dt1, searchInput, openStatus)" data-bs-original-title="Search"
-          aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+          <input pInputText type="text" class="form-control form-small"
+            (input)="searchSubject.next($any($event.target).value)" placeholder="Search"
+            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+          &nbsp;
+          <button class="btn btn-primary form-small m-r-5"
+            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Reset All"
+            tooltipPosition="bottom" (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search"
+            aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+          <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-        <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Export Excel"
-          (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
-          <i class="fas fa-file-excel text-success"></i></a>
+          <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" tooltipPosition="bottom"
+            pTooltip="Export Excel" (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
+            <i class="fas fa-file-excel text-success"></i></a>
 
-        <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
-          (click)="showDialog()"><i class="fas fa-columns"></i></a>
+          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
+            (click)="showDialog()"><i class="fas fa-columns"></i></a>
+        </div>
       </div>
     </div>
   </div>
 
+  <hr class="m-0">
+  <div class="accordion-collapse collapse" id="search-filter">
+    <div class="accordion-body">
+      <form (ngSubmit)="FilterSearch(searchForm)" [formGroup]="searchForm">
+        <div class="row g-3 mb-3">
+          <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Assignee</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" formControlName="assignee" *ngIf="workflow==1">
+              <option value="0" selected disabled>Select Assignee</option>
+              <option value="{{userId}}" selected>Assignee To Me</option>
+              <option value="-1" selected>Assignee To All</option>
+            </select>
+          </div>
+
+          <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Category</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" [(ngModel)]="selecteCategory"
+              formControlName="category">
+              <option value="0" selected disabled>Select Category</option>
+              <option *ngFor="let item of OrderTypeData" value="{{item.orderTypeId}}">
+                {{item.orderTypes | titlecase}}
+              </option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <label class="col-sm-2 col-form-label py-0 font-small-3" for="fromDate">From Date</label>
+          <div class="col-sm-4">
+            <input type="date" class="form-control datetimepicker form-small" formControlName="fromDate">
+          </div>
+          <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Open/Close Data</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
+              <option selected="" value="0">Open Data</option>
+              <option value="1">Close Data</option>
+              <option value="2">All Data</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <label class="col-sm-2 col-form-label py-0 font-small-3" for="toDate">To Date</label>
+          <div class="col-sm-4">
+            <input type="date" [min]="searchForm.get('fromDate')?.value"
+              (change)="applyFilter($any($event.target).value, 'Todate')" [max]="maxDate"
+              class="form-control datetimepicker form-small" formControlName="toDate">
+          </div>
+          <label class="col-sm-2 col-form-label py-0 font-small-3">Department</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" formControlName="department">
+              <option value="0" selected disabled>Select Department</option>
+              <option *ngFor="let item of Departments" value="{{item.departmentId}}">
+                {{item.departmentName | titlecase}}
+              </option>
+            </select>
+          </div>
+          <!-- <label class="col-sm-2 col-form-label py-0 font-small-3"
+                        for="inputPassword">Hazardous/Critical</label>
+                    <div class="col-sm-4">
+                        <select class="form-control form-small form-select" formControlName="hazCri">
+                            <option value="0" selected disabled>Select</option>
+                            <option value="Hazardous">Hazardous</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div> -->
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-12">
+            <div class="form-inline float-end mt-2">
+              <button type="submit" class="btn btn-success form-small m-r-5">Search</button>
+              <button (click)="clearFilter(openStatus)" class="btn btn-primary form-small m-r-5">Clear</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="card mb-3">
   <div class="card-body m-0 ps-3 pe-3 pb-1 pt-0">
     <p-table #dt1 [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
       scrollHeight="370px" [(selection)]="selectedRfq" dataKey="materialRecId" [resizableColumns]="true" [rows]="20"
       [showCurrentPageReport]="true" [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack"
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [globalFilterFields]="['vessel','reqNo','poNo', 'lastDelNoteNo','expectedPort','expectedDate','lastDeliveryAddress',
-          'status','deliveryAt', 'termsOfDelivery','vesselId' ]" (sortFunction)="customSort($event)"
-      [customSort]="true">
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      (sortFunction)="customSort($event)" [customSort]="true" [globalFilterFields]="['vessel','reqNo','poNo','lastDelNoteNo',
+      'expectedPort','expectedDate','lastDeliveryAddress','status','deliveryAt', 'termsOfDelivery','vesselId' ]">
 
       <ng-template pTemplate="header" let-columns>
         <tr>
@@ -214,7 +319,6 @@
     </p-table>
   </div>
 </div>
-
 
 <!--Modify Columns Pop Up View Start Here-->
 <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"

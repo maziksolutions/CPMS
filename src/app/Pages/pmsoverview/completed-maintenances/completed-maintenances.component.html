@@ -32,7 +32,7 @@
                 </div>
               <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->&nbsp;
 
-<select class="form-control form-small form-select" formControlName="type" (change)="loadData($any($event.target).value)">
+<select class="form-control form-small form-select" formControlName="type" (change)="filteredData()">
             <option selected="" value="All">All Data</option>
             <option value="DirectCompleted">Direct Completed Maintenance</option>
             <option value="MaintenanceToPlan">Maintenance To Plan</option>
@@ -61,8 +61,10 @@
   </div>
 
   <div class="card mb-3">
-    <div class="card-body">
-              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
+    <div class="card-body" id="items">
+<p-table  #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" (onPage)="onPageChange($event)"
+[virtualScroll]="true" [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" 
+dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [totalRecords]="totalRecords"  
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                   >
@@ -78,65 +80,65 @@
                         <th pSortableColumn="vesselName" pResizableColumn >
                             <div class="p-d-flex p-jc-between p-ai-center">
                                 Vessel
-                              <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                              <p-sortIcon field="vesselName"></p-sortIcon>
+                              <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter> -->
+                              <!-- <p-sortIcon field="vesselName"></p-sortIcon> -->
                             </div>      
                           </th>
           
                       <th pSortableColumn="workOrderNo" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Work Order Number
-                          <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
-                          <p-sortIcon field="workOrderNo"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="workOrderNo"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="jobName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Maintenance
-                          <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="jobName"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="jobName"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="shipComponentName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Component
-                          <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="shipComponentName"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="shipComponentName"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="plannedDate" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Planned Date
-                          <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter>
-                          <p-sortIcon field="plannedDate"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="plannedDate"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="intervalSort" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Frequency & Interval
-                          <p-columnFilter type="text" field="intervalSort" display="menu"></p-columnFilter>
-                          <p-sortIcon field="intervalSort"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="intervalSort" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="intervalSort"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="positionName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Responsibility 
-                          <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="positionName"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="positionName"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="completionDate" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Completion Date
-                          <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter>
-                          <p-sortIcon field="completionDate"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="completionDate"></p-sortIcon> -->
                         </div>      
                       </th>
                       <th pSortableColumn="nonRoutine" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Maintenance Type
-                          <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter>
-                          <p-sortIcon field="nonRoutine"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter> -->
+                          <!-- <p-sortIcon field="nonRoutine"></p-sortIcon> -->
                         </div>      
                       </th>
                       

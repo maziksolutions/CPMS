@@ -14,7 +14,7 @@ import * as XLSX from 'xlsx';
 })
 export class ImportDataComponent implements OnInit{
   fileToUpload: File;fileUrl;shownote:string;
-  importfrm: FormGroup;
+  importfrm: FormGroup;errormessage: string;
   FileName: string = "Choose file";
   tablename : string; column :string;column2 :string;
   constructor(public dialogRef: DynamicDialogRef, public config: DynamicDialogConfig,
@@ -182,7 +182,8 @@ if(response.data.length >0)
     {
       this.importexcelservice.importShipJobsmaster(formData).subscribe(response =>{
         if (response.status == "-10") {          
-          this.swal.error('Data is not imported. Please check the error. ' + response.Message);
+          this.swal.error('Data is not imported. Please check the error. ' + response.message);
+          this.errormessage = "Error : " + response.message; 
         }
         else{
               this.swal.success('Data has been imported successfully.');
@@ -207,10 +208,12 @@ if(response.data.table2.length > 0)
     else if(this.config.data.tablename == "tblShipSpareMaster")
     {
       this.importexcelservice.importShipsparesmaster(formData).subscribe(response =>{
-        if (response.status == "-10") {          
-          this.swal.error('Data is not imported. Please check the error. ' + response.Message);
+        if (response.status == "-10") {       
+          this.errormessage = "Error : " + response.message;   
+          this.swal.error('Data is not imported. Please check the error. ' + response.message);
         }
         else{
+          this.errormessage = '';  
               this.swal.success('Data has been imported successfully.');
               this.dialogRef.close('success');
         }
@@ -226,8 +229,9 @@ if(response.data.length >0)
     else if(this.config.data.tablename == "tblPosition")
     {
       this.importexcelservice.importPositionMasterdata(formData).subscribe(response =>{
-        if (response.status == "-10") {          
-          this.swal.error('Data is not imported. Please check the error. ' + response.Message);
+        if (response.status == "-10") { 
+          this.errormessage = "Error : " + response.message;          
+          this.swal.error('Data is not imported. Please check the error. ' + response.message);
         }
         else{
           if(response.data.length >0)

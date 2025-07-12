@@ -17,3 +17,7 @@ label{
   {
    min-width: 37% !important;
   }
+ ::ng-deep #items .p-datatable .p-datatable-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}

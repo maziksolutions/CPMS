@@ -1,6 +1,6 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ElementRef, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Table } from 'primeng/table';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
@@ -15,6 +15,8 @@ import { environment } from 'src/environments/environment';
 import { moduleEnum, PurchaseLinkNavEnum } from '../../Shared/rights-enum';
 import { RightsModel } from '../../Models/page-rights';
 import { SortEvent } from 'primeng/api';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 declare var $: any;
 
@@ -24,17 +26,19 @@ declare var $: any;
   styleUrls: ['./vessel-material-list.component.css']
 })
 export class VesselMaterialListComponent {
-
+  searchSubject: Subject<string> = new Subject<string>();
+  private subscription: any;
   dataSource: any[]; selectedRfq: any[]; @ViewChild('dt1') dt1: Table;
+  @ViewChild('searchInput') searchInput: ElementRef;
+  @ViewChildren('colFilter') columnFilters!: QueryList<any>;
 
   Vessels: any; selectedVesselId: number = 0; rights: any;
   fullVesselList: any; targetLoc: any; searchForm: FormGroup; pageSize: any; VesselId: any; FleetId: any;
   pageNumber: number = 0; page: number; fleetVessel: any; rows: number = 20; flag; pkey: number = 0;
   PageTotal: any; userId: string; modifiycolumnList: any; displayDialog: boolean = false; vesselName: string;
-  AssigneeValue: number; selectedCategory: string = ''; openStatus: HTMLSelectElement;
+  selectedCategory: string = ''; openStatus: HTMLSelectElement;
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
-
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
     { name: 'Requisition Number', tooltip: 'Requisition Number', index: 2 },
     { name: 'Purchase Order Number', tooltip: 'Purchase Order Number', index: 3 },
@@ -48,17 +52,22 @@ export class VesselMaterialListComponent {
     { name: 'Delivery Status', tooltip: 'Delivery Status', index: 11 },
   ];
 
+  categoryDisplay: string; fromDateDisplay: string | null; ToDateDisplay: string | null; AssigneeDisplay: string;
+  TypeDataDisplay: string; maxDate: string = ''; AssigneeValue: number; selecteCategory: string = "0"; OrderTypeData: any;
+  workflow: number; searchKeyword: string; VesselGroupId: string | null; columnName: string = ''; keyword: any; Departments: any;
+
   constructor(private vesselService: VesselManagementService,
     private fb: FormBuilder, private rfqService: RfqMasterService, private route: Router,
     private userManagementService: UserManagementService, private authStatusService: AuthStatusService,
-    private purchaseService: PurchaseMasterService, private swal: SwalToastService,
+    private purchaseService: PurchaseMasterService, private swal: SwalToastService, private activeroute: ActivatedRoute,
     private exportExcelService: ExportExcelService, private materialReceiptService: MaterialReceiptService) { }
 
   ngOnDestroy(): void {
     $('#vesselMaterialList').removeClass('active');
+    this.subscription.unsubscribe();
   }
 
-  ngOnInit(): void {    
+  ngOnInit(): void {
     this.userId = this.authStatusService.userId();
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined || this.userId === 'userId') {
@@ -66,39 +75,116 @@ export class VesselMaterialListComponent {
       this.route.navigateByUrl('/login');
     }
     this.targetLoc = environment.location;
+    this.workflow = environment.workflow;
     $('#vesselMaterialList').addClass('active');
-
+    this.VesselGroupId = this.activeroute.snapshot.paramMap.get('vesselGroupId');
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
     }
 
+    const today = new Date();
+    const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
+    this.maxDate = this.formatDate(today);
+
+    const storedFromDate = localStorage.getItem('fromDate');
+    const storedToDate = localStorage.getItem('toDate');
+    const fromDate = storedFromDate ? this.formatDate(storedFromDate) : firstDayOfYear;
+    const toDate = storedToDate ? this.formatDate(storedToDate) : today;
+
     this.searchForm = this.fb.group({
+      fromDate: [this.formatDate(fromDate)],
+      toDate: [this.formatDate(toDate)],
       pageNumber: [''],
       status: ['0'],
+      isOpen: ['0'],
       pageSize: [this.pageSize],
       keyword: [''],
+      columnName: [''],
       vesselId: ['0'],
+      assignee: ['0'],
+      department: ['0'],
       fleetId: [''],
-      targetLoc: [environment.location]
+      targetLoc: [environment.location],
+      category: [''],
     });
 
     this.loadRights();
+    this.LoadDepartment();
     this.loadReqModifyColumn();
     this.loadFleetVessels();
-    this.loadData(0);
+    this.LoadOrdertype();
+
+    this.searchForm.valueChanges.subscribe(values => {
+      localStorage.setItem('fromDate', values.fromDate);
+      localStorage.setItem('toDate', values.toDate);
+    });
+
+    this.subscription = this.searchSubject
+      .pipe(
+        debounceTime(1000),           // Wait 300ms after last input
+        distinctUntilChanged()       // Only emit if value changed
+      )
+      .subscribe((keyword: string) => {
+        this.onSearch(keyword);      // Call your search method
+      });
   }
 
   get sfm() { return this.searchForm.controls };
 
-  loadRights() {    
+  LoadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe(response => {
+        this.Departments = response.data;
+      })
+  }
+
+  ngAfterViewInit() {
+    const storedKeyword = localStorage.getItem('searchKeyword');
+    if (storedKeyword && this.searchInput) {
+      this.searchInput.nativeElement.value = storedKeyword;
+      this.searchSubject.next(storedKeyword);
+    }
+
+    if (this.targetLoc == 'Vessel') {
+      if (this.workflow === 1)
+        this.searchForm.controls.assignee.setValue(this.userId);
+      this.VesselId = environment.vesselId;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      this.searchForm.controls.vesselId.disable();
+      this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
+      this.loadData(0);
+    }
+    else {
+      if (this.workflow === 1)
+        this.searchForm.controls.assignee.setValue(this.userId);
+      if (localStorage.getItem('searchVessels')) {
+        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessels') as string));
+        this.VesselId = localStorage.getItem('searchVessels');
+        this.filteredVessels(localStorage.getItem('searchFleet'));
+        //this.loadUserFleetData();
+      }
+      else {
+        this.filteredVessels(localStorage.getItem('searchFleet'));
+        //this.loadUserFleetData();
+      }
+    }
+  }
+
+  onSearch(query: string) {
+    this.searchKeyword = query.toLowerCase();
+    this.sfm.keyword.setValue(query);
+    this.loadData(this.flag);
+  }
+
+  loadRights() {
     if (this.userId) {
-      if (this.userId === '2') {        
+      if (this.userId === '2') {
         this.rights = new RightsModel();
         this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
       } else {
         this.userManagementService.checkAccessRight(moduleEnum.PURCHASE, PurchaseLinkNavEnum.materiallistVessel).subscribe({
-          next: (response) => {            
+          next: (response) => {
             if (response.status) {
               this.rights = response.data;
             } else {
@@ -127,26 +213,11 @@ export class VesselMaterialListComponent {
       });
   }
 
-  ngAfterViewInit() {
-    if (this.targetLoc == 'Office') {
-      if (localStorage.getItem('searchVessels')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessels') as string));
-        this.VesselId = localStorage.getItem('searchVessels');
-        this.filteredVessels(localStorage.getItem('searchFleet'));
-        this.loadData(0);
-      }
-      else {
-        this.filteredVessels(localStorage.getItem('searchFleet'));
-      }
-    }
-  }
-
   filteredVessels(id) {
     this.FleetId = id;
     //this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
-
     if (vesselList != null && vesselList != undefined && this.fullVesselList != undefined) {
       this.Vessels = this.fullVesselList.filter(x => vesselList?.split(",").includes(x.vesselId.toString()));
     }
@@ -173,25 +244,34 @@ export class VesselMaterialListComponent {
       })
   }
 
-  cleartb(table: Table, searchInput: HTMLInputElement, openStatus: HTMLSelectElement) {
-
-    this.selectedRfq = []
-    table.clear();
-
-    localStorage.removeItem('PoAssignee');
-    localStorage.removeItem('PoCategory');
-    searchInput.value = '';
-    this.AssigneeValue = 0;
-    this.selectedCategory = "";
-    openStatus.value = '0';
-    this.sfm.isOpen.setValue(0)
-    if (this.dt1) {
-      this.dt1.filterGlobal('', 'contains');
+  onSearchColumnName(event: any) {
+    const selectedColumn = event.target.value;
+    this.searchForm.get('columnName')?.setValue(selectedColumn);
+    this.keyword = this.searchForm.get('keyword')?.value;
+    if (this.columnName && this.keyword.length > 0) {
+      this.loadData(0);
     }
-    this.loadData(0);
   }
+
+  ClearSearch(searchInput: HTMLInputElement, openStatus: HTMLSelectElement) {
+    this.searchKeyword = '';
+    searchInput.value = '';
+    this.columnName = '';
+    this.sfm.keyword.setValue('');
+    this.sfm.columnName.setValue('');
+    localStorage.removeItem('searchKeyword');
+
+    this.columnFilters.forEach(filter => {
+      if (filter?.overlayVisible) {
+        filter.hide();
+      }
+    });
+    this.dt1.clear();
+    this.clearFilter(openStatus);
+  }
+
   loadData(status: number) {
-    
+    debugger
     this.selectedRfq = [];
 
     if (localStorage.getItem('searchVessel')) {
@@ -216,11 +296,45 @@ export class VesselMaterialListComponent {
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.status.setValue(status);
 
+    if (localStorage.getItem('AssigneeValue')) {
+      this.sfm.assignee.setValue(localStorage.getItem('AssigneeValue'))
+    }
+    else {
+      this.sfm.assignee.setValue(this.userId)
+    }
+    if (localStorage.getItem('Category')) {
+      this.sfm.category.setValue(localStorage.getItem('Category'));
+      this.categoryDisplay = `${localStorage.getItem('CategoryName')}`;
+    }
+    if (localStorage.getItem('isOpen')) {
+      this.sfm.isOpen.setValue(localStorage.getItem('isOpen'));
+    }
+    if (localStorage.getItem('fromDate')) {
+      this.fromDateDisplay = localStorage.getItem('fromDate')
+    }
+    if (localStorage.getItem('toDate')) {
+      this.ToDateDisplay = localStorage.getItem('toDate')
+    }
+    if (this.sfm.assignee.value == "-1") {
+      this.AssigneeDisplay = "Assignee To All"
+    }
+    else {
+      this.AssigneeDisplay = "Assignee To Me"
+    }
+
+    if (this.sfm.isOpen.value == "0") {
+      this.TypeDataDisplay = "Open Data"
+    }
+    else if (this.sfm.isOpen.value == "1") {
+      this.TypeDataDisplay = "Close Data"
+    }
+    else {
+      this.TypeDataDisplay = "All Data"
+    }
     this.materialReceiptService.GetVesselMaterialReceiptList(this.searchForm.getRawValue())
       .subscribe((response) => {
-        
+        debugger
         this.flag = status;
-
         this.dataSource = response.data;
         this.dataSource.forEach(i => {
           if (i.recDate)
@@ -232,8 +346,103 @@ export class VesselMaterialListComponent {
       });
   }
 
-  generateExcel() {
+  clearFilter(openStatus: HTMLSelectElement) {
+    debugger
+    const today = new Date();
+    const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
+    this.maxDate = this.formatDate(today);
+    this.selectedRfq = []
 
+    localStorage.removeItem('AssigneeValue');
+    localStorage.removeItem('Category');
+    localStorage.removeItem('isOpen');
+    localStorage.removeItem('CategoryName');
+    localStorage.removeItem('department');
+
+    this.AssigneeValue = 0;
+    this.selecteCategory = "0";
+    openStatus.value = '0';
+    this.categoryDisplay = "";
+
+    this.sfm.department.setValue('0');
+    this.sfm.fromDate.setValue(this.formatDate(firstDayOfYear))
+    this.sfm.toDate.setValue(this.formatDate(today))
+    this.sfm.assignee.setValue(this.userId)
+    this.sfm.isOpen.setValue(0)
+    this.sfm.category.setValue(0);
+    if (this.dt1) {
+      this.dt1.filterGlobal('', 'contains');
+    }
+    this.loadData(0);
+  }
+
+  private formatDate(dateString: string | Date): string {
+    if (!dateString) return '';
+
+    const date = new Date(dateString);
+    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+    return date.toISOString().split('T')[0];
+  }
+
+  FilterSearch(form) {
+    this.sfm.toDate.setValue(form.value.toDate);
+    this.sfm.fromDate.setValue(form.value.fromDate);
+    this.sfm.category.setValue(form.value.category);
+    this.sfm.isOpen.setValue(form.value.isOpen);
+    this.sfm.department.setValue(form.value.department);
+    // this.sfm.hazCri.setValue(form.value.hazCri);
+
+    localStorage.setItem('department', form.value.department);
+    localStorage.setItem('isOpen', form.value.isOpen);
+    localStorage.setItem('Category', form.value.category);
+    // localStorage.setItem('hazCri', form.value.hazCri);
+
+    const cat = this.OrderTypeData.filter(x => x.orderTypeId == form.value.category);
+    if (cat.length > 0) {
+      localStorage.setItem('CategoryName', cat[0].orderTypes);
+    }
+
+    localStorage.setItem('AssigneeValue', form.value.assignee.toString());
+    this.loadData(0);
+  }
+
+  applyFilter(value, inputType) {
+    if (!value) return;
+
+    if (inputType === 'Todate') {
+      const selectedDate = new Date(value);
+      const maxAllowedDate = new Date(this.maxDate);
+      const fromDate = new Date(this.searchForm.get('fromDate')?.value);
+
+      if (selectedDate > maxAllowedDate) {
+        this.searchForm.patchValue({ toDate: '' });
+        this.swal.info('The selected "To Date" cannot be later than today\'s date.');
+        return;
+      }
+
+      if (selectedDate < fromDate) {
+        this.searchForm.patchValue({ toDate: '' });
+        this.swal.info('The selected "To Date" cannot be earlier than the "From Date".');
+        return;
+      }
+
+      if (selectedDate <= maxAllowedDate) {
+        this.searchForm.patchValue({ toDate: value });
+      } else {
+        this.searchForm.patchValue({ toDate: '' });
+        this.swal.info('To date cannot be greater than the current date.');
+      }
+    }
+  }
+
+  LoadOrdertype() {
+    this.purchaseService.getOrderTypes(0)
+      .subscribe(response => {
+        this.OrderTypeData = response.data;
+      })
+  }
+
+  generateExcel() {
     if (this.dataSource.length == 0)
       this.swal.info('No data to Export');
     else {
@@ -245,7 +454,7 @@ export class VesselMaterialListComponent {
     }
   }
   exportAsXLSX(data: any[]): void {
-    
+
     const visibleColumnNames = this.modifiycolumnList.filter(x => x.visible == true).map(x => x.columnName);
 
     let Showdata = data.map(item => ({
@@ -344,7 +553,7 @@ export class VesselMaterialListComponent {
   }
 
   EditMaterialReceipt(MaterialData) {
-    
+
     this.route.navigate(['/pmsOverview/vesselMaterial', MaterialData.materialRecId]);
   }
 

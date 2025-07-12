@@ -35,7 +35,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   fleetVessel: any;
   vesselName: string; pageNumber: number = 0;
   rows: number = 200;
-
+  totalRecords = 0;
 //#region  Side Search
 componentData:any[]; rowsSearch: number = 200;
 maintenanceHistorySearchForm: FormGroup;FilterToggle: string = '9'; 
@@ -47,13 +47,10 @@ selectResponsibilityDirect: string[] = [];
 jobGroups:any[];jobTypes:any[];ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
 SearchPagination: string; SimplePagination: string; pageSizeSearch = 200;currentPageSearch = 0;PageTotalSearch:number=0;
 //#endregion
-
 MaintenanceForecast: any;JobCritical: any;CriticalToggle: any;DocumentReferenceData: any;
-  SafetyProcedureData: any;
-  OperationalProcedureData: any;
-  ProcedureReferenceData: any;
-
-
+SafetyProcedureData: any;
+OperationalProcedureData: any;
+ProcedureReferenceData: any;
 
 
 FormattedFromDate:any;FormattedToDate:any
@@ -142,21 +139,21 @@ this.FormattedFromDate = this.formatDate(pastDate);
         this.VesselId = environment.vesselId;
         this.vesselName=environment.vesselname; 
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
-        this.loadData(0);
+        // this.loadData(0);
       }
       else
       {
         if (localStorage.getItem('searchVessel')) {
           this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
           this.VesselId = localStorage.getItem('searchVessel');
-          this.loadData(0);
+          // this.loadData(0);
         }else {
           this.VesselId =null;
         }
         if(localStorage.getItem('searchFleet')){
           this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
           this.FleetId = localStorage.getItem('searchFleet');
-          this.loadData(0);
+          // this.loadData(0);
         }
         else{
           this.FleetId = null;
@@ -185,6 +182,24 @@ this.FormattedFromDate = this.formatDate(pastDate);
           
     //   }
     // }
+
+loadLazyData(event: any) {
+if(this.SearchPagination!='Yes'){
+
+  if (event.first === 0) {
+  this.pageNumber = 1;
+}
+   if(event.rows !=0){
+  this.pageNumber = Math.floor(event.first / event.rows) + 1;
+ 
+  this.rows = event.rows;
+  }
+  this.loadData(0);  // This will send correct PageNumber and PageSize
+
+}
+
+}
+
 formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -272,9 +287,15 @@ $("#openModalJSA").modal('hide');
         }
   
     loadData(status: number) {
-      this.ngxUiLoaderService.start();
-      this.sfm.pageNumber.setValue(this.pageNumber); 
+if(this.SearchPagination != 'Yes'){
+  this.ngxUiLoaderService.start();
+  this.sfm.pageNumber.setValue(this.pageNumber); 
       this.sfm.pageSize.setValue(this.rows);
+if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
+  this.sfm.keyword.setValue(this.sfm.keyword.value);
+}else{
+  this.sfm.keyword.setValue('');
+}
       this.VesselId = localStorage.getItem('searchVessel');
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.sfm.fleetId.setValue((this.FleetId == null || this.FleetId =='') ? 0 : this.FleetId);
@@ -289,6 +310,7 @@ $("#openModalJSA").modal('hide');
         this.ngxUiLoaderService.stop();
         });
         }
+        }
         onPageChange(event: any) {
           if (event == undefined) {
       
@@ -296,12 +318,13 @@ $("#openModalJSA").modal('hide');
           else {
           this.rows =  event.rows;
           this.pageNumber =  event.page;
-          this.loadData(this.flag);
+          this.loadLazyData(event);
           }
       }
         filteredData() {
           this.VesselId = this.sfm.vesselId.value;
-         this.page = 1; this.pageNumber = 0;
+         this.pageNumber = this.pageNumber;
+         this.rows = this.rows;
          this.loadData(0);
        }
 
@@ -385,6 +408,20 @@ exportAsXLSX(data: any[]): void {
 
 //#region  Side Search
 
+
+loadLazyDataSearch(event: any) {
+  if (event.first === 0) {
+  this.currentPageSearch = 1;
+}
+   if(event.rows !=0){
+  this.currentPageSearch = Math.floor(event.first / event.rows) + 1;
+ 
+  this.rowsSearch = event.rows;
+  }
+  this.SearchSubmit();  // This will send correct PageNumber and PageSize
+}
+
+
 SearchSubmit(){
   this.ngxUiLoaderService.start();
   if (environment.location == 'Vessel') {
@@ -417,18 +454,21 @@ SearchSubmit(){
  
 }
 onPageChangeSearch(event: any) {
+
+this.SearchPagination = 'Yes';
+
   if (event == undefined) {
 
   }
   else {
   this.rowsSearch =  event.rows;
   this.currentPageSearch =  event.page;
-  this.loadData(this.flag);
+  this.loadLazyDataSearch(event);
   }
 }
 ResetSearch(){
-  this.SearchPagination == 'No';
-  
+  this.SearchPagination = 'No';
+  this.SimplePagination = 'Yes';
   this.selectResponsibilityDirect = [];
   this.selectResponsibilityDirect.length = 0;
   this.selectDirectComponent.length = 0;
