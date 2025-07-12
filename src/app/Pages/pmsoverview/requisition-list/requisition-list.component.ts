@@ -362,12 +362,7 @@ export class RequisitionListComponent implements OnInit {
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().split('T')[0];
   }
-  LoadDepartment() {
-    this.userManagementService.getDepartment(0)
-      .subscribe(response => {
-        this.Departments = response.data;
-      })
-  }
+ 
   onPageChange(event: any) {
     this.pageNumber = event.page;
     this.rows = event.rows;
