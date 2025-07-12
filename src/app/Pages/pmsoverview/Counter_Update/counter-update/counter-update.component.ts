@@ -92,8 +92,15 @@ isScrollable: boolean = false;
       vesselId: ['0'],
       fleetId: [''],
       excel: [''],
-  //     sortField: [''],
-  // sortOrder: [''],
+      sortField: [''],
+  sortOrder: [''],
+  // 🔍 Filter fields
+  filterVesselName: [''],
+  filterCounterName: [''],
+  filterUpdateDate: [''],
+  filterCurrentCounter: [''],
+  filterRunningAverage: [''],
+  filterCumulativeAverage: ['']
     });
     this.counterUpdateForm = this.fb.group({
       counterUpdateId: [0],
@@ -221,14 +228,27 @@ loadLazyData(event: any) {
   this.rows = event.rows;
   }
  // Set sorting fields
-  // const sortField = event.sortField || '';
-  // const sortOrder = event.sortOrder === 1 ? 'asc' : event.sortOrder === -1 ? 'desc' : '';
+  const sortField = event.sortField || '';
+  const sortOrder = event.sortOrder === 1 ? 'asc' : event.sortOrder === -1 ? 'desc' : '';
 
   // Store in form or variables
-  // this.sfm.sortField.setValue(sortField);
-  // this.sfm.sortOrder.setValue(sortOrder);
+  this.sfm.sortField.setValue(sortField);
+  this.sfm.sortOrder.setValue(sortOrder);
+ // ✨ Capture filters here
 
+const filters = event.filters ?? {};
 
+const getFilterValue = (field: string): string => {
+  const filterArray = filters[field];
+  return Array.isArray(filterArray) && filterArray[0]?.value != null
+    ? filterArray[0].value
+    : '';
+};
+this.sfm.filterCounterName.setValue(getFilterValue('counterName'));
+this.sfm.filterVesselName.setValue(getFilterValue('vesselName'));
+this.sfm.filterCurrentCounter.setValue(getFilterValue('currentCounter'));
+this.sfm.filterRunningAverage.setValue(getFilterValue('runningAverage'));
+this.sfm.filterCumulativeAverage.setValue(getFilterValue('cumulativeAverage'));
   this.loaddata(0);  // This will send correct PageNumber and PageSize
 
 
@@ -248,8 +268,18 @@ loadLazyData(event: any) {
     }
 
 // Add sort field and order explicitly
-  // this.sfm.sortField.setValue(this.sfm.sortField.value || '');
-  // this.sfm.sortOrder.setValue(this.sfm.sortOrder.value || '');
+  this.sfm.sortField.setValue(this.sfm.sortField.value || '');
+  this.sfm.sortOrder.setValue(this.sfm.sortOrder.value || '');
+
+
+this.sfm.filterCounterName.setValue(this.sfm.filterCounterName.value || '');
+this.sfm.filterVesselName.setValue(this.sfm.filterVesselName.value || '');
+this.sfm.filterCurrentCounter.setValue(this.sfm.filterCurrentCounter.value || '');
+this.sfm.filterRunningAverage.setValue(this.sfm.filterRunningAverage.value || '');
+this.sfm.filterCumulativeAverage.setValue(this.sfm.filterCumulativeAverage.value || '');
+
+
+
 
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
@@ -262,6 +292,15 @@ loadLazyData(event: any) {
           this.dataSource = response.data;
           this.pageTotal = response.total;
               this.counters = response.data;
+              // const missing = this.rows - this.dataSource.length;
+// for (let i = 0; i < missing; i++) {
+//   this.dataSource.push(null); // push nulls to fill the table
+// }
+
+// if(this.rows<200 && this.dataSource.length<200){
+//   this.rows=200;
+// }
+
 //  this.groupCounters();
         } else {
           this.dataSource = [];

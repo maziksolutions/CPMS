@@ -158,7 +158,7 @@ item.maximumRHRCounterUpdate)"
       </div>
           <div class="card mb-3">
             <div class="card-body" id="LineRowShow">
-            <p-table #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" (onPage)="onPageChange($event)" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" [rows]="rows"
+            <p-table #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" [rows]="rows" (onPage)="onPageChange($event)" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" 
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               
@@ -168,44 +168,44 @@ item.maximumRHRCounterUpdate)"
                 <th pSortableColumn="vesselName" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Vessel
-                      <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter> -->
-                      <!-- <p-sortIcon field="vesselName"></p-sortIcon> -->
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
                     </div>      
                   </th>
     
                 <th pSortableColumn="counterName" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Counter Name
-                    <!-- <p-columnFilter type="text" field="counterName" display="menu"></p-columnFilter> -->
-                    <!-- <p-sortIcon field="counterName"></p-sortIcon> -->
+                    <p-columnFilter type="text" field="counterName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="counterName"></p-sortIcon>
                   </div>      
                 </th>
                 <th pSortableColumn="counterUpdateDate" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Update Date
-                    <!-- <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter> -->
-                    <!-- <p-sortIcon field="counterUpdateDate"></p-sortIcon> -->
+                    <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="counterUpdateDate"></p-sortIcon>
                   </div>      
                 </th>
                 <th pSortableColumn="currentCounter" pResizableColumn >
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Current Counter
-                    <!-- <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter> -->
-                    <!-- <p-sortIcon field="currentCounter"></p-sortIcon> -->
+                    <p-columnFilter type="text" field="currentCounter" display="menu"></p-columnFilter>
+                    <p-sortIcon field="currentCounter"></p-sortIcon>
                   </div>      
                 </th>
                 <th pSortableColumn="runningAverage" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Running Average
-                      <!-- <p-columnFilter type="text" field="runningAverage" display="menu"></p-columnFilter> -->
-                      <!-- <p-sortIcon field="runningAverage"></p-sortIcon> -->
+                      <p-columnFilter type="text" field="runningAverage" display="menu"></p-columnFilter>
+                      <p-sortIcon field="runningAverage"></p-sortIcon>
                     </div>      
                   </th>
                   <th pSortableColumn="cumulativeAverage" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                       Cumulative Average
-                      <!-- <p-columnFilter type="text" field="cumulativeAverage" display="menu"></p-columnFilter> -->
-                      <!-- <p-sortIcon field="cumulativeAverage"></p-sortIcon> -->
+                      <p-columnFilter type="text" field="cumulativeAverage" display="menu"></p-columnFilter>
+                      <p-sortIcon field="cumulativeAverage"></p-sortIcon>
                     </div>      
                   </th>
                   <th pSortableColumn="edit" pResizableColumn >
