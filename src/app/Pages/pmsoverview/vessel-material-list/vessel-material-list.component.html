@@ -1,14 +1,40 @@
 <div class="card px-3 py-2 mb-3">
   <div class="position-relative">
-    <div class="row">
-      <div class="col-lg-4">
+    <div class="row align-items-center">
+      <div class="col-auto">
         <h5 class="mb-0">Material Receipt</h5>
         <span class="btn-sm ps-0 text-primary fw-bold">Purchase Link<span
             class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Material Receipt</span>
       </div>
-      <div class="col-lg-8">
-        <div class="form-inline float-end mt-2">
+      <div class="col-auto ms-auto">
+        <div class="form-inline">
+          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 12.50rem;"
+            (change)="onSearchColumnName($event)">
+            <option selected="" value="" disabled>Select Header Name</option>
+            <option *ngFor="let item of HeaderName" value="{{item.name}}">
+              {{item.name | titlecase}}
+            </option>
+          </select>
+          <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
+          <input pInputText type="text" class="form-control form-small"
+            (input)="searchSubject.next($any($event.target).value)" placeholder="Search" #searchInput>
+
+          <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
+          <a class="text-primary px-2 m-r-2" type="button" pTooltip="All Clear" tooltipPosition="bottom"
+            (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search" aria-label=""><i
+              class="fa fa-solid fa-eraser"></i></a>
+
+          <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" tooltipPosition="bottom"
+            pTooltip="Export Excel" (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
+            <i class="fas fa-file-excel text-success"></i></a>
+
+          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
+            (click)="showDialog()"><i class="fas fa-columns"></i></a>
+
           <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800; float: right;">
+
             <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
           </div>
         </div>
@@ -33,35 +59,6 @@
               {{TypeDataDisplay}})
             </p>
           </h5>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="form-inline float-end mb-2">
-          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 140px;"
-            (change)="onSearchColumnName($event)">
-            <option selected="" value="" disabled>Select Header Name</option>
-            <option *ngFor="let item of HeaderName" value="{{item.name}}">
-              {{item.name | titlecase}}
-            </option>
-          </select>
-          <span class="p-l-10 p-r-10 mm-t-3">|</span>
-
-          <input pInputText type="text" class="form-control form-small"
-            (input)="searchSubject.next($any($event.target).value)" placeholder="Search"
-            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-          &nbsp;
-          <button class="btn btn-primary form-small m-r-5"
-            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Reset All"
-            tooltipPosition="bottom" (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search"
-            aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-          <span class="p-l-10 p-r-10 mm-t-3">|</span>
-
-          <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" tooltipPosition="bottom"
-            pTooltip="Export Excel" (click)="generateExcel()" data-bs-original-title="Export Excel" aria-label="">
-            <i class="fas fa-file-excel text-success"></i></a>
-
-          <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
-            (click)="showDialog()"><i class="fas fa-columns"></i></a>
         </div>
       </div>
     </div>
@@ -223,89 +220,92 @@
 
       <ng-template pTemplate="body" let-data let-columns="columns">
         <tr>
-          <td>
+          <td [ngClass]="{'highlight': selectedMatId.includes(data.materialRecId)}">
             <p-tableCheckbox [value]="data"></p-tableCheckbox>
           </td>
-          <td *ngIf="isColumnVisible('Requisition Number')" pTooltip="{{data.reqNo}}" tooltipPosition="left">
+          <td *ngIf="isColumnVisible('Requisition Number')" pTooltip="{{data.reqNo}}"
+            [ngClass]="{'highlight': selectedMatId.includes(data.materialRecId)}" tooltipPosition="left">
             <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}" type="button" aria-expanded="true"
-              aria-controls="" (click)="EditMaterialReceipt(data)">{{data.reqNo}}</a>
-            <span *ngIf="!rights.ammendRight">{{data.reqNo}}</span>
+              aria-controls="" (click)="EditMaterialReceipt(data)">
+              <span [innerHTML]="data.reqNo | highlight:searchKeyword"></span></a>
+            <span *ngIf="!rights.ammendRight" [innerHTML]="data.reqNo | highlight:searchKeyword"></span>
           </td>
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.poNo}}" tooltipPosition="left"
-            *ngIf="isColumnVisible('Purchase Order Number')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.poNo}}" tooltipPosition="left" *ngIf="isColumnVisible('Purchase Order Number')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.poNo">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.poNo}}
+                <span [innerHTML]="data.poNo | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastDelNoteNo}}" tooltipPosition="left"
-            *ngIf="isColumnVisible('Delivery Note No')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.lastDelNoteNo}}" tooltipPosition="left" *ngIf="isColumnVisible('Delivery Note No')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.lastDelNoteNo">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.lastDelNoteNo ?? '-'}}
+                <span [innerHTML]="data.lastDelNoteNo ?? '' | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.expectedPort}}" tooltipPosition="left"
-            *ngIf="isColumnVisible('Expected Port')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.expectedPort}}" tooltipPosition="left" *ngIf="isColumnVisible('Expected Port')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.expectedPort">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.expectedPort ?? '-'}}
+                <span [innerHTML]="data.expectedPort ?? '' | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.recDate | date:'dd-MM-yyyy'}}" tooltipPosition="left"
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.recDate | date:'dd-MM-yyyy'}}" tooltipPosition="left"
             *ngIf="isColumnVisible('Material Create Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.expectedDate">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.recDate | date:'dd-MM-yyyy'}}
+                <span [innerHTML]="((data.recDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.status}}" tooltipPosition="left"
-            *ngIf="isColumnVisible('Material Status')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.status}}" tooltipPosition="left" *ngIf="isColumnVisible('Material Status')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.status">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.status ?? '-'}}
+                <span [innerHTML]="data.status ?? '' | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastDeliveryAt}}" tooltipPosition="left"
-            *ngIf="isColumnVisible('Delivery At')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.lastDeliveryAt}}" tooltipPosition="left" *ngIf="isColumnVisible('Delivery At')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.lastDeliveryAt">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.lastDeliveryAt ?? '-'}}
+                <span [innerHTML]="(data.lastDeliveryAt ?? '') | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>
 
-          <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.lastStatus}}" tooltipPosition="left"
-            *ngIf="isColumnVisible('Delivery Status')">
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedMatId.includes(data.materialRecId)}"
+            pTooltip="{{data.lastStatus}}" tooltipPosition="left" *ngIf="isColumnVisible('Delivery Status')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text" [(ngModel)]="data.lastStatus">
               </ng-template>
               <ng-template pTemplate="output">
-                {{data.lastStatus ?? '-'}}
+                <span [innerHTML]="(data.lastStatus ?? '-') | highlight:searchKeyword"></span>
               </ng-template>
             </p-cellEditor>
           </td>

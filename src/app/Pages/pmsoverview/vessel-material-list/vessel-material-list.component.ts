@@ -10,13 +10,13 @@ import { RfqMasterService } from 'src/app/services/rfq-master.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
-import { Keys } from '../../Shared/localKeys';
 import { environment } from 'src/environments/environment';
 import { moduleEnum, PurchaseLinkNavEnum } from '../../Shared/rights-enum';
 import { RightsModel } from '../../Models/page-rights';
 import { SortEvent } from 'primeng/api';
 import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
+import { NavigationStart, Event as NavigationEvent } from '@angular/router';
 
 declare var $: any;
 
@@ -55,6 +55,7 @@ export class VesselMaterialListComponent {
   categoryDisplay: string; fromDateDisplay: string | null; ToDateDisplay: string | null; AssigneeDisplay: string;
   TypeDataDisplay: string; maxDate: string = ''; AssigneeValue: number; selecteCategory: string = "0"; OrderTypeData: any;
   workflow: number; searchKeyword: string; VesselGroupId: string | null; columnName: string = ''; keyword: any; Departments: any;
+  selectedMatId: number[] = [];
 
   constructor(private vesselService: VesselManagementService,
     private fb: FormBuilder, private rfqService: RfqMasterService, private route: Router,
@@ -68,12 +69,32 @@ export class VesselMaterialListComponent {
   }
 
   ngOnInit(): void {
-    this.userId = this.authStatusService.userId();
-    const userSession = localStorage.getItem(Keys.token);
-    if (userSession == null || userSession == '' || userSession == undefined || this.userId === 'userId') {
-      this.swal.infoPopUp("Your session has expired. please log in again to continue")
-      this.route.navigateByUrl('/login');
+    const saved = localStorage.getItem('selectedMatId');
+    if (saved) {
+      this.selectedMatId = JSON.parse(saved);
     }
+
+    // Now route change detection logic
+    this.route.events
+      .pipe(filter((event: NavigationEvent) => event instanceof NavigationStart))
+      .subscribe((event: NavigationEvent) => {
+        const nav = event as NavigationStart;
+        const nextUrl = nav.url;
+
+        const allowKeep =
+          /^\/pmsOverview\/vesselMaterial(\/\d+)?$/.test(nextUrl) ||
+          nextUrl === '/pmsOverview/vesselMaterialList';
+
+        if (!allowKeep) {
+          localStorage.removeItem('selectedMatId');
+          localStorage.removeItem('searchKeyword');
+          localStorage.removeItem('ColumnName');
+          this.selectedMatId = [];
+        }
+      });
+
+    this.userId = this.authStatusService.userId();
+
     this.targetLoc = environment.location;
     this.workflow = environment.workflow;
     $('#vesselMaterialList').addClass('active');
@@ -126,7 +147,11 @@ export class VesselMaterialListComponent {
         distinctUntilChanged()       // Only emit if value changed
       )
       .subscribe((keyword: string) => {
-        this.onSearch(keyword);      // Call your search method
+        if (keyword === '')
+          localStorage.removeItem('searchKeyword')
+        const searchKeyword = localStorage.getItem('searchKeyword')
+        if (!searchKeyword || keyword.toLowerCase() !== searchKeyword.toLowerCase())
+          this.onSearch(keyword);        // Call your search method
       });
   }
 
@@ -174,6 +199,9 @@ export class VesselMaterialListComponent {
   onSearch(query: string) {
     this.searchKeyword = query.toLowerCase();
     this.sfm.keyword.setValue(query);
+    if (this.columnName)
+      localStorage.setItem('ColumnName', this.columnName);
+    localStorage.setItem('searchKeyword', query);
     this.loadData(this.flag);
   }
 
@@ -249,6 +277,7 @@ export class VesselMaterialListComponent {
     this.searchForm.get('columnName')?.setValue(selectedColumn);
     this.keyword = this.searchForm.get('keyword')?.value;
     if (this.columnName && this.keyword.length > 0) {
+      localStorage.setItem('ColumnName', this.columnName)
       this.loadData(0);
     }
   }
@@ -260,6 +289,7 @@ export class VesselMaterialListComponent {
     this.sfm.keyword.setValue('');
     this.sfm.columnName.setValue('');
     localStorage.removeItem('searchKeyword');
+    localStorage.removeItem('ColumnName');
 
     this.columnFilters.forEach(filter => {
       if (filter?.overlayVisible) {
@@ -273,6 +303,20 @@ export class VesselMaterialListComponent {
   loadData(status: number) {
     debugger
     this.selectedRfq = [];
+
+    const storedKeyword = localStorage.getItem('searchKeyword');
+    if (storedKeyword) {
+      this.sfm.keyword.setValue(storedKeyword);
+      this.searchKeyword = storedKeyword;
+    }
+
+    const columnName = localStorage.getItem('ColumnName');
+    if (columnName) {
+      this.sfm.columnName.setValue(columnName);
+      this.columnName = columnName;
+    } else {
+      this.sfm.columnName.setValue('');
+    }
 
     if (localStorage.getItem('searchVessel')) {
       this.VesselId = environment.vesselId;
@@ -333,7 +377,6 @@ export class VesselMaterialListComponent {
     }
     this.materialReceiptService.GetVesselMaterialReceiptList(this.searchForm.getRawValue())
       .subscribe((response) => {
-        debugger
         this.flag = status;
         this.dataSource = response.data;
         this.dataSource.forEach(i => {
@@ -347,7 +390,6 @@ export class VesselMaterialListComponent {
   }
 
   clearFilter(openStatus: HTMLSelectElement) {
-    debugger
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -553,7 +595,8 @@ export class VesselMaterialListComponent {
   }
 
   EditMaterialReceipt(MaterialData) {
-
+    this.selectedMatId = [MaterialData.materialRecId]; // Replace existing with new one
+    localStorage.setItem('selectedMatId', JSON.stringify(this.selectedMatId));
     this.route.navigate(['/pmsOverview/vesselMaterial', MaterialData.materialRecId]);
   }
 

@@ -202,6 +202,13 @@ export class PurchaseTrackingComponent implements OnInit {
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().split('T')[0];
   }
+  filterHeadersForVessel() {
+    if (this.targetLoc === 'Vessel' && this.selectedTrack === 'Requisition Track') {
+      this.RequisitionHeaderName = this.RequisitionHeaderName
+        .filter(h => !['RFQ Number', 'PO Number', 'Account Code'].includes(h.name))
+        .map((h, i) => ({ ...h, index: i + 1 }));
+    }
+  }
   ngAfterViewInit() {
     const storedKeyword = localStorage.getItem('searchKeyword');
     if (storedKeyword && this.searchInput) {
@@ -217,6 +224,7 @@ export class PurchaseTrackingComponent implements OnInit {
       this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
       this.flag = 0
       this.onPageChange({ page: 0, rows: this.pageSize });
+      this.filterHeadersForVessel()
     } else {
       if (localStorage.getItem('searchVessels')) {
         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessels') as string));
