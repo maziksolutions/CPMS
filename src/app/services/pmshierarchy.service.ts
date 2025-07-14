@@ -79,6 +79,9 @@ export class PMSHierarchyService {
   getTreeNoCode(): Observable<TemplateTree[]> {
     return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateNoCode');
   }
+   getTreeData(): Observable<TemplateTree[]> {
+    return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateTree');
+  }
   getTemplateTreeBySP(vesselId): Observable<TemplateTree[]> {
     const link = this.baseUrl + 'PMRequisitionMaster/';
     return this.httpClient.get<TemplateTree[]>(`${link}componentTemplateTreeBySP/${vesselId}`, httpOptions);

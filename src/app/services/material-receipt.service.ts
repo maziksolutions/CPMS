@@ -153,7 +153,7 @@ export class MaterialReceiptService {
     return this.httpClient.get<any[]>(`${this.linkurl}VesselMaterialReceiptLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
     &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}
     &category=${formData.category}&isOpen=${formData.isOpen}&fromDate=${formData.fromDate}&toDate=${formData.toDate}
-    &assignee=${formData.assignee}&department=${formData.department}`,
+    &assignee=${formData.assignee}&department=${formData.department}&ColumnName=${formData.columnName}`,
       httpOptions);
   }
 
