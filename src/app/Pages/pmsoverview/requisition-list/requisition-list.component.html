@@ -8,7 +8,6 @@
         <span class="btn-sm ps-0 text-primary fw-bold">Purchase Link<span
             class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Requisition</span>
       </div>
-
       <div class="col-auto ms-auto">
         <div class="form-inline">
 
@@ -20,7 +19,7 @@
           </select>
           <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 12.10rem;"
+          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 12.50rem;"
             (change)="onSearchColumnName($event)">
             <option selected="" value="" disabled>Select Header Name</option>
             <option *ngFor="let item of HeaderName" value="{{item.name}}">
@@ -29,14 +28,14 @@
           </select>
           <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-          <input pInputText type="text" class="form-control form-small" 
+          <input pInputText type="text" class="form-control form-small"
             (input)="searchSubject.next($any($event.target).value)" placeholder="Search" #searchInput>
-    
+
           <span class="p-l-10 p-r-3 mm-t-3">|</span>
 
-                    <a class="text-primary px-2 m-r-2" type="button" pTooltip="All Clear"
-            tooltipPosition="bottom" (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search"
-            aria-label=""><i class="fa fa-solid fa-eraser"></i></a>
+          <a class="text-primary px-2 m-r-2" type="button" pTooltip="All Clear" tooltipPosition="bottom"
+            (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search" aria-label=""><i
+              class="fa fa-solid fa-eraser"></i></a>
 
           <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target=""
@@ -58,8 +57,8 @@
               class="fas fa-trash-restore text-primary"></i></a>
 
           <div class="dropdown" *ngIf="rights?.importRight">
-            <a class="px-2 m-r-1" type="button" id="dropdownMenuButton" pTooltip="Export Excel"
-              tooltipPosition="top" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="px-2 m-r-1" type="button" id="dropdownMenuButton" pTooltip="Export Excel" tooltipPosition="top"
+              data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fas fa-file-excel text-success"></i></a>
 
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
@@ -79,6 +78,7 @@
             (click)="showDialog()"><i class="fas fa-columns"></i>
           </a>
 
+
           <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800; float: right;">
             <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
           </div>
@@ -88,25 +88,24 @@
   </div>
 </div>
 
-
 <div class="card mb-1">
   <div class="card-header bg-light">
     <div class="row flex-between-center">
-        <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
-          aria-expanded="false" aria-controls="search-filter">
-          <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
-            Filter
-            <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
-              ({{AssigneeDisplay}} ,
-              {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
-              <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
-              <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
-              {{TypeDataDisplay}}
-              {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}}
-              {{TempDataDisplay == '0' ? '' : ',' + TempDataDisplay}})
-            </p>
-          </h5>
-        </div>
+      <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
+        aria-expanded="false" aria-controls="search-filter">
+        <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
+          Filter
+          <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+            ({{AssigneeDisplay}} ,
+            {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
+            <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
+            <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
+            {{TypeDataDisplay}}
+            {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}}
+            {{TempDataDisplay == '0' ? '' : ',' + TempDataDisplay}})
+          </p>
+        </h5>
+      </div>
     </div>
   </div>
 
