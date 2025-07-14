@@ -358,14 +358,14 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [totalRecords]="to
               <fieldset class="form-group mb-0 bg-300 card-body">
                <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
                </div>
-                <div style="height: 150px;" [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
+                <div style="height: 150px; overflow-y: auto;" [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
               </fieldset>
             </div>
             <div class="col-sm">
               <fieldset class="form-group mb-0 bg-300 card-body">              
                 <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
                   </div>
-                 <div style="height: 150px;">{{workOrderDetails?.overDueRemarks}}</div>            
+                 <div style="height: 150px; overflow-y: auto;">{{workOrderDetails?.overDueRemarks}}</div>            
               </fieldset>
             </div>
           </div>

@@ -779,8 +779,21 @@ if(this.DefectStatus=='Closed'){
     $("#openEditCommentModal").modal('show');
 
     this.cfm.remarks.setValue(remarks);
-    this.cfm.remarksDate.setValue(remarksDate);
-    this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
+    // this.cfm.remarksDate.setValue(remarksDate);
+    // this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
+
+
+const date = new Date(remarksDate);
+
+    const yyyy = date.getFullYear();
+    const mm = ('0' + (date.getMonth() + 1)).slice(-2);
+    const dd = ('0' + date.getDate()).slice(-2);
+    const hh = ('0' + date.getHours()).slice(-2);
+    const min = ('0' + date.getMinutes()).slice(-2);
+
+const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+
+    this.cfm.remarksDate.setValue(datetimeLocalFormat);
 
     $('#remarks').val('');
     this.RemarksDate = formatDate(remarksDate, 'MM-dd-yyyy');
