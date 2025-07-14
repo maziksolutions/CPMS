@@ -230,11 +230,11 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [totalRecords]="to
   <div class="card-header bg-light">
   
   <div class="row mt-0">
-    <div class="col-xl-10 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch" aria-expanded="true" aria-controls="dispatch">
+    <div class="col-xl-9 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch" aria-expanded="true" aria-controls="dispatch">
       <h5 class="card-title proper-case" *ngIf="this.workOrderDetails?.targetDate==null"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Work Order No: {{workOrderDetails?.workOrderNo}} (Direct Completed)</h5>
       <h5 class="card-title proper-case" *ngIf="this.workOrderDetails?.targetDate!=null"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Work Order No: {{workOrderDetails?.workOrderNo}} (Planned Maintenance)</h5>
     </div>
-    <div class="col-xl-2 col-lg-12"> 
+    <div class="col-xl-3 col-lg-12"> 
       <a href="javascript:void(0)" *ngIf="this.workOrderDetails?.plannedDate!=null" (click)="openJSA(workOrderDetails.workOrderId)" pTooltip="JSA Details" tooltipPosition="bottom" type="button" 
                                  class="px-2  m-r-3"
                                   data-bs-toggle="modal" aria-expanded="false">
