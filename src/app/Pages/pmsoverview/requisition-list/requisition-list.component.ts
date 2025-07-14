@@ -151,6 +151,9 @@ export class RequisitionListComponent implements OnInit {
       this.selectedRequisitionIds = JSON.parse(saved);
     }
 
+
+     
+
     // Now route change detection logic
     this.route.events
       .pipe(filter((event: NavigationEvent) => event instanceof NavigationStart))
@@ -314,6 +317,7 @@ export class RequisitionListComponent implements OnInit {
     this.loadItemModifyColumn()
     this.loadFleetVessels();
     this.LoadOrdertype();
+    this.LoadDepartment();
     // this.loadItem();
     // this.loadServiceType();
     this.loadScript('assets/js/SideNavi.js');
@@ -336,6 +340,14 @@ export class RequisitionListComponent implements OnInit {
       });
   }
 
+ LoadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe(response => {
+        this.Departments = response.data;
+      })
+  }
+
+
   get sfm() { return this.searchForm.controls };
   get Ipfm() { return this.ItemPaginationForm.controls };
 
@@ -350,12 +362,7 @@ export class RequisitionListComponent implements OnInit {
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().split('T')[0];
   }
-  LoadDepartment() {
-    this.userManagementService.getDepartment(0)
-      .subscribe(response => {
-        this.Departments = response.data;
-      })
-  }
+ 
   onPageChange(event: any) {
     this.pageNumber = event.page;
     this.rows = event.rows;

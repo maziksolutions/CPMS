@@ -72,7 +72,7 @@
          <!-- <div class="row g-3 mb-3" style="max-height: calc(100vh - 305px); overflow: auto;"> -->
           <div class="row g-3 mb-3">
           <cdk-virtual-scroll-viewport itemSize="50" class="viewport">
-  <div *cdkVirtualFor="let item of dataSource" class="col-lg-4"  style="float: left; padding: 10px;">
+  <div *cdkVirtualFor="let item of counters" class="col-lg-4"  style="float: left; padding: 10px;">
 
 
  <div class="card overflow-hidden" style="min-width: 12rem">
@@ -143,7 +143,7 @@ item.maximumRHRCounterUpdate)"
           </div>         -->
         <!-- </div>  -->
         <div class="flex justify-content-center">
-          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChange($event)"  [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
       </div>
       </div>
       </div>
@@ -158,7 +158,7 @@ item.maximumRHRCounterUpdate)"
       </div>
           <div class="card mb-3">
             <div class="card-body" id="LineRowShow">
-            <p-table #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" (onPage)="onPageChange($event)" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" [rows]="rows"
+            <p-table #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" [rows]="rows" (onPage)="onPageChange($event)" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" 
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               
