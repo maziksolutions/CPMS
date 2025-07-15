@@ -67,7 +67,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.targetVesselId = environment.vesselId;
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
-    this.currentDate = moment(new Date()).format('YYYY-MM-DD');
+    this.currentDate = moment(new Date()).format('YYYY-MM-DDTHH:mm');
     //localStorage.setItem('Def', 'True');
     if(localStorage.getItem('DefPost')=='True'){
       localStorage.setItem('DefPost', 'True');
@@ -644,6 +644,8 @@ else if(data.message =="not found"){
     else {
       this.cfm.site.setValue('Vessel');
     }
+    // alert(this.cfm.remarksDate.value)
+    // return
 if(this.cfm.remarksDate.value>this.currentDate){
     this.swal.info('Please enter remarks date less than today.');
     return;

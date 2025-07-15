@@ -117,6 +117,7 @@ export class PmsOverviewComponent implements OnInit {
   ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
+     this.VesselId = environment.vesselId;
     if (environment.location == 'Vessel')
       this.vesselName = environment.vesselname;
     this.ComponentNameToggle = true;
@@ -327,10 +328,11 @@ export class PmsOverviewComponent implements OnInit {
   }
 
   loadTemplateTree(type) {
-    this.ngxUiLoaderService.start();
+ this.ngxUiLoaderService.start();
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
+     
       this.pmsHierarchyService.getTreeNoCode()
         .subscribe({
           next: (data: TemplateTree[]) => {
@@ -355,38 +357,6 @@ export class PmsOverviewComponent implements OnInit {
             }
             else {
 
-              // if (localStorage.getItem('searchVessel')) {
-              //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
-              //   this.VesselId = localStorage.getItem('searchVessel');
-              //   this.isMultiSelectDisable = true;
-
-              //   if (this.vessels.length > 0) {
-              //     this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
-              //     const merge1 = this.selectedVessel.flat(1);
-              //     this.selectedVessel = merge1;
-              //   }
-
-              //   if (localStorage.getItem('searchFleet')) {
-
-              //     this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-              //     this.VesselId = null;
-              //     var Ids = localStorage.getItem('searchFleet');
-              //     var vesselList = this.myFleet.filter(x => x.userFleetId == Ids)[0]["vessels"];
-              //     if (vesselList != null || vesselList != undefined) {
-              //       this.vessels = this.fullVesselList.filter(x => vesselList.split(",").includes(x.vesselId.toString()));
-              //     }
-              //   }
-              //   this.loadShipComponentList(data[0]["groupId"], 'group')
-              // }
-              // else {
-              //   this.VesselId = null;
-              //   this.isMultiSelectDisable = false;
-              //   if (localStorage.getItem('searchFleet')) {
-              //     var fleetId = localStorage.getItem('searchVessel');
-              //     this.sfm.fleetId.setValue(fleetId);
-              //     this.filteredVessels(fleetId);
-              //   }
-              // }
               this.filteredVessels(localStorage.getItem('searchFleet'));
             }
             this.ngxUiLoaderService.stop();
@@ -395,9 +365,45 @@ export class PmsOverviewComponent implements OnInit {
             console.log(err)
           }
         });
+        
     }
-    else {
+else {
+if(this.targetLoc=='Vessel' && this.VesselId==192)
+      {       
+          this.pmsHierarchyService.getTreeData()
+        .subscribe({
+          next: (data: TemplateTree[]) => {
+            this.activeMaker = data[0]["groupId"];
+            this.searchForm.controls.type.setValue('group');
+            this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
+            this.dataSourceTree = this.transformData(data);
+            if (this.targetLoc == 'Vessel') {
+              this.VesselId = environment.vesselId;
+              this.searchForm.controls.vesselId.setValue(environment.vesselId);
+              // this.searchForm.controls.vesselId.disable();        
 
+
+              if (this.vessels.length > 0) {
+                this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
+                const merge1 = this.selectedVessel.flat(1);
+                this.selectedVessel = merge1;
+              }
+
+              this.isMultiSelectDisable = true;
+              //this.loadShipComponentList(data[0]["groupId"], 'group')
+            }
+            else {
+
+              this.filteredVessels(localStorage.getItem('searchFleet'));
+            }
+            this.ngxUiLoaderService.stop();
+          },
+          error: (err) => {
+            console.log(err)
+          }
+        });
+}
+else{
       $('#btnHide').show();
       $('#btnShow').hide();
       this.pmsHierarchyService.getTemplateTreeBySP(0)
@@ -473,6 +479,7 @@ export class PmsOverviewComponent implements OnInit {
           }
         });
     }
+   }
   }
   transformData(data: TemplateTree[]): TreeNode[] {
     // Your transformation logic here
