@@ -32,7 +32,7 @@
                 </div>
               <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->&nbsp;
 
-<select class="form-control form-small form-select" formControlName="type" (change)="filteredData()">
+<select class="form-control form-small form-select" formControlName="type" (change)="dropdownloaddata($any($event.target).value)">
             <option selected="" value="All">All Data</option>
             <option value="DirectCompleted">Direct Completed Maintenance</option>
             <option value="MaintenanceToPlan">Maintenance To Plan</option>
@@ -62,7 +62,7 @@
 
   <div class="card mb-3">
     <div class="card-body" id="items">
-<p-table  #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" (onPage)="onPageChange($event)"
+<p-table #dt1 [lazy]="true"           
 [virtualScroll]="true" [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" 
 dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [totalRecords]="totalRecords"  
                   responsiveLayout="stack"
