@@ -34,7 +34,7 @@ export class CompletedMaintenancesComponent implements OnInit{
   FleetId: any;
   fleetVessel: any;
   vesselName: string; pageNumber: number = 0;
-  rows: number = 200;
+  rows: number = 200; dropdownfiltervalue: number = 0;
   totalRecords = 0;
 //#region  Side Search
 componentData:any[]; rowsSearch: number = 200;
@@ -184,9 +184,9 @@ this.FormattedFromDate = this.formatDate(pastDate);
     // }
 
 loadLazyData(event: any) {
-  if (event.first === 0) {
-  this.pageNumber = 1;
-}
+//   if (event.first === 0) {
+//   this.pageNumber = 1;
+// }
    if(event.rows !=0){
   this.pageNumber = Math.floor(event.first / event.rows) + 1;
  
@@ -280,10 +280,20 @@ $("#openModalJSA").modal('hide');
         this.LoadWorkOrderSpares(id);
         this.loadattachment(id);
         }
-  
+
+  dropdownloaddata(status: number)
+  {
+    this.dropdownfiltervalue = 101;
+ this.loadData(status);
+  }
+
     loadData(status: number) {
       this.ngxUiLoaderService.start();
-      this.sfm.pageNumber.setValue(this.pageNumber); 
+      if(this.dropdownfiltervalue == 101){
+      this.sfm.pageNumber.setValue(0);
+      this.dropdownfiltervalue = 0;
+      }else
+       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
       this.VesselId = localStorage.getItem('searchVessel');
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
