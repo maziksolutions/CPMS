@@ -1,42 +1,14 @@
 <div class="card px-3 py-2 mb-3">
     <div class="position-relative">
-        <div class="row">
-            <div class="col-lg-4">
+        <div class="row align-items-center">
+            <div class="col-auto">
                 <h5 class="mb-0">Purchasing / Purchase Tracking</h5>
                 <span class="btn-sm ps-0 text-primary fw-bold">Purchase Link<span
                         class="fas fa-chevron-right ms-1 fs--2"></span></span>
                 <span class="btn-sm p-0">Purchasing / Purchase Tracking</span>
             </div>
-            <div class="col-lg-8">
-                <div class="form-inline float-end mt-2">
-                    <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800; float: right;">
-                        <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card mb-1">
-    <div class="card-header bg-light">
-        <div class="row flex-between-center">
-            <div class="col-lg-6">
-                <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
-                    aria-expanded="false" aria-controls="search-filter">
-                    <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
-                        Filter
-                        <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
-                            ({{AssigneeDisplay}} ,
-                            {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
-                            <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
-                            <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}}
-                            {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , '+HazCriDisplay}})
-                        </p>
-                    </h5>
-                </div>
-            </div>
-            <div class="col-lg-6">
+            
+            <div class="col-auto ms-auto">
                 <div class="form-inline float-end ">
 
                     <select class="form-control form-small form-select" #docStatus
@@ -45,19 +17,34 @@
                         <option value="1">Archive Data</option>
                         <option value="2">All Data</option>
                     </select>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
+                    <select class="form-control form-small form-select" [(ngModel)]="columnName"
+                        style="width: 12.50rem;" (change)="onSearchColumnName($event)"
+                        *ngIf="selectedTrack === 'Requisition Track' && isColumnVisible('Requisition Number')">
+                        <option selected="" value="" disabled>Select Header Name</option>
+                        <option *ngFor="let item of RequisitionHeaderName" value="{{item.name}}">
+                            {{item.name | titlecase}}
+                        </option>
+                    </select>
+                    <select class="form-control form-small form-select" [(ngModel)]="columnName"
+                        style="width: 12.50rem;" (change)="onSearchColumnName($event)"
+                        *ngIf="targetLoc == 'Office' && selectedTrack === 'PO Track' && isColumnVisible('Purchase Number')">
+                        <option selected="" value="" disabled>Select Header Name</option>
+                        <option *ngFor="let item of POHeaderName" value="{{item.name}}">
+                            {{item.name | titlecase}}
+                        </option>
+                    </select>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
                     <input pInputText type="text" class="form-control form-small"
-                        style="border-top-right-radius: 0; border-bottom-right-radius: 0px"
                         (input)="searchSubject.next($any($event.target).value)" placeholder="Search" #searchInput>
-                    &nbsp;
-                    <button class="btn btn-primary form-small m-r-2" type="button" pTooltip="Search Clear"
-                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" tooltipPosition="bottom"
-                        (click)="ClearSearch(searchInput)" data-bs-original-title="Search" aria-label=""><i
-                            class="fa fa-solid fa-eraser"></i></button>
 
                     <span class="p-l-10 p-r-3 mm-t-3">|</span>
+
+                    <a class="text-primary px-2 m-r-2" type="button" pTooltip="All Clear" tooltipPosition="bottom"
+                        (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search" aria-label=""><i
+                            class="fa fa-solid fa-eraser"></i></a>
 
                     <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add Requisition"
                         tooltipPosition="bottom" data-bs-target="" href="/pmsOverview/RequisitionsNew"
@@ -74,7 +61,31 @@
                         tooltipPosition="left" pTooltip="Accumulate and Send Delivery Instructions"
                         (click)="sendEmail()" data-bs-original-title="" aria-label=""><i
                             class="fas fa-share-square text-primary"></i></a>
+
+                    <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800; float: right;">
+                        <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
+                    </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-1">
+    <div class="card-header bg-light">
+        <div class="row flex-between-center">
+            <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
+                aria-expanded="false" aria-controls="search-filter">
+                <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
+                    Filter
+                    <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+                        ({{AssigneeDisplay}} ,
+                        {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
+                        <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
+                        <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}}
+                        {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , '+HazCriDisplay}})
+                    </p>
+                </h5>
             </div>
         </div>
     </div>
@@ -92,7 +103,6 @@
                             <option [value]="-1" selected>Assignee To All</option>
                         </select>
                     </div>
-
                     <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Category</label>
                     <div class="col-sm-4">
                         <select class="form-control form-select" [(ngModel)]="selecteCategory"
@@ -104,22 +114,26 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="row g-3 mb-3">
-
                     <label class="col-sm-2 col-form-label py-0 font-small-3" for="fromDate">From Date</label>
                     <div class="col-sm-4">
                         <input type="date" class="form-control datetimepicker form-small m-r-10"
                             formControlName="fromDate">
                     </div>
-
+                    <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Open/Close Data</label>
+                    <div class="col-sm-4">
+                        <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
+                            <option selected="" value="0">Open Data</option>
+                            <option value="1">Close Data</option>
+                            <option value="2">All Data</option>
+                        </select>
+                    </div>
                     <label class="col-sm-2 col-form-label py-0 font-small-3" for="toDate">To Date</label>
                     <div class="col-sm-4">
                         <input type="date" class="form-control datetimepicker form-small m-r-10"
                             formControlName="toDate" [min]="searchForm.get('fromDate')?.value"
                             (change)="applyFilter($any($event.target).value, 'Todate')" [max]="maxDate">
                     </div>
-
                     <label class="col-sm-2 col-form-label py-0 font-small-3"
                         for="inputPassword">Hazardous/Critical</label>
                     <div class="col-sm-4">
@@ -129,8 +143,7 @@
                             <option value="Critical">Critical</option>
                         </select>
                     </div>
-
-                 <label class="col-sm-2 col-form-label py-0 font-small-3">Department</label>
+                    <label class="col-sm-2 col-form-label py-0 font-small-3">Department</label>
                     <div class="col-sm-4">
                         <select class="form-control form-small form-select" formControlName="department">
                             <option value="0" selected disabled>Select Department</option>
@@ -139,16 +152,13 @@
                             </option>
                         </select>
                     </div>
-
                 </div>
-
                 <div class="row g-3 mb-3">
-
                     <div class="col-sm-12">
                         <div class="form-inline float-end mt-2">
-
                             <button type="submit" class="btn btn-success form-small m-r-5">Search</button>
-                            <button (click)="clearFilter()" class="btn btn-primary form-small m-r-5">Clear</button>
+                            <button (click)="clearFilter(openStatus)"
+                                class="btn btn-primary form-small m-r-5">Clear</button>
                         </div>
                     </div>
                 </div>
@@ -210,7 +220,7 @@
             </div>
         </div>
 
-        <p-table [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
+        <p-table #dt1 [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
             (onFilter)="onFilter($event)" scrollHeight="calc(100vh - 250px)" [(selection)]="selectedReqTypes"
             dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
             styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">

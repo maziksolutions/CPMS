@@ -61,15 +61,16 @@ export class RequisitionService {
     return this.httpClient.post<string>(`${this.linkurl}UnarchiveRequisitionMaster/`, Requisition, httpOptions);
   }
 
-  GetRequisitionMasterList(formData): Observable<any> {
+  GetRequisitionMasterList(formData): Observable<any> {    
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}RequisitionMasterLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+     return this.httpClient.get<any[]>(`${this.linkurl}RequisitionMasterLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
       &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}
       &category=${formData.category}&isOpen=${formData.isOpen}&fromDate=${formData.fromDate}&toDate=${formData.toDate}&hazCri=${formData.hazCri}
-      &assignee=${formData.assignee}&excel=${formData.excel}&isTemp=${formData.isTemp}&department=${formData.department}`, { headers: updatedHeaders });
-  }
+      &assignee=${formData.assignee}&excel=${formData.excel}&isTemp=${formData.isTemp}&ColumnName=${formData.columnName}
+      &department=${formData.department}`, { headers: updatedHeaders });
+   }
 
 
 
@@ -503,8 +504,10 @@ export class RequisitionService {
 
     return this.httpClient.get<any[]>(`${this.linkurl}purchaseTracksLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
       &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}
-      &track=${formData.track}&stage=${formData.stage}&category=${formData.category}&fromDate=${formData.fromDate}&toDate=${formData.toDate}
-      &hazCri=${formData.hazCri}&roleId=${formData.roleId}&excel=${formData.excel}&department=${formData.department}`, { headers: updatedHeaders });
+      &track=${formData.track}&stage=${formData.stage}&category=${formData.category}&IsOpen=${formData.isOpen}&fromDate=${formData.fromDate}
+      &toDate=${formData.toDate}&hazCri=${formData.hazCri}&roleId=${formData.roleId}&excel=${formData.excel}&department=${formData.department}
+      &ColumnName=${formData.columnName}`,
+      { headers: updatedHeaders });
   }
   //#endregion
 

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, HostListener, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Table } from 'primeng/table';
@@ -23,38 +23,16 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 })
 export class PurchaseTrackingComponent implements OnInit {
   searchSubject: Subject<string> = new Subject<string>();
-  private subscription: any;
-  isMenuOpen = false;
-  firstClick = true;
-  menuClosed = true;
-  openStages: Set<string> = new Set();
-  stages: any[] = [];
-  targetLoc: any;
-  selectedTrack: string = 'Requisition Track';
-  VesselId: any;
-  VesselGroupId: string | null;
-  pageSize: number = 200; rowsPerPageOptions: number[] = [200, 400, 600, 1000];
-  userId: any;
-  vesselName: string;
-  fleetVessel: any;
-  fullVesselList: any;
-  FleetId: any;
-  Vessels: any;
-  page: number;
-  pageNumber: number = 0;
-  dataSource: any;
-  PageTotal: number = 0;
-  filterPageTotal: number = 0;
-  rows: number = 200;
-  flag; pkey: number = 0;
-  searchForm: FormGroup;
-  selectedReqTypes: any[];
-  selectedStage: string = "0";
-  selectedPO: string = "0";
-  selectedMaterialReceipt: string = "0";
+  @ViewChildren('colFilter') columnFilters!: QueryList<any>;
+  @ViewChild('dt1') dt1: Table; private subscription: any; @ViewChild('searchInput') searchInput: ElementRef;
+  isMenuOpen = false; firstClick = true; menuClosed = true; openStages: Set<string> = new Set(); stages: any[] = [];
+  targetLoc: any; selectedTrack: string = 'Requisition Track'; VesselId: any; VesselGroupId: string | null;
+  pageSize: number = 200; rowsPerPageOptions: number[] = [200, 400, 600, 1000]; userId: any; vesselName: string;
+  fleetVessel: any; fullVesselList: any; FleetId: any; Vessels: any; page: number; pageNumber: number = 0; dataSource: any;
+  PageTotal: number = 0; filterPageTotal: number = 0; rows: number = 200; flag; pkey: number = 0; searchForm: FormGroup;
+  selectedReqTypes: any[]; selectedStage: string = "0"; selectedPO: string = "0"; selectedMaterialReceipt: string = "0";
 
-  selecteCategory: string = "0";
-  assignee: string = '0';
+  selecteCategory: string = "0"; assignee: string = '0';
 
   RequisitionHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
@@ -73,7 +51,6 @@ export class PurchaseTrackingComponent implements OnInit {
     { name: 'Category', tooltip: 'Category', index: 14 },
     { name: 'Account Code', tooltip: 'Account Code', index: 15 },
     { name: 'Delivery Requested Date/Port', tooltip: 'Delivery Requested Date/Port', index: 16 },
-
   ];
 
   POHeaderName: { name: string, tooltip: string, index: number }[] = [
@@ -103,9 +80,7 @@ export class PurchaseTrackingComponent implements OnInit {
     { name: 'Invoice Due Date', tooltip: 'Invoice Due Date', index: 24 },
     { name: 'Invoice Amount In Base Currency', tooltip: 'Invoice Amount In Base Currency', index: 25 },
     { name: 'Account Code', tooltip: 'Account Code', index: 26 },
-
   ];
-
 
   modifiycolumnList: any; displayDialog: boolean = false;
 
@@ -114,21 +89,21 @@ export class PurchaseTrackingComponent implements OnInit {
     { value: 'PO Track', label: 'PO Track' }
   ];
 
-  OrderType: any; dt1: Table; AssigneeValue: number; workflow: number; isAnyIcon: boolean = false;
+  OrderType: any; AssigneeValue: number; workflow: number; isAnyIcon: boolean = false; selectedRequisitionIds: number[] = [];
   emailForm: FormGroup; emailDialog: boolean = false; showCcBccFields = false; maxDate: string = '';
   fromDateDisplay: string | null; ToDateDisplay: string | null; categoryDisplay: string; AssigneeDisplay: string;
   HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = [];
-  searchKeyword: string;
-  Departments: any;
+  searchKeyword: string; columnName: string = ''; keyword: any; Departments: any; TypeDataDisplay: string;
 
   constructor(private workflowservice: WorkflowService, private elRef: ElementRef, private authStatusService: AuthStatusService,
     private requisitionService: RequisitionService, private activeroute: ActivatedRoute, private fb: FormBuilder,
     private vesselService: VesselManagementService, private route: Router, private purchaseService: PurchaseMasterService,
     private swal: SwalToastService, private exportExcelService: ExportExcelService, private cdr: ChangeDetectorRef,
-    private sideNavService: SideNavService,private userManagementService: UserManagementService,) { }
+    private sideNavService: SideNavService, private userManagementService: UserManagementService,) { }
 
 
   ngOnInit(): void {
+
     this.targetLoc = environment.location;
     this.userId = this.authStatusService.userId();
     const userSession = localStorage.getItem(Keys.token);
@@ -156,13 +131,16 @@ export class PurchaseTrackingComponent implements OnInit {
     const fromDate = storedFromDate ? this.formatDate(storedFromDate) : firstDayOfYear;
     const toDate = storedToDate ? this.formatDate(storedToDate) : today;
     this.assignee = this.userId
+
     this.searchForm = this.fb.group({
       fromDate: [this.formatDate(fromDate)],
       toDate: [this.formatDate(toDate)],
       pageNumber: [''],
       status: ['0'],
+      isOpen: ['0'],
       pageSize: [this.pageSize],
       keyword: [''],
+      columnName: [''],
       excel: [''],
       vesselId: ['0'],
       roleId: [''],
@@ -190,7 +168,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.loadFleetVessels();
     this.LoadShowStage();
     this.LoadOrdertype();
-    
+
 
     this.searchForm.valueChanges.subscribe(values => {
       localStorage.setItem('fromDate', values.fromDate);
@@ -203,8 +181,11 @@ export class PurchaseTrackingComponent implements OnInit {
         distinctUntilChanged()       // Only emit if value changed
       )
       .subscribe((keyword: string) => {
-        console.log(keyword)
-        this.onSearch(keyword);      // Call your search method
+        if (keyword === '')
+          localStorage.removeItem('searchKeyword')
+        const searchKeyword = localStorage.getItem('searchKeyword')
+        if (!searchKeyword || keyword.toLowerCase() !== searchKeyword.toLowerCase())
+          this.onSearch(keyword);       // Call your search method
       });
   }
 
@@ -214,14 +195,6 @@ export class PurchaseTrackingComponent implements OnInit {
     this.subscription.unsubscribe();
   }
 
-
-    LoadDepartment() {
-    this.userManagementService.getDepartment(0)
-      .subscribe(response => {
-        this.Departments = response.data;
-      })
-  }
-
   private formatDate(dateString: string | Date): string {
     if (!dateString) return '';
 
@@ -229,7 +202,19 @@ export class PurchaseTrackingComponent implements OnInit {
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().split('T')[0];
   }
+  filterHeadersForVessel() {
+    if (this.targetLoc === 'Vessel' && this.selectedTrack === 'Requisition Track') {
+      this.RequisitionHeaderName = this.RequisitionHeaderName
+        .filter(h => !['RFQ Number', 'PO Number', 'Account Code'].includes(h.name))
+        .map((h, i) => ({ ...h, index: i + 1 }));
+    }
+  }
   ngAfterViewInit() {
+    const storedKeyword = localStorage.getItem('searchKeyword');
+    if (storedKeyword && this.searchInput) {
+      this.searchInput.nativeElement.value = storedKeyword;
+      this.searchSubject.next(storedKeyword);
+    }
     if (this.targetLoc == 'Vessel') {
       if (this.workflow === 1)
         this.searchForm.controls.roleId.setValue(this.userId);
@@ -237,7 +222,9 @@ export class PurchaseTrackingComponent implements OnInit {
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       this.searchForm.controls.fleetId.setValue(this.VesselGroupId);
-      this.loadData(0);
+      this.flag = 0
+      this.onPageChange({ page: 0, rows: this.pageSize });
+      this.filterHeadersForVessel()
     } else {
       if (localStorage.getItem('searchVessels')) {
         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessels') as string));
@@ -247,12 +234,17 @@ export class PurchaseTrackingComponent implements OnInit {
       else {
         this.filteredVessels(localStorage.getItem('searchFleet'));
       }
-      this.loadData(0);
     }
   }
 
-  onFilter(event: any) {
+  LoadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe(response => {
+        this.Departments = response.data;
+      })
+  }
 
+  onFilter(event: any) {
     const filters = event.filters;
 
     this.filteredData = this.sideNavService.filterData(this.fullDatasource, filters);
@@ -282,7 +274,6 @@ export class PurchaseTrackingComponent implements OnInit {
       .subscribe(response => {
         this.modifiycolumnList = response.data;
       });
-
   }
 
   showDialog() {
@@ -344,7 +335,7 @@ export class PurchaseTrackingComponent implements OnInit {
           }
         },
         error: (error) => {
-          console.log(error);
+          this.swal.error(error)
         }
       })
   }
@@ -395,14 +386,35 @@ export class PurchaseTrackingComponent implements OnInit {
     this.isMenuOpen = false
   }
 
-  ClearSearch(searchInput: HTMLInputElement) {
-    this.searchKeyword = '';
-    searchInput.value = '';
-    this.sfm.keyword.setValue('');
-    this.loadData(0);
+  onSearchColumnName(event: any) {
+    const selectedColumn = event.target.value;
+    this.searchForm.get('columnName')?.setValue(selectedColumn);
+    this.keyword = this.searchForm.get('keyword')?.value;
+    if (this.columnName && this.keyword.length > 0) {
+      localStorage.setItem('ColumnName', this.columnName)
+      this.loadData(0);
+    }
   }
 
-  clearFilter() {
+  ClearSearch(searchInput: HTMLInputElement, openStatus: HTMLSelectElement) {
+    this.searchKeyword = '';
+    searchInput.value = '';
+    this.columnName = '';
+    this.sfm.keyword.setValue('');
+    this.sfm.columnName.setValue('');
+    localStorage.removeItem('searchKeyword');
+    localStorage.removeItem('ColumnName');
+    this.columnFilters.forEach(filter => {
+      if (filter?.overlayVisible) {
+        filter.hide();
+      }
+    });
+    this.dt1.clear();
+    this.clearFilter(openStatus);
+  }
+
+  clearFilter(openStatus: HTMLSelectElement) {
+    debugger
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -413,27 +425,28 @@ export class PurchaseTrackingComponent implements OnInit {
     localStorage.removeItem('isOpen');
     localStorage.removeItem('hazCri');
     localStorage.removeItem('department');
-    
+
     this.selectedStage = '0';
+    openStatus.value = '0';
     this.sfm.stage.setValue(this.selectedStage);
     this.sfm.fromDate.setValue(this.formatDate(firstDayOfYear))
     this.sfm.toDate.setValue(this.formatDate(today))
     this.sfm.hazCri.setValue('0');
     this.sfm.department.setValue('0');
+    this.sfm.isOpen.setValue(0)
     this.AssigneeValue = 0;
     this.assignee = this.userId;
     this.selecteCategory = "0";
     this.categoryDisplay = "";
     this.HazCriDisplay = "";
     this.selectedTrack = 'Requisition Track';
+    this.sfm.category.setValue(0);
     this.sfm.track.setValue(this.selectedTrack);
     this.loadRequisitionTrackModifyColumn();
-    this.loadData(0);
+    this.loadData(this.flag);
   }
 
-
   onTrackChange(event: Event) {
-
     const target = event.target as HTMLInputElement;
     this.selectedTrack = target.id;
     if (this.selectedStage !== '0' && this.selectedTrack === 'PO Track') {
@@ -448,11 +461,13 @@ export class PurchaseTrackingComponent implements OnInit {
     this.sfm.toDate.setValue(form.value.toDate);
     this.sfm.fromDate.setValue(form.value.fromDate);
     this.sfm.category.setValue(form.value.category);
+    this.sfm.isOpen.setValue(form.value.isOpen);
     this.sfm.hazCri.setValue(form.value.hazCri);
     this.sfm.department.setValue(form.value.department);
 
 
     localStorage.setItem('Category', form.value.category);
+    localStorage.setItem('isOpen', form.value.isOpen);
     localStorage.setItem('hazCri', form.value.hazCri);
     localStorage.setItem('department', form.value.department);
 
@@ -465,6 +480,21 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
   loadData(status: number) {
+    debugger
+    const storedKeyword = localStorage.getItem('searchKeyword');
+    if (storedKeyword) {
+      this.sfm.keyword.setValue(storedKeyword);
+      this.searchKeyword = storedKeyword;
+    }
+
+    const columnName = localStorage.getItem('ColumnName');
+    if (columnName) {
+      this.sfm.columnName.setValue(columnName);
+      this.columnName = columnName;
+    } else {
+      this.sfm.columnName.setValue('');
+    }
+
     this.selectedReqTypes = [];
     if (localStorage.getItem('searchVessel')) {
       this.VesselId = environment.vesselId;
@@ -489,6 +519,10 @@ export class PurchaseTrackingComponent implements OnInit {
       this.categoryDisplay = `${localStorage.getItem('CategoryName')}`;
     }
 
+    if (localStorage.getItem('isOpen')) {
+      this.sfm.isOpen.setValue(localStorage.getItem('isOpen'));
+    }
+
     if (localStorage.getItem('AssigneeValue')) {
       this.sfm.roleId.setValue(localStorage.getItem('AssigneeValue'))
     }
@@ -508,9 +542,9 @@ export class PurchaseTrackingComponent implements OnInit {
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
- 
+
     if (localStorage.getItem('department')) {
-     this.sfm.department.setValue(localStorage.getItem('department'));
+      this.sfm.department.setValue(localStorage.getItem('department'));
     }
 
     if (this.assignee == "-1") {
@@ -518,6 +552,16 @@ export class PurchaseTrackingComponent implements OnInit {
     }
     else {
       this.AssigneeDisplay = "Assignee To Me"
+    }
+
+    if (this.sfm.isOpen.value == "0") {
+      this.TypeDataDisplay = "Open Data"
+    }
+    else if (this.sfm.isOpen.value == "1") {
+      this.TypeDataDisplay = "Close Data"
+    }
+    else {
+      this.TypeDataDisplay = "All Data"
     }
 
     this.sfm.pageNumber.setValue(this.pageNumber + 1);
@@ -558,6 +602,8 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
   EditRequisition(data) {
+    this.selectedRequisitionIds = [data.requisitionId]; // Replace existing with new one
+    localStorage.setItem('selectedRequisitionIds', JSON.stringify(this.selectedRequisitionIds));
     this.route.navigate(['/pmsOverview/RequisitionsNew', data.requisitionId]);
   }
 
@@ -681,7 +727,7 @@ export class PurchaseTrackingComponent implements OnInit {
     }
 
     if (localStorage.getItem('department')) {
-       this.sfm.department.setValue(localStorage.getItem('department'));
+      this.sfm.department.setValue(localStorage.getItem('department'));
     }
 
     if (this.assignee == "-1") {
@@ -766,6 +812,9 @@ export class PurchaseTrackingComponent implements OnInit {
   onSearch(query: string) {
     this.searchKeyword = query.toLowerCase();
     this.sfm.keyword.setValue(query);
+    if (this.columnName)
+      localStorage.setItem('ColumnName', this.columnName);
+    localStorage.setItem('searchKeyword', query);
     this.loadData(this.flag);
   }
 }

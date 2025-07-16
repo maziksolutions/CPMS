@@ -1026,6 +1026,7 @@ if($('#rob' + shipSpareId).val()<0){
             workOrderId: WId,
             rob: $('#rob' + shipSpareId).val(),
             consumed: $('#consumed' + shipSpareId).val(),
+             vesselId: this.VesselId,
             // drawingNumber: $('#DrawingNumber' + shipSpareId).val(),
             // partNo: $('#PartNo' + shipSpareId).val(),
           })

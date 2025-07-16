@@ -67,7 +67,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.targetVesselId = environment.vesselId;
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
-    this.currentDate = moment(new Date()).format('YYYY-MM-DD');
+    this.currentDate = moment(new Date()).format('YYYY-MM-DDTHH:mm');
     //localStorage.setItem('Def', 'True');
     if(localStorage.getItem('DefPost')=='True'){
       localStorage.setItem('DefPost', 'True');
@@ -169,7 +169,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadUser();
     this.loadReasonMasterofDefect();
     this.loadSepValidation();
-   this.loadReason();
+    this.loadReason();
 
 
 
@@ -492,6 +492,11 @@ this.shipmasterService.DefectStatusOpen(id)
     this.swal.error("Please enter all mandatory fields.")
     return;
   }
+
+  if (this.dfm.identifiedDate.value>new Date()) {
+    this.swal.error("Please enter valid identification date. It cannot be in future")
+    return;
+  }
   
   this.submitIdentifiedDate =new Date(this.dfm.identifiedDate.value)
   this.submitIdentifiedDate.setDate(new Date(this.submitIdentifiedDate.getDate()+90))
@@ -639,6 +644,8 @@ else if(data.message =="not found"){
     else {
       this.cfm.site.setValue('Vessel');
     }
+    // alert(this.cfm.remarksDate.value)
+    // return
 if(this.cfm.remarksDate.value>this.currentDate){
     this.swal.info('Please enter remarks date less than today.');
     return;
@@ -774,8 +781,21 @@ if(this.DefectStatus=='Closed'){
     $("#openEditCommentModal").modal('show');
 
     this.cfm.remarks.setValue(remarks);
-    this.cfm.remarksDate.setValue(remarksDate);
-    this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
+    // this.cfm.remarksDate.setValue(remarksDate);
+    // this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
+
+
+const date = new Date(remarksDate);
+
+    const yyyy = date.getFullYear();
+    const mm = ('0' + (date.getMonth() + 1)).slice(-2);
+    const dd = ('0' + date.getDate()).slice(-2);
+    const hh = ('0' + date.getHours()).slice(-2);
+    const min = ('0' + date.getMinutes()).slice(-2);
+
+const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+
+    this.cfm.remarksDate.setValue(datetimeLocalFormat);
 
     $('#remarks').val('');
     this.RemarksDate = formatDate(remarksDate, 'MM-dd-yyyy');

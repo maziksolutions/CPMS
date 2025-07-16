@@ -2,46 +2,14 @@
 
 <div class="card px-3 py-2 mb-3">
   <div class="position-relative">
-    <div class="row">
-      <div class="col-lg-4">
+    <div class="row align-items-center">
+      <div class="col-auto">
         <h5 class="mb-0">Requisition</h5>
         <span class="btn-sm ps-0 text-primary fw-bold">Purchase Link<span
             class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Requisition</span>
       </div>
-      <div class="col-lg-8">
-        <div class="form-inline float-end mt-2">
-          <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800; float: right;">
-            <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<div class="card mb-1">
-  <div class="card-header bg-light">
-    <div class="row flex-between-center">
-      <div class="col-lg-6">
-        <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
-          aria-expanded="false" aria-controls="search-filter">
-          <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
-            Filter
-            <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
-              ({{AssigneeDisplay}} ,
-              {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
-              <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
-              <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
-              {{TypeDataDisplay}}
-              {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}}
-              {{TempDataDisplay == '0' ? '' : ',' + TempDataDisplay}})
-            </p>
-          </h5>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="form-inline float-end ">
+      <div class="col-auto ms-auto">
+        <div class="form-inline">
 
           <select class="form-control form-small form-select" #docStatus (change)="loadData($any($event.target).value)"
             style="width: 140px;">
@@ -51,16 +19,23 @@
           </select>
           <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
+          <select class="form-control form-small form-select" [(ngModel)]="columnName" style="width: 12.50rem;"
+            (change)="onSearchColumnName($event)">
+            <option selected="" value="" disabled>Select Header Name</option>
+            <option *ngFor="let item of HeaderName" value="{{item.name}}">
+              {{item.name | titlecase}}
+            </option>
+          </select>
+          <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
           <input pInputText type="text" class="form-control form-small"
-            (input)="searchSubject.next($any($event.target).value)" placeholder="Search"
-            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-          &nbsp;
-          <button class="btn btn-primary form-small m-r-2"
-            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search Clear"
-            tooltipPosition="bottom" (click)="ClearSearch(searchInput)" data-bs-original-title="Search" aria-label=""><i
-              class="fa fa-solid fa-eraser"></i></button>
+            (input)="searchSubject.next($any($event.target).value)" placeholder="Search" #searchInput>
 
           <span class="p-l-10 p-r-3 mm-t-3">|</span>
+
+          <a class="text-primary px-2 m-r-2" type="button" pTooltip="All Clear" tooltipPosition="bottom"
+            (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search" aria-label=""><i
+              class="fa fa-solid fa-eraser"></i></a>
 
           <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target=""
@@ -82,8 +57,8 @@
               class="fas fa-trash-restore text-primary"></i></a>
 
           <div class="dropdown" *ngIf="rights?.importRight">
-            <a class="form-small px-1 m-r-5" type="button" id="dropdownMenuButton" pTooltip="Export Excel"
-              tooltipPosition="top" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="px-2 m-r-1" type="button" id="dropdownMenuButton" pTooltip="Export Excel" tooltipPosition="top"
+              data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fas fa-file-excel text-success"></i></a>
 
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
@@ -102,7 +77,34 @@
           <a class="px-2 m-r-1" type="button" tooltipPosition="bottom" pTooltip="Modify Column" style="color: #1c4978;"
             (click)="showDialog()"><i class="fas fa-columns"></i>
           </a>
+
+
+          <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800; float: right;">
+            <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-1">
+  <div class="card-header bg-light">
+    <div class="row flex-between-center">
+      <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
+        aria-expanded="false" aria-controls="search-filter">
+        <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
+          Filter
+          <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+            ({{AssigneeDisplay}} ,
+            {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
+            <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
+            <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}} ,
+            {{TypeDataDisplay}}
+            {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , ' + HazCriDisplay}}
+            {{TempDataDisplay == '0' ? '' : ',' + TempDataDisplay}})
+          </p>
+        </h5>
       </div>
     </div>
   </div>
@@ -142,7 +144,7 @@
             <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
               <option selected="" value="0">Open Data</option>
               <option value="1">Close Data</option>
-               <option value="2">All Data</option>
+              <option value="2">All Data</option>
             </select>
           </div>
         </div>
@@ -163,12 +165,21 @@
           </div>
         </div>
 
-          <div class="row g-3 mb-3">
+        <div class="row g-3 mb-3">
           <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Temporary</label>
           <div class="col-sm-4">
             <select class="form-control form-small form-select" formControlName="isTemp">
-              <option value="0" selected >All Requisition</option>
+              <option value="0" selected>All Requisition</option>
               <option value="1">Temporary Requisition</option>
+            </select>
+          </div>
+          <label class="col-sm-2 col-form-label py-0 font-small-3">Department</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" formControlName="department">
+              <option value="0" selected disabled>Select Department</option>
+              <option *ngFor="let item of Departments" value="{{item.departmentId}}">
+                {{item.departmentName | titlecase}}
+              </option>
             </select>
           </div>
         </div>
@@ -188,7 +199,7 @@
 
 <div class="card mb-3">
   <div class="card-body">
-    <p-table [value]="dataSource1" [rowHover]="true" [scrollable]="true" [(selection)]="selectedReqTypes"
+    <p-table #dt1 [value]="dataSource1" [rowHover]="true" [scrollable]="true" [(selection)]="selectedReqTypes"
       (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" (onFilter)="onFilter($event)"
       scrollHeight="calc(100vh - 350px)" [resizableColumns]="true" dataKey="requisitionId"
       styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
@@ -350,9 +361,9 @@
               <span [innerHTML]="data.documentHeader | highlight:searchKeyword"></span>
             </a>
 
-            <a *ngIf="rights.ammendRight && data.isAnyTempItem && targetLoc=='Office'" (click)="OpenTempItem(data.requisitionId)"
-              class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top" pTooltip="View Temp Items"><i
-                class="fas fa-eye"></i></a>
+            <a *ngIf="rights.ammendRight && data.isAnyTempItem && targetLoc=='Office'"
+              (click)="OpenTempItem(data.requisitionId)" class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top"
+              pTooltip="View Temp Items"><i class="fas fa-eye"></i></a>
 
             <span *ngIf="!rights.ammendRight" pTooltip="{{data.documentHeader}}" tooltipPosition="left"
               [innerHTML]="data.documentHeader | highlight:searchKeyword">
