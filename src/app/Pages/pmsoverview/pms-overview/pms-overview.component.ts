@@ -368,7 +368,7 @@ export class PmsOverviewComponent implements OnInit {
         
     }
 else {
-if(this.targetLoc=='Vessel' && this.VesselId==192)
+     if(this.targetLoc=='Vessel' && (this.VesselId==192 || this.VesselId==159 || this.VesselId==167))
       {       
           this.pmsHierarchyService.getTreeData()
         .subscribe({

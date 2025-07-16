@@ -107,7 +107,7 @@ isScrollable: boolean = false;
       vesselId: [''],
       counterId: [this.CounterId],
       counterUpdateDate: ['', [Validators.required]],
-      currentCounter: ['', [Validators.required]],
+      currentCounter: [''],
       runningHours: [''],
       runningAverage: [''],
       cumulativeAverage: [''],
