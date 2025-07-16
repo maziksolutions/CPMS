@@ -319,9 +319,12 @@ export class GroupMasterComponent implements OnInit{
              if (response.status) {
               $("html, body").animate({ scrollTop: 0  }, "fast");
                this.pmsgroupfrm.patchValue(response.data);
+
+               
               //  if (response.data.parentGroupId <= 0)
               //    this.pmsgroupfrm.controls.parentGroupId.setValue(this.parentpmsgroupid);
-               this.pkey = response.data.pmsGroupId;
+               
+              this.pkey = response.data.pmsGroupId;
                this.pmsgroupfrm.controls.parentGroupName.setValue(response.data.pmsGroups?.groupName);
                
              }
