@@ -166,7 +166,7 @@ this.FormattedFromDate = this.formatDate(pastDate);
       
       this.searchForm.controls.fleetId.setValue('0');
       this.searchForm.controls.vesselId.setValue('0');
-      
+      this.loadData(0);
     }
     get sfm() { return this.searchForm.controls };
     get msfm() { return this.maintenanceHistorySearchForm.controls };
@@ -184,16 +184,13 @@ this.FormattedFromDate = this.formatDate(pastDate);
     // }
 
 loadLazyData(event: any) {
-if(this.SearchPagination!='Yes'){
 
-  if (event.first === 0) {
-  this.pageNumber = 1;
-}
+if(this.SearchPagination!='Yes'){
 //   if (event.first === 0) {
 //   this.pageNumber = 1;
 // }
    if(event.rows !=0){
-  this.pageNumber = Math.floor(event.first / event.rows) + 1;
+  this.pageNumber = Math.floor(event.first / event.rows);
  
   this.rows = event.rows;
   }
@@ -303,8 +300,9 @@ if(this.SearchPagination != 'Yes'){
       if(this.dropdownfiltervalue == 101){
       this.sfm.pageNumber.setValue(0);
       this.dropdownfiltervalue = 0;
-      }else
+      }else{
        this.sfm.pageNumber.setValue(this.pageNumber);
+      }
       this.sfm.pageSize.setValue(this.rows);
 if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
   this.sfm.keyword.setValue(this.sfm.keyword.value);
