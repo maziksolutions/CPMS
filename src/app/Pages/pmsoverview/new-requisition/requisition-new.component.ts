@@ -81,7 +81,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   makers: any;
   flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
-  @ViewChild('attachments') fileInput: ElementRef; 
+  @ViewChild('attachments') fileInput: ElementRef;
   @ViewChild('tableWrapper', { static: false }) tableWrapper!: ElementRef;
   RequisitionForm: FormGroup; serviceTypeForm: FormGroup; jobListForm: FormGroup; isRequisitionApproved: boolean = false;
   temporaryNumber: any;
@@ -145,7 +145,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   selectedGroups: any; selectedComIds: any; selectedComponentIds: any; vesselId: any; Itemflag: number = 0; serviceflag: number = 0;
   selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any; scrollHeight: string = '';
   rowsPerPageOptions: number[] = [200, 400, 600, 1000]; itemPageNumber: number = 0; itemRow: number = 200; ItemPaginationForm: FormGroup;
-  departmentlist:any[];
+  departmentlist: any[];
   FitlerDetailLineData: string = 'all';
   MaxDetailstatus: any;
 
@@ -156,7 +156,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     { name: 'SCN/Group Name', tooltip: 'Ship Component Name / Group Name', index: 4 },
     { name: 'Item Code', tooltip: 'Item Code', index: 5 },
     { name: 'Part Number / IMPA Code', tooltip: 'Part Number / IMPA Code', index: 6 },
-     { name: 'Position Number', tooltip: 'Position Number', index: 7 },
+    { name: 'Position Number', tooltip: 'Position Number', index: 7 },
     { name: 'DWG', tooltip: 'Drawing Number', index: 8 },
     { name: 'Make', tooltip: 'Maker', index: 9 },
     { name: 'Maker Reference', tooltip: 'Maker Reference', index: 10 },
@@ -1034,36 +1034,36 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         if (orderType === 'Spare' || orderType === 'Service') {
           // const isSpareDataEmpty = this.spareItemDataSource?.length === 0;
           // if (orderType === 'Spare') {
-            // if (isSpareDataEmpty) {
-              dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
-                width: '800px',
-                header: "Component Description",
-                contentStyle: { "overflow": "auto" },
-                baseZIndex: 10000,
-                styleClass: 'dynamicDialog',
-                data: {
-                  componentType: 'Component', orderType: orderType, selectedComponentIds: this.selectedIds, selectedItems: this.itemdata,
-                  dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId, selectedComIds: this.selectedComponentIds,
-                  savedIds: this.savedIds, vesselId: this.selectedVesselId
-                }
-              });
-            // } else {
-            //   const selectedCartItems = this.itemDataSource
-            //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
-            //     width: '20vw',
-            //     header: "Order Description",
-            //     contentStyle: { "overflow": "auto" },
-            //     styleClass: 'customDialog',
-            //     baseZIndex: 10000,
-            //     data: {
-            //       orderType: orderType, spareTableData: this.spareItemDataSource, selectedComponentIds: this.selectedIds,
-            //       componentType: 'Component', dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId,
-            //       selectedCartItems: selectedCartItems, display: this.dialogDisplay = true, selectedComIds: this.selectedComponentIds,
-            //       selectedAccountCode: this.selectedAccountCode, selectedItems: this.itemdata, savedIds: this.savedIds,
-            //       vesselId: this.selectedVesselId
-            //     }
-            //   });
-            // }
+          // if (isSpareDataEmpty) {
+          dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
+            width: '800px',
+            header: "Component Description",
+            contentStyle: { "overflow": "auto" },
+            baseZIndex: 10000,
+            styleClass: 'dynamicDialog',
+            data: {
+              componentType: 'Component', orderType: orderType, selectedComponentIds: this.selectedIds, selectedItems: this.itemdata,
+              dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId, selectedComIds: this.selectedComponentIds,
+              savedIds: this.savedIds, vesselId: this.selectedVesselId
+            }
+          });
+          // } else {
+          //   const selectedCartItems = this.itemDataSource
+          //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
+          //     width: '20vw',
+          //     header: "Order Description",
+          //     contentStyle: { "overflow": "auto" },
+          //     styleClass: 'customDialog',
+          //     baseZIndex: 10000,
+          //     data: {
+          //       orderType: orderType, spareTableData: this.spareItemDataSource, selectedComponentIds: this.selectedIds,
+          //       componentType: 'Component', dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId,
+          //       selectedCartItems: selectedCartItems, display: this.dialogDisplay = true, selectedComIds: this.selectedComponentIds,
+          //       selectedAccountCode: this.selectedAccountCode, selectedItems: this.itemdata, savedIds: this.savedIds,
+          //       vesselId: this.selectedVesselId
+          //     }
+          //   });
+          // }
           // } else if (orderType === 'Service') {
           //   // if (isSpareDataEmpty) {
           //   dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
@@ -1082,18 +1082,18 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         } else {
           // const isStoreDataEmpty = this.storeItemDataSource.length === 0;
           // if (isStoreDataEmpty) {
-            dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
-              width: '100vh',
-              modal: true,
-              header: "Group Description",
-              styleClass: 'dynamicDialog',
-              baseZIndex: 1,
-              data: {
-                componentType: 'Group', orderType: orderType, vesselId: this.selectedVesselId, selectedGroups: this.selectedGroups,
-                groupTableData: this.groupTreeData, orderTypeId: this.selectedOrderTypeId, selectedGrpId: this.saveValue,
-                savedIds: this.savedIds
-              }
-            });
+          dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
+            width: '100vh',
+            modal: true,
+            header: "Group Description",
+            styleClass: 'dynamicDialog',
+            baseZIndex: 1,
+            data: {
+              componentType: 'Group', orderType: orderType, vesselId: this.selectedVesselId, selectedGroups: this.selectedGroups,
+              groupTableData: this.groupTreeData, orderTypeId: this.selectedOrderTypeId, selectedGrpId: this.saveValue,
+              savedIds: this.savedIds
+            }
+          });
           // } else {
           //   const selectedCartItems = this.itemDataSource
           //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
@@ -1440,7 +1440,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   //#region  PM Items
-   getScrollHeight(): string {
+  getScrollHeight(): string {
     const headerHeight = 36.188;
     const rowHeight = 35;
     const itemCount = this.itemDataSource?.length || 0;
@@ -1687,7 +1687,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     const isFilterEmpty = !filters || Object.keys(filters).length === 0 || Object.values(filters).every(arr =>
       Array.isArray(arr) && arr.every(f => !f?.value)
     );
-    if (isFilterEmpty) {      
+    if (isFilterEmpty) {
       this.tableVisible = false;
       this.cdr.detectChanges();
       this.itemDataSource = this.fullItemsDatasource;
@@ -1746,21 +1746,20 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         next: response => {
           this.itemDataSource = [];
           this.fullItemsDatasource = [];
-           this.cdr.detectChanges();
+          this.cdr.detectChanges();
           this.Itemflag = status;
-debugger
-           this.fullItemsDatasource = response.data.items.map(item => ({
+          this.fullItemsDatasource = response.data.items.map(item => ({
             editMode: false,
             ...item
           }));
 
-             if (this.FitlerDetailLineData === 'temporary') {
-              this.itemDataSource = this.fullItemsDatasource.filter(item => item.tempData === true);
-            } else if (this.FitlerDetailLineData === 'all') {
-              this.itemDataSource = this.fullItemsDatasource;
-            }
+          if (this.FitlerDetailLineData === 'temporary') {
+            this.itemDataSource = this.fullItemsDatasource.filter(item => item.tempData === true);
+          } else if (this.FitlerDetailLineData === 'all') {
+            this.itemDataSource = this.fullItemsDatasource;
+          }
 
-         
+
           this.totalRecords = this.filterPageTotal = this.itemDataSource.length
           let HideValue = this.itemDataSource.filter(x => (x.tempStatus === "NULL" || x.tempStatus === null) && x.tempData == true);
           if (HideValue.length > 0 && this.targetLoc === 'Office') {
@@ -1775,13 +1774,13 @@ debugger
             }
           }
 
-             this.zone.onStable.pipe(take(1)).subscribe(() => {
-              this.scrollHeight = this.getScrollHeight();
-              window.dispatchEvent(new Event('resize'));
-            });
+          this.zone.onStable.pipe(take(1)).subscribe(() => {
+            this.scrollHeight = this.getScrollHeight();
+            window.dispatchEvent(new Event('resize'));
+          });
 
           this.loaderService.setLoadingStatus(false);
-         
+
         },
         error: err => {
           console.log(err)
@@ -2569,6 +2568,7 @@ debugger
 
 
   FinalApprove(form: any, Action) {
+    debugger
     if (this.workflow == 1) {
       if (form.value.assignee == "" || form.value.assignee == null && form.value.workQueueTransitionId == "" || form.value.workQueueTransitionId == null) {
         this.ActionStatus = Action;
@@ -2585,26 +2585,51 @@ debugger
         this.undisabled = false
       }
 
-      if (Action == 'Approved') {
-        const uniqueData = Array.from(new Map(this.WorkQueueTransApprove.map(item => [item.workQueueTransitionId, item])).values());
-        this.WorkQueueTransAction = uniqueData;
+      if (Action === 'Approved') {
+        if (this.requisitionFullData != null) {
+          this.requisitionService.getItemsCheckUnitAndQty(this.reqId, this.requisitionFullData.pmOrderType.defaultOrderType)
+            .subscribe(response => {
+              if (response.data == 1) {
+                if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
+                  this.swal.error("Please Check the item's unit or required quantity.");
+                } else {
+                  this.swal.error("Please Check the service job's unit or required quantity.");
+                }
+                this.ReviewCloseModal()
+                return;
+              }
+              else if (response.data === -1) {
+                if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
+                  this.swal.error("No item lines have been added. Please add items.")
+                } else {
+                  this.swal.error("No Services have been added. Please add Services.")
+                }
+                this.ReviewCloseModal()
+                return;
+              } else {
+                const uniqueData = Array.from(new Map(this.WorkQueueTransApprove.map(item => [item.workQueueTransitionId, item])).values());
+                this.WorkQueueTransAction = uniqueData;
+                $('#transit').modal('show');
+              }
+            })
+        }
       }
-      if (Action == 'Rejected') {
+      if (Action === 'Rejected') {
         const uniqueData = Array.from(new Map(this.WorkQueueTransReject.map(item => [item.workQueueTransitionId, item])).values());
         this.WorkQueueTransAction = uniqueData;
       }
-      if (Action == 'Cancel') {
+      if (Action === 'Cancel') {
         const uniqueData = Array.from(new Map(this.WorkQueueTransCancel.map(item => [item.workQueueTransitionId, item])).values());
         this.WorkQueueTransAction = uniqueData;
       }
-      $('#transit').modal('show');
+      if (Action !== 'Approved')
+        $('#transit').modal('show');
 
       const commentControl = this.WorkFlowForm.get('comment');
 
       if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && commentControl?.invalid) {
         return this.swal.error('Please fill in the comment field.')
       }
-
 
       if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && commentControl?.valid) {
         var jsonObj = {
@@ -3537,18 +3562,18 @@ ENDSEC;`;
     })
   }
 
-   selectDep(event: Event) {
-  this.wf.assignee.setValue('');
-  const id = +(event.target as HTMLSelectElement).value; 
-  if (id === 0) {
-    this.WorkQueueTransitionRole = this.fullTransitionRole;
-  } else {
-    
-    this.WorkQueueTransitionRole = this.fullTransitionRole.filter(
-      role => role.departmentId === id
-    );
+  selectDep(event: Event) {
+    this.wf.assignee.setValue('');
+    const id = +(event.target as HTMLSelectElement).value;
+    if (id === 0) {
+      this.WorkQueueTransitionRole = this.fullTransitionRole;
+    } else {
+
+      this.WorkQueueTransitionRole = this.fullTransitionRole.filter(
+        role => role.departmentId === id
+      );
+    }
   }
-}
 
   loadWorkQTR(event) {
 
@@ -3581,15 +3606,15 @@ ENDSEC;`;
       .subscribe(response => {
 
         this.WorkQueueTransitionRole = this.fullTransitionRole = response.data;
-          this.departmentlist = Array.from(
+        this.departmentlist = Array.from(
           new Map(
             this.WorkQueueTransitionRole
-          ?.filter(x => x?.departmentLists) 
-             .map(x => [x.departmentLists.departmentId, x.departmentLists]) 
+              ?.filter(x => x?.departmentLists)
+              .map(x => [x.departmentLists.departmentId, x.departmentLists])
           ).values()
-          );
+        );
 
-this.wf.departmentId.enable();
+        this.wf.departmentId.enable();
         let value: any[] = [];
         this.MaxAssigneedate = "";
 
@@ -3632,7 +3657,6 @@ this.wf.departmentId.enable();
       });
   }
   ReviewCloseModal() {
-
     this.WorkQueueTransition = [];
     this.WorkQueueTransitionRole = [];
     this.WorkFlowForm.reset()
@@ -3674,9 +3698,7 @@ this.wf.departmentId.enable();
   }
 
   getUserId() {
-
     const userId = this.WorkQueueTransitionRole.find(i => i.roleId === parseInt(this.WorkFlowForm.value.roleId))
-
   }
 
   onTransitionSubmit(form: any) {
@@ -4071,7 +4093,7 @@ this.wf.departmentId.enable();
 
   //#region TempItem
 
-   ClearGroupTempItems() {
+  ClearGroupTempItems() {
 
     this.ExistTempItem = false;
     this.tempItemsStore = [];
@@ -4098,14 +4120,14 @@ this.wf.departmentId.enable();
     this.tempItemsStore = [];
     this.TempItemsForm.reset();
     $("#addModalEGL").modal('hide');
-        this.loadItemsData(0);
+    this.loadItemsData(0);
   }
 
   CloseGroupTempItems() {
     this.tempItemsStore = [];
     this.TempStoreItemsForm.reset();
     $("#addModalEGLStore").modal('hide');
-      this.loadItemsData(0);
+    this.loadItemsData(0);
   }
 
   onSubmitTempItems(form: any) {
@@ -4936,13 +4958,13 @@ this.wf.departmentId.enable();
     }
   }
 
-  
+
 
   get addGroupItem(): FormArray {
     return this.GroupAddForm.get("addGroupItem") as FormArray;
   }
 
- 
+
 
   AddStoreIteminReject(lineNo, index) {
     this.pmsService.GetGroupId(this.requisitionFullData.orderReference).subscribe(
@@ -5231,7 +5253,7 @@ this.wf.departmentId.enable();
     })
   }
 
-//#region TEMP ITEM
+  //#region TEMP ITEM
 
   FilterTempItem(FormValue) {
 
@@ -5293,7 +5315,7 @@ this.wf.departmentId.enable();
     })
   }
 
-    isFieldMatched(fieldName: string, itemValue: any): boolean {
+  isFieldMatched(fieldName: string, itemValue: any): boolean {
     const Type = this.requisitionFullData?.pmOrderType?.defaultOrderType;
     let data: any = null;
 
@@ -5312,7 +5334,7 @@ this.wf.departmentId.enable();
     return normalizedFormValue === normalizedItemValue;
   }
 
-    normalizeStringSafe(input: string): string {
+  normalizeStringSafe(input: string): string {
     return input?.normalize('NFKD')
       .replace(/−|–|—/g, '-') // Replace various dashes with normal hyphen
       .trim()
@@ -5320,7 +5342,7 @@ this.wf.departmentId.enable();
   }
 
 
-    DirectStoreItem() {
+  DirectStoreItem() {
 
     if (this.selectedExistItem.length == 0) {
       this.swal.error('Please select the item before clicking on Submit Items.')
@@ -5362,7 +5384,7 @@ this.wf.departmentId.enable();
     });
   }
 
-//#endregion
+  //#endregion
 
   MaximizableDetail() {
     this.MaxDeleteItems(null);
@@ -5379,21 +5401,21 @@ this.wf.departmentId.enable();
     this.loadItemsData(0);
   }
 
-    MAXLoadItemsData(status: number) {
-debugger
-  const iconElement = document.querySelector('.MaxIcon') as HTMLElement;
+  MAXLoadItemsData(status: number) {
+    debugger
+    const iconElement = document.querySelector('.MaxIcon') as HTMLElement;
 
-  if (iconElement) {
-    if (status == 1) {
-      this.MaxDetailstatus = status
-      iconElement.classList.add("fa-trash-restore", "text-primary");
-      iconElement.classList.remove("fa-trash", "text-danger");
-    } else {
-      this.MaxDetailstatus = status
-      iconElement.classList.add("fa-trash", "text-danger");
-      iconElement.classList.remove("fa-trash-restore", "text-primary");
+    if (iconElement) {
+      if (status == 1) {
+        this.MaxDetailstatus = status
+        iconElement.classList.add("fa-trash-restore", "text-primary");
+        iconElement.classList.remove("fa-trash", "text-danger");
+      } else {
+        this.MaxDetailstatus = status
+        iconElement.classList.add("fa-trash", "text-danger");
+        iconElement.classList.remove("fa-trash-restore", "text-primary");
+      }
     }
-  }  
     this.requisitionService.MaxLoadDetail(status);
   }
 
@@ -5401,8 +5423,8 @@ debugger
     this.requisitionService.MaxSearchItem(query);
   }
 
-  MaxDeleteItems(value){
-   this.requisitionService.MaxDeleteItem(value); 
+  MaxDeleteItems(value) {
+    this.requisitionService.MaxDeleteItem(value);
   }
 
 }

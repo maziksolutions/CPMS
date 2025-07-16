@@ -1276,9 +1276,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
 
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">
+ <div class="card-body" id="LineRowShow">
 
-
-                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
+                        <p-table #tablew [value]="dataWorkOrder" [virtualScroll]="true"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
@@ -1312,13 +1312,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <p-sortIcon field="jobName"></p-sortIcon>
                         </div>
                       </th>
-                      <th pSortableColumn="patentComponentName" pResizableColumn>
+                      <!-- <th pSortableColumn="patentComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Parent Component
                           <p-columnFilter type="text" field="patentComponentName" display="menu"></p-columnFilter>
                           <p-sortIcon field="patentComponentName"></p-sortIcon>
                         </div>
-                      </th>
+                      </th> -->
                       <th pSortableColumn="shipComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Component
@@ -1368,9 +1368,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         </span>
 
                       </td>
-                      <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+                      <!-- <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
                         <span>{{data.parentComponentName}}</span>
-                      </td>
+                      </td> -->
                       <td pTooltip="{{data.shipComponentName}}
                     - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}
@@ -1423,6 +1423,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   <p-paginator *ngIf="this.CalendarPaginationWO=='Yes' && (this.SearchPaginationSearchWO=='No' || this.SearchPaginationWO=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.WOCalPageTotal}} entries" (onPageChange)="onPageChangeWOCalendar($event)" [rows]="rowsWOCal"  [totalRecords]="this.WOCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
                 </div>
+</div>
               </div>
 
             </div>
