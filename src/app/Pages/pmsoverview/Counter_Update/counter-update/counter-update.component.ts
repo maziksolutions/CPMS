@@ -271,18 +271,26 @@ loadLazyData(event: any) {
     this.sfm.sortField.setValue(this.sortField || '');
   this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
 
+if (localStorage.getItem('searchVessel')) {
+        this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+        this.VesselId = localStorage.getItem('searchVessel');
+      }
+      if (localStorage.getItem('searchFleet')) {
+  
+        this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+        this.FleetId = localStorage.getItem('searchFleet');
+      }
+      if (this.targetLoc == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.sfm.vesselId.setValue(environment.vesselId);
+         this.sfm.fleetId.setValue(0);
+      }
+      else {
+        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      }
 
-this.sfm.filterCounterName.setValue(this.sfm.filterCounterName.value || '');
-this.sfm.filterVesselName.setValue(this.sfm.filterVesselName.value || '');
-this.sfm.filterCurrentCounter.setValue(this.sfm.filterCurrentCounter.value || '');
-this.sfm.filterRunningAverage.setValue(this.sfm.filterRunningAverage.value || '');
-this.sfm.filterCumulativeAverage.setValue(this.sfm.filterCumulativeAverage.value || '');
-
-
-
-
-    this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-    this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
+    // this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    // this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
 
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()));
