@@ -11,6 +11,8 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import * as moment from 'moment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal ,$: any;
 @Component({
   selector: 'app-overdue-activity-ratio',
@@ -30,7 +32,7 @@ export class OverdueActivityRatioComponent {
   PageTotal: number;
   constructor(private fb: FormBuilder,
     private shipmasterService: ShipmasterService, private swal: SwalToastService,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService) { }
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
     ngOnDestroy() {
       $('#overdueActivityRatio').removeClass('active');
     }
@@ -117,33 +119,40 @@ export class OverdueActivityRatioComponent {
       }
   }
   onSubmit(form: any) {
-if(this.fm.toDate.value<this.fm.fromDate.value){
-  this.swal.info('Please enter the to date grater than from date.');
-  return;
-}
+    this.loader.start();
+        if(this.fm.toDate.value<this.fm.fromDate.value){
+          this.swal.info('Please enter the to date grater than from date.');
+          return;
+        }
         this.shipmasterService.addOverdueActivityRatio(form.value)
           .subscribe(data => {
     
             if (data.message == "data added") {
               this.swal.success('Added successfully.');
+              this.loader.stop();
               this.clear();
               this.loadData(0);
             }
             else if (data.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+              this.loader.stop();
               this.clear();
               this.loadData(0);
             }
             else if (data.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
               this.loadData(0);
             }
             else if (data.message == "not found") {
               this.swal.info('Data exist not exist');
+              this.loader.stop();
               this.loadData(0);
             }
             else {
-    
+                (error) => {
+          this.loader.stop();
+        }
             }
           });
       }

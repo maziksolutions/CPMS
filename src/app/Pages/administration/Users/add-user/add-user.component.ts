@@ -11,6 +11,8 @@ import { CompressImageService } from 'src/app/services/compress-image.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let $,Swal: any;
 @Component({
   selector: 'app-add-user',
@@ -44,8 +46,7 @@ export class AddUserComponent implements OnInit{
   rows: number = 20; audToggle: boolean = false;
   constructor(private fb: FormBuilder,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private compressImage: CompressImageService,
-    private userManagementService: UserManagementService,
-    private swal: SwalToastService, private router: Router, private route: ActivatedRoute) {
+    private userManagementService: UserManagementService, private swal: SwalToastService, private router: Router, private route: ActivatedRoute, private loader: NgxUiLoaderService) {
 
   }
   ngOnDestroy() {
@@ -648,18 +649,22 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
   }
 
   saveVesselMap() {
+    this.loader.start();
     this.userVesselForm.controls.userId.setValue(this.UserId);
     this.userVesselForm.controls.vessels.setValue(this.operatingVessels.join(',').toString());
     this.userManagementService.vesselMap(this.userVesselForm.value)
       .subscribe((response) => {
         if (response.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.GetUserVessels();
         }
         else if (response.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clear();
           this.loadData(0);
+          // window.location.reload();
         }
       },
         (error) => {
@@ -669,6 +674,7 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
   getVesselsChecked(vesselId: number) {
 
     let index = this.operatingVessels.findIndex(vessel => vessel == vesselId);
+    console.log("...........", index);
     if (index != -1) {
       return true;
     }
@@ -703,6 +709,7 @@ loadPrincipalListTree() {
   this.userManagementService.getPrincipalTree()
     .subscribe((data: PrincipalListTree[]) => {
       this.dataSourceTree=this.transformData(data);
+      console.log("data yaha hai bhai",this.dataSourceTree);
     });
 }
 
@@ -713,13 +720,16 @@ transformData(data: PrincipalListTree[]): TreeNode[] {
   return data.map(node => {
     const treeNode: TreeNode = {
       data: {
-        expandable: !!node.vesselTree && node.vesselTree.length > 0,
+      expandable: !!node.vesselTree && node.vesselTree.length > 0,
       principal: node.principal,
       vesselName: node.vesselName,
       vesselId: node.vesselId,
       // level: level
-      },
+      },      
     };
+
+    console.log("data", treeNode);
+
     if (node.principal) { // Handle both object and array cases for subGroup
       if (typeof node.principal === 'object' && !Array.isArray(node.principal)) {
         treeNode.children = this.transformData(Object.values(node.principal));
@@ -735,6 +745,7 @@ updateOperatingVessels(event, vesselId: number) {
   let isChecked = event.target.checked;
   if (isChecked) {
     this.operatingVessels.push(vesselId);
+    console.log("Vessel added:", isChecked);
   } else {
     let rindex = this.operatingVessels.findIndex(x => x.includes(vesselId));
     if (rindex != -1) {

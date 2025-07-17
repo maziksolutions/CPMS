@@ -13,7 +13,7 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import { environment } from 'src/environments/environment';
 import { saveAs } from 'file-saver';
 import { ColumnConfiguration } from '../../Models/req-column-configuration';
-import { SelectionModel } from '@angular/cdk/collections';
+// import { SelectionModel } from '@angular/cdk/collections';
 import { RightsModel } from '../../Models/page-rights';
 import { FilterService, SortEvent } from 'primeng/api';
 import { PurchaseMasterService } from 'src/app/services/purchase-master.service';
@@ -48,7 +48,7 @@ export class RequisitionListComponent implements OnInit {
   deletetooltip: any; targetLoc: string; currentRoute: string; VesselId: any; myFleet: any; pageSize: number = 200;
   accountcode: any; itemdata: any; serviceTypeDataSource: any[]; ReqData: any[]; rowsPerPageOptions: number[] = [200, 400, 600, 1000];
 
-  displayDialog: boolean = false; userId: any; selection = new SelectionModel<any>(true, []); columnConfiguration: ColumnConfiguration[] = []
+  displayDialog: boolean = false; userId: any;  columnConfiguration: ColumnConfiguration[] = []
   sortableColumns: string[] = ['vessel.vesselName', 'documentHeader', 'approvedReq', 'departments.departmentName', 'recDate', 'description',
     'orderReferenceNames', 'originSite', 'pmProjectNameCode.projectName', 'deliverySiteNames', 'pmOrderType.orderTypes'];
   rights: RightsModel; fileDes: string; fleetVessel: any; fullVesselList: any; page: number; currentPage: number; PageTotal: any;
@@ -656,7 +656,7 @@ export class RequisitionListComponent implements OnInit {
         if (result.value) {
 
           this.requisitionService.archiveRequisitionMaster(numSelected).subscribe(result => {
-            this.selection.clear();
+            // this.selection.clear();
             this.swal.success(message);
             this.loadData(this.flag);
           })
@@ -685,7 +685,7 @@ export class RequisitionListComponent implements OnInit {
       }).then((result) => {
         if (result.value) {
           this.requisitionService.unarchiveRequisitionMaster(numSelected).subscribe(result => {
-            this.selection.clear();
+            // this.selection.clear();
             this.swal.success(message);
             this.loadData(this.flag);
           })

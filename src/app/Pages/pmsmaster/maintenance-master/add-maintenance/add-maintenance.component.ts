@@ -11,6 +11,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-add-maintenance',
@@ -65,7 +66,7 @@ export class AddMaintenanceComponent implements OnInit{
   PageTotalAttach: any;
   CSMPageTotal: any;
     constructor(private fb: FormBuilder, private userManagementService: UserManagementService, public typemasterservice: TypemasterService, private unitservice: UnitmasterService,
-      private pmsgroupService: PmsgroupService, private route: ActivatedRoute, private router: Router, private exportExcelService: ExportExcelService, private swal: SwalToastService) { }
+      private pmsgroupService: PmsgroupService, private route: ActivatedRoute, private router: Router, private exportExcelService: ExportExcelService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
 
       ngOnDestroy() {
@@ -474,6 +475,7 @@ export class AddMaintenanceComponent implements OnInit{
         this.maintenancefrm.controls.windowEnd.setValue(result)
       }
       onSubmit(form: any) {
+        this.loader.start();
         if (this.MaintenanceId > 0)
           this.maintenancefrm.controls.maintenanceId.setValue(this.MaintenanceId);
           if(this.maintenancefrm.controls.asRequired.value == true){ 
@@ -500,25 +502,32 @@ export class AddMaintenanceComponent implements OnInit{
               this.router.navigate(['PMSmaster/addmaintenance/' + res.data])
               //this.clearMaintenancemaster();
               this.swal.success('Added successfully.');
+              this.loader.stop();
               this.cancelEditComponent();
             }
             else if (res.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+              this.loader.stop();
               this.cancelEditComponent();
             }
             else if (res.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
             }
             else if (res.message == "not found") {
               this.swal.info('Data exist not exist');
+              this.loader.stop();
             }
             else {
-    
+                    (error) => {
+                    this.loader.stop();
+                  }
             }
           });
       }
     
       Submitcheck(form: any) {
+        this.loader.start();
         if (this.MaintenanceId == 0) {
           this.swal.error('Firstly please add (select) the maintenance ');
           return;
@@ -531,18 +540,24 @@ export class AddMaintenanceComponent implements OnInit{
           .subscribe(res => {
             if (res.message == "data added") {
               this.swal.success('Added successfully.');
+               this.loader.stop();
             }
             else if (res.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+               this.loader.stop();
             }
             else if (res.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+               this.loader.stop();
             }
             else if (res.message == "not found") {
               this.swal.info('Data exist not exist');
+               this.loader.stop();
             }
             else {
-    
+                    (error) => {
+                    this.loader.stop();
+                  }
             }
           });
       }    
@@ -552,6 +567,7 @@ export class AddMaintenanceComponent implements OnInit{
        //#region Maintenance Classification Society
 
   SubmitClassificationLink(form: any) {
+    this.loader.start();
     const numSelected = this.dataSourceCSM.filter((val) => this.selectionAss?.includes(val));
     if (this.MaintenanceId == 0) {
       this.swal.error('Firstly please add (select) the maintenance ');
@@ -566,18 +582,25 @@ export class AddMaintenanceComponent implements OnInit{
       .subscribe(res => {
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.loaddata(0);
           this.clear();
           this.closeModal();
         }
         else if (res.message == "updated") {
-          this.swal.success('Data has been updated successfully.'); this.clear(); this.loaddata(0); this.closeModal();
+          this.swal.success('Data has been updated successfully.');
+           this.loader.stop();
+           this.clear(); this.loaddata(0); this.closeModal();
         }
         else if (res.message == "duplicate") {
-          this.swal.info('Data already exist. Please enter new data'); this.loaddata(0);
+          this.swal.info('Data already exist. Please enter new data'); 
+           this.loader.stop();
+          this.loaddata(0);
         }
         else if (res.message == "not found") {
-          this.swal.info('Data exist not exist'); this.loaddata(0);
+          this.swal.info('Data exist not exist'); 
+          this.loader.stop();
+          this.loaddata(0);
         }
         else {
 
@@ -763,6 +786,7 @@ fillspares() {
       })
 }
 submitspares() {
+  this.loader.start();
   const numSelected = this.dataSourceAss.filter((val) => this.selectionAss?.includes(val));
   if (numSelected.length <= 0 && this.sparefrm.controls.spareLinkId.value <= 0) {
     this.swal.error('There is no spare selected');
@@ -783,23 +807,29 @@ submitspares() {
         this.jobName = this.mfm.jobName.value;
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.loadsparesdata(0);
           this.clearsparesfrm();
           this.closeModalAss();
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.'); this.loadsparesdata(0);
+          this.loader.stop();
           this.clearsparesfrm();
           this.closeModalAss();
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
         }
         else {
-
+              (error) => {
+          this.loader.stop();
+        }
         }
       });
   }
@@ -977,6 +1007,7 @@ return UserName[0]?.firstName+' '+UserName[0]?.lastName;
 }
 
 submitattachmentfrm(form: any) {
+  this.loader.start();
   if (this.MaintenanceId == 0) {
     this.swal.error('Firstly please add (select) the maintenance ');
     return;
@@ -992,21 +1023,31 @@ submitattachmentfrm(form: any) {
   this.pmsgroupService.addattachmentLinking(fmdata)
     .subscribe(res => {
       if (res.message == "data added") {
-        this.swal.success('Added successfully.'); this.clearattachmentfrm(); this.loadattachment(0);
+        this.swal.success('Added successfully.'); 
+        this.loader.stop();
+        this.clearattachmentfrm();
+        this.loadattachment(0);
         this.myFiles.length === 0;
       }
       else if (res.message == "updated") {
-        this.swal.success('Data has been updated successfully.'); this.clearattachmentfrm(); this.loadattachment(0);
+        this.swal.success('Data has been updated successfully.');
+        this.loader.stop();
+        this.clearattachmentfrm();
+        this.loadattachment(0);
         this.myFiles.length === 0;
       }
       else if (res.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+        this.loader.stop();
       }
       else if (res.message == "not found") {
         this.swal.info('Data exist not exist');
+        this.loader.stop();
       }
       else {
-
+          (error) => {
+          this.loader.stop();
+        }
       }
     });
 }

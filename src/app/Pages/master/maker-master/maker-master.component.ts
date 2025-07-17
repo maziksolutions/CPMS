@@ -13,6 +13,8 @@ import { debounceTime, finalize, switchMap, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal,$;
 @Component({
   selector: 'app-maker-master',
@@ -32,7 +34,7 @@ export class MakerMasterComponent implements OnInit{
   rows: number = 200;selected: any[];
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService, private http: HttpClient,
-    private swal: SwalToastService, private router: Router, private typemasterService: TypemasterService, private userManagementService: UserManagementService) { }
+    private swal: SwalToastService, private router: Router, private typemasterService: TypemasterService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -109,24 +111,29 @@ export class MakerMasterComponent implements OnInit{
         });
     }
     onSubmit(form: any) {
+      this.loader.start();
       this.typemasterService.addMakers(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+             this.loader.stop();
             this.clear();
             this.loadData(this.flag);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+             this.loader.stop();
             this.clear();
             this.loadData(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+             this.loader.stop();
             this.loadData(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+             this.loader.stop();
             this.loadData(0);
           }
           else {

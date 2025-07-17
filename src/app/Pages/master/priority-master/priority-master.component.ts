@@ -10,6 +10,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$;
 @Component({
   selector: 'app-priority-master',
@@ -24,7 +25,7 @@ export class PriorityMasterComponent implements OnInit{
   PageTotal: any; pageNumber: number = 0;
   rows: number = 200;
   constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
-    private swal: SwalToastService) { }
+    private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
     ngOnInit(): void {
     
@@ -165,29 +166,36 @@ export class PriorityMasterComponent implements OnInit{
     
       }
       onSubmit(form: any) {
+         this.loader.start();
         this.typemasterService.addPriority(form.value)
           .subscribe(data => {
             if (data.message == "data added") {
               this.swal.success('Added successfully.');
+              this.loader.stop();
               this.clear();
               this.loaddata(0);
             }
     
             else if (data.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+              this.loader.stop();
               this.clear();
               this.loaddata(0);
             }
             else if (data.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
               this.loaddata(0);
             }
             else if (data.message == "not found") {
               this.swal.info('Data exist not exist');
+              this.loader.stop();
               this.loaddata(0);
             }
             else {
-    
+                  (error) => {
+          this.loader.stop();
+        }
             }
           });
       }

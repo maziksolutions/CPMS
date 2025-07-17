@@ -16,6 +16,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+
 // import * as moment from 'moment';
 declare let  Swal,$: any;
 @Component({
@@ -599,6 +600,7 @@ export class AddShipPmsComponent implements OnInit{
     //   this.swal.error('There is no spare under this spare assembly');
     //   return;
     // }
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
     if (this.ShipCompId > 0) {
       this.spareLinkForm.controls.shipComponentId.setValue(this.ShipCompId);
@@ -607,21 +609,25 @@ export class AddShipPmsComponent implements OnInit{
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.ngxUiLoaderService.stop();
             this.clear();
             this.loadComponentSpare(0);
           }
           else if (data.message == "Saved") {
             this.swal.success('Data has been updated successfully.');
+            this.ngxUiLoaderService.stop();
             this.clear();
             this.loadComponentSpare(0);
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.ngxUiLoaderService.stop();
             this.loadComponentSpare(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.ngxUiLoaderService.stop();
             this.loadComponentSpare(0);
           }
           else {
@@ -807,6 +813,7 @@ this.slfm.isSimilar.setValue(false);
     this.selected = [];
   }
   onSubmit() {
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
     if (this.ShipCompId > 0)
       this.shipComponentForm.controls.shipComponentId.setValue(this.ShipCompId);
@@ -816,25 +823,33 @@ this.slfm.isSimilar.setValue(false);
         this.componentName = this.fm.shipComponentName.value;
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
           this.ShipCompId = data.componentId;
           this.cancelEditComponent();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           this.ShipCompId = data.componentId;
           this.cancelEditComponent();
         }
         else if (data.message == "duplicateCode") {
           this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
+          this.ngxUiLoaderService.stop();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
         }
         else {
+          (error) => {
+          this.ngxUiLoaderService.stop();
+        }
         }
       });
   }
@@ -1216,6 +1231,7 @@ checkAsRequired() {
 }
 
 onComponentJobEditSubmit() {
+  this.ngxUiLoaderService.start();
   if (this.JobEditForm.controls.asRequired.value == true) {
   }
   else {
@@ -1230,25 +1246,32 @@ onComponentJobEditSubmit() {
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('Added successfully.');
+        this.ngxUiLoaderService.stop();
         this.JobEditForm.reset();
         this.closeJobEditModal();
         this.loadComponentJobLink(this.Maintenanceflag);
       }
       else if (data.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+        this.ngxUiLoaderService.stop();
         this.JobEditForm.reset();
         this.closeJobEditModal();
         this.loadComponentJobLink(this.Maintenanceflag);
       }
       else if (data.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+        this.ngxUiLoaderService.stop();
         this.loadComponentJobLink(this.Maintenanceflag);
       }
       else if (data.message == "not found") {
         this.swal.info('Data exist not exist');
+        this.ngxUiLoaderService.stop();
         this.loadComponentJobLink(this.Maintenanceflag);
       }
       else {
+       (error) => {
+          this.ngxUiLoaderService.stop();
+        }
       }
 
     });
@@ -1268,7 +1291,9 @@ onComponentJobEditSubmit() {
 }
 
 openFile(id: number): void {
+  debugger
   this.shipmasterService.getfiles(id).subscribe(blob => {
+    debugger
     const fileURL = URL.createObjectURL(blob);
     window.open(fileURL); // open in new browser tab
   });
@@ -1373,6 +1398,7 @@ addAttachmentCollapse(){
   this.myFiles = [];this.listOfFiles= [];
 }
 submitattachmentfrm(form: any) {
+  this.ngxUiLoaderService.start();
   if (this.ShipCompId == 0) {
     this.swal.error('Firstly please add (select) the maintenance ');
     return;
@@ -1392,23 +1418,32 @@ submitattachmentfrm(form: any) {
   this.shipmasterService.addattachment(fmdata)
     .subscribe(res => {
       if (res.message == "data added") {
-        this.swal.success('Added successfully.'); this.clearattachmentfrm(); this.loadattachment(0);
+        this.swal.success('Added successfully.'); 
+        this.ngxUiLoaderService.stop();
+        this.clearattachmentfrm(); this.loadattachment(0);
         this.myFiles.length === 0;
         this.fileInput.nativeElement.value = null;
       }
       else if (res.message == "updated") {
-        this.swal.success('Data has been updated successfully.'); this.clearattachmentfrm(); this.loadattachment(0);
+        this.swal.success('Data has been updated successfully.'); 
+         this.ngxUiLoaderService.stop();
+        this.clearattachmentfrm(); 
+        this.loadattachment(0);
         this.myFiles.length === 0;
         this.fileInput.nativeElement.value = null;
       }
       else if (res.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+         this.ngxUiLoaderService.stop();
       }
       else if (res.message == "not found") {
         this.swal.info('Data exist not exist');
+         this.ngxUiLoaderService.stop();
       }
       else {
-
+        (error) => {
+          this.ngxUiLoaderService.stop();
+        }
       }
     });
 }

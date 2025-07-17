@@ -8,6 +8,7 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { RightsModel } from '../../Models/page-rights';
 import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-scheduler',
@@ -79,7 +80,7 @@ export class CertificateSchedulerComponent implements OnInit{
     { dayId: 6, day: 'Saturday' },
     { dayId: 7, day: 'Sunday' },
   ];
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService,) { }
+  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,private router: Router, private shipmasterService: ShipmasterService,private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
 
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
@@ -641,6 +642,7 @@ fillScheduleData(certificateGroupLinkId){
 }
 
 onSubmitCertificateSchedule(form: any){
+this.loader.start();
 if(this.csfm.certificateScheduleId.value==null){
   this.csfm.certificateScheduleId.setValue(0);
 }
@@ -670,24 +672,30 @@ form.value.portId = this.selectedLocationPort.filter(item => item.locationId).ma
   .subscribe(data => {
     if (data.message == "data added") {
       this.swal.success('Added successfully.');
+      this.loader.stop();
       this.CertificateScheduleId = data.certificateScheduleId;
       this.clear();
       this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
     }
     else if (data.message == "updated") {
       this.swal.success('Data has been updated successfully.');
+      this.loader.stop();
       this.CertificateScheduleId = data.certificateScheduleId;
       this.clear();
       this.loadLinkedVesselData(this.CertificateGroupLinkId,this.linkedVesselFlag);
     }
     else if (data.message == "duplicate") {
       this.swal.info('Data already exist. Please enter new data');
+      this.loader.stop();
     }
     else if (data.message == "not found") {
       this.swal.info('Data exist not exist');
+      this.loader.stop();
     }
     else {
-
+          (error) => {
+          this.loader.stop();
+        }
     }
   });
 }

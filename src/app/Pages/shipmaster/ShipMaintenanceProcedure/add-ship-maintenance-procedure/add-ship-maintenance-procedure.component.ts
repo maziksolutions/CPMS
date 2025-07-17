@@ -8,6 +8,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-add-ship-maintenance-procedure',
@@ -27,7 +28,7 @@ export class AddShipMaintenanceProcedureComponent implements OnInit{
 
   rows: number = 200;
   atttachmentTotal: any;
-  constructor(private fb: FormBuilder,private route: ActivatedRoute,private shipmasterService: ShipmasterService,private swal: SwalToastService,private userManagementService: UserManagementService,public typemasterservice:TypemasterService,private router: Router,) { }
+  constructor(private fb: FormBuilder,private route: ActivatedRoute,private shipmasterService: ShipmasterService,private swal: SwalToastService,private userManagementService: UserManagementService,public typemasterservice:TypemasterService,private router: Router, private loader: NgxUiLoaderService,) { }
 
   ngOnDestroy() {
     $('#shipMaintenanceProcedure').removeClass('active');
@@ -101,29 +102,35 @@ console.log(error);
         });
   }
   onSubmit(form: any) {
+    this.loader.start();
     if (this.ProcedureId > 0)
     this.shipMaintenanceProcedureForm.controls.shipProcedureId.setValue(this.ProcedureId);
     this.shipmasterService.addShipMaintenanceProcedure(form.value)
     .subscribe(res => {
       if (res.message == "data added") {
-        this.ProcedureId = res.shipProcedureId;
-       
+        this.ProcedureId = res.shipProcedureId;       
         this.swal.success('Added successfully.');
+        this.loader.stop();
         this.cancelEditComponent();
       }
 
       else if (res.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+        this.loader.stop();
         this.cancelEditComponent();
       }
       else if (res.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+        this.loader.stop();
       }
       else if (res.message == "not found") {
         this.swal.info('Data exist not exist');
+        this.loader.stop();
       }
       else {
-
+    (error) => {
+          this.loader.stop();
+        }
       }
     });
 
@@ -267,6 +274,7 @@ clearattachmentfrm(){
     this.myFiles = [];this.listOfFiles= [];
   }
   submitattachmentfrm() {
+    this.loader.start();
     if(this.ProcedureId ==0 || this.ProcedureId==undefined)
     {
       this.swal.error('Firstly please add (select) the SpareAssembly');
@@ -287,6 +295,7 @@ clearattachmentfrm(){
       .subscribe(res => {
         if (res.message == "data added") {
          this.swal.success('Added successfully.');
+         this.loader.stop();
          this.clearattachmentfrm();
          this.removeSelectedFile(0);
          this.loadattachment(0);
@@ -298,6 +307,7 @@ clearattachmentfrm(){
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.'); 
+           this.loader.stop();
           this.clearattachmentfrm(); this.loadattachment(0);       
          // this.router.navigateByUrl('/master/spareAssembly');  
          this.myFiles.length === 0;    
@@ -305,12 +315,16 @@ clearattachmentfrm(){
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+           this.loader.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+           this.loader.stop();
         }
         else {
-
+                (error) => {
+          this.loader.stop();
+        }
         }
       });
   }

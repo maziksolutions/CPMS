@@ -281,7 +281,7 @@ export class MaintenanceForecastComponent implements OnInit {
   IsRedirect: boolean;
   maintenanceHistoryData:any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
-    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
+    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, ) {
   }
   // nestedFilterCheck(search, data, key) {
   //   if (typeof data[key] === 'object') {
@@ -2959,6 +2959,7 @@ this.todayDirect = this.formatDate(currentDate);
   // }
 
   JobPlanSubmit() {
+    this.ngxUiLoaderService.start();
     var flag;
     let jobPlanJson: any[] = [];
     $("#tblJobPlan tr").each(function () {
@@ -3016,6 +3017,7 @@ this.todayDirect = this.formatDate(currentDate);
       this.shipmasterService.JobPlanSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Job Planned Successfully.')
+          this.ngxUiLoaderService.stop();
           this.selection = [];
           this.closeModalPlan();
           this.loadComponentJobLink(0);
@@ -3026,6 +3028,7 @@ this.todayDirect = this.formatDate(currentDate);
   }
 
   JobPlanDirect() {
+    this.ngxUiLoaderService.start();
     var flag;
     let jobPlanJson: any[] = [];
     $("#tblDirectJobPlan tr").each(function () {
@@ -3085,6 +3088,7 @@ this.todayDirect = this.formatDate(currentDate);
       this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Direct Job Completed Successfully.')
+          this.ngxUiLoaderService.stop();
           this.selectionDir = [];
           this.closeModalDirect();
           this.loadDirectComponentJobLink(0);
@@ -3665,6 +3669,7 @@ this.todayDirect = this.formatDate(currentDate);
 
 
   jobpostPone() {
+    this.ngxUiLoaderService.start();
     var flag;
     let jobPostpone: any[] = [];
     $("#tblPostPone tr").each(function () {
@@ -3728,6 +3733,7 @@ this.todayDirect = this.formatDate(currentDate);
           this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('Job postponed successfully.')
+              this.ngxUiLoaderService.stop();
               this.selection = [];
               this.closeModalpostpone();
               this.loadComponentJobLink(0);
@@ -3970,6 +3976,7 @@ this.todayDirect = this.formatDate(currentDate);
   }
 
   ApprovePostpone() {
+this.ngxUiLoaderService.start();
     var flag;
     let jobJson: any[] = [];
     $("#tblPostponeApprove tr").each(function () {
@@ -4009,16 +4016,17 @@ this.todayDirect = this.formatDate(currentDate);
           this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('Postpone status update successfully.')
+              this.ngxUiLoaderService.stop();
               this.selectionPost = [];
               this.closePostponeApprove();
               this.loadJobPostpone(0);
             }
           })
 
-
         })
       }
     }
+    
   }
 
   //#endregion
