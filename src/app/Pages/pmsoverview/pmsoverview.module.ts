@@ -58,6 +58,7 @@ import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-m
 import { NgxUiLoaderModule } from 'ngx-ui-loader';
 import { SideNavService } from 'src/app/services/sidenavi-service';
 import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -118,6 +119,7 @@ import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-l
     RadioButtonModule,
     NgbPopoverModule,
     ChartModule,
+    ScrollingModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,
