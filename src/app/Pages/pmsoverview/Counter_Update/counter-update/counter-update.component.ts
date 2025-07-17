@@ -56,6 +56,8 @@ isScrollable: boolean = false;
   LongTimeNoEntry: any;
   MaximumPerDayAverageHrs: any;
   MaximumRHRCounterUpdate: any;
+  sortField: string = '';
+sortOrder: number = 1;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService,private ngxUiLoaderService:NgxUiLoaderService) { }
 
@@ -161,13 +163,13 @@ const initialEvent: LazyLoadEvent = {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
-      this.loadLazyData(initialEvent);
+      // this.loadLazyData(initialEvent);
     }
     else {
       if (localStorage.getItem('searchVessel')) {
         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
         this.VesselId = localStorage.getItem('searchVessel');
-        this.loadLazyData(initialEvent);
+        // this.loadLazyData(initialEvent);
       }
       else {
         this.VesselId =null;
@@ -175,7 +177,7 @@ const initialEvent: LazyLoadEvent = {
       if(localStorage.getItem('searchFleet')){
         this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
         this.FleetId = localStorage.getItem('searchFleet');
-         this.loadLazyData(initialEvent);
+        //  this.loadLazyData(initialEvent);
       }
       else{
         this.FleetId = null;
@@ -216,43 +218,41 @@ const initialEvent: LazyLoadEvent = {
     this.sfm.keyword.setValue('');
     this.filteredData()
   }
+onSort(event:any) {
+  this.sortField = event.field;
+  this.sortOrder = event.order;
+  const initialEvent: LazyLoadEvent = {
+      first: this.pageNumber,
+    rows: this.rows, // current default page size
+    sortField: event.field,
+    sortOrder: event.order,
+    filters: {}
+  };
+  this.loadLazyData(initialEvent);
 
+
+}
 
 loadLazyData(event: any) {
-  if (event.first === 0) {
-  this.pageNumber = 1;
-}
+//   if (event.first === 0) {
+//   this.pageNumber = 1;
+// }
    if(event.rows !=0){
-  this.pageNumber = Math.floor(event.first / event.rows) + 1;
+  this.pageNumber = Math.floor(event.first / event.rows) ;//+ 1;
  
   this.rows = event.rows;
+   this.sortField = event.sortField || '';
+    this.sortOrder = event.sortOrder || 1;
   }
- // Set sorting fields
-  const sortField = event.sortField || '';
-  const sortOrder = event.sortOrder === 1 ? 'asc' : event.sortOrder === -1 ? 'desc' : '';
-
-  // Store in form or variables
-  this.sfm.sortField.setValue(sortField);
-  this.sfm.sortOrder.setValue(sortOrder);
- // ✨ Capture filters here
-
-const filters = event.filters ?? {};
-
-const getFilterValue = (field: string): string => {
-  const filterArray = filters[field];
-  return Array.isArray(filterArray) && filterArray[0]?.value != null
-    ? filterArray[0].value
-    : '';
-};
-this.sfm.filterCounterName.setValue(getFilterValue('counterName'));
-this.sfm.filterVesselName.setValue(getFilterValue('vesselName'));
-this.sfm.filterCurrentCounter.setValue(getFilterValue('currentCounter'));
-this.sfm.filterRunningAverage.setValue(getFilterValue('runningAverage'));
-this.sfm.filterCumulativeAverage.setValue(getFilterValue('cumulativeAverage'));
+ 
   this.loaddata(0);  // This will send correct PageNumber and PageSize
 
 
 }
+
+
+
+
   loaddata(status: number) {
     this.ngxUiLoaderService.start();
     this.isScrollable = true;
@@ -268,8 +268,8 @@ this.sfm.filterCumulativeAverage.setValue(getFilterValue('cumulativeAverage'));
     }
 
 // Add sort field and order explicitly
-  this.sfm.sortField.setValue(this.sfm.sortField.value || '');
-  this.sfm.sortOrder.setValue(this.sfm.sortOrder.value || '');
+    this.sfm.sortField.setValue(this.sortField || '');
+  this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
 
 
 this.sfm.filterCounterName.setValue(this.sfm.filterCounterName.value || '');
