@@ -2275,10 +2275,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
                   <thead>
                     <tr>
-                      <th>Maintenance</th>
-                      <th>Component</th>
-                      <th style="width: 120px;">Completion Date</th>
-                      <th style="width: 120px;">Current Counter</th>
+                      <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
+                      <th style="width: 150px; text-wrap:  wrap;">Component</th>
+                      <th style="width: 130px;">Completion Date</th>
+                      <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
                       <th>Completion Remarks
                         <!-- <a class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted" [ngClass]="{'notvalid': isprocedureChecked==false}" href="#openProcedure" matTooltip="Maintenance procedure detail" type="button" data-bs-toggle="modal" 
@@ -2290,12 +2290,12 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   </thead>
                   <tbody>
                     <tr *ngFor="let planCrew of dataJobPlanSource1">
-                      <td>
+                      <td style=" text-wrap:  wrap;">
                         <label id="{{planCrew.shipComponentJobLinkId}}" class="m-0">{{planCrew.jobName}}</label>
                         <span hidden>{{planCrew.shipMaintenanceId}}</span>
                         <b hidden>{{planCrew.jobForcastId}}</b>
                       </td>
-                      <td>
+                      <td  style=" text-wrap:  wrap;">
                         {{planCrew.shipComponentName}}
                         -{{planCrew.shipComponentCode}}
                       </td>
@@ -2308,6 +2308,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
                           id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
                           class="form-control form-small m-l-5">
+                          <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"><em>Prev Counter:</em></span>
+                           <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'" id='{{"PrevCounter"+planCrew.shipComponentJobLinkId}}'><em>{{planCrew.currentCounterValue}}</em></span>                           
+                       
                       </td>
                       <td>
                         <select class="m-l-5 form-control form-small form-select"

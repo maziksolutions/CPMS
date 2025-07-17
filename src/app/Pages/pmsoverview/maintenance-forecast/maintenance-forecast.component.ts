@@ -78,12 +78,12 @@ export class MaintenanceForecastComponent implements OnInit {
   dataWorkOrder: any[]; PageTotalDefectList: number = 0;
   datasourceCala: any[];
   dataMtoPCalender: any[];
-  dataWOrderCalender: any[];DefectPostponeId:any;
+  dataWOrderCalender: any[]; DefectPostponeId: any;
   pageDirectOptions: number[] = [200, 400, 600, 1000];
   pagePlanOptions: number[] = [200, 400, 600, 1000];
   pageWorkOptions: number[] = [200, 400, 600, 1000];
   pagePostOptions: number[] = [200, 400, 600, 1000];
-  flagWorkOrder; flagAttac;flagDefectAttac;
+  flagWorkOrder; flagAttac; flagDefectAttac;
   selection: any[];
   selectionPostpone: any[]; selectionDefectPostpone: any[];
   selectionDir: any[];
@@ -192,7 +192,7 @@ export class MaintenanceForecastComponent implements OnInit {
   jobGroups: any;
   priorities: any;
   jsaData: any;
-  jsaJobData: any;todayDirect: string;
+  jsaJobData: any; todayDirect: string;
   WorkOrderNo: any;
   directPageCalenTotal: number = 0;
   dateRange: number;
@@ -236,7 +236,7 @@ export class MaintenanceForecastComponent implements OnInit {
   rowsMtoPlan: number = 200; rowsMtoPTiles: number = 200; rowsMtoPlanSearch: number = 200;
   rowsDirect: number = 200; rowsDirectCard: number = 200;
   rowsDirectSearch: number = 200;
-  rowsDirectCal: number = 200;pageNumberDefectPostpone: number = 0;
+  rowsDirectCal: number = 200; pageNumberDefectPostpone: number = 0;
   rowsMtoPCal: number = 200; rowsWOCal: number = 200; rowsPOCal: number = 200;
   rowsPostpone: number = 200; rowsDefectPostpone: number = 200;
   rows: number = 200; rowsDefect: number = 200;
@@ -279,7 +279,7 @@ export class MaintenanceForecastComponent implements OnInit {
   UnReadCount: any[];
   DefectVesselId: any;
   IsRedirect: boolean;
-  maintenanceHistoryData:any[];
+  maintenanceHistoryData: any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -311,8 +311,8 @@ export class MaintenanceForecastComponent implements OnInit {
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
     this.UserId = this.authStatusService.userId();
 
-const currentDate = new Date();
-this.todayDirect = this.formatDate(currentDate);
+    const currentDate = new Date();
+    this.todayDirect = this.formatDate(currentDate);
     // if (localStorage.getItem('JC') == 'True')
     // {
     //   $('#tab3').addClass('active show'); 
@@ -637,7 +637,7 @@ this.todayDirect = this.formatDate(currentDate);
       $('#tablink3').addClass('active');
       this.activeTab = 'tab3';
       this.loadWorkOrder(0);
-    }   
+    }
     else {
       //$('#tab1').tab('show');      
       $('.nav-tabs a[href="#tab1"]').tab('show');
@@ -977,7 +977,7 @@ this.todayDirect = this.formatDate(currentDate);
     // if(localStorage.getItem('searchVessel')){
     //   this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
     //    }
-  
+
     this.isDirectSearch = false;
     this.activeTab = tab;
     this.currentPage = 0;
@@ -1056,10 +1056,10 @@ this.todayDirect = this.formatDate(currentDate);
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
     }
-  const element = document.getElementById('dispatch4');
-  if (element && element.classList.contains('show')) {
-    element.classList.remove('show');
-  }
+    const element = document.getElementById('dispatch4');
+    if (element && element.classList.contains('show')) {
+      element.classList.remove('show');
+    }
   }
 
   RemoveDateInput() {
@@ -1858,10 +1858,10 @@ this.todayDirect = this.formatDate(currentDate);
 
   openModal(id) {
 
-  const element = document.getElementById('dispatch4');
-  if (element && element.classList.contains('show')) {
-    element.classList.remove('show');
-  }
+    const element = document.getElementById('dispatch4');
+    if (element && element.classList.contains('show')) {
+      element.classList.remove('show');
+    }
 
 
     $("#openModal").modal('show');
@@ -2219,7 +2219,7 @@ this.todayDirect = this.formatDate(currentDate);
       },
       error: (error) => {
         console.log(error);
-         this.ngxUiLoaderService.stop();
+        this.ngxUiLoaderService.stop();
       }
     })
   }
@@ -3044,6 +3044,22 @@ this.todayDirect = this.formatDate(currentDate);
           return;
         }
 
+      
+if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
+      const old = $('#PrevCounter' + shipComponentJobLinkId).text();
+     if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() != '' && old != '') {
+          var current=$('#currentCounterReading' + shipComponentJobLinkId).val();                
+          if(parseInt(current)<parseInt(old))
+          {
+              flag = 'Invalid counter';
+              return;    
+          }                
+        }
+    }
+
+
+         
+
         if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
           flag = 'Date Missing';
           return;
@@ -3073,6 +3089,10 @@ this.todayDirect = this.formatDate(currentDate);
     }
     else if (flag == 'Remarks Missing') {
       this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
+      flag = '';
+    }
+     else if (flag == 'Invalid counter') {
+      this.swal.error('Please check counters value, current ocunter value cannot be less than previous counter value.');
       flag = '';
     }
     else if (flag == 'Counter Missing') {
@@ -4813,45 +4833,45 @@ this.todayDirect = this.formatDate(currentDate);
       return '';
   }
 
-// formatRemarks(remarks: string): string {
-//   if (!remarks) return '';
-//   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
-//   return remarks;
-// }
-formatRemarks(remarks: string): string {
-  if (!remarks) return '';
+  // formatRemarks(remarks: string): string {
+  //   if (!remarks) return '';
+  //   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
+  //   return remarks;
+  // }
+  formatRemarks(remarks: string): string {
+    if (!remarks) return '';
 
-  // Break input by dash and trim each part
-  const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+    // Break input by dash and trim each part
+    const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
 
-  // Rebuild with each item on new line prefixed by dash
-  return parts.map(part => `- ${part}`).join('<br>');
-}
-formatDate(date: Date): string {
+    // Rebuild with each item on new line prefixed by dash
+    return parts.map(part => `- ${part}`).join('<br>');
+  }
+  formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
     const day = ('0' + date.getDate()).slice(-2);
     return `${year}-${month}-${day}`;
   }
 
-getMaintenanceHistory(id){
+  getMaintenanceHistory(id) {
 
-  this.maintenanceHistoryData = [];
-this.shipmasterService.GetCompletedjobsByJobForcastId(id)
+    this.maintenanceHistoryData = [];
+    this.shipmasterService.GetCompletedjobsByJobForcastId(id)
       .subscribe((response) => {
-        if(response.status){
-        this.maintenanceHistoryData = response.data;
-}
-else{
-  this.maintenanceHistoryData = [];
-}
+        if (response.status) {
+          this.maintenanceHistoryData = response.data;
+        }
+        else {
+          this.maintenanceHistoryData = [];
+        }
 
 
       });
 
 
 
-}
+  }
 
 
 
