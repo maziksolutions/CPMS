@@ -9,6 +9,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-job-completion',
@@ -83,7 +84,7 @@ searchFormSpareParts: FormGroup;
 
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
-    private userManagementService: UserManagementService, private swal: SwalToastService, private typemasterService: TypemasterService, private router: Router) { }
+    private userManagementService: UserManagementService, private swal: SwalToastService, private typemasterService: TypemasterService, private router: Router, private loader: NgxUiLoaderService,) { }
 
   ngOnInit(): void {
     $('#maintenanceForecast').addClass('active');
@@ -410,7 +411,8 @@ get spfm() { return this.searchFormSpareParts.controls }
         })
   }
   onSubmit() {
-    var message = "";
+    this.loader.start();
+  var message = "";
  if(this.fm.componentConditionId.value=='' ){
    $("#componentCondition").addClass('ng-invalid');
    message += '-Please select the component condition.\n';
@@ -473,19 +475,26 @@ get spfm() { return this.searchFormSpareParts.controls }
            .subscribe(data => {
              if (data.message == "data added") {
                this.swal.success('Maintenance Completed successfully.');
+               this.loader.stop();
                this.router.navigateByUrl("/pmsOverview/maintenanceForecast");
              }
              else if (data.message == "updated") {
                this.swal.success('Data has been updated successfully.');
+                this.loader.stop();
                this.router.navigateByUrl("/pmsOverview/maintenanceForecast");
              }
              else if (data.message == "duplicate") {
                this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
              }
              else if (data.message == "not found") {
                this.swal.info('Data exist not exist');
+                this.loader.stop();
              }
              else {
+                  (error) => {
+                  this.loader.stop();
+                }
              }
            });
        }
@@ -648,6 +657,7 @@ get spfm() { return this.searchFormSpareParts.controls }
     this.myFiles = [];this.listOfFiles= [];
   }
   submitattachmentfrm(form: any) {
+    this.loader.start();
     if (this.WorkOrderId == 0) {
       this.swal.error('Firstly please add (select) the maintenance ');
       return;
@@ -667,23 +677,31 @@ get spfm() { return this.searchFormSpareParts.controls }
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
-          this.swal.success('Added successfully.'); this.clearattachmentfrm();
+          this.swal.success('Added successfully.'); 
+          this.loader.stop();
+          this.clearattachmentfrm();
           this.loadattachment(this.flag);
           this.fileInput.nativeElement.value = null;
         }
         else if (res.message == "updated") {
-          this.swal.success('Data has been updated successfully.'); this.clearattachmentfrm();
+          this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
+          this.clearattachmentfrm();
           this.loadattachment(this.flag);
           this.fileInput.nativeElement.value = null;
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
         }
         else {
-
+          (error) => {
+          this.loader.stop();
+        }
         }
       });
   }

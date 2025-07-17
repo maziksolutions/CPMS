@@ -280,28 +280,35 @@ export class GroupMasterComponent implements OnInit{
       this.filteredData()
     }
     onSubmit(form: any) {
+      this.ngxUiLoaderService.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify(form.value));
       this.pmsgroupService.addPMS(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.ngxUiLoaderService.stop();
             this.loaddata(0); this.close();
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.ngxUiLoaderService.stop();
             this.loaddata(0); this.close();
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.ngxUiLoaderService.stop();
             this.loaddata(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.ngxUiLoaderService.stop();
             this.loaddata(0);
           }
           else {
-  
+                (error) => {
+          this.ngxUiLoaderService.stop();
+        }
           }
         });
     }

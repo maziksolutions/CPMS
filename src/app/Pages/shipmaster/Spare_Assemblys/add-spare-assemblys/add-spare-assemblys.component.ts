@@ -10,6 +10,8 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-spare-assemblys',
@@ -33,7 +35,7 @@ listOfFiles: any[] = [];   fileUrl;
 pageNumber: number = 0;
 rows: number = 200;
 constructor(private route: ActivatedRoute,private fb: FormBuilder,private shipmasterService: ShipmasterService,private userManagementService : UserManagementService,private router:Router,
-  private swal: SwalToastService,public typemasterservice:TypemasterService, private vesselManagementService:VesselManagementService) { }
+  private swal: SwalToastService,public typemasterservice:TypemasterService, private vesselManagementService:VesselManagementService, private loader: NgxUiLoaderService,) { }
 
   ngOnDestroy()
     {
@@ -153,6 +155,7 @@ console.log(error);
   }
 
   onSubmit(form: any) {
+    this.loader.start();
     if (this.ShipSpareAssemblyId > 0)
     this.spareAssemblyForm.controls.shipSpareAssemblyId.setValue(this.ShipSpareAssemblyId);
     this.shipmasterService.addSpareAssembly(form.value)
@@ -161,24 +164,30 @@ console.log(error);
           this.ShipSpareAssemblyId = res.spareAssemblyId;
          // this.router.navigate(['master/addSpareAssembly/'+ res.spareAssemblyId])
           this.swal.success('Added successfully.');
+           this.loader.stop();
           this.cancelEditComponent();
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+           this.loader.stop();
           this.cancelEditComponent();
           // this.clear();
         // this.router.navigateByUrl('/master/spareAssembly');
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+           this.loader.stop();
           //this.loadData(0);
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+           this.loader.stop();
           //this.loadData(0);
         }
         else {
-
+            (error) => {
+          this.loader.stop();
+        }
         }
         
       });

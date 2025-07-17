@@ -11,6 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-classification-survey',
@@ -28,7 +29,7 @@ export class ClassificationSurveyComponent implements OnInit {
   rows: number = 200;
   constructor(private fb: FormBuilder ,public dialog: DialogService, private router:Router,private exportExcelService: ExportExcelService,
     private swal: SwalToastService, private pmsgroupService: PmsgroupService,private unitservice : UnitmasterService,
-    private userManagementService: UserManagementService) { }
+    private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
@@ -180,29 +181,36 @@ export class ClassificationSurveyComponent implements OnInit {
   
     }
     onSubmit(form: any) {
+      this.loader.start();
       this.pmsgroupService.addClassificationSurvey(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.clear();
             this.loaddata(0);
           }
   
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             this.clear();
             this.loaddata(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             this.loaddata(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             this.loaddata(0);
           }
           else {
-  
+                (error) => {
+                this.loader.stop();
+        }
           }
         });
     }

@@ -9,6 +9,8 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal;
 declare let $: any;
 @Component({
@@ -34,7 +36,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
   fileSize: any;
   fileDatabase: any;
   constructor(private fb: FormBuilder, private route: ActivatedRoute,private router: Router,private userManagementService: UserManagementService,
-    private unitmasterService: UnitmasterService,public typemasterservice:TypemasterService, private swal: SwalToastService) { }
+    private unitmasterService: UnitmasterService,public typemasterservice:TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
     ngOnDestroy() {
       $('#maintenanceReference').removeClass('active');
     }
@@ -185,6 +187,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
       $("#btnEdit").hide();
     }
     onSubmit(form: any) {
+      this.loader.start();
       if (this.ReferenceId > 0)
       this.maintenanceReferenceForm.controls.referenceId.setValue(this.ReferenceId);
       this.unitmasterService.addMaintenanceReference(form.value)
@@ -192,18 +195,22 @@ export class AddMaintenanceReferenceComponent implements OnInit{
           if (data.message == "data added") {
             this.ReferenceId = data.referenceId;
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.cancelEditComponent();
           }
   
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             this.cancelEditComponent();
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
           }
           else {
   

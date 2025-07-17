@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DataReplicationService } from 'src/app/services/data-replication.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 
 @Component({
   selector: 'app-email',
@@ -13,7 +14,7 @@ export class EmailComponent implements OnInit{
   selectedIndex: any;
   selection: any[];
   constructor(private fb: FormBuilder,
-    private typemasterService: DataReplicationService, private swal: SwalToastService) { }
+    private typemasterService: DataReplicationService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
     ngOnInit(): void {
       this.emailForm = this.fb.group({
@@ -50,25 +51,33 @@ export class EmailComponent implements OnInit{
     }
   
     onSubmit(form: any) {
+       this.loader.start();
       this.typemasterService.addemail(form.value)
         .subscribe(data => {       
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.loadData();
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             this.loadData();
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             this.loadData();
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             this.loadData();
           }
           else {
+          (error) => {
+          this.loader.stop();
+        }
           }
         });
     }

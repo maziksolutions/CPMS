@@ -11,6 +11,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let $,Swal: any;
 @Component({
   selector: 'app-add-component',
@@ -63,7 +64,7 @@ export class AddComponentComponent implements OnInit{
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,
     private pmsService: PmsgroupService, private unitService: UnitmasterService, private typeService: TypemasterService,
-    private swal: SwalToastService) {
+    private swal: SwalToastService, private loader: NgxUiLoaderService) {
 
     // this.dataSource.filterPredicate = (data, filter: string) => {
     //   const accumulator = (currentTerm, key) => {
@@ -443,6 +444,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSubmit() {
+    this.loader.start();
     if (this.fm.quantity.value <= 0) {
       this.swal.info('Quantity value could not be in negative .Please check..');
       return;
@@ -458,22 +460,29 @@ export class AddComponentComponent implements OnInit{
         this.componentName = this.fm.componentName.value;
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.ComponentId = data.componentId;
           this.cancelEditComponent();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.ComponentId = data.componentId;
           this.cancelEditComponent();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
         }
         else {
+              (error) => {
+          this.loader.stop();
+        }
         }
       });
   }
@@ -611,6 +620,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSpareLinkSubmit() {
+    this.loader.start();
     if (this.spares.length <= 0) {
       this.swal.error('There is no spare under this spare assembly');
       return;
@@ -623,25 +633,31 @@ export class AddComponentComponent implements OnInit{
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.clear();
             this.loadComponentSpare(0);
 
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             this.clear();
             this.loadComponentSpare(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             this.loadComponentSpare(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             this.loadComponentSpare(0);
           }
           else {
-
+          (error) => {
+          this.loader.stop();
+        }
           }
 
         });
@@ -825,6 +841,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   onComponentLinkSubmit() {
+    this.loader.stop();
     const numSelected = this.dataSourceComp.filter((val) => this.selectionComp?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no child component selected');
@@ -843,6 +860,7 @@ export class AddComponentComponent implements OnInit{
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.clearLink();
             this.closeCompModal();
             this.loadComponentLink(this.componentFlag);
@@ -850,20 +868,25 @@ export class AddComponentComponent implements OnInit{
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             this.clearLink();
             this.closeCompModal();
             this.loadComponentLink(this.componentFlag);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             this.loadComponentLink(this.componentFlag);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             this.loadComponentLink(this.componentFlag);
           }
           else {
-
+          (error) => {
+          this.loader.stop();
+        }
           }
 
         });
@@ -940,6 +963,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   submitattachmentfrm(form: any) {
+    this.loader.start();
     if (this.ComponentId == 0) {
       this.swal.error('Firstly please add (select) the component ');
       return;
@@ -966,21 +990,29 @@ export class AddComponentComponent implements OnInit{
     this.pmsService.addattachmentLinking(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
-          this.swal.success('Added successfully.'); this.clearattachmentfrm(); this.loadattachment(0);
+          this.swal.success('Added successfully.'); 
+          this.loader.stop();
+          this.clearattachmentfrm(); this.loadattachment(0);
           this.myFiles.length === 0;
         }
         else if (res.message == "updated") {
-          this.swal.success('Data has been updated successfully.'); this.clearattachmentfrm(); this.loadattachment(0);
+          this.swal.success('Data has been updated successfully.'); 
+          this.loader.stop();
+          this.clearattachmentfrm(); this.loadattachment(0);
           this.myFiles.length === 0;
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
         }
         else {
-
+          (error) => {
+          this.loader.stop();
+        }
         }
       });
   }
@@ -1325,6 +1357,7 @@ export class AddComponentComponent implements OnInit{
     }
   
     onComponentJobLinkSubmit() {
+      this.loader.start();
       const numSelected = this.dataSourceLinkedJob.filter((val) => this.selectionLinkJob?.includes(val));
       if (numSelected.length <= 0) {
         this.swal.error('There is no maintenance job selected');
@@ -1340,6 +1373,7 @@ export class AddComponentComponent implements OnInit{
           .subscribe(data => {
             if (data.message == "data added") {
               this.swal.success('Added successfully.');
+              this.loader.stop();
               this.clearJobLink();
               this.closeJobModal();
               this.loadComponentJobLink(0);
@@ -1347,20 +1381,25 @@ export class AddComponentComponent implements OnInit{
             }
             else if (data.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+               this.loader.stop();
               this.clearJobLink();
               this.closeJobModal();
               this.loadComponentJobLink(0);
             }
             else if (data.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+               this.loader.stop();
               this.loadComponentJobLink(0);
             }
             else if (data.message == "not found") {
               this.swal.info('Data exist not exist');
+               this.loader.stop();
               this.loadComponentJobLink(0);
             }
             else {
-  
+                (error) => {
+                this.loader.stop();
+              }
             }
   
           });

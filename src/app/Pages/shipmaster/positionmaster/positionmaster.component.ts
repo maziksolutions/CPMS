@@ -12,6 +12,8 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal,$: any;
 @Component({
   selector: 'app-positionmaster',
@@ -28,7 +30,7 @@ export class PositionmasterComponent implements OnInit{
   pageNumber: number = 0;
   rows: number = 200;
   constructor(private fb: FormBuilder,private router: Router,public dialog: DialogService,
-    private positionService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
+    private positionService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
 
 
     ngOnInit(): void {
@@ -140,6 +142,7 @@ export class PositionmasterComponent implements OnInit{
           });
       }
       onSubmit(form: any) {
+        this.loader.start();
         if (this.sfm.vesselId.value == null || this.sfm.vesselId.value == 0) {
           this.swal.error('Please select the Ship then click on save button');
           // this.close();
@@ -155,24 +158,30 @@ export class PositionmasterComponent implements OnInit{
           .subscribe(data => {
             if (data.message == "data added") {
               this.swal.success('Added successfully.');
+               this.loader.stop();
               this.clear();
               this.loaddata(0);
             }
             else if (data.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+               this.loader.stop();
               this.clear();
               this.loaddata(0);
             }
             else if (data.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+               this.loader.stop();
               this.loaddata(0);
             }
             else if (data.message == "not found") {
               this.swal.info('Data exist not exist');
+               this.loader.stop();
               this.loaddata(0);
             }
             else {
-    
+                  (error) => {
+          this.loader.stop();
+        }
             }
           });
       }

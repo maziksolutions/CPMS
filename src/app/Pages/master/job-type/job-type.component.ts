@@ -10,6 +10,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-job-type',
@@ -34,7 +35,7 @@ export class JobTypeComponent implements OnInit {
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService,
-    private router: Router, private userManagementService: UserManagementService) { }
+    private router: Router, private userManagementService: UserManagementService,  private loader: NgxUiLoaderService,) { }
 
   ngOnDestroy() {
     $('#jobType').removeClass('active');
@@ -111,23 +112,26 @@ export class JobTypeComponent implements OnInit {
       });
   }
   onSubmit() {
+    this.loader.start();
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.jobtypeForm.value));
     this.unitmasterService.addJobType(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clear();
           this.loadData(0);
-
         }
         else if (data.message == "updated") {
-          this.swal.success('Data has been updated successfully.');
+          this.swal.success('Data has been updated successfully.');   
+          this.loader.stop();
           this.clear();
           this.loadData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
           this.loadData(0);
         }
         else if (data.message == "not found") {
@@ -135,6 +139,9 @@ export class JobTypeComponent implements OnInit {
           this.loadData(0);
         }
         else {
+          (error) => {
+          this.loader.stop();
+        }
 
         }
 
