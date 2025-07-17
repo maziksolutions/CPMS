@@ -54,6 +54,7 @@ export class RequisitionListComponent implements OnInit {
   rights: RightsModel; fileDes: string; fleetVessel: any; fullVesselList: any; page: number; currentPage: number; PageTotal: any;
   pageNumber: number = 1; FleetId: any; rows: number = 200; searchForm: FormGroup; VesselGroupId: any; modifiycolumnList: any;
   filterPageTotal: number = 0; columnList: any;
+  filters: { [key: string]: any } = {};
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
@@ -168,6 +169,7 @@ export class RequisitionListComponent implements OnInit {
           localStorage.removeItem('selectedRequisitionIds');
           localStorage.removeItem('searchKeyword');
           localStorage.removeItem('ColumnName');
+          localStorage.removeItem('ReqHeaderFilterData');
           this.selectedRequisitionIds = [];
         }
       });
@@ -617,6 +619,38 @@ export class RequisitionListComponent implements OnInit {
 
   editRequisition(id: number, isDeleted: boolean, orderType: string): void {
 
+    const HeaderFilterData: Record<string, any> = {};
+
+    for (let key in this.filters) {
+      const filterArr = this.filters[key];
+
+      if (Array.isArray(filterArr) && filterArr.length > 0) {
+        const originalFilter = filterArr[0];
+
+        if (
+          originalFilter.value === null ||
+          originalFilter.value === undefined ||
+          originalFilter.value === ''
+        ) {
+          continue;
+        }
+
+        const clonedFilter = { ...originalFilter };
+
+        if (clonedFilter.value instanceof Date) {
+          clonedFilter.value = clonedFilter.value.toISOString();
+        }
+
+        HeaderFilterData[key] = [clonedFilter];
+      }
+    }
+
+    try {
+      localStorage.setItem("ReqHeaderFilterData", JSON.stringify(HeaderFilterData));
+    } catch (e) {
+      console.error("Failed to store ReqHeaderFilterData", e);
+    }
+
     this.selectedRequisitionIds = [id]; // Replace existing with new one
     localStorage.setItem('selectedRequisitionIds', JSON.stringify(this.selectedRequisitionIds));
 
@@ -729,18 +763,55 @@ export class RequisitionListComponent implements OnInit {
     this.loadData(0);
   }
 
+
   onFilter(event: any) {
-    const filters = event.filters;
+    this.filters = event.filters;
 
-    this.filterData = this.sideNavService.filterData(this.fullDatasource, filters);
-
+    this.filterData = this.sideNavService.filterData(this.fullDatasource, this.filters);
     if (this.filterData.length >= this.fullDatasource.length) {
       this.dataSource1 = this.fullDatasource
-      this.PageTotal = this.filterPageTotal;
+      this.PageTotal = this.fullDatasource.length;
+      localStorage.removeItem('ReqHeaderFilterData');
     } else {
       this.dataSource1 = this.filterData
       this.PageTotal = this.filterData.length;
+      // Prepare cleaned filters
+      const cleanedFilters: Record<string, any> = {};
+
+      for (const key in this.filters) {
+        const filterArr = this.filters[key];
+
+        if (Array.isArray(filterArr) && filterArr.length > 0) {
+          const filter = filterArr[0];
+
+          if (
+            filter.value !== null &&
+            filter.value !== undefined &&
+            filter.value !== ''
+          ) {
+            const clonedFilter = { ...filter };
+
+            if (clonedFilter.value instanceof Date) {
+              clonedFilter.value = clonedFilter.value.toISOString();
+            }
+            cleanedFilters[key] = [clonedFilter];
+          }
+        }
+      }
+
+      const previousFilters = localStorage.getItem('ReqHeaderFilterData');
+      const previousParsed = previousFilters ? JSON.parse(previousFilters) : null;
+
+      if (JSON.stringify(previousParsed) !== JSON.stringify(cleanedFilters)) {
+        localStorage.setItem('ReqHeaderFilterData', JSON.stringify(cleanedFilters));
+      }
     }
+  }
+
+   ColumnFilter() {
+    localStorage.removeItem('ReqHeaderFilterData');
+    this.dt1.clear();
+    this.loadData(0);
   }
 
   loadData(status: number) {
@@ -903,8 +974,34 @@ export class RequisitionListComponent implements OnInit {
             this.pageSize = parseInt(storedRows, 10);
         }
 
-        this.PageTotal = response.total;
-        this.filterPageTotal = response.total;
+        const storedFilters = localStorage.getItem('ReqHeaderFilterData');
+        if (storedFilters) {
+          const parsedFilters = JSON.parse(storedFilters);
+
+          for (let key in parsedFilters) {
+            let filter = parsedFilters[key];
+
+            if (!Array.isArray(filter)) {
+              filter = [filter];
+            }
+
+            if (
+              filter[0]?.value &&
+              typeof filter[0].value === 'string' &&
+              key.toLowerCase().includes('date') &&
+              !isNaN(Date.parse(filter[0].value))
+            ) {
+              filter[0].value = new Date(filter[0].value);
+            }
+            this.filters[key] = filter;
+          }
+
+          if (this.dt1) {
+            this.dt1.filters = this.filters;
+            this.dt1._filter();
+          }
+        }
+
       },
       error: (err) => {
         this.swal.error(err)
@@ -1211,6 +1308,7 @@ ENDSEC;`;
     this.sfm.columnName.setValue('');
     localStorage.removeItem('searchKeyword');
     localStorage.removeItem('ColumnName');
+    localStorage.removeItem('ReqHeaderFilterData');
 
     this.columnFilters.forEach(filter => {
       if (filter?.overlayVisible) {

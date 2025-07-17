@@ -199,10 +199,18 @@
 
 <div class="card mb-3">
   <div class="card-body">
+    <div class="row mb-2">
+      <div class="col-auto">
+        <button class="btn btn-primary form-small" (click)="ColumnFilter()">
+          <i class="pi pi-filter-slash"></i>
+          Clear
+        </button>
+      </div>
+    </div>
     <p-table #dt1 [value]="dataSource1" [rowHover]="true" [scrollable]="true" [(selection)]="selectedReqTypes"
-      (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" (onFilter)="onFilter($event)"
-      scrollHeight="calc(100vh - 350px)" [resizableColumns]="true" dataKey="requisitionId"
-      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+      (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" 
+      (onFilter)="onFilter($event)"  [filters]="filters" scrollHeight="calc(100vh - 350px)" 
+      [resizableColumns]="true" dataKey="requisitionId" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
 
       <ng-template pTemplate="header">
         <tr>

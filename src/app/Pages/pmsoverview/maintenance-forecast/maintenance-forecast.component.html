@@ -482,10 +482,9 @@
                   </div>
                 </div>
               </div>
-
-
-                    <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">                               
-                      <p-table #tablex [value]="dataDirectJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
+                    <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">   
+                      <div class="card-body" id="LineRowShow">                           
+                      <p-table #tablex [value]="dataDirectJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="rowsDirect"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                        [(selection)]="selectionDir" 
@@ -669,6 +668,7 @@
 
                       <p-paginator *ngIf="this.SimplePaginationByCard=='Yes'&& (this.SearchPagination=='No' && this.SimplePagination=='No' && this.CalendarPagination=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.directCardPageTotal}} entries" (onPageChange)="onPageChangeDirectCard($event)" [rows]="rowsDirectCard"  [totalRecords]="this.directCardPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
+</div> 
                     </div>
                   </div>
                   </div>
@@ -926,8 +926,8 @@
 
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         
-                      
-                        <p-table #tableJob [value]="dataJobSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
+                      <div class="card-body" id="LineRowShow">
+                        <p-table #tableJob [value]="dataJobSource" [scrollable]="true"  scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -1114,7 +1114,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <p-paginator *ngIf="this.PaginationMtoPTile=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoP=='No')" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotalTiles}} entries" (onPageChange)="onPageChangeMtoPTiles($event)" [rows]="rowsMtoPTiles"  [totalRecords]="this.mToPlanPageTotalTiles" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                     </div>
                       </div>
-        
+        </div>
                       
                     </div>
                   </div>
@@ -1276,10 +1276,19 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
 
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">
-
-
-                        <p-table #tablew [value]="dataWorkOrder"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack"
+ <div class="card-body" id="LineRowShow">
+                        <p-table #tablew [value]="dataWorkOrder"
+  [lazy]="true"
+  [customSort]="true"
+  [rows]="rowsWorkOrder"
+  [totalRecords]="workOrderPageTotal"
+  [scrollable]="true"
+  [virtualScroll]="true"
+  [resizableColumns]="true"
+  dataKey="workOrderId"
+  [sortField]="sortField"
+  [sortOrder]="sortOrder"
+  (onSort)="onSort($event)"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
                   >
@@ -1293,50 +1302,50 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <th pSortableColumn="workOrderNo" pResizableColumn style="min-width: 80px !important;">
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Work Order Number
-                          <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
-                          <p-sortIcon field="workOrderNo"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>-->
+                          <p-sortIcon field="workOrderNo"></p-sortIcon> 
                         </div>
                       </th>
 
                       <th pSortableColumn="vesselName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Vessel
-                          <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="vesselName"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>-->
+                          <p-sortIcon field="vesselName"></p-sortIcon> 
                         </div>
                       </th>
                       <th pSortableColumn="jobName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Maintenance
-                          <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                          <!-- <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>-->
                           <p-sortIcon field="jobName"></p-sortIcon>
                         </div>
                       </th>
-                      <th pSortableColumn="patentComponentName" pResizableColumn>
+                      <!-- <th pSortableColumn="patentComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Parent Component
                           <p-columnFilter type="text" field="patentComponentName" display="menu"></p-columnFilter>
                           <p-sortIcon field="patentComponentName"></p-sortIcon>
                         </div>
-                      </th>
+                      </th> -->
                       <th pSortableColumn="shipComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Component
-                          <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                          <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
                           <p-sortIcon field="shipComponentName"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="targetDate" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Target Date
-                          <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
-                          <p-sortIcon field="targetDate"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>-->
+                          <p-sortIcon field="targetDate"></p-sortIcon> 
                         </div>
                       </th>
                       <th pSortableColumn="positionName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Responsibility
-                          <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                          <!-- <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter> -->
                           <p-sortIcon field="positionName"></p-sortIcon>
                         </div>
                       </th>
@@ -1368,9 +1377,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         </span>
 
                       </td>
-                      <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+                      <!-- <td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
                         <span>{{data.parentComponentName}}</span>
-                      </td>
+                      </td> -->
                       <td pTooltip="{{data.shipComponentName}}
                     - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}
@@ -1423,6 +1432,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   <p-paginator *ngIf="this.CalendarPaginationWO=='Yes' && (this.SearchPaginationSearchWO=='No' || this.SearchPaginationWO=='No')"  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.WOCalPageTotal}} entries" (onPageChange)="onPageChangeWOCalendar($event)" [rows]="rowsWOCal"  [totalRecords]="this.WOCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
                 </div>
+</div>
               </div>
 
             </div>
@@ -1572,8 +1582,8 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
 
-
-                      <p-table #tabley [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
+<div class="card-body" id="LineRowShow">
+                      <p-table #tabley [value]="postponeDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionPostpone" 
@@ -1744,6 +1754,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   <p-paginator *ngIf="this.CalendarPaginationPO=='Yes' && (this.SearchPaginationPO=='No' && this.PaginationPO=='No' )"[showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.POCalPageTotal}} entries" (onPageChange)="onPageChangePostponeCalendar($event)" [rows]="rowsPOCal"  [totalRecords]="this.POCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
 
+                </div>
                 </div>
               </div>
             </div>

@@ -657,7 +657,7 @@ else if(data.message =="not found"){
     // alert(this.cfm.remarksDate.value)
     // return
 if(this.cfm.remarksDate.value>this.currentDate){
-    this.swal.info('Please enter remarks date less than today.');
+    this.swal.info('Please enter remarks date less than  current date-time.');
     return;
   }
     this.cfm.vesselId.setValue(this.dfm.vesselId.value)

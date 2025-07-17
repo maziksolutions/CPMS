@@ -158,7 +158,7 @@ item.maximumRHRCounterUpdate)"
       </div>
           <div class="card mb-3">
             <div class="card-body" id="LineRowShow">
-            <p-table #dt1 [lazy]="true" (onLazyLoad)="loadLazyData($any($event))" [rows]="rows" (onPage)="onPageChange($event)" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" 
+            <p-table #dt1 [lazy]="true" [customSort]="true" [rows]="rows" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" (onSort)="onSort($event)"
             responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
               
