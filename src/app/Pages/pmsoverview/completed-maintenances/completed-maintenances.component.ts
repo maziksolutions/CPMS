@@ -475,7 +475,6 @@ SearchSubmit(){
   this.msfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
   this.msfm.pageNumber.setValue(this.currentPageSearch);
     this.msfm.pageSize.setValue(this.rowsSearch);
-    this.msfm.filterType.setValue(8);
     this.msfm.componentIds.setValue(this.selectDirectComponent.join(','));
     this.msfm.responsibilitySearch.setValue(this.selectResponsibilityDirect.join(','));
     this.shipmasterService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
