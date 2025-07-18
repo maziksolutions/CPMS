@@ -1315,6 +1315,11 @@ else{
   }
 
   openMaintenance(id) {
+ const element = document.getElementById('dispatch4');
+    if (element && element.classList.contains('show')) {
+      element.classList.remove('show');
+    }
+
     $("#openMaintenance").modal('show');
     this.loadComponentJobLinkById(id);
   }

@@ -117,9 +117,34 @@ sortOrder: number = 1;
       minute: ['']
     });
 
-    if (this.targetLoc == 'Vessel') {
+    // if (this.targetLoc == 'Vessel') {
+    //   this.VesselId = environment.vesselId;
+    //   this.searchForm.controls.vesselId.setValue(environment.vesselId);
+    // }
+
+ if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      this.searchForm.controls.vesselId.disable();
+      // this.loadLazyData(initialEvent);
+    }
+    else {
+      if (localStorage.getItem('searchVessel')) {
+        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.VesselId = localStorage.getItem('searchVessel');
+        // this.loadLazyData(initialEvent);
+      }
+      else {
+        this.VesselId =null;
+      }
+      if(localStorage.getItem('searchFleet')){
+        this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
+        this.FleetId = localStorage.getItem('searchFleet');
+        //  this.loadLazyData(initialEvent);
+      }
+      else{
+        this.FleetId = null;
+      }
     }
     //this.loadFleetVessels();
    // this.loadUserFleetData();
@@ -151,39 +176,16 @@ const initialEvent: LazyLoadEvent = {
   get cufm() { return this.counterUpdateForm.controls };
 
 
-  ngAfterViewInit() {
-    const initialEvent: LazyLoadEvent = {
-    first: 0,
-    rows: this.rows, // current default page size
-    sortField: '',
-    sortOrder: 1,
-    filters: {}
-  };
-    if (this.targetLoc == 'Vessel') {
-      this.VesselId = environment.vesselId;
-      this.searchForm.controls.vesselId.setValue(environment.vesselId);
-      this.searchForm.controls.vesselId.disable();
-      // this.loadLazyData(initialEvent);
-    }
-    else {
-      if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
-        this.VesselId = localStorage.getItem('searchVessel');
-        // this.loadLazyData(initialEvent);
-      }
-      else {
-        this.VesselId =null;
-      }
-      if(localStorage.getItem('searchFleet')){
-        this.searchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
-        this.FleetId = localStorage.getItem('searchFleet');
-        //  this.loadLazyData(initialEvent);
-      }
-      else{
-        this.FleetId = null;
-      }
-    }
-  }
+  // ngAfterViewInit() {
+  //   const initialEvent: LazyLoadEvent = {
+  //   first: 0,
+  //   rows: this.rows, // current default page size
+  //   sortField: '',
+  //   sortOrder: 1,
+  //   filters: {}
+  // };
+   
+  // }
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.counterUpdate).subscribe((response) => {
       if (response.status) {
