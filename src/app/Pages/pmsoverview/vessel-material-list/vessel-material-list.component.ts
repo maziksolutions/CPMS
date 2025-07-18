@@ -17,6 +17,7 @@ import { SortEvent } from 'primeng/api';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
 import { NavigationStart, Event as NavigationEvent } from '@angular/router';
+import { SideNavService } from 'src/app/services/sidenavi-service';
 
 declare var $: any;
 
@@ -37,6 +38,7 @@ export class VesselMaterialListComponent {
   pageNumber: number = 0; page: number; fleetVessel: any; rows: number = 20; flag; pkey: number = 0;
   PageTotal: any; userId: string; modifiycolumnList: any; displayDialog: boolean = false; vesselName: string;
   selectedCategory: string = ''; openStatus: HTMLSelectElement;
+  filterData: any[] = [];
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
@@ -56,12 +58,15 @@ export class VesselMaterialListComponent {
   TypeDataDisplay: string; maxDate: string = ''; AssigneeValue: number; selecteCategory: string = "0"; OrderTypeData: any;
   workflow: number; searchKeyword: string; VesselGroupId: string | null; columnName: string = ''; keyword: any; Departments: any;
   selectedMatId: number[] = [];
+  filters: { [key: string]: any } = {};
+  fullDatasource: any;
 
   constructor(private vesselService: VesselManagementService,
     private fb: FormBuilder, private rfqService: RfqMasterService, private route: Router,
     private userManagementService: UserManagementService, private authStatusService: AuthStatusService,
     private purchaseService: PurchaseMasterService, private swal: SwalToastService, private activeroute: ActivatedRoute,
-    private exportExcelService: ExportExcelService, private materialReceiptService: MaterialReceiptService) { }
+    private exportExcelService: ExportExcelService, private materialReceiptService: MaterialReceiptService,
+    private sideNavService: SideNavService,) { }
 
   ngOnDestroy(): void {
     $('#vesselMaterialList').removeClass('active');
@@ -89,6 +94,7 @@ export class VesselMaterialListComponent {
           localStorage.removeItem('selectedMatId');
           localStorage.removeItem('searchKeyword');
           localStorage.removeItem('ColumnName');
+          localStorage.removeItem('MRVHeaderFilterData');
           this.selectedMatId = [];
         }
       });
@@ -290,6 +296,7 @@ export class VesselMaterialListComponent {
     this.sfm.columnName.setValue('');
     localStorage.removeItem('searchKeyword');
     localStorage.removeItem('ColumnName');
+    localStorage.removeItem('MRVHeaderFilterData');
 
     this.columnFilters.forEach(filter => {
       if (filter?.overlayVisible) {
@@ -298,6 +305,57 @@ export class VesselMaterialListComponent {
     });
     this.dt1.clear();
     this.clearFilter(openStatus);
+  }
+
+
+  ColumnFilter() {
+    localStorage.removeItem('MRVHeaderFilterData');
+    this.dt1.clear();
+    this.loadData(0);
+  }
+
+    onFilter(event: any) {
+    this.filters = event.filters;
+
+    this.filterData = this.sideNavService.filterData(this.fullDatasource, this.filters);
+    if (this.filterData.length >= this.fullDatasource.length) {
+      this.dataSource = this.fullDatasource
+      this.PageTotal = this.fullDatasource.length;
+      localStorage.removeItem('MRVHeaderFilterData');
+    } else {
+      this.dataSource = this.filterData
+      this.PageTotal = this.filterData.length;
+      // Prepare cleaned filters
+      const cleanedFilters: Record<string, any> = {};
+
+      for (const key in this.filters) {
+        const filterArr = this.filters[key];
+
+        if (Array.isArray(filterArr) && filterArr.length > 0) {
+          const filter = filterArr[0];
+
+          if (
+            filter.value !== null &&
+            filter.value !== undefined &&
+            filter.value !== ''
+          ) {
+            const clonedFilter = { ...filter };
+
+            if (clonedFilter.value instanceof Date) {
+              clonedFilter.value = clonedFilter.value.toISOString();
+            }
+            cleanedFilters[key] = [clonedFilter];
+          }
+        }
+      }
+
+      const previousFilters = localStorage.getItem('MRVHeaderFilterData');
+      const previousParsed = previousFilters ? JSON.parse(previousFilters) : null;
+
+      if (JSON.stringify(previousParsed) !== JSON.stringify(cleanedFilters)) {
+        localStorage.setItem('MRVHeaderFilterData', JSON.stringify(cleanedFilters));
+      }
+    }
   }
 
   loadData(status: number) {
@@ -379,13 +437,43 @@ export class VesselMaterialListComponent {
       .subscribe((response) => {
         this.flag = status;
         this.dataSource = response.data;
+        this.fullDatasource = response.data;
+
         this.dataSource.forEach(i => {
           if (i.recDate)
             i.recDate = new Date(i.recDate)
           if (i.expectedDate)
             i.expectedDate = new Date(i.expectedDate)
         })
-        this.PageTotal = response.total;
+
+      const storedFilters = localStorage.getItem('MRVHeaderFilterData');
+        if (storedFilters) {
+          const parsedFilters = JSON.parse(storedFilters);
+
+          for (let key in parsedFilters) {
+            let filter = parsedFilters[key];
+
+            if (!Array.isArray(filter)) {
+              filter = [filter];
+            }
+
+            if (
+              filter[0]?.value &&
+              typeof filter[0].value === 'string' &&
+              key.toLowerCase().includes('date') &&
+              !isNaN(Date.parse(filter[0].value))
+            ) {
+              filter[0].value = new Date(filter[0].value);
+            }
+            this.filters[key] = filter;
+          }
+
+          if (this.dt1) {
+            this.dt1.filters = this.filters;
+            this.dt1._filter();
+          }
+        }
+       
       });
   }
 
@@ -595,6 +683,39 @@ export class VesselMaterialListComponent {
   }
 
   EditMaterialReceipt(MaterialData) {
+
+        const HeaderFilterData: Record<string, any> = {};
+
+    for (let key in this.filters) {
+      const filterArr = this.filters[key];
+
+      if (Array.isArray(filterArr) && filterArr.length > 0) {
+        const originalFilter = filterArr[0];
+
+        if (
+          originalFilter.value === null ||
+          originalFilter.value === undefined ||
+          originalFilter.value === ''
+        ) {
+          continue;
+        }
+
+        const clonedFilter = { ...originalFilter };
+
+        if (clonedFilter.value instanceof Date) {
+          clonedFilter.value = clonedFilter.value.toISOString();
+        }
+
+        HeaderFilterData[key] = [clonedFilter];
+      }
+    }
+
+    try {
+      localStorage.setItem("MRVHeaderFilterData", JSON.stringify(HeaderFilterData));
+    } catch (e) {
+      console.error("Failed to store MRVHeaderFilterData", e);
+    }
+
     this.selectedMatId = [MaterialData.materialRecId]; // Replace existing with new one
     localStorage.setItem('selectedMatId', JSON.stringify(this.selectedMatId));
     this.route.navigate(['/pmsOverview/vesselMaterial', MaterialData.materialRecId]);

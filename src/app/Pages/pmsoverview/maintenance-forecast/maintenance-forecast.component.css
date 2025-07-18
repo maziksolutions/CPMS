@@ -11,7 +11,9 @@
   {
     color:#f54141 !important;
   }
-
+::ng-deep .p-scroller {
+    height:calc(100vh - 255px)!important;
+}
   .overdue
   {
 color: #f54141 !important;

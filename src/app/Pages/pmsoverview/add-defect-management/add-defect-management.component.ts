@@ -15,6 +15,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import * as moment from 'moment';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { files, RightsModel } from '../../Models/page-rights';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-defect-management',
@@ -57,7 +58,7 @@ export class AddDefectManagementComponent implements OnInit {
   reasons:any[];
   sepValid:boolean = false;
 
-  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
+  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService, private loader: NgxUiLoaderService,) { }
 
   ngOnInit(): void {
     
@@ -488,6 +489,7 @@ this.shipmasterService.DefectStatusOpen(id)
   }
 
   onSubmit() {
+    this.loader.start();
   if (this.defectForm.invalid) {
     this.swal.error("Please enter all mandatory fields.")
     return;
@@ -535,6 +537,7 @@ return;
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('Added successfully.');
+        this.loader.stop();
         this.VesselId= this.defectForm.controls.vesselId.value;
         this.DefectId = data.defectId;
         this.cancelEditComponent();
@@ -545,6 +548,7 @@ return;
 
       else if (data.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+        this.loader.stop();
         this.DefectId = data.defectId;
         this.cancelEditComponent();
         this.loadComments();
@@ -553,14 +557,20 @@ return;
       }
       else if (data.message == "duplicateCode") {
         this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
+        this.loader.stop();
       }
       else if (data.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+        this.loader.stop();
       }
       else if (data.message == "not found") {
         this.swal.info('Data exist not exist');
+        this.loader.stop();
       }
       else {
+        (error) => {
+        this.loader.stop();
+        }
       }
     });
 }

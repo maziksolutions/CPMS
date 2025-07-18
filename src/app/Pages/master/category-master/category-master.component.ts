@@ -11,6 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-category-master',
@@ -41,7 +42,8 @@ export class CategoryMasterComponent implements OnInit {
     private typemasterService: TypemasterService,
     private swal: SwalToastService,
     private exportExcelService: ExportExcelService,
-    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService,public dialog: DialogService
+    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService,public dialog: DialogService,
+    private loader: NgxUiLoaderService
   ) { }
   ngOnDestroy()
   {
@@ -141,10 +143,12 @@ export class CategoryMasterComponent implements OnInit {
         })
   }
   onSubmit(form: any) {
+     this.loader.start();
     this.typemasterService.addCategory(form.value)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clear();
           this.loadData(0);
           this.clear();
@@ -152,21 +156,26 @@ export class CategoryMasterComponent implements OnInit {
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clear();
           this.loadData(0);
           this.clear();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist.');
+          this.loader.stop();
           this.loadData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data does not exist');
+          this.loader.stop();
           this.loadData(0);
           this.clear();
         }
         else {
-
+          (error) => {
+          this.loader.stop();
+          }
         }
         
       });

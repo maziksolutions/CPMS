@@ -144,11 +144,19 @@
 </div>
 <div class="card mb-3">
   <div class="card-body m-0 ps-3 pe-3 pb-1 pt-0">
+   <div class="row mb-2 mt-2">
+      <div class="col-auto">
+        <button class="btn btn-primary form-small" (click)="ColumnFilter()">
+          <i class="pi pi-filter-slash"></i>
+          Clear
+        </button>
+      </div>
+    </div>
     <p-table #dt1 [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
       scrollHeight="370px" [(selection)]="selectedRfq" dataKey="materialRecId" [resizableColumns]="true" [rows]="20"
       [showCurrentPageReport]="true" [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack"
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [filters]="filters" (onFilter)="onFilter($event)"
       (sortFunction)="customSort($event)" [customSort]="true" [globalFilterFields]="['vessel','reqNo','poNo','lastDelNoteNo',
       'expectedPort','expectedDate','lastDeliveryAddress','status','deliveryAt', 'termsOfDelivery','vesselId' ]">
 

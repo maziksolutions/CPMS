@@ -12,6 +12,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-add-spare',
@@ -46,7 +47,7 @@ export class AddSpareComponent implements OnInit{
     constructor(private fb: FormBuilder, private route: ActivatedRoute,
       private exportExcelService: ExportExcelService, private router: Router,
       private pmsService: PmsgroupService, private unitService: UnitmasterService, private typeService: TypemasterService,private userManagementService: UserManagementService,
-      private swal: SwalToastService, private shipService: ShipmasterService) { }
+      private swal: SwalToastService, private shipService: ShipmasterService, private loader: NgxUiLoaderService) { }
 
       ngOnDestroy()
       {
@@ -236,6 +237,7 @@ export class AddSpareComponent implements OnInit{
     }
 
     onSubmit() {
+      this.loader.start();
       const formData = new FormData();
       if (this.SpareId > 0)
         this.spareForm.controls.spareId.setValue(this.SpareId);
@@ -246,22 +248,29 @@ export class AddSpareComponent implements OnInit{
           this.inventoryName = this.fm.inventoryName.value;
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.SpareId = data.spareId;
             this.cancelEditComponent();
           }
   
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+             this.loader.stop();
             this.SpareId = data.spareId;
             this.cancelEditComponent();
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+             this.loader.stop();
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+             this.loader.stop();
           }
           else {
+          (error) => {
+          this.loader.stop();
+        }
           }
         });
     }
@@ -322,6 +331,7 @@ export class AddSpareComponent implements OnInit{
     return UserName[0]?.firstName+' '+UserName[0]?.lastName;
     }
     submitattachmentfrm(form: any) {
+      this.loader.start();
       if(this.SpareId ==0)
       {
         this.swal.error('Firstly please add (select) the SparePart ');
@@ -344,21 +354,29 @@ export class AddSpareComponent implements OnInit{
       this.pmsService.addattachmentLinking(fmdata)
         .subscribe(res => {
           if (res.message == "data added") {
-            this.swal.success('Added successfully.'); this.clearattachmentfrm(); this.loadattachment(0);    
+            this.swal.success('Added successfully.'); 
+            this.loader.stop();
+            this.clearattachmentfrm(); this.loadattachment(0);    
             this.myFiles.length === 0;
           }
           else if (res.message == "updated") {
-            this.swal.success('Data has been updated successfully.'); this.clearattachmentfrm(); this.loadattachment(0);  
+            this.swal.success('Data has been updated successfully.'); 
+            this.loader.stop();
+            this.clearattachmentfrm(); this.loadattachment(0);  
             this.myFiles.length === 0;          
           }
           else if (res.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
           }
           else if (res.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
           }
           else {
-    
+          (error) => {
+          this.loader.stop();
+        }
           }
         });
     }

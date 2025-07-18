@@ -9,6 +9,7 @@ import { moduleEnum, pmsStepEnum } from 'src/app/Pages/Shared/rights-enum';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let $:any;
 @Component({
   selector: 'app-addpms-template',
@@ -31,7 +32,7 @@ export class AddpmsTemplateComponent implements OnInit{
    filteredGroups: any[];
 
    constructor(private route: ActivatedRoute, private fb: FormBuilder,private userManagementService: UserManagementService, private pmsHierarchyService: PMSHierarchyService,private router: Router
-    , private swal: SwalToastService,) { }
+    , private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
     ngOnDestroy()
     {
       $('#pmsHierarchy').removeClass('active');  
@@ -120,27 +121,36 @@ export class AddpmsTemplateComponent implements OnInit{
   
   
     onSubmit(form: any) {
+      this.loader.start();
       this.pmsHierarchyService.addPMSTemplate(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             // this.clear();
             // this.loadata(0);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             // this.clear();
             // this.loaddata(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             // this.loaddata(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             // this.loaddata(0);
           }
           else {
+
+            (error) => {
+          this.loader.stop();
+        }
   
           }
         });

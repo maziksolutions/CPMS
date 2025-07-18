@@ -13,6 +13,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-postpone-config',
@@ -37,7 +38,7 @@ export class PostponeConfigComponent implements OnInit{
   constructor(private fb: FormBuilder,
     private swal: SwalToastService,public dialog: DialogService,private exportExcelService: ExportExcelService,private router:Router
     ,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,
-    private unitmasterService: UnitmasterService,private typemasterService: TypemasterService,) { }
+    private unitmasterService: UnitmasterService,private typemasterService: TypemasterService,private loader: NgxUiLoaderService,) { }
 
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
@@ -172,25 +173,30 @@ export class PostponeConfigComponent implements OnInit{
       (document.getElementById('abc') as HTMLElement).focus();
     }
     onSubmit(form: any) {
+      this.loader.start();
       this.hierarchyService.addPostponeConfig(form.value)
         .subscribe(data => {
          
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.clear();
             this.loadData(0);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
            this.clear();
             this.loadData(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             //this.loadData(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
            // this.loadData(0);
           }
           // else if (data.message == "AllReadyData") {
@@ -198,6 +204,9 @@ export class PostponeConfigComponent implements OnInit{
           //  // this.loadData(0);
           // }
           else {
+            (error) => {
+          this.loader.stop();
+        }
   
           }
         });

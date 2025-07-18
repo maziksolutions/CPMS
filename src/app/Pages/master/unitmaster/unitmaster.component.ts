@@ -10,6 +10,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-unitmaster',
@@ -25,7 +26,8 @@ export class UnitmasterComponent implements OnInit{
   pageNumber: number = 0;
    rows: number = 200;   page: number = 1;
   constructor(private fb: FormBuilder,
-    private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService) { }
+    private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService,
+private loader: NgxUiLoaderService,) { }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -101,6 +103,7 @@ export class UnitmasterComponent implements OnInit{
         });
     }
     onSubmit(form: any) {
+       this.loader.start();
       if(this.fm.isBasic.value==true){
         this.fm.quantity.setValue(0);
         this.fm.basicUnit.setValue(null);
@@ -109,23 +112,27 @@ export class UnitmasterComponent implements OnInit{
             .subscribe(data => {
               if (data.message == "data added") {
                 this.swal.success('Added successfully.');
+                this.loader.stop();
                 this.clear();
                 this.loaddata(0);
                 this.fillBasicUnit();
               }
               else if (data.message == "updated") {
                 this.swal.success('Data has been updated successfully.');
+                this.loader.stop();
                 this.clear();
                 this.loaddata(0);
                 this.fillBasicUnit();
               }
               else if (data.message == "duplicate") {
                 this.swal.info('Data already exist. Please enter new data');
+                this.loader.stop();
                 this.loaddata(0);
                 this.fillBasicUnit();
               }
               else if (data.message == "not found") {
                 this.swal.info('Data exist not exist');
+                this.loader.stop();
                 this.loaddata(0);
                 this.fillBasicUnit();
               }

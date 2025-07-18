@@ -193,6 +193,7 @@ OpenModal(){
     this.router.navigateByUrl('/shipmaster/counterMaster/0')
   }
   onSubmit() {
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.counterMasterForm.value));
     this.shipmasterService.AddCounterMaster(formData)
@@ -200,21 +201,28 @@ OpenModal(){
         if (data.message == "data added") {
           this.CounterId = data.counterId;
           this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
           this.loadComponentList(this.VesselId);
           this.cancelEditComponent();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           this.cancelEditComponent();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+           this.ngxUiLoaderService.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+           this.ngxUiLoaderService.stop();
         }
         else {
+          (error) => {
+          this.ngxUiLoaderService.stop();
+        }
         }
       });    
   }

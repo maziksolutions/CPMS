@@ -10,6 +10,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal: any;
 declare let $: any;
 @Component({
@@ -31,7 +32,7 @@ export class AddSpareAssemblyComponent implements OnInit {
  fileList: File[] = [];  PageTotal: any; PageTotalAttach: any;
  rows: number = 200;
  constructor(private fb: FormBuilder, private route: ActivatedRoute,
-  private userManagementService: UserManagementService,private router: Router,private unitmasterService: UnitmasterService,public typemasterservice:TypemasterService,public pmsService:PmsgroupService, private swal: SwalToastService) { }
+  private userManagementService: UserManagementService,private router: Router,private unitmasterService: UnitmasterService,public typemasterservice:TypemasterService,public pmsService:PmsgroupService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
   ngOnDestroy()
   {
@@ -126,6 +127,7 @@ console.log(error);
 //   // /PMSmaster/addSpareAssembly',0
 // }
 onSubmit(form: any) {
+  this.loader.start();
   if (this.SpareAssemblyId > 0)
   this.spareAssemblyForm.controls.spareAssemblyId.setValue(this.SpareAssemblyId);
   this.unitmasterService.addSpareAssembly(form.value)
@@ -134,24 +136,30 @@ onSubmit(form: any) {
         this.SpareAssemblyId = res.spareAssemblyId;
        // this.router.navigate(['master/addSpareAssembly/'+ res.spareAssemblyId])
         this.swal.success('Added successfully.');
+        this.loader.stop();
         this.cancelEditComponent();
       }
       else if (res.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+        this.loader.stop();
         this.cancelEditComponent();
         // this.clear();
       // this.router.navigateByUrl('/master/spareAssembly');
       }
       else if (res.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+        this.loader.stop();
         //this.loadData(0);
       }
       else if (res.message == "not found") {
         this.swal.info('Data exist not exist');
+        this.loader.stop();
         //this.loadData(0);
       }
       else {
-
+            (error) => {
+          this.loader.stop();
+        }
       }
       
     });
@@ -191,6 +199,7 @@ addAttachmentCollapse(){
   this.myFiles = [];this.listOfFiles= [];
 }
 submitattachmentfrm() {
+  this.loader.start();
   if(this.SpareAssemblyId ==0 || this.SpareAssemblyId==undefined)
   {
     this.swal.error('Please add (select) the SpareAssembly.');
@@ -212,6 +221,7 @@ submitattachmentfrm() {
     .subscribe(res => {
       if (res.message == "data added") {
        this.swal.success('Added successfully.');
+       this.loader.stop();
        this.clearattachmentfrm();
        this.removeSelectedFile(0);
        this.loadattachment(0);
@@ -223,19 +233,25 @@ submitattachmentfrm() {
       }
       else if (res.message == "updated") {
         this.swal.success('Data has been updated successfully.'); 
-        this.clearattachmentfrm(); this.loadattachment(0);       
+        this.loader.stop();
+        this.clearattachmentfrm(); 
+        this.loadattachment(0);       
         this.myFiles.length === 0;
         this.fileInput.nativeElement.value = null;
        // this.router.navigateByUrl('/master/spareAssembly');          
       }
       else if (res.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+        this.loader.stop();
       }
       else if (res.message == "not found") {
         this.swal.info('Data exist not exist');
+        this.loader.stop();
       }
       else {
-
+            (error) => {
+          this.loader.stop();
+        }
       }
     });
 }

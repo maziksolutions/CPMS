@@ -41,7 +41,7 @@ export class PmsOverviewComponent implements OnInit {
   ComponentCritical: boolean = false;
   selectComponent: string[] = [];
   selectComponentType: string[] = [];
-  selectComponentCategory: string[] = [];
+  selectComponentCategory: string[] = [];maintenanceHistoryData:any[];
   dropdownComponentCodeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentTypeSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   dropdownComponentCategorySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -1609,4 +1609,20 @@ formatRemarks(remarks: string): string {
   // Rebuild with each item on new line prefixed by dash
   return parts.map(part => `- ${part}`).join('<br>');
 }
+
+getMaintenanceHistory(id){
+
+  this.maintenanceHistoryData = [];
+this.shipmasterService.GetjobsHistoryByJobId(id)
+      .subscribe((response) => {
+        if(response.status){
+        this.maintenanceHistoryData = response.data;
+}
+else{
+  this.maintenanceHistoryData = [];
+}
+      });
+}
+
+
 }

@@ -17,6 +17,7 @@ import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { LazyLoadEvent } from 'primeng/api';
 declare let Swal,$: any;
 @Component({
   selector: 'app-completed-maintenances',
@@ -51,7 +52,8 @@ MaintenanceForecast: any;JobCritical: any;CriticalToggle: any;DocumentReferenceD
 SafetyProcedureData: any;
 OperationalProcedureData: any;
 ProcedureReferenceData: any;
-
+sortField: string = '';
+sortOrder: number = 1; 
 
 FormattedFromDate:any;FormattedToDate:any
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,
@@ -88,8 +90,9 @@ this.FormattedFromDate = this.formatDate(pastDate);
         toDate:[''],
         fleetId:[''],
         excel:[''],
-        type:['All']
-  
+        type:['All'],
+  sortField:[''],
+sortOrder:[''], 
       });
 
       this.maintenanceHistorySearchForm = this.fb.group({
@@ -182,10 +185,24 @@ this.FormattedFromDate = this.formatDate(pastDate);
           
     //   }
     // }
+onSort(event:any) {
+  this.sortField = event.field;
+  this.sortOrder = event.order;
+  const initialEvent: LazyLoadEvent = {
+      first: this.pageNumber,
+    rows: this.rows, // current default page size
+    sortField: event.field,
+    sortOrder: event.order,
+    filters: {}
+  };
+  this.loadLazyData(initialEvent);
+
+
+}
 
 loadLazyData(event: any) {
 
-if(this.SearchPagination!='Yes'){
+// if(this.SearchPagination!='Yes'){
 //   if (event.first === 0) {
 //   this.pageNumber = 1;
 // }
@@ -193,10 +210,12 @@ if(this.SearchPagination!='Yes'){
   this.pageNumber = Math.floor(event.first / event.rows);
  
   this.rows = event.rows;
+   this.sortField = event.sortField || '';
+    this.sortOrder = event.sortOrder || 1;
   }
   this.loadData(0);  // This will send correct PageNumber and PageSize
 
-}
+// }
 
 }
 
@@ -313,6 +332,8 @@ if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
       this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.sfm.fleetId.setValue((this.FleetId == null || this.FleetId =='') ? 0 : this.FleetId);
       this.sfm.excel.setValue('False');
+      this.sfm.sortField.setValue(this.sortField || '');
+  this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
       this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())
           .subscribe((response) => {
             this.flag = status;

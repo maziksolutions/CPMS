@@ -11,6 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { DialogModule } from 'primeng/dialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-attachment-type',
@@ -30,7 +31,7 @@ export class AttachmentTypeComponent implements OnInit{
   PageTotal: number;
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService, private swal: SwalToastService,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService) { }
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
     ngOnDestroy() {
       $('#jobType').removeClass('active');
     }
@@ -104,30 +105,37 @@ export class AttachmentTypeComponent implements OnInit{
       }
   }
     onSubmit(form: any) {
+      this.loader.start();
   this.fm.module.setValue('PMS');
       this.typemasterService.addAttachmentTypes(form.value)
         .subscribe(data => {
   
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.clear();
             this.loadData(0);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
             this.clear();
             this.loadData(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             this.loadData(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             this.loadData(0);
           }
           else {
-  
+          (error) => {
+              this.loader.stop();
+            }
           }
         });
     }

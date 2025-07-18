@@ -8,6 +8,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-jsa',
@@ -23,7 +24,7 @@ export class JSAComponent implements OnInit{
   pageNumber: number = 0;selectedIndex: number; 
   rows: number = 200;
   constructor(private fb: FormBuilder,
-    private swal: SwalToastService,private exportExcelService: ExportExcelService,private router:Router, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService,) { }
+    private swal: SwalToastService,private exportExcelService: ExportExcelService,private router:Router, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private loader: NgxUiLoaderService,) { }
 
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
@@ -105,25 +106,30 @@ export class JSAComponent implements OnInit{
       this.applyFilter()
     }
     onSubmit(form: any) {
+      this.loader.start();
       this.hierarchyService.addJSA(form.value)
         .subscribe(data => {
          
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
-          this.clear();
+            this.loader.stop();
+            this.clear();
             this.loadData(0);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
-          this.clear();
+            this.loader.stop();
+            this.clear();
             this.loadData(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
             this.loadData(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.loader.stop();
             this.loadData(0);
           }
           // else if (data.message == "AllReadyData") {
@@ -131,6 +137,10 @@ export class JSAComponent implements OnInit{
           //  // this.loadData(0);
           // }
           else {
+
+            (error) => {
+          this.loader.stop();
+        }
   
           }
         });
