@@ -208,9 +208,9 @@
       </div>
     </div>
     <p-table #dt1 [value]="dataSource1" [rowHover]="true" [scrollable]="true" [(selection)]="selectedReqTypes"
-      (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" 
-      (onFilter)="onFilter($event)"  [filters]="filters" scrollHeight="calc(100vh - 350px)" 
-      [resizableColumns]="true" dataKey="requisitionId" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+      (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" (onFilter)="onFilter($event)"
+      [filters]="filters" scrollHeight="calc(100vh - 350px)" [resizableColumns]="true" dataKey="requisitionId"
+      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
 
       <ng-template pTemplate="header">
         <tr>
@@ -246,12 +246,20 @@
               <p-sortIcon field="assignee"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="reqRecvDate" pResizableColumn *ngIf="isColumnVisible('Req Received Date')"
-            pTooltip="Requisition Received Date" tooltipPosition="top">
+          <th pSortableColumn="reqRecvDate" pResizableColumn *ngIf="isColumnVisible('Req Syncing Date')"
+            pTooltip="Requisition Syncing Date" tooltipPosition="top">
             <div class="p-d-flex p-jc-between p-ai-center">
-              Req Received Date
-              <p-columnFilter type="date" field="reqRecvDate" display="menu"></p-columnFilter>
+              Req Syncing Date
+              <p-columnFilter #colFilter type="date" field="reqRecvDate" display="menu"></p-columnFilter>
               <p-sortIcon field="reqRecvDate"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="reqApproveDate" pResizableColumn *ngIf="isColumnVisible('Req Approved Date')"
+            pTooltip="Requisition Approved Date" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Req Approved Date
+              <p-columnFilter #colFilter type="date" field="reqApproveDate" display="menu"></p-columnFilter>
+              <p-sortIcon field="reqApproveDate"></p-sortIcon>
             </div>
           </th>
           <th pSortableColumn="recDate" pResizableColumn *ngIf="isColumnVisible('Req Create Date')"
@@ -403,13 +411,26 @@
           </td>
 
           <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
-            *ngIf="isColumnVisible('Req Received Date')">
+            *ngIf="isColumnVisible('Req Syncing Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text">
               </ng-template>
               <ng-template pTemplate="output">
                 <span [innerHTML]="((data.reqRecvDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Req Approved Date')">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input pInputText type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                <span [innerHTML]="((data.reqApproveDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
                 </span>
               </ng-template>
             </p-cellEditor>

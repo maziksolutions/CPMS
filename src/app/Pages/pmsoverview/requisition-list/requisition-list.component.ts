@@ -56,24 +56,25 @@ export class RequisitionListComponent implements OnInit {
   filterPageTotal: number = 0; columnList: any;
   filters: { [key: string]: any } = {};
 
-  HeaderName: { name: string, tooltip: string, index: number }[] = [
+   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
     { name: 'Requisition Number', tooltip: 'Requisition Number', index: 2 },
     { name: 'Status', tooltip: 'Status', index: 3 },
     { name: 'Assignee', tooltip: 'Assignee', index: 4 },
-    { name: 'Req Received Date', tooltip: 'Requisition Received Date', index: 5 },
-    { name: 'Req Create Date', tooltip: 'Requisition Create Date', index: 6 },
-    { name: 'Priority', tooltip: 'Priority', index: 7 },
-    { name: 'Description', tooltip: 'Description', index: 8 },
-    { name: 'Origin', tooltip: 'Origin', index: 9 },
-    { name: 'Department', tooltip: 'Department', index: 10 },
-    { name: 'Type', tooltip: 'Type', index: 11 },
-    { name: 'Category', tooltip: 'Category', index: 12 },
-    { name: 'Remarks', tooltip: 'Remarks', index: 13 },
-    { name: 'Delivery Site', tooltip: 'Delivery Site', index: 14 },
-    { name: 'Expected Delivery Date', tooltip: 'Expected Delivery Date', index: 15 },
-    { name: 'Vessel ETA', tooltip: 'Vessel ETA', index: 16 },
-    { name: 'Vessel ETB', tooltip: 'Vessel ETB', index: 17 },
+    { name: 'Req Syncing Date', tooltip: 'Requisition Syncing Date', index: 5 },
+    { name: 'Req Approved Date', tooltip: 'Requisition Approved Date', index: 6 },
+    { name: 'Req Create Date', tooltip: 'Requisition Create Date', index: 7 },
+    { name: 'Priority', tooltip: 'Priority', index: 8 },
+    { name: 'Description', tooltip: 'Description', index: 9 },
+    { name: 'Origin', tooltip: 'Origin', index: 10 },
+    { name: 'Department', tooltip: 'Department', index: 11 },
+    { name: 'Type', tooltip: 'Type', index: 12 },
+    { name: 'Category', tooltip: 'Category', index: 13 },
+    { name: 'Remarks', tooltip: 'Remarks', index: 14 },
+    { name: 'Delivery Site', tooltip: 'Delivery Site', index: 15 },
+    { name: 'Expected Delivery Date', tooltip: 'Expected Delivery Date', index: 16 },
+    { name: 'Vessel ETA', tooltip: 'Vessel ETA', index: 17 },
+    { name: 'Vessel ETB', tooltip: 'Vessel ETB', index: 18 },
   ];
 
   ItemHeaderName: { name: string, tooltip: string, index: number }[] = [
