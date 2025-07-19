@@ -11,6 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-maintenance-cause',
@@ -36,7 +37,8 @@ export class MaintenanceCauseComponent implements OnInit{
     // private excelservice: ExcelExportService,
     private swal: SwalToastService,
     public dialog: DialogService,private exportExcelService: ExportExcelService,
-    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService
+    private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService,    
+    private loader: NgxUiLoaderService,   
   ) { }
   ngOnDestroy()
   {
@@ -134,11 +136,13 @@ export class MaintenanceCauseComponent implements OnInit{
     //         console.log(error);
     //       })
     // }
-    onSubmit(form: any) {
+      onSubmit(form: any) {
+      this.loader.start()  ;
       this.pmsGroupService.addMaintenanceCause(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+            this.loader.stop();
             this.clear();
             this.loadData(0);
             this.clear();
@@ -146,21 +150,26 @@ export class MaintenanceCauseComponent implements OnInit{
   
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+             this.loader.stop();
             this.clear();
             this.loadData(0);
             this.clear();
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist.');
+             this.loader.stop();
             this.loadData(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data does not exist');
+             this.loader.stop();
             this.loadData(0);
             this.clear();
           }
           else {
-  
+                (error) => {
+          this.loader.stop();
+        }
           }
           
         });

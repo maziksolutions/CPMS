@@ -5,6 +5,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$;
 @Component({
   selector: 'app-page-category',
@@ -19,7 +20,7 @@ export class PageCategoryComponent implements OnInit {
   rows: number = 200;page: number = 1;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService,
-    private unitmasterService: UnitmasterService, private swal: SwalToastService) { }
+    private unitmasterService: UnitmasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
     ngOnInit(): void {
       this.pageCategoryForm = this.fb.group({
@@ -53,30 +54,37 @@ export class PageCategoryComponent implements OnInit {
           });
       }
       onSubmit(form: any) {
+        this.loader.start();
         this.fm.module.setValue('PMS')
         this.unitmasterService.addPageCategory(form.value)
           .subscribe(data => {
             if (data.message == "data added") {
               this.swal.success('Added successfully.');
+              this.loader.stop();
               this.clear();
               this.loadData(0);
               
             }
             else if (data.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+              this.loader.stop();
               this.clear();
               this.loadData(0);
             }
             else if (data.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
               this.loadData(0);
             }
             else if (data.message == "not found") {
               this.swal.info('Data exist not exist');
+              this.loader.stop();
               this.loadData(0);
             }
             else {
-    
+              (error) => {
+              this.loader.stop();
+            }
             }
             
           });

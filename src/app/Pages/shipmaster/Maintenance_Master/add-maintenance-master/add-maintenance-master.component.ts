@@ -538,6 +538,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
     }
   
     onSubmit() {
+      this.ngxUiLoaderService.start();
       if (this.ShipMaintenanceId > 0)
         this.shipMaintenanceForm.controls.shipMaintenanceId.setValue(this.ShipMaintenanceId);
       let formValues = this.shipMaintenanceForm.value;
@@ -572,21 +573,28 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           if (data.message == "data added") {
             this.ShipMaintenanceId = data.componentId;
             this.swal.success('Added successfully.');
+            this.ngxUiLoaderService.stop();
             //  this.ComponentId = data.componentId;
             this.cancelEditComponent();
           }  
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+             this.ngxUiLoaderService.stop();
             //  this.ComponentId = data.componentId;
             this.cancelEditComponent();
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+             this.ngxUiLoaderService.stop();
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+            this.ngxUiLoaderService.stop();
           }
           else {
+            (error) => {
+          this.ngxUiLoaderService.stop();
+        }
           }
         });
     }
@@ -659,6 +667,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
     }
 
     Submitcheck(form: any) {
+      this.ngxUiLoaderService.start();
       if (this.ShipMaintenanceId == 0) {
         this.swal.error('Firstly please add (select) the maintenance ');
         return;
@@ -671,18 +680,24 @@ export class AddMaintenanceMasterComponent  implements OnInit {
         .subscribe(res => {
           if (res.message == "data added") {
             this.swal.success('Added successfully.');
+            this.ngxUiLoaderService.stop();
           }
           else if (res.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+             this.ngxUiLoaderService.stop();
           }
           else if (res.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+             this.ngxUiLoaderService.stop();
           }
           else if (res.message == "not found") {
             this.swal.info('Data exist not exist');
+             this.ngxUiLoaderService.stop();
           }
           else {
-  
+          (error) => {
+          this.ngxUiLoaderService.stop();
+        }
           }
         });
     }

@@ -246,7 +246,7 @@
               href="#tab1" role="tab" aria-selected="true">Maintenance Direct Completion</a></li>
           <li class="nav-item"><a class="nav-link" id="tablink2" (click)="tabSelect('tab2')" data-bs-toggle="tab"
               href="#tab2" role="tab" aria-selected="false">Maintenance To Plan</a></li>
-          <li class="nav-item"><a class="nav-link" id="tablink3" data-bs-toggle="tab" (click)="tabSelect('tab3')"
+          <li class="nav-item" *ngIf="UserId==2"><a class="nav-link" id="tablink3" data-bs-toggle="tab" (click)="tabSelect('tab3')"
               href="#tab3" role="tab" aria-selected="false">Work Order</a></li>
           <li class="nav-item"><a class="nav-link" id="tablink4" data-bs-toggle="tab" (click)="tabSelect('tab4')"
               href="#tab4" role="tab" aria-selected="false">Postpone Jobs</a></li>
@@ -482,11 +482,9 @@
                   </div>
                 </div>
               </div>
-
-
                     <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">   
                       <div class="card-body" id="LineRowShow">                           
-                      <p-table #tablex [value]="dataDirectJobSource" [virtualScroll]="true" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
+                      <p-table #tablex [value]="dataDirectJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="rowsDirect"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                        [(selection)]="selectionDir" 
@@ -929,7 +927,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         
                       <div class="card-body" id="LineRowShow">
-                        <p-table #tableJob [value]="dataJobSource" [virtualScroll]="true" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
+                        <p-table #tableJob [value]="dataJobSource" [scrollable]="true"  scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -1279,9 +1277,18 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">
  <div class="card-body" id="LineRowShow">
-
-                        <p-table #tablew [value]="dataWorkOrder" [virtualScroll]="true"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack"
+                        <p-table #tablew [value]="dataWorkOrder"
+  [lazy]="true"
+  [customSort]="true"
+  [rows]="rowsWorkOrder"
+  [totalRecords]="workOrderPageTotal"
+  [scrollable]="true"
+  [virtualScroll]="true"
+  [resizableColumns]="true"
+  dataKey="workOrderId"
+  [sortField]="sortField"
+  [sortOrder]="sortOrder"
+  (onSort)="onSort($event)"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
                   >
@@ -1295,22 +1302,22 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <th pSortableColumn="workOrderNo" pResizableColumn style="min-width: 80px !important;">
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Work Order Number
-                          <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
-                          <p-sortIcon field="workOrderNo"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>-->
+                          <p-sortIcon field="workOrderNo"></p-sortIcon> 
                         </div>
                       </th>
 
                       <th pSortableColumn="vesselName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Vessel
-                          <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                          <p-sortIcon field="vesselName"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>-->
+                          <p-sortIcon field="vesselName"></p-sortIcon> 
                         </div>
                       </th>
                       <th pSortableColumn="jobName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Maintenance
-                          <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                          <!-- <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>-->
                           <p-sortIcon field="jobName"></p-sortIcon>
                         </div>
                       </th>
@@ -1324,21 +1331,21 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <th pSortableColumn="shipComponentName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Component
-                          <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                          <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
                           <p-sortIcon field="shipComponentName"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="targetDate" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Target Date
-                          <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
-                          <p-sortIcon field="targetDate"></p-sortIcon>
+                          <!-- <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>-->
+                          <p-sortIcon field="targetDate"></p-sortIcon> 
                         </div>
                       </th>
                       <th pSortableColumn="positionName" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                           Responsibility
-                          <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                          <!-- <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter> -->
                           <p-sortIcon field="positionName"></p-sortIcon>
                         </div>
                       </th>
@@ -1576,7 +1583,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
 
 <div class="card-body" id="LineRowShow">
-                      <p-table #tabley [value]="postponeDataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
+                      <p-table #tabley [value]="postponeDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionPostpone" 
@@ -2278,10 +2285,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
                   <thead>
                     <tr>
-                      <th>Maintenance</th>
-                      <th>Component</th>
-                      <th style="width: 120px;">Completion Date</th>
-                      <th style="width: 120px;">Current Counter</th>
+                      <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
+                      <th style="width: 150px; text-wrap:  wrap;">Component</th>
+                      <th style="width: 130px;">Completion Date</th>
+                      <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
                       <th>Completion Remarks
                         <!-- <a class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted" [ngClass]="{'notvalid': isprocedureChecked==false}" href="#openProcedure" matTooltip="Maintenance procedure detail" type="button" data-bs-toggle="modal" 
@@ -2293,12 +2300,12 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   </thead>
                   <tbody>
                     <tr *ngFor="let planCrew of dataJobPlanSource1">
-                      <td>
+                      <td style=" text-wrap:  wrap;">
                         <label id="{{planCrew.shipComponentJobLinkId}}" class="m-0">{{planCrew.jobName}}</label>
                         <span hidden>{{planCrew.shipMaintenanceId}}</span>
                         <b hidden>{{planCrew.jobForcastId}}</b>
                       </td>
-                      <td>
+                      <td  style=" text-wrap:  wrap;">
                         {{planCrew.shipComponentName}}
                         -{{planCrew.shipComponentCode}}
                       </td>
@@ -2311,6 +2318,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
                           id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
                           class="form-control form-small m-l-5">
+                          <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"><em>Prev Counter:</em></span>
+                           <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'" id='{{"PrevCounter"+planCrew.shipComponentJobLinkId}}'><em>{{planCrew.currentCounterValue}}</em></span>                           
+                       
                       </td>
                       <td>
                         <select class="m-l-5 form-control form-small form-select"

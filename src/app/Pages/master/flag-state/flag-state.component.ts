@@ -10,6 +10,8 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-flag-state',
@@ -25,7 +27,7 @@ export class FlagStateComponent implements OnInit{
   selectedIndex: any;
   PageTotal: number;
   constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService) { }
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
     ngOnDestroy() {
       $('#flagState').removeClass('active');
     }
@@ -96,29 +98,36 @@ export class FlagStateComponent implements OnInit{
   }
 
   onSubmit(form: any) {
+     this.loader.start();
         this.shipmasterService.addFlageState(form.value)
           .subscribe(data => {
     
             if (data.message == "data added") {
               this.swal.success('Added successfully.');
+              this.loader.stop();
               this.clear();
               this.loadData(0);
             }
             else if (data.message == "updated") {
               this.swal.success('Data has been updated successfully.');
+              this.loader.stop();
               this.clear();
               this.loadData(0);
             }
             else if (data.message == "duplicate") {
               this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
               this.loadData(0);
             }
             else if (data.message == "not found") {
               this.swal.info('Data exist not exist');
+              this.loader.stop();
               this.loadData(0);
             }
             else {
-    
+              (error) => {
+          this.loader.stop();
+        }
             }
           });
       }
