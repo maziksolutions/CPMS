@@ -338,6 +338,14 @@
                                   <p-sortIcon field="certificateNumber"></p-sortIcon>
                                 </div>      
                               </th>
+                               <th pSortableColumn="expiryStatus" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Overdue Status
+                                  <p-columnFilter type="text" field="expiryStatus" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="expiryStatus"></p-sortIcon>
+                                </div>      
+                              </th>
+                              
                               <th pSortableColumn="issueDate" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Done Date
@@ -392,6 +400,7 @@
                              <td pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">
                                 {{data.certificateNumber}}     
                             </td>
+                            <td>{{data.expiryStatus}}</td>
                             <td >
                                 {{data.issueDate | date: 'dd-MMM-yyyy'}}     
                             </td>
