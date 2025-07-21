@@ -246,7 +246,7 @@
               href="#tab1" role="tab" aria-selected="true">Maintenance Direct Completion</a></li>
           <li class="nav-item"><a class="nav-link" id="tablink2" (click)="tabSelect('tab2')" data-bs-toggle="tab"
               href="#tab2" role="tab" aria-selected="false">Maintenance To Plan</a></li>
-          <li class="nav-item" *ngIf="UserId==2"><a class="nav-link" id="tablink3" data-bs-toggle="tab" (click)="tabSelect('tab3')"
+          <li class="nav-item" *ngIf="UserId==2 || targetLoc == 'Vessel'"><a class="nav-link" id="tablink3" data-bs-toggle="tab" (click)="tabSelect('tab3')"
               href="#tab3" role="tab" aria-selected="false">Work Order</a></li>
           <li class="nav-item"><a class="nav-link" id="tablink4" data-bs-toggle="tab" (click)="tabSelect('tab4')"
               href="#tab4" role="tab" aria-selected="false">Postpone Jobs</a></li>

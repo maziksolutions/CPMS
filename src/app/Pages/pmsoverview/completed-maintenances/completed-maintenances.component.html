@@ -1059,6 +1059,32 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortF
     </div>
   </div>
   <hr>
+<div class="row g-3 mb-3" >
+    <div class="col-sm">      
+      <fieldset class="form-group mb-0">
+        <select class="form-control form-small form-select" id="otherColumns"  formControlName="columnName">
+          <option value="" selected="" disabled>Select Column</option>
+          <option value="ComponentCondition">Component Condition</option>
+          <option value="symptoms">Symptoms of component</option>
+            <option value="MaintenanceCause">Maintenance Cause</option>
+          <option value="OverDueRemarks">Overdue Remarks</option>
+           <option value="CompletionRemarks">Completion Remarks</option>
+        </select>
+      </fieldset>
+    </div>
+
+    
+
+
+  <div class="col-sm">
+              <!-- <label>Frequency</label> -->
+   <fieldset class="form-group mb-0">
+    <input class="form-control form-small" min="0" type="text" placeholder="searchText"
+     formControlName="searchText">
+     </fieldset>
+    </div>
+  </div>
+
     <div class="float-end">
       <button type="submit" class="btn btn-primary m-r-5" data-bs-toggle="offcanvas" >Search</button>
       <button type="button" (click)="ResetSearch()" class="btn btn-secondary">Reset</button>
