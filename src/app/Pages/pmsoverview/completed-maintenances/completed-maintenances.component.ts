@@ -93,8 +93,7 @@ this.FormattedFromDate = this.formatDate(pastDate);
         type:['All'],
   sortField:[''],
 sortOrder:[''], 
-columnName:[''],
-searchText:['']
+
       });
 
       this.maintenanceHistorySearchForm = this.fb.group({
@@ -115,6 +114,8 @@ searchText:['']
         fleetId:[''],
         componentIds: [''],
         responsibilitySearch: [''],
+        columnName:[''],
+        searchText:['']
       });
 
       this.dropdownComponentSetting = {
