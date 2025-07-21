@@ -69,17 +69,13 @@ export class RequisitionService {
       &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}
       &category=${formData.category}&isOpen=${formData.isOpen}&fromDate=${formData.fromDate}&toDate=${formData.toDate}&hazCri=${formData.hazCri}
       &assignee=${formData.assignee}&excel=${formData.excel}&isTemp=${formData.isTemp}&ColumnName=${formData.columnName}
-      &department=${formData.department}`, { headers: updatedHeaders });
+      &department=${formData.department}&categorySearch=${formData.categorySearch}`, { headers: updatedHeaders });
    }
-
-
-
 
   getOrderTypeById(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getOrderTypeById/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
-
 
   // addRfqById(id): Observable<any> {
   //   return this.httpClient.post<any>(this.linkurl + 'addRFQ/' + id, httpOptions)

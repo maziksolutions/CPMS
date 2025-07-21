@@ -612,3 +612,14 @@ th {
   color: var(--pms-primary) !important;
   opacity: 1 !important;
 }
+
+ .virtualScrollId .p-datatable-table>.p-datatable-thead  {
+  position: sticky;
+  border-spacing: 0 !important;
+  top: 0;
+  z-index: 100;
+  background: white;
+}
+.virtualScrollId table  {
+  border-collapse: separate !important;
+} 
