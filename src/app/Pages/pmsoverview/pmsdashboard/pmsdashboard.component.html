@@ -1,0 +1,620 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+            <div class="col-lg-3">
+          <h5 class="mb-0 ">PMS Dashboard</h5>
+          <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
+          <span class="btn-sm p-0">PMS Dashboard</span>
+        </div> 
+
+<div *ngIf="this.activeTab=='tab1'" class="col-lg-9">
+<div class="form-inline float-end m-t-10">
+    <div class="float-end form-inline">
+        <form [formGroup]="pmsSearchForm">
+
+<select class="form-control form-small form-select m-r-5" formControlName="overDueStatus" (change)="applyFilterPMS()" style="width: 140px;">
+                  <option value="All">All</option>
+                  <option selected="" value="OverDue">OverDue</option>
+                  <option value="Not Due">Not OverDue</option>
+                </select>
+
+<select class="form-control form-small form-select m-r-5" formControlName="postponeStatus" (change)="applyFilterPMS()" style="width: 140px;">
+                  <option selected="" value="All">All</option>
+                  <option  value="Postpone Requested">Postpone Requested</option>
+                  <option value="Postpone Approved">Postpone Approved</option>
+                   <option value="Postpone Rejected">Postpone Rejected</option>
+                </select>
+
+           <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilterPMS()"
+                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput> 
+                <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilterPMS()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                  aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputPMS()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelPMS()"
+                           aria-label=""><i
+                              class="fas fa-file-excel"></i></a>
+        </form>
+        
+    </div>
+</div>
+        </div>
+
+        <div *ngIf="this.activeTab=='tab2'" class="col-lg-9">
+<div class="form-inline float-end m-t-10">
+  <div class="float-end form-inline">
+    <form [formGroup]="certificateSearchForm">
+<select class="form-control form-small form-select m-r-5" formControlName="overDueStatus" (change)="applyFilterCertificate()" style="width: 140px;">
+                  <option value="All">All</option>
+                  <option selected="" value="OverDue">OverDue</option>
+                  <option value="Due">Due</option>
+                </select>
+
+                <select class="form-control form-small form-select m-r-5" formControlName="type" (change)="applyFilterCertificate()" style="width: 140px;">
+                  <option selected="" value="All">All</option>
+                  <option  value="Annual">Annual</option>
+                  <option value="Definitive">Definitive</option>
+                  <option value="Interim">Interim</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Short Term">Short Term</option>
+                  
+                  	
+                </select>
+
+<input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilterCertificate()"
+                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput> 
+                <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilterCertificate()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                  aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputCertificate()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelCertificate()"
+                           aria-label=""><i
+                              class="fas fa-file-excel"></i></a>
+
+
+    </form>
+  </div>
+</div>
+        </div>
+        <div *ngIf="this.activeTab=='tab3'" class="col-lg-9">
+<div class="form-inline float-end m-t-10">
+    <div class="float-end form-inline">
+        <form [formGroup]="defectSearchForm">
+            <select class="form-control form-small form-select m-r-5" formControlName="dueStatus" (change)="loadDefectData()" style="width: 140px;">
+                  <option  value="All">All</option>
+                  <option selected="" value="OverDue">OverDue</option>
+                  <option value="Not OverDue">Not OverDue</option>
+                </select>
+            <select class="form-control form-small form-select m-r-5" formControlName="postponeStatus" (change)="loadDefectData()" style="width: 140px;">
+                  <option selected=""  value="All">All</option>
+                  <option value="Postpone Requested">Postpone Requested</option>
+                  <option value="Postpone Approved">Postpone Approved</option>
+                   <option value="Postpone Rejected">Postpone Rejected</option>
+                </select>
+<select class="form-control form-small form-select m-r-5" formControlName="defectStatus" (change)="loadDefectData()" style="width: 140px;">
+                  <option selected="" value="All">All</option>
+                  <option  value="Open">Open</option>
+                  <option value="Closed">Closed</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                 <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilterDefect()"
+                placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput> 
+                <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilterDefect()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                  aria-hidden="true"></i></button>
+                  <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInputDefect()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"   (click)="generateExcelDefect()"
+                           aria-label=""><i
+                              class="fas fa-file-excel"></i></a>
+        </form>
+       
+    </div>
+</div>
+        </div>
+        </div>
+    </div>
+</div>
+
+ <div class="card mb-2 bg-light">
+    <div class="card-body">
+        <div class="tab-content">
+            <div class="tab-pane preview-tab-pane active" role="tabpanel">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item"><a class="nav-link active" id="tablink1" (click)="tabSelect('tab1')" data-bs-toggle="tab" href="#tab1" role="tab" aria-selected="true">PMS</a></li>
+                   <li class="nav-item"><a class="nav-link" id="tablink2" (click)="tabSelect('tab2')" data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="false">Certificates</a></li>
+                   <li class="nav-item"><a class="nav-link" id="tablink3" (click)="tabSelect('tab3')" data-bs-toggle="tab" href="#tab3" role="tab" aria-selected="false">Defects</a></li>
+                </ul>
+                <div class="tab-content border-top py-3" id="myTabContent">
+                    <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+
+<p-table #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                      <ng-template pTemplate="header">
+                         <tr>
+                          <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Vessel Name
+                                  <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="vesselName"></p-sortIcon>
+                                </div>      
+                              </th>
+                          <th pSortableColumn="jobName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Maintenance
+                                  <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="jobName"></p-sortIcon>
+                                </div>      
+                          </th>
+                      <th pSortableColumn="parentComponentName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Parent Component
+                          <p-columnFilter type="text" field="parentComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="parentComponentName"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="shipComponentName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Component
+                          <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="shipComponentName"></p-sortIcon>
+                        </div>
+                      </th>
+
+                      <th pSortableColumn="overDueStatus" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          OverDue Status
+                          <!-- <p-columnFilter type="text" field="overDueStatus" display="menu"></p-columnFilter>
+                          <p-sortIcon field="overDueStatus"></p-sortIcon> -->
+                        </div>
+                      </th>
+
+                     <th pSortableColumn="postponedStatus" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Postpone Status
+                          <!-- <p-columnFilter type="text" field="overDueStatus" display="menu"></p-columnFilter>
+                          <p-sortIcon field="overDueStatus"></p-sortIcon> -->
+                        </div>
+                      </th>
+
+                      
+                      <th pSortableColumn="userPosition" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Responsibility
+                          <p-columnFilter type="text" field="userPosition" display="menu"></p-columnFilter>
+                          <p-sortIcon field="userPosition"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="frequency" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Frequency & Interval
+                          <p-columnFilter type="text" field="frequency" display="menu"></p-columnFilter>
+                          <p-sortIcon field="frequency"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="dueDate" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Next Due Date
+                          <p-columnFilter type="text" field="dueDate" display="menu"></p-columnFilter>
+                          <p-sortIcon field="dueDate"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="period" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Due Period
+                          <p-columnFilter type="text" field="period" display="menu"></p-columnFilter>
+                          <p-sortIcon field="period"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="lastDoneDate" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Last Done Date
+                          <p-columnFilter type="text" field="lastDoneDate" display="menu"></p-columnFilter>
+                          <p-sortIcon field="lastDoneDate"></p-sortIcon>
+                        </div>
+                      </th>
+
+                         </tr>
+                         </ng-template>
+<ng-template pTemplate="body" let-data>
+  <tr>
+    <td>
+       {{data.vesselName}}
+     </td>
+     <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+       {{data.jobName}}
+     </td>
+     <td  pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+       {{data.parentComponentName}}
+     </td>
+     <td  pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+       {{data.shipComponentName}}
+     </td>
+
+   <td>
+<span
+        *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
+        <span *ngIf="item=='Not Due'"> Not Due</span>
+        <span *ngIf="item=='Due'">Due</span>
+        <span *ngIf="item=='OverDue'"> OverDue</span>
+        </span>
+    </td>
+<td pTooltip="{{ 
+  data.jobPostponeStatus == 'Waiting For First Approval' || data.jobPostponeStatus == 'Requested'
+    ? 'Postpone Requested' 
+    : data.jobPostponeStatus == 'Approved'
+      ? 'Postpone Approved' 
+      : data.jobPostponeStatus == 'Rejected' 
+        ? 'Postpone Rejected' 
+        : '' 
+}}" tooltipPosition="bottom">
+  {{ 
+  data.jobPostponeStatus == 'Waiting For First Approval' || data.jobPostponeStatus == 'Requested'
+    ? 'Postpone Requested' 
+    : data.jobPostponeStatus == 'Approved'
+      ? 'Postpone Approved' 
+      : data.jobPostponeStatus == 'Rejected' 
+        ? 'Postpone Rejected' 
+        : '' 
+}}
+</td>
+      <td>
+       {{data.userPosition}}
+     </td>
+     <td>
+         {{data.frequency>0?(data.frequency+' '+data.frequencyType):''}} {{(data.frequency>0 &&
+          data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+'
+          '+data.alternateFrequencyType):''}}
+          </td>
+<td>
+       {{ setDue(data.nextScheduleDate,data.estScheduleDate,data.alternateFrequency,data.frequency) |
+          date:'dd-MMM-yyyy'}}
+         </td>
+<td>
+      <span
+           *ngFor="let item of checkDue(data.nextScheduleDate,data.estScheduleDate,data.windowStart,data.windowEnd)">
+           <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span>
+             </span>
+</td>
+<td>
+      <span> {{data.lastDoneDate | date:'dd-MMM-yyyy'}}</span>
+</td>
+  </tr>
+</ng-template>
+<ng-template pTemplate="emptymessage">
+ <tr>
+   <td colspan="7" style="text-align: center;">No Data found.</td>
+ </tr>
+</ng-template>
+</p-table>
+<div class="flex justify-content-center">
+   <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalPMS}} entries" (onPageChange)="onPageChangePMS($event)" [rows]="pmsRows"  [totalRecords]="this.PageTotalPMS" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+</div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab2" role="tabpanel">
+<p-table #tblCertificate [value]="dataSourceCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
+                        responsiveLayout="stack"
+                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                        >
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Vessel Name
+                                  <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="vesselName"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="groupName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Group Name
+                                  <p-columnFilter type="text" field="groupName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="groupName"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="certificateName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Certificate Name
+                                  <p-columnFilter type="text" field="certificateName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="certificateName"></p-sortIcon>
+                                </div>      
+                              </th>
+                                <th pSortableColumn="type" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Type
+                                  <p-columnFilter type="text" field="type" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="type"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="certificateNumber" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Certificate Number
+                                  <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="certificateNumber"></p-sortIcon>
+                                </div>      
+                              </th>
+                               <th pSortableColumn="expiryStatus" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Overdue Status
+                                  <p-columnFilter type="text" field="expiryStatus" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="expiryStatus"></p-sortIcon>
+                                </div>      
+                              </th>
+                              
+                              <th pSortableColumn="issueDate" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Done Date
+                                  <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="issueDate"></p-sortIcon>
+                                </div>      
+                              </th>
+                               <th pSortableColumn="expiryDate" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Due Date
+                                  <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="expiryDate"></p-sortIcon>
+                                </div>      
+                              </th>
+                             <th pSortableColumn="dueStart" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Due Period
+                                  <p-columnFilter type="text" field="dueStart" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="dueStart"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="location" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Location
+                                  <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="location"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="remarks" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Remarks
+                                  <p-columnFilter type="text" field="remarks" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="remarks"></p-sortIcon>
+                                </div>      
+                              </th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data>
+                           <tr>
+                            <td >
+                                {{data.vesselName}}     
+                            </td>
+                               <td pTooltip="{{data.groupName}}" tooltipPosition="bottom">
+                                {{data.groupName}}     
+                            </td>
+                             <td pTooltip="{{data.certificateName}}" tooltipPosition="bottom">
+                                {{data.certificateName}}     
+                            </td>
+                             <td pTooltip="{{data.type}}" tooltipPosition="bottom">
+                                {{data.type}}     
+                            </td>
+                             <td pTooltip="{{data.certificateNumber}}" tooltipPosition="bottom">
+                                {{data.certificateNumber}}     
+                            </td>
+                            <td>{{data.expiryStatus}}</td>
+                            <td >
+                                {{data.issueDate | date: 'dd-MMM-yyyy'}}     
+                            </td>
+                            <td >
+                                {{data.expiryDate | date: 'dd-MMM-yyyy'}}     
+                            </td>
+                             <td pTooltip="{{data.dueStart | date: 'dd-MMM-yyyy'}} - {{data.dueEnd | date: 'dd-MMM-yyyy'}}" tooltipPosition="bottom">
+                                {{data.dueStart | date: 'dd-MMM-yyyy'}}   - {{data.dueEnd | date: 'dd-MMM-yyyy'}}   
+                            </td>
+                            <td >
+                                {{data.location}}     
+                            </td>
+                              <td >
+                                {{data.remarks}}
+                                </td>
+                           </tr>
+                        </ng-template>
+                      </p-table>
+                      <div class="flex justify-content-center">
+                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalCertificate}} entries" (onPageChange)="onPageChangeCertificate($event)" [rows]="certificateRows"  [totalRecords]="this.PageTotalCertificate" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab3" role="tabpanel">
+<p-table #tblDefect [value]="dataSourceDefect"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="defectRows"
+                        responsiveLayout="stack"
+                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                        >
+                          <ng-template pTemplate="header">
+                            <tr>
+                              <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Vessel Name
+                                  <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="vesselName"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Reference
+                                  <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="defectNumber"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Status
+                                  <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="defectStatus"></p-sortIcon>
+                                </div>      
+                              </th>
+                           <th pSortableColumn="overdue" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Due Status
+                                  <p-columnFilter type="text" field="overdue" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="overdue"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="postponeStatus" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Postpone Status
+                                  <p-columnFilter type="text" field="postponeStatus" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="postponeStatus"></p-sortIcon>
+                                </div>      
+                              </th>
+
+                              <th pSortableColumn="categoryName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Defect Category
+                                  <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="categoryName"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="defectClassification" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Defect Classification
+                                  <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="defectClassification"></p-sortIcon>
+                                </div>      
+                              </th>
+                              
+                              <th pSortableColumn="reasonName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Reason/Cause
+                                  <p-columnFilter type="text" field="reasonName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="reasonName"></p-sortIcon>
+                                </div>      
+                              </th>
+
+                              <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Ship Component
+                                  <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="shipComponentName"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="defectDescription" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom" rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  BDD
+                                  <p-columnFilter type="text" field="defectDescription" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="defectDescription"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="targetDate" pResizableColumn colspan="3">
+                                <div class="text-center font-small-3">
+                                  Date
+                                </div>      
+                              </th>
+                              <th pSortableColumn="roleName" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Assigned To
+                                  <p-columnFilter type="text" field="roleName" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="roleName"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2">
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Shore Assistence Required
+                                  <p-columnFilter type="text" field="shoreAssistenceRequired" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="shoreAssistenceRequired"></p-sortIcon>
+                                </div>      
+                              </th>
+                            </tr>
+                            <tr>
+                              <th pSortableColumn="identifiedDate" pResizableColumn >
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Identified
+                                  <p-columnFilter type="text" field="identifiedDate" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="identifiedDate"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="targetDate" pResizableColumn >
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Target
+                                  <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="targetDate"></p-sortIcon>
+                                </div>      
+                              </th>
+                              <th pSortableColumn="rectifiedDate" pResizableColumn >
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Rectified
+                                  <p-columnFilter type="text" field="rectifiedDate" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="rectifiedDate"></p-sortIcon>
+                                </div>      
+                              </th>
+                            </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-data>
+                            <tr>
+                            <td >
+                                <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     
+                            </td>
+                            <td pTooltip="{{data.defectNumber}}" tooltipPosition="bottom">
+                                {{data.defectNumber}}
+                            </td>
+                          <td  pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom">
+                            {{data.defectStatus}}
+                        </td>
+                        <td >
+                              {{data.overdue==true?'Overdue':'Not Overdue'}}
+                            </td>
+                            <td >
+                              {{data.postponeStatus}}
+                            </td>
+                            <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
+                              {{data.categoryName}} 
+                            </td>
+
+                            <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom">
+                              {{data.defectClassification}}
+                            </td>
+
+                           
+                            <td pTooltip="{{data.reasonName}}" tooltipPosition="bottom">
+                              {{data.reasonName}} 
+                            </td>
+
+                              <td  pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                                {{data.shipComponentName}}
+                            </td>
+                            <td pTooltip="{{data.defectDescription}}" tooltipPosition="bottom"> 
+                              {{data.defectDescription}}
+                            </td>
+                            <td>
+                              {{data.identifiedDate | date:'dd-MMM-yyyy'}}
+                            </td>
+                            <td>
+                              {{data.targetDate | date:'dd-MMM-yyyy'}}
+                            </td>
+                            <td>
+                              {{data.rectifiedDate | date:'dd-MMM-yyyy'}}
+                            </td>
+                            <td >
+                               {{data.roleName}}
+                            </td>
+                            <td >
+                               {{data.shoreAssistenceRequired}}
+                           </td>
+                            </tr>
+
+                          </ng-template>
+                          <ng-template pTemplate="emptymessage">
+                            <tr>
+                              <td colspan="7" style="text-align: center;">No Data found.</td>
+                            </tr>
+                          </ng-template>
+                        </p-table>
+                        <div class="flex justify-content-center">
+                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefectList}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="defectRows"  [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+

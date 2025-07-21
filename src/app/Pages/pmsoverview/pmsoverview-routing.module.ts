@@ -24,6 +24,7 @@ import { MaterialListComponent } from './material-list/material-list.component';
 import { MaterialReceiptComponent } from './material-receipt/material-receipt.component';
 import { VesselMaterialListComponent } from './vessel-material-list/vessel-material-list.component';
 import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
+import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 
 const routes: Routes = [
   {
@@ -55,6 +56,9 @@ const routes: Routes = [
       { path: 'MaterialReceiptNew/:id', component: MaterialReceiptComponent, canActivate: [Guard] },
       { path: 'vesselMaterialList', component: VesselMaterialListComponent, canActivate: [Guard] },
       { path: 'vesselMaterial/:id', component: VesselMaterialCreateComponent, canActivate: [Guard] },
+
+
+      { path: 'pmsDashboardComponent/:id', component: PMSDashboardComponent, canActivate: [Guard] },
     ]
   }
 ];
