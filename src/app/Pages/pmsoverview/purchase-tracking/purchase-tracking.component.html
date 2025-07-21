@@ -78,7 +78,7 @@
                 aria-expanded="false" aria-controls="search-filter">
                 <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
                     Filter
-                    <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+                    <p class="mb-0" style="font-size: 0.888rem;padding-left: 1rem;">
                         ({{AssigneeDisplay}} ,
                         {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
                         <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
@@ -220,10 +220,10 @@
             </div>
         </div>
 
-        <p-table #dt1 [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
-            (onFilter)="onFilter($event)" scrollHeight="calc(100vh - 250px)" [(selection)]="selectedReqTypes"
+        <p-table #dt1 [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [virtualScroll]="true"
+            (onFilter)="onFilter($event)" scrollHeight="calc(100vh - 26.5rem)" [(selection)]="selectedReqTypes"
             dataKey="id" [resizableColumns]="true" responsiveLayout="stack"
-            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines virtualScrollId">
             <ng-template pTemplate="header" let-columns>
                 <tr>
                     <th pSortableColumn="Checkbox" style="padding-right: 30px;">

@@ -56,24 +56,25 @@ export class RequisitionListComponent implements OnInit {
   filterPageTotal: number = 0; columnList: any;
   filters: { [key: string]: any } = {};
 
-  HeaderName: { name: string, tooltip: string, index: number }[] = [
+   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
     { name: 'Requisition Number', tooltip: 'Requisition Number', index: 2 },
     { name: 'Status', tooltip: 'Status', index: 3 },
     { name: 'Assignee', tooltip: 'Assignee', index: 4 },
-    { name: 'Req Received Date', tooltip: 'Requisition Received Date', index: 5 },
-    { name: 'Req Create Date', tooltip: 'Requisition Create Date', index: 6 },
-    { name: 'Priority', tooltip: 'Priority', index: 7 },
-    { name: 'Description', tooltip: 'Description', index: 8 },
-    { name: 'Origin', tooltip: 'Origin', index: 9 },
-    { name: 'Department', tooltip: 'Department', index: 10 },
-    { name: 'Type', tooltip: 'Type', index: 11 },
-    { name: 'Category', tooltip: 'Category', index: 12 },
-    { name: 'Remarks', tooltip: 'Remarks', index: 13 },
-    { name: 'Delivery Site', tooltip: 'Delivery Site', index: 14 },
-    { name: 'Expected Delivery Date', tooltip: 'Expected Delivery Date', index: 15 },
-    { name: 'Vessel ETA', tooltip: 'Vessel ETA', index: 16 },
-    { name: 'Vessel ETB', tooltip: 'Vessel ETB', index: 17 },
+    { name: 'Req Syncing Date', tooltip: 'Requisition Syncing Date', index: 5 },
+    { name: 'Req Approved Date', tooltip: 'Requisition Approved Date', index: 6 },
+    { name: 'Req Create Date', tooltip: 'Requisition Create Date', index: 7 },
+    { name: 'Priority', tooltip: 'Priority', index: 8 },
+    { name: 'Description', tooltip: 'Description', index: 9 },
+    { name: 'Origin', tooltip: 'Origin', index: 10 },
+    { name: 'Department', tooltip: 'Department', index: 11 },
+    { name: 'Type', tooltip: 'Type', index: 12 },
+    { name: 'Category', tooltip: 'Category', index: 13 },
+    { name: 'Remarks', tooltip: 'Remarks', index: 14 },
+    { name: 'Delivery Site', tooltip: 'Delivery Site', index: 15 },
+    { name: 'Expected Delivery Date', tooltip: 'Expected Delivery Date', index: 16 },
+    { name: 'Vessel ETA', tooltip: 'Vessel ETA', index: 17 },
+    { name: 'Vessel ETB', tooltip: 'Vessel ETB', index: 18 },
   ];
 
   ItemHeaderName: { name: string, tooltip: string, index: number }[] = [
@@ -131,6 +132,7 @@ export class RequisitionListComponent implements OnInit {
   sparesData: any[] = []; selectedSpares: any; componentsList: any[] = []; childComponentsList: any[] = [];
   spareAssemblyList: any[] = []; shipSpareList: any[] = []; selectedRequisitionIds: number[] = []; tableName: string;
   TempDataDisplay: string; currentEditingLineNo: any; columnName: string = ''; keyword: any; Departments: any;
+  DataPageTotal: any;
 
   constructor(private sideNavService: SideNavService, private activeroute: ActivatedRoute, private route: Router, private fb: FormBuilder,
     private authStatusService: AuthStatusService, private routeService: RouteService, private filterService: FilterService,
@@ -170,6 +172,7 @@ export class RequisitionListComponent implements OnInit {
           localStorage.removeItem('searchKeyword');
           localStorage.removeItem('ColumnName');
           localStorage.removeItem('ReqHeaderFilterData');
+          localStorage.removeItem('CategoryBasedSearch');
           this.selectedRequisitionIds = [];
         }
       });
@@ -230,6 +233,7 @@ export class RequisitionListComponent implements OnInit {
       category: [''],
       hazCri: ['0'],
       department: ['0'],
+      categorySearch: [''],
     });
 
     this.ItemPaginationForm = this.fb.group({
@@ -746,12 +750,19 @@ export class RequisitionListComponent implements OnInit {
     this.sfm.isTemp.setValue(form.value.isTemp);
     this.sfm.hazCri.setValue(form.value.hazCri);
     this.sfm.department.setValue(form.value.department);
+    this.sfm.categorySearch.setValue(form.value.categorySearch);
+
 
     localStorage.setItem('department', form.value.department);
     localStorage.setItem('isOpen', form.value.isOpen);
     localStorage.setItem('isTemp', form.value.isTemp);
     localStorage.setItem('Category', form.value.category);
     localStorage.setItem('hazCri', form.value.hazCri);
+
+    const categorySearchStore = localStorage.getItem('CategoryBasedSearch');
+    if (categorySearchStore && categorySearchStore != this.sfm.categorySearch.value) {
+      localStorage.removeItem('CategoryBasedSearch');
+    }
 
     const cat = this.OrderTypeData.filter(x => x.orderTypeId == form.value.category);
     if (cat.length > 0) {
@@ -770,7 +781,7 @@ export class RequisitionListComponent implements OnInit {
     this.filterData = this.sideNavService.filterData(this.fullDatasource, this.filters);
     if (this.filterData.length >= this.fullDatasource.length) {
       this.dataSource1 = this.fullDatasource
-      this.PageTotal = this.fullDatasource.length;
+      this.PageTotal = this.DataPageTotal;
       localStorage.removeItem('ReqHeaderFilterData');
     } else {
       this.dataSource1 = this.filterData
@@ -905,6 +916,13 @@ export class RequisitionListComponent implements OnInit {
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
 
+     if (localStorage.getItem('CategoryBasedSearch')) {
+      this.sfm.categorySearch.setValue(localStorage.getItem('CategoryBasedSearch'));
+    }
+    else if (this.sfm.categorySearch.value != "") {
+      localStorage.setItem('CategoryBasedSearch', this.sfm.categorySearch.value);
+    }
+
     if (this.sfm.assignee.value == "-1") {
       this.AssigneeDisplay = "Assignee To All"
     }
@@ -955,6 +973,7 @@ export class RequisitionListComponent implements OnInit {
 
         this.dataSource1 = response.data;
         this.fullDatasource = response.data;
+        this.DataPageTotal = response.total;
 
         if (localStorage.getItem('AssigneeValue')) {
           const val = localStorage.getItem('AssigneeValue');
@@ -1334,6 +1353,7 @@ ENDSEC;`;
     localStorage.removeItem('isTemp');
     localStorage.removeItem('hazCri');
     localStorage.removeItem('department');
+    localStorage.removeItem('CategoryBasedSearch');
 
     this.AssigneeValue = 0;
     this.selecteCategory = "0";
@@ -1349,6 +1369,7 @@ ENDSEC;`;
     this.sfm.toDate.setValue(this.formatDate(today))
     this.sfm.assignee.setValue(this.userId)
     this.sfm.category.setValue(0);
+    this.sfm.categorySearch.setValue('');
     this.loadData(0);
   }
 

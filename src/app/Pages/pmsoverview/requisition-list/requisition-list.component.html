@@ -12,7 +12,7 @@
         <div class="form-inline">
 
           <select class="form-control form-small form-select" #docStatus (change)="loadData($any($event.target).value)"
-            style="width: 140px;">
+            style="width: 8.75rem;">
             <option selected="" value="0">Active Data</option>
             <option value="1">Archive Data</option>
             <option value="2">All Data</option>
@@ -95,7 +95,7 @@
         aria-expanded="false" aria-controls="search-filter">
         <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
           Filter
-          <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+          <p class="mb-0" style="font-size: 0.888rem;padding-left: 1rem;">
             ({{AssigneeDisplay}} ,
             {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
             <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
@@ -139,13 +139,13 @@
           <div class="col-sm-4">
             <input type="date" class="form-control datetimepicker form-small m-r-10" formControlName="fromDate">
           </div>
-          <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Open/Close Data</label>
+
+          <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Category Based Search</label>
           <div class="col-sm-4">
-            <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
-              <option selected="" value="0">Open Data</option>
-              <option value="1">Close Data</option>
-              <option value="2">All Data</option>
-            </select>
+            <fieldset [disabled]="!selecteCategory || selecteCategory == '0'">
+            <input type="text" id="inputPassword" class="form-control datetimepicker form-small m-r-10"
+              placeholder="Category Based Search" formControlName="categorySearch" >
+              </fieldset>
           </div>
         </div>
         <div class="row g-3 mb-3">
@@ -184,6 +184,17 @@
           </div>
         </div>
 
+         <div  class="row g-3 mb-3">
+            <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Open/Close Data</label>
+          <div class="col-sm-4">
+            <select class="form-control form-small form-select" #openStatus formControlName="isOpen">
+              <option selected="" value="0">Open Data</option>
+              <option value="1">Close Data</option>
+              <option value="2">All Data</option>
+            </select>
+          </div>
+       </div>
+
         <div class="row g-3 mb-3">
           <div class="col-sm-12">
             <div class="form-inline float-end mt-2">
@@ -207,10 +218,10 @@
         </button>
       </div>
     </div>
-    <p-table #dt1 [value]="dataSource1" [rowHover]="true" [scrollable]="true" [(selection)]="selectedReqTypes"
-      (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" 
-      (onFilter)="onFilter($event)"  [filters]="filters" scrollHeight="calc(100vh - 350px)" 
-      [resizableColumns]="true" dataKey="requisitionId" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+    <p-table #dt1 [value]="dataSource1" [rowHover]="true" [virtualScroll]="true" [(selection)]="selectedReqTypes"
+      (sortFunction)="customSort($event)" [customSort]="true" responsiveLayout="stack" (onFilter)="onFilter($event)"
+      [filters]="filters" scrollHeight="calc(100vh - 26.5rem)" [resizableColumns]="true" dataKey="requisitionId"
+      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines virtualScrollId">
 
       <ng-template pTemplate="header">
         <tr>
@@ -246,12 +257,20 @@
               <p-sortIcon field="assignee"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="reqRecvDate" pResizableColumn *ngIf="isColumnVisible('Req Received Date')"
-            pTooltip="Requisition Received Date" tooltipPosition="top">
+          <th pSortableColumn="reqRecvDate" pResizableColumn *ngIf="isColumnVisible('Req Syncing Date')"
+            pTooltip="Requisition Syncing Date" tooltipPosition="top">
             <div class="p-d-flex p-jc-between p-ai-center">
-              Req Received Date
-              <p-columnFilter type="date" field="reqRecvDate" display="menu"></p-columnFilter>
+              Req Syncing Date
+              <p-columnFilter #colFilter type="date" field="reqRecvDate" display="menu"></p-columnFilter>
               <p-sortIcon field="reqRecvDate"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="reqApproveDate" pResizableColumn *ngIf="isColumnVisible('Req Approved Date')"
+            pTooltip="Requisition Approved Date" tooltipPosition="top">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Req Approved Date
+              <p-columnFilter #colFilter type="date" field="reqApproveDate" display="menu"></p-columnFilter>
+              <p-sortIcon field="reqApproveDate"></p-sortIcon>
             </div>
           </th>
           <th pSortableColumn="recDate" pResizableColumn *ngIf="isColumnVisible('Req Create Date')"
@@ -403,13 +422,26 @@
           </td>
 
           <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
-            *ngIf="isColumnVisible('Req Received Date')">
+            *ngIf="isColumnVisible('Req Syncing Date')">
             <p-cellEditor>
               <ng-template pTemplate="input">
                 <input pInputText type="text">
               </ng-template>
               <ng-template pTemplate="output">
                 <span [innerHTML]="((data.reqRecvDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
+                </span>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+
+          <td [ngClass]="{'red': data.isDeleted,'highlight': selectedRequisitionIds.includes(data.requisitionId)}"
+            *ngIf="isColumnVisible('Req Approved Date')">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <input pInputText type="text">
+              </ng-template>
+              <ng-template pTemplate="output">
+                <span [innerHTML]="((data.reqApproveDate | date:'dd-MM-yyyy') || '') | highlight:searchKeyword">
                 </span>
               </ng-template>
             </p-cellEditor>
