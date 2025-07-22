@@ -12,6 +12,7 @@ import { Keys } from '../../Shared/localKeys';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 
 declare let Swal, $: any;
   @Component({
@@ -31,6 +32,8 @@ declare let Swal, $: any;
   rows: number = 200; page: number = 1;
   selection: any[]; PageTotal: any;
   selectedIndex: number;
+  first: number = 0;
+
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
@@ -87,11 +90,13 @@ declare let Swal, $: any;
     this.sfm.excel.setValue('False');
     this.unitmasterService.filterDefectSeverities(this.searchForm.value)
       .subscribe(response => {
-        this.flag = status;
-        
+        this.flag = status;        
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
+        if (response.total == 0) {
+          this.first = -1;
+        }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
@@ -220,7 +225,9 @@ declare let Swal, $: any;
 
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+    //this.page = 1;
+    this.pageNumber = 0;
+    this.first = 0;
     this.loadData(this.flag);
   }
   clearSearchInput() {
@@ -294,6 +301,19 @@ declare let Swal, $: any;
       this.pageNumber = event.page;
       this.loadData(this.flag);
     }
+  }
+
+  //#region Pagination 22.07.2025
+
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataDefectSeverityToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
   }
 }
 

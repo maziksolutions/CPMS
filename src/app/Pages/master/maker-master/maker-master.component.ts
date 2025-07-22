@@ -14,6 +14,7 @@ import { environment } from 'src/environments/environment';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 
 declare let Swal,$;
 @Component({
@@ -32,6 +33,8 @@ export class MakerMasterComponent implements OnInit{
   rights: RightsModel;selectedIndex: any;
   PageTotal: any;pageNumber: number = 0;
   rows: number = 200;selected: any[];
+  first: number = 0;
+
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService, private http: HttpClient,
     private swal: SwalToastService, private router: Router, private typemasterService: TypemasterService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
@@ -107,6 +110,9 @@ export class MakerMasterComponent implements OnInit{
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
+           if (response.total == 0) {
+          this.first = -1;
+        }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -242,7 +248,9 @@ export class MakerMasterComponent implements OnInit{
     }
   
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
     clearSearchInput() {
@@ -375,4 +383,17 @@ export class MakerMasterComponent implements OnInit{
     this.loadData(this.flag);
     }
 }
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataMakerToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 }

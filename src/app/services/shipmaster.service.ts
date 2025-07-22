@@ -618,7 +618,11 @@ export class ShipmasterService {
     .pipe(catchError(this.handleError));
 }
 
-
+getOverdueDefectList(formData: any): Observable<any> {
+  formData.vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+  return this.httpClient.get<any>(this.linkurl + 'overdueDefectList', { params: formData })
+    .pipe(catchError(this.handleError));
+}
 
   ReverseDefectStatus(defectId: any): Observable<string> {
     return this.httpClient.post<string>(this.linkurl + 'reverseDefectStatus/' + defectId, httpOptions);
@@ -818,6 +822,15 @@ getSEPDefectList(formData: any): Observable<any> {
       &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}
       &KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   }
+
+
+ GetPMSdata(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}getPMSdata?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&OverDueStatus=${formData.overDueStatus}&PostponeStatus=${formData.postponeStatus}`, httpOptions);
+  }
+
+
+
   GetmaintenanceDirectCompleteCard(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
@@ -955,7 +968,7 @@ GetCompletedWorkOrderList(formData): Observable<any> {
   }
   MaintenanceHistorySearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ColumnName=${formData.columnName}&SearchText=${formData.searchText}`, httpOptions);
   }
   CompletedJobsSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vessel;
@@ -1467,6 +1480,10 @@ GetjobsHistoryByJobId(id): Observable<any> {
     // certificateExplorersNew
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}&CertType=${formData.certType}`, httpOptions);
+  }
+   getOverdueCertificates(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}overdueCertificates?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&OverDueStatus=${formData.overDueStatus}&Type=${formData.type}`, httpOptions);
   }
   CertificatePDF(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;

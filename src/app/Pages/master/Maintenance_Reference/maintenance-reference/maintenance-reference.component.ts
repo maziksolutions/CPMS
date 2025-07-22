@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PaginatorState } from 'primeng/paginator';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, registerNavEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -24,6 +25,8 @@ export class MaintenanceReferenceComponent implements OnInit{
   referenceId:any;Id: any; selection:any[];  PageTotal: any;
   pageNumber: number = 0;
   rows: number = 200;page: number = 1;
+  first: number = 0;
+
   constructor(private fb: FormBuilder,public dialog: DialogService,private router:Router,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,private route: ActivatedRoute) { }
@@ -100,6 +103,9 @@ export class MaintenanceReferenceComponent implements OnInit{
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
+           if (response.total == 0) {
+          this.first = -1;
+        }
   
         });
     }
@@ -179,7 +185,9 @@ export class MaintenanceReferenceComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
     clearSearchInput(){
@@ -258,4 +266,17 @@ getLink(Id)
 {
   return `${btoa(Id)}`; 
 }
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataMaintenanceRefToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+  
 }

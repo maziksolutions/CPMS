@@ -11,6 +11,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-reason-master',
@@ -24,6 +25,8 @@ export class ReasonMasterComponent implements OnInit {
   searchForm: FormGroup;selectedIndex: any;PageTotal: any;
   pageNumber: number = 0;
   rows: number = 200;   page: number = 1;
+  first: number = 0;
+  
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService,public dialog: DialogService, private swal: SwalToastService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
@@ -80,6 +83,9 @@ export class ReasonMasterComponent implements OnInit {
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
+          if (response.total == 0) {
+          this.first = -1;
+        }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -230,7 +236,9 @@ export class ReasonMasterComponent implements OnInit {
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      // this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
       // this.pageChanged(this.pageEvent);
     }
@@ -289,5 +297,18 @@ export class ReasonMasterComponent implements OnInit {
       this.pageNumber =  event.page;
       this.loadData(this.flag);
       }
+  }
+
+  //#region Pagination 22.07.2025
+
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataReasonToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
   }
 }

@@ -484,7 +484,7 @@
               </div>
                     <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job">   
                       <div class="card-body" id="LineRowShow">                           
-                      <p-table #tablex [value]="dataDirectJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="rowsDirect"
+                      <p-table #tablex *ngIf="activeTab=='tab1'" [value]="dataDirectJobSource" [rowHover]="true" [scrollable]="true"[virtualScroll]="true" scrollHeight="300px" dataKey="jobForcastId" [resizableColumns]="true" [rows]="rowsDirect"
                       responsiveLayout="stack"
                       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                        [(selection)]="selectionDir" 
@@ -927,7 +927,7 @@
                       <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-job2">
                         
                       <div class="card-body" id="LineRowShow">
-                        <p-table #tableJob [value]="dataJobSource" [scrollable]="true"  scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
+                        <p-table #tableJob *ngIf="activeTab=='tab2'" [value]="dataJobSource" [virtualScroll]="true" [scrollable]="true"  scrollHeight="calc(100vh - 260px)" dataKey="jobForcastId" [resizableColumns]="true" [rows]="200"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                          [(selection)]="selection" 
@@ -1277,18 +1277,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">
  <div class="card-body" id="LineRowShow">
-                        <p-table #tablew [value]="dataWorkOrder"
-  [lazy]="true"
-  [customSort]="true"
-  [rows]="rowsWorkOrder"
-  [totalRecords]="workOrderPageTotal"
-  [scrollable]="true"
-  [virtualScroll]="true"
-  [resizableColumns]="true"
-  dataKey="workOrderId"
-  [sortField]="sortField"
-  [sortOrder]="sortOrder"
-  (onSort)="onSort($event)"
+                        <p-table #tablew *ngIf="activeTab=='tab3'" [value]="dataWorkOrder" [lazy]="true" [customSort]="true" [rows]="rowsWorkOrder" [totalRecords]="workOrderPageTotal" [scrollable]="true" [virtualScroll]="true" [resizableColumns]="true" dataKey="workOrderId" [sortField]="sortField"[sortOrder]="sortOrder" (onSort)="onSort($event)"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
                   >
@@ -1583,7 +1572,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work">
 
 <div class="card-body" id="LineRowShow">
-                      <p-table #tabley [value]="postponeDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
+                      <p-table #tabley *ngIf="activeTab=='tab4'" [value]="postponeDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobPostponeId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionPostpone" 
@@ -1763,7 +1752,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
       </div>
     </div>
   </div>
-
+</div>
 
   <div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
     aria-hidden="true">

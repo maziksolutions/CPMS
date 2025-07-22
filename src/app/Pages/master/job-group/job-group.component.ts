@@ -11,6 +11,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $: any;
 @Component({
   selector: 'app-job-group',
@@ -24,6 +25,7 @@ export class JobGroupComponent implements OnInit{
   selection:any[];selectedIndex: any;
   PageTotal: any;pageNumber: number = 0;
   rows: number = 200;   page: number = 1;
+  first: number = 0;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,
     private router:Router,public dialog: DialogService,private userManagementService: UserManagementService,
@@ -82,6 +84,9 @@ export class JobGroupComponent implements OnInit{
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
+           if (response.total == 0) {
+          this.first = -1;
+        }
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -212,7 +217,9 @@ export class JobGroupComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
     clearSearchInput(){
@@ -288,4 +295,17 @@ export class JobGroupComponent implements OnInit{
     this.loadData(this.flag);
     }
 }
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataJobGroupToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 }

@@ -284,6 +284,10 @@ export class MaintenanceForecastComponent implements OnInit {
 
 sortField: string = '';
 sortOrder: number = 1; 
+
+firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: number = 0;
+
+
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, ) {
   }
@@ -4905,15 +4909,19 @@ this.ngxUiLoaderService.start();
   //   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
   //   return remarks;
   // }
-  formatRemarks(remarks: string): string {
-    if (!remarks) return '';
+  // formatRemarks(remarks: string): string {
+  //   if (!remarks) return '';
 
-    // Break input by dash and trim each part
-    const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+  //   // Break input by dash and trim each part
+  //   const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
 
-    // Rebuild with each item on new line prefixed by dash
-    return parts.map(part => `- ${part}`).join('<br>');
-  }
+  //   // Rebuild with each item on new line prefixed by dash
+  //   return parts.map(part => `- ${part}`).join('<br>');
+  // }
+   formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
+}
   formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -4936,10 +4944,10 @@ this.ngxUiLoaderService.start();
 
       });
 
-
-
   }
 
 
-
+trackByFn(index: number, item: any) {
+  return item.jobForcastId; // or unique identifier
+}
 }

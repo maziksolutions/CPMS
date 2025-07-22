@@ -7,6 +7,8 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { DatePipe } from '@angular/common';
 import * as moment from 'moment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 
 @Component({
   selector: 'app-data-sync-log',
@@ -23,8 +25,7 @@ export class DataSyncLogComponent implements OnInit{
   vesselsE: any;reportDataSource:any[];
   constructor(
     private exportExcelService: ExportExcelService,private fb: FormBuilder,
-     private userManagementService: UserManagementService,private swal: SwalToastService,private vesselManagementService: VesselManagementService,private datePipe: DatePipe
-  ) { }
+     private userManagementService: UserManagementService,private swal: SwalToastService,private vesselManagementService: VesselManagementService,private datePipe: DatePipe, private loader: NgxUiLoaderService ) { }
 
   ngOnInit(): void {
     // this.DataImportForm = this.fb.group({
@@ -128,7 +129,8 @@ applyFilterExtract() {
   this.loadExportData(0);
 }
 
-  loadImportData(status: number) {    
+  loadImportData(status: number) {  
+      this.loader.start();  
     if(this.ifm.dataImportStatus.value=='NA'){
       this.ifm.dataImportStatus.setValue(null);
     }
@@ -147,6 +149,7 @@ applyFilterExtract() {
           if (i.toTime)
             i.toTime = new Date(i.toTime)        
         })
+         this.loader.stop();
         this.PageTotal = response.total;
       });
   }
