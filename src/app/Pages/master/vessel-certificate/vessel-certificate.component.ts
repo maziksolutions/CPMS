@@ -11,6 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 
 declare let Swal, $: any;
 @Component({
@@ -26,6 +27,7 @@ export class VesselCertificateComponent implements OnInit {
   selection:any[];page: number = 1;
   selectedIndex: any;
   PageTotal: number;
+  first: number = 0;
   constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
     ngOnDestroy() {
@@ -82,6 +84,10 @@ export class VesselCertificateComponent implements OnInit {
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
+          
+          if (response.total == 0) {
+          this.first = -1;
+        }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -247,7 +253,9 @@ export class VesselCertificateComponent implements OnInit {
     }
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+    //this.page = 1;
+    this.pageNumber = 0;
+    this.first = 0;
     this.loadData(this.flag);
     // this.onPageChange(event);
   }
@@ -289,5 +297,18 @@ export class VesselCertificateComponent implements OnInit {
     else
       data = [{ CertificateName: '' }];
     this.exportExcelService.LoadSheet(data, 'CertificateLoadSheet', 'Certificate Load Sheet', 1);
+  }
+
+  //#region Pagination 22.07.2025
+
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataVesselCerficateToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
   }
 }

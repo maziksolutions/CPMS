@@ -12,6 +12,7 @@ import { DialogModule } from 'primeng/dialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-attachment-type',
@@ -29,6 +30,8 @@ export class AttachmentTypeComponent implements OnInit{
   selection:any[];
   selectedIndex: any;
   PageTotal: number;
+  first: number = 0;
+
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService, private swal: SwalToastService,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
@@ -91,6 +94,9 @@ export class AttachmentTypeComponent implements OnInit{
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
           this.clear();
+          if (response.total == 0) {
+          this.first = -1;
+        }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -258,7 +264,9 @@ export class AttachmentTypeComponent implements OnInit{
       }
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      // this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
       // this.onPageChange(event);
     }
@@ -301,4 +309,18 @@ export class AttachmentTypeComponent implements OnInit{
         data = [{ AttachmentTypeName: '' }];
       this.exportExcelService.LoadSheet(data, 'AttachmentTypeLoadSheet', 'Attachment Type Load Sheet', 1);
     }
+
+
+    //#region Pagination 
+
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataAttachmentToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 }

@@ -11,6 +11,7 @@ import { configurationEnum, moduleEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $: any;
 @Component({
   selector: 'app-pages',
@@ -44,6 +45,7 @@ export class PagesComponent implements OnInit{
   rows: number = 200;
   rowsAlarmNotif: number = 20;
   rowsAlarm: number = 20;
+  first: number = 0;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private router: Router, private loader: NgxUiLoaderService,) { }
@@ -144,6 +146,9 @@ loadData(status: number) {
       this.dataSource = response.data;
       this.PageTotal = response.total;
       this.clear();
+      if (response.total == 0) {
+          this.first = -1;
+        }
       // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
@@ -276,7 +281,9 @@ UnArchiveData(){
 
 }
 applyFilter() {
-  this.page = 1; this.pageNumber = 0;
+  //this.page = 1; 
+  this.pageNumber = 0;
+  this.first = 0;
   this.loadData(this.flag);
 }
 
@@ -786,5 +793,18 @@ this.sfman.keyword.setValue('');
     this.loadData(this.flag);
     }
 }
+
+//#region Pagination 22.07.2025
+
+onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataPagesToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 
 }

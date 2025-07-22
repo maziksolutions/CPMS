@@ -11,6 +11,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 
 declare let Swal, $: any;
 @Component({
@@ -19,280 +20,298 @@ declare let Swal, $: any;
   styleUrls: ['./flag-state.component.css'],
   providers: [DialogService]
 })
-export class FlagStateComponent implements OnInit{
-  flagStateForm: FormGroup; flag; pkey: number = 0; 
-  dataSource:any[];rights: RightsModel; searchForm: FormGroup;
+export class FlagStateComponent implements OnInit {
+  flagStateForm: FormGroup; flag; pkey: number = 0;
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   rows: number = 200; pageNumber: number = 0;
-  selection:any[];page: number = 1;
+  selection: any[]; page: number = 1;
   selectedIndex: any;
   PageTotal: number;
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
-    ngOnDestroy() {
-      $('#flagState').removeClass('active');
+  first: number = 0;
+  constructor(private fb: FormBuilder, private swal: SwalToastService, public dialog: DialogService,
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
+  ngOnDestroy() {
+    $('#flagState').removeClass('active');
+  }
+  ngOnInit(): void {
+    $('#flagState').addClass('active');
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
     }
-    ngOnInit(): void {
-      $('#flagState').addClass('active');
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
-      }
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: ['']
-      });
-      this.flagStateForm = this.fb.group({
-        flagStateId: [0],
-        flagStateName: ['', [Validators.required]],
-      });
-      this.loadRights();
-      this.loadData(0);
-    }
-    get fm() { return this.flagStateForm.controls };
-    get sfm() { return this.searchForm.controls };
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+    this.flagStateForm = this.fb.group({
+      flagStateId: [0],
+      flagStateName: ['', [Validators.required]],
+    });
+    this.loadRights();
+    this.loadData(0);
+  }
+  get fm() { return this.flagStateForm.controls };
+  get sfm() { return this.searchForm.controls };
 
-    loadRights() {
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.flagState).subscribe((response) => {
-        if (response.status) {
-          this.rights = response.data;
-        } else {
-          this.rights = new RightsModel();
-          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
-        }
-        if (!this.rights.viewRight) {
-          alert('you have no view right')
-          this.router.navigate(['welcome']);
-        }
-      }, (error) => {
-        console.log(error);
-      })
-    }
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.shipmasterService.getFlagStatePagination(this.searchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-          this.clear();
-          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
-    onPageChange(event: any) {
-      if (event == undefined) {
-  
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, registerNavEnum.flagState).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
       }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.shipmasterService.getFlagStatePagination(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
       this.loadData(this.flag);
-      }
+    }
   }
 
   onSubmit(form: any) {
-     this.loader.start();
-        this.shipmasterService.addFlageState(form.value)
-          .subscribe(data => {
-    
-            if (data.message == "data added") {
-              this.swal.success('Added successfully.');
-              this.loader.stop();
-              this.clear();
-              this.loadData(0);
-            }
-            else if (data.message == "updated") {
-              this.swal.success('Data has been updated successfully.');
-              this.loader.stop();
-              this.clear();
-              this.loadData(0);
-            }
-            else if (data.message == "duplicate") {
-              this.swal.info('Data already exist. Please enter new data');
-              this.loader.stop();
-              this.loadData(0);
-            }
-            else if (data.message == "not found") {
-              this.swal.info('Data exist not exist');
-              this.loader.stop();
-              this.loadData(0);
-            }
-            else {
-              (error) => {
+    this.loader.start();
+    this.shipmasterService.addFlageState(form.value)
+      .subscribe(data => {
+
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
           this.loader.stop();
+          this.clear();
+          this.loadData(0);
         }
-            }
-          });
-      }
-
-      clear() {
-        this.flagStateForm.reset();
-        this.flagStateForm.controls.flagStateId.setValue(0);
-        (document.getElementById('abc') as HTMLElement).focus();
-      }
-      openModal() {
-        const dialogRef = this.dialog.open(ImportDataComponent, {
-          width: '500px',
-          data: { modalTitle: "Import Flag State", tablename: "tblFlagState", columname: "FlagStateName" },
-        });
-        dialogRef.onClose.subscribe(result => {
-              if (result === 'success') {
-                this.loadData(this.flag);
-              }
-            });
-      }
-      close() {
-        this.flagStateForm.reset();
-        this.flagStateForm.controls.flagStateId.setValue(0);
-        (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-      }
-      Updatedata(id) {
-        this.selectedIndex = id;
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
-        (document.getElementById('collapse1') as HTMLElement).classList.add("show");
-        this.shipmasterService.getFlagStateById(id)
-          .subscribe((response) => {
-            if (response.status) {
-              $("html, body").animate({ scrollTop: 0  }, "fast");
-              this.flagStateForm.patchValue(response.data);
-              this.pkey = response.data.flagStateId;
-    
-            }
-          },
-            (error) => {
-    
-            });
-      }
-
-      UnArchiveData(){
-        var message = ""
-        var title = "";
-        // if (this.flag == 1) {
-          message = "Un-archived successfully.";
-          title = "you want to un-archive data."
-        // }
-        // else {
-        //   message = "Archived successfully.";
-        //   title = "you want to archive data."
-    
-        // }
-        // const numSelected = this.selection.selected;
-        const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-        if (numSelected.length > 0) {
-    
-          Swal.fire({
-            title: 'Are you sure?',
-            text: title,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-          }).then((result) => {
-            if (result.value) {
-              this.shipmasterService.UnarchiveFlagState(numSelected).subscribe(result => {
-                this.selection=[];
-                this.swal.success(message);
-                this.loadData(this.flag);
-              })
-    
-            }
-          })
-    
-        } else {
-          this.swal.info('Select at least one row')
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
         }
-    
-    
-      }
-      DeleteData() {
-        var message = ""
-        var title = "";
-    
-        // if (this.flag == 1) {
-        //   message = "Un-archived successfully.";
-        //   title = "you want to un-archive data."
-        // }
-        // else {
-          message = "Archived successfully.";
-          title = "you want to archive data."
-    
-        // }
-        const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-        if (numSelected.length > 0) {
-    
-          Swal.fire({
-            title: 'Are you sure?',
-            text: title,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes',
-            cancelButtonText: 'No'
-          }).then((result) => {
-            if (result.value) {
-              this.shipmasterService.archiveFlagState(numSelected).subscribe(result => {
-                this.selection=[];
-                this.swal.success(message);
-                this.loadData(this.flag);
-              })
-    
-            }
-          })
-    
-        } else {
-          this.swal.info('Select at least one row')
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
+          this.loadData(0);
         }
-      }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loader.stop();
+          this.loadData(0);
+        }
+        else {
+          (error) => {
+            this.loader.stop();
+          }
+        }
+      });
+  }
 
-      applyFilter() {
-        this.page = 1; this.pageNumber = 0;
+  clear() {
+    this.flagStateForm.reset();
+    this.flagStateForm.controls.flagStateId.setValue(0);
+    (document.getElementById('abc') as HTMLElement).focus();
+  }
+  openModal() {
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '500px',
+      data: { modalTitle: "Import Flag State", tablename: "tblFlagState", columname: "FlagStateName" },
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
         this.loadData(this.flag);
-        // this.onPageChange(event);
       }
-    
-      clearSearchInput() {
-        this.sfm.keyword.setValue('');
-        this.applyFilter()
-      }
-      generateExcel() {
-        this.sfm.pageNumber.setValue(this.pageNumber);
-        this.sfm.pageSize.setValue(this.rows);
-        this.sfm.excel.setValue('True');
-        this.shipmasterService.getFlagStatePagination(this.searchForm.value)
-        .subscribe((response) => {
-          if (response.data.length == 0)
+    });
+  }
+  close() {
+    this.flagStateForm.reset();
+    this.flagStateForm.controls.flagStateId.setValue(0);
+    (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+  }
+  Updatedata(id) {
+    this.selectedIndex = id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.shipmasterService.getFlagStateById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          $("html, body").animate({ scrollTop: 0 }, "fast");
+          this.flagStateForm.patchValue(response.data);
+          this.pkey = response.data.flagStateId;
+
+        }
+      },
+        (error) => {
+
+        });
+  }
+
+  UnArchiveData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    // const numSelected = this.selection.selected;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.UnarchiveFlagState(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+  DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.archiveFlagState(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+  }
+
+  applyFilter() {
+    //this.page = 1; 
+    this.pageNumber = 0;
+    this.loadData(this.flag);
+    // this.onPageChange(event);
+  }
+
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
+  generateExcel() {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('True');
+    this.shipmasterService.getFlagStatePagination(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
           this.swal.info('No data to Export');
         else
-        this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-    
-        });
-      }
-      exportAsXLSX(data: any[]): void {
-        data.forEach((item) => {
-          delete item.flagStateId,
-            delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-        })
-        this.exportExcelService.exportAsExcelFile(data, 'Flag State', 'Flag State');
-      }
-      exportLoadSheet() {
-        var data;
-        const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-        if (numSelected.length > 0) {
-          data = numSelected;
-          data.forEach((item) => {
-            delete item.flagStateId,
-              delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-          })
-        }
-        else
-          data = [{ FlagStateName: '' }];
-        this.exportExcelService.LoadSheet(data, 'FlagStateLoadSheet', 'Flag State Load Sheet', 1);
-      }
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSX(data: any[]): void {
+    data.forEach((item) => {
+      delete item.flagStateId,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Flag State', 'Flag State');
+  }
+  exportLoadSheet() {
+    var data;
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      data = numSelected;
+      data.forEach((item) => {
+        delete item.flagStateId,
+          delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      })
+    }
+    else
+      data = [{ FlagStateName: '' }];
+    this.exportExcelService.LoadSheet(data, 'FlagStateLoadSheet', 'Flag State Load Sheet', 1);
+  }
+
+  //#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+
+
+  loadDataFlagStateToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value);
+  }
 }
