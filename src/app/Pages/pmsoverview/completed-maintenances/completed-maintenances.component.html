@@ -64,7 +64,7 @@
     <div class="card-body" id="items">
 <p-table #dt1 [lazy]="true" [customSort]="true"
 [virtualScroll]="true" [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" 
-dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortField"
+dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortField"
   [sortOrder]="sortOrder"
   (onSort)="onSort($event)"
                   responsiveLayout="stack"
@@ -199,7 +199,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortF
                   </ng-template>
                 </p-table>
                 <div *ngIf="SimplePagination == 'Yes'" class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" (onPageChange)="onPageChange($event); onChangePage($event)" [first]="first" [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
                 </div>
                 <div *ngIf="SearchPagination == 'Yes'" class="flex justify-content-center">
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch"  [totalRecords]="this.PageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>

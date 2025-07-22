@@ -259,6 +259,7 @@ export class FlagStateComponent implements OnInit {
   applyFilter() {
     //this.page = 1; 
     this.pageNumber = 0;
+    this.first = 0;
     this.loadData(this.flag);
     // this.onPageChange(event);
   }

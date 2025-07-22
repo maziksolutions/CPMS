@@ -411,7 +411,8 @@ get spfm() { return this.searchFormSpareParts.controls }
         })
   }
   onSubmit() {
-    this.loader.start();
+    // debugger
+    // this.loader.start();
   var message = "";
  if(this.fm.componentConditionId.value=='' ){
    $("#componentCondition").addClass('ng-invalid');
@@ -467,6 +468,7 @@ get spfm() { return this.searchFormSpareParts.controls }
          this.swal.error('Maintenance is counter based, so please add current counter value.')
        }
        else {
+        this.loader.start();
          const formData = new FormData();
          if (this.WorkOrderId > 0)
            this.workOrderForm.controls.workOrderId.setValue(this.WorkOrderId);
@@ -493,10 +495,11 @@ get spfm() { return this.searchFormSpareParts.controls }
              }
              else {
                   (error) => {
-                  this.loader.stop();
+                  // this.loader.stop();
                 }
              }
            });
+           this.loader.stop();
        }
      }
    }
