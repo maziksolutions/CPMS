@@ -4940,10 +4940,10 @@ this.ngxUiLoaderService.start();
 
       });
 
-
-
   }
 
 
-
+trackByFn(index: number, item: any) {
+  return item.jobForcastId; // or unique identifier
+}
 }
