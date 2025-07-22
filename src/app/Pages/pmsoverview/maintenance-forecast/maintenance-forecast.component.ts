@@ -4905,15 +4905,19 @@ this.ngxUiLoaderService.start();
   //   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
   //   return remarks;
   // }
-  formatRemarks(remarks: string): string {
-    if (!remarks) return '';
+  // formatRemarks(remarks: string): string {
+  //   if (!remarks) return '';
 
-    // Break input by dash and trim each part
-    const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+  //   // Break input by dash and trim each part
+  //   const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
 
-    // Rebuild with each item on new line prefixed by dash
-    return parts.map(part => `- ${part}`).join('<br>');
-  }
+  //   // Rebuild with each item on new line prefixed by dash
+  //   return parts.map(part => `- ${part}`).join('<br>');
+  // }
+   formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
+}
   formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = ('0' + (date.getMonth() + 1)).slice(-2);

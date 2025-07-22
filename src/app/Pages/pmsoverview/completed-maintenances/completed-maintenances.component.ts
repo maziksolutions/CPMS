@@ -632,11 +632,14 @@ SideNavLoad(){
 
 //#endregion
 
-formatRemarks(remarks: string): string {
+// formatRemarks(remarks: string): string {
+//   if (!remarks) return '';
+//   return remarks.replace(/-\s*/g, '<br>- ');
+// }
+ formatRemarks(remarks: string): string {
   if (!remarks) return '';
-  return remarks.replace(/-\s*/g, '<br>- ');
+  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
 }
-
 checkDates() {
   const fromDate = this.msfm.fromDate.value;
   const toDate = this.msfm.toDate.value;
