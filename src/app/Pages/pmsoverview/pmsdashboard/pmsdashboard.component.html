@@ -136,14 +136,14 @@
 <p-table #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
                       <ng-template pTemplate="header">
                          <tr>
-                          <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                          <th pSortableColumn="vesselName" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
-                                  Vessel Name
+                                  Vessel Name 
                                   <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="vesselName"></p-sortIcon>
                                 </div>      
                               </th>
-                          <th pSortableColumn="jobName" pResizableColumn rowspan="2">
+                          <th pSortableColumn="jobName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Maintenance
                                   <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
@@ -303,42 +303,42 @@
                         >
                         <ng-template pTemplate="header">
                           <tr>
-                            <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                            <th pSortableColumn="vesselName" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Vessel Name
                                   <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="vesselName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="groupName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="groupName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Group Name
                                   <p-columnFilter type="text" field="groupName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="groupName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="certificateName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="certificateName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Certificate Name
                                   <p-columnFilter type="text" field="certificateName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="certificateName"></p-sortIcon>
                                 </div>      
                               </th>
-                                <th pSortableColumn="type" pResizableColumn rowspan="2">
+                                <th pSortableColumn="type" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Type
                                   <p-columnFilter type="text" field="type" display="menu"></p-columnFilter>
                                   <p-sortIcon field="type"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="certificateNumber" pResizableColumn rowspan="2">
+                              <th pSortableColumn="certificateNumber" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Certificate Number
                                   <p-columnFilter type="text" field="certificateNumber" display="menu"></p-columnFilter>
                                   <p-sortIcon field="certificateNumber"></p-sortIcon>
                                 </div>      
                               </th>
-                               <th pSortableColumn="expiryStatus" pResizableColumn rowspan="2">
+                               <th pSortableColumn="expiryStatus" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Overdue Status
                                   <p-columnFilter type="text" field="expiryStatus" display="menu"></p-columnFilter>
@@ -346,35 +346,35 @@
                                 </div>      
                               </th>
                               
-                              <th pSortableColumn="issueDate" pResizableColumn rowspan="2">
+                              <th pSortableColumn="issueDate" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Done Date
                                   <p-columnFilter type="text" field="issueDate" display="menu"></p-columnFilter>
                                   <p-sortIcon field="issueDate"></p-sortIcon>
                                 </div>      
                               </th>
-                               <th pSortableColumn="expiryDate" pResizableColumn rowspan="2">
+                               <th pSortableColumn="expiryDate" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Due Date
                                   <p-columnFilter type="text" field="expiryDate" display="menu"></p-columnFilter>
                                   <p-sortIcon field="expiryDate"></p-sortIcon>
                                 </div>      
                               </th>
-                             <th pSortableColumn="dueStart" pResizableColumn rowspan="2">
+                             <th pSortableColumn="dueStart" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Due Period
                                   <p-columnFilter type="text" field="dueStart" display="menu"></p-columnFilter>
                                   <p-sortIcon field="dueStart"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="location" pResizableColumn rowspan="2">
+                              <th pSortableColumn="location" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Location
                                   <p-columnFilter type="text" field="location" display="menu"></p-columnFilter>
                                   <p-sortIcon field="location"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="remarks" pResizableColumn rowspan="2">
+                              <th pSortableColumn="remarks" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Remarks
                                   <p-columnFilter type="text" field="remarks" display="menu"></p-columnFilter>
@@ -431,35 +431,35 @@
                         >
                           <ng-template pTemplate="header">
                             <tr>
-                              <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="vesselName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Vessel Name
                                   <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="vesselName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                              <th pSortableColumn="defectNumber" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Reference
                                   <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
                                   <p-sortIcon field="defectNumber"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
+                              <th pSortableColumn="defectStatus" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Status
                                   <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
                                   <p-sortIcon field="defectStatus"></p-sortIcon>
                                 </div>      
                               </th>
-                           <th pSortableColumn="overdue" pResizableColumn rowspan="2">
+                           <th pSortableColumn="overdue" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Due Status
                                   <p-columnFilter type="text" field="overdue" display="menu"></p-columnFilter>
                                   <p-sortIcon field="overdue"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="postponeStatus" pResizableColumn rowspan="2">
+                              <th pSortableColumn="postponeStatus" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Postpone Status
                                   <p-columnFilter type="text" field="postponeStatus" display="menu"></p-columnFilter>
@@ -467,14 +467,14 @@
                                 </div>      
                               </th>
 
-                              <th pSortableColumn="categoryName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="categoryName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Defect Category
                                   <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="categoryName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectClassification" pResizableColumn rowspan="2">
+                              <th pSortableColumn="defectClassification" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Defect Classification
                                   <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
@@ -482,7 +482,7 @@
                                 </div>      
                               </th>
                               
-                              <th pSortableColumn="reasonName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="reasonName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Reason/Cause
                                   <p-columnFilter type="text" field="reasonName" display="menu"></p-columnFilter>
@@ -490,14 +490,14 @@
                                 </div>      
                               </th>
 
-                              <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="shipComponentName" pResizableColumn>
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Ship Component
                                   <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="shipComponentName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectDescription" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom" rowspan="2">
+                              <th pSortableColumn="defectDescription" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   BDD
                                   <p-columnFilter type="text" field="defectDescription" display="menu"></p-columnFilter>
@@ -509,14 +509,14 @@
                                   Date
                                 </div>      
                               </th>
-                              <th pSortableColumn="roleName" pResizableColumn rowspan="2">
+                              <th pSortableColumn="roleName" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Assigned To
                                   <p-columnFilter type="text" field="roleName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="roleName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2">
+                              <th pSortableColumn="shoreAssistenceRequired" pResizableColumn >
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Shore Assistence Required
                                   <p-columnFilter type="text" field="shoreAssistenceRequired" display="menu"></p-columnFilter>

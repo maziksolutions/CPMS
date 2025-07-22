@@ -399,7 +399,7 @@ exportAsXLSXCertificate(data: any[]): void {
        this.ngxUiLoaderService.start();
       data = data.map(item => ({
         'Vessel Name': item.vesselName, GroupName:  item.groupName,CertificateName : item.certificateName,
-        Type: item.type,CertificateNumber:item.certificateNumber,
+        Type: item.type,CertificateNumber:item.certificateNumber,OverdueStatus:item.expiryStatus,
         DoneDate: moment(new Date(item.issueDate)).format("DD-MMM-YYYY"),
         DueDate: moment(new Date(item.expiryDate)).format("DD-MMM-YYYY"),
         DuePeriod: moment(new Date(item.dueStart)).format("DD-MMM-YYYY")+'-'+moment(new Date(item.dueEnd)).format("DD-MMM-YYYY"),Location: item.location,Remarks: item.remarks,
