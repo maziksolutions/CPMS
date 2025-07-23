@@ -12,6 +12,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let $,Swal: any;
 @Component({
   selector: 'app-add-component',
@@ -61,6 +62,11 @@ export class AddComponentComponent implements OnInit{
 
   rows: number = 200;
   PageTotalAttach: any;
+
+  firstSpareLinked: number = 0;
+  firstComponentLinked: number = 0;
+  firstMaintenanceLinked: number = 0;
+
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,
     private pmsService: PmsgroupService, private unitService: UnitmasterService, private typeService: TypemasterService,
@@ -406,7 +412,9 @@ export class AddComponentComponent implements OnInit{
     this.loadComponentList();
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+  //  this.page = 1; 
+    this.pageNumber = 0;
+    this.firstSpareLinked = 0;
     this.loadComponentSpare(this.flag);
   }
   clearSearchInput() {
@@ -513,6 +521,10 @@ export class AddComponentComponent implements OnInit{
         this.flag = status;
         this.dataSpareSource = response.data;
         this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.firstSpareLinked = -1;
+        }
 
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       },
@@ -691,6 +703,16 @@ export class AddComponentComponent implements OnInit{
     this.exportExcelService.exportAsExcelFile(data, 'Component-Spare Parts', 'Component-Spare Parts');
   }
 
+    onChangePage(event: PaginatorState) {
+    this.firstSpareLinked = event.first ?? 0;
+  }  
+
+  loadDataComponentSpareToStatus(value: number) {
+    this.pageNumber = 0;
+    this.firstSpareLinked = 0;
+    this.loadComponentSpare(value);
+  }
+
   //#endregion
  //#region Component Linking 
 
@@ -736,6 +758,10 @@ export class AddComponentComponent implements OnInit{
         this.componentFlag = status;
         this.dataSource = response.data;
         this.PageTotal2 = response.total;
+
+         if (response.total == 0) {
+          this.firstComponentLinked = -1;
+        }
 
         (document.getElementById('collapse2') as HTMLElement).classList.remove("show");
       },
@@ -926,7 +952,24 @@ export class AddComponentComponent implements OnInit{
     this.csfm.keyword.setValue('');
     this.applyComponentLinksFilter()
   }
+
+  //#region Pagination 22.07.2025
+
+    onChangePageComponentLink(event: PaginatorState) {
+    this.firstComponentLinked = event.firstComponentLinked ?? 0;
+  }
+  
+
+  loadDataComponentLinkToStatus(value: number) {
+    this.pageNumber = 0;
+    this.firstComponentLinked = 0;
+    this.loadComponentLink(value); 
+  }
+
+
+
   //#endregion
+  
   //#region Attachment
   loadattachment(status: number) {
     this.selectionattachment=[];
@@ -1251,7 +1294,8 @@ export class AddComponentComponent implements OnInit{
         .subscribe((response) => {
           this.jobFlag = status;
           this.dataJobSource = response.data;
-          this.totallink = response.data.length; 
+          this.totallink = response.data.length;
+                    
           (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
         },
           (error) => {

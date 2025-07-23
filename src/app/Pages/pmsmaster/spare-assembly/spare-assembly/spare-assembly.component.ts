@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PaginatorState } from 'primeng/paginator';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, pmsMasterNavEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -24,6 +25,9 @@ export class SpareAssemblyComponent implements OnInit{
   PageTotal: number;selection:any[];SpareAssemblyId: any; Id: any;
   pageNumber: number = 0;page: number = 1;
   rows: number = 200;
+  first: number = 0;
+
+
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private route: ActivatedRoute,
     private router:Router,private userManagementService: UserManagementService) { }
@@ -80,7 +84,6 @@ export class SpareAssemblyComponent implements OnInit{
     } 
 
     loadData(status: number) {
-
       this.selection=[];
       if (this.Id!='0') {    
       
@@ -100,6 +103,9 @@ export class SpareAssemblyComponent implements OnInit{
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
+          if (response.total == 0) {
+          this.first = -1;
+        }
         });      
     }
     filteredData() {
@@ -186,7 +192,9 @@ export class SpareAssemblyComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
     clearSearchInput(){
@@ -265,4 +273,17 @@ getLink(Id)
 {
   return `${btoa(Id)}`; 
 }
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataSpareAssemblyToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 }

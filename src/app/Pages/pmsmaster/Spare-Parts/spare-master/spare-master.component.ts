@@ -12,6 +12,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import * as fs from 'file-saver';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal,$: any;
 @Component({
   selector: 'app-spare-master',
@@ -29,6 +30,7 @@ export class SpareMasterComponent implements OnInit {
   Id: any;
   SpareId: any;pageNumber: number = 0;
   rows: number = 200;
+  first: number = 0;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router:Router,public dialog: DialogService,
      private pmsService: PmsgroupService,  private route: ActivatedRoute,
@@ -90,15 +92,17 @@ export class SpareMasterComponent implements OnInit {
           this.sfm.pageNumber.setValue(this.pageNumber);
           this.sfm.pageSize.setValue(this.rows );
         }
-
-
         this.sfm.excel.setValue('False');
         localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
         this.pmsService.GetSpares(this.searchForm.value)
           .subscribe(response => {
             this.dataSource = response.data;
             this.flag = status;
-            this.PageTotal = response.total;     
+            this.PageTotal = response.total;    
+            
+          if (response.total == 0) {
+          this.first = -1;
+        }
           });
         // }
       }
@@ -188,7 +192,9 @@ export class SpareMasterComponent implements OnInit {
     
       }
       applyFilter() {
-        this.page = 1; this.pageNumber = 0;
+      //  this.page = 1;
+        this.pageNumber = 0;
+        this.first = 0;
       this.loadData(this.flag);
       }
       clearSearchInput(){
@@ -394,4 +400,17 @@ onPageChange(event: any) {
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+//#region Pagination 22.07.2025
+
+onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataSpareMasterToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 }

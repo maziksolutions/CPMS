@@ -2122,16 +2122,19 @@ export class InventoryExplorerComponent {
           createdBy: localStorage.getItem(Keys.userId)
         });
       });
+      this.ngxUiLoaderService.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(cartJson));
       this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('data Add to cart successfully.')
+          this.ngxUiLoaderService.stop();
           this.cartItemSelected = [];
           this.addToCartModalDialog = false;
           this.ClickOnViewCart(this.VesselId, this.roleId)
         }
       });
+      this.ngxUiLoaderService.stop();
     }
   }
   loadStoresForAddCart(shipId, groupId) {

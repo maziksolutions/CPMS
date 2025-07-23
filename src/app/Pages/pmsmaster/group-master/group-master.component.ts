@@ -14,6 +14,7 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let $,Swal: any;
 @Component({
   selector: 'app-group-master',
@@ -36,6 +37,7 @@ export class GroupMasterComponent implements OnInit{
   ShipId: any;pageNumber: number = 0;storePageNumber: number = 0;
   storeRows: number = 20;
   rows: number = 200;
+  first: number = 0;
   constructor(private fb: FormBuilder,public dialog: DialogService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService,
     private router: Router, private pmsgroupService: PmsgroupService, private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
 
@@ -249,7 +251,9 @@ export class GroupMasterComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddataForStoreItems(this.ShipId);
       // this.onPageChange(event);
     }
@@ -263,14 +267,18 @@ export class GroupMasterComponent implements OnInit{
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
-          this.mainPageTotal = response.total;
-        
+          this.mainPageTotal = response.total;        
           this.clear();
+          if (response.total == 0) {
+          this.first = -1;
+        }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
     filteredData() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddata(this.flag);
       // this.pageChanged(this.pageEvent);
     }
@@ -422,6 +430,23 @@ if(this.pkey>0){
     })
     this.exportExcelService.exportAsExcelFile(data, 'Group Master', 'Group Master');
   }
+
+
+
+  //#regio Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataGroupMasterToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
+
+
   //#endregion
 
   exportLoadSheet() {

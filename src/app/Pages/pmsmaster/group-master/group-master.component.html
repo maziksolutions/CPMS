@@ -15,7 +15,7 @@
           <form [formGroup]="searchForm">
             <div class="form-inline float-end m-t-10">
               <select class="form-control form-small form-select mb-d3" #docStatus formControlName="status"
-                (change)="loaddata($any($event.target).value)">
+                (change)="loadDataGroupMasterToStatus($any($event.target).value)">
                 <option selected="" value="0">Active Data</option>
                 <option value="1">Archive Data</option>
                 <option value="2">All Data</option>
@@ -221,11 +221,16 @@
 
   <div class="card mb-3">
     <div class="card-body">
-          <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="groupName" [resizableColumns]="true" [rows]="200"
+          <!-- <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="groupName" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
-                  >
+                  > -->
+
+                  <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="groupName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+
                   <ng-template pTemplate="header">
                     <tr>
                       <th style="width:50px !important;">
@@ -322,7 +327,11 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mainPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.mainPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                    <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.mainPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.mainPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                    <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="rows" [totalRecords]="this.mainPageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
                 </div>
     </div>
   </div>
