@@ -269,10 +269,11 @@ export class AddSpareComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
         });
+        this.loader.stop();
     }
   
     UpdateSpareData(id) {
@@ -331,7 +332,7 @@ export class AddSpareComponent implements OnInit{
     return UserName[0]?.firstName+' '+UserName[0]?.lastName;
     }
     submitattachmentfrm(form: any) {
-      this.loader.start();
+      
       if(this.SpareId ==0)
       {
         this.swal.error('Firstly please add (select) the SparePart ');
@@ -345,6 +346,8 @@ export class AddSpareComponent implements OnInit{
       this.atfm.attachmentLinkingId.setValue(0);
       let formValues = form.value;
       formValues.maintenanceId = this.SpareId;
+
+      this.loader.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify(formValues));
     //   if (this.fileToUpload != null) {
@@ -375,10 +378,11 @@ export class AddSpareComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
         });
+        this.loader.stop();
     }
     
     CloseAttachmentCollapse(){

@@ -129,10 +129,11 @@ export class IssuedByComponent implements OnInit{
         }
         else {
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
   clear() {
     this.issuedByForm.reset();

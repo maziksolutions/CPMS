@@ -140,10 +140,11 @@ export class AttachmentTypeComponent implements OnInit{
           }
           else {
           (error) => {
-              this.loader.stop();
+            //  this.loader.stop();
             }
           }
         });
+        this.loader.stop();
     }
     clear() {
       this.attachmentTypeForm.reset();

@@ -142,7 +142,7 @@ export class PositionmasterComponent implements OnInit{
           });
       }
       onSubmit(form: any) {
-        this.loader.start();
+       
         if (this.sfm.vesselId.value == null || this.sfm.vesselId.value == 0) {
           this.swal.error('Please select the Ship then click on save button');
           // this.close();
@@ -154,6 +154,7 @@ export class PositionmasterComponent implements OnInit{
         if (this.VesselId > 0) {
           this.fm.vesselId.setValue(this.VesselId);
         }
+         this.loader.start();
         this.positionService.addPosition(form.value)
           .subscribe(data => {
             if (data.message == "data added") {
@@ -180,10 +181,11 @@ export class PositionmasterComponent implements OnInit{
             }
             else {
                   (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
             }
           });
+           this.loader.stop();
       }
       resetform() {
         this.positionfrm.reset();

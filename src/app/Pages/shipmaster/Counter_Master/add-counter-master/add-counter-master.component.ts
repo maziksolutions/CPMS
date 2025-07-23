@@ -221,10 +221,11 @@ OpenModal(){
         }
         else {
           (error) => {
-          this.ngxUiLoaderService.stop();
+        //  this.ngxUiLoaderService.stop();
         }
         }
       });    
+      this.ngxUiLoaderService.stop();
   }
   //#endregion
  //#region Component Linking 
@@ -309,6 +310,7 @@ onComponentLinkSubmit() {
     this.swal.error('There is no child component selected');
     return;
   }
+  this.ngxUiLoaderService.start();
   const formData = new FormData();
   if (this.CounterId > 0) {
     this.CompLinkForm.controls.shipComponentId.setValue(0);
@@ -320,6 +322,7 @@ onComponentLinkSubmit() {
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
           this.clearLink();
           this.closeCompModal();
           this.loadComponentCounterLink(0);
@@ -327,6 +330,7 @@ onComponentLinkSubmit() {
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           this.clearLink();
           this.closeCompModal();
           this.loadComponentCounterLink(0);
@@ -334,17 +338,18 @@ onComponentLinkSubmit() {
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
           this.loadComponentCounterLink(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
           this.loadComponentCounterLink(0);
         }
         else {
-
         }
-
       });
+      this.ngxUiLoaderService.stop();
   }
 }
 

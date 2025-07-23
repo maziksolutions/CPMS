@@ -139,11 +139,12 @@ export class JSAComponent implements OnInit{
           else {
 
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
   
           }
         });
+        this.loader.stop();
     }
   
     loadRights(){

@@ -8,6 +8,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { TreeNode } from 'primeng/api';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-file-explorer',
@@ -64,7 +65,7 @@ export class FileExplorerComponent implements OnInit{
     attachmentFileExceptions:File;
     attachmentfrm : FormGroup;
     pageSize = 20; currentPage = 0; page: number = 1; pageTotal: number;
-    constructor(private swal: SwalToastService, private router: Router, private route: ActivatedRoute,private pmsService: PmsgroupService, private fb: FormBuilder,private vesselManagementService: VesselManagementService,private userManagementService: UserManagementService
+    constructor(private swal: SwalToastService, private router: Router, private route: ActivatedRoute,private pmsService: PmsgroupService, private fb: FormBuilder,private vesselManagementService: VesselManagementService,private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
     ) { }
 
     ngOnInit(): void {
@@ -247,6 +248,7 @@ export class FileExplorerComponent implements OnInit{
   
     submitGroup() 
     {    
+      this.loader.start();
        this.folderfm.controls.isPeer.setValue(this.isParent); 
        this.folderfm.controls.parentFolderId.setValue(this.folderId); 
        const formData = new FormData();  
@@ -256,24 +258,29 @@ export class FileExplorerComponent implements OnInit{
            .subscribe(data => {
              if (data.message == "data added") {
                this.swal.success('Added successfully.');
+               this.loader.stop();
                this.loadFolderTree();
                this.clear();
                this.closeModal();
              }
              else if (data.message == "updated") {
                this.swal.success('Data has been updated successfully.');
+               this.loader.stop();
                this.clear();
                this.closeModal();
              }           
              else if (data.message == "duplicate") {
                this.swal.info('Data already exist. Please enter new data');
+               this.loader.stop();
              } 
              else if (data.message == "not found") {
                this.swal.info('Data exist not exist');
+               this.loader.stop();
              }
              else {
              }
            });
+           this.loader.stop();
      }
   
      removeFolder() { 
@@ -450,7 +457,7 @@ export class FileExplorerComponent implements OnInit{
   
     onSubmitfileConfigure(form:any)
     { 
-   
+   this.loader.start();
     this.fileConfigureform.controls.folderFileId.setValue(this.selectedFolderFileid);  
     const fmdata = new FormData();
     form.value.vessels = this.selectedItems.join(',');
@@ -463,6 +470,7 @@ export class FileExplorerComponent implements OnInit{
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.GetFileConfigureById();    
           this.loadFileConfigure(this.selectedFolderFileid);    
           this.closeModal();
@@ -470,6 +478,7 @@ export class FileExplorerComponent implements OnInit{
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.GetFileConfigureById();
           this.loadFileConfigure(this.selectedFolderFileid);    
            this.closeModal();
@@ -485,10 +494,10 @@ export class FileExplorerComponent implements OnInit{
           this.swal.info('Data already exist. Please ooo');
         }
         else {
-        }
-  
+        }  
         // this.clearfileConfigure();
       });
+      this.loader.stop();
   
     }
     clearfileConfigure()

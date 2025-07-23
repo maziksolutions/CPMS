@@ -149,11 +149,12 @@ export class AddpmsTemplateComponent implements OnInit{
           else {
 
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
   
           }
         });
+        this.loader.stop();
     }
   
     loadGroup() {

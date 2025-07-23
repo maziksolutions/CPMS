@@ -110,11 +110,12 @@ private loader: NgxUiLoaderService,) { }
         });
     }
     onSubmit(form: any) {
-       this.loader.start();
+       
       if(this.fm.isBasic.value==true){
         this.fm.quantity.setValue(0);
         this.fm.basicUnit.setValue(null);
       }
+      this.loader.start();
           this.unitmasterService.addunit(form.value)
             .subscribe(data => {
               if (data.message == "data added") {
@@ -147,6 +148,7 @@ private loader: NgxUiLoaderService,) { }
       
               }
             });
+            this.loader.start();
         }
         resetform() {
           this.unitfrm.reset();

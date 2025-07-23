@@ -76,10 +76,11 @@ export class EmailComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+       //   this.loader.stop();
         }
           }
         });
+        this.loader.stop();
     }
 
     close() {

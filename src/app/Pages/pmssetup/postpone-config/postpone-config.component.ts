@@ -205,11 +205,12 @@ export class PostponeConfigComponent implements OnInit{
           // }
           else {
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
   
           }
         });
+        this.loader.stop();
     }
     applyFilter() {
       this.page = 1; this.pageNumber = 0;

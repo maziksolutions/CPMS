@@ -13,6 +13,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+
 declare let $,Swal: any;
 @Component({
   selector: 'app-add-maintenance-master',
@@ -94,7 +95,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
   flagAttach: number;
   constructor(private fb: FormBuilder, private router: Router, private route: ActivatedRoute, private unitmasterService: UnitmasterService,
     private pmsService: PmsgroupService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,
-    public typemasterservice: TypemasterService, private swal: SwalToastService, private shipmasterService: ShipmasterService,private ngxUiLoaderService: NgxUiLoaderService) { }
+    public typemasterservice: TypemasterService, private swal: SwalToastService, private shipmasterService: ShipmasterService,private ngxUiLoaderService: NgxUiLoaderService, ) { }
 
     ngOnDestroy() {
       $('#maintenanceMasterList').removeClass('active');
@@ -538,7 +539,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
     }
   
     onSubmit() {
-      this.ngxUiLoaderService.start();
+     
       if (this.ShipMaintenanceId > 0)
         this.shipMaintenanceForm.controls.shipMaintenanceId.setValue(this.ShipMaintenanceId);
       let formValues = this.shipMaintenanceForm.value;
@@ -556,6 +557,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
         }
       }
   
+      this.ngxUiLoaderService.start();
       const fmdata = new FormData();
   
       // const start = this.fm.windowStart.value;
@@ -573,7 +575,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           if (data.message == "data added") {
             this.ShipMaintenanceId = data.componentId;
             this.swal.success('Added successfully.');
-            this.ngxUiLoaderService.stop();
+             this.ngxUiLoaderService.stop();           
             //  this.ComponentId = data.componentId;
             this.cancelEditComponent();
           }  
@@ -593,10 +595,11 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           }
           else {
             (error) => {
-          this.ngxUiLoaderService.stop();
+        //  this.ngxUiLoaderService.stop();
         }
           }
         });
+         this.ngxUiLoaderService.stop();
     }
   
   
@@ -666,14 +669,15 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       }
     }
 
-    Submitcheck(form: any) {
-      this.ngxUiLoaderService.start();
+    Submitcheck(form: any) {      
       if (this.ShipMaintenanceId == 0) {
         this.swal.error('Firstly please add (select) the maintenance ');
         return;
       }
       let formValues = form.value;
-      formValues.shipMaintenanceId = this.ShipMaintenanceId;
+      formValues.shipMaintenanceId = this.ShipMaintenanceId;      
+      
+      this.ngxUiLoaderService.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify(formValues));
       this.shipmasterService.addShipMainenanceChecks(fmdata)
@@ -696,10 +700,11 @@ export class AddMaintenanceMasterComponent  implements OnInit {
           }
           else {
           (error) => {
-          this.ngxUiLoaderService.stop();
+        //  this.ngxUiLoaderService.stop();
         }
           }
         });
+        this.ngxUiLoaderService.stop();
     }
   
     DeleteData() {
@@ -794,29 +799,37 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       }
       let formValues = form.value;
       formValues.maintenanceId = this.ShipMaintenanceId;
+
+      this.ngxUiLoaderService.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify(formValues));
       this.shipmasterService.addclassification(fmdata)
         .subscribe(res => {
           if (res.message == "data added") {
             this.swal.success('Added successfully.');
+            this.ngxUiLoaderService.stop();
             this.loaddata(0);
             //this.clear();
           }
           else if (res.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+            this.ngxUiLoaderService.stop();
             //this.clear(); this.loaddata(0);
           }
           else if (res.message == "duplicate") {
-            this.swal.info('Data already exist. Please enter new data'); this.loaddata(0);
+            this.swal.info('Data already exist. Please enter new data'); 
+             this.ngxUiLoaderService.stop();
+             this.loaddata(0);
           }
           else if (res.message == "not found") {
-            this.swal.info('Data exist not exist'); this.loaddata(0);
+            this.swal.info('Data exist not exist'); 
+            this.ngxUiLoaderService.stop();
+            this.loaddata(0);
           }
-          else {
-  
+          else {  
           }
         });
+        this.ngxUiLoaderService.stop();
     }
 
     close() {
@@ -879,13 +892,15 @@ export class AddMaintenanceMasterComponent  implements OnInit {
       this.classificationfrm.controls.csmJobIds.setValue('');
     }
   
-    SubmitClassificationLink(form: any) {
+    SubmitClassificationLink(form: any) {      
       const numSelected = this.dataSourceCSM.filter((val) => this.selectionCSM?.includes(val));
       if (this.ShipMaintenanceId == 0) {
         this.swal.error('Firstly please add (select) the maintenance ');
         return;
       }
   
+      this.ngxUiLoaderService.start();
+      
       const fmdata = new FormData();
       this.classificationfrm.controls.shipMaintenanceId.setValue(this.ShipMaintenanceId);
       this.classificationfrm.controls.csmJobIds.setValue(numSelected.map(x => x.surveyId).join(','));
@@ -894,12 +909,15 @@ export class AddMaintenanceMasterComponent  implements OnInit {
         .subscribe(res => {
           if (res.message == "data added") {
             this.swal.success('Added successfully.');
+            this.ngxUiLoaderService.stop();
             this.loaddata(0);
             this.clear();
             this.closeModal();
           }
           else if (res.message == "updated") {
-            this.swal.success('Data has been updated successfully.'); this.clear(); this.loaddata(0); this.closeModal();
+            this.swal.success('Data has been updated successfully.'); 
+            this.ngxUiLoaderService.stop();
+            this.clear(); this.loaddata(0); this.closeModal();
           }
           else if (res.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data'); this.loaddata(0);
@@ -911,6 +929,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
   
           }
         });
+        this.ngxUiLoaderService.stop();
     }
 
     loadsparesdata(status: number) {
@@ -1003,6 +1022,7 @@ export class AddMaintenanceMasterComponent  implements OnInit {
         this.swal.error('There is no spare selected');
         return;
       }
+      
       const formData = new FormData();
       if (this.ShipMaintenanceId > 0) {
         this.sparefrm.controls.shipMaintenanceId.setValue(this.ShipMaintenanceId);
@@ -1243,8 +1263,10 @@ submitattachmentfrm(form: any) {
     this.swal.error('Firstly please add attachment ');
     return;
   }
+  
   let formValues = form.value;
   formValues.maintenanceId = this.ShipMaintenanceId;
+  this.ngxUiLoaderService.start();
   const fmdata = new FormData();
   fmdata.append('data', JSON.stringify(formValues));
   if (this.fileToUpload != null) {
@@ -1255,6 +1277,7 @@ submitattachmentfrm(form: any) {
     .subscribe(res => {
       if (res.message == "data added") {
         this.swal.success('Added successfully.'); 
+        this.ngxUiLoaderService.stop();
         this.clearattachmentfrm(); 
         this.fileInput.nativeElement.value = null;
         this.loadattachment(0);
@@ -1262,6 +1285,7 @@ submitattachmentfrm(form: any) {
       }
       else if (res.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+        this.ngxUiLoaderService.stop();
         this.clearattachmentfrm(); 
         this.fileInput.nativeElement.value = null;
          this.loadattachment(0);
@@ -1277,6 +1301,7 @@ submitattachmentfrm(form: any) {
 
       }
     });
+    this.ngxUiLoaderService.stop();
 }
 clearattachmentfrm() {
   this.myFiles = [];

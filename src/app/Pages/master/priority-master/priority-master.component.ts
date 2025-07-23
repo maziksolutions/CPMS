@@ -200,10 +200,11 @@ export class PriorityMasterComponent implements OnInit{
             }
             else {
                   (error) => {
-          this.loader.stop();
+          //this.loader.stop();
         }
             }
           });
+          this.loader.stop();
       }
       resetform() {
         this.priorityfrm.reset();
