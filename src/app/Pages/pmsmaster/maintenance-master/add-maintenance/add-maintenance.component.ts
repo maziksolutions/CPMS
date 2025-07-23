@@ -567,7 +567,7 @@ export class AddMaintenanceComponent implements OnInit{
        //#region Maintenance Classification Society
 
   SubmitClassificationLink(form: any) {
-    this.loader.start();
+    // this.loader.start();
     const numSelected = this.dataSourceCSM.filter((val) => this.selectionAss?.includes(val));
     if (this.MaintenanceId == 0) {
       this.swal.error('Firstly please add (select) the maintenance ');
@@ -582,28 +582,28 @@ export class AddMaintenanceComponent implements OnInit{
       .subscribe(res => {
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
-          this.loader.stop();
+          // this.loader.stop();
           this.loaddata(0);
           this.clear();
           this.closeModal();
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-           this.loader.stop();
+          //  this.loader.stop();
            this.clear(); this.loaddata(0); this.closeModal();
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data'); 
-           this.loader.stop();
+          //  this.loader.stop();
           this.loaddata(0);
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist'); 
-          this.loader.stop();
+          // this.loader.stop();
           this.loaddata(0);
         }
         else {
-
+            // this.loader.stop();
         }
       });
   }

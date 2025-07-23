@@ -6,6 +6,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+
 declare let $: any, Swal;
 import * as moment from 'moment';
 @Component({
@@ -139,6 +140,8 @@ export class AddCounterUpdateComponent {
     this.cufm.counterId.setValue(this.CounterId);
     this.cufm.vesselId.setValue(this.VesselId);
     this.cufm.counterUpdateId.setValue(this.CounterUpdateId)
+
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
 
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
@@ -147,12 +150,14 @@ export class AddCounterUpdateComponent {
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
           this.closeModal();
           this.loadCounters(this.CounterId);
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           this.closeModal();
           this.loadCounters(this.CounterId);
         }
@@ -165,6 +170,7 @@ export class AddCounterUpdateComponent {
         else {
         }
       });
+      this.ngxUiLoaderService.stop();
   }
 
   closeModal() {

@@ -15,6 +15,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import * as moment from 'moment';
 import { files, RightsModel } from 'src/app/Pages/Models/page-rights';
 import { moduleEnum, pmsOverviewEnum } from 'src/app/Pages/Shared/rights-enum';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 
 declare let Swal, $: any;
 
@@ -60,7 +61,7 @@ export class SepAddComponent implements OnInit {
 
 
 
-  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService) { }
+  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService, private loader: NgxUiLoaderService,) { }
 
   ngOnDestroy() {
     $('#sep').removeClass('active');
@@ -510,6 +511,7 @@ return;
   // if(this.targetLoc=='Office'){
   //   this.defectForm.controls.jobAssignedType.setValue(false);
   // }
+  this.loader.start();
   const formData = new FormData();
   if (this.DefectId > 0) {
     this.defectForm.controls.defectId.setValue(this.DefectId);
@@ -521,6 +523,7 @@ return;
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('Added successfully.');
+        this.loader.stop();
         this.VesselId= this.defectForm.controls.vesselId.value;
         this.DefectId = data.defectId;
         this.cancelEditComponent();
@@ -531,6 +534,7 @@ return;
 
       else if (data.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+        this.loader.stop();
         this.DefectId = data.defectId;
         this.cancelEditComponent();
         this.loadComments();
@@ -538,17 +542,18 @@ return;
         this.UpdateDefectData(this.DefectId);
       }
       else if (data.message == "duplicateCode") {
-        this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
+        this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');        
       }
       else if (data.message == "duplicate") {
-        this.swal.info('Data already exist. Please enter new data');
+        this.swal.info('Data already exist. Please enter new data');        
       }
       else if (data.message == "not found") {
-        this.swal.info('Data exist not exist');
+        this.swal.info('Data exist not exist');       
       }
       else {
       }
     });
+    this.loader.stop();
 }
 
 
@@ -590,17 +595,20 @@ if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
   else {
     this.clfm.site.setValue('Vessel');
   }
+  this.loader.start();
   // formData.append('data', JSON.stringify(this.closeDefectForm.value));
     this.shipmasterService.AddCloseDefectSubmit(this.closeDefectForm.value)
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('submited successfully.');
+        this.loader.stop();
         this.cfm.remarks.setValue('');
         this.UpdateDefectData(this.DefectId);
         this.CloseDefectModal();
         this.loadComments();
       }
     });
+    this.loader.stop();
 }
 AcknowledgeAll(){
   this.shipmasterService.AcknowledgeAll(this.DefectId)
@@ -640,16 +648,19 @@ if(this.cfm.remarksDate.value>this.currentDate){
       this.commentsForm.controls.defectRemarkId.setValue(this.DefectRemarkId);
       //this.commentsForm.controls.remarksDate.setValue(this.RemarksDate);
     }
+    this.loader.start();
     formData.append('data', JSON.stringify(this.commentsForm.value));
     this.shipmasterService.AddDefectComments(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Comment submited successfully.');
+          this.loader.stop();
           this.cfm.remarks.setValue('');
           this.loadComments();
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.DefectRemarkId = 0;
           this.commentsForm.controls.defectRemarkId.setValue(0);
           this.cfm.remarks.setValue('');
@@ -665,6 +676,7 @@ if(this.cfm.remarksDate.value>this.currentDate){
         else {
         }
       });
+      this.loader.stop();
 
   }
   loadattachments(){
@@ -867,7 +879,7 @@ if(this.DefectStatus=='Closed'){
     formValues.defectId = this.DefectId;
     formValues.tablePkeyId = this.DefectId;
     formValues.vesselId = this.defectForm.controls.vesselId.value;
-
+    this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -878,6 +890,7 @@ if(this.DefectStatus=='Closed'){
       .subscribe(res => {
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clearattachmentfrm();
           this.fileInput.nativeElement.value = null;
           this.loadattachment(0);
@@ -885,6 +898,7 @@ if(this.DefectStatus=='Closed'){
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clearattachmentfrm();
           this.fileInput.nativeElement.value = null;
           this.loadattachment(0);
@@ -900,6 +914,7 @@ if(this.DefectStatus=='Closed'){
 
         }
       });
+      this.loader.stop();
   }
   clearattachmentfrm() {
     this.myFiles = [];
