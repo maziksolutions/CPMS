@@ -209,6 +209,7 @@ console.log(error);
   
           }
         });
+        this.loader.stop();
     }
     Deleteattachment() {
       var message = ""
@@ -299,6 +300,7 @@ console.log(error);
         return;
       }
       this.afm.tablePkeyId.setValue(this.ProcedureId);
+      this.loader.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify( this.attachmentfrm.value));
       if (this.fileToUpload != null) {
@@ -309,6 +311,7 @@ console.log(error);
         .subscribe(res => {
           if (res.message == "data added") {
            this.swal.success('Added successfully.');
+           this.loader.stop();
            this.clearattachmentfrm();
            this.removeSelectedFile(0);
            this.loadattachment(0);
@@ -320,7 +323,9 @@ console.log(error);
           }
           else if (res.message == "updated") {
             this.swal.success('Data has been updated successfully.'); 
-            this.clearattachmentfrm(); this.loadattachment(0);       
+            this.loader.stop();
+            this.clearattachmentfrm(); 
+            this.loadattachment(0);       
            // this.router.navigateByUrl('/master/spareAssembly');  
            this.myFiles.length === 0;   
            this.fileInput.nativeElement.value = null; 
@@ -335,6 +340,7 @@ console.log(error);
   
           }
         });
+        this.loader.stop();
     }
   
     clearattachmentfrm(){

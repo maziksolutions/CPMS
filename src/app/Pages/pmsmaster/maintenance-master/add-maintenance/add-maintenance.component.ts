@@ -475,7 +475,7 @@ export class AddMaintenanceComponent implements OnInit{
         this.maintenancefrm.controls.windowEnd.setValue(result)
       }
       onSubmit(form: any) {
-        this.loader.start();
+        
         if (this.MaintenanceId > 0)
           this.maintenancefrm.controls.maintenanceId.setValue(this.MaintenanceId);
           if(this.maintenancefrm.controls.asRequired.value == true){ 
@@ -492,6 +492,7 @@ export class AddMaintenanceComponent implements OnInit{
         formValues.documentReference = this.selectedDocumentReference.join(',');
         formValues.procedureReference = this.selectedProcedureReference.join(',');
     
+        this.loader.start();
         const fmdata = new FormData();   
         fmdata.append('data', JSON.stringify(formValues));
         this.pmsgroupService.addmaintenance(fmdata)
@@ -520,20 +521,22 @@ export class AddMaintenanceComponent implements OnInit{
             }
             else {
                     (error) => {
-                    this.loader.stop();
+                  //  this.loader.stop();
                   }
             }
           });
+          this.loader.stop();
       }
     
       Submitcheck(form: any) {
-        this.loader.start();
+       
         if (this.MaintenanceId == 0) {
           this.swal.error('Firstly please add (select) the maintenance ');
           return;
         }
         let formValues = form.value;
         formValues.maintenanceId = this.MaintenanceId;
+         this.loader.start();
         const fmdata = new FormData();
         fmdata.append('data', JSON.stringify(formValues));
         this.pmsgroupService.addchecks(fmdata)
@@ -556,10 +559,11 @@ export class AddMaintenanceComponent implements OnInit{
             }
             else {
                     (error) => {
-                    this.loader.stop();
+                  //  this.loader.stop();
                   }
             }
           });
+           this.loader.stop();
       }    
 
 
@@ -574,6 +578,7 @@ export class AddMaintenanceComponent implements OnInit{
       return;
     }
 
+    this.loader.start();
     const fmdata = new FormData();
     this.classificationfrm.controls.maintenanceId.setValue(this.MaintenanceId);
     this.classificationfrm.controls.csmJobIds.setValue(numSelected.map(x => x.surveyId).join(','));
@@ -582,14 +587,14 @@ export class AddMaintenanceComponent implements OnInit{
       .subscribe(res => {
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
-          // this.loader.stop();
+           this.loader.stop();
           this.loaddata(0);
           this.clear();
           this.closeModal();
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-          //  this.loader.stop();
+            this.loader.stop();
            this.clear(); this.loaddata(0); this.closeModal();
         }
         else if (res.message == "duplicate") {
@@ -606,6 +611,7 @@ export class AddMaintenanceComponent implements OnInit{
             // this.loader.stop();
         }
       });
+      this.loader.stop();
   }
 
 
@@ -617,17 +623,21 @@ export class AddMaintenanceComponent implements OnInit{
     }
     let formValues = form.value;
     formValues.maintenanceId = this.MaintenanceId;
+    this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     this.pmsgroupService.addclassification(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.loaddata(0);
           this.clear();
         }
         else if (res.message == "updated") {
-          this.swal.success('Data has been updated successfully.'); this.clear(); this.loaddata(0);
+          this.swal.success('Data has been updated successfully.'); 
+           this.loader.stop();
+          this.clear(); this.loaddata(0);
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data'); this.loaddata(0);
@@ -639,6 +649,7 @@ export class AddMaintenanceComponent implements OnInit{
 
         }
       });
+       this.loader.stop();
   }
 
   clear() {
@@ -786,7 +797,7 @@ fillspares() {
       })
 }
 submitspares() {
-  this.loader.start();
+  
   const numSelected = this.dataSourceAss.filter((val) => this.selectionAss?.includes(val));
   if (numSelected.length <= 0 && this.sparefrm.controls.spareLinkId.value <= 0) {
     this.swal.error('There is no spare selected');
@@ -796,6 +807,7 @@ submitspares() {
     this.swal.info('Value could not be in nagetive .please check..');
     return;
   }
+  this.loader.start();
   const formData = new FormData();
   if (this.MaintenanceId > 0) {
     this.sparefrm.controls.maintenanceId.setValue(this.MaintenanceId);
@@ -828,10 +840,11 @@ submitspares() {
         }
         else {
               (error) => {
-          this.loader.stop();
+       //   this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
 }
 
@@ -1007,7 +1020,7 @@ return UserName[0]?.firstName+' '+UserName[0]?.lastName;
 }
 
 submitattachmentfrm(form: any) {
-  this.loader.start();
+  
   if (this.MaintenanceId == 0) {
     this.swal.error('Firstly please add (select) the maintenance ');
     return;
@@ -1015,6 +1028,8 @@ submitattachmentfrm(form: any) {
   this.sfm.itemName.setValue(this.jobName);
   let formValues = form.value;
   formValues.maintenanceId = this.MaintenanceId;
+
+  this.loader.start();
   const fmdata = new FormData();
   fmdata.append('data', JSON.stringify(formValues));
   // if (this.fileToUpload != null) {
@@ -1046,10 +1061,11 @@ submitattachmentfrm(form: any) {
       }
       else {
           (error) => {
-          this.loader.stop();
+          // this.loader.stop();
         }
       }
     });
+     this.loader.stop();
 }
 clearattachmentfrm() {
   this.myFiles = []; 

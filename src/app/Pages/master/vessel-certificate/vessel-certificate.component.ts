@@ -130,10 +130,11 @@ export class VesselCertificateComponent implements OnInit {
         }
         else {
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
   clear() {
     this.certificateForm.reset();

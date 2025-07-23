@@ -120,11 +120,11 @@ export class ComponentConditionComponent implements OnInit{
           }
           else {
                (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
-          }
-          
+          }          
         });
+        this.loader.stop();
     }
     Updatedata(id) {
       this.selectedIndex=id;

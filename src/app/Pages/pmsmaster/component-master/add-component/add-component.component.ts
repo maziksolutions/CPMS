@@ -452,11 +452,12 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSubmit() {
-    this.loader.start();
+    
     if (this.fm.quantity.value <= 0) {
       this.swal.info('Quantity value could not be in negative .Please check..');
       return;
     }
+    this.loader.start();
     const formData = new FormData();
     if (this.ComponentId > 0)
       this.componentForm.controls.componentId.setValue(this.ComponentId);
@@ -489,10 +490,11 @@ export class AddComponentComponent implements OnInit{
         }
         else {
               (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
 
   UpdateComponentData(id) {
@@ -632,11 +634,12 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSpareLinkSubmit() {
-    this.loader.start();
+    
     if (this.spares.length <= 0) {
       this.swal.error('There is no spare under this spare assembly');
       return;
     }
+    this.loader.start();
     const formData = new FormData();
     if (this.ComponentId > 0) {
       this.spareLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -668,11 +671,12 @@ export class AddComponentComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
 
         });
+        this.loader.stop();
     }
   }
   clear() {
@@ -867,12 +871,13 @@ export class AddComponentComponent implements OnInit{
   }
 
   onComponentLinkSubmit() {
-    this.loader.stop();
+   
     const numSelected = this.dataSourceComp.filter((val) => this.selectionComp?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no child component selected');
       return;
     }
+     this.loader.stop();
     const formData = new FormData();
     if (this.ComponentId > 0) {
       this.CompLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -911,11 +916,11 @@ export class AddComponentComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
-
         });
+         this.loader.stop();
     }
   }
   clearLink() {
@@ -1024,7 +1029,7 @@ export class AddComponentComponent implements OnInit{
     this.atfm.attachmentLinkingId.setValue(0);
     let formValues = form.value;
     formValues.componentId = this.ComponentId;
-
+ this.loader.stop();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     //   if (this.fileToUpload != null) {
@@ -1054,10 +1059,11 @@ export class AddComponentComponent implements OnInit{
         }
         else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+       this.loader.stop();
   }
   clearattachmentfrm() {
     this.myFiles = []; this.listOfFiles = [];
@@ -1401,12 +1407,13 @@ export class AddComponentComponent implements OnInit{
     }
   
     onComponentJobLinkSubmit() {
-      this.loader.start();
+     
       const numSelected = this.dataSourceLinkedJob.filter((val) => this.selectionLinkJob?.includes(val));
       if (numSelected.length <= 0) {
         this.swal.error('There is no maintenance job selected');
         return;
       }
+       this.loader.start();
       const formData = new FormData();
       if (this.ComponentId > 0) {
         this.JobLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -1442,11 +1449,11 @@ export class AddComponentComponent implements OnInit{
             }
             else {
                 (error) => {
-                this.loader.stop();
+              //  this.loader.stop();
               }
-            }
-  
+            }  
           });
+           this.loader.stop();
       }
     }
     clearJobLink() {

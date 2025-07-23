@@ -183,11 +183,11 @@ onSubmit(form: any) {
       }
       else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
       }
-
     });
+    this.loader.stop();
 }
 Updatedata(id) {
   this.selectedIndex = id;
@@ -501,6 +501,7 @@ this.sfman.keyword.setValue('');
     }
   }
   onSubmitNotification(form: any) {
+    this.loader.start();
     // var data = $("#summernote").val();
     this.afm.emailTemplate.setValue(this.afm.emailTemplate.value);
     this.afm.pageId.setValue(this.PageId);
@@ -508,28 +509,31 @@ this.sfman.keyword.setValue('');
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clearNotification();
           this.loadNotificationData(0);
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clearNotification();
           this.loadNotificationData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
           this.loadNotificationData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
           this.loadNotificationData(0);
         }
         else {
-
         }
-
       });
+      this.loader.stop();
   }
 
 
@@ -721,33 +725,37 @@ this.sfman.keyword.setValue('');
 }
   
   onSubmitAlert() {
+    this.loader.start();
     this.pageAlertFrm.controls.pageId.setValue(this.PageId);
     this.userManagementService.addPageAlert(this.pageAlertFrm.value)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clearAlerts();
           this.loadAlertData(0);
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clearAlerts();
           this.loadAlertData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
           this.loadAlertData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
           this.loadAlertData(0);
         }
         else {
-
         }
-
       });
+      this.loader.stop();
   }
 
 

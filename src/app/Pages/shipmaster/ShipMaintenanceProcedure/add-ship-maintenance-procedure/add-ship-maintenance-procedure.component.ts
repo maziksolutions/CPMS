@@ -129,10 +129,11 @@ console.log(error);
       }
       else {
     (error) => {
-          this.loader.stop();
+         
         }
       }
     });
+     this.loader.stop();
 
   }
   Updatedata(id) {
@@ -274,7 +275,7 @@ clearattachmentfrm(){
     this.myFiles = [];this.listOfFiles= [];
   }
   submitattachmentfrm() {
-    this.loader.start();
+    
     if(this.ProcedureId ==0 || this.ProcedureId==undefined)
     {
       this.swal.error('Firstly please add (select) the SpareAssembly');
@@ -285,12 +286,13 @@ clearattachmentfrm(){
       return;
     }
     this.afm.tablePkeyId.setValue(this.ProcedureId);
+
+    this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify( this.attachmentfrm.value));
     if (this.fileToUpload != null) {
       this.myFiles.forEach((f) => fmdata.append('attachment', f));
-   }
-   
+   }   
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
@@ -323,10 +325,11 @@ clearattachmentfrm(){
         }
         else {
                 (error) => {
-          this.loader.stop();
+          // this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
   Deleteattachment() {
     var message = ""

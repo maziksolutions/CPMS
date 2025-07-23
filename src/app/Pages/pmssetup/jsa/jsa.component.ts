@@ -9,6 +9,7 @@ import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal,$: any;
 @Component({
   selector: 'app-jsa',
@@ -23,6 +24,9 @@ export class JSAComponent implements OnInit{
   selection:any[];page: number = 1;
   pageNumber: number = 0;selectedIndex: number; 
   rows: number = 200;
+
+    first: number = 0;
+
   constructor(private fb: FormBuilder,
     private swal: SwalToastService,private exportExcelService: ExportExcelService,private router:Router, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private loader: NgxUiLoaderService,) { }
 
@@ -81,6 +85,9 @@ export class JSAComponent implements OnInit{
           // this.dataSource.paginator = this.paginator;
           this.PageTotal = response.total;
           this.clear();
+        if (response.total == 0) {
+          this.first = -1;
+        }
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -139,11 +146,12 @@ export class JSAComponent implements OnInit{
           else {
 
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
   
           }
         });
+        this.loader.stop();
     }
   
     loadRights(){
@@ -164,7 +172,9 @@ export class JSAComponent implements OnInit{
     } 
 
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
     clear() {
@@ -315,5 +325,17 @@ export class JSAComponent implements OnInit{
       this.pageNumber =  event.page;
       this.loadData(this.flag);
       }
+  }
+
+  //#region Pagination 23.07.2025
+
+   onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataJSAToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
   }
 }

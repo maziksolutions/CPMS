@@ -135,6 +135,7 @@ export class FlagStateComponent implements OnInit {
           }
         }
       });
+      this.loader.stop();
   }
 
   clear() {
