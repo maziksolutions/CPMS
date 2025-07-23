@@ -12,6 +12,7 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsStepEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal,$: any;
 @Component({
   selector: 'app-ship-pmsset-up',
@@ -32,6 +33,9 @@ export class ShipPMSSetUpComponent implements OnInit{
   rights:RightsModel;
   pageNumber: number = 0;
   rows: number = 200;
+
+  first: number = 0;
+
   constructor(private fb: FormBuilder, private router: Router,private userManagementService: UserManagementService,public dialog: DialogService,
     private hierarchyService: PMSHierarchyService, private exportExcelService: ExportExcelService, private swal: SwalToastService,private vesselManagementService:VesselManagementService, private loader: NgxUiLoaderService,) { }
 
@@ -116,6 +120,10 @@ export class ShipPMSSetUpComponent implements OnInit{
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
         });
     }
   
@@ -293,7 +301,9 @@ export class ShipPMSSetUpComponent implements OnInit{
     }
 
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddata(this.flag);
     }
     clearSearchInput(){
@@ -361,5 +371,15 @@ export class ShipPMSSetUpComponent implements OnInit{
   }
   getLink(Id) {
     return `${btoa(Id)}`;
+  }
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataShipPMSsetToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
   }
 }
