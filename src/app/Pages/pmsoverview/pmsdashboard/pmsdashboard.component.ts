@@ -81,7 +81,7 @@ this.targetLoc = environment.location;
         excel: [''],
         dueStatus:['OverDue'],
         postponeStatus:['All'],
-        defectStatus:['All'],
+        defectStatus:['Open'],
       });
 
 this.activeTab='tab1';
@@ -112,6 +112,7 @@ if(tab =='tab2'){
   this.loadCertificateData();
 }
 if(tab =='tab3'){
+  this.dsfm.defectStatus.setValue('Open');
 this.loadDefectData();
 }
 
@@ -147,6 +148,15 @@ else{
 this.ngxUiLoaderService.stop();
 });
 }
+
+ getCode(str) {
+    if (str != null && str != undefined) {
+      let newString = str.substring(str.length - 3);
+      return newString;
+    }
+    else
+      return '';
+  }
 
 onPageChangePMS(event: any) {
       if (event == undefined) {
@@ -250,7 +260,7 @@ applyFilterPMS() {
 
 
 generateExcelPMS() {
-  
+  this.ngxUiLoaderService.start();
       if (localStorage.getItem('searchVessel')) {
       this.psfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -273,23 +283,28 @@ this.shipmasterService.GetPMSdata(this.pmsSearchForm.value)
           else
             this.exportAsXLSXPMS(JSON.parse(JSON.stringify(response.data)));
         });
+      this.ngxUiLoaderService.stop();
     }
     exportAsXLSXPMS(data: any[]): void {
-       this.ngxUiLoaderService.start();
+       
       data = data.map(item => ({
-        'Vessel Name': item.vesselName, Reference:  item.defectNumber,Status : item.defectStatus,
-        'Due Status': item.overdue==true?'Overdue':'Not Overdue','Postpone Status':item.postponeStatus,
-        'Defect Category': item.categoryName,'Defect Classification': item.defectClassification,
-        'Reason/Cause':item.reasonName,'Ship Component':item.shipComponentName,'BDD':item.defectDescription,
-'Identified Date':moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"),'Target Date':moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),'Rectified Date':moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"),
-'Assigned To':item.roleName,'Shore Assistence Required':item.shoreAssistenceRequired
+        VesselName: item.vesselName,Maintenance: item.jobName,JobCategory: item.jobCategory,JobType: item.jobType,
+JobGroup: item.jobGroup,JobCritical: item.jobCritical==1?'Yes':'No',ParentComponent: item.parentComponentName,Component:item.shipComponentName,
+PostponeStatus:item.jobPostponeStatus == 'Waiting For First Approval' || item.jobPostponeStatus == 'Requested'
+    ? 'Postpone Requested' 
+    : item.jobPostponeStatus == 'Approved'
+      ? 'Postpone Approved' 
+      : item.jobPostponeStatus == 'Rejected' 
+        ? 'Postpone Rejected' 
+        : '' ,
+Responsibility: item.userPosition,
+Frequency:item.frequency,NextDueDate:moment(new Date(item.dueDate)).format("DD-MMM-YYYY"),LastDoneDate:moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY")
       }))
       data.forEach((item) => {
-        delete item.defectId, delete item.isDeleted, delete item.vesselId, delete item.overdueStatus,delete item.critical,
-delete item.jobAssignedType
+        
       })
       this.exportExcelService.exportAsExcelFile(data, 'PMS Dashboard', 'PMS Dashboard');
-      this.ngxUiLoaderService.stop();
+
     }
 
 
