@@ -2991,7 +2991,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   // }
 
   JobPlanSubmit() {
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     var flag;
     let jobPlanJson: any[] = [];
     $("#tblJobPlan tr").each(function () {
@@ -3049,7 +3049,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       this.shipmasterService.JobPlanSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Job Planned Successfully.')
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
           this.selection = [];
           this.closeModalPlan();
           this.loadComponentJobLink(0);
@@ -3060,7 +3060,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   }
 
   JobPlanDirect() {
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     var flag;
     let jobPlanJson: any[] = [];
     $("#tblDirectJobPlan tr").each(function () {
@@ -3140,7 +3140,7 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
       this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Direct Job Completed Successfully.')
-          this.ngxUiLoaderService.stop();
+          // this.ngxUiLoaderService.stop();
           this.selectionDir = [];
           this.closeModalDirect();
           this.loadDirectComponentJobLink(0);
@@ -3750,7 +3750,7 @@ loadLazyData(event: any) {
 
 
   jobpostPone() {
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     var flag;
     let jobPostpone: any[] = [];
     $("#tblPostPone tr").each(function () {
@@ -3814,7 +3814,7 @@ loadLazyData(event: any) {
           this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('Job postponed successfully.')
-              this.ngxUiLoaderService.stop();
+              // this.ngxUiLoaderService.stop();
               this.selection = [];
               this.closeModalpostpone();
               this.loadComponentJobLink(0);
@@ -4057,7 +4057,7 @@ loadLazyData(event: any) {
   }
 
   ApprovePostpone() {
-this.ngxUiLoaderService.start();
+// this.ngxUiLoaderService.start();
     var flag;
     let jobJson: any[] = [];
     $("#tblPostponeApprove tr").each(function () {
@@ -4097,7 +4097,7 @@ this.ngxUiLoaderService.start();
           this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('Postpone status update successfully.')
-              this.ngxUiLoaderService.stop();
+              // this.ngxUiLoaderService.stop();
               this.selectionPost = [];
               this.closePostponeApprove();
               this.loadJobPostpone(0);
