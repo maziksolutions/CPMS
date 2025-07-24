@@ -118,9 +118,9 @@ export class JobGroupComponent implements OnInit{
           }
           else {
   
-          }
-          
+          }          
         });
+        this.loader.stop();
     }
     Updatedata(id) {
       this.selectedIndex=id;

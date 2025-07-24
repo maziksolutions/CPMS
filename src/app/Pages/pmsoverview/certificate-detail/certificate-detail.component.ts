@@ -9,6 +9,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import * as moment from 'moment';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-detail',
@@ -55,7 +56,8 @@ export class CertificateDetailComponent implements OnInit {
   IsCertificateLocked:boolean=false;AtachmentIsDeleted:boolean=false;IsRenewed:boolean=false;
   ShipAttachmentId: any;
   constructor(public sanitizer: DomSanitizer, private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService
-    , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService) { }
+    , private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private unitMaterService: UnitmasterService, private loader: NgxUiLoaderService,
+) { }
   ngOnDestroy() {
     $('#certificateExplorer').removeClass('active');
   }
@@ -584,7 +586,7 @@ loadIssuedBy(){
       return;
     }
    
-    
+    this.loader.start();
     const formData = new FormData();
     this.fm.vesselId.setValue(this.VesselId);
     if (this.fileToUpload != null) {
@@ -597,6 +599,7 @@ loadIssuedBy(){
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.start();
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseModal();
           this.loadRenewalHistory();
@@ -605,6 +608,7 @@ loadIssuedBy(){
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.start();
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseModal();
           this.loadRenewalHistory();
@@ -622,6 +626,7 @@ loadIssuedBy(){
         else {
         }
       });
+      this.loader.start();
     //}
   }
   handleFileInput(file: any) {
@@ -777,6 +782,7 @@ loadIssuedBy(){
       this.swal.info('Please enter expiry date greater then issue date.');
       return;
     }
+    this.loader.start();
     const fmdata = new FormData();
     this.chfm.vesselId.setValue(this.VesselId);
     this.chfm.isRenewed.setValue(this.IsRenewed);
@@ -791,6 +797,7 @@ loadIssuedBy(){
           this.fileInput.nativeElement.value = "";
           this.fileToUpload= new File([],'');
           this.swal.success('Updated successfully.');
+          this.loader.stop();
           this.CloseHistoryModal();   
           this.UpdateCertificateData(this.VesselCertificateId);
           this.loadRenewalHistory();
@@ -799,6 +806,7 @@ loadIssuedBy(){
         else if (data.message == "updated") {
           this.locationName='';
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.CloseHistoryModal();        
           this.UpdateCertificateData(this.VesselCertificateId);
           this.loadRenewalHistory();
@@ -816,8 +824,7 @@ loadIssuedBy(){
         else {
         }
       });
-
-
+      this.loader.stop();
 
   }
   getEditModalHistory(id) {
@@ -949,6 +956,8 @@ loadIssuedBy(){
       this.swal.info('Please enter renewal date greater than previous issue date.');
       return;
     }
+
+    this.loader.start();
     // if (this.fileToUpload != null) {
     const fmdata = new FormData();
     this.rfm.vesselId.setValue(this.VesselId);
@@ -961,6 +970,7 @@ loadIssuedBy(){
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
           this.loadRenewalHistory();
@@ -969,6 +979,7 @@ loadIssuedBy(){
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.UpdateCertificateData(this.VesselCertificateId);
           this.CloseEditModal();
           this.loadRenewalHistory();
@@ -987,6 +998,7 @@ loadIssuedBy(){
         else {
         }
       });
+      this.loader.stop();
     // } else {
     //   this.swal.error('Firstly please add attachment ');
     //   return;

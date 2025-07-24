@@ -4,6 +4,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-user-based-access-rights',
@@ -37,7 +38,7 @@ export class UserBasedAccessRightsComponent implements OnInit{
   selectedVessel: never[];
   constructor(private fb: FormBuilder, private swal: SwalToastService,
     private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService, private userManagementService: UserManagementService,) { }
+    private unitmasterService: UnitmasterService, private userManagementService: UserManagementService,private loader: NgxUiLoaderService,) { }
 
     ngOnInit(): void {
       this.copyForm = this.fb.group({
@@ -223,17 +224,21 @@ export class UserBasedAccessRightsComponent implements OnInit{
       this.copyForm.controls.users.setValue(null);
       this.copyForm.controls.module.setValue('PMS');
       let formValues = this.copyForm.value;
+
+this.loader.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify(formValues));
       this.userManagementService.copyRights(fmdata)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Access rights copied successfully.');
+            this.loader.stop();
             this.clear();
           }
           else {
           }
         });
+        this.loader.stop();
     }
     clear() {
       this.copyForm.reset();

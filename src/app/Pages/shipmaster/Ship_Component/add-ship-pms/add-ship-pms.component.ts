@@ -631,10 +631,9 @@ export class AddShipPmsComponent implements OnInit{
             this.loadComponentSpare(0);
           }
           else {
-
           }
-
         });
+         this.ngxUiLoaderService.stop(); 
     }
   }
   clear() {

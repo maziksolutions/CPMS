@@ -481,6 +481,8 @@ this.MaximumRHRCounterUpdate =MaximumRHRCounterUpdate;
     this.cufm.counterId.setValue(this.CounterId);
     this.cufm.vesselId.setValue(this.VesselId);
     this.cufm.counterUpdateId.setValue(0)
+
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
 
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
@@ -491,13 +493,13 @@ this.MaximumRHRCounterUpdate =MaximumRHRCounterUpdate;
         if (data.message == "data added") {
           this.loaddata(0);
           this.swal.success('Added successfully.');
-           this.ngxUiLoaderService.stop();
+          this.ngxUiLoaderService.stop();
           this.closeModal();
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-           this.ngxUiLoaderService.stop();
+          this.ngxUiLoaderService.stop();
           this.closeModal();
         }
         else if (data.message == "duplicate") {
@@ -513,6 +515,7 @@ this.MaximumRHRCounterUpdate =MaximumRHRCounterUpdate;
            this.ngxUiLoaderService.stop();
         }
       });
+      this.ngxUiLoaderService.stop();
   }
 
   //#region Excel

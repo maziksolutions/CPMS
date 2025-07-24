@@ -123,11 +123,12 @@ export class OverdueActivityRatioComponent {
     }
   }
   onSubmit(form: any) {
-    this.loader.start();
+   
     if (this.fm.toDate.value < this.fm.fromDate.value) {
       this.swal.info('Please enter the to date grater than from date.');
       return;
     }
+     this.loader.start();
     this.shipmasterService.addOverdueActivityRatio(form.value)
       .subscribe(data => {
 
@@ -155,10 +156,11 @@ export class OverdueActivityRatioComponent {
         }
         else {
           (error) => {
-            this.loader.stop();
+          //  this.loader.stop();
           }
         }
       });
+       this.loader.stop();
   }
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {

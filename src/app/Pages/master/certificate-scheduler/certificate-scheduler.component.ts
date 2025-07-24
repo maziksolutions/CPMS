@@ -9,6 +9,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { RightsModel } from '../../Models/page-rights';
 import { configurationEnum, moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-certificate-scheduler',
@@ -309,32 +310,37 @@ loadGroups(){
 }
 
 onSubmit(form: any) {
+   this.loader.start();
   this.shipmasterService.addCertificateGroups(form.value)
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('Added successfully.');
+         this.loader.stop();
         this.clear();
         this.loadCertificateGroups(0);
         this.loadLinkedCertificates(0);
       }
       else if (data.message == "updated") {
         this.swal.success('Data has been updated successfully.');
+         this.loader.stop();
         this.clear();
         this.loadCertificateGroups(0);
         this.loadLinkedCertificates(0);
       }
       else if (data.message == "duplicate") {
         this.swal.info('Data already exist. Please enter new data');
+         this.loader.stop();
         this.loadCertificateGroups(0);
       }
       else if (data.message == "not found") {
         this.swal.info('Data exist not exist');
+         this.loader.stop();
         this.loadCertificateGroups(0);
       }
       else {
-
       }
     });
+     this.loader.stop();
 }
 clear() {
   this.certificateGroupForm.reset();
@@ -642,7 +648,7 @@ fillScheduleData(certificateGroupLinkId){
 }
 
 onSubmitCertificateSchedule(form: any){
-this.loader.start();
+
 if(this.csfm.certificateScheduleId.value==null){
   this.csfm.certificateScheduleId.setValue(0);
 }
@@ -666,6 +672,7 @@ if(this.ShorttermData==true && (this.csfm.shorttermStart.value=='' || this.csfm.
   this.swal.info('Please enter the Shortterm Detail');
   return;
 }
+this.loader.start();
 form.value.portId = this.selectedLocationPort.filter(item => item.locationId).map(item => item.locationId).join(',')
 
   this.shipmasterService.addCertificateSchedule(form.value)
@@ -694,10 +701,11 @@ form.value.portId = this.selectedLocationPort.filter(item => item.locationId).ma
     }
     else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
     }
   });
+  this.loader.stop();
 }
 RenewalBoxChange(){
   if(this.RenewalPeriodData==false){
@@ -1325,6 +1333,7 @@ onsubmitNotification(){
   formValues.appliesTo = this.selectedApplies.join(',');
   formValues.whenDays = this.selectedWhenDays.join(',');
   formValues.whenWeek = this.selectedWhenWeeks.join(',');
+  this.loader.start();
   const fmdata = new FormData();
   fmdata.append('data', JSON.stringify(formValues));  
    this.shipmasterService.AddCertificateNotification(fmdata)
@@ -1333,25 +1342,30 @@ onsubmitNotification(){
     if (data.message == "data added") {
       // this.ShipMaintenanceId = data.componentId;
       this.swal.success('Added successfully.');
+      this.loader.stop();
       //  this.ComponentId = data.componentId;
       this.CloseNotificationModal();
       this.CloseEditNotificationModal();
     }  
     else if (data.message == "updated") {
       this.swal.success('Data has been updated successfully.');
+      this.loader.stop();
       //  this.ComponentId = data.componentId;
       this.CloseNotificationModal();
       this.CloseEditNotificationModal();
     }
     else if (data.message == "duplicate") {
       this.swal.info('Data already exist. Please enter new data');
+      this.loader.stop();
     }
     else if (data.message == "not found") {
       this.swal.info('Data exist not exist');
+      this.loader.stop();
     }
     else {
     }
   });
+  this.loader.stop();
 
 }
 

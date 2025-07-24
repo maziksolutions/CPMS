@@ -130,8 +130,8 @@ declare let Swal, $: any;
         else {
 
         }
-
       });
+      this.loader.stop();
   }
   Updatedata(id) {
     this.selectedIndex = id;

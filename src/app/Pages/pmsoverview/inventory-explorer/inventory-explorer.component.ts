@@ -1130,6 +1130,7 @@ export class InventoryExplorerComponent {
     if (this.isStore == false) {
       if (this.selection.length == null || this.selection.length == 0) {
         this.swal.info('Select at least one row');
+       
         $("#addStockReconciliationModal").modal('hide');
         return;
       }
@@ -1785,6 +1786,7 @@ export class InventoryExplorerComponent {
         next: (response) => {
           this.SearchPagination = true;
           this.dataSource = response.data;
+          this.isStore = false;
           this.pageTotal = response.total;
           this.ngxUiLoaderService.stop();
         },
@@ -2122,16 +2124,19 @@ export class InventoryExplorerComponent {
           createdBy: localStorage.getItem(Keys.userId)
         });
       });
+      this.ngxUiLoaderService.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(cartJson));
       this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('data Add to cart successfully.')
+          this.ngxUiLoaderService.stop();
           this.cartItemSelected = [];
           this.addToCartModalDialog = false;
           this.ClickOnViewCart(this.VesselId, this.roleId)
         }
       });
+      this.ngxUiLoaderService.stop();
     }
   }
   loadStoresForAddCart(shipId, groupId) {
@@ -2152,7 +2157,6 @@ export class InventoryExplorerComponent {
         this.AddToCartDatasource = response.data;
         this.totalCartRecords = response.total
         this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
-        console.log(this.AddToCartDatasource)
       },
       error: (error) => {
         console.log(error);

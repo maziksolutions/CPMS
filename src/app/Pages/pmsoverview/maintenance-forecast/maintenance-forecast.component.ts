@@ -3043,19 +3043,25 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       flag = '';
     }
     else {
-
+      this.ngxUiLoaderService.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(jobPlanJson));
       this.shipmasterService.JobPlanSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Job Planned Successfully.')
-          // this.ngxUiLoaderService.stop();
+          this.ngxUiLoaderService.stop();
           this.selection = [];
           this.closeModalPlan();
           this.loadComponentJobLink(0);
           this.loadWorkOrder(0);
         }
-      })
+        else {
+          (error) => {
+        //  this.loader.stop();
+        }
+        }
+      });
+      this.ngxUiLoaderService.stop();
     }
   }
 
@@ -3135,19 +3141,21 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
       flag = '';
     }
     else {
+      this.ngxUiLoaderService.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(jobPlanJson));
       this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Direct Job Completed Successfully.')
-          // this.ngxUiLoaderService.stop();
+          this.ngxUiLoaderService.stop();
           this.selectionDir = [];
           this.closeModalDirect();
           this.loadDirectComponentJobLink(0);
           // this.loadComponentJobLink(0);
           this.loadWorkOrder(0);
         }
-      })
+      });
+      this.ngxUiLoaderService.stop();
     }
   }
 
@@ -3953,11 +3961,14 @@ loadLazyData(event: any) {
     //   flag = '';
     // }
     //else {
+
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
     formData.append('data', JSON.stringify(JSAJson));
     this.shipmasterService.JSASubmit(formData).subscribe(data => {
       if (data.message) {
         this.swal.success('JSA Job Completed Successfully.');
+        this.ngxUiLoaderService.stop();
         this.CloseJSA();
         if (this.SearchPaginationSearchWO == 'Yes')
           this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
@@ -3969,7 +3980,8 @@ loadLazyData(event: any) {
         // this.loadComponentJobLink(0);
         // this.loadWorkOrder(0);
       }
-    })
+    });
+    this.ngxUiLoaderService.stop();
     // }
   }
   //#endregion
@@ -4062,6 +4074,8 @@ loadLazyData(event: any) {
     let jobJson: any[] = [];
     $("#tblPostponeApprove tr").each(function () {
       var jobPostponeId = $(this).find("label:first").attr('id');
+      var VesselId = $(this).find("b:first").html();
+      alert(VesselId)
       if (jobPostponeId > 0) {
 
         if ($('#Remarks' + jobPostponeId).val() == '') {
@@ -4071,6 +4085,7 @@ loadLazyData(event: any) {
         else {
           jobJson.push({
             jobPostponeId: jobPostponeId,
+            vesselId: VesselId,
             postponeStatus: $('#Action' + jobPostponeId).val(),
             ApprovalRemarks: $('#Remarks' + jobPostponeId).val(),
             secondApprover: $('#defectAssigneTo' + jobPostponeId).val(),
@@ -4240,6 +4255,8 @@ loadLazyData(event: any) {
     this.atfm.vesselId.setValue(this.VesselsId);
     let formValues = form.value;
     formValues.jobPostponeId = this.JobPostponeId;
+
+    this.ngxUiLoaderService.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -4249,7 +4266,9 @@ loadLazyData(event: any) {
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
-          this.swal.success('Added successfully.'); this.CloseAttachmentFrm();
+          this.swal.success('Added successfully.'); 
+          this.ngxUiLoaderService.stop();          
+          this.CloseAttachmentFrm();
           (document.getElementById('collapse9') as HTMLElement).classList.remove("show");
           this.loadattachment(0);
           this.myFiles.length === 0;
@@ -4257,6 +4276,7 @@ loadLazyData(event: any) {
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           // this.clearattachmentfrm(); 
           (document.getElementById('collapse9') as HTMLElement).classList.remove("show");
           this.CloseAttachmentFrm(); this.loadattachment(0);
@@ -4273,6 +4293,7 @@ loadLazyData(event: any) {
 
         }
       });
+      this.ngxUiLoaderService.stop();
   }
 
 
@@ -4450,10 +4471,10 @@ loadLazyData(event: any) {
   //#region  Excel
 
   generateExcelDirect() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
-    }
-    else {
+    // if (this.VesselId <= 0) {
+    //   this.swal.info("Please select vessel to get maintenance details.")
+    // }
+    // else {
       this.ngxUiLoaderService.start();
       this.isDirectSearch = false;
       this.nowDate = new Date();
@@ -4497,11 +4518,11 @@ loadLazyData(event: any) {
 
           });
       }
-    }
+    // }
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4523,10 +4544,10 @@ loadLazyData(event: any) {
     this.ngxUiLoaderService.stop();
   }
   generateExcelMtoPlan() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
-    }
-    else {
+    // if (this.VesselId <= 0) {
+    //   this.swal.info("Please select vessel to get maintenance details.")
+    // }
+    // else {
       this.ngxUiLoaderService.start();
       this.nowDate = new Date();
       this.date = new Date();
@@ -4568,7 +4589,7 @@ loadLazyData(event: any) {
               this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
           });
       }
-    }
+    // }
   }
   onPageChangeDirect(event: any) {
     if (event == undefined) {

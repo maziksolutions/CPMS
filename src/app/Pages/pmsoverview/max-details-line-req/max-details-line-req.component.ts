@@ -10,6 +10,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 
 declare var $: any;
 declare let Swal;
@@ -98,7 +99,7 @@ export class MaxDetailsLineReqComponent {
   constructor(private fb: FormBuilder, public dialog: DialogService, private purchaseService: PurchaseMasterService,
     private requisitionService: RequisitionService, private cdr: ChangeDetectorRef, private authStatusService: AuthStatusService,
     private swal: SwalToastService, private unitmasterservice: UnitmasterService, private loaderService: LoaderService,
-    private userService: UserManagementService, private typemasterService: TypemasterService) { }
+    private userService: UserManagementService, private typemasterService: TypemasterService,private loader: NgxUiLoaderService,) { }
 
 
   ngOnInit(): void {
@@ -527,6 +528,7 @@ export class MaxDetailsLineReqComponent {
 
     let formValues = form.value;
 
+    this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
 
@@ -540,6 +542,7 @@ export class MaxDetailsLineReqComponent {
 
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clearItemAttachmentfrm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
@@ -549,6 +552,7 @@ export class MaxDetailsLineReqComponent {
         else if (res.message == "updated") {
 
           this.swal.success('Data has been updated successfully.');
+           this.loader.stop();
           this.clearItemAttachmentfrm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
@@ -566,6 +570,7 @@ export class MaxDetailsLineReqComponent {
 
         }
       });
+       this.loader.stop();
   }
 
 

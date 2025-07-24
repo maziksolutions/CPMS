@@ -13,6 +13,7 @@ import { Workbook } from 'exceljs';
 import { Message } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal: any;
 @Component({
   selector: 'app-component-master',
@@ -29,6 +30,7 @@ export class ComponentMasterComponent implements OnInit{
   ComponentId: any; 
   Id: any;pageNumber: number = 0;
   rows: number = 200;
+  first: number = 0;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router:Router,
      private pmsService: PmsgroupService, private route: ActivatedRoute,public dialog: DialogService,
@@ -94,7 +96,11 @@ export class ComponentMasterComponent implements OnInit{
           .subscribe(response => {
             this.flag = status;
             this.dataSource = response.data; 
-            this.PageTotal = response.total;       
+            this.PageTotal = response.total;   
+            
+          if (response.total == 0) {
+          this.first = -1;
+        }
           });      
     }
     DeleteData() {
@@ -174,7 +180,9 @@ export class ComponentMasterComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
     clearSearchInput(){
@@ -534,4 +542,19 @@ export class ComponentMasterComponent implements OnInit{
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataComponentMasterToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+
 }

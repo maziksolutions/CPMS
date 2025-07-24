@@ -175,11 +175,11 @@ export class MaintenanceCauseComponent implements OnInit{
           }
           else {
                 (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
-          }
-          
+          }          
         });
+        this.loader.stop();
     }
     clear() {
       this.causeForm.reset();

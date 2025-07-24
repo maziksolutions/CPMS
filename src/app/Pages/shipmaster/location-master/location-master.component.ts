@@ -13,6 +13,7 @@ import { environment } from 'src/environments/environment';
 import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from '../../Shared/rights-enum';
 import { TreeNode } from 'primeng/api';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-location-master',
@@ -53,7 +54,7 @@ export class LocationMasterComponent implements OnInit{
   rows: number = 200; rowsComp: number = 200; rowsSpare: number = 200;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private router:Router,
     private pmsHierarchyService: PMSHierarchyService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService,
-    private userManagementService: UserManagementService,private fb: FormBuilder,
+    private userManagementService: UserManagementService,private fb: FormBuilder, private loader: NgxUiLoaderService,
   ){}
 
   ngOnInit(): void {
@@ -198,29 +199,37 @@ console.log(error);
 
     this.groupFrm.controls.parentGroupId.setValue(this.locationGroupId);
 
+    this.loader.start();
+
     this.shipmasterService.addLocationGroup(this.groupFrm.value)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.loadLocationTree(this.location, 'Vessel');
           this.clear();
           this.closeModal();
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
           this.clear();
           this.closeModal();
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
         }
         else {
         }
-      });
+      });     
+      this.loader.stop();  
   }
+   
 }
 openFleetModal() {
   this.VesselId = localStorage.getItem('searchVessel');
@@ -410,6 +419,7 @@ LoadParentGroup() {
       this.swal.error('There is no position selected');
       return;
     }
+      this.loader.start();
     const formData = new FormData();
     if (this.VesselId > 0) {
       this.positionForm.controls.vesselId.setValue(this.VesselId);
@@ -422,29 +432,34 @@ LoadParentGroup() {
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
+              this.loader.stop();
             this.clearPositions();
             this.closeModalPos();
             this.GetPositionLinking(this.locationGroupId, this.locationName, this.type);
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
+              this.loader.stop();
             this.clearPositions();
             this.closeModalPos();
             this.GetPositionLinking(this.locationGroupId, this.locationName, this.type);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
+              this.loader.stop();
             this.GetPositionLinking(this.locationGroupId, this.locationName, this.type);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
+              this.loader.stop();
             this.GetPositionLinking(this.locationGroupId, this.locationName, this.type);
           }
           else {
-
           }
         });
+         
     }
+     this.loader.stop();
   }
   GetComponentData(positionId, locationPositionId) {
     this.selectedIndex = locationPositionId;

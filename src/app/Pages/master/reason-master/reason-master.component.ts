@@ -118,10 +118,11 @@ export class ReasonMasterComponent implements OnInit {
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
         });
+        this.loader.stop();
     }
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {

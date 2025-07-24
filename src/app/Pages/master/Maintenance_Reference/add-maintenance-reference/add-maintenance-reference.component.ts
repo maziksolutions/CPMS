@@ -216,6 +216,7 @@ export class AddMaintenanceReferenceComponent implements OnInit{
   
           }
         });
+        this.loader.stop();
     }
     Deleteattachment() {
       var message = ""

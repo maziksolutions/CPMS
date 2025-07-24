@@ -10,11 +10,11 @@
           <div class="col-lg-8">
             <form [formGroup]="searchForm" >
           <div class="form-inline float-end m-t-10">
-                    <select class="form-control form-small form-select mb-d3" formControlName="status" (change)="loaddata($any($event.target).value)" #docStatus>
+                    <select class="form-control form-small form-select mb-d3" formControlName="status" (change)="loadDataListMaintenanceToStatus($any($event.target).value)" #docStatus>
                       <option selected="" value="0">Active Data</option>
                       <option value="1">Archive Data</option>
                       <option value="2">All Data</option>
-  </select>
+                    </select>
                   <span class="p-l-10 p-r-10 mm-t-3 d-none d-sm-block">|</span>
                     <input type="text" class="form-control form-small mb-d3 d-input" (keydown.enter)="filteredData()" formControlName="keyword"  placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
                   <button class="btn btn-primary form-small m-r-5 m-r-d0 mb-d3" pTooltip="Search" tooltipPosition="bottom" (click)="filteredData()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"  data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>						
@@ -47,11 +47,16 @@
 
   <div class="card mb-3">
     <div class="card-body">
-        <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobName" [resizableColumns]="true" [rows]="200"
+        <!-- <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 260px)" dataKey="jobName" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
-                  >
+                  > -->
+
+                   <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="jobName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+
                   <ng-template pTemplate="header">
                     <tr>
                       <th style="width:50px !important;">
@@ -145,7 +150,11 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                    <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                     <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
         </div>
     </div>
   </div>

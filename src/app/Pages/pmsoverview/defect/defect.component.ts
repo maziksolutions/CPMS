@@ -1443,6 +1443,8 @@ if (this.Id != '0') {
     this.datfm.vesselId.setValue(this.DefectVesselId);
     let formValues = form.value;
     formValues.defectPostponeId = this.DefectPostponeId;
+
+    this.ngxUiLoaderService.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -1452,7 +1454,9 @@ if (this.Id != '0') {
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
-          this.swal.success('Added successfully.'); this.CloseDefectAttachmentFrm();
+          this.swal.success('Added successfully.'); 
+          this.ngxUiLoaderService.stop();
+          this.CloseDefectAttachmentFrm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadDefectAttachment(0);
           this.defectmyFiles.length === 0;
@@ -1460,6 +1464,7 @@ if (this.Id != '0') {
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           // this.clearattachmentfrm(); 
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.CloseDefectAttachmentFrm(); this.loadDefectAttachment(0);
@@ -1476,6 +1481,7 @@ if (this.Id != '0') {
   
         }
       });
+      this.ngxUiLoaderService.stop();
   }
   DeleteDefectattachment() {
     var message = ""

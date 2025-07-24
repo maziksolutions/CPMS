@@ -140,11 +140,11 @@ loadCategories(){
         }
         else {
               (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
-
       });
+      this.loader.stop();
   }
   Updatedata(id) {
     this.selectedIndex = id;
