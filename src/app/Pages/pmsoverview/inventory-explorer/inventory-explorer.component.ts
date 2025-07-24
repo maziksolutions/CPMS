@@ -1130,6 +1130,7 @@ export class InventoryExplorerComponent {
     if (this.isStore == false) {
       if (this.selection.length == null || this.selection.length == 0) {
         this.swal.info('Select at least one row');
+       
         $("#addStockReconciliationModal").modal('hide');
         return;
       }
@@ -1785,6 +1786,7 @@ export class InventoryExplorerComponent {
         next: (response) => {
           this.SearchPagination = true;
           this.dataSource = response.data;
+          this.isStore = false;
           this.pageTotal = response.total;
           this.ngxUiLoaderService.stop();
         },
@@ -2155,7 +2157,6 @@ export class InventoryExplorerComponent {
         this.AddToCartDatasource = response.data;
         this.totalCartRecords = response.total
         this.cartPageTotal = Math.ceil(this.totalCartRecords / this.cartPageSize);
-        console.log(this.AddToCartDatasource)
       },
       error: (error) => {
         console.log(error);

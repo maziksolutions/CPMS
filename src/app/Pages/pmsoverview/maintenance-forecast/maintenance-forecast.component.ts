@@ -4074,6 +4074,8 @@ loadLazyData(event: any) {
     let jobJson: any[] = [];
     $("#tblPostponeApprove tr").each(function () {
       var jobPostponeId = $(this).find("label:first").attr('id');
+      var VesselId = $(this).find("b:first").html();
+      alert(VesselId)
       if (jobPostponeId > 0) {
 
         if ($('#Remarks' + jobPostponeId).val() == '') {
@@ -4083,6 +4085,7 @@ loadLazyData(event: any) {
         else {
           jobJson.push({
             jobPostponeId: jobPostponeId,
+            vesselId: VesselId,
             postponeStatus: $('#Action' + jobPostponeId).val(),
             ApprovalRemarks: $('#Remarks' + jobPostponeId).val(),
             secondApprover: $('#defectAssigneTo' + jobPostponeId).val(),
