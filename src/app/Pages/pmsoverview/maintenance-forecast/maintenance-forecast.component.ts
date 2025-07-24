@@ -4468,10 +4468,10 @@ loadLazyData(event: any) {
   //#region  Excel
 
   generateExcelDirect() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
-    }
-    else {
+    // if (this.VesselId <= 0) {
+    //   this.swal.info("Please select vessel to get maintenance details.")
+    // }
+    // else {
       this.ngxUiLoaderService.start();
       this.isDirectSearch = false;
       this.nowDate = new Date();
@@ -4515,11 +4515,11 @@ loadLazyData(event: any) {
 
           });
       }
-    }
+    // }
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4541,10 +4541,10 @@ loadLazyData(event: any) {
     this.ngxUiLoaderService.stop();
   }
   generateExcelMtoPlan() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
-    }
-    else {
+    // if (this.VesselId <= 0) {
+    //   this.swal.info("Please select vessel to get maintenance details.")
+    // }
+    // else {
       this.ngxUiLoaderService.start();
       this.nowDate = new Date();
       this.date = new Date();
@@ -4586,7 +4586,7 @@ loadLazyData(event: any) {
               this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
           });
       }
-    }
+    // }
   }
   onPageChangeDirect(event: any) {
     if (event == undefined) {

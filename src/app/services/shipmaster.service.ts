@@ -1001,7 +1001,7 @@ GetCompletedWorkOrderList(formData): Observable<any> {
 GetCompletedjobsByJobForcastId(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}completedjobsByJobForcastId?id=${id}`, httpOptions);
   }
-GetjobsHistoryByJobId(id): Observable<any> {
+GetjobsHistoryByJFId(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}jobsHistoryByJobId?id=${id}`, httpOptions);
   }
   //#endregion
@@ -1034,9 +1034,7 @@ GetjobsHistoryByJobId(id): Observable<any> {
 
   //#region  Ship Spare Assemblys
   getspareAssemblys(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &Status=${formData.status}&KeyWord=${formData.keyword.replace('#', '%23'), formData.keyword.replace('&', '%26')}
-      &VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblys?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23'),formData.keyword.replace('&', '%26')}&VesselId=${formData.vesselId}&Excel=${formData.excel}`, httpOptions);
   }
 
   ExcelspareAssemblys(formData): Observable<any> {

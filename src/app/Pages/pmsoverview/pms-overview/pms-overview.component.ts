@@ -1621,7 +1621,7 @@ formatRemarks(remarks: string): string {
 getMaintenanceHistory(id){
 
   this.maintenanceHistoryData = [];
-this.shipmasterService.GetjobsHistoryByJobId(id)
+this.shipmasterService.GetjobsHistoryByJFId(id)
       .subscribe((response) => {
         if(response.status){
         this.maintenanceHistoryData = response.data;

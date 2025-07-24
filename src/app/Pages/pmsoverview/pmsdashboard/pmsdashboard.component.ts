@@ -106,12 +106,28 @@ tabSelect(tab) {
 this.activeTab = tab;
 
 if(tab =='tab1'){
+  
+   this.psfm.keyword.setValue('');
+   this.csfm.keyword.setValue('');
+   this.dsfm.keyword.setValue('');
+   this.psfm.overDueStatus.setValue('OverDue');
+   this.psfm.postponeStatus.setValue('All');
   this.loadPMSData();
 }
 if(tab =='tab2'){
+  this.psfm.keyword.setValue('');
+   this.csfm.keyword.setValue('');
+   this.dsfm.keyword.setValue('');
+    this.csfm.overDueStatus.setValue('OverDue');
+   this.csfm.type.setValue('All');
   this.loadCertificateData();
 }
 if(tab =='tab3'){
+  this.psfm.keyword.setValue('');
+   this.csfm.keyword.setValue('');
+   this.dsfm.keyword.setValue('');
+this.dsfm.dueStatus.setValue('OverDue');
+this.dsfm.postponeStatus.setValue('All');
   this.dsfm.defectStatus.setValue('Open');
 this.loadDefectData();
 }
