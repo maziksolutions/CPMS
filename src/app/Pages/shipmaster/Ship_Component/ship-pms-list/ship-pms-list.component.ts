@@ -16,6 +16,7 @@ import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-dat
 import { DialogService } from 'primeng/dynamicdialog';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $: any;
 @Component({
   selector: 'app-ship-pms-list',
@@ -36,6 +37,9 @@ export class ShipPmsListComponent implements OnInit{
   rows: number = 200;ShipComponentSearchForm:FormGroup;pageSizeSearch = 200; FilterToggle: string = '8';
   componentTypes:any[];departments:any[];priorities:any[];categories:any[];Critical:boolean=false;OwnerEssential:boolean=false;
   currentPageS = 0;isSearch: boolean = false;FleetId:any; SearchPagination: string;pageTotal: number = 0;
+
+   first: number = 0;
+
   constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService,private unitService: UnitmasterService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService,private typeService: TypemasterService,) { }
@@ -174,6 +178,10 @@ export class ShipPmsListComponent implements OnInit{
             this.flag = status;
             this.dataSource = response.data;
             this.PageTotal = response.total;
+              
+        if (response.total == 0) {
+                this.first = -1;
+              }
           });
       }
    
@@ -181,7 +189,9 @@ export class ShipPmsListComponent implements OnInit{
     filteredData() {
       this.VesselId = this.sfm.vesselId.value;
       // localStorage.setItem('searchVessel',this.VesselId)
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddata(this.flag);
     }
     clearSearchInput() {
@@ -748,4 +758,17 @@ this.loaddata(0);
     }
   }
   //#endregion
+
+
+  //#region Pagination 23.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataShipPMSListToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
 }

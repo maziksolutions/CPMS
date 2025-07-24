@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PaginatorState } from 'primeng/paginator';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -25,6 +26,9 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
   Id: any;   targetLoc: string; VesselId:any; rights: RightsModel;
   ProcedureId: any; pageNumber: number = 0;
   rows: number = 200;
+
+   first: number = 0;
+
   constructor(private router:Router,private route: ActivatedRoute,public dialog: DialogService,private fb: FormBuilder, private swal: SwalToastService,private exportExcelService: ExportExcelService,
     private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,private userManagementService: UserManagementService,) { }
 
@@ -122,6 +126,10 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
+
+         if (response.total == 0) {
+          this.first = -1;
+        }
       });
     }
   
@@ -142,7 +150,9 @@ export class ShipMaintenanceProcedureComponent implements OnInit {
   filteredData() {
     this.VesselId = this.sfm.vesselId.value;
     // localStorage.setItem('searchVessel',this.VesselId)
-    this.page = 1; this.pageNumber = 0;
+    //this.page = 1; 
+    this.pageNumber = 0;
+    this.first = 0;
     this.loaddata(this.flag);
   }
   clearSearchInput(){
@@ -294,5 +304,17 @@ onPageChange(event: any) {
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+//#region Pagination 23.07.2025
+
+onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataShipMaintenanceToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
 
 }

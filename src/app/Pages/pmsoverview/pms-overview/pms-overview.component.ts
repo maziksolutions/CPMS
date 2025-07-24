@@ -1605,20 +1605,23 @@ else{
 //   return remarks.replace(/-\s*/g, '<br>- ');
 // }.
 
+// formatRemarks(remarks: string): string {
+//   if (!remarks) return '';
+
+//   // Break input by dash and trim each part
+//   const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+
+//   // Rebuild with each item on new line prefixed by dash
+//   return parts.map(part => `- ${part}`).join('<br>');
+// }
 formatRemarks(remarks: string): string {
   if (!remarks) return '';
-
-  // Break input by dash and trim each part
-  const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
-
-  // Rebuild with each item on new line prefixed by dash
-  return parts.map(part => `- ${part}`).join('<br>');
+  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
 }
-
 getMaintenanceHistory(id){
 
   this.maintenanceHistoryData = [];
-this.shipmasterService.GetjobsHistoryByJobId(id)
+this.shipmasterService.GetjobsHistoryByJFId(id)
       .subscribe((response) => {
         if(response.status){
         this.maintenanceHistoryData = response.data;

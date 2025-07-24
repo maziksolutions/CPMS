@@ -11,6 +11,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 
 declare let Swal,$;
 @Component({
@@ -25,6 +26,8 @@ export class ClassificationSocietyComponent implements OnInit{
   selectedIndex: any;page: number = 1;
   PageTotal: any; pageNumber: number = 0;
   rows: number = 200;
+  first: number = 0;
+
   constructor(private fb: FormBuilder,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private router:Router,public dialog: DialogService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
@@ -80,6 +83,9 @@ export class ClassificationSocietyComponent implements OnInit{
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
+           if (response.total == 0) {
+          this.first = -1;
+        }
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -186,10 +192,11 @@ export class ClassificationSocietyComponent implements OnInit{
           }
           else {
                 (error) => {
-                        this.loader.stop();
+                      //  this.loader.stop();
                       }
           }
         });
+        this.loader.stop();
     }
     resetform() {
       this.societyfrm.reset();
@@ -213,7 +220,9 @@ export class ClassificationSocietyComponent implements OnInit{
           });
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddata(this.flag);
     }
     clearSearchInput(){
@@ -286,4 +295,17 @@ export class ClassificationSocietyComponent implements OnInit{
     this.loaddata(this.flag);
     }
 }
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataClassificationSocietyToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
 }

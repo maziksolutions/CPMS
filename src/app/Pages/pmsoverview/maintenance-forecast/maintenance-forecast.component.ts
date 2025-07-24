@@ -284,6 +284,10 @@ export class MaintenanceForecastComponent implements OnInit {
 
 sortField: string = '';
 sortOrder: number = 1; 
+
+firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: number = 0;
+
+
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, ) {
   }
@@ -2987,7 +2991,7 @@ sortOrder: number = 1;
   // }
 
   JobPlanSubmit() {
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     var flag;
     let jobPlanJson: any[] = [];
     $("#tblJobPlan tr").each(function () {
@@ -3039,7 +3043,7 @@ sortOrder: number = 1;
       flag = '';
     }
     else {
-
+      this.ngxUiLoaderService.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(jobPlanJson));
       this.shipmasterService.JobPlanSubmit(formData).subscribe(data => {
@@ -3051,12 +3055,18 @@ sortOrder: number = 1;
           this.loadComponentJobLink(0);
           this.loadWorkOrder(0);
         }
-      })
+        else {
+          (error) => {
+        //  this.loader.stop();
+        }
+        }
+      });
+      this.ngxUiLoaderService.stop();
     }
   }
 
   JobPlanDirect() {
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     var flag;
     let jobPlanJson: any[] = [];
     $("#tblDirectJobPlan tr").each(function () {
@@ -3131,6 +3141,7 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
       flag = '';
     }
     else {
+      this.ngxUiLoaderService.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(jobPlanJson));
       this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
@@ -3143,7 +3154,8 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
           // this.loadComponentJobLink(0);
           this.loadWorkOrder(0);
         }
-      })
+      });
+      this.ngxUiLoaderService.stop();
     }
   }
 
@@ -3746,7 +3758,7 @@ loadLazyData(event: any) {
 
 
   jobpostPone() {
-    this.ngxUiLoaderService.start();
+    // this.ngxUiLoaderService.start();
     var flag;
     let jobPostpone: any[] = [];
     $("#tblPostPone tr").each(function () {
@@ -3810,7 +3822,7 @@ loadLazyData(event: any) {
           this.shipmasterService.JobPlanPostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('Job postponed successfully.')
-              this.ngxUiLoaderService.stop();
+              // this.ngxUiLoaderService.stop();
               this.selection = [];
               this.closeModalpostpone();
               this.loadComponentJobLink(0);
@@ -3949,11 +3961,14 @@ loadLazyData(event: any) {
     //   flag = '';
     // }
     //else {
+
+    this.ngxUiLoaderService.start();
     const formData = new FormData();
     formData.append('data', JSON.stringify(JSAJson));
     this.shipmasterService.JSASubmit(formData).subscribe(data => {
       if (data.message) {
         this.swal.success('JSA Job Completed Successfully.');
+        this.ngxUiLoaderService.stop();
         this.CloseJSA();
         if (this.SearchPaginationSearchWO == 'Yes')
           this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
@@ -3965,7 +3980,8 @@ loadLazyData(event: any) {
         // this.loadComponentJobLink(0);
         // this.loadWorkOrder(0);
       }
-    })
+    });
+    this.ngxUiLoaderService.stop();
     // }
   }
   //#endregion
@@ -4053,7 +4069,7 @@ loadLazyData(event: any) {
   }
 
   ApprovePostpone() {
-this.ngxUiLoaderService.start();
+// this.ngxUiLoaderService.start();
     var flag;
     let jobJson: any[] = [];
     $("#tblPostponeApprove tr").each(function () {
@@ -4093,7 +4109,7 @@ this.ngxUiLoaderService.start();
           this.shipmasterService.ApprovePostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('Postpone status update successfully.')
-              this.ngxUiLoaderService.stop();
+              // this.ngxUiLoaderService.stop();
               this.selectionPost = [];
               this.closePostponeApprove();
               this.loadJobPostpone(0);
@@ -4236,6 +4252,8 @@ this.ngxUiLoaderService.start();
     this.atfm.vesselId.setValue(this.VesselsId);
     let formValues = form.value;
     formValues.jobPostponeId = this.JobPostponeId;
+
+    this.ngxUiLoaderService.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -4245,7 +4263,9 @@ this.ngxUiLoaderService.start();
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
-          this.swal.success('Added successfully.'); this.CloseAttachmentFrm();
+          this.swal.success('Added successfully.'); 
+          this.ngxUiLoaderService.stop();          
+          this.CloseAttachmentFrm();
           (document.getElementById('collapse9') as HTMLElement).classList.remove("show");
           this.loadattachment(0);
           this.myFiles.length === 0;
@@ -4253,6 +4273,7 @@ this.ngxUiLoaderService.start();
         }
         else if (res.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           // this.clearattachmentfrm(); 
           (document.getElementById('collapse9') as HTMLElement).classList.remove("show");
           this.CloseAttachmentFrm(); this.loadattachment(0);
@@ -4269,6 +4290,7 @@ this.ngxUiLoaderService.start();
 
         }
       });
+      this.ngxUiLoaderService.stop();
   }
 
 
@@ -4446,10 +4468,10 @@ this.ngxUiLoaderService.start();
   //#region  Excel
 
   generateExcelDirect() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
-    }
-    else {
+    // if (this.VesselId <= 0) {
+    //   this.swal.info("Please select vessel to get maintenance details.")
+    // }
+    // else {
       this.ngxUiLoaderService.start();
       this.isDirectSearch = false;
       this.nowDate = new Date();
@@ -4493,11 +4515,11 @@ this.ngxUiLoaderService.start();
 
           });
       }
-    }
+    // }
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4519,10 +4541,10 @@ this.ngxUiLoaderService.start();
     this.ngxUiLoaderService.stop();
   }
   generateExcelMtoPlan() {
-    if (this.VesselId <= 0) {
-      this.swal.info("Please select vessel to get maintenance details.")
-    }
-    else {
+    // if (this.VesselId <= 0) {
+    //   this.swal.info("Please select vessel to get maintenance details.")
+    // }
+    // else {
       this.ngxUiLoaderService.start();
       this.nowDate = new Date();
       this.date = new Date();
@@ -4564,7 +4586,7 @@ this.ngxUiLoaderService.start();
               this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
           });
       }
-    }
+    // }
   }
   onPageChangeDirect(event: any) {
     if (event == undefined) {
@@ -4905,15 +4927,19 @@ this.ngxUiLoaderService.start();
   //   remarks = remarks.replace(/\s*-\s*/g, '<br>- ');
   //   return remarks;
   // }
-  formatRemarks(remarks: string): string {
-    if (!remarks) return '';
+  // formatRemarks(remarks: string): string {
+  //   if (!remarks) return '';
 
-    // Break input by dash and trim each part
-    const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
+  //   // Break input by dash and trim each part
+  //   const parts = remarks.split('-').map(part => part.trim()).filter(part => part);
 
-    // Rebuild with each item on new line prefixed by dash
-    return parts.map(part => `- ${part}`).join('<br>');
-  }
+  //   // Rebuild with each item on new line prefixed by dash
+  //   return parts.map(part => `- ${part}`).join('<br>');
+  // }
+   formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
+}
   formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = ('0' + (date.getMonth() + 1)).slice(-2);
@@ -4936,10 +4962,10 @@ this.ngxUiLoaderService.start();
 
       });
 
-
-
   }
 
 
-
+trackByFn(index: number, item: any) {
+  return item.jobForcastId; // or unique identifier
+}
 }

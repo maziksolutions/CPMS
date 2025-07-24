@@ -12,6 +12,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-category-master',
@@ -38,6 +39,7 @@ export class CategoryMasterComponent implements OnInit {
   neworderarray: any[];
   typefrm: FormGroup;
   rights:RightsModel;
+  first: number = 0;
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService,
     private swal: SwalToastService,
@@ -100,7 +102,9 @@ export class CategoryMasterComponent implements OnInit {
       })
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
       // this.pageChanged(this.pageEvent);
     }
@@ -117,9 +121,16 @@ export class CategoryMasterComponent implements OnInit {
       .subscribe(response => {
         this.flag = status;
         this.dataSource = response.data;
-        this.PageTotal = response.total;
+      //  this.PageTotal = response.total;
         // this.dataSource.paginator = this.paginator;
+      //  this.clear();
+
+        this.PageTotal = response.total;
         this.clear();
+        if (response.total == 0) {
+          this.first = -1;
+        }
+
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
@@ -174,11 +185,12 @@ export class CategoryMasterComponent implements OnInit {
         }
         else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
           }
         }
         
       });
+      this.loader.stop();
   }
   clear() {
     this.typefrm.reset();
@@ -328,14 +340,25 @@ export class CategoryMasterComponent implements OnInit {
 
         });
   }
+
   onPageChange(event: any) {
     if (event == undefined) {
-
     }
     else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadData(this.flag);
     }
-}
+  }
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+
+  loadDataCategoryToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+
 }

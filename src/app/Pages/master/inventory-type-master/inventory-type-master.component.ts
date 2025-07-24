@@ -12,6 +12,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-inventory-type-master',
@@ -27,6 +28,8 @@ export class InventoryTypeMasterComponent implements OnInit{
   rights: RightsModel; searchForm: FormGroup; currentPage = 0; page: number = 1;
   deletetooltip: any;   hierarchyComp: boolean = false;
   @ViewChild('searchInput') searchInput: ElementRef;
+  first: number = 0;
+
   constructor(private fb: FormBuilder, public dialog: DialogService, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService
     , private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
@@ -100,6 +103,9 @@ export class InventoryTypeMasterComponent implements OnInit{
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
+         if (response.total == 0) {
+          this.first = -1;
+        }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
@@ -131,11 +137,11 @@ export class InventoryTypeMasterComponent implements OnInit{
         }
         else {
     (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
-
       });
+      this.loader.stop();
   }
   resetform() {
     this.InventoryTypefrm.reset();
@@ -245,7 +251,9 @@ export class InventoryTypeMasterComponent implements OnInit{
     }
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+    // this.page = 1; 
+    this.pageNumber = 0;
+    this.first = 0;
     this.loaddata(this.flag);
     // this.pageChanged(this.pageEvent);
   }
@@ -309,4 +317,18 @@ export class InventoryTypeMasterComponent implements OnInit{
       data = [{ InventoryTypeCode: '', InventoryType: '', Consumables: '',hierarchyComponent:'',Description: '' }];
     this.exportExcelService.LoadSheet(data, 'InventoryLoadSheet', 'Inventory Load Sheet', 3);
   }
+
+
+  //#region Pagination
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataInventoryTypeToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
+
 }

@@ -411,7 +411,8 @@ get spfm() { return this.searchFormSpareParts.controls }
         })
   }
   onSubmit() {
-    this.loader.start();
+    // debugger
+    // this.loader.start();
   var message = "";
  if(this.fm.componentConditionId.value=='' ){
    $("#componentCondition").addClass('ng-invalid');
@@ -467,6 +468,7 @@ get spfm() { return this.searchFormSpareParts.controls }
          this.swal.error('Maintenance is counter based, so please add current counter value.')
        }
        else {
+        this.loader.start();
          const formData = new FormData();
          if (this.WorkOrderId > 0)
            this.workOrderForm.controls.workOrderId.setValue(this.WorkOrderId);
@@ -493,10 +495,11 @@ get spfm() { return this.searchFormSpareParts.controls }
              }
              else {
                   (error) => {
-                  this.loader.stop();
+                  // this.loader.stop();
                 }
              }
            });
+           this.loader.stop();
        }
      }
    }
@@ -657,7 +660,7 @@ get spfm() { return this.searchFormSpareParts.controls }
     this.myFiles = [];this.listOfFiles= [];
   }
   submitattachmentfrm(form: any) {
-    this.loader.start();
+ 
     if (this.WorkOrderId == 0) {
       this.swal.error('Firstly please add (select) the maintenance ');
       return;
@@ -669,6 +672,7 @@ get spfm() { return this.searchFormSpareParts.controls }
     let formValues = form.value;
     formValues.workOrderId = this.WorkOrderId;
     formValues.vesselId = this.VesselId;
+    this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -700,10 +704,11 @@ get spfm() { return this.searchFormSpareParts.controls }
         }
         else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
 
   clearattachmentfrm() {
@@ -1076,6 +1081,8 @@ if($('#rob' + shipSpareId).val()<0){
         this.swal.error("The nagetive value is not allowed.please check the data.");
         return;
       }
+
+       this.loader.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(WorkOrderSparesJson));
       this.shipmasterService.WorkOrderSpareSubmit(formData).subscribe(data => {
@@ -1085,7 +1092,14 @@ if($('#rob' + shipSpareId).val()<0){
           this.LoadWorkOrderSpares(this.spareflag);
           this.loadComponentSpare(this.shipCompoId);
         }
-      })
+
+        else {
+          (error) => {
+        //  this.loader.stop();
+        }
+        }
+      });
+      this.loader.stop();
     }
   }
 

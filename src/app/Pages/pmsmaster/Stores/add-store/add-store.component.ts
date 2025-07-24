@@ -254,10 +254,11 @@ this.loadunits();
           }
           else {
                 (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
         });
+        this.loader.stop();
     }
   
     UpdateStoreData(id) {
@@ -318,7 +319,7 @@ this.loadunits();
       }
       
       submitattachmentfrm(form: any) {
-        this.loader.start();
+       
         if(this.StoreId ==0)
         {
           this.swal.error('Firstly please add (select) the maintenance ');
@@ -336,6 +337,8 @@ this.loadunits();
         this.atfm.attachmentLinkingId.setValue(0);
         let formValues = form.value;
         formValues.maintenanceId = this.StoreId;
+
+         this.loader.start();
         const fmdata = new FormData();
         fmdata.append('data', JSON.stringify(formValues));
       //   if (this.fileToUpload != null) {
@@ -366,10 +369,11 @@ this.loadunits();
             }
             else {
                   (error) => {
-                  this.loader.stop();
+                //  this.loader.stop();
         }
             }
           });
+          this.loader.stop();
       }
       clearattachmentfrm(){
       this.myFiles = [];this.listOfFiles= [];

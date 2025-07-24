@@ -13,7 +13,7 @@
                 <form [formGroup]="searchForm" >
                 <div class="form-inline float-end mt-2">
                     <select class="form-control form-small form-select" formControlName="status" #docStatus
-                        (change)="loadData($any($event.target).value)">
+                        (change)="loadDataReasonToStatus($any($event.target).value)">
                         <option selected="" value="0">Active Data</option>
                         <option value="1">Archive Data</option>
                         <option value="2">All Data</option>

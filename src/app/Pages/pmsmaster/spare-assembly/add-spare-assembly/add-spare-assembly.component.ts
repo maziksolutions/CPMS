@@ -158,11 +158,12 @@ onSubmit(form: any) {
       }
       else {
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
       }
       
     });
+    this.loader.stop();
 }
 Updatesttachment(id) {
   (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
@@ -199,7 +200,7 @@ addAttachmentCollapse(){
   this.myFiles = [];this.listOfFiles= [];
 }
 submitattachmentfrm() {
-  this.loader.start();
+ 
   if(this.SpareAssemblyId ==0 || this.SpareAssemblyId==undefined)
   {
     this.swal.error('Please add (select) the SpareAssembly.');
@@ -209,7 +210,10 @@ submitattachmentfrm() {
     this.swal.error('Please add attachment.');
     return;
   }
+
   this.sfm.tablePkeyId.setValue(this.SpareAssemblyId);
+
+   this.loader.start();
   const fmdata = new FormData();
   fmdata.append('data', JSON.stringify( this.attachmentfrm.value));
   if (this.fileToUpload != null) {
@@ -250,10 +254,11 @@ submitattachmentfrm() {
       }
       else {
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
       }
     });
+    this.loader.stop();
 }
 
 Deleteattachment() {

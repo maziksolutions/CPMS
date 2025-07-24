@@ -64,7 +64,7 @@
     <div class="card-body" id="items">
 <p-table #dt1 [lazy]="true" [customSort]="true"
 [virtualScroll]="true" [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" 
-dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortField"
+dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortField"
   [sortOrder]="sortOrder"
   (onSort)="onSort($event)"
                   responsiveLayout="stack"
@@ -87,11 +87,16 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortF
                             </div>      
                           </th>
           
-                      <th pSortableColumn="workOrderNo" pResizableColumn >
+                      <!-- <th pSortableColumn="workOrderNo" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Work Order Number
-                          <!-- <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter> -->
                           <p-sortIcon field="workOrderNo"></p-sortIcon>
+                        </div>      
+                      </th> -->
+                      <th pSortableColumn="jobCode" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Job Number
+                          <p-sortIcon field="jobCode"></p-sortIcon>
                         </div>      
                       </th>
                       <th pSortableColumn="jobName" pResizableColumn >
@@ -156,8 +161,8 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortF
                       <td>
                         {{data.vesselName}}
                     </td>
-                    <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom" >
-                        <span>{{data.workOrderNo}}</span>
+                    <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom" >
+                        <span>{{data.jobCode}}</span>
                     </td>
                     <td pTooltip="{{data.jobName}}" tooltipPosition="bottom" >
                         <span>{{data.jobName}}</span>
@@ -199,7 +204,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortF
                   </ng-template>
                 </p-table>
                 <div *ngIf="SimplePagination == 'Yes'" class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" (onPageChange)="onPageChange($event); onChangePage($event)" [first]="first" [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
                 </div>
                 <div *ngIf="SearchPagination == 'Yes'" class="flex justify-content-center">
                   <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSearch}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rowsSearch"  [totalRecords]="this.PageTotalSearch" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
@@ -1059,6 +1064,30 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="rows" [sortField]="sortF
     </div>
   </div>
   <hr>
+<div class="row g-3 mb-3" >
+    <div class="col-sm">      
+      <fieldset class="form-group mb-0">
+        <select class="form-control form-small form-select" id="otherColumns"  formControlName="columnName">
+          <option value="" selected="" disabled>Select Column</option>
+          <option value="ComponentCondition">Component Condition</option>
+          <option value="symptoms">Symptoms of component</option>
+            <option value="MaintenanceCause">Maintenance Cause</option>
+          <option value="OverDueRemarks">Overdue Remarks</option>
+           <option value="CompletionRemarks">Completion Remarks</option>
+        </select>
+      </fieldset>
+ </div>   
+
+
+  <div class="col-sm">
+              <!-- <label>Frequency</label> -->
+   <fieldset class="form-group mb-0">
+    <input class="form-control form-small" min="0" type="text" placeholder="searchText"
+     formControlName="searchText">
+     </fieldset>
+    </div>
+  </div>
+
     <div class="float-end">
       <button type="submit" class="btn btn-primary m-r-5" data-bs-toggle="offcanvas" >Search</button>
       <button type="button" (click)="ResetSearch()" class="btn btn-secondary">Reset</button>

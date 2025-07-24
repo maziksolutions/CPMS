@@ -12,6 +12,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $: any;
 @Component({
   selector: 'app-defect-type',
@@ -30,6 +31,8 @@ export class DefectTypeComponent implements OnInit{
   rows: number = 200; page: number = 1;categories: any[];
   selection: any[]; PageTotal: any;
   selectedIndex: number;
+  first: number = 0;
+
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,private typemasterService: TypemasterService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
@@ -102,6 +105,9 @@ loadCategories(){
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
+        if (response.total == 0) {
+          this.first = -1;
+        }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
@@ -134,11 +140,11 @@ loadCategories(){
         }
         else {
               (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
-
       });
+      this.loader.stop();
   }
   Updatedata(id) {
     this.selectedIndex = id;
@@ -232,7 +238,9 @@ loadCategories(){
 
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+  //  this.page = 1; 
+    this.pageNumber = 0;
+    this.first = 0;
     this.loadData(this.flag);
   }
   clearSearchInput() {
@@ -307,6 +315,19 @@ loadCategories(){
       this.pageNumber = event.page;
       this.loadData(this.flag);
     }
+  }
+
+  //#region Pagination 22.07.2025
+
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataDefectTypeToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
   }
 }
 

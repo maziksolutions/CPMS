@@ -138,11 +138,13 @@ console.log(error);
            this.loader.stop();
         }
         else {
-                  (error) => {
-          this.loader.stop();
+        
+        (error) => {
+          
         }
         }
       });
+      this.loader.stop();
   }
 
   cancelEditComponent()
@@ -282,6 +284,8 @@ console.log(error);
         return;
       }
       this.afm.tablePkeyId.setValue(this.ReferenceId);
+
+      this.loader.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify( this.attachmentfrm.value));
       if (this.fileToUpload != null) {
@@ -319,11 +323,12 @@ console.log(error);
              this.loader.stop();
           }
           else {
-                    (error) => {
-          this.loader.stop();
+          (error) => {
+          
         }
           }
         });
+        this.loader.stop();
     }
     Deleteattachment() {
       var message = ""

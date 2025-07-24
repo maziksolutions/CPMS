@@ -185,12 +185,12 @@ console.log(error);
           //this.loadData(0);
         }
         else {
-            (error) => {
-          this.loader.stop();
+        (error) => {
+          
         }
-        }
-        
+        }        
       });
+      this.loader.stop();
   }
   cancelEditComponent()
   {
@@ -373,6 +373,8 @@ submitattachmentfrm() {
     return;
   }
    this.afm.tablePkeyId.setValue(this.ShipSpareAssemblyId);
+
+   this.loader.start();
   const fmdata = new FormData();
   fmdata.append('data', JSON.stringify( this.attachmentfrm.value));
   if (this.fileToUpload != null) {
@@ -383,6 +385,7 @@ submitattachmentfrm() {
     .subscribe(res => {
       if (res.message == "data added") {
        this.swal.success('Added successfully.');
+       this.loader.stop();
        this.clearattachmentfrm();
        this.removeSelectedFile(0);
        this.loadattachment(0);
@@ -394,7 +397,9 @@ submitattachmentfrm() {
       }
       else if (res.message == "updated") {
         this.swal.success('Data has been updated successfully.'); 
-        this.clearattachmentfrm(); this.loadattachment(0);   
+        this.clearattachmentfrm(); 
+        this.loader.stop();
+        this.loadattachment(0);   
         this.myFiles.length === 0;  
         this.fileInput.nativeElement.value = null;
        // this.router.navigateByUrl('/master/spareAssembly');          
@@ -409,6 +414,7 @@ submitattachmentfrm() {
 
       }
     });
+    this.loader.stop();
 }
 
 clearattachmentfrm(){

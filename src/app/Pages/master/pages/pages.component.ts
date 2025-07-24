@@ -11,6 +11,7 @@ import { configurationEnum, moduleEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $: any;
 @Component({
   selector: 'app-pages',
@@ -44,6 +45,7 @@ export class PagesComponent implements OnInit{
   rows: number = 200;
   rowsAlarmNotif: number = 20;
   rowsAlarm: number = 20;
+  first: number = 0;
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private router: Router, private loader: NgxUiLoaderService,) { }
@@ -144,6 +146,9 @@ loadData(status: number) {
       this.dataSource = response.data;
       this.PageTotal = response.total;
       this.clear();
+      if (response.total == 0) {
+          this.first = -1;
+        }
       // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
       (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       // (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
@@ -178,11 +183,11 @@ onSubmit(form: any) {
       }
       else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
       }
-
     });
+    this.loader.stop();
 }
 Updatedata(id) {
   this.selectedIndex = id;
@@ -276,7 +281,9 @@ UnArchiveData(){
 
 }
 applyFilter() {
-  this.page = 1; this.pageNumber = 0;
+  //this.page = 1; 
+  this.pageNumber = 0;
+  this.first = 0;
   this.loadData(this.flag);
 }
 
@@ -494,6 +501,7 @@ this.sfman.keyword.setValue('');
     }
   }
   onSubmitNotification(form: any) {
+    this.loader.start();
     // var data = $("#summernote").val();
     this.afm.emailTemplate.setValue(this.afm.emailTemplate.value);
     this.afm.pageId.setValue(this.PageId);
@@ -501,28 +509,31 @@ this.sfman.keyword.setValue('');
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clearNotification();
           this.loadNotificationData(0);
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clearNotification();
           this.loadNotificationData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
           this.loadNotificationData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
           this.loadNotificationData(0);
         }
         else {
-
         }
-
       });
+      this.loader.stop();
   }
 
 
@@ -714,33 +725,37 @@ this.sfman.keyword.setValue('');
 }
   
   onSubmitAlert() {
+    this.loader.start();
     this.pageAlertFrm.controls.pageId.setValue(this.PageId);
     this.userManagementService.addPageAlert(this.pageAlertFrm.value)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.clearAlerts();
           this.loadAlertData(0);
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.clearAlerts();
           this.loadAlertData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
           this.loadAlertData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
           this.loadAlertData(0);
         }
         else {
-
         }
-
       });
+      this.loader.stop();
   }
 
 
@@ -786,5 +801,18 @@ this.sfman.keyword.setValue('');
     this.loadData(this.flag);
     }
 }
+
+//#region Pagination 22.07.2025
+
+onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataPagesToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 
 }

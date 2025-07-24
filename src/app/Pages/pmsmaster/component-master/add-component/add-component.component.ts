@@ -12,6 +12,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let $,Swal: any;
 @Component({
   selector: 'app-add-component',
@@ -61,6 +62,11 @@ export class AddComponentComponent implements OnInit{
 
   rows: number = 200;
   PageTotalAttach: any;
+
+  firstSpareLinked: number = 0;
+  firstComponentLinked: number = 0;
+  firstMaintenanceLinked: number = 0;
+
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,
     private pmsService: PmsgroupService, private unitService: UnitmasterService, private typeService: TypemasterService,
@@ -406,7 +412,9 @@ export class AddComponentComponent implements OnInit{
     this.loadComponentList();
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+  //  this.page = 1; 
+    this.pageNumber = 0;
+    this.firstSpareLinked = 0;
     this.loadComponentSpare(this.flag);
   }
   clearSearchInput() {
@@ -444,11 +452,12 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSubmit() {
-    this.loader.start();
+    
     if (this.fm.quantity.value <= 0) {
       this.swal.info('Quantity value could not be in negative .Please check..');
       return;
     }
+    this.loader.start();
     const formData = new FormData();
     if (this.ComponentId > 0)
       this.componentForm.controls.componentId.setValue(this.ComponentId);
@@ -481,10 +490,11 @@ export class AddComponentComponent implements OnInit{
         }
         else {
               (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+      this.loader.stop();
   }
 
   UpdateComponentData(id) {
@@ -513,6 +523,10 @@ export class AddComponentComponent implements OnInit{
         this.flag = status;
         this.dataSpareSource = response.data;
         this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.firstSpareLinked = -1;
+        }
 
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       },
@@ -620,11 +634,12 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSpareLinkSubmit() {
-    this.loader.start();
+    
     if (this.spares.length <= 0) {
       this.swal.error('There is no spare under this spare assembly');
       return;
     }
+    this.loader.start();
     const formData = new FormData();
     if (this.ComponentId > 0) {
       this.spareLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -656,11 +671,12 @@ export class AddComponentComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
 
         });
+        this.loader.stop();
     }
   }
   clear() {
@@ -689,6 +705,16 @@ export class AddComponentComponent implements OnInit{
       inventoryName: item.spares?.inventoryName, inventoryCode: item.spares?.inventoryCode, component: item.components?.componentName, drawingNo: item.drawingNo, modelNo: item.modelNo, partNo: item.partNo, drawingPosition: item.drgPosition
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Component-Spare Parts', 'Component-Spare Parts');
+  }
+
+    onChangePage(event: PaginatorState) {
+    this.firstSpareLinked = event.first ?? 0;
+  }  
+
+  loadDataComponentSpareToStatus(value: number) {
+    this.pageNumber = 0;
+    this.firstSpareLinked = 0;
+    this.loadComponentSpare(value);
   }
 
   //#endregion
@@ -736,6 +762,10 @@ export class AddComponentComponent implements OnInit{
         this.componentFlag = status;
         this.dataSource = response.data;
         this.PageTotal2 = response.total;
+
+         if (response.total == 0) {
+          this.firstComponentLinked = -1;
+        }
 
         (document.getElementById('collapse2') as HTMLElement).classList.remove("show");
       },
@@ -841,12 +871,13 @@ export class AddComponentComponent implements OnInit{
   }
 
   onComponentLinkSubmit() {
-    this.loader.stop();
+   
     const numSelected = this.dataSourceComp.filter((val) => this.selectionComp?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no child component selected');
       return;
     }
+     this.loader.stop();
     const formData = new FormData();
     if (this.ComponentId > 0) {
       this.CompLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -885,11 +916,11 @@ export class AddComponentComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
           }
-
         });
+         this.loader.stop();
     }
   }
   clearLink() {
@@ -926,7 +957,24 @@ export class AddComponentComponent implements OnInit{
     this.csfm.keyword.setValue('');
     this.applyComponentLinksFilter()
   }
+
+  //#region Pagination 22.07.2025
+
+    onChangePageComponentLink(event: PaginatorState) {
+    this.firstComponentLinked = event.first ?? 0;
+  }
+  
+
+  loadDataComponentLinkToStatus(value: number) {
+    this.pageNumber = 0;
+    this.firstComponentLinked = 0;
+    this.loadComponentLink(value); 
+  }
+
+
+
   //#endregion
+  
   //#region Attachment
   loadattachment(status: number) {
     this.selectionattachment=[];
@@ -981,7 +1029,7 @@ export class AddComponentComponent implements OnInit{
     this.atfm.attachmentLinkingId.setValue(0);
     let formValues = form.value;
     formValues.componentId = this.ComponentId;
-
+ this.loader.stop();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     //   if (this.fileToUpload != null) {
@@ -1011,10 +1059,11 @@ export class AddComponentComponent implements OnInit{
         }
         else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
       });
+       this.loader.stop();
   }
   clearattachmentfrm() {
     this.myFiles = []; this.listOfFiles = [];
@@ -1251,7 +1300,8 @@ export class AddComponentComponent implements OnInit{
         .subscribe((response) => {
           this.jobFlag = status;
           this.dataJobSource = response.data;
-          this.totallink = response.data.length; 
+          this.totallink = response.data.length;
+                    
           (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
         },
           (error) => {
@@ -1357,12 +1407,13 @@ export class AddComponentComponent implements OnInit{
     }
   
     onComponentJobLinkSubmit() {
-      this.loader.start();
+     
       const numSelected = this.dataSourceLinkedJob.filter((val) => this.selectionLinkJob?.includes(val));
       if (numSelected.length <= 0) {
         this.swal.error('There is no maintenance job selected');
         return;
       }
+       this.loader.start();
       const formData = new FormData();
       if (this.ComponentId > 0) {
         this.JobLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -1398,11 +1449,11 @@ export class AddComponentComponent implements OnInit{
             }
             else {
                 (error) => {
-                this.loader.stop();
+              //  this.loader.stop();
               }
-            }
-  
+            }  
           });
+           this.loader.stop();
       }
     }
     clearJobLink() {

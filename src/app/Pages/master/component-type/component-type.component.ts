@@ -12,6 +12,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 declare let Swal, PerfectScrollbar: any;declare let $: any;
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 @Component({
   selector: 'app-component-type',
   templateUrl: './component-type.component.html',
@@ -24,6 +25,8 @@ export class ComponentTypeComponent implements OnInit{
   selection :any[];rights:RightsModel; searchForm: FormGroup;deletetooltip:any;page: number = 1;
   selectedIndex: any;  rows: number = 200;
   PageTotal: any; 
+  first: number = 0;
+
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,public dialog: DialogService,
@@ -96,9 +99,11 @@ export class ComponentTypeComponent implements OnInit{
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
-          this.PageTotal = response.total;
-          
+          this.PageTotal = response.total;          
           this.clear();
+           if (response.total == 0) {
+          this.first = -1;
+        }
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -131,11 +136,11 @@ export class ComponentTypeComponent implements OnInit{
           }
           else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
-          }
-          
+          }          
         });
+        this.loader.stop();
     }
     Updatedata(id) {
       this.selectedIndex=id;
@@ -229,7 +234,9 @@ export class ComponentTypeComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
       //this.pageChanged(this.pageEvent);
     }
@@ -304,4 +311,19 @@ export class ComponentTypeComponent implements OnInit{
           }
         });
   }
+
+
+  //#region Pagination 22.07.2025
+
+    onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataComponentTypeToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+
 }

@@ -13,6 +13,7 @@ import { moduleEnum, shipMasterEnum } from '../../Shared/rights-enum';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 
 declare let Swal,$: any;
 @Component({
@@ -29,6 +30,9 @@ export class PositionmasterComponent implements OnInit{
   vessels: any;
   pageNumber: number = 0;
   rows: number = 200;
+
+  first: number = 0;
+
   constructor(private fb: FormBuilder,private router: Router,public dialog: DialogService,
     private positionService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
 
@@ -109,7 +113,9 @@ export class PositionmasterComponent implements OnInit{
       filteredData() {
         this.VesselId = this.sfm.vesselId.value;
         // localStorage.setItem('searchVessel', this.VesselId)
-        this.page = 1; this.pageNumber = 0;
+      //  this.page = 1; 
+        this.pageNumber = 0;
+        this.first = 0;
         this.loaddata(this.flag);
       }
       // loadVessels() {
@@ -138,11 +144,16 @@ export class PositionmasterComponent implements OnInit{
             this.PageTotal = response.total;
             this.parentSource = response.data;
             this.clear();
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
+
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
           });
       }
       onSubmit(form: any) {
-        this.loader.start();
+       
         if (this.sfm.vesselId.value == null || this.sfm.vesselId.value == 0) {
           this.swal.error('Please select the Ship then click on save button');
           // this.close();
@@ -154,6 +165,7 @@ export class PositionmasterComponent implements OnInit{
         if (this.VesselId > 0) {
           this.fm.vesselId.setValue(this.VesselId);
         }
+         this.loader.start();
         this.positionService.addPosition(form.value)
           .subscribe(data => {
             if (data.message == "data added") {
@@ -180,10 +192,11 @@ export class PositionmasterComponent implements OnInit{
             }
             else {
                   (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
             }
           });
+           this.loader.stop();
       }
       resetform() {
         this.positionfrm.reset();
@@ -360,4 +373,17 @@ export class PositionmasterComponent implements OnInit{
         this.loaddata(this.flag);
         }
     }
+
+
+    //#region Pagination 23.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataCategoryToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
 }

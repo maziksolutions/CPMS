@@ -9,7 +9,7 @@
             </div>
             <div class="col-lg-9"><form [formGroup]="searchForm" >
                 <div class="form-inline float-end mt-2">
-                    <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadData($any($event.target).value)">
+                    <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadDataJobGroupToStatus($any($event.target).value)">
                         <option selected="" value="0">Active Data</option>
                         <option value="1">Archive Data</option>
                         <option value="2">All Data</option>
@@ -93,11 +93,14 @@
 <div class="card mb-3">
 
     <div class="card-body">
-              <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="jobGroup" [resizableColumns]="true" [rows]="200"
+              <!-- <p-table #dt1 [value]="dataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="jobGroup" [resizableColumns]="true" [rows]="200"
               responsiveLayout="stack"
               styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                [(selection)]="selection" 
-              >
+              > -->
+              <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="jobGroup" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
                 <ng-template pTemplate="header">
                   <tr>
                     <th style="width:50px !important;">
@@ -142,7 +145,11 @@
                 </ng-template>
               </p-table>
               <div class="flex justify-content-center">
-                <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                 <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
         </div>
     </div>
 </div>

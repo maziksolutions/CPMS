@@ -289,11 +289,12 @@ console.log(error);
       }
       else {
             (error) => {
-          this.loader.stop();
+         
         }
 
       }
     });
+     this.loader.stop();
   }
   onSubmit() {
     this.loader.start();
@@ -329,10 +330,11 @@ console.log(error);
         }
         else {
               (error) => {
-          this.loader.stop();
+          
         }
         }
       });
+      this.loader.stop();
   }
   ComponentfilteredData() {
     this.page = 1; this.pageNumber = 0;
@@ -463,7 +465,7 @@ addAttachmentCollapse(){
 }
 
   submitattachmentfrm(form: any) {
-    this.loader.start();
+   
     if(this.ShipSpareId ==0)
     {
       this.swal.error('Please add (select) the maintenance ');
@@ -477,6 +479,8 @@ addAttachmentCollapse(){
     formValues.shipSpareId = this.ShipSpareId;
     formValues.tablePkeyId = this.ShipSpareId;
     // this.attachmentfrm.controls.tablePkeyId.setValue(this.ShipSpareId);
+
+     this.loader.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
@@ -510,10 +514,11 @@ addAttachmentCollapse(){
         }
         else {
               (error) => {
-                  this.loader.stop();
+                 
                 }
         }
       });
+       this.loader.stop();
   }
   clearattachmentfrm(){
     this.myFiles = [];this.listOfFiles= [];

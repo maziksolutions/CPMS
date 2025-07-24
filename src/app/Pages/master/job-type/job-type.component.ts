@@ -11,6 +11,7 @@ import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-job-type',
@@ -31,6 +32,8 @@ export class JobTypeComponent implements OnInit {
   rows: number = 200;
   // selection = new SelectionModel<any>(true, []);
   selection: any[];
+
+  first: number = 0;
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
@@ -108,6 +111,9 @@ export class JobTypeComponent implements OnInit {
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
+         if (response.total == 0) {
+          this.first = -1;
+        }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
@@ -140,12 +146,11 @@ export class JobTypeComponent implements OnInit {
         }
         else {
           (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
-
         }
-
       });
+      this.loader.stop();
   }
   Updatedata(id) {
     this.selectedIndex = id;
@@ -245,7 +250,9 @@ export class JobTypeComponent implements OnInit {
 
   }
   applyFilter() {
-    this.page = 1; this.pageNumber = 0;
+  //  this.page = 1; 
+    this.pageNumber = 0;
+    this.first = 0;
     this.loadData(this.flag);
     // this.onPageChange(event);
   }
@@ -325,4 +332,19 @@ export class JobTypeComponent implements OnInit {
       }
     });
   }
+
+
+  //#region Pagination
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataJobTypeToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+
 }

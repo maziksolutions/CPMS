@@ -11,6 +11,7 @@ import { Keys } from '../../Shared/localKeys';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal,$: any;
 @Component({
   selector: 'app-component-condition',
@@ -26,6 +27,8 @@ export class ComponentConditionComponent implements OnInit{
    rows: number = 200;   page: number = 1;
    selection:any[]; PageTotal: any;
    selectedIndex: number;
+   first: number = 0;
+
    constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService,public dialog: DialogService, private swal: SwalToastService
@@ -82,6 +85,9 @@ export class ComponentConditionComponent implements OnInit{
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
+          if (response.total == 0) {
+          this.first = -1;
+        }
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -114,11 +120,11 @@ export class ComponentConditionComponent implements OnInit{
           }
           else {
                (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
-          }
-          
+          }          
         });
+        this.loader.stop();
     }
     Updatedata(id) {
       this.selectedIndex=id;
@@ -212,7 +218,9 @@ export class ComponentConditionComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+       this.first = 0;
       this.loadData(this.flag);
     }
     clearSearchInput(){
@@ -287,4 +295,18 @@ export class ComponentConditionComponent implements OnInit{
     this.loadData(this.flag);
     }
 }
+
+//#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataComponentToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+
 }

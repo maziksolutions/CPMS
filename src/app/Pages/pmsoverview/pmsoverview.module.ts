@@ -59,6 +59,7 @@ import { NgxUiLoaderModule } from 'ngx-ui-loader';
 import { SideNavService } from 'src/app/services/sidenavi-service';
 import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
 import { ScrollingModule } from '@angular/cdk/scrolling';
+import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -86,7 +87,8 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
     MaterialReceiptComponent,
     VesselMaterialListComponent,
     VesselMaterialCreateComponent,
-    MaxDetailsLineReqComponent
+    MaxDetailsLineReqComponent,
+    PMSDashboardComponent
   ],
   imports: [
     CommonModule,

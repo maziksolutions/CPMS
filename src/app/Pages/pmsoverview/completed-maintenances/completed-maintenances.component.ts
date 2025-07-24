@@ -18,6 +18,7 @@ import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { LazyLoadEvent } from 'primeng/api';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal,$: any;
 @Component({
   selector: 'app-completed-maintenances',
@@ -54,7 +55,7 @@ OperationalProcedureData: any;
 ProcedureReferenceData: any;
 sortField: string = '';
 sortOrder: number = 1; 
-
+  first: number = 0;
 FormattedFromDate:any;FormattedToDate:any
   constructor(private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private fb: FormBuilder,private router: Router,private swal: SwalToastService,private pmsGroupService: PmsgroupService,
     private vesselManagementService:VesselManagementService,private authStatusService: AuthStatusService,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,private unitmasterService: UnitmasterService,private ngxUiLoaderService: NgxUiLoaderService) { }
@@ -93,6 +94,7 @@ this.FormattedFromDate = this.formatDate(pastDate);
         type:['All'],
   sortField:[''],
 sortOrder:[''], 
+
       });
 
       this.maintenanceHistorySearchForm = this.fb.group({
@@ -113,6 +115,8 @@ sortOrder:[''],
         fleetId:[''],
         componentIds: [''],
         responsibilitySearch: [''],
+        columnName:[''],
+        searchText:['']
       });
 
       this.dropdownComponentSetting = {
@@ -341,24 +345,31 @@ if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
       this.SimplePagination = 'Yes';
           this.dataSource = response.data;
         this.PageTotal = response.total;
+        if (response.total == 0) {
+          this.first = -1;
+        }
         this.ngxUiLoaderService.stop();
         });
         }
         }
         onPageChange(event: any) {
-          if (event == undefined) {
-      
-          }
-          else {
-          this.rows =  event.rows;
-          this.pageNumber =  event.page;
-          this.loadLazyData(event);
-          }
-      }
+            if (event == undefined) {
+
+    }
+    else {
+    this.rows =  event.rows;
+    this.pageNumber =  event.page;
+    this.loadData(this.flag);
+    }
+  }
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
         filteredData() {
           this.VesselId = this.sfm.vesselId.value;
-         this.pageNumber = this.pageNumber;
-         this.rows = this.rows;
+         this.pageNumber = 0;
+         this.first = 0;
+        //  this.rows = this.rows;
          this.loadData(0);
        }
 
@@ -513,9 +524,10 @@ ResetSearch(){
   this.msfm.jobGroupId.setValue('');
   this.msfm.frequencyType.setValue('');
   this.msfm.frequency.setValue('');
+  this.msfm.columnName.setValue('');
+  this.msfm.searchText.setValue('');
   this.msfm.fromDate.setValue(this.FormattedFromDate);
   this.msfm.toDate.setValue(this.FormattedToDate);
-     
     this.ComponentCritical=false;
     this.MaintenanceCritical=false;
     this.msfm.filterType.setValue('9');
@@ -629,11 +641,14 @@ SideNavLoad(){
 
 //#endregion
 
-formatRemarks(remarks: string): string {
+// formatRemarks(remarks: string): string {
+//   if (!remarks) return '';
+//   return remarks.replace(/-\s*/g, '<br>- ');
+// }
+ formatRemarks(remarks: string): string {
   if (!remarks) return '';
-  return remarks.replace(/-\s*/g, '<br>- ');
+  return remarks.replace(/\/\*-\s*/g, '/*-<br>');
 }
-
 checkDates() {
   const fromDate = this.msfm.fromDate.value;
   const toDate = this.msfm.toDate.value;

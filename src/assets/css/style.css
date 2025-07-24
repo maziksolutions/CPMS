@@ -704,7 +704,7 @@ a:focus {
 }
 
 .form-small {
-    height: calc(1.5rem + 2px) !important;
+    height: calc(1.5rem + 0.125rem) !important;
 }
 
 .fc-col-header {

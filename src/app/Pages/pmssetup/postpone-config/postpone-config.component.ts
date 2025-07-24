@@ -14,6 +14,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal,$: any;
 @Component({
   selector: 'app-postpone-config',
@@ -35,6 +36,9 @@ export class PostponeConfigComponent implements OnInit{
   isRiskAssessment:boolean=false;
   pageNumber: number = 0;
   rows: number = 200;deletetooltip:any;
+
+   first: number = 0;
+
   constructor(private fb: FormBuilder,
     private swal: SwalToastService,public dialog: DialogService,private exportExcelService: ExportExcelService,private router:Router
     ,private userManagementService: UserManagementService,private hierarchyService: PMSHierarchyService,
@@ -87,9 +91,12 @@ export class PostponeConfigComponent implements OnInit{
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
-          this.PageTotal = response.total;
-  
+          this.PageTotal = response.total;  
           this.clear();
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
             (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
         });
     }
@@ -205,14 +212,17 @@ export class PostponeConfigComponent implements OnInit{
           // }
           else {
             (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
   
           }
         });
+        this.loader.stop();
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1;
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
 
@@ -377,4 +387,14 @@ export class PostponeConfigComponent implements OnInit{
           this.loadData(this.flag);
           }
       }
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataPostponeToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 }
