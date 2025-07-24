@@ -2337,11 +2337,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.reqData = this.fb.group({
         requisitionId: [formPart?.value.requisitionId || 0],
         descriptionData: [data, Validators.required],
-        originSite: [this.location, Validators.required],
+        originSite: [formPart?.value.originSite, Validators.required],
         vesselId: [formPart?.value.vesselId, Validators.required],
         orderTypeId: [formPart?.value.orderTypeId, Validators.required],
         orderReference: [this.saveValue, Validators.required],
-        savedIds: [this.savedIds, Validators.required],
+        savedIds: [(this.savedIds != null && this.savedIds !== '') ? this.savedIds : this.saveValue, Validators.required],
         departmentId: [formPart?.value.departmentId, Validators.required],
         priorityId: [formPart?.value.priorityId, Validators.required],
         projectNameCodeId: [formPart?.value.projectNameCodeId, Validators.required],
