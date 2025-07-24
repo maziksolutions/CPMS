@@ -156,9 +156,9 @@
 
                 <!-- <p-table #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"> -->
 
-                <p-table #dt1 [value]="dataSourcePMS" [rowHover]="true" [scrollable]="true"
+                <!-- <p-table #dt1 [value]="dataSourcePMS" [rowHover]="true" [scrollable]="true"
                   scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
-                  responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                  responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"> -->
 
                   <ng-template pTemplate="header">
                     <tr>
@@ -358,7 +358,7 @@
                     [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                 </div>
             </div>
-
+ </div>
             <div class="tab-pane fade" id="tab2" role="tabpanel">
               <div class="card-body" id="LineRowShow">
                 <!-- <p-table #tblCertificate [value]="dataSourceCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
@@ -366,7 +366,7 @@
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                         >  -->
 
-                <p-table #tblCertificate [value]="dataSourceCertificates" [rowHover]="true" [scrollable]="true"
+                <p-table #tblCertificate  *ngIf="this.activeTab=='tab2'"  [value]="dataSourceCertificates" [virtualScroll]="true" [rowHover]="true" [scrollable]="true"
                   scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true"
                   [rows]="200" responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
@@ -510,7 +510,7 @@
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                         > -->
 
-              <p-table #tblDefect [value]="dataSourceDefect" [rowHover]="true" [scrollable]="true"
+              <p-table #tblDefect *ngIf="this.activeTab=='tab3'" [value]="dataSourceDefect" [virtualScroll]="true"  [rowHover]="true" [scrollable]="true"
                 scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
                 responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
 
@@ -704,7 +704,7 @@
                   [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
               </div>
             </div>
-          </div>
+         
         </div>
       </div>
     </div>
