@@ -12,222 +12,235 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
-declare let Swal,$: any;
+declare let Swal, $: any;
 @Component({
   selector: 'app-component-condition',
   templateUrl: './component-condition.component.html',
   styleUrls: ['./component-condition.component.css'],
   providers: [DialogService]
 })
-export class ComponentConditionComponent implements OnInit{
+export class ComponentConditionComponent implements OnInit {
   @ViewChild('searchInput') searchInput: ElementRef;
   componentConditionForm: FormGroup; flag; pkey: number = 0;
-  dataSource:any[]; rights:RightsModel; searchForm: FormGroup;
-  deletetooltip:any; pageNumber: number = 0;
-   rows: number = 200;   page: number = 1;
-   selection:any[]; PageTotal: any;
-   selectedIndex: number;
-   first: number = 0;
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
+  deletetooltip: any; pageNumber: number = 0;
+  rows: number = 200; page: number = 1;
+  selection: any[]; PageTotal: any;
+  selectedIndex: number;
+  first: number = 0;
 
-   constructor(private fb: FormBuilder,
+  constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService,public dialog: DialogService, private swal: SwalToastService
-    ,private router:Router,private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
-    ngOnInit(): void {
+    private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
+    , private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
+  ngOnInit(): void {
 
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
-      };
-      this.selectedIndex=0;
-      this.componentConditionForm = this.fb.group({
-        componentConditionId: [0],
-        componentCondition: ['', [Validators.required]]
-      });
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: ['']
-      });
-      this.loadRights();
-      this.loadData(0);
-    }
-    get fm() { return this.componentConditionForm.controls };
-    get sfm() { return this.searchForm.controls };
-    loadRights(){
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.componentCondition).subscribe((response)=>{
-  if(response.status){
-  this.rights=response.data;
-  }else{
-    this.rights=new RightsModel(); 
-    this.rights.addRight=this.rights.ammendRight=this.rights.deleteRight=this.rights.importRight=this.rights.viewRight=false;
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    };
+    this.selectedIndex = 0;
+    this.componentConditionForm = this.fb.group({
+      componentConditionId: [0],
+      componentCondition: ['', [Validators.required]]
+    });
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+    this.loadRights();
+    this.loadData(0);
   }
-  if(!this.rights.viewRight){
-    alert('you dont have view right')
-    this.router.navigate(['welcome']);
+  get fm() { return this.componentConditionForm.controls };
+  get sfm() { return this.searchForm.controls };
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, registerNavEnum.componentCondition).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you dont have view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
   }
-      },(error)=>{
-  console.log(error);
-      })
-    } 
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.unitmasterService.getComponentConditionss(this.searchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-          this.clear();
-          if (response.total == 0) {
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.unitmasterService.getComponentConditionss(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+        if (response.total == 0) {
           this.first = -1;
         }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
-    onSubmit(form: any) {
-      this.loader.start();
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
+  onSubmit(form: any) {
+    debugger
+    this.loader.start();
+    try {
       this.unitmasterService.addComponentCondition(form.value)
         .subscribe(data => {
+
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
-            this.loader.stop();
+          //  this.loader.stop();
             this.clear();
             this.loadData(0);
           }
-  
+
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
-            this.loader.stop();
+          //  this.loader.stop();
             this.clear();
             this.loadData(0);
           }
+
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
-            this.loader.stop();
+          //  this.loader.stop();
             this.loadData(0);
           }
+
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
             this.loader.stop();
             this.loadData(0);
           }
-          else {
-               (error) => {
-        //  this.loader.stop();
-        }
-          }          
+
         });
-        this.loader.stop();
     }
-    Updatedata(id) {
-      this.selectedIndex=id;
-      (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
-      (document.getElementById('collapse1') as HTMLElement).classList.add("show");
-      this.unitmasterService.getComponentConditionById(id)
-        .subscribe((response) => {
-          if (response.status) {
-            $("html, body").animate({ scrollTop: 0  }, "fast");
-            this.componentConditionForm.patchValue(response.data);
-            this.pkey = response.data.componentConditionId;
-  
-          }
-        },
-          (error) => {
-  
-          });
+    catch (ex) {
+      debugger
+       console.error('Unexpected Error:', ex);
+       this.swal.error('An unexpected error occurred.');
+    //  this.loader.stop();
     }
-    DeleteData() {
-      var message = ""
-      var title = "";
-  
-      // if (this.flag == 1) {
-      //   message = "Un-archived successfully.";
-      //   title = "you want to un-archive data."
-      // }
-      // else {
-        message = "Archived successfully.";
-        title = "you want to archive data."
-  
-      // }
-      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-      if (numSelected.length > 0) {
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.unitmasterService.archiveComponentCondition(numSelected).subscribe(result => {
-              this.selection=[];
-              this.swal.success(message);
-              this.loadData(this.flag);
-            })
-          }
-        })
-      } else {
-        this.swal.info('Select at least one row');
-      }
+
+    finally{
+      debugger
+      this.loader.stop()
     }
-    UnArchiveData(){
-      var message = ""
-      var title = "";
-      // if (this.flag == 1) {
-        message = "Un-archived successfully.";
-        title = "you want to un-archive data."
-      // }
-      // else {
-      //   message = "Archived successfully.";
-      //   title = "you want to archive data."
-  
-      // }
-      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-      if (numSelected.length > 0) {
-  
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.unitmasterService.UnArchiveComponentCondition(numSelected).subscribe(result => {
-              this.selection=[];
-              this.swal.success(message);
-              this.loadData(this.flag);
-            })
-  
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
-  
-  
+  //  this.loader.stop();
+  }
+
+  Updatedata(id) {
+    this.selectedIndex = id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.unitmasterService.getComponentConditionById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          $("html, body").animate({ scrollTop: 0 }, "fast");
+          this.componentConditionForm.patchValue(response.data);
+          this.pkey = response.data.componentConditionId;
+
+        }
+      },
+        (error) => {
+
+        });
+  }
+  DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.unitmasterService.archiveComponentCondition(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
     }
-    applyFilter() {
+  }
+  UnArchiveData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.unitmasterService.UnArchiveComponentCondition(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+  applyFilter() {
     //  this.page = 1; 
-      this.pageNumber = 0;
-       this.first = 0;
-      this.loadData(this.flag);
-    }
-    clearSearchInput(){
-      this.sfm.keyword.setValue('');
-      this.applyFilter()
-   }
-   clear() {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(this.flag);
+  }
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
+  clear() {
     this.componentConditionForm.reset();
     this.componentConditionForm.controls.componentConditionId.setValue(0);
     (document.getElementById('abc') as HTMLElement).focus();
@@ -237,13 +250,13 @@ export class ComponentConditionComponent implements OnInit{
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
     this.unitmasterService.getComponentConditionss(this.searchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
@@ -264,7 +277,7 @@ export class ComponentConditionComponent implements OnInit{
     }
     else
       data = [{ componentCondition: '' }];
-    this.exportExcelService.LoadSheet(data, 'ComponentConditionLoadSheet', 'Component Condition Load Sheet',1);
+    this.exportExcelService.LoadSheet(data, 'ComponentConditionLoadSheet', 'Component Condition Load Sheet', 1);
   }
 
   close() {
@@ -277,7 +290,7 @@ export class ComponentConditionComponent implements OnInit{
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data: { modalTitle: "Import Component condition Master Data",tablename:"tblComponentCondition",columname:"ComponentCondition"},
+      data: { modalTitle: "Import Component condition Master Data", tablename: "tblComponentCondition", columname: "ComponentCondition" },
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {
@@ -290,23 +303,23 @@ export class ComponentConditionComponent implements OnInit{
 
     }
     else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadData(this.flag);
     }
-}
+  }
 
-//#region Pagination 22.07.2025
+  //#region Pagination 22.07.2025
 
   onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  
+
 
   loadDataComponentToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(value);
   }
 
 }

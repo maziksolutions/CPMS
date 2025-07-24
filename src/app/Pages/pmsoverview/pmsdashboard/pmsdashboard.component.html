@@ -133,7 +133,12 @@
                 <div class="tab-content border-top py-3" id="myTabContent">
                     <div class="tab-pane fade active show" id="tab1" role="tabpanel">
 
-<p-table #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+<!-- <p-table #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"> -->
+
+   <p-table #dt1 [value]="dataSourcePMS" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="defectId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+
                       <ng-template pTemplate="header">
                          <tr>
                           <th pSortableColumn="vesselName" pResizableColumn >
@@ -292,15 +297,23 @@
 </ng-template>
 </p-table>
 <div class="flex justify-content-center">
-   <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalPMS}} entries" (onPageChange)="onPageChangePMS($event)" [rows]="pmsRows"  [totalRecords]="this.PageTotalPMS" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+   <!-- <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalPMS}} entries" (onPageChange)="onPageChangePMS($event)" [rows]="pmsRows"  [totalRecords]="this.PageTotalPMS" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+    <p-paginator (onPageChange)="onPageChangePMS($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="pmsRows" [totalRecords]="this.PageTotalPMS" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
 </div>
                     </div>
 
                     <div class="tab-pane fade" id="tab2" role="tabpanel">
-<p-table #tblCertificate [value]="dataSourceCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
+<!-- <p-table #tblCertificate [value]="dataSourceCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                        >
+                        > -->
+
+      <p-table #tblCertificate [value]="dataSourceCertificates" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+
                         <ng-template pTemplate="header">
                           <tr>
                             <th pSortableColumn="vesselName" pResizableColumn >
@@ -420,15 +433,24 @@
                         </ng-template>
                       </p-table>
                       <div class="flex justify-content-center">
-                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalCertificate}} entries" (onPageChange)="onPageChangeCertificate($event)" [rows]="certificateRows"  [totalRecords]="this.PageTotalCertificate" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                          <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalCertificate}} entries" (onPageChange)="onPageChangeCertificate($event)" [rows]="certificateRows"  [totalRecords]="this.PageTotalCertificate" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                           <p-paginator (onPageChange)="onPageChangeCertificate($event); onChangePageCertificateNew($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="certificateRows" [totalRecords]="this.PageTotalCertificate" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
                   </div>
                     </div>
 
                     <div class="tab-pane fade" id="tab3" role="tabpanel">
-<p-table #tblDefect [value]="dataSourceDefect"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="defectRows"
+<!-- <p-table #tblDefect [value]="dataSourceDefect"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="defectRows"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                        >
+                        > -->
+
+      <p-table #tblDefect [value]="dataSourceDefect" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="defectId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" >
+
                           <ng-template pTemplate="header">
                             <tr>
                               <th pSortableColumn="vesselName" pResizableColumn>
@@ -609,7 +631,11 @@
                           </ng-template>
                         </p-table>
                         <div class="flex justify-content-center">
-                          <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefectList}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="defectRows"  [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                          <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefectList}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="defectRows"  [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+        <p-paginator (onPageChange)="onPageChangeDefect($event); onChangePageDefect($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="defectRows" [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
                   </div>
                     </div>
                 </div>

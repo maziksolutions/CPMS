@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 @Component({
   selector: 'app-pmsdashboard',
   templateUrl: './pmsdashboard.component.html',
@@ -34,6 +35,10 @@ targetLoc: string;VesselId:any;vesselName:any;activeTab: any;
 pageNumberDefect: number = 0;page: number;FleetId: any;
 dataSourceDefect:any[];PageTotalDefectList: number = 0;
 //#endregion
+
+first: number = 0; 
+firstCertificate: number = 0;
+firstDefect: number = 0;
 
 constructor(private swal: SwalToastService,private router: Router, private fb: FormBuilder,private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private ngxUiLoaderService: NgxUiLoaderService){}
 
@@ -139,6 +144,11 @@ this.shipmasterService.GetPMSdata(this.pmsSearchForm.value)
 if (response.status == true) {
 this.dataSourcePMS = response.data;
 this.PageTotalPMS = response.total;
+
+   if (response.total == 0) {
+          this.first = -1;
+        }
+
 }
 else{
   this.dataSourcePMS = [];
@@ -160,9 +170,19 @@ onPageChangePMS(event: any) {
     }
 
 applyFilterPMS() { 
-  this.pagepms = 1; this.pageNumberpms = 0;
+//  this.pagepms = 1; 
+  this.pageNumberpms = 0;
+  this.first = 0;
  this.loadPMSData();
 }
+
+//#region Pagination 24.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  } 
+
+  
 
   clearSearchInputPMS() {
   this.psfm.keyword.setValue('');
@@ -329,6 +349,10 @@ localStorage.setItem('searchData', JSON.stringify(this.certificateSearchForm.get
   if(response.status){
      this.dataSourceCertificates = response.data;
      this.PageTotalCertificate = response.total;
+
+        if (response.total == 0) {
+          this.firstCertificate = -1;
+        }
 }
 else{
   this.dataSourceCertificates = [];
@@ -340,7 +364,9 @@ else{
 }
 
 applyFilterCertificate() { 
-  this.pageCertificate = 1; this.pageNumberCertificate = 0;
+//  this.pageCertificate = 1; 
+  this.pageNumberCertificate = 0;
+  this.firstCertificate = 0;
  this.loadCertificateData();
 }
 
@@ -361,6 +387,14 @@ clearSearchInputCertificate() {
    this.csfm.type.setValue('All');
   this.applyFilterCertificate();
   }
+
+
+  //#region Pagination 24.07.2025
+
+  onChangePageCertificateNew(event: PaginatorState) {
+    this.firstCertificate = event.first ?? 0;
+  }
+
 
 generateExcelCertificate() {
 this.csfm.pageNumber.setValue(this.pageNumberCertificate);
@@ -448,6 +482,10 @@ this.shipmasterService.getOverdueDefectList(formData)
   if(response.status){
      this.dataSourceDefect = response.data;
      this.PageTotalDefectList = response.total;
+
+        if (response.total == 0) {
+          this.firstDefect = -1;
+        }
 }
 else{
   this.dataSourceDefect = [];
@@ -469,7 +507,9 @@ onPageChangeDefect(event: any) {
     }
 
 applyFilterDefect() {
- this.page = 1; this.pageNumberDefect = 0;
+ //this.page = 1; 
+ this.pageNumberDefect = 0;
+ this.firstDefect = 0;
  this.loadDefectData();
 }
 
@@ -479,6 +519,13 @@ applyFilterDefect() {
   this.dsfm.postponeStatus.setValue('All');
   this.dsfm.defectStatus.setValue('All');
   this.applyFilterDefect();
+  }
+
+
+  //#region Pagination 24.07.2025
+
+    onChangePageDefect(event: PaginatorState) {
+    this.firstDefect = event.first ?? 0;
   }
 
 
