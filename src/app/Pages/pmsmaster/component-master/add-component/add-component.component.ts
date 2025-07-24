@@ -961,7 +961,7 @@ export class AddComponentComponent implements OnInit{
   //#region Pagination 22.07.2025
 
     onChangePageComponentLink(event: PaginatorState) {
-    this.firstComponentLinked = event.firstComponentLinked ?? 0;
+    this.firstComponentLinked = event.first ?? 0;
   }
   
 

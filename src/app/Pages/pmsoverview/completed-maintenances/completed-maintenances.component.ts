@@ -524,9 +524,10 @@ ResetSearch(){
   this.msfm.jobGroupId.setValue('');
   this.msfm.frequencyType.setValue('');
   this.msfm.frequency.setValue('');
+  this.msfm.columnName.setValue('');
+  this.msfm.searchText.setValue('');
   this.msfm.fromDate.setValue(this.FormattedFromDate);
   this.msfm.toDate.setValue(this.FormattedToDate);
-     
     this.ComponentCritical=false;
     this.MaintenanceCritical=false;
     this.msfm.filterType.setValue('9');
