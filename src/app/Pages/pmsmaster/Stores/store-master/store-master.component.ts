@@ -14,6 +14,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal;
 @Component({
   selector: 'app-store-master',
@@ -34,6 +35,8 @@ export class StoreMasterComponent implements OnInit{
    rows: number = 200;StoreSearchForm:FormGroup;FilterToggle: string = '8';selected: any[];inventories: any[];
    priorities: any[];categories: any[];Hazardous:boolean=false;pageSizeSearch = 200;isSearch: boolean = false;
    currentPageS = 0;SearchPagination: string;pageTotal:number=0;
+    first: number = 0;
+
    constructor(private fb: FormBuilder, private typeService: TypemasterService,
     private exportExcelService: ExportExcelService, private router: Router,private unitService: UnitmasterService,
     private pmsService: PmsgroupService, private route: ActivatedRoute,public dialog: DialogService,
@@ -113,6 +116,10 @@ export class StoreMasterComponent implements OnInit{
             this.SearchPagination = 'No';
             this.dataSource = response.data;
             this.PageTotal = response.total;
+
+          if (response.total == 0) {
+          this.first = -1;
+        }
           });
       }
     
@@ -193,7 +200,9 @@ export class StoreMasterComponent implements OnInit{
   
     }
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loadData(this.flag);
     }
 
@@ -221,6 +230,22 @@ export class StoreMasterComponent implements OnInit{
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Store & Consumable', 'Store & Consumable');
   }
+
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataStoreMasterToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
+
+
+
+
 
   //Open Modal Pop-up to Importdata
   openModal() {

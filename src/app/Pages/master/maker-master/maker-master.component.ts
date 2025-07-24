@@ -142,10 +142,10 @@ export class MakerMasterComponent implements OnInit{
              this.loader.stop();
             this.loadData(0);
           }
-          else {
-  
+          else {  
           }
         });
+        this.loader.stop();
     }
   
     Updatedata(id) {

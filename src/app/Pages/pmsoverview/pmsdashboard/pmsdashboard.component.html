@@ -96,8 +96,8 @@
                    <option value="Postpone Rejected">Postpone Rejected</option>
                 </select>
 <select class="form-control form-small form-select m-r-5" formControlName="defectStatus" (change)="loadDefectData()" style="width: 140px;">
-                  <option selected="" value="All">All</option>
-                  <option  value="Open">Open</option>
+                  <option  value="All">All</option>
+                  <option selected="" value="Open">Open</option>
                   <option value="Closed">Closed</option>
                   <option value="Completed">Completed</option>
                 </select>
@@ -132,8 +132,8 @@
                 </ul>
                 <div class="tab-content border-top py-3" id="myTabContent">
                     <div class="tab-pane fade active show" id="tab1" role="tabpanel">
-
-<p-table #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+<div class="card-body" id="LineRowShow">
+<p-table *ngIf="this.activeTab=='tab1'" [virtualScroll]="true" #tblPMS [value]="dataSourcePMS"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="pmsRows" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
                       <ng-template pTemplate="header">
                          <tr>
                           <th pSortableColumn="vesselName" pResizableColumn >
@@ -148,6 +148,34 @@
                                   Maintenance
                                   <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="jobName"></p-sortIcon>
+                                </div>      
+                          </th>
+                          <th pSortableColumn="jobCategory" pResizableColumn>
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Job Category
+                                  <p-columnFilter type="text" field="jobCategory" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="jobCategory"></p-sortIcon>
+                                </div>      
+                          </th>
+                          <th pSortableColumn="jobType" pResizableColumn>
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Job Type
+                                  <p-columnFilter type="text" field="jobType" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="jobType"></p-sortIcon>
+                                </div>      
+                          </th>
+                          <th pSortableColumn="jobGroup" pResizableColumn>
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Job Group
+                                  <p-columnFilter type="text" field="jobGroup" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="jobGroup"></p-sortIcon>
+                                </div>      
+                          </th>
+                          <th pSortableColumn="jobCritical" pResizableColumn>
+                                <div class="p-d-flex p-jc-between p-ai-center">
+                                  Job Critical
+                                  <p-columnFilter type="text" field="jobCritical" display="menu"></p-columnFilter>
+                                  <p-sortIcon field="jobCritical"></p-sortIcon>
                                 </div>      
                           </th>
                       <th pSortableColumn="parentComponentName" pResizableColumn>
@@ -228,11 +256,15 @@
      <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
        {{data.jobName}}
      </td>
+     <td  pTooltip="{{data.jobCategory}}" tooltipPosition="bottom">{{data.jobCategory}}</td>
+<td  pTooltip="{{data.jobType}}" tooltipPosition="bottom">{{data.jobType}}</td>
+<td  pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">{{data.jobGroup}}</td>
+<td  pTooltip="{{data.jobCritical==1?'Yes':'No'}}" tooltipPosition="bottom">{{data.jobCritical==1?'Yes':'No'}}</td>
      <td  pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
        {{data.parentComponentName}}
      </td>
-     <td  pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-       {{data.shipComponentName}}
+     <td  pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
+       {{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}
      </td>
 
    <td>
@@ -294,10 +326,12 @@
 <div class="flex justify-content-center">
    <p-paginator [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalPMS}} entries" (onPageChange)="onPageChangePMS($event)" [rows]="pmsRows"  [totalRecords]="this.PageTotalPMS" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 </div>
+</div>
                     </div>
 
                     <div class="tab-pane fade" id="tab2" role="tabpanel">
-<p-table #tblCertificate [value]="dataSourceCertificates"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
+                      <div class="card-body" id="LineRowShow">
+<p-table *ngIf="this.activeTab=='tab2'" #tblCertificate [value]="dataSourceCertificates"   [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="certificateRows"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                         >
@@ -422,44 +456,46 @@
                       <div class="flex justify-content-center">
                           <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalCertificate}} entries" (onPageChange)="onPageChangeCertificate($event)" [rows]="certificateRows"  [totalRecords]="this.PageTotalCertificate" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
+                  </div>
                     </div>
 
                     <div class="tab-pane fade" id="tab3" role="tabpanel">
-<p-table #tblDefect [value]="dataSourceDefect"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="defectRows"
+                      <div class="card-body" id="LineRowShow">
+<p-table *ngIf="this.activeTab=='tab3'" #tblDefect [value]="dataSourceDefect"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="defectRows"
                         responsiveLayout="stack"
                         styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                         >
                           <ng-template pTemplate="header">
                             <tr>
-                              <th pSortableColumn="vesselName" pResizableColumn>
+                              <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Vessel Name
                                   <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="vesselName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectNumber" pResizableColumn>
+                              <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Reference
                                   <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
                                   <p-sortIcon field="defectNumber"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectStatus" pResizableColumn>
+                              <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Status
                                   <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
                                   <p-sortIcon field="defectStatus"></p-sortIcon>
                                 </div>      
                               </th>
-                           <th pSortableColumn="overdue" pResizableColumn>
+                           <th pSortableColumn="overdue" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Due Status
                                   <p-columnFilter type="text" field="overdue" display="menu"></p-columnFilter>
                                   <p-sortIcon field="overdue"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="postponeStatus" pResizableColumn>
+                              <th pSortableColumn="postponeStatus" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Postpone Status
                                   <p-columnFilter type="text" field="postponeStatus" display="menu"></p-columnFilter>
@@ -467,14 +503,14 @@
                                 </div>      
                               </th>
 
-                              <th pSortableColumn="categoryName" pResizableColumn>
+                              <th pSortableColumn="categoryName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Defect Category
                                   <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="categoryName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectClassification" pResizableColumn>
+                              <th pSortableColumn="defectClassification" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Defect Classification
                                   <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
@@ -482,7 +518,7 @@
                                 </div>      
                               </th>
                               
-                              <th pSortableColumn="reasonName" pResizableColumn>
+                              <th pSortableColumn="reasonName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Reason/Cause
                                   <p-columnFilter type="text" field="reasonName" display="menu"></p-columnFilter>
@@ -490,14 +526,14 @@
                                 </div>      
                               </th>
 
-                              <th pSortableColumn="shipComponentName" pResizableColumn>
+                              <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Ship Component
                                   <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="shipComponentName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="defectDescription" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom">
+                              <th pSortableColumn="defectDescription" pResizableColumn pTooltip="Brief Description of Defect" tooltipPosition="bottom" rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   BDD
                                   <p-columnFilter type="text" field="defectDescription" display="menu"></p-columnFilter>
@@ -509,14 +545,14 @@
                                   Date
                                 </div>      
                               </th>
-                              <th pSortableColumn="roleName" pResizableColumn >
+                              <th pSortableColumn="roleName" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Assigned To
                                   <p-columnFilter type="text" field="roleName" display="menu"></p-columnFilter>
                                   <p-sortIcon field="roleName"></p-sortIcon>
                                 </div>      
                               </th>
-                              <th pSortableColumn="shoreAssistenceRequired" pResizableColumn >
+                              <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2">
                                 <div class="p-d-flex p-jc-between p-ai-center">
                                   Shore Assistence Required
                                   <p-columnFilter type="text" field="shoreAssistenceRequired" display="menu"></p-columnFilter>
@@ -610,6 +646,7 @@
                         </p-table>
                         <div class="flex justify-content-center">
                           <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalDefectList}} entries" (onPageChange)="onPageChangeDefect($event)" [rows]="defectRows"  [totalRecords]="this.PageTotalDefectList" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
                   </div>
                     </div>
                 </div>

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PaginatorState } from 'primeng/paginator';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -27,6 +28,9 @@ export class SpareAssemblysListComponent implements OnInit{
   rights:RightsModel;
   pageNumber: number = 0;
   rows: number = 200;
+
+   first: number = 0;
+
   constructor(private fb: FormBuilder,public dialog: DialogService, private exportExcelService: ExportExcelService,private userManagementService : UserManagementService,
     private swal: SwalToastService, private route: ActivatedRoute,private router:Router,
   private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService) 
@@ -97,7 +101,9 @@ $('#spareAssemblysList').addClass('active');
   filteredData() {
     this.VesselId = this.sfm.vesselId.value;
     // localStorage.setItem('searchVessel',this.VesselId)
-    this.page = 1; this.pageNumber = 0;
+    //this.page = 1;
+    this.pageNumber = 0;
+    this.first = 0;
     this.loadData(this.flag);
   }
 
@@ -148,6 +154,10 @@ console.log(error);
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
       });
     }  
   // loadVessels() {
@@ -306,5 +316,17 @@ onPageChange(event: any) {
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+//#region Pagination 23.07.2025
+
+ onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataSpareAssemblyToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value); 
+  }
 
 }

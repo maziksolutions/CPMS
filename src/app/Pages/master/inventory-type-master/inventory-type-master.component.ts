@@ -137,11 +137,11 @@ export class InventoryTypeMasterComponent implements OnInit{
         }
         else {
     (error) => {
-          this.loader.stop();
+        //  this.loader.stop();
         }
         }
-
       });
+      this.loader.stop();
   }
   resetform() {
     this.InventoryTypefrm.reset();

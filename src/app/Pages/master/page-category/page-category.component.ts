@@ -58,9 +58,9 @@ export class PageCategoryComponent implements OnInit {
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
-  onSubmit(form: any) {
-    this.loader.start();
+  onSubmit(form: any) {    
     this.fm.module.setValue('PMS')
+    this.loader.start();
     this.unitmasterService.addPageCategory(form.value)
       .subscribe(data => {
         if (data.message == "data added") {
@@ -88,11 +88,11 @@ export class PageCategoryComponent implements OnInit {
         }
         else {
           (error) => {
-            this.loader.stop();
+          //  this.loader.stop();
           }
         }
-
       });
+      this.loader.stop();
   }
 
   Updatedata(id) {

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
+import { PaginatorState } from 'primeng/paginator';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -30,6 +31,9 @@ export class CounterMasterComponent implements OnInit{
   rights:RightsModel;
   pageNumber: number = 0;
   rows: number = 200;
+
+   first: number = 0;
+
   constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService,private vesselManagementService:VesselManagementService) { }
@@ -153,6 +157,10 @@ loaddata(status: number) {
       this.flag = status;
       this.dataSource = response.data;
       this.PageTotal = response.total;
+
+      if (response.total == 0) {
+          this.first = -1;
+        }
     });
   }
   else{
@@ -165,13 +173,19 @@ loaddata(status: number) {
       this.flag = status;
       this.dataSource = response.data;
       this.PageTotal = response.total;
+
+      if (response.total == 0) {
+          this.first = -1;
+        }
     });
   }
 }
 filteredData() {
   this.VesselId = this.sfm.vesselId.value;
   // localStorage.setItem('searchVessel',this.VesselId)
-  this.page = 1; this.pageNumber = 0;
+  //this.page = 1; 
+  this.pageNumber = 0;
+  this.first = 0;
   this.loaddata(this.flag);
 }
 clearSearchInput(){
@@ -311,5 +325,15 @@ onPageChange(event: any) {
 getLink(Id) {
   return `${btoa(Id)}`;
 }
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataCounterMasterToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
 
 }

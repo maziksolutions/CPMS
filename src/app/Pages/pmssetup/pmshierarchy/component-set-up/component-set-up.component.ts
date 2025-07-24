@@ -13,6 +13,8 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
 declare let $: any;
 @Component({
   selector: 'app-component-set-up',
@@ -51,7 +53,7 @@ export class ComponentSetUpComponent implements OnInit {
   searchString: any = '';
   constructor(private router: Router, private fb: FormBuilder,
     private swal: SwalToastService, private route: ActivatedRoute, private pmsHierarchyService: PMSHierarchyService, private pmsService: PmsgroupService, private userManagementService: UserManagementService,
-    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private typeService: TypemasterService) { }
+    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private typeService: TypemasterService, private loader: NgxUiLoaderService,) { }
 
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
@@ -421,6 +423,7 @@ export class ComponentSetUpComponent implements OnInit {
   }
 
   onSubmit() {
+    this.loader.start();
     const formData = new FormData();
     if (this.ComponentId > 0)
       this.componentForm.controls.componentId.setValue(this.ComponentId);
@@ -432,10 +435,12 @@ export class ComponentSetUpComponent implements OnInit {
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.GetPMSFootPrint();
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.GetPMSFootPrint();
         }
         else if (data.message == "exist") {
@@ -448,6 +453,7 @@ export class ComponentSetUpComponent implements OnInit {
         else {
         }
       });
+      this.loader.stop();
   }
   //#endregion
   loadPositions() {
@@ -750,34 +756,40 @@ export class ComponentSetUpComponent implements OnInit {
   }
 
   onComponentJobEditSubmit() {
+    this.loader.start();
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.JobEditForm.value));
     this.shipmasterService.AddComponentJobLink(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
+          this.loader.stop();
           this.JobEditForm.reset();
           this.closeJobEditModal();
           this.GetLinkedJobs(this.shipComponentId);
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
           this.JobEditForm.reset();
           this.closeJobEditModal();
           this.GetLinkedJobs(this.shipComponentId);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
           this.GetLinkedJobs(this.shipComponentId);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.loader.stop();
           this.GetLinkedJobs(this.shipComponentId);
         }
         else {
         }
 
       });
+      this.loader.stop();
   }
   //#endregion
 

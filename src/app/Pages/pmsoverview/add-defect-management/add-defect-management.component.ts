@@ -569,10 +569,11 @@ return;
       }
       else {
         (error) => {
-        this.loader.stop();
+       
         }
       }
     });
+     this.loader.stop();
 }
 
 
@@ -599,7 +600,7 @@ return;
 
 onSubmitCloseDefect(){
   // const formData = new FormData();
-
+ this.loader.start();
   this.clfm.defectId.setValue(this.DefectId);
   this.clfm.defectRemarkId.setValue(this.DefectRemarkId);
   this.clfm.rectifiedDate.setValue($('#rectifiedDate').val());
@@ -614,17 +615,20 @@ if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
   else {
     this.clfm.site.setValue('Vessel');
   }
+  this.loader.start();
   // formData.append('data', JSON.stringify(this.closeDefectForm.value));
     this.shipmasterService.AddCloseDefectSubmit(this.closeDefectForm.value)
     .subscribe(data => {
       if (data.message == "data added") {
         this.swal.success('submited successfully.');
+        this.loader.stop();
         this.cfm.remarks.setValue('');
         this.UpdateDefectData(this.DefectId);
         this.CloseDefectModal();
         this.loadComments();
       }
     });
+    this.loader.stop();
 }
 AcknowledgeAll(){
   this.shipmasterService.AcknowledgeAll(this.DefectId)

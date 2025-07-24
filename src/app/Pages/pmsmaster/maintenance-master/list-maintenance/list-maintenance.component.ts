@@ -12,6 +12,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import * as fs from 'file-saver';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal: any;
 @Component({
   selector: 'app-list-maintenance',
@@ -27,8 +28,8 @@ export class ListMaintenanceComponent implements OnInit {
   MaintenanceId: any;
   Id: any;
   pageNumber: number = 0;
-
   rows: number = 200;
+  first: number = 0;
   constructor(private router: Router, private fb: FormBuilder,
     private pmsgroupService: PmsgroupService, public dialog: DialogService, private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private userManagementService: UserManagementService) { }
 
@@ -53,6 +54,7 @@ export class ListMaintenanceComponent implements OnInit {
     this.loaddata(0);
   }
   get sfm() { return this.searchForm.controls };
+  
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsMasterNavEnum.listmaintenance).subscribe((response) => {
       if (response.status) {
@@ -69,6 +71,7 @@ export class ListMaintenanceComponent implements OnInit {
       console.log(error);
     })
   }
+
   loaddata(status: number) {
     this.selection = [];
     if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
@@ -89,11 +92,17 @@ export class ListMaintenanceComponent implements OnInit {
         this.dataSource = response.data;
         // this.dataSource.paginator = this.paginator;
         this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
       })
   }
 
   filteredData() {
-    this.page = 1; this.pageNumber = 0;
+    //this.page = 1; 
+    this.pageNumber = 0;
+    this.first = 0;
     this.loaddata(this.flag);
     // this.pageChanged(this.pageEvent);
   }
@@ -212,6 +221,21 @@ export class ListMaintenanceComponent implements OnInit {
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Master', 'Maintenance Master');
   }
+
+  //#region Pagination 22.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+  
+
+  loadDataListMaintenanceToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
+
+
   filterdataoncolumnbased() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);

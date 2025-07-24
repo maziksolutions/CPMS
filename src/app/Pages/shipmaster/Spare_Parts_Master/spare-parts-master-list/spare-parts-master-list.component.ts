@@ -17,6 +17,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TypemasterService } from 'src/app/services/typemaster.service';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $;
 @Component({
   selector: 'app-spare-parts-master-list',
@@ -48,6 +49,8 @@ export class SparePartsMasterListComponent implements OnInit{
   FleetId: string | null;
   SearchPagination: string;
   isSearch: boolean = false;
+
+  first: number = 0;
 
 
   constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService,
@@ -187,15 +190,20 @@ export class SparePartsMasterListComponent implements OnInit{
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
           this.ngxUiLoaderService.stop();
-        });
-        
+        });        
   }
    
     filteredData() {
       this.VesselId = this.sfm.vesselId.value;
       // localStorage.setItem('searchVessel',this.VesselId)
-      this.page = 1; this.pageNumber = 0;
+      //this.page = 1;
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddata(this.flag);
     }
     Updatedata(id) {
@@ -591,6 +599,19 @@ export class SparePartsMasterListComponent implements OnInit{
   getLink(Id) {
     return `${btoa(Id)}`;
   }  
+
+
+  //#region Pagination 23.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataSparePartsToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loaddata(value); 
+  }
 
 
 

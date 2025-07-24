@@ -907,7 +907,7 @@ export class MaterialReceiptComponent {
 
     if (this.deliveryAddForm.valid && this.deliveryAddForm.value != null) {
 
-
+      this.ngxUiLoaderService.start();
       const fmdata = new FormData();
       fmdata.append('data', JSON.stringify(this.deliveryAddForm.value));
       fmdata.append('delInfoId', this.delInfoId.toString());
@@ -915,19 +915,27 @@ export class MaterialReceiptComponent {
       this.materialReceiptService.AddAddressDeliveryInfo(fmdata).subscribe(res => {
 
         if (res.message = "data added") {
-          this.swal.success("Data Successfully Save")
+          this.swal.success("Data Successfully Save");
+          this.ngxUiLoaderService.stop();
           this.loadDeliveryInfo(this.MaterialReceiptId);
           this.resetFields()
           this.showAddressModal = false;
         }
         if (res.message = "data Update") {
-          this.swal.success("Data Successfully Update")
+          this.swal.success("Data Successfully Update");
+          this.ngxUiLoaderService.stop();
           this.loadDeliveryInfo(this.MaterialReceiptId);
           this.resetFields()
           this.showAddressModal = false;
         }
 
-      })
+        else {
+          (error) => {
+        //  this.loader.stop();
+        }
+        }
+      });
+      this.ngxUiLoaderService.stop();
     }
   }
 
@@ -1097,6 +1105,7 @@ export class MaterialReceiptComponent {
 
     let formValues = form.value;
 
+    this.ngxUiLoaderService.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
 
@@ -1110,6 +1119,7 @@ export class MaterialReceiptComponent {
 
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
           this.CloseAttachmentForm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadRFQItemAttachment(0, res.id, res.pageName, res.tableName);
@@ -1119,6 +1129,7 @@ export class MaterialReceiptComponent {
         else if (res.message == "updated") {
 
           this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
           this.CloseAttachmentForm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadRFQItemAttachment(0, res.id, res.pageName, res.tableName);
@@ -1136,6 +1147,7 @@ export class MaterialReceiptComponent {
 
         }
       });
+      this.ngxUiLoaderService.stop();
   }
 
   POFileItemSelect(event) {
