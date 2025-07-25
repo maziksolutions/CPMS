@@ -3139,24 +3139,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
           </div>
           
         </div>
-<div class="col-sm">
-            <div class="dropdownwithset">
-              <p-dropdown [options]="priorities" optionLabel="priorityName" dataKey="priorityId"
-                optionValue="priorityId" formControlName="priorityId" [filter]="true" filterBy="priorityName"
-                [showClear]="true" placeholder="Select Component Priority">
-                <ng-template pTemplate="priorities" let-selectedOption>
-                  <div class="flex align-items-center gap-2">
-                    <div>{{ selectedOption.priorityName }}</div>
-                  </div>
-                </ng-template>
-                <ng-template let-country pTemplate="item">
-                  <div class="flex align-items-center gap-2">
-                    <div>{{ country.priorityName }}</div>
-                  </div>
-                </ng-template>
-              </p-dropdown>
-            </div>
-          </div>
+
         <div class="row g-3 mb-3">
           <!-- <div class="col">      
      
@@ -3180,6 +3163,27 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   formControlName="frequency">
               </fieldset>
              </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm">
+            <div class="dropdownwithset">
+              <p-dropdown [options]="priorities" optionLabel="priorityName" dataKey="priorityId"
+                optionValue="priorityId" formControlName="priorityId" [filter]="true" filterBy="priorityName"
+                [showClear]="true" placeholder="Select Component Priority">
+                <ng-template pTemplate="priorities" let-selectedOption>
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ selectedOption.priorityName }}</div>
+                  </div>
+                </ng-template>
+                <ng-template let-country pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ country.priorityName }}</div>
+                  </div>
+                </ng-template>
+              </p-dropdown>
+            </div>
+          </div>
+          <div class="col-sm"></div>
         </div>
         <div class="row g-3 mb-2">
           <div class="col-sm">
