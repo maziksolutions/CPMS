@@ -561,7 +561,7 @@ export class ShipmasterService {
   sideNavSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselPlan;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}sideNavSearch?Vessel=${vesselId}&FleetId=${formData.fleetId}&Components=${formData.componentMTIds}&ResponsibilityPlan=${formData.responsibilityPlan}&GroupPlan=${formData.groupPlan}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerEssential=${formData.ownerEssential}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}sideNavSearch?Vessel=${vesselId}&FleetId=${formData.fleetId}&Components=${formData.componentMTIds}&ResponsibilityPlan=${formData.responsibilityPlan}&GroupPlan=${formData.groupPlan}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerEssential=${formData.ownerEssential}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency} `, httpOptions);
   }
   DirectCompleteSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselDirect;
@@ -571,19 +571,13 @@ export class ShipmasterService {
       &PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&OwnerEssential=${formData.ownerEssential}
       &MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}
       &DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+      &DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}`, httpOptions);
   }
 
   WorkOrderCompleteSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselWO;
 
-    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderCompleteSearch?WoVesselIds=${vesselId}&FleetId=${formData.fleetId}
-      &WoComponentIds=${formData.woComponentIds}&ResponsibilityWorkOrder=${formData.responsibilityWorkOrder}
-      &GroupWorkOrder=${formData.groupWorkOrder}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}
-      &FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}
-      &MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}
-      &DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderCompleteSearch?WoVesselIds=${vesselId}&FleetId=${formData.fleetId}&WoComponentIds=${formData.woComponentIds}&ResponsibilityWorkOrder=${formData.responsibilityWorkOrder}&GroupWorkOrder=${formData.groupWorkOrder}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}`, httpOptions);
   }
 
   PostponeSearch(formData): Observable<any> {
@@ -799,7 +793,7 @@ getSEPDefectList(formData: any): Observable<any> {
   //#region  Inventory Side Search
   InventorySpareSearch(formData): Observable<any> {
     // var vesselId=environment.location=='Vessel'?null:formData.vessel;
-    return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&Excel=${formData.excel}`, httpOptions);
   }
 
   InventoryStoreSearch(formData): Observable<any> {
@@ -1095,8 +1089,7 @@ GetjobsHistoryByJFId(id): Observable<any> {
 
   GetInventoryexploreHierarchy(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}
-      &PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}
-      &Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+      &PageSize=${formData.pageSize}&Status=${'0'}&VesselId=${formData.vesselId}&ComponentId=${formData.componentId}&type=${formData.type}&Keyword=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
   }
   GetInventoryexploreHierarchyByKeyword(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterInventoryExplorer?PageNumber=${formData.pageNumber}

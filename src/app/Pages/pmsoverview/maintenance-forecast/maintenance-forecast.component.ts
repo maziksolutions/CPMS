@@ -423,6 +423,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       components: [''],
       responsibilityIds: [''],
       excel: [''],
+      frequency:[]
     });
 
     this.MaintenanceToPlanSearchForm = this.fb.group({
@@ -449,7 +450,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       componentMTs: [''],
       responsibilityIds: [''],
       fleetId: [''],
-      excel: ['']
+      excel: [''],
+      frequency:['']
     });
     this.WorkOrderSearchForm = this.fb.group({
       vesselWO: [''],
@@ -473,7 +475,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       componentWs: [''],
       responsibilityIds: [''],
       fleetId: [''],
-      excel: ['']
+      excel: [''],
+      frequency:['']
     });
     this.PostponeJobSearchForm = this.fb.group({
       vesselPO: [''],
@@ -953,6 +956,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.sdpfm.responsibilityIds.setValue([]);
     this.sdpfm.components.setValue([]);
     this.sdpfm.jobTypeId.setValue('');
+    this.sdpfm.frequency.setValue('');
     this.sdpfm.jobGroupId.setValue('');
     this.sdpfm.jobStatus.setValue('');
     this.sdpfm.frequencyType.setValue('');
@@ -1169,7 +1173,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.ssfm.dateType.setValue(0);
     this.ssfm.frequencyType.setValue('');
     this.ssfm.priorityId.setValue('');
-
+    this.ssfm.frequency.setValue('');
     this.ssfm.responsibilityIds.setValue([]);
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
@@ -1275,6 +1279,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     // if(this.ssfm.filterType.value=="8"){
+    this.ngxUiLoaderService.start();
     this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
       .subscribe((response) => {
         this.SearchPaginationMtoP = 'Yes';
@@ -1293,9 +1298,9 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
         this.DuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisDueMtoP);
         this.CritOverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriOverDueMtoP);
         this.CritDuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriDueMtoP);
-
-
-      })
+this.ngxUiLoaderService.stop();
+      });
+      this.ngxUiLoaderService.stop();
   }
   //#endregion
 
@@ -1402,6 +1407,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     // this.swofm.jobStatus.setValue('');
     this.swofm.dateType.setValue(0);
     this.swofm.frequencyType.setValue('');
+    this.swofm.frequency.setValue('');
     this.swofm.fromDate.setValue('');
     this.swofm.toDate.setValue('');
     this.swofm.responsibilityIds.setValue([]);
