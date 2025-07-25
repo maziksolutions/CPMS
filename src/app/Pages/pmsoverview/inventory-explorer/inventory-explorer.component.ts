@@ -1611,6 +1611,33 @@ export class InventoryExplorerComponent {
     this.exportExcelService.exportAsExcelFile(mappedData, fileTitle, fileTitle);
   }
   generateExcelAssembly() {
+if (this.SearchPagination) {
+      this.activeAssembly = 0;
+      this.sssfm.pageNumber.setValue(this.currentAassembPage);
+      this.sssfm.pageSize.setValue(this.rows);
+      this.sssfm.excel.setValue('True');
+      if (environment.location == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.sssfm.vesselId.setValue(this.VesselId);
+      }
+      this.sssfm.vesselId.setValue(localStorage.getItem('searchVessel'));
+      this.ngxUiLoaderService.start();
+      this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
+        next: (response) => {
+          this.ngxUiLoaderService.stop();
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXGeneric(response.data, 'spare', 'Inventory Explorer Spares');
+        },
+        error: (err) => {
+          this.swal.error(err)
+          this.ngxUiLoaderService.stop();
+        }
+      })
+    }
+
+else{
     this.pageTotal = 0;
     this.pageTotalSideSearch = 0;
     this.selection = [];
@@ -1639,6 +1666,7 @@ export class InventoryExplorerComponent {
         this.ngxUiLoaderService.stop();
       }
     });
+  }
   }
   generateExcelComponent() {
     if (this.SearchPagination) {
@@ -1703,6 +1731,32 @@ export class InventoryExplorerComponent {
     }
   }
   generateExcelLocation() {
+if (this.SearchPagination) {
+      this.activeAssembly = 0;
+      this.sssfm.pageNumber.setValue(this.currentCompPage);
+      this.sssfm.pageSize.setValue(this.pageSize);
+      this.sssfm.excel.setValue('True');
+      if (environment.location == 'Vessel') {
+        this.VesselId = environment.vesselId;
+        this.sssfm.vesselId.setValue(this.VesselId);
+      }
+      this.sssfm.vesselId.setValue(localStorage.getItem('searchVessel'));
+      this.ngxUiLoaderService.start();
+      this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
+        next: (response) => {
+          this.ngxUiLoaderService.stop();
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSXGeneric(response.data, 'location', 'Inventory Explorer Location');
+        },
+        error: (err) => {
+          this.swal.error(err)
+          this.ngxUiLoaderService.stop();
+        }
+      })
+    }
+else{
     this.VesselId = localStorage.getItem('searchVessel');
     this.page = 1; this.currentPage = 0;
     if (this.location == 'Work') {
@@ -1738,8 +1792,30 @@ export class InventoryExplorerComponent {
         this.ngxUiLoaderService.stop();
       }
     });
+
+}
+
+
   }
   generateExcelStore() {
+if (this.SearchPaginationStore) {
+this.activeAssembly = 0;
+    this.storesfm.pageNumber.setValue(this.pageNumberStore);
+    this.storesfm.pageSize.setValue(this.pageSizeStore);
+    this.storesfm.vesselId.setValue(localStorage.getItem('searchVessel'));
+    this.ngxUiLoaderService.start();
+    this.shipmasterService.InventoryStoreSearch(this.StoreSideSearchForm.value)
+      .subscribe({
+        next: (response) => {
+this.ngxUiLoaderService.stop();
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXGeneric(response.data, 'store', 'Inventory Explorer Store');
+      }
+      });
+    }
+else{
     this.pageStoreTotal = 0;
     this.pageStoreTotalSideSearch = 0;
     this.page = 1; this.currentPage = 0;
@@ -1770,7 +1846,8 @@ export class InventoryExplorerComponent {
       error: (err) => {
         this.ngxUiLoaderService.stop();
       }
-    })
+    });
+    }
   }
   //#endregion
 
