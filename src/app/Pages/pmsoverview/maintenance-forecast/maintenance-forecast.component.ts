@@ -28,6 +28,7 @@ import { LazyLoadEvent } from 'primeng/api';
 //1.5.2024
 
 import { Title } from '@angular/platform-browser';
+ import { DatePipe } from '@angular/common';
 
 interface EventGroupMeta {
   type: string;
@@ -110,7 +111,7 @@ export class MaintenanceForecastComponent implements OnInit {
   flagDefectPostpone;
   attachmentfrm: FormGroup; defectAttachmentfrm: FormGroup; jobAttachmentfrm: FormGroup;
   //#region  Select Component
-
+Next:any;
   selectComponent: string[] = [];
   selectDirectComponent: string[] = [];
   selectWorkOrderComponent: string[] = [];
@@ -289,7 +290,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
 
 
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
-    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, ) {
+    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, private datePipe : DatePipe) {
   }
   // nestedFilterCheck(search, data, key) {
   //   if (typeof data[key] === 'object') {
@@ -3644,6 +3645,7 @@ loadLazyData(event: any) {
   }
 
   setDue(next, est, afreq, freq) {
+    
     if (afreq > 0 && freq > 0) {
       if (next != null && est != null) {
         if (next > est) return est;
@@ -3661,6 +3663,7 @@ loadLazyData(event: any) {
       return est;
     }
     else if (afreq <= 0 && freq > 0) {
+      this.Next = next;
       return next;
     }
     else
@@ -4522,7 +4525,9 @@ loadLazyData(event: any) {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, 
+NextDueDate: this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY'),
+Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4536,8 +4541,8 @@ loadLazyData(event: any) {
         delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy,
         delete item.jobForcastId, delete item.vesselId, delete item.ShipMaintenanceId, delete item.shipComponentJobLinkId, delete item.responsibilityId, delete item.frequencyType,
         delete item.JobCritical, delete item.componentCritical, delete item.jobGroup, delete item.lastCounterValue, delete item.CurrentCounterValue
-        , delete item.alternateFrequency, delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
-        , delete item.CurrentCounterUpdateDate, delete item.estScheduleDate, delete item.jobStatus, delete item.postponeNumber
+        ,  delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
+        , delete item.CurrentCounterUpdateDate, delete item.jobStatus, delete item.postponeNumber
         , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Direct Completion', 'Maintenance Direct Completion');
@@ -4739,7 +4744,9 @@ loadLazyData(event: any) {
   }
   exportAsXLSXMtoPlan(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition,
+      NextDueDate: this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY'),
+      Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4971,4 +4978,6 @@ loadLazyData(event: any) {
 trackByFn(index: number, item: any) {
   return item.jobForcastId; // or unique identifier
 }
+
+
 }
