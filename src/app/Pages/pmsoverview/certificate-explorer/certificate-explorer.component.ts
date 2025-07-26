@@ -531,16 +531,19 @@ export class CertificateExplorerComponent implements OnInit {
         this.ClickPdf = "";
         this.sfm.excel.setValue('True');
         this.scefm.pdfType.setValue('No');
+        this.ngxUiLoaderService.start();
         this.shipmasterService.CertificateExplorerSearch(this.CertificateExplorerSearchForm.value)
           .subscribe((response) => {
             this.flag = status;
             this.SearchPagination = "No";
 
-            if (response.data.length == 0)
+            if (response.data.length == 0){
               this.swal.info('No data to Export');
+              this.ngxUiLoaderService.stop();
+              }
             else
               this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
-            this.ngxUiLoaderService.stop()
+            this.ngxUiLoaderService.stop();
           });
 
       }

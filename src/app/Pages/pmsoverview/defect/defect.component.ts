@@ -671,7 +671,7 @@ import { PaginatorState } from 'primeng/paginator';
     //#region  Defect
   
     loadDefectData(status: number) {
-      this.ngxUiLoaderService.start();
+    
     if (this.Id != '0') {
       this.defectForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
       this.pageNumber = this.dfm.pageNumber.value;
@@ -707,6 +707,7 @@ import { PaginatorState } from 'primeng/paginator';
       this.defectForm.controls.excel.setValue('False');
       this.defectForm.controls.type.setValue('Defect');
       localStorage.setItem('searchData', JSON.stringify(this.defectForm.getRawValue()))
+        this.ngxUiLoaderService.start();
       const formData = this.defectForm.value;
       this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
@@ -734,6 +735,7 @@ import { PaginatorState } from 'primeng/paginator';
         this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
          this.ngxUiLoaderService.stop();
         });
+        this.ngxUiLoaderService.stop();
     }
   
     onPageChangeDefect(event: any) {
@@ -1247,7 +1249,7 @@ import { PaginatorState } from 'primeng/paginator';
   //#region Defect Postpone
   
   loadDefectPostpone(status: number) {
-    this.ngxUiLoaderService.start();
+    
 
 if (this.Id != '0') {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchDataPostpone') as string));
@@ -1273,6 +1275,7 @@ if (this.Id != '0') {
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
       localStorage.setItem('searchDataPostpone', JSON.stringify(this.searchForm.getRawValue()))
+      this.ngxUiLoaderService.start();
     this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
       .subscribe((response) => {
         this.flagDefectPostpone = status;
@@ -1289,6 +1292,7 @@ if (this.Id != '0') {
   
         (error) => {
           console.log(error);
+          this.ngxUiLoaderService.stop();
         })
   }
   
@@ -1498,12 +1502,14 @@ if (this.Id != '0') {
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
         }
         else {
-  
+    this.ngxUiLoaderService.stop();
         }
       });
       this.ngxUiLoaderService.stop();

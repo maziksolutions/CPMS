@@ -163,11 +163,14 @@ export class AddCounterUpdateComponent {
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
         }
         else {
+           this.ngxUiLoaderService.stop();
         }
       });
       this.ngxUiLoaderService.stop();
@@ -188,10 +191,12 @@ export class AddCounterUpdateComponent {
           this.topRow = response.data[0]['counterUpdateId'];
          this.LoadCounterChart(response.data);
          this.dataSource = response.data.sort(this.compareDesc) ;
+         this.ngxUiLoaderService.stop();
         }
         else {
           this.dataSource = [];
           this.topRow = null;
+          this.ngxUiLoaderService.stop();
         }
         this.ngxUiLoaderService.stop();
       },
@@ -311,6 +316,7 @@ export class AddCounterUpdateComponent {
         this.shipmasterService.reverseCounter(counterUpdateId)
           .subscribe((response) => {
             this.loadCounters(this.CounterId);
+            this.ngxUiLoaderService.stop();
           });
       }
     })

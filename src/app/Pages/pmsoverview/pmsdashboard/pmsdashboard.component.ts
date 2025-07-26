@@ -142,7 +142,7 @@ this.loadDefectData();
 //#region  PMS
 
 loadPMSData(){
-this.ngxUiLoaderService.start();
+
 if (localStorage.getItem('searchVessel')) {
       this.psfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -156,6 +156,7 @@ this.psfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.psfm.excel.setValue('False');
     this.psfm.pageNumber.setValue(this.pageNumberpms);
     this.psfm.pageSize.setValue(this.pmsRows);
+    this.ngxUiLoaderService.start();
 this.shipmasterService.GetPMSdata(this.pmsSearchForm.value)
 .subscribe(response => {
 if (response.status == true) {
@@ -165,11 +166,12 @@ this.PageTotalPMS = response.total;
    if (response.total == 0) {
           this.first = -1;
         }
-
+ this.ngxUiLoaderService.stop();
 }
 else{
   this.dataSourcePMS = [];
   this.PageTotalPMS = 0;
+  this.ngxUiLoaderService.stop();
 }
 this.ngxUiLoaderService.stop();
 });
@@ -296,7 +298,7 @@ applyFilterPMS() {
 
 
 generateExcelPMS() {
-  this.ngxUiLoaderService.start();
+  
       if (localStorage.getItem('searchVessel')) {
       this.psfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -311,13 +313,17 @@ this.psfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.psfm.excel.setValue('True');
     this.psfm.pageNumber.setValue(this.pageNumberpms);
     this.psfm.pageSize.setValue(this.pmsRows);
-
+this.ngxUiLoaderService.start();
 this.shipmasterService.GetPMSdata(this.pmsSearchForm.value)
         .subscribe((response) => {
-          if (response.data.length == 0)
+          if (response.data.length == 0){
             this.swal.info('No data to Export');
-          else
+this.ngxUiLoaderService.stop();
+            }
+          else{
             this.exportAsXLSXPMS(JSON.parse(JSON.stringify(response.data)));
+            this.ngxUiLoaderService.stop();
+            }
         });
       this.ngxUiLoaderService.stop();
     }
@@ -351,7 +357,7 @@ Frequency:item.frequency,NextDueDate:moment(new Date(item.dueDate)).format("DD-M
 //#region  Certificate
 
 loadCertificateData(){
-  this.ngxUiLoaderService.start();
+  
 this.csfm.pageNumber.setValue(this.pageNumberCertificate);
     this.csfm.pageSize.setValue(this.certificateRows);
     this.csfm.excel.setValue('False');
@@ -375,6 +381,7 @@ if (localStorage.getItem('searchVessel')) {
       this.csfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 localStorage.setItem('searchData', JSON.stringify(this.certificateSearchForm.getRawValue()))
       const formData = this.certificateSearchForm.value;
+      this.ngxUiLoaderService.start();
       this.shipmasterService.getOverdueCertificates(formData)
 .subscribe(response => {
   if(response.status){
@@ -384,10 +391,12 @@ localStorage.setItem('searchData', JSON.stringify(this.certificateSearchForm.get
         if (response.total == 0) {
           this.firstCertificate = -1;
         }
+          this.ngxUiLoaderService.stop();
 }
 else{
   this.dataSourceCertificates = [];
    this.PageTotalCertificate = 0;
+     this.ngxUiLoaderService.stop();
 }
    });
    this.ngxUiLoaderService.stop();
@@ -461,7 +470,6 @@ localStorage.setItem('searchData', JSON.stringify(this.certificateSearchForm.get
 }
 
 exportAsXLSXCertificate(data: any[]): void {
-       this.ngxUiLoaderService.start();
       data = data.map(item => ({
         'Vessel Name': item.vesselName, GroupName:  item.groupName,CertificateName : item.certificateName,
         Type: item.type,CertificateNumber:item.certificateNumber,OverdueStatus:item.expiryStatus,
@@ -473,7 +481,6 @@ exportAsXLSXCertificate(data: any[]): void {
         delete item.vesselCertificateId, delete item.isDeleted, delete item.certificateGroupId, delete item.vesselCertificateHistoryId
       })
       this.exportExcelService.exportAsExcelFile(data, 'Certificate Dashboard', 'Certificate Dashboard');
-      this.ngxUiLoaderService.stop();
     }
 
 
@@ -483,7 +490,7 @@ exportAsXLSXCertificate(data: any[]): void {
 
 //#region  Defects
 loadDefectData(){
-this.ngxUiLoaderService.start();
+
 
 this.dsfm.pageNumber.setValue(this.pageNumberDefect);
 this.dsfm.pageSize.setValue(this.defectRows);
@@ -508,6 +515,7 @@ if (localStorage.getItem('searchVessel')) {
       this.dsfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 localStorage.setItem('searchData', JSON.stringify(this.defectSearchForm.getRawValue()))
       const formData = this.defectSearchForm.value;
+      this.ngxUiLoaderService.start();
 this.shipmasterService.getOverdueDefectList(formData)
 .subscribe(response => {
   if(response.status){
@@ -517,10 +525,12 @@ this.shipmasterService.getOverdueDefectList(formData)
         if (response.total == 0) {
           this.firstDefect = -1;
         }
+          this.ngxUiLoaderService.stop();
 }
 else{
   this.dataSourceDefect = [];
    this.PageTotalDefectList = 0;
+     this.ngxUiLoaderService.stop();
 }
    });
    this.ngxUiLoaderService.stop();
@@ -595,7 +605,6 @@ localStorage.setItem('searchData', JSON.stringify(this.defectSearchForm.getRawVa
         });
     }
     exportAsXLSXDefect(data: any[]): void {
-       this.ngxUiLoaderService.start();
       data = data.map(item => ({
         'Vessel Name': item.vesselName, Reference:  item.defectNumber,Status : item.defectStatus,
         'Due Status': item.overdue==true?'Overdue':'Not Overdue','Postpone Status':item.postponeStatus,
@@ -609,7 +618,6 @@ localStorage.setItem('searchData', JSON.stringify(this.defectSearchForm.getRawVa
 delete item.jobAssignedType
       })
       this.exportExcelService.exportAsExcelFile(data, 'Defect Dashboard', 'Defect Dashboard');
-      this.ngxUiLoaderService.stop();
     }
 
 //#endregion

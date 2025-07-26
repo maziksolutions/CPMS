@@ -605,7 +605,7 @@ export class InventoryExplorerComponent {
     this.selection = [];
 
     // Common setup
-    this.ngxUiLoaderService.start();
+    
     this.ssfm.pageNumber.setValue(this.currentCompPage);
     this.ssfm.pageSize.setValue(this.pageSize);
     this.ssfm.shipId.setValue(shipId);
@@ -628,10 +628,9 @@ export class InventoryExplorerComponent {
 
       default:
         console.warn('Unknown dropType:', this.dropType);
-        this.ngxUiLoaderService.stop();
         return;
     }
-
+this.ngxUiLoaderService.start();
     // API call and response handling
     this.shipmasterService.GetspareassemblylistByKeyword(this.SpareSearchForm.getRawValue()).subscribe({
       next: (response) => {
@@ -642,6 +641,7 @@ export class InventoryExplorerComponent {
         } else {
           this.dataSource = [];
           this.pageTotal = 0;
+          this.ngxUiLoaderService.stop();
         }
       },
       error: (error) => {
@@ -678,6 +678,7 @@ export class InventoryExplorerComponent {
         } else {
           this.dataSource = [];
           this.pageTotal = 0;
+          this.ngxUiLoaderService.stop();
         }
       },
       error: (error) => {
@@ -2272,7 +2273,7 @@ else{
   loadSpareForAddCart(shipId, groupId) {
 
     this.pageStoreTotal = 0; this.isStore = false;
-    this.ngxUiLoaderService.start();
+   
     this.page = 1; this.currentPage = 0;
     this.stfm.pageNumber.setValue(this.cartCurrentPage);
     this.stfm.pageSize.setValue(this.cartPageSize);
@@ -2280,7 +2281,7 @@ else{
     this.stfm.groupId.setValue(groupId);
     this.stfm.keyword.setValue(this.sfm.keyword.value);
     this.stfm.excel.setValue('False');
-
+ this.ngxUiLoaderService.start();
     // API call and response handling
     this.shipmasterService.GetspareassemblylistByKeyword(this.StoreSearchForm.value).subscribe({
       next: (response) => {

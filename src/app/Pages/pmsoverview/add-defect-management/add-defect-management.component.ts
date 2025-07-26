@@ -489,7 +489,7 @@ this.shipmasterService.DefectStatusOpen(id)
   }
 
   onSubmit() {
-    this.loader.start();
+
   if (this.defectForm.invalid) {
     this.swal.error("Please enter all mandatory fields.")
     return;
@@ -533,6 +533,7 @@ return;
   }
   this.defectForm.controls.type.setValue('Defect');
   formData.append('data', JSON.stringify(this.defectForm.value));
+      this.loader.start();
   this.shipmasterService.AddDefectData(formData)
     .subscribe(data => {
       if (data.message == "data added") {
@@ -569,7 +570,7 @@ return;
       }
       else {
         (error) => {
-       
+        this.loader.stop();
         }
       }
     });
@@ -600,7 +601,7 @@ return;
 
 onSubmitCloseDefect(){
   // const formData = new FormData();
- this.loader.start();
+//  this.loader.start();
   this.clfm.defectId.setValue(this.DefectId);
   this.clfm.defectRemarkId.setValue(this.DefectRemarkId);
   this.clfm.rectifiedDate.setValue($('#rectifiedDate').val());
