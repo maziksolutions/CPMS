@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatorState } from 'primeng/paginator';
 @Component({
   selector: 'app-pmsdashboard',
   templateUrl: './pmsdashboard.component.html',
@@ -34,6 +35,10 @@ targetLoc: string;VesselId:any;vesselName:any;activeTab: any;
 pageNumberDefect: number = 0;page: number;FleetId: any;
 dataSourceDefect:any[];PageTotalDefectList: number = 0;
 //#endregion
+
+first: number = 0; 
+firstCertificate: number = 0;
+firstDefect: number = 0;
 
 constructor(private swal: SwalToastService,private router: Router, private fb: FormBuilder,private shipmasterService: ShipmasterService,private exportExcelService: ExportExcelService,private ngxUiLoaderService: NgxUiLoaderService){}
 
@@ -137,7 +142,7 @@ this.loadDefectData();
 //#region  PMS
 
 loadPMSData(){
-this.ngxUiLoaderService.start();
+
 if (localStorage.getItem('searchVessel')) {
       this.psfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -151,15 +156,22 @@ this.psfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.psfm.excel.setValue('False');
     this.psfm.pageNumber.setValue(this.pageNumberpms);
     this.psfm.pageSize.setValue(this.pmsRows);
+    this.ngxUiLoaderService.start();
 this.shipmasterService.GetPMSdata(this.pmsSearchForm.value)
 .subscribe(response => {
 if (response.status == true) {
 this.dataSourcePMS = response.data;
 this.PageTotalPMS = response.total;
+
+   if (response.total == 0) {
+          this.first = -1;
+        }
+ this.ngxUiLoaderService.stop();
 }
 else{
   this.dataSourcePMS = [];
   this.PageTotalPMS = 0;
+  this.ngxUiLoaderService.stop();
 }
 this.ngxUiLoaderService.stop();
 });
@@ -186,9 +198,19 @@ onPageChangePMS(event: any) {
     }
 
 applyFilterPMS() { 
-  this.pagepms = 1; this.pageNumberpms = 0;
+//  this.pagepms = 1; 
+  this.pageNumberpms = 0;
+  this.first = 0;
  this.loadPMSData();
 }
+
+//#region Pagination 24.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  } 
+
+  
 
   clearSearchInputPMS() {
   this.psfm.keyword.setValue('');
@@ -276,7 +298,7 @@ applyFilterPMS() {
 
 
 generateExcelPMS() {
-  this.ngxUiLoaderService.start();
+  
       if (localStorage.getItem('searchVessel')) {
       this.psfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
       this.VesselId = localStorage.getItem('searchVessel');
@@ -291,13 +313,17 @@ this.psfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.psfm.excel.setValue('True');
     this.psfm.pageNumber.setValue(this.pageNumberpms);
     this.psfm.pageSize.setValue(this.pmsRows);
-
+this.ngxUiLoaderService.start();
 this.shipmasterService.GetPMSdata(this.pmsSearchForm.value)
         .subscribe((response) => {
-          if (response.data.length == 0)
+          if (response.data.length == 0){
             this.swal.info('No data to Export');
-          else
+this.ngxUiLoaderService.stop();
+            }
+          else{
             this.exportAsXLSXPMS(JSON.parse(JSON.stringify(response.data)));
+            this.ngxUiLoaderService.stop();
+            }
         });
       this.ngxUiLoaderService.stop();
     }
@@ -331,7 +357,7 @@ Frequency:item.frequency,NextDueDate:moment(new Date(item.dueDate)).format("DD-M
 //#region  Certificate
 
 loadCertificateData(){
-  this.ngxUiLoaderService.start();
+  
 this.csfm.pageNumber.setValue(this.pageNumberCertificate);
     this.csfm.pageSize.setValue(this.certificateRows);
     this.csfm.excel.setValue('False');
@@ -355,15 +381,22 @@ if (localStorage.getItem('searchVessel')) {
       this.csfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 localStorage.setItem('searchData', JSON.stringify(this.certificateSearchForm.getRawValue()))
       const formData = this.certificateSearchForm.value;
+      this.ngxUiLoaderService.start();
       this.shipmasterService.getOverdueCertificates(formData)
 .subscribe(response => {
   if(response.status){
      this.dataSourceCertificates = response.data;
      this.PageTotalCertificate = response.total;
+
+        if (response.total == 0) {
+          this.firstCertificate = -1;
+        }
+          this.ngxUiLoaderService.stop();
 }
 else{
   this.dataSourceCertificates = [];
    this.PageTotalCertificate = 0;
+     this.ngxUiLoaderService.stop();
 }
    });
    this.ngxUiLoaderService.stop();
@@ -371,7 +404,9 @@ else{
 }
 
 applyFilterCertificate() { 
-  this.pageCertificate = 1; this.pageNumberCertificate = 0;
+//  this.pageCertificate = 1; 
+  this.pageNumberCertificate = 0;
+  this.firstCertificate = 0;
  this.loadCertificateData();
 }
 
@@ -392,6 +427,14 @@ clearSearchInputCertificate() {
    this.csfm.type.setValue('All');
   this.applyFilterCertificate();
   }
+
+
+  //#region Pagination 24.07.2025
+
+  onChangePageCertificateNew(event: PaginatorState) {
+    this.firstCertificate = event.first ?? 0;
+  }
+
 
 generateExcelCertificate() {
 this.csfm.pageNumber.setValue(this.pageNumberCertificate);
@@ -427,7 +470,6 @@ localStorage.setItem('searchData', JSON.stringify(this.certificateSearchForm.get
 }
 
 exportAsXLSXCertificate(data: any[]): void {
-       this.ngxUiLoaderService.start();
       data = data.map(item => ({
         'Vessel Name': item.vesselName, GroupName:  item.groupName,CertificateName : item.certificateName,
         Type: item.type,CertificateNumber:item.certificateNumber,OverdueStatus:item.expiryStatus,
@@ -439,7 +481,6 @@ exportAsXLSXCertificate(data: any[]): void {
         delete item.vesselCertificateId, delete item.isDeleted, delete item.certificateGroupId, delete item.vesselCertificateHistoryId
       })
       this.exportExcelService.exportAsExcelFile(data, 'Certificate Dashboard', 'Certificate Dashboard');
-      this.ngxUiLoaderService.stop();
     }
 
 
@@ -449,7 +490,7 @@ exportAsXLSXCertificate(data: any[]): void {
 
 //#region  Defects
 loadDefectData(){
-this.ngxUiLoaderService.start();
+
 
 this.dsfm.pageNumber.setValue(this.pageNumberDefect);
 this.dsfm.pageSize.setValue(this.defectRows);
@@ -474,15 +515,22 @@ if (localStorage.getItem('searchVessel')) {
       this.dsfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 localStorage.setItem('searchData', JSON.stringify(this.defectSearchForm.getRawValue()))
       const formData = this.defectSearchForm.value;
+      this.ngxUiLoaderService.start();
 this.shipmasterService.getOverdueDefectList(formData)
 .subscribe(response => {
   if(response.status){
      this.dataSourceDefect = response.data;
      this.PageTotalDefectList = response.total;
+
+        if (response.total == 0) {
+          this.firstDefect = -1;
+        }
+          this.ngxUiLoaderService.stop();
 }
 else{
   this.dataSourceDefect = [];
    this.PageTotalDefectList = 0;
+     this.ngxUiLoaderService.stop();
 }
    });
    this.ngxUiLoaderService.stop();
@@ -500,7 +548,9 @@ onPageChangeDefect(event: any) {
     }
 
 applyFilterDefect() {
- this.page = 1; this.pageNumberDefect = 0;
+ //this.page = 1; 
+ this.pageNumberDefect = 0;
+ this.firstDefect = 0;
  this.loadDefectData();
 }
 
@@ -510,6 +560,13 @@ applyFilterDefect() {
   this.dsfm.postponeStatus.setValue('All');
   this.dsfm.defectStatus.setValue('All');
   this.applyFilterDefect();
+  }
+
+
+  //#region Pagination 24.07.2025
+
+    onChangePageDefect(event: PaginatorState) {
+    this.firstDefect = event.first ?? 0;
   }
 
 
@@ -548,7 +605,6 @@ localStorage.setItem('searchData', JSON.stringify(this.defectSearchForm.getRawVa
         });
     }
     exportAsXLSXDefect(data: any[]): void {
-       this.ngxUiLoaderService.start();
       data = data.map(item => ({
         'Vessel Name': item.vesselName, Reference:  item.defectNumber,Status : item.defectStatus,
         'Due Status': item.overdue==true?'Overdue':'Not Overdue','Postpone Status':item.postponeStatus,
@@ -562,7 +618,6 @@ localStorage.setItem('searchData', JSON.stringify(this.defectSearchForm.getRawVa
 delete item.jobAssignedType
       })
       this.exportExcelService.exportAsExcelFile(data, 'Defect Dashboard', 'Defect Dashboard');
-      this.ngxUiLoaderService.stop();
     }
 
 //#endregion

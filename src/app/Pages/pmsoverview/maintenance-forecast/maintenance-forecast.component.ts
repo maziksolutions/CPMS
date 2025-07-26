@@ -28,6 +28,7 @@ import { LazyLoadEvent } from 'primeng/api';
 //1.5.2024
 
 import { Title } from '@angular/platform-browser';
+ import { DatePipe } from '@angular/common';
 
 interface EventGroupMeta {
   type: string;
@@ -110,7 +111,7 @@ export class MaintenanceForecastComponent implements OnInit {
   flagDefectPostpone;
   attachmentfrm: FormGroup; defectAttachmentfrm: FormGroup; jobAttachmentfrm: FormGroup;
   //#region  Select Component
-
+Next:any;
   selectComponent: string[] = [];
   selectDirectComponent: string[] = [];
   selectWorkOrderComponent: string[] = [];
@@ -289,7 +290,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
 
 
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
-    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, ) {
+    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, private datePipe : DatePipe) {
   }
   // nestedFilterCheck(search, data, key) {
   //   if (typeof data[key] === 'object') {
@@ -422,6 +423,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       components: [''],
       responsibilityIds: [''],
       excel: [''],
+      frequency:[]
     });
 
     this.MaintenanceToPlanSearchForm = this.fb.group({
@@ -448,7 +450,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       componentMTs: [''],
       responsibilityIds: [''],
       fleetId: [''],
-      excel: ['']
+      excel: [''],
+      frequency:['']
     });
     this.WorkOrderSearchForm = this.fb.group({
       vesselWO: [''],
@@ -472,7 +475,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       componentWs: [''],
       responsibilityIds: [''],
       fleetId: [''],
-      excel: ['']
+      excel: [''],
+      frequency:['']
     });
     this.PostponeJobSearchForm = this.fb.group({
       vesselPO: [''],
@@ -952,6 +956,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.sdpfm.responsibilityIds.setValue([]);
     this.sdpfm.components.setValue([]);
     this.sdpfm.jobTypeId.setValue('');
+    this.sdpfm.frequency.setValue('');
     this.sdpfm.jobGroupId.setValue('');
     this.sdpfm.jobStatus.setValue('');
     this.sdpfm.frequencyType.setValue('');
@@ -1168,7 +1173,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.ssfm.dateType.setValue(0);
     this.ssfm.frequencyType.setValue('');
     this.ssfm.priorityId.setValue('');
-
+    this.ssfm.frequency.setValue('');
     this.ssfm.responsibilityIds.setValue([]);
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
@@ -1274,6 +1279,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     // if(this.ssfm.filterType.value=="8"){
+    this.ngxUiLoaderService.start();
     this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
       .subscribe((response) => {
         this.SearchPaginationMtoP = 'Yes';
@@ -1292,9 +1298,9 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
         this.DuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisDueMtoP);
         this.CritOverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriOverDueMtoP);
         this.CritDuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriDueMtoP);
-
-
-      })
+this.ngxUiLoaderService.stop();
+      });
+      this.ngxUiLoaderService.stop();
   }
   //#endregion
 
@@ -1401,6 +1407,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     // this.swofm.jobStatus.setValue('');
     this.swofm.dateType.setValue(0);
     this.swofm.frequencyType.setValue('');
+    this.swofm.frequency.setValue('');
     this.swofm.fromDate.setValue('');
     this.swofm.toDate.setValue('');
     this.swofm.responsibilityIds.setValue([]);
@@ -2051,7 +2058,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   loadComponentJobLink(status: number) {
     this.nowDate = new Date();
     this.date = new Date();
-    this.ngxUiLoaderService.start();
+    
     (document.getElementById('calenderMtoP') as HTMLElement).classList.remove("show");
     this.nowDate.setMonth(this.nowDate.getMonth() + 1);
     //this.NextMonthformattedDate=this.nowDate.toISOString().slice(0,10);    
@@ -2079,6 +2086,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.pageNumberMtoP);
     this.sfm.pageSize.setValue(this.rowsMtoPlan);
+    this.ngxUiLoaderService.start();
     this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
       .subscribe((response) => {
         this.flagMtoPlan = status;
@@ -2102,6 +2110,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       },
         (error) => {
           console.log(error);
+          this.ngxUiLoaderService.stop();
         })
   }
   //Set Ship
@@ -2165,10 +2174,11 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.sfm.pageNumber.setValue(this.currentCardPage);
     this.sfm.pageSize.setValue(this.rowsDirectCard);
     this.sfm.jobType.setValue(this.directTilesType);
+      this.ngxUiLoaderService.start();
     this.shipmasterService.GetmaintenanceDirectCompleteCard(this.searchForm.value)
       .subscribe((response) => {
         if (response.status == true) {
-          this.ngxUiLoaderService.start();
+        
           this.flagDirect = status;
           this.SimplePaginationByCard = 'Yes';
           this.SearchPagination = 'No';
@@ -2186,15 +2196,17 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
           this.SimplePagination = 'No';
           this.dataDirectJobSource = [];
           this.directCardPageTotal = 0;
+             this.ngxUiLoaderService.stop();
         }
       },
         (error) => {
           console.log(error);
+             this.ngxUiLoaderService.stop();
         })
   }
   //  maintenance.isCritical
   loadDirectComponentJobLink(status: number) {
-    this.ngxUiLoaderService.start();
+    
     (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -2220,7 +2232,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsDirect);
-
+this.ngxUiLoaderService.start();
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value).subscribe({
       next: (response) => {
         if (response.status == true) {
@@ -2240,10 +2252,12 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
           this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
           this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
           this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
+          this.ngxUiLoaderService.stop();
         }
         else {
           this.dataDirectJobSource = [];
           this.directPageTotal = 0;
+          this.ngxUiLoaderService.stop();
         }
         this.ngxUiLoaderService.stop();
       },
@@ -2380,7 +2394,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
 
     }
     else if ((new Date(date).getMonth() + 1 != this.viewDate.getMonth() + 1)) {
-      this.ngxUiLoaderService.start();
+     
       this.swal.info('Please select date from selected month.')
       this.SearchPaginationMtoP = 'No';
       this.CalendarPaginationMtoP = 'Yes';
@@ -2412,8 +2426,10 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       this.isDirectSearch = false;
       this.cmtpfm.pageNumber.setValue(this.currentCalenMtoPPage);
       this.cmtpfm.pageSize.setValue(this.rowsMtoPCal);
+       this.ngxUiLoaderService.start();
       this.shipmasterService.GetMtoPByCalender(this.CalendarMtoPForm.value)
         .subscribe((response) => {
+          this.ngxUiLoaderService.stop();
           if (response.status == true) {
             this.SearchPaginationMtoP = 'No';
             this.CalendarPaginationMtoP = 'Yes';
@@ -2433,6 +2449,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
         },
           (error) => {
             console.log(error);
+            this.ngxUiLoaderService.stop();
           })
       this.ngxUiLoaderService.stop();
     }
@@ -3057,7 +3074,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
         }
         else {
           (error) => {
-        //  this.loader.stop();
+         this.ngxUiLoaderService.stop();
         }
         }
       });
@@ -3154,6 +3171,7 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
           // this.loadComponentJobLink(0);
           this.loadWorkOrder(0);
         }
+           this.ngxUiLoaderService.stop();
       });
       this.ngxUiLoaderService.stop();
     }
@@ -3216,7 +3234,7 @@ loadLazyData(event: any) {
 
 
   loadWorkOrder(status: number) {
-    this.ngxUiLoaderService.start();
+
     (document.getElementById('calenderWO') as HTMLElement).classList.remove("show");
     this.VesselId = localStorage.getItem('searchVessel');
     if (localStorage.getItem('searchVessel')) {
@@ -3235,6 +3253,7 @@ loadLazyData(event: any) {
     this.sfm.sortField.setValue(this.sortField || '');
   this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
     this.sfm.excel.setValue('No');
+        this.ngxUiLoaderService.start();
     this.shipmasterService.GetWorkOrderList(this.searchForm.value)
       .subscribe((response) => {
          this.dataWorkOrder = response.data;
@@ -3249,6 +3268,7 @@ loadLazyData(event: any) {
       },
         (error) => {
           console.log(error);
+          this.ngxUiLoaderService.stop();
         })
 
   }
@@ -3644,6 +3664,7 @@ loadLazyData(event: any) {
   }
 
   setDue(next, est, afreq, freq) {
+    
     if (afreq > 0 && freq > 0) {
       if (next != null && est != null) {
         if (next > est) return est;
@@ -3661,6 +3682,7 @@ loadLazyData(event: any) {
       return est;
     }
     else if (afreq <= 0 && freq > 0) {
+      this.Next = next;
       return next;
     }
     else
@@ -3974,6 +3996,7 @@ loadLazyData(event: any) {
           this.OnSubmitWorkOrderSearch(this.WorkOrderSearchForm.value);
         else
           this.loadWorkOrder(0);
+        this.ngxUiLoaderService.stop();
         // this.selectionDir.clear();
         // this.closeModalDirect();
         // this.loadDirectComponentJobLink(0);
@@ -3989,7 +4012,7 @@ loadLazyData(event: any) {
   //#region  Job Postpone Tab
 
   loadJobPostpone(status: number) {
-    this.ngxUiLoaderService.start();
+  
     (document.getElementById('calenderPostpone') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -4005,6 +4028,7 @@ loadLazyData(event: any) {
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
+      this.ngxUiLoaderService.start();
     this.shipmasterService.GetPostPoneJobs(this.searchForm.value)
       .subscribe((response) => {
         this.flagPostpone = status;
@@ -4023,6 +4047,7 @@ loadLazyData(event: any) {
 
         (error) => {
           console.log(error);
+           this.ngxUiLoaderService.stop();
         })
   }
 
@@ -4256,13 +4281,14 @@ loadLazyData(event: any) {
     let formValues = form.value;
     formValues.jobPostponeId = this.JobPostponeId;
 
-    this.ngxUiLoaderService.start();
+    
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
       this.myFiles.forEach((f) => fmdata.append('attachment', f));
       //fmdata.append('attachment', this.myFiles);
     }
+    this.ngxUiLoaderService.start();
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
@@ -4285,12 +4311,14 @@ loadLazyData(event: any) {
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+              this.ngxUiLoaderService.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+              this.ngxUiLoaderService.stop();
         }
         else {
-
+    this.ngxUiLoaderService.stop();
         }
       });
       this.ngxUiLoaderService.stop();
@@ -4475,7 +4503,7 @@ loadLazyData(event: any) {
     //   this.swal.info("Please select vessel to get maintenance details.")
     // }
     // else {
-      this.ngxUiLoaderService.start();
+     
       this.isDirectSearch = false;
       this.nowDate = new Date();
       this.date = new Date();
@@ -4489,13 +4517,17 @@ loadLazyData(event: any) {
       this.sdpfm.excel.setValue('True');
       this.cdfm.excel.setValue('True');
       if (this.SimplePagination == 'Yes') {
+         this.ngxUiLoaderService.start();
         this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value)
           .subscribe((response) => {
-            if (response.data.length == 0)
+            if (response.data.length == 0){
               this.swal.info('No data to Export');
-            else
+             this.ngxUiLoaderService.stop();
+             }
+            else{
               this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-
+              this.ngxUiLoaderService.stop();
+              }
           });
       }
       else if (this.SearchPagination == 'Yes') {
@@ -4522,7 +4554,9 @@ loadLazyData(event: any) {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, 
+NextDueDate: this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY'),
+Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4536,8 +4570,8 @@ loadLazyData(event: any) {
         delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy,
         delete item.jobForcastId, delete item.vesselId, delete item.ShipMaintenanceId, delete item.shipComponentJobLinkId, delete item.responsibilityId, delete item.frequencyType,
         delete item.JobCritical, delete item.componentCritical, delete item.jobGroup, delete item.lastCounterValue, delete item.CurrentCounterValue
-        , delete item.alternateFrequency, delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
-        , delete item.CurrentCounterUpdateDate, delete item.estScheduleDate, delete item.jobStatus, delete item.postponeNumber
+        ,  delete item.alternateFrequencyType, delete item.windowStart, delete item.windowEnd, delete item.isPostpone, delete item.remainingHours
+        , delete item.CurrentCounterUpdateDate, delete item.jobStatus, delete item.postponeNumber
         , delete item.postponeStatus, delete item.shipRecordId, delete item.counterId, delete item.currentCounterUpdateDate, delete item.compCritical, delete item.shipMaintenanceId
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Direct Completion', 'Maintenance Direct Completion');
@@ -4548,7 +4582,7 @@ loadLazyData(event: any) {
     //   this.swal.info("Please select vessel to get maintenance details.")
     // }
     // else {
-      this.ngxUiLoaderService.start();
+      
       this.nowDate = new Date();
       this.date = new Date();
       this.nowDate.setMonth(this.nowDate.getMonth() + 1);
@@ -4561,12 +4595,20 @@ loadLazyData(event: any) {
       this.sfm.excel.setValue('True');
 
       if (this.PaginationMtoP == 'Yes') {
+        this.ngxUiLoaderService.start();
         this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
           .subscribe((response) => {
-            if (response.data.length == 0)
-              this.swal.info('No data to Export');
-            else
+             
+           
+            if (response.data.length == 0){
+               this.swal.info('No data to Export');
+                this.ngxUiLoaderService.stop();
+            }
+
+            else{
               this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+                 this.ngxUiLoaderService.stop();
+              }
           });
       }
       else if (this.CalendarPaginationMtoP == 'Yes') {
@@ -4739,7 +4781,9 @@ loadLazyData(event: any) {
   }
   exportAsXLSXMtoPlan(data: any[]): void {
     data = data.map(item => ({
-      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
+      VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition,
+      NextDueDate: this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY'),
+      Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
       LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
@@ -4971,4 +5015,6 @@ loadLazyData(event: any) {
 trackByFn(index: number, item: any) {
   return item.jobForcastId; // or unique identifier
 }
+
+
 }

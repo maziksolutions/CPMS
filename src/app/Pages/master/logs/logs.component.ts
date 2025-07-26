@@ -6,6 +6,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { Keys } from '../../Shared/localKeys';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { PaginatorState } from 'primeng/paginator';
 declare let Swal, $: any;
 @Component({
   selector: 'app-logs',
@@ -18,6 +19,9 @@ export class LogsComponent implements OnInit{
   PageTotal: any;userData:any[];
   pageNumber: number = 0;
    rows: number = 200;   page: number = 1;
+
+   first: number = 0;
+
    constructor(private fb: FormBuilder,
     private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router, private swal: SwalToastService,private userManagementService: UserManagementService,) { }
 
@@ -55,12 +59,18 @@ export class LogsComponent implements OnInit{
         .subscribe(response => {
           this.dataSource = response.data;
           this.PageTotal = response.total;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
          
         });
     }
 
     applyFilter() {
-      this.page = 1; this.pageNumber = 0;
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.first = 0;
       this.loaddata();
       // this.pageChanged(this.pageEvent);
     }
@@ -97,4 +107,8 @@ loadUser(){
     this.userData = response.data;
   });
 }
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
 }

@@ -317,9 +317,8 @@ $("#openModalJSA").modal('hide');
 
     loadData(status: number) {
 if(this.SearchPagination != 'Yes'){
-  this.ngxUiLoaderService.start();
   this.sfm.pageNumber.setValue(this.pageNumber); 
-      this.ngxUiLoaderService.start();
+     
       if(this.dropdownfiltervalue == 101){
       this.sfm.pageNumber.setValue(0);
       this.dropdownfiltervalue = 0;
@@ -338,6 +337,7 @@ if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
       this.sfm.excel.setValue('False');
       this.sfm.sortField.setValue(this.sortField || '');
   this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
+   this.ngxUiLoaderService.start();
       this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())
           .subscribe((response) => {
             this.flag = status;
@@ -350,6 +350,7 @@ if(this.sfm.keyword.value!=null || this.sfm.keyword.value!=''){
         }
         this.ngxUiLoaderService.stop();
         });
+         this.ngxUiLoaderService.stop();
         }
         }
         onPageChange(event: any) {
@@ -468,7 +469,7 @@ loadLazyDataSearch(event: any) {
 
 
 SearchSubmit(){
-  this.ngxUiLoaderService.start();
+ 
   if (environment.location == 'Vessel') {
     this.VesselId = environment.vesselId;
     this.msfm.vesselId.setValue(environment.vesselId);
@@ -488,6 +489,7 @@ SearchSubmit(){
     this.msfm.pageSize.setValue(this.rowsSearch);
     this.msfm.componentIds.setValue(this.selectDirectComponent.join(','));
     this.msfm.responsibilitySearch.setValue(this.selectResponsibilityDirect.join(','));
+     this.ngxUiLoaderService.start();
     this.shipmasterService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
     .subscribe((response) => {
       this.SearchPagination = 'Yes';
@@ -496,7 +498,7 @@ SearchSubmit(){
       this.PageTotalSearch = response.total;
       this.ngxUiLoaderService.stop();
     });
- 
+ this.ngxUiLoaderService.stop();
 }
 onPageChangeSearch(event: any) {
 

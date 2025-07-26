@@ -3037,7 +3037,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
     <div *ngIf="activeTab=='tab1'" class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
       <form [formGroup]="MaintenanceDirectSearchForm"
         (ngSubmit)="OnSubmitDirectPlanSearch(MaintenanceDirectSearchForm)">
-        <div class="py-2 px-3 bg-light border ">
+        <div class="py-2 px-3 bg-light border">
           <div class="form-group mb-0">
             <p-radioButton class="m-r-10" [value]="8" [(ngModel)]="DirectFilterToggle"
               formControlName="filterType"></p-radioButton>
@@ -3137,7 +3137,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </select>
             </fieldset>
           </div>
-          <div class="col-sm">
+          
+        </div>
+
+        <div class="row g-3 mb-3">
+          <!-- <div class="col">      
+     
+    </div> -->
+<div class="col-sm">
             <fieldset class="form-group mb-0">
               <select class="form-control form-small form-select" id="basicSelect" maxlength="500"
                 formControlName="frequencyType">
@@ -3149,23 +3156,16 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </select>
             </fieldset>
           </div>
-        </div>
-
-        <div class="row g-3 mb-3">
-          <!-- <div class="col">      
-     
-    </div> -->
-
+          
           <div class="col-sm">
-            <!-- <fieldset class="form-group mb-0">
-       
-        <select class="form-control form-small form-select" formControlName="priorityId">
-          <option value="" selected="" disabled>Select Component Priority</option>
-          <option *ngFor="let item of priorities" value="{{item.priorityId}}">
-            {{item.priorityName | titlecase}}
-          </option>
-        </select>
-      </fieldset> -->
+            <fieldset class="form-group mb-0">
+                <input class="form-control form-small" min="0" type="number" placeholder="Frequency"
+                  formControlName="frequency">
+              </fieldset>
+             </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm">
             <div class="dropdownwithset">
               <p-dropdown [options]="priorities" optionLabel="priorityName" dataKey="priorityId"
                 optionValue="priorityId" formControlName="priorityId" [filter]="true" filterBy="priorityName"
@@ -3183,7 +3183,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </p-dropdown>
             </div>
           </div>
-          <div class="col-sm"> </div>
+          <div class="col-sm"></div>
         </div>
         <div class="row g-3 mb-2">
           <div class="col-sm">
@@ -3197,9 +3197,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <label class="form-check-label text-bold-600" for="">Maintenance Critical</label>
           </div>
           <div class="col-sm">
-            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+            <!-- <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
               [(ngModel)]="DirectOwnerEssential" formControlName="ownerEssential">
-            <label class="form-check-label text-bold-600" for="">Owner Essential</label>
+            <label class="form-check-label text-bold-600" for="">Owner Essential</label> -->
           </div>
         </div>
         <div class="py-2 px-3 bg-light border mb-2">
@@ -3368,35 +3368,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </select>
             </fieldset>
           </div>
-          <div class="col-sm">
-            <fieldset class="form-group mb-0">
-              <select class="form-control form-small form-select" id="basicSelect" maxlength="500"
-                formControlName="frequencyType">
-                <option value="" selected="" disabled>Select Frequency</option>
-                <option value="Hourly">Counter Based</option>
-                <option value="Weekly">Weekly</option>
-                <option value="Monthly">Monthly</option>
-                <option value="Yearly">Yearly</option>
-              </select>
-            </fieldset>
-          </div>
-        </div>
-
-        <div class="row g-3 mb-3">
-          <!-- <div class="col">      
-      
-    </div> -->
-
-          <div class="col-sm">
-            <!-- <fieldset class="form-group mb-0">
-       
-        <select class="form-control form-small form-select" formControlName="priorityId">
-          <option value="" selected="" disabled>Select Priority</option>
-          <option *ngFor="let item of priorities" value="{{item.priorityId}}">
-            {{item.priorityName | titlecase}}
-          </option>
-        </select>
-      </fieldset> -->
+<div class="col-sm">
             <div class="dropdownwithset">
               <p-dropdown [options]="priorities" optionLabel="priorityName" dataKey="priorityId"
                 optionValue="priorityId" formControlName="priorityId" [filter]="true" filterBy="priorityName"
@@ -3414,7 +3386,28 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </p-dropdown>
             </div>
           </div>
-          <div class="col-sm"></div>
+        </div>
+
+        <div class="row g-3 mb-3">
+<div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <select class="form-control form-small form-select" id="basicSelect" maxlength="500"
+                formControlName="frequencyType">
+                <option value="" selected="" disabled>Select Frequency</option>
+                <option value="Hourly">Counter Based</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+              </select>
+            </fieldset>
+          </div>
+          
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+                <input class="form-control form-small" min="0" type="number" placeholder="Frequency"
+                  formControlName="frequency">
+              </fieldset>
+          </div>
         </div>
         <div class="row g-3 mb-3">
           <div class="col-sm">
@@ -3428,9 +3421,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <label class="form-check-label text-bold-600" for="">Maintenance Critical</label>
           </div>
           <div class="col-sm">
-            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+            <!-- <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
               [(ngModel)]="MainOwnerEssential" formControlName="ownerEssential">
-            <label class="form-check-label text-bold-600" for="">Owner Essential</label>
+            <label class="form-check-label text-bold-600" for="">Owner Essential</label> -->
           </div>
         </div>
 
@@ -3616,15 +3609,16 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </select>
             </fieldset>
           </div>
-          <div class="col">
+          <div class="col-sm">
             <fieldset class="form-group mb-0">
-
-              <!-- <select class="form-control form-small form-select" formControlName="priorityId">
-            <option value="" selected="" disabled>Select Priority</option>
-            <option *ngFor="let item of priorities" value="{{item.priorityId}}">
-              {{item.priorityName | titlecase}}
-            </option>
-          </select> -->
+                <input class="form-control form-small" min="0" type="number" placeholder="Frequency"
+                  formControlName="frequency">
+              </fieldset>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+<div class="col-sm">
+            <fieldset class="form-group mb-0">
               <div class="dropdownwithset">
                 <p-dropdown [options]="priorities" optionLabel="priorityName" dataKey="priorityId"
                   optionValue="priorityId" formControlName="priorityId" [filter]="true" filterBy="priorityName"
@@ -3643,6 +3637,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </div>
             </fieldset>
           </div>
+          <div class="col-sm"></div>
         </div>
         <div class="row g-3 mb-3">
           <div class="col-sm">

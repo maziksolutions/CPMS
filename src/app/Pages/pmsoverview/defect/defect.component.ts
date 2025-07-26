@@ -24,6 +24,7 @@
   import { NgxUiLoaderService } from 'ngx-ui-loader';
   declare let Swal, $: any;
   import { DialogService } from 'primeng/dynamicdialog';
+import { PaginatorState } from 'primeng/paginator';
   //1.5.2024
   
   // import { Title } from '@angular/platform-browser';
@@ -183,6 +184,8 @@
     completedDefectCount:number=0;criticalOpenDefect:number=0;criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
     dataSourceDefectPostpone:any[];
     postReasons: any;
+
+    first: number = 0;
 
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
@@ -668,7 +671,7 @@
     //#region  Defect
   
     loadDefectData(status: number) {
-      this.ngxUiLoaderService.start();
+    
     if (this.Id != '0') {
       this.defectForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
       this.pageNumber = this.dfm.pageNumber.value;
@@ -704,6 +707,7 @@
       this.defectForm.controls.excel.setValue('False');
       this.defectForm.controls.type.setValue('Defect');
       localStorage.setItem('searchData', JSON.stringify(this.defectForm.getRawValue()))
+        this.ngxUiLoaderService.start();
       const formData = this.defectForm.value;
       this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
@@ -713,6 +717,10 @@
           //  alert(this.UnReadCount)
         this.PageTotalDefectList = response.total.total;
         this.PageTotalDefect = this.UnReadCount.length;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
 
         this.openDefectCount = response.total.openDefect;
         this.closeDefectCount = response.total.closeDefectCount;
@@ -727,6 +735,7 @@
         this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
          this.ngxUiLoaderService.stop();
         });
+        this.ngxUiLoaderService.stop();
     }
   
     onPageChangeDefect(event: any) {
@@ -740,13 +749,31 @@
       }
     }
     applyFilterDefect() {
-      this.page = 1; this.pageNumberDefect = 0;
+      //this.page = 1; 
+      this.pageNumberDefect = 0;
+      this.first = 0;
       this.loadDefectData(this.defectFlag);
     }
     clearSearchInputDefect() {
       this.defectForm.controls.keyword.setValue('');
       this.applyFilterDefect();
     }
+
+    //#region Pagination 24.07.2025
+
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
+
+  loadDataDefectToStatus(value: number) {
+    this.pageNumberDefect = 0;
+    this.first = 0;
+    this.loadDefectData(value); 
+  }
+
+
+
+
   
     AddDefect() {
       // if (this.targetLoc == 'Vessel') {
@@ -1222,7 +1249,7 @@
   //#region Defect Postpone
   
   loadDefectPostpone(status: number) {
-    this.ngxUiLoaderService.start();
+    
 
 if (this.Id != '0') {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchDataPostpone') as string));
@@ -1248,6 +1275,7 @@ if (this.Id != '0') {
     this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
       localStorage.setItem('searchDataPostpone', JSON.stringify(this.searchForm.getRawValue()))
+      this.ngxUiLoaderService.start();
     this.shipmasterService.GetPostPoneDefects(this.searchForm.value)
       .subscribe((response) => {
         this.flagDefectPostpone = status;
@@ -1264,6 +1292,7 @@ if (this.Id != '0') {
   
         (error) => {
           console.log(error);
+          this.ngxUiLoaderService.stop();
         })
   }
   
@@ -1473,12 +1502,14 @@ if (this.Id != '0') {
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
         }
         else if (res.message == "not found") {
           this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
         }
         else {
-  
+    this.ngxUiLoaderService.stop();
         }
       });
       this.ngxUiLoaderService.stop();

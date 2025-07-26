@@ -468,11 +468,12 @@ get spfm() { return this.searchFormSpareParts.controls }
          this.swal.error('Maintenance is counter based, so please add current counter value.')
        }
        else {
-        this.loader.start();
+    
          const formData = new FormData();
          if (this.WorkOrderId > 0)
            this.workOrderForm.controls.workOrderId.setValue(this.WorkOrderId);
          formData.append('data', JSON.stringify(this.workOrderForm.value));
+             this.loader.start();
          this.shipmasterService.CompleteJob(formData)
            .subscribe(data => {
              if (data.message == "data added") {
@@ -495,7 +496,7 @@ get spfm() { return this.searchFormSpareParts.controls }
              }
              else {
                   (error) => {
-                  // this.loader.stop();
+                  this.loader.stop();
                 }
              }
            });
@@ -672,12 +673,13 @@ get spfm() { return this.searchFormSpareParts.controls }
     let formValues = form.value;
     formValues.workOrderId = this.WorkOrderId;
     formValues.vesselId = this.VesselId;
-    this.loader.start();
+    
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     if (this.fileToUpload != null) {
       this.myFiles.forEach((f) => fmdata.append('attachment', f));
     }
+    this.loader.start();
     this.shipmasterService.addattachment(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
@@ -704,7 +706,7 @@ get spfm() { return this.searchFormSpareParts.controls }
         }
         else {
           (error) => {
-        //  this.loader.stop();
+         this.loader.stop();
         }
         }
       });
@@ -1088,6 +1090,7 @@ if($('#rob' + shipSpareId).val()<0){
       this.shipmasterService.WorkOrderSpareSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Spares Added Successfully.');
+          this.loader.stop();
           this.closeModalSpare();
           this.LoadWorkOrderSpares(this.spareflag);
           this.loadComponentSpare(this.shipCompoId);
@@ -1095,7 +1098,7 @@ if($('#rob' + shipSpareId).val()<0){
 
         else {
           (error) => {
-        //  this.loader.stop();
+         this.loader.stop();
         }
         }
       });

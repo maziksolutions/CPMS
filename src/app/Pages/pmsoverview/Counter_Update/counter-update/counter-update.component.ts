@@ -256,7 +256,7 @@ loadLazyData(event: any) {
 
 
   loaddata(status: number) {
-    this.ngxUiLoaderService.start();
+
     this.isScrollable = true;
     if (this.Id!='0') {    
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
@@ -294,7 +294,7 @@ if (localStorage.getItem('searchVessel')) {
     // this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     // this.sfm.fleetId.setValue((this.sfm.fleetId.value == null || this.sfm.fleetId.value == '') ? 0 : this.FleetId);
     this.sfm.excel.setValue('False');
-
+    this.ngxUiLoaderService.start();
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()));
     this.pmsOverviewService.GetCounterMasterlist(this.searchForm.value)
       .subscribe(response => {
@@ -312,9 +312,11 @@ if (localStorage.getItem('searchVessel')) {
 // }
 
 //  this.groupCounters();
+  this.ngxUiLoaderService.stop();
         } else {
           this.dataSource = [];
           this.counters = [];
+            this.ngxUiLoaderService.stop();
         }
         this.ngxUiLoaderService.stop();
       });
@@ -482,7 +484,6 @@ this.MaximumRHRCounterUpdate =MaximumRHRCounterUpdate;
     this.cufm.vesselId.setValue(this.VesselId);
     this.cufm.counterUpdateId.setValue(0)
 
-    this.ngxUiLoaderService.start();
     const formData = new FormData();
 
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
