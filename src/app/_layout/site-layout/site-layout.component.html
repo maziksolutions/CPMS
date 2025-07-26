@@ -51,7 +51,7 @@
                   </a>
                 </li>
 
-<li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"  [routerLink]="['/pmsOverview/pmsDashboardComponent/'+getLink(0)]" aria-expanded="false">
+                   <li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"  [routerLink]="['/pmsOverview/pmsDashboardComponent/'+getLink(0)]" aria-expanded="false" *ngIf="targetLoc=='Office'">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Dashboard</span>
                     </div>
                   </a>
