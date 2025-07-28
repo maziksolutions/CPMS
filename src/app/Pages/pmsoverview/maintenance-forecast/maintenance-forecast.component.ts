@@ -423,7 +423,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       components: [''],
       responsibilityIds: [''],
       excel: [''],
-      frequency:[]
+      frequency:['']
     });
 
     this.MaintenanceToPlanSearchForm = this.fb.group({
