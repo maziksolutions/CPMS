@@ -273,7 +273,6 @@ export class SiteLayoutComponent implements OnInit {
 
   ngAfterViewInit() {
     // this.getLocation();
-
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.xyzForm.controls.vesselId.setValue(this.VesselId);
@@ -345,10 +344,10 @@ export class SiteLayoutComponent implements OnInit {
           }
         }
         else {
-          if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
-            this.defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
+          if (response.data.filter(x => x.fleetName == 'TMSA').length > 0) {
+            this.defaultFleetId = response.data.filter(x => x.fleetName == 'TMSA')[0]['userFleetId'];
 
-            var Id = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
+            var Id = response.data.filter(x => x.fleetName == 'TMSA')[0]['userFleetId'];
             this.sfm.fleetId.setValue(Id);
             localStorage.setItem('searchFleet', Id);
             this.VesselId = null;
