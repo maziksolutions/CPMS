@@ -401,16 +401,14 @@
                             <p-sortIcon field="inventoryName"></p-sortIcon>
                           </div>
                         </th>
-                        <th pSortableColumn="componentName" pResizableColumn
-                          *ngIf="['Component'].includes(type.value) && this.ComponentId">
+                        <th pSortableColumn="componentName" pResizableColumn>
                           <div class=" p-d-flex p-jc-between p-ai-center">
                             Component<br>Name
                             <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
                             <p-sortIcon field="componentName"></p-sortIcon>
                           </div>
                         </th>
-                        <th pSortableColumn="componentCode" pResizableColumn
-                          *ngIf="['Component'].includes(type.value)&& this.ComponentId">
+                        <th pSortableColumn="componentCode" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Component<br>Code
                             <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
@@ -504,10 +502,10 @@
                             <span>{{data.inventoryName==''||
                               data.inventoryName==null?'-':data.inventoryName}}</span></a>
                         </td>
-                        <td *ngIf="['Component'].includes(type.value) && this.ComponentId">
+                        <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                           {{data.componentName}}
                         </td>
-                        <td *ngIf="['Component'].includes(type.value) && this.ComponentId">
+                        <td pTooltip="{{data.componentCode}}" tooltipPosition="bottom">
                           {{data.componentCode}}
                         </td>
                         <td pTooltip="{{data.partNo==''|| data.partNo==null?'-':data.partNo}}" tooltipPosition="bottom">
