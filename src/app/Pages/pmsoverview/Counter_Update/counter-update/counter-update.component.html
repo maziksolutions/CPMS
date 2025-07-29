@@ -61,7 +61,7 @@
   <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
     <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
         aria-selected="true">Tiles View</a></li>
-    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="false">Grid
+    <li class="nav-item"><a class="nav-link" id="tablink2"  data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="false">Grid
         View</a></li>
   </ul>
   <div class="tab-content border-top py-0" id="myTabContent">
@@ -158,11 +158,9 @@ item.maximumRHRCounterUpdate)"
       </div>
           <div class="card mb-3">
             <div class="card-body" id="LineRowShow">
-            <p-table #dt1 [lazy]="true" [customSort]="true" [rows]="rows" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" (onSort)="onSort($event)"
-            responsiveLayout="stack"
+            <p-table #dt1 [lazy]="true" [customSort]="true" [rows]="rows" [value]="dataSource"  [virtualScroll]="true" [rowHover]="true" [scrollable]="true" dataKey="counterUpdateId" [resizableColumns]="true" (onSort)="onSort($event)" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-              
-            >
+              [(selection)]="selection">
             <ng-template pTemplate="header">
               <tr>
                 <th pSortableColumn="vesselName" pResizableColumn >
@@ -215,7 +213,7 @@ item.maximumRHRCounterUpdate)"
               </tr>
             </ng-template>
             <ng-template pTemplate="body" let-data>
-              <tr>
+              <tr [attr.id]="'row' + data.counterId" [ngClass]="{'highlight': CounterId == data.counterId}">
                 <td>
                     {{data.vesselName}}
               </td>
