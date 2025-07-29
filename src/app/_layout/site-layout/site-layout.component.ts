@@ -284,7 +284,6 @@ export class SiteLayoutComponent implements OnInit {
 
       this.loadUserFleetDatas();
       if (localStorage.getItem('searchVessel')) {
-
         this.xyzForm.controls.vesselId.setValue(localStorage.getItem('searchVessel'));
         this.VesselId = localStorage.getItem('searchVessel');
       }
@@ -343,11 +342,12 @@ export class SiteLayoutComponent implements OnInit {
             }
           }
         }
-        else {
-          if (response.data.filter(x => x.fleetName == 'TMSA').length > 0) {
-            this.defaultFleetId = response.data.filter(x => x.fleetName == 'TMSA')[0]['userFleetId'];
+        else {       
 
-            var Id = response.data.filter(x => x.fleetName == 'TMSA')[0]['userFleetId'];
+          if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
+            this.defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
+
+            var Id = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
             this.sfm.fleetId.setValue(Id);
             localStorage.setItem('searchFleet', Id);
             this.VesselId = null;
