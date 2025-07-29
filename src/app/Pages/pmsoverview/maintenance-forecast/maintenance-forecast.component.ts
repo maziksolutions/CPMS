@@ -629,6 +629,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.loadFleetVessels();
     this.loadUsers();
     this.targetLoc = environment.location;
+
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
@@ -847,7 +848,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   //#region  Search Direct Maintenance
 
   OnSubmitDirectPlanSearch(form: any) {
-
+this.ngxUiLoaderService.start();
     this.isDirectSearch = true;
     if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
       this.sdpfm.dateType.setValue(0);
@@ -929,7 +930,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
         this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
         this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
         this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
-      })
+      this.ngxUiLoaderService.stop();
+      })      
   }
 
   ResetDirectSearch() {

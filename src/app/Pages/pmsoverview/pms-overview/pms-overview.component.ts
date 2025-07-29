@@ -117,9 +117,12 @@ export class PmsOverviewComponent implements OnInit {
   ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
     this.targetLoc = environment.location;
-     this.VesselId = environment.vesselId;
+   
     if (environment.location == 'Vessel')
+    {
+      this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
+    }
     this.ComponentNameToggle = true;
     this.componentForm = this.fb.group({
       shipComponentId: [0],
@@ -715,8 +718,6 @@ else{
 
     }
     else {
-
-
       this.pageSizeS = event.rows;
       this.currentPageS = event.page;
       this.SearchSubmit();
@@ -724,6 +725,9 @@ else{
   }
   loadShipComponentList(id, type) {
     //this.ngxUiLoaderService.start();
+    console.log(localStorage.getItem('searchVessel'));
+    console.log(localStorage.getItem('searchFleet'));
+
     this.pageTotal = 0;
     this.activeMaker = id;
     this.Type = type;
@@ -731,6 +735,7 @@ else{
     this.sfm.type.setValue(type);
     this.sfm.pageNumber.setValue(this.currentPage);
     this.sfm.pageSize.setValue(this.pageSize);
+
     if (localStorage.getItem('searchVessel')) {
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
@@ -744,10 +749,10 @@ else{
         this.sfm.vesselId.setValue(environment.vesselId);
       }
       else {
-        this.sfm.vesselId.setValue((this.VesselId == null || this.VesselId == 0) ? 182 : this.VesselId);
+        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       }
       this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-
+   console.log(this.sfm.vesselId.value)
     this.sfm.excel.setValue('False');
     this.pmsHierarchyService.GetShipPmslist(this.searchForm.value)
       .subscribe(response => {
