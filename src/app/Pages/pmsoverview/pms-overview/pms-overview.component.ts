@@ -731,7 +731,7 @@ else{
     this.sfm.type.setValue(type);
     this.sfm.pageNumber.setValue(this.currentPage);
     this.sfm.pageSize.setValue(this.pageSize);
-if (localStorage.getItem('searchVessel')) {
+    if (localStorage.getItem('searchVessel')) {
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.VesselId = localStorage.getItem('searchVessel');
       }
@@ -744,7 +744,7 @@ if (localStorage.getItem('searchVessel')) {
         this.sfm.vesselId.setValue(environment.vesselId);
       }
       else {
-        this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+        this.sfm.vesselId.setValue((this.VesselId == null || this.VesselId == 0) ? 182 : this.VesselId);
       }
       this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
 
