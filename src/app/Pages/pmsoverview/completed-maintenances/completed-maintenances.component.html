@@ -237,11 +237,16 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
   <div class="card-header bg-light">
   
   <div class="row mt-0">
-    <div class="col-xl-10 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch" aria-expanded="true" aria-controls="dispatch">
-      <h5 class="card-title proper-case" *ngIf="this.workOrderDetails?.targetDate==null"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Work Order No: {{workOrderDetails?.workOrderNo}} (Direct Completed)</h5>
-      <h5 class="card-title proper-case" *ngIf="this.workOrderDetails?.targetDate!=null"><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Work Order No: {{workOrderDetails?.workOrderNo}} (Planned Maintenance)</h5>
+    <div class="col-xl-9 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch" aria-expanded="true" aria-controls="dispatch">
+      <h6 class="card-title proper-case">
+  <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
+  {{workOrderDetails?.jobName}}
+  <span class="ms-2">
+    ({{ workOrderDetails?.targetDate ? 'Planned Maintenance' : 'Direct Maintenance' }})
+  </span>
+</h6>   
     </div>
-    <div class="col-xl-2 col-lg-12"> 
+    <div class="col-xl-3 col-lg-12 text-end"> 
       <a href="javascript:void(0)" *ngIf="this.workOrderDetails?.plannedDate!=null" (click)="openJSA(workOrderDetails.workOrderId)" pTooltip="JSA Details" tooltipPosition="bottom" type="button" 
                                  class="px-2  m-r-3"
                                   data-bs-toggle="modal" aria-expanded="false">
@@ -258,12 +263,12 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
   <hr class="m-0">
   <div class="card-body fs--1 collapse show" id="dispatch">
           <div class="row g-3 mb-1">        
-            <div class="col-sm">
+            <!-- <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Maintenance Name</label><br>
                 <small> {{workOrderDetails?.jobName}}</small>
               </fieldset>
-            </div>
+            </div> -->
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Component Name</label><br>
@@ -365,14 +370,14 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
               <fieldset class="form-group mb-0 bg-300 card-body">
                <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
                </div>
-                <div style="height: 150px;" [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
+                <div style="max-height: 200px; overflow-y: scroll;" [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
               </fieldset>
             </div>
             <div class="col-sm">
               <fieldset class="form-group mb-0 bg-300 card-body">              
                 <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
                   </div>
-                 <div style="height: 150px;">{{workOrderDetails?.overDueRemarks}}</div>            
+                 <div style="max-height: 200px; overflow-y: scroll;" >{{workOrderDetails?.overDueRemarks}}</div>            
               </fieldset>
             </div>
           </div>
@@ -763,7 +768,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                 <div class="row g-3 mb-1">
                   <div class="col-sm">
                     <fieldset class="form-group mb-0">
-                      <div class='divProc' style="min-height: 300px;">
+                      <div class='divProc' style="max-height: 300px;">
                         <h6>Safety Procedure</h6>
                         <div id='divSaf'>
                           <!-- <small class="text-primary fw-bold">{{MaintenanceForecast?.safetyProcedure}}

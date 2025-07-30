@@ -629,6 +629,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
     this.loadFleetVessels();
     this.loadUsers();
     this.targetLoc = environment.location;
+
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
@@ -847,7 +848,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   //#region  Search Direct Maintenance
 
   OnSubmitDirectPlanSearch(form: any) {
-
+this.ngxUiLoaderService.start();
     this.isDirectSearch = true;
     if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
       this.sdpfm.dateType.setValue(0);
@@ -929,7 +930,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
         this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
         this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
         this.CritJobsDue = this.getPercent(this.AnalysisTotal, this.AnalysisCriDue);
-      })
+      this.ngxUiLoaderService.stop();
+      })      
   }
 
   ResetDirectSearch() {
@@ -3606,7 +3608,6 @@ loadLazyData(event: any) {
   }
 
 
-
   onVesselDeSelect(event: any) {
     let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
     if (rindex != -1) {
@@ -3663,8 +3664,7 @@ loadLazyData(event: any) {
         })
   }
 
-  setDue(next, est, afreq, freq) {
-    
+  setDue(next, est, afreq, freq) {    
     if (afreq > 0 && freq > 0) {
       if (next != null && est != null) {
         if (next > est) return est;
@@ -3688,7 +3688,13 @@ loadLazyData(event: any) {
     else
       return '';
   }
-  checkDue(next, est, start, end) {
+
+
+  checkDue(nextDue, estDue, start, end) {
+  const today = new Date();
+  const dateOnly = today.toLocaleDateString('en-CA');
+  var next=(nextDue==null?null: new Date(nextDue).toLocaleDateString('en-CA'));
+  var est=(estDue==null?null:new Date(estDue).toLocaleDateString('en-CA'));
 
     if (start != null) {
       var dateBefore;
@@ -3698,9 +3704,9 @@ loadLazyData(event: any) {
         if (next > est) {
           dateBefore = moment(new Date(est)).add(-start, 'd');
           dateAfter = moment(new Date(est)).add(end, 'd');
-          if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
+          if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly))
             return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-          else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          else if (new Date(dateAfter) < new Date(dateOnly)) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
 
           else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         }
@@ -3708,8 +3714,8 @@ loadLazyData(event: any) {
           dateBefore = moment(new Date(next)).add(-start, 'd');
           dateAfter = moment(new Date(next)).add(end, 'd');
 
-          if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-          else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly)) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          else if (new Date(dateAfter) < new Date(dateOnly)) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
           else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
         }
       }
@@ -3718,9 +3724,9 @@ loadLazyData(event: any) {
         dateAfter = moment(new Date(next)).add(end, 'd');
 
 
-        if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date())
+        if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly))
           return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-        else if (new Date(dateAfter) < new Date()) {
+        else if (new Date(dateAfter) < new Date(dateOnly)) {
           this.OverDueCount = dateBefore;
           return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
 
@@ -3733,8 +3739,8 @@ loadLazyData(event: any) {
         dateBefore = moment(new Date(est)).add(-start, 'd');
         dateAfter = moment(new Date(est)).add(end, 'd');
 
-        if (new Date(dateAfter) >= new Date() && new Date(dateBefore) <= new Date()) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
-        else if (new Date(dateAfter) < new Date()) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly)) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        else if (new Date(dateAfter) < new Date(dateOnly)) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
 
         else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
       }
@@ -3752,7 +3758,6 @@ loadLazyData(event: any) {
         if (next > est) {
           if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) > new Date() && new Date(moment(new Date(est)).add(-daysBefore, 'd').toString()) < new Date()) return 'Due';
           else if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) return 'OverDue';
-
           else return 'Not Due';
 
         }
