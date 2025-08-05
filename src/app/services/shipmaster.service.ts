@@ -1492,6 +1492,16 @@ GetjobsHistoryByJFId(id): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorers?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}&CertType=${formData.certType}`, httpOptions);
   }
+
+
+
+ getCertificateExplorersNewSP(formData): Observable<any> {   
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}certificateExplorersSP?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&PdfType=${formData.pdfType}&CertType=${formData.certType}`, httpOptions);
+  }
+
+
+
    getOverdueCertificates(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}overdueCertificates?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&OverDueStatus=${formData.overDueStatus}&Type=${formData.type}`, httpOptions);
