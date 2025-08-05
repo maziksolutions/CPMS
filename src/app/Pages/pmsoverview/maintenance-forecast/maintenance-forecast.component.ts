@@ -355,6 +355,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       jobType: [''],
       sortField: [''],
       sortOrder: [''],
+      type:[''],
+      site:['']
     });
     this.CalendarDirectForm = this.fb.group({
       pageNumber: [''],
@@ -423,7 +425,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       components: [''],
       responsibilityIds: [''],
       excel: [''],
-      frequency:['']
+      frequency:[''],
+      type:['']
     });
 
     this.MaintenanceToPlanSearchForm = this.fb.group({
@@ -451,7 +454,8 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
       responsibilityIds: [''],
       fleetId: [''],
       excel: [''],
-      frequency:['']
+      frequency:[''],
+      type:['']
     });
     this.WorkOrderSearchForm = this.fb.group({
       vesselWO: [''],
@@ -848,7 +852,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   //#region  Search Direct Maintenance
 
   OnSubmitDirectPlanSearch(form: any) {
-this.ngxUiLoaderService.start();
+
     this.isDirectSearch = true;
     if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
       this.sdpfm.dateType.setValue(0);
@@ -895,37 +899,32 @@ this.ngxUiLoaderService.start();
       this.sdpfm.fleetId.setValue(localStorage.getItem('searchFleet'));
       this.FleetId = localStorage.getItem('searchFleet');
     }
-
     this.sdpfm.vesselDirect.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sdpfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-    // if (localStorage.getItem('searchFleet')) {
-
-    //   this.sfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-    //   this.FleetId = localStorage.getItem('searchFleet');
-    // }
-
-
-
     this.sdpfm.pageNumber.setValue(this.currentPage);
     this.sdpfm.pageSize.setValue(this.rowsDirectSearch);
 
     this.sdpfm.componentIds.setValue(this.selectDirectComponent.join(','));
     this.sdpfm.responsibilityDirect.setValue(this.selectResponsibilityDirect.join(','));
     this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
-    this.shipmasterService.DirectCompleteSearch(this.MaintenanceDirectSearchForm.value)
+    if(this.activeTab=='tab1'){
+this.sdpfm.type.setValue('Direct')
+    }
+    this.ngxUiLoaderService.start();
+    this.shipmasterService.MFCompleteSearchBySP(this.MaintenanceDirectSearchForm.value)
       .subscribe((response) => {
         this.SearchPagination = 'Yes';
         this.CalendarPagination = 'No';
         this.SimplePagination = 'No';
         this.SimplePaginationByCard = 'No';
         this.dataDirectJobSource = response.data;
-        this.directPageTotalSearch = response.total.total;
+        this.directPageTotalSearch = response.total;
 
-        this.AnalysisTotal = response.total.total;
-        this.AnalysisOverDue = response.total.overdue;
-        this.AnalysisDue = response.total.criticalDue;
-        this.AnalysisCriOverDue = response.total.criticalOverdue;
-        this.AnalysisCriDue = response.total.due;
+        this.AnalysisTotal = response.total;
+        this.AnalysisOverDue = response.overdue;
+        this.AnalysisDue = response.criticalDue;
+        this.AnalysisCriOverDue = response.criticalOverdue;
+        this.AnalysisCriDue = response.due;
         this.OverduePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisOverDue);
         this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
         this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
@@ -1016,7 +1015,7 @@ this.ngxUiLoaderService.start();
       this.loadJobGroup();
       this.loadComponents();
       //this.loadDirectComponentJobLink(0);
-      // this.loadDirectComponentJobLink(0);
+      //  this.loadDirectComponentJobLink(0);
       this.filteredVessels();
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
@@ -1039,8 +1038,9 @@ this.ngxUiLoaderService.start();
       // this.loadResponsibility();
       // this.loadJobGroup();
       // this.loadComponents();
-      // this.loadComponentJobLink(0);
       this.ResetSearch();
+      // this.loadComponentJobLink(0);
+      
       // if(localStorage.getItem('searchVessel')){
       //   this.MaintenanceDirectSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
       //    }
@@ -1281,21 +1281,29 @@ this.ngxUiLoaderService.start();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     // if(this.ssfm.filterType.value=="8"){
+
+
+if(this.activeTab=='tab2'){
+this.ssfm.type.setValue('MtoP')
+    }
     this.ngxUiLoaderService.start();
-    this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
+    // this.shipmasterService.MFCompleteSearchBySP(this.MaintenanceToPlanSearchForm.value)
+
+    // this.ngxUiLoaderService.start();
+    // this.shipmasterService.sideNavSearch(this.MaintenanceToPlanSearchForm.value)
+    this.shipmasterService.sideNavSearchMtoP(this.MaintenanceToPlanSearchForm.value)
       .subscribe((response) => {
         this.SearchPaginationMtoP = 'Yes';
         this.CalendarPaginationMtoP = 'No';
         this.PaginationMtoP = 'No';
         this.PaginationMtoPTile = 'No';
         this.dataJobSource = response.data;
-        this.mToPlanSearchPageTotal = response.total.total;
-
-        this.AnalysisTotalMtoP = response.total.total;
-        this.AnalysisOverDueMtoP = response.total.overdue;
-        this.AnalysisDueMtoP = response.total.due;
-        this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
-        this.AnalysisCriDueMtoP = response.total.criticalDue;
+        this.mToPlanSearchPageTotal = response.total;
+        this.AnalysisTotalMtoP = response.total;
+        this.AnalysisOverDueMtoP = response.overdue;
+        this.AnalysisDueMtoP = response.due;
+        this.AnalysisCriOverDueMtoP = response.criticalOverdue;
+        this.AnalysisCriDueMtoP = response.criticalDue;
         this.OverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisOverDueMtoP);
         this.DuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisDueMtoP);
         this.CritOverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriOverDueMtoP);
@@ -2088,8 +2096,16 @@ this.ngxUiLoaderService.stop();
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.pageNumberMtoP);
     this.sfm.pageSize.setValue(this.rowsMtoPlan);
+    if(this.activeTab=='tab2'){
+this.sfm.type.setValue('MtoP')
+    }
+    if(this.targetLoc == 'Vessel'){
+  this.sfm.site.setValue('Vessel');
+}else{
+ this.sfm.site.setValue('Office');
+}
     this.ngxUiLoaderService.start();
-    this.shipmasterService.GetmaintenanceForecast(this.searchForm.value)
+    this.shipmasterService.GetmaintenanceForecastBySP(this.searchForm.value)
       .subscribe((response) => {
         this.flagMtoPlan = status;
         this.SearchPaginationMtoP = 'No';
@@ -2097,13 +2113,14 @@ this.ngxUiLoaderService.stop();
         this.PaginationMtoPTile = 'No';
         this.CalendarPaginationMtoP = 'No';
         this.dataJobSource = response.data;
-        this.mToPlanPageTotal = response.total.total;
+        this.mToPlanPageTotal = response.total;
+        this.AnalysisOverDue = 0;
 
-        this.AnalysisTotalMtoP = response.total.total;
-        this.AnalysisOverDueMtoP = response.total.overdue;
-        this.AnalysisDueMtoP = response.total.due;
-        this.AnalysisCriOverDueMtoP = response.total.criticalOverdue;
-        this.AnalysisCriDueMtoP = response.total.criticalDue;
+         this.AnalysisTotalMtoP = response.total;
+        this.AnalysisOverDueMtoP = response.overdue;
+        this.AnalysisDueMtoP = response.due;
+        this.AnalysisCriOverDueMtoP = response.criticalOverdue;
+        this.AnalysisCriDueMtoP = response.criticalDue;
         this.OverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisOverDueMtoP);
         this.DuePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisDueMtoP);
         this.CritOverduePercentageMtoP = this.getPercent(this.AnalysisTotalMtoP, this.AnalysisCriOverDueMtoP);
@@ -2234,6 +2251,16 @@ this.ngxUiLoaderService.stop();
     this.sfm.excel.setValue('False');
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsDirect);
+    if(this.activeTab=='tab1'){
+this.sfm.type.setValue('Direct')
+    }
+
+if(this.targetLoc == 'Vessel'){
+  this.sfm.site.setValue('Vessel');
+}else{
+ this.sfm.site.setValue('Office');
+}
+
 this.ngxUiLoaderService.start();
     this.shipmasterService.GetmaintenanceDirectComplete(this.searchForm.value).subscribe({
       next: (response) => {
@@ -2244,12 +2271,16 @@ this.ngxUiLoaderService.start();
           this.CalendarPagination = 'No';
           this.SimplePaginationByCard = 'No';
           this.dataDirectJobSource = response.data;
-          this.directPageTotal = response.total.total;
-          this.AnalysisTotal = response.total.total;
-          this.AnalysisOverDue = response.total.overdue;
-          this.AnalysisDue = response.total.due;
-          this.AnalysisCriOverDue = response.total.criticalOverdue;
-          this.AnalysisCriDue = response.total.criticalDue;
+          // console.log(response.data.overdue.Count())
+          this.directPageTotal = response.total;
+          this.AnalysisTotal = response.total;
+          //  this.AnalysisOverDue = response.data.filter(x=>x.overdue==1).map(x=>x.overdue).length;
+          //  alert(this.AnalysisOverDue)
+          this.AnalysisOverDue = response.overdue;
+          this.mToPlanPageTotal = 0;
+          this.AnalysisDue = response.due;
+          this.AnalysisCriOverDue = response.criticalOverdue;
+          this.AnalysisCriDue = response.criticalDue;
           this.OverduePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisOverDue);
           this.DuePercentage = this.getPercent(this.AnalysisTotal, this.AnalysisDue);
           this.CritJobsOverdue = this.getPercent(this.AnalysisTotal, this.AnalysisCriOverDue);
@@ -4105,7 +4136,6 @@ loadLazyData(event: any) {
     $("#tblPostponeApprove tr").each(function () {
       var jobPostponeId = $(this).find("label:first").attr('id');
       var VesselId = $(this).find("b:first").html();
-      alert(VesselId)
       if (jobPostponeId > 0) {
 
         if ($('#Remarks' + jobPostponeId).val() == '') {

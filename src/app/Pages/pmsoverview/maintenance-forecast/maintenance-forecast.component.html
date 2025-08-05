@@ -3049,21 +3049,21 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
           </div>
         </div>
-        <div class="row g-3 mb-3">
+        <div class="row g-3 mb-3 mt-3">
           <!-- <div class="col-sm">
         <ng-multiselect-dropdown *ngIf="targetLoc=='Office'" placeholder="Select Vessels" [data]="vessels" 
         formControlName="vesselIds" class="multiselect-dropdown" [settings]="dropdownVesselSetting" (onSelect)="onvesselDirestSelect($event)"  [(ngModel)]="selectedVessel" [disabled]="isMultiSelectDisable"
           (onSelectAll)="onVesselDirectSelectAll($event)" (onDeSelect)="onVesselDirectDeSelect($event)"
           (onDeSelectAll)="onVesselDirectDeSelectAll($event)"></ng-multiselect-dropdown>
       </div> -->
-          <div class="col-sm">
+          <div class="col">
             <ng-multiselect-dropdown placeholder="Select Components" [data]="componentData" formControlName="components"
               class="multiselect-dropdown" [settings]="dropdownComponentSetting"
               (onSelect)="onDirectComponentSelect($event)" (onSelectAll)="onDirectComponentSelectAll($event)"
               (onDeSelect)="onDirectComponentDeSelect($event)"
               (onDeSelectAll)="onDirectComponentDeSelectAll($event)"></ng-multiselect-dropdown>
           </div>
-          <div class="col-sm">
+          <div class="col">
             <ng-multiselect-dropdown placeholder="Select Responsibility" [data]="responsibilities"
               formControlName="responsibilityIds" class="multiselect-dropdown" [settings]="dropdownResponsibiltySetting"
               (onSelect)="onResponsibilyDirectSelect($event)" (onSelectAll)="onResponsibilyDirectSelectAll($event)"
