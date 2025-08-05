@@ -295,6 +295,7 @@ export class CertificateExplorerComponent implements OnInit {
         });
     }
     else if (this.ClickPdf == "Excel") {
+      debugger
       this.ClickPdf = "";
       this.sfm.excel.setValue('True');
       this.ngxUiLoaderService.start()
@@ -312,12 +313,14 @@ export class CertificateExplorerComponent implements OnInit {
         });
     }
     else {
+      debugger
       this.ClickPdf = "";
       this.ngxUiLoaderService.start();
       this.sfm.excel.setValue('False');
       this.sfm.pdfType.setValue('No');
+      debugger
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
-      this.shipmasterService.getCertificateExplorersNew(this.searchForm.getRawValue())
+      this.shipmasterService.getCertificateExplorersNewSP(this.searchForm.getRawValue())
         .subscribe(response => {
           this.flag = status;
           this.SearchPagination = "No";
@@ -383,6 +386,7 @@ export class CertificateExplorerComponent implements OnInit {
   }
 
   groupByCategory(items: any[]): any[] {
+    debugger
     const grouped = items.reduce((acc, item) => {
       const vessel = item.vesselName;
       const groupName = item.groupName;  // Assuming there's a `groupName` property in the item
@@ -410,6 +414,7 @@ export class CertificateExplorerComponent implements OnInit {
 
     // Convert the object to an array
     return Object.values(grouped).map(vesselGroup => {
+      debugger
       (vesselGroup as any).groups = (vesselGroup as any).groups.map(group => {
         group.certificates = Object.values(group.certificates);
         return group;
@@ -442,6 +447,7 @@ export class CertificateExplorerComponent implements OnInit {
     this.urlToOpen = url == null ? null : (environment.url + url);
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
   }
+
   SearchSubmit() {
     this.isSearch = true;
     if (this.isSearch == true) {
@@ -825,6 +831,7 @@ export class CertificateExplorerComponent implements OnInit {
   //#region Customize Column
 
   showDialog() {
+    this.displayDialog = true;
     let tableName = 'tblVesselCertificate';
     let HeaderName = this.HeaderName;
     this.shipmasterService.CertificateExplorerModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
