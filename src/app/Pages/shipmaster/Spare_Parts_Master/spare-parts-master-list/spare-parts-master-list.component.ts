@@ -30,7 +30,7 @@ export class SparePartsMasterListComponent implements OnInit{
   selection:any[];
   page: number = 1;
   ShipSpareId: any; flag; PageTotal: number = 0; pageTotal: number = 0; pageNumberS: number = 0;
-  Id: any; vessels: any;
+  Id: any; vessels: any;pageTotalSearch: number = 0;
   VesselId: any;searchForm: FormGroup;
   rights: RightsModel;
   targetLoc: string;
@@ -169,7 +169,7 @@ export class SparePartsMasterListComponent implements OnInit{
   
   
     loaddata(status: number) {
-      this.ngxUiLoaderService.start();
+      
       this.selection=[];
       if (this.Id !='0' && localStorage.getItem("searchCompany") != null) {
         
@@ -184,6 +184,7 @@ export class SparePartsMasterListComponent implements OnInit{
       }
       this.sfm.excel.setValue('False');
       localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
+      this.ngxUiLoaderService.start();
       this.shipmasterService.GetShipSpareslist(this.searchForm.getRawValue())
         .subscribe(response => {
           this.SearchPagination = 'No';
@@ -195,7 +196,8 @@ export class SparePartsMasterListComponent implements OnInit{
           this.first = -1;
         }
           this.ngxUiLoaderService.stop();
-        });        
+        }); 
+         this.ngxUiLoaderService.stop();       
   }
    
     filteredData() {
@@ -607,6 +609,12 @@ export class SparePartsMasterListComponent implements OnInit{
     this.first = event.first ?? 0;
   }  
 
+
+
+
+  onChangePageSearch(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }  
   loadDataSparePartsToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
@@ -620,7 +628,6 @@ export class SparePartsMasterListComponent implements OnInit{
 
   SearchSubmit() { 
     this.isSearch = true;
-   debugger
    if (this.isSearch = true) {
       this.ssfm.pageNumber.setValue(this.pageNumberS);
       this.ssfm.pageSize.setValue(this.rows); 
@@ -645,10 +652,9 @@ export class SparePartsMasterListComponent implements OnInit{
       this.shipmasterService.ShipComponentSearch(this.OverviewSearchForm.value)
         .subscribe((response) => {
         //  this.dataSource = response.data;
-console.log(response.data)
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
-          this.pageTotal = response.total;
+          this.pageTotalSearch = response.total;
         })
       }    
   }
@@ -704,7 +710,7 @@ console.log(response.data)
     this.ssfm.critical.setValue('');   
     this.ssfm.hazardous.setValue('');   
     this.ssfm.isOwnerEssential.setValue('');  
-  
+  this.loaddata(0);
   }
 
 

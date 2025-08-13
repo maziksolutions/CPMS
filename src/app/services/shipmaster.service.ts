@@ -393,8 +393,7 @@ export class ShipmasterService {
 
   ShipComponentSearch(formData): Observable<any> {
     var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}shipComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&InventoryCode=${formData.inventoryCode}&FilterType=${formData.filterType}
-    &InventoryName=${formData.inventoryName}&PartNo=${formData.partNo}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&IsOwnerEssential=${formData.isOwnerEssential}&FleetId=${formData.fleetId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}shipComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&InventoryCode=${formData.inventoryCode}&FilterType=${formData.filterType}&InventoryName=${formData.inventoryName}&PartNo=${formData.partNo}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&IsOwnerEssential=${formData.isOwnerEssential}&FleetId=${formData.fleetId}`, httpOptions);
   }
 
   ExcelShipSpareslist(formData): Observable<any> {
