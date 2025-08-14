@@ -18,7 +18,7 @@
 
            <span class="p-l-5 p-r-5 mm-t-3">|</span>
 
-            <select class="form-control form-small form-select" formControlName="type" (change)="loadView($any($event.target).value)">
+            <select #type class="form-control form-small form-select" formControlName="type" (change)="loadTypeView(type.value)">
             <!-- <option selected="" value="">Select View</option> -->
             <option value="Default">Default</option>
             <option value="Overdue">Overdue</option>
@@ -111,7 +111,7 @@
 </div>
 <div class="card mb-3">
   <div class="card-body noborder">
-    <p-table #dt1 [value]="certificateData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)" [paginator]="true" [lazy]="true" (onLazyLoad)="loadEmployee($event)" [customSort]="true" (sortFunction)="loadEmployee($event)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="rows" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines " [(selection)]="selection">
+    <p-table #dt1 [value]="certificateData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)" (onLazyLoad)="loadEmployee($event)" [customSort]="true" (sortFunction)="loadEmployee($event)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="rows" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines " [(selection)]="selection">
 
       <ng-template pTemplate="header">
         <tr>

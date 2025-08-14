@@ -245,7 +245,7 @@ export class CertificateExplorerComponent implements OnInit {
 
   loadView(type: any) {
     this.ClickPdf = "";
-    this.sfm.type.setValue(type);
+    this.sfm.type.setValue('Default');
     this.loadData(this.flag);
   }
   loadType(type: any) {
@@ -253,7 +253,11 @@ export class CertificateExplorerComponent implements OnInit {
     this.sfm.certType.setValue(type);
     this.loadData(this.flag);
   }
-
+loadTypeView(type){
+  this.ClickPdf = "";
+    this.sfm.type.setValue(type);
+    this.loadData(this.flag);
+}
   loadData(status: number) {
     this.selection = [];
     if (this.Id != '0') {
@@ -329,7 +333,7 @@ export class CertificateExplorerComponent implements OnInit {
       this.sfm.pdfType.setValue('No');
 
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
-      this.shipmasterService.getCertificateExplorersNewSP(this.searchForm.getRawValue())
+      this.shipmasterService.getCertificateExplorersNew(this.searchForm.getRawValue())
         .subscribe(response => {
           this.flag = status;
           this.SearchPagination = "No";
