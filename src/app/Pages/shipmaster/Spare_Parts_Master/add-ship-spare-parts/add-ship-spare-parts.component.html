@@ -664,7 +664,7 @@
                           <div class="col-xl-6 col-lg-12">
                             <!-- <input type="file" required formControlName="attachment" multiple  (change)="FileSelect($event)">  -->
           <a class="btn btn-primary form-small" (click)="fileInput.click()"> <i class="fas fa-paperclip"></i> Select File</a>
-            <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput multiple="true" />            
+            <input style="display: none" #attachments type="file" (change)="FileSelect($event)" #fileInput  />            
          </div>
          <div class="col-xl-2 col-lg-12">
           <button type="submit" [disabled]="attachmentfrm.invalid"  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Save" aria-label=""><i class="fas fa-save"></i></button>

@@ -15,6 +15,8 @@ import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 declare let Swal, $: any;
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { LazyLoadEvent } from 'primeng/api';
+import { TableLazyLoadEvent } from 'primeng/table';
 
 @Component({
   selector: 'app-certificate-explorer',
@@ -55,6 +57,12 @@ export class CertificateExplorerComponent implements OnInit {
   Id: any; certificateData: any[]; vesselName: string;
   VesselCertificateId: any; vessels: any[];
   showVessel: any;
+
+  request: any = {
+  sortfield: '',
+  sortorder: 1
+};
+
   constructor(private fb: FormBuilder, public dialog: DialogService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService
     , private exportExcelService: ExportExcelService, private router: Router, public sanitizer: DomSanitizer, private shipmasterService: ShipmasterService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private route: ActivatedRoute,) { }
   ngOnDestroy() {
@@ -80,7 +88,8 @@ export class CertificateExplorerComponent implements OnInit {
       type: ['Default'],
       certType: [''],
       vesselId: [this.VesselId],
-      pdfType: ['']
+      pdfType: [''],
+      allData: [],
     });
     this.CertificateExplorerSearchForm = this.fb.group({
       filterType: [''],
@@ -236,7 +245,7 @@ export class CertificateExplorerComponent implements OnInit {
 
   loadView(type: any) {
     this.ClickPdf = "";
-    this.sfm.type.setValue(type);
+    this.sfm.type.setValue('Default');
     this.loadData(this.flag);
   }
   loadType(type: any) {
@@ -244,7 +253,11 @@ export class CertificateExplorerComponent implements OnInit {
     this.sfm.certType.setValue(type);
     this.loadData(this.flag);
   }
-
+loadTypeView(type){
+  this.ClickPdf = "";
+    this.sfm.type.setValue(type);
+    this.loadData(this.flag);
+}
   loadData(status: number) {
     this.selection = [];
     if (this.Id != '0') {
@@ -295,6 +308,7 @@ export class CertificateExplorerComponent implements OnInit {
         });
     }
     else if (this.ClickPdf == "Excel") {
+      
       this.ClickPdf = "";
       this.sfm.excel.setValue('True');
       this.ngxUiLoaderService.start()
@@ -312,10 +326,12 @@ export class CertificateExplorerComponent implements OnInit {
         });
     }
     else {
+      
       this.ClickPdf = "";
       this.ngxUiLoaderService.start();
       this.sfm.excel.setValue('False');
       this.sfm.pdfType.setValue('No');
+
       localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
       this.shipmasterService.getCertificateExplorersNew(this.searchForm.getRawValue())
         .subscribe(response => {
@@ -338,9 +354,16 @@ export class CertificateExplorerComponent implements OnInit {
 
             return 0;
           });
-          // console.log(response.data);         
-          this.certificateData = this.groupByCategory(this.dataSource);
-          // this.dataSource.paginator = this.paginator;
+          // console.log(response.data);    
+          
+          if(this.sfm.allData.value == true){            
+          this.certificateData = this.groupByCategory1(this.dataSource);
+          // this.sfm.type.setValue("Default")
+          }
+          
+          else{
+          this.certificateData = this.groupByCategory(this.dataSource);  
+          }
           setTimeout(() => {
             const el = document.getElementById('row' + this.VesselCertificateId);
             if (el) {
@@ -348,11 +371,27 @@ export class CertificateExplorerComponent implements OnInit {
             }
           }, 200); // Delay may need to be slightly increased for large tables
 
+          
           this.PageTotal = response.total;
           this.ngxUiLoaderService.stop()
         });
     }
   }
+
+// loadEmployee(event: TableLazyLoadEvent) {
+//   alert("Hello");
+//   
+//   this.requset.sortfield = event.sortField || '';
+//   this.requset.sortorder = event.sortOrder ?? 1;
+//   this.loadData(this.flag);
+// }
+
+loadEmployee(event: TableLazyLoadEvent) {
+  
+  this.request.sortfield = event.sortField || '';
+  this.request.sortorder = event.sortOrder ?? 1;
+  this.loadData(this.flag);
+}
 
   private extractVersionParts(value: string): number[] {
     const match = value?.match(/^(\d+(\.\d+)+)/); // matches full version prefix like "3.11"
@@ -382,8 +421,10 @@ export class CertificateExplorerComponent implements OnInit {
     certificateGroup.expanded = !certificateGroup.expanded;
   }
 
-  groupByCategory(items: any[]): any[] {
+  groupByCategory1(items: any[]): any[] {
+    
     const grouped = items.reduce((acc, item) => {
+      
       const vessel = item.vesselName;
       const groupName = item.groupName;  // Assuming there's a `groupName` property in the item
       const certificate = item.certificateName;
@@ -408,15 +449,69 @@ export class CertificateExplorerComponent implements OnInit {
       return acc;
     }, {});
 
+    
     // Convert the object to an array
     return Object.values(grouped).map(vesselGroup => {
+      
       (vesselGroup as any).groups = (vesselGroup as any).groups.map(group => {
-        group.certificates = Object.values(group.certificates);
+        
+        group.certificates = Object.values(group.certificates)
         return group;
       });
       return vesselGroup;
     });
   }
+
+  groupByCategory(items: any[]): any[] {
+    
+  // Step 1: Filter only items with all 3 fields non-null
+  const filteredItems = items.filter(item =>
+    item.certificateNumber !== null &&
+    item.dueDate !== null &&
+    item.startDate !== null
+  );
+
+  // Step 2: Group the filtered items
+  const grouped = filteredItems.reduce((acc, item) => {
+    const vessel = item.vesselName;
+    const groupName = item.groupName;
+    const certificate = item.certificateName;
+    const vesselCertificateId = item.vesselCertificateId;
+
+    if (!acc[vessel]) {
+      acc[vessel] = { vessel, groups: [], expanded: true };
+    }
+
+    let group = acc[vessel].groups.find(g => g.groupName === groupName);
+    if (!group) {
+      group = { groupName, certificates: {}, expanded: true };
+      acc[vessel].groups.push(group);
+    }
+
+    if (!group.certificates[certificate]) {
+      group.certificates[certificate] = {
+        certificate,
+        items: [],
+        expanded: true,
+        vesselCertificateId
+      };
+    }
+
+    group.certificates[certificate].items.push(item);
+    return acc;
+  }, {});
+
+  // Step 3: Convert grouped object to array
+  return Object.values(grouped).map(vesselGroup => {
+    (vesselGroup as any).groups = (vesselGroup as any).groups.map(group => {
+      group.certificates = Object.values(group.certificates);
+      return group;
+       console.log("..........data123........", group)
+    });
+    return vesselGroup;
+    console.log("..........data........", vesselGroup)
+  });
+}
 
   showAttachment(id, type) {
     this.shipmasterService.GetattachmentByVesselCertificateId(id, type)
@@ -442,6 +537,7 @@ export class CertificateExplorerComponent implements OnInit {
     this.urlToOpen = url == null ? null : (environment.url + url);
     this.urlSafe = this.sanitizer.bypassSecurityTrustResourceUrl(environment.url + url);
   }
+
   SearchSubmit() {
     this.isSearch = true;
     if (this.isSearch == true) {
@@ -590,6 +686,10 @@ export class CertificateExplorerComponent implements OnInit {
     this.scefm.flagStatess.setValue('');
     this.selectCertificateGroup = [];
     this.selectCertificateExplorer = [];
+     this.sfm.keyword.setValue('');
+    this.sfm.allData.setValue(false);
+     this.sfm.type.setValue('Default');
+    this.applyFilter()
     this.selectType = [];
     this.OverDue = false;
     this.ShowDate = false;
@@ -607,7 +707,6 @@ export class CertificateExplorerComponent implements OnInit {
 
     }
     else {
-
 
       this.pageSizeS = event.rows;
       this.currentPageS = event.page;
@@ -690,14 +789,14 @@ export class CertificateExplorerComponent implements OnInit {
     this.sfm.keyword.setValue('');
     this.applyFilter()
   }
-  onPageChange(event: any) {
+  onPageChange(event: any) {  
     if (event == undefined) {
-
     }
     else {
       this.rows = event.rows;
       this.pageNumber = event.page;
-      this.loadData(this.flag);
+      this.loadEmployee(event as TableLazyLoadEvent);
+    //  this.loadData(this.flag);
     }
   }
 
@@ -825,6 +924,7 @@ export class CertificateExplorerComponent implements OnInit {
   //#region Customize Column
 
   showDialog() {
+    this.displayDialog = true;
     let tableName = 'tblVesselCertificate';
     let HeaderName = this.HeaderName;
     this.shipmasterService.CertificateExplorerModifyColumn(this.authStatusService.userId(), tableName, HeaderName)

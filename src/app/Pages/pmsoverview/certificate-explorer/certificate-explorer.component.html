@@ -12,7 +12,13 @@
       <div class="col-lg-9">
         <form [formGroup]="searchForm">
           <div class="form-inline float-end mt-2">
-            <select class="form-control form-small form-select" formControlName="type" (change)="loadView($any($event.target).value)">
+
+          <label for="filterCheckbox" class="m-r-3">Show All Groups</label> &nbsp;&nbsp;
+          <input style="height: 17px;" type="checkbox" id="filterCheckbox" formControlName="allData" (change)="loadView($any($event.target).value)" class="form-check-input m-r-5" />
+
+           <span class="p-l-5 p-r-5 mm-t-3">|</span>
+
+            <select #type class="form-control form-small form-select" formControlName="type" (change)="loadTypeView(type.value)">
             <!-- <option selected="" value="">Select View</option> -->
             <option value="Default">Default</option>
             <option value="Overdue">Overdue</option>
@@ -49,7 +55,7 @@
               data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
               (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
             <span class="p-l-5 p-r-5 mm-t-3">|</span>
-            <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+            <button class="btn btn-success form-small m-r-5" type="button" data-bs-toggle="tooltip"
             data-bs-placement="top" pTooltip="Download Excel" tooltipPosition="bottom"
             (click)="genratePDF('Excel')" aria-label=""><i class="fas fa-file-excel"></i></button>
           <span class="p-l-5 p-r-5 mm-t-3">|</span>
@@ -105,9 +111,8 @@
 </div>
 <div class="card mb-3">
   <div class="card-body noborder">
-    <p-table #dt1 [value]="certificateData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)"
-      dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
-      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines " [(selection)]="selection">
+    <p-table #dt1 [value]="certificateData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 210px)" (onLazyLoad)="loadEmployee($event)" [customSort]="true" (sortFunction)="loadEmployee($event)" dataKey="vesselCertificateId" [resizableColumns]="true" [rows]="rows" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines " [(selection)]="selection">
+
       <ng-template pTemplate="header">
         <tr>
           <th pResizableColumn>
@@ -485,9 +490,8 @@
 <!-- Dialog content goes here -->
 <div class="dialog-content">
     <div class="column-grid">
-        <p-table [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true"
-            responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-            [paginator]="false">
+        <!-- <p-table *ngIf="displayDialog == true" [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="false">
+
             <ng-template pTemplate="header">
                 <tr style="background-color: #1c3451; color: #fff;">
                     <th pResizableColumn>Column Name</th>
@@ -513,7 +517,7 @@
                     </td>          
                 </tr>
             </ng-template>
-        </p-table>
+        </p-table> -->
 
     </div>
 </div>

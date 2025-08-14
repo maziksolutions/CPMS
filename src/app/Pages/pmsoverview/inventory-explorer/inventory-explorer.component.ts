@@ -1507,6 +1507,7 @@ this.ngxUiLoaderService.start();
   }
   // loadlistAssemblies
   loadCartData(shipId) {
+    
     this.ShipId = shipId;
     this.sfvc.shipId.setValue(shipId);
     this.sfvc.pageNumber.setValue(this.currentPageVC);
@@ -1517,6 +1518,7 @@ this.ngxUiLoaderService.start();
         if (response.status) {
           this.cartDataSource = response.data;
           this.totalRecords = response.total;
+          this.selectedCartItem =[];
         }
       });
   }
