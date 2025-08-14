@@ -686,6 +686,10 @@ loadEmployee(event: TableLazyLoadEvent) {
     this.scefm.flagStatess.setValue('');
     this.selectCertificateGroup = [];
     this.selectCertificateExplorer = [];
+     this.sfm.keyword.setValue('');
+    this.sfm.allData.setValue(false);
+     this.sfm.type.setValue('Default');
+    this.applyFilter()
     this.selectType = [];
     this.OverDue = false;
     this.ShowDate = false;
