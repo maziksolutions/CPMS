@@ -1,4 +1,4 @@
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+ import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -32,54 +32,23 @@ import { ChartModule } from 'primeng/chart';
 import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
 import { ConfigServiceService } from './services/config-service.service';
 
-
-
 const appInitializerFn = (configService: ConfigServiceService) => {
-  return () => {
-    return configService.setConfig();
-  };
+  return () => configService.setConfig();
 };
-
-
 
 export function tokenGetter() {
   return localStorage.getItem(Keys.token);
 }
-const ngxUiLoaderConfig: NgxUiLoaderConfig = {
-  // "bgsColor": "white",
-  // "bgsOpacity": 0.5,
-  // "bgsPosition": "bottom-right",
-  // "bgsSize": 70,
-  // "bgsType": "square-loader",
-  // "blur": 5,
-  // "fgsColor": "#1c2a48",
-  // "fgsPosition": "center-center",
-  // "fgsSize": 30,
-  // "fgsType": "square-loader",
-  // "gap": 20,
-  // "logoPosition": "center-center",
-  // //"logoSize": 140,
-  // // "logoUrl": "assets/images/crewlink-loader.png",
-  // "masterLoaderId": "master",
-  // "overlayBorderRadius": "0",
-  // "overlayColor": "rgba(62, 69, 81, .7)",
-  // "pbColor": "white",
-  // "pbDirection": "ltr",
-  // "pbThickness": 3,
-  // "hasProgressBar": true,
-  // "text": "",
-  // "textColor": "#FFFFFF"
 
+const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   fgsColor: 'Info',
   fgsPosition: POSITION.centerCenter,
   fgsSize: 50,
-  // fgsType: SPINNER.rectangleBounce, // background spinner type
   fgsType: SPINNER.rectangleBounce, // foreground spinner type
   pbDirection: PB_DIRECTION.leftToRight, // progress bar direction
   pbThickness: 5 // progress bar thickness
+};
 
-
-}
 @NgModule({
   declarations: [
     AppComponent,
@@ -100,27 +69,26 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
-    // DirectivesModule,
-    // CheckboxModule,
     BrowserAnimationsModule,
     BrowserModule,
     AppRoutingModule,
-    CommonModule, DialogModule,
-    ReactiveFormsModule,
-    FormsModule,
-    HttpClientModule, ChartModule,
+    CommonModule, 
+    DialogModule,
+    ChartModule,
     NgMultiSelectDropDownModule.forRoot(),
+
+    // ✅ FIXED JWT MODULE
     JwtModule.forRoot({
       config: {
         tokenGetter: tokenGetter,
-        allowedDomains: ["localhost:4200"],
+        skipWhenExpired: true, //      IGNORE client PC time/date mismatch
+        allowedDomains: ["PMS-PC:8081"], // replace with PMS server IP:Port
         disallowedRoutes: []
       }
     }),
-    NgxUiLoaderModule,
-    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
-    NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
+ NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     NgxUiLoaderRouterModule,
+    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
   ],
   providers: [
     ConfigServiceService,
@@ -130,7 +98,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
       multi: true,
       deps: [ConfigServiceService]
     },
-    DatePipe, 
+    DatePipe,
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptorService, multi: true },
   ],
