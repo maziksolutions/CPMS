@@ -21,10 +21,13 @@ declare let $,Swal: any;
   providers: [DialogService]
 })
 export class AddUserComponent implements OnInit{
+  
   userForm: FormGroup;  flag;searchForm: FormGroup;
   userMapForm: FormGroup;
   userVesselForm: FormGroup;submitted = false;
-  submittedForUserMAp = false;  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];PageTotal:any=0;
+  submittedForUserMAp = false;  
+  moduleAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', 'QHSE','STEP','Account','RestHours','Technical'];
+  PageTotal:any=0;
   dataSource:any[]; operatingVessels: any[] = [];
   selection:any[]; companies: any;page: number = 1;
   moduleAccessByComp: any[] = [];
@@ -44,6 +47,7 @@ export class AddUserComponent implements OnInit{
   oldAccessRight: any;
   pageNumber: number = 0;
   rows: number = 20; audToggle: boolean = false;
+  selectedAccess: string[];
   constructor(private fb: FormBuilder,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private compressImage: CompressImageService,
     private userManagementService: UserManagementService, private swal: SwalToastService, private router: Router, private route: ActivatedRoute, private loader: NgxUiLoaderService) {
@@ -52,7 +56,7 @@ export class AddUserComponent implements OnInit{
   ngOnDestroy() {
     $('#users').removeClass('active');
   }
-  ngOnInit(): void {
+  ngOnInit(): void {    
     $('#users').addClass('active');
     this.UserId = atob(this.route.snapshot.paramMap.get('id')!);
     // backUpPersons.sort((a, b) => a.firstName.localeCompare(b.firstName));
@@ -102,16 +106,23 @@ export class AddUserComponent implements OnInit{
       excel: [''],
       userId:[this.UserId]
     });
+
+    this.selectedAccess=this.moduleAccess;
+
     this.loadCompany();   
     this.loadDepartment();
     this.loadDesignationRoles();   
     this.loadLinemanagers();
     this.loadRights();  
-    this.onChangeCompany();
+
    
     if (parseInt(this.UserId) > 0) {
       this.Updatedata(this.UserId);
       this.loadData(0);
+    }
+    else
+    {
+      this.onChangeCompany();
     }
     this.loadPrincipalListTree();
     this.GetUserVessels();
@@ -227,6 +238,7 @@ console.log(error);
       this.uploadPhoto = "Choose User Photo";
     }
   }
+
   updateCheckbox(event: any) {
     let isChecked = event.target.checked;
 
@@ -242,6 +254,7 @@ console.log(error);
     const arrFiltered = this.selectedAccessModules.filter(el => { return el != null && el != ''; });
     this.selectedAccessModules = Array.from(new Set(arrFiltered)); //remove duplicate array
   }
+
   getChecked(item: string) {
     let index = this.selectedAccessModules.findIndex(x => x == item);
     if (index != -1) {
@@ -251,6 +264,7 @@ console.log(error);
       return false;
     }
   }
+
   checkDateOfBirth() {
     var dob = this.parseDate(this.fm.dob.value, 'dd-mm-yyyy');
     var today = this.parseDate2(new Date().toISOString().split('T')[0]);
@@ -630,22 +644,20 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
   }
 
   onChangeCompany() {
-
-    if (this.fm.companyId.value == 0 || this.fm.companyId.value == null) {
-      // console.log(this.selectedAccess)
-      this.selectedAccess;
+    if (this.fm.companyId.value == 0 || this.fm.companyId.value == null) {     
+     this.selectedAccess=this.moduleAccess;
     }
     if (this.fm.companyId.value > 0) {
-
-      var mAcess = this.companies.filter(x => x.companyId == this.fm.companyId.value)[0].moduleAccess;
-
-      return this.selectedAccess = mAcess.split(',');
-      // this.moduleAccessByComp.push(this.selectedAccess);
-      // this.selectedAccess = this.moduleAccessByComp;    
-    }
-    //this.selectedAccess = this.companies.filter(x=> mAcess.indexOf(parseInt(x.moduleAccess).toString())!=-1);
-    //return this.selectedAccess = (mAcess)[0].split(',');
-    // return  this.selectedAccess=this.mAcess[this.fm.moduleAccess.value].mAcess.split(',');
+      var mAcess = this.companies.filter(x => x.companyId == this.fm.companyId.value)[0].moduleAccess;      
+      if(mAcess !=null && mAcess !=undefined)
+      {
+      this.selectedAccess = mAcess.split(',');   
+      }  
+      else
+      {
+      this.selectedAccess =[];
+      }
+    }   
   }
 
   saveVesselMap() {
@@ -709,8 +721,7 @@ loadPrincipalListTree() {
   this.userManagementService.getPrincipalTree()
     .subscribe((data: PrincipalListTree[]) => {
       this.dataSourceTree=this.transformData(data);
-      console.log("data yaha hai bhai",this.dataSourceTree);
-    });
+         });
 }
 
 public dataSourceTree: any;
@@ -727,9 +738,6 @@ transformData(data: PrincipalListTree[]): TreeNode[] {
       // level: level
       },      
     };
-
-    console.log("data", treeNode);
-
     if (node.principal) { // Handle both object and array cases for subGroup
       if (typeof node.principal === 'object' && !Array.isArray(node.principal)) {
         treeNode.children = this.transformData(Object.values(node.principal));
@@ -745,7 +753,6 @@ updateOperatingVessels(event, vesselId: number) {
   let isChecked = event.target.checked;
   if (isChecked) {
     this.operatingVessels.push(vesselId);
-    console.log("Vessel added:", isChecked);
   } else {
     let rindex = this.operatingVessels.findIndex(x => x.includes(vesselId));
     if (rindex != -1) {

@@ -69,10 +69,17 @@
                 </a>
 
                 <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare
-                  (click)="GenerateExceldata('CriticalSpare')">
+                  (click)="GenerateExceldata('critical')">
                   <p style="margin-bottom: 5px !important;">
                     <i class="fas fa-file-pdf" style="color: #2c7be5;"></i>
                     <span>&nbsp; Critical Equipments & Spares</span>
+                  </p>
+                </a>
+                <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare
+                  (click)="GenerateExceldata('owner')">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-pdf" style="color: #2c7be5;"></i>
+                    <span>&nbsp; Owner Essential Spares</span>
                   </p>
                 </a>
                 <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare

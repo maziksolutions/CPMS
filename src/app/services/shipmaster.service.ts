@@ -1120,16 +1120,12 @@ GetjobsHistoryByJFId(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}GetexceldataCriticalSpare/${seletedvesselidexcel}/${exceltype}`, httpOptions);
   }
 
-  GetCrticalSpare(vesselId): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}CriticalSparePDF/${vesselId}`, httpOptions);
+  GetCrticalSpare(vesselId, type = 'critical'): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}CriticalSparePDF/${vesselId}/${type}`, httpOptions);
   }
 
 
   //#endregion
-
-
-
-
 
   //#endregion
 
