@@ -24,7 +24,7 @@ export class AddUserComponent implements OnInit{
   userForm: FormGroup;  flag;searchForm: FormGroup;
   userMapForm: FormGroup;
   userVesselForm: FormGroup;submitted = false;
-  submittedForUserMAp = false;  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];PageTotal:any=0;
+  submittedForUserMAp = false;  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', 'QHSE','STEP','Account','RestHours','Technical'];PageTotal:any=0;
   dataSource:any[]; operatingVessels: any[] = [];
   selection:any[]; companies: any;page: number = 1;
   moduleAccessByComp: any[] = [];
