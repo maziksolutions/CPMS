@@ -199,7 +199,7 @@
               </div>
             </div>
 
-            <a class="px-1 m-r-5 " id="navbarDropdownNotification" href="#" role="button" data-bs-toggle="dropdown"
+            <!-- <a class="px-1 m-r-5 " id="navbarDropdownNotification" href="#" role="button" data-bs-toggle="dropdown"
               aria-haspopup="true" aria-expanded="false" pTooltip="Calendar" tooltipPosition="top"
               *ngIf="reqId != undefined && workflow==1">
               <i class="far fa-calendar-alt text-primary"></i></a>
@@ -247,11 +247,91 @@
                     </div>
                   </div>
                 </div>
-                <!-- <div *ngIf="RequisitionLog.length == 0">
-                  <p class="text-center no_record mt-2">No record found</p>
-                </div> -->
+
+              </div>
+            </div> -->
+
+
+           <!-- NEW Designe  -->
+            <a class="px-1 m-r-5 " id="navbarDropdownTable" href="#" role="button" data-bs-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false" pTooltip="Calendar" tooltipPosition="top"
+              *ngIf="reqId != undefined && workflow==1">
+              <i class="far fa-calendar-alt text-primary"></i></a>
+            <div class="dropdown-menu dropdown-menu-end dropdown-menu-card" style="min-width: 70vw;"
+              aria-labelledby="navbarDropdownTable" (click)="$event.stopPropagation()">
+
+              <div class="card card-notification shadow-none">
+                <div class="card-header bg-light shadow px-2">
+                  <div class="row g-1 justify-content-between align-items-center">
+                    <div class="col-auto">
+                      <h5 class="card-header-title mb-0 fw-bold px-2">Timeline</h5>
+                    </div>
+                    <div class="col-auto ms-auto">
+                      <h6 class="fs--2 p-2 mb-0 badge rounded-pill bg-200 text-primary d-block">Target Days</h6>
+                    </div>
+                    <div class="col-auto">
+                      <h6 class="fs--2 p-2 mb-0 badge badge-soft-success rounded-pill d-block">Days Taken</h6>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scrollable Table -->
+                <div class="scrollbar-visible" style="max-height:25rem; overflow-y:auto; padding:1rem;">
+                  <p-table [value]="RequisitionLog" responsiveLayout="scroll"
+                    styleClass="p-datatable-sm p-datatable-gridlines">
+
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th class="px-2 py-2 fw-bold">Target / Days Taken</th>
+                        <th class="px-8 py-2 fw-bold">Activity</th>
+                        <th class="px-4 py-2 fw-bold">Previous status</th>
+                        <th class="px-4 py-2 fw-bold">Changed to</th>
+                        <th class="px-4 py-2 fw-bold">By whom</th>
+                        <th class="px-4 py-2 fw-bold">When</th>
+                        <th class="px-3 py-2 fw-bold">Transition Comments</th>
+
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-item>
+                      <tr>
+                        <td class="px-3 py-2">
+                          <div class="d-flex align-items-center gap-2">
+                            <span class="badge rounded-pill bg-200 text-primary">
+                              {{ item.daysToComplete }} days
+                            </span>
+                            <span class="badge rounded-pill" [ngClass]="{
+                               'badge-soft-success': item.daysTaken <= item.daysToComplete,
+                               'badge-soft-danger': item.daysTaken > item.daysToComplete
+                                                                        }">
+                              {{ item.daysTaken == null ? '0 days' : item.daysTaken + ' days' }}
+                            </span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2"
+                          pTooltip="{{ item.message.includes(' in ') ? item.message.split(' in ')[1] : item.message }}"
+                          tooltipPosition="left">{{ item.message.includes(' in ') ? item.message.split(' in ')[1] :
+                          item.message }}</td>
+                        <td class="px-3 py-2" pTooltip="{{ item.previousStatus}}" tooltipPosition="left">{{ item.previousStatus || '-' }}</td>
+                        <td class="px-3 py-2" pTooltip="{{ item.changedTo}}" tooltipPosition="left">{{ item.changedTo || '-' }}</td>
+                        <td class="px-3 py-2" pTooltip="{{ item.byWhom }}" tooltipPosition="left"> {{ item.byWhom ||
+                          '-' }}
+                        </td>
+                        <!-- <td class="px-3 py-2" pTooltip="{{ item.when | date:'dd-MM-yyyy, h:mm a'}}" tooltipPosition="left">{{ item.when | date:'dd-MM-yyyy, h:mm a' }}</td> -->
+                        <td class="px-3 py-2" pTooltip="{{ item.when | date:'dd-MM-yyyy'}}"
+                          tooltipPosition="left">
+                          {{ item.when | date:'dd-MM-yyyy' }}
+                        </td>
+                        <td class="px-3 py-2" pTooltip="{{ item.comment }}" tooltipPosition="left">{{ item.comment ||
+                          '-' }}</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
               </div>
             </div>
+
+            <!-- END -->
 
             <a class="px-1 m-r-5" type="button" tooltipPosition="top" pTooltip="Send for Approval"
               *ngIf="approvestatus === 'Draft' && workflow==0" aria-label="" (click)="sendApprove()">
@@ -1241,7 +1321,7 @@
                   aria-label="" (click)="CloseServiceModal()"></button>
               </div>
               <div class="modal-header">
-                <h5 class="modal-title">Add Services</h5>
+                <h5 class="modal-title">{{isEditMode == false ?'Add Services':'Edit Services'}}</h5>
 
               </div>
               <form (ngSubmit)="onSubmit()" [formGroup]="serviceTypeForm">
@@ -1318,7 +1398,7 @@
                           <h6 class="text-900 mb-2">Remarks</h6>
                           <input type="text" class="form-control form-small" formControlName="remarks" required>
                         </div>
-                        <div class="col-auto mb-3">
+                        <div class="col-auto mb-3" *ngIf="!job.get('jobId')?.value">
                           <button type="button" class="btn btn-sm btn-danger mt-4" (click)="removeJob(i)">
                             <i class="fas fa-trash-alt"></i>
                           </button>
@@ -1397,7 +1477,7 @@
               </button>
             </td>
             <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.serviceName}}"
-              *ngIf="isServiceColumnVisible('SN')">
+             tooltipPosition="left" *ngIf="isServiceColumnVisible('SN')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="data.serviceName">
@@ -1408,7 +1488,7 @@
               </p-cellEditor>
             </td>
             <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.componentName}}"
-              *ngIf="isServiceColumnVisible('CN')">
+             tooltipPosition="left" *ngIf="isServiceColumnVisible('CN')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="data.componentName">
@@ -1419,7 +1499,7 @@
               </p-cellEditor>
             </td>
             <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.serviceDesc}}"
-              *ngIf="isServiceColumnVisible('SD')">
+             tooltipPosition="left" *ngIf="isServiceColumnVisible('SD')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="data.serviceDesc">
@@ -1430,7 +1510,7 @@
               </p-cellEditor>
             </td>
             <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.remarks}}"
-              *ngIf="isServiceColumnVisible('Remarks')">
+             tooltipPosition="left" *ngIf="isServiceColumnVisible('Remarks')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="data.remarks">
@@ -1500,7 +1580,7 @@
               </a>
             </td>
             <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.jobDescription}}"
-              *ngIf="isServiceColumnVisible('JD')">
+              tooltipPosition="left" *ngIf="isServiceColumnVisible('JD')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="jobs.jobDescription">
@@ -1510,7 +1590,8 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.qty}}" *ngIf="isServiceColumnVisible('Qty')">
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.qty}}" 
+              tooltipPosition="left" *ngIf="isServiceColumnVisible('Qty')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="jobs.qty">
@@ -1520,7 +1601,8 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.unit}}" *ngIf="isServiceColumnVisible('Unit')">
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.unit}}" 
+             tooltipPosition="left" *ngIf="isServiceColumnVisible('Unit')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="jobs.unit">
@@ -1531,7 +1613,7 @@
               </p-cellEditor>
             </td>
             <td [ngClass]="{'red': jobs.isDeleted}" pTooltip="{{jobs.remarks}}"
-              *ngIf="isServiceColumnVisible('Job Remarks')">
+              tooltipPosition="left" *ngIf="isServiceColumnVisible('Job Remarks')">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="jobs.remarks">
