@@ -183,7 +183,7 @@
 
         </div>
         <div class="row g-3 mb-3">
-          <div class="col-lg mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">Defect Category</h6>
             <!-- <select class="form-control form-small form-select" formControlName="defectCategoryId" (change)="CheckCategory()" required>
         <option value="" disabled>Select Category</option>
@@ -209,13 +209,13 @@
               </p-dropdown>
             </div>
           </div>
-          <div class="col-lg mb-2">
+           <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">If other, please specify</h6>
             <fieldset class="form-group mb-0">
               <input type="text" class="form-control form-small" placeholder="" formControlName="others">
             </fieldset>
           </div>
-          <div class="col-lg mb-2">
+           <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">Defect Sub Category</h6>
             <!-- <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
         <option value="" disabled>Select defect Sub Category</option>
@@ -241,7 +241,7 @@
               </p-dropdown>
             </div>
           </div>
-          <div class="col-lg mb-2">
+            <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">If other, please specify</h6>
             <fieldset class="form-group mb-0">
               <input type="text" class="form-control form-small" id="Ifotherpleasespecify2" placeholder=""
@@ -249,37 +249,18 @@
             </fieldset>
           </div>
 
-
-
-
-
-
-
-
         </div>
         <div class="row g-3 mb-3">
-
-          <div class="col-lg mb-2">
-            <h6 class="text-900 mb-1">Identified Date</h6>
-            <fieldset class="form-group mb-0">
-              <input type="date" class="form-control form-small" (change)="fillTargetDate()" placeholder=""
-                formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
-            </fieldset>
-          </div>
-          <div class="col-lg mb-2">
-            <h6 class="text-900 mb-1">Target Date</h6>
-            <fieldset class="form-group mb-0">
-              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate" onkeydown="return false;"
-            >
-            </fieldset>
-          </div>
-          <!-- <div class="col-lg mb-2">
-      <h6 class="text-900 mb-1">Rectified Date</h6>
-      <fieldset class="form-group mb-0">
-<input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
-</fieldset>
-      </div>			 -->
-          <div class="col-lg mb-2">
+            <div class="col-lg-3 mb-2">
+            <br>
+            <div class="form-group mb-0">
+              <div class="form-check form-switch">
+                <input class="form-check-input" formControlName="isSignificant" id="significant" type="checkbox" (change)="onSignificantChange($event)">
+                <label class="form-check-label text-bold-600" for="">Significant Severity</label>
+                 </div>
+                </div>
+                </div>
+  <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Ship Component</h6>
             <fieldset class="form-group mb-0">
               <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
@@ -297,16 +278,30 @@
 
             </fieldset>
           </div>
-          <div class="col-lg mb-2">
-            <h6 class="text-900 mb-1">Job Assigned On</h6>
 
-            <select class="form-control form-small form-select" (change)="checkValue()"
-              formControlName="jobAssignedType" required >
-              <option value="" disabled>Select</option>
-              <option value="Vessel">Vessel</option>
-              <option value="Office">Office</option>
-            </select>
+
+  <div class="col-lg-3 mb-2">
+            <h6 class="text-900 mb-1">Identified Date</h6>
+            <fieldset class="form-group mb-0">
+              <input type="date" class="form-control form-small" (change)="fillTargetDate()" placeholder=""
+                formControlName="identifiedDate" [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
+            </fieldset>
           </div>
+          <div class="col-lg mb-2">
+            <h6 class="text-900 mb-1">Target Date</h6>
+            <fieldset class="form-group mb-0">
+              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate" [max]="maxTargetDate | date:'yyyy-MM-dd'"  onkeydown="return false;"
+            >
+            </fieldset>
+          </div>
+          <!-- <div class="col-lg mb-2">
+      <h6 class="text-900 mb-1">Rectified Date</h6>
+      <fieldset class="form-group mb-0">
+<input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
+</fieldset>
+      </div>			 -->
+     
+          
 
           <!-- <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">&nbsp;</h6>    
@@ -321,9 +316,18 @@
         </div>
         <div class="row g-3  mb-3">
 
+  <div class="col-lg-3 mb-2">
+            <h6 class="text-900 mb-1">Job Assigned On</h6>
 
+            <select class="form-control form-small form-select" (change)="checkValue()"
+              formControlName="jobAssignedType" required >
+              <option value="" disabled>Select</option>
+              <option value="Vessel">Vessel</option>
+              <option value="Office">Office</option>
+            </select>
+          </div>
 
-          <div class="col-lg mb-2">
+  <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Job Assigned to</h6>
 
             <!-- <select class="form-control form-small form-select" formControlName="userRoleId" required>
@@ -349,7 +353,7 @@
               </p-dropdown>
             </div>
           </div>
-          <div class="col-lg mb-2">
+  <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Shore Assistance Required</h6>
             <select class="form-control form-small form-select w-100" id="" formControlName="shoreAssistenceRequired">
               <option value="" disabled>Select</option>
@@ -358,14 +362,14 @@
               <option>Not Required</option>
             </select>
           </div>
-          <div class="col-lg mb-2">
+  <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Order Number</h6>
             <input type="text" class="form-control form-small" placeholder="" formControlName="orderNumber" readonly>
           </div>
 
 
 
-          <div class="col-lg mb-2">
+  <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Order Created Date</h6>
             <input type="text" class="form-control form-small" placeholder="" formControlName="orderCreatedDate"
               readonly>

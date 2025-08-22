@@ -713,7 +713,7 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
     this.dataJobPlanSource = this.selection;
-
+console.log(this.selection)
 
     // console.log(this.dataJobPlanSource)
     // this.dataJobPlanSource.data = numSelected.map(x=>x.dataJobSource);
@@ -1761,7 +1761,6 @@ this.ngxUiLoaderService.stop();
       $("#openModalPlan").modal('show');
       $(".abcd").val('');
       this.dataJobPlanSource = this.selection;
-
       // $("#tblJobPlan tr").each(function () {
       //   alert($(this).find("label:first").attr('id'))
       //   var shipComponentJobLinkId = $(this).find("label:first").attr('id');
@@ -1776,7 +1775,7 @@ this.ngxUiLoaderService.stop();
   openModalPostpone() {
     if (this.selection.length > 0) {
       $("#openModalPostpone").modal('show');
-      this.dataJobPlanSource = this.selection;
+      this.dataJobPlanSource = this.selection;    
     }
     else
       this.swal.error('Please select maintenance to postpone.')
@@ -1810,8 +1809,12 @@ this.ngxUiLoaderService.stop();
       pNo = 2;
 
     this.shipmasterService.GetEstimatedDate(jobForcastId, frequency, pNo, type)
-      .subscribe((response) => {
-        $('#estimation' + Id).text('Max limit: ' + response["data"]);
+      .subscribe((response) => {      
+        if(frequency.trim()=='Hours')
+        $('#estimation' + Id).text('Max limit(hrs): ' + response["data"]);
+      else
+        $('#estimation' + Id).text('Max limit(days): ' + response["data"]);
+
         if (response["data"].toString().includes('-')) {
           $('#postponeDate' + Id).on('focus', function () {
             this.max = response["data"].toString().split('-').reverse().join("-").toString();

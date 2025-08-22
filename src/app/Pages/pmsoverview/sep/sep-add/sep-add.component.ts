@@ -58,6 +58,9 @@ export class SepAddComponent implements OnInit {
   isPostponeDefect:any;
   reasons:any[];
   sepValid:boolean = false;
+  isSignificant: boolean;
+  isCritical: any;
+  maxTargetDate: any;
 
 
 
@@ -236,7 +239,23 @@ if(this.targetLoc=='Vessel'){
     this.CheckCategory();
     this.CheckDefectType();
     //this.CheckDefectSeverity();
+
+     if (this.targetLoc == "Vessel")
+      $("#significant").attr("disabled", true);
   }
+
+  onSignificantChange(event: any): void {
+    if (event.target.checked) {
+      this.isSignificant = true;
+      this.fillTargetDate()
+    }
+    else {
+      this.isSignificant = false;
+    }
+  }
+
+
+
 
   editComponent() {
     this.CommentEditButton=true;
@@ -268,16 +287,45 @@ if(this.targetLoc=='Vessel'){
   //  this.CheckDefectSeverity();
   //    this.CheckDefectType();
   //   this.CheckCategory();
-    
+     if (this.targetLoc == "Vessel")
+      $("#significant").attr("disabled", true);
     
   }
 
-  fillTargetDate(){
-    this.targetDate = new Date(this.dfm.identifiedDate.value);
-    this.targetDate.setDate(new Date(this.targetDate.getDate()+90))
-    this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
-    this.dfm.targetDate.setValue(this.targetDate);
+  // fillTargetDate(){
+  //   this.targetDate = new Date(this.dfm.identifiedDate.value);
+  //   this.targetDate.setDate(new Date(this.targetDate.getDate()+90))
+  //   this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
+  //   this.dfm.targetDate.setValue(this.targetDate);
+  // }
+
+fillTargetDate() {
+    if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
+     
+      this.targetDate = new Date(this.dfm.identifiedDate.value);
+     
+      if (this.isCritical == true || this.isSignificant == true) {           
+       
+        if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30)))> new Date(this.dfm.targetDate.value))
+          {           
+             this.maxTargetDate = this.targetDate;              
+          } 
+          else
+          {           
+           this.maxTargetDate =this.targetDate;  
+           this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD")); 
+          }       
+      }
+      else {
+        this.targetDate.setDate(new Date(this.targetDate.getDate() + 90));
+        this.maxTargetDate = this.targetDate;  
+        this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));     
+      }     
+     
+    }
   }
+
+
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.sep).subscribe((response) => {
       if (response.status) {
@@ -569,14 +617,18 @@ return;
       }
     );
   }
-
-  getEngPosts(event) {
+ 
+ getEngPosts(event) {
     this.dfm.shipComponentId.setValue(event.shipComponentId);
     this.defectForm.controls.shipComponentId.setValue(event.shipComponentId);
     // this.defectForm.controls.shipComponentName.setValue(ShipComponetName.shiComponentCode+'-'+ShipComponetName.shipComponentName);
     this.selectedCompoCode = event.shipComponentCode + '-' + event.shipComponentName;
-  }
+    this.isCritical = event.isCritical;  
+    if (event.isCritical) {
+      this.fillTargetDate();
+    }
 
+  }
 
 onSubmitCloseDefect(){
   // const formData = new FormData();
