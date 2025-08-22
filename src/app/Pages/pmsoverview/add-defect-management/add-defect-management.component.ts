@@ -557,6 +557,8 @@ export class AddDefectManagementComponent implements OnInit {
       this.defectForm.controls.vesselId.setValue(this.patchVesselId);
     }
     this.defectForm.controls.type.setValue('Defect');
+    this.defectForm.controls.isCritical.setValue(this.isCritical);
+     
     formData.append('data', JSON.stringify(this.defectForm.value));
     this.loader.start();
     this.shipmasterService.AddDefectData(formData)
