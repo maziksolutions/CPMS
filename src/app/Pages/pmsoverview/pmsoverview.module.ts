@@ -60,6 +60,9 @@ import { SideNavService } from 'src/app/services/sidenavi-service';
 import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
+import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
+import { HighchartsChartModule } from 'highcharts-angular';
+import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -88,7 +91,9 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
     VesselMaterialListComponent,
     VesselMaterialCreateComponent,
     MaxDetailsLineReqComponent,
-    PMSDashboardComponent
+    PMSDashboardComponent,
+    DefectPieChartComponent,
+    DefectChartflowComponent
   ],
   imports: [
     CommonModule,
@@ -98,6 +103,7 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
     TooltipModule,
     PaginatorModule,
     TableModule,
+    HighchartsChartModule,
     FormsModule,
     TreeTableModule,
     ReactiveFormsModule,
@@ -119,6 +125,7 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
     MenuModule,
     SplitterModule,
     RadioButtonModule,
+    HighchartsChartModule,
     NgbPopoverModule,
     ChartModule,
     ScrollingModule,

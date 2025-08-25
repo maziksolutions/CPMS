@@ -1,0 +1,308 @@
+<div class="card px-3 py-2 mb-1">
+  <!--/.bg-holder-->
+
+  <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-2">
+        <h4 class="mb-0 font-medium-1">Defect Chart</h4>
+        <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
+        <span class="btn-sm p-0">Defect Chart</span>
+      </div>
+      <div class="col-lg-10">
+        <form [formGroup]="searchForm1">
+          <div class="form-inline float-end m-t-10">
+            <div class="float-end form-inline">
+              <div class="input-group">
+
+                <!-- <ng-multiselect-dropdown *ngIf="VesselId<=0" style="width: 255px !important;" placeholder="Select Vessels" [(ngModel)]="selectedVessel" [data]="vesselss"
+                  [ngModelOptions]="{standalone: true}" class="multiselect-dropdown"
+                  [settings]="dropdownVesselSetting" (onSelect)="onvesselSelect($event)"
+                  (onSelectAll)="onVesselSelectAll($event)" (onDeSelect)="onVesselDeSelect($event)"
+                  (onDeSelectAll)="onVesselDeSelectAll($event)"></ng-multiselect-dropdown> -->
+
+                <!-- <select class="form-select m-r-5 m-l-5"  formControlName="reasonId" style="width: 255px !important;"><option value="0"  disabled>Select Reasons</option>
+                <option *ngFor="let item of reasonss" value="{{item.reasonId}}">
+                  {{item.reasonName | titlecase}}
+                </option>
+              </select>
+
+               <select class="form-select m-r-5 m-l-5"  formControlName="categoryId" style="width: 255px !important;"><option value="0"  disabled>Select categories</option>
+                <option *ngFor="let item of categories" value="{{item.categoryId}}">
+                  {{item.categoryName | titlecase}}
+                </option>
+              </select>
+
+               <select class="form-select m-r-5 m-l-5"  formControlName="defectTypeId" style="width: 255px !important;"><option value="0"  disabled>Select defect</option>
+                <option *ngFor="let item of defectss" value="{{item.defectTypeId}}">
+                  {{item.defectType | titlecase}}
+                </option>
+              </select> -->
+
+                <!-- <input type="month" class="form-control form-small m-r-5" id="from" formControlName="from" placeholder="From" style="width: 155px !important;">
+
+                <input type="month" class="form-control form-small m-r-5" id="to"  formControlName="to" placeholder="To"  style="width: 155px !important;"> -->
+
+                <!-- <button class="btn btn-primary form-small m-r-5" (click)="SearchData1(0)"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                  aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button> -->
+              </div>
+
+              <!-- <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                (click)="resetSearch()" data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                aria-label=""><i class="fa fa-solid fa-eraser"></i></button> -->
+
+              <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                (click)="exportExcel()" aria-label=""><i class="fas fa-file-excel"></i></a>
+
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<div class="row g-0">
+  <div class="card mb-2 bg-light">
+    <div class="card-body">
+      <div class="tab-content">
+        <div class="tab-pane preview-tab-pane active" role="tabpanel">
+
+
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+                aria-selected="true">Defect ChartFlow</a></li>
+            <!-- <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                    aria-selected="false">Monthly Overdue</a></li> -->
+          </ul>
+
+
+          <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+            dataKey="defectType" [resizableColumns]="true" responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <!-- <ng-template pTemplate="header">
+              <tr >
+
+                <th style="background-color: bisque !important;">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Number
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="CategoryName" pResizableColumn >
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Defect Type
+                    <p-columnFilter type="text" field="CategoryName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="CategoryName"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Automation" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Automation
+                    <p-columnFilter type="text" field="defectType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="Automation"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Blockage" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Blockage
+                    <p-columnFilter type="text" field="Blockage" display="menu"></p-columnFilter>
+                    <p-sortIcon field="Blockage"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Corrosion" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Corrosion
+                    <p-columnFilter type="text" field="Corrosion" display="menu"></p-columnFilter>
+                    <p-sortIcon field="Corrosion"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Damage" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Damage
+                    <p-columnFilter type="text" field="Damage" display="menu"></p-columnFilter>
+                    <p-sortIcon field="Damage"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="HumanError" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Human Error
+                    <p-columnFilter type="text" field="HumanError" display="menu"></p-columnFilter>
+                    <p-sortIcon field="HumanError"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Leak" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Leak
+                    <p-columnFilter type="text" field="Leak" display="menu"></p-columnFilter>
+                    <p-sortIcon field="Leak"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Malfunction" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Malfunction
+                    <p-columnFilter type="text" field="Malfunction" display="menu"></p-columnFilter>
+                    <p-sortIcon field="Malfunction"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="Others" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Others
+                    <p-columnFilter type="text" field="Others" display="menu"></p-columnFilter>
+                      <p-sortIcon field="Others"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="REPLACEMENT" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    REPLACEMENT
+                    <p-columnFilter type="text" field="REPLACEMENT" display="menu"></p-columnFilter>
+                    <p-sortIcon field="REPLACEMENT"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="WearTear" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Wear & Tear
+                    <p-columnFilter type="text" field="WearTear" display="menu"></p-columnFilter>
+                    <p-sortIcon field="WearTear"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th style="background-color: bisque !important;" pSortableColumn="WearTear" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Total
+                    <p-columnFilter type="text" field="WearTear" display="menu"></p-columnFilter>
+                    <p-sortIcon field="WearTear"></p-sortIcon>
+                  </div>
+                </th>
+
+              </tr>
+            </ng-template> -->
+<!-- <ng-template pTemplate="body" let-data let-i="rowIndex">
+   <th style="background-color: bisque !important;">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    {{data}}
+                  </div>
+                </th>
+</ng-template> -->
+    <ng-template pTemplate="header">
+        <tr>
+          <th>Number</th>
+          <th *ngFor="let col of columns" pSortableColumn="{{col}}">
+            {{ col }}
+            <p-sortIcon [field]="col"></p-sortIcon>
+            <p-columnFilter [field]="col" type="text" display="menu"></p-columnFilter>
+          </th>
+          <th>Total</th>
+        </tr>
+      </ng-template>
+            <ng-template pTemplate="body" let-data let-i="rowIndex">
+                <tr [ngClass]="{'font-bold': data.CategoryName === 'Grand Total'}"
+                        [ngStyle]="data.CategoryName === 'Grand Total' ? {'background-color':'antiquewhite'} : {}">
+                      
+                <td>
+                  {{i + 1}}.
+                </td>
+                <td>
+                  {{data.CategoryName}}
+                </td>
+                <td>
+                 {{data.Malfunction}} 
+                </td>
+                <td>
+                 {{data.Leak}} 
+                </td>
+                <td>
+                  {{data.Others}} 
+                </td>
+                <td>
+                  {{data.HumanError}} 
+                </td>
+                <td>
+                  {{data.Corrosion}} 
+                </td>
+                <td>
+                  {{data.Damage}} 
+                </td>
+                <td>
+                   {{data.Vibration}}
+                </td>
+                <td>
+                  {{data.Automation}}
+                </td>
+                <td>
+                {{data.Blockage}}
+                </td>
+                <td>
+                  {{data.WearTear}}
+                </td>
+                <td>
+                  {{data.REPLACEMENT}}
+                </td>
+                <td>
+                   {{data.Total}}
+                </td>
+
+              </tr>
+            </ng-template>
+
+
+              <ng-template pTemplate="footer">
+                  <tr style="font-weight:bold;">
+                    <td style="background-color: antiquewhite !important;"></td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.CategoryName }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Malfunction }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Leak }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Others }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal["Human Error"] }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal["Corrosion"] }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Damage }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Vibration }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Automation }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal.Blockage }}</td>
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal["Wear & Tear"] }}</td>  
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal["REPLACEMENT"] }}</td>  
+                    <td style="background-color: antiquewhite !important;">{{ grandTotal["Total"] }}</td>  
+                  </tr>
+              </ng-template>
+
+          </p-table>
+
+          <br>
+          <hr>
+
+
+          <div class="tab-content border-top py-3" id="myTabContent">
+
+            <div class="tab-pane fade active show" id="tab1" role="tabpanel" >
+              <p-chart type="bar" [data]="datasource" [options]="options"  />
+            </div>
+
+            <!-- <div class="tab-pane fade" id="tab2" role="tabpanel">
+                  <p-chart type="line" [data]="monthlyData" [options]="monthlyoptions" />
+                
+                </div> -->
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
