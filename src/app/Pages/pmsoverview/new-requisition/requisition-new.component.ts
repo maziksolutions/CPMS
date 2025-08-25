@@ -148,6 +148,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   departmentlist: any[];
   FitlerDetailLineData: string = 'all';
   MaxDetailstatus: any;
+  showTimeline: boolean = false;
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Attachments', tooltip: 'Attachments', index: 1 },
