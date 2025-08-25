@@ -199,139 +199,86 @@
               </div>
             </div>
 
-            <!-- <a class="px-1 m-r-5 " id="navbarDropdownNotification" href="#" role="button" data-bs-toggle="dropdown"
-              aria-haspopup="true" aria-expanded="false" pTooltip="Calendar" tooltipPosition="top"
-              *ngIf="reqId != undefined && workflow==1">
-              <i class="far fa-calendar-alt text-primary"></i></a>
-            <div class="dropdown-menu dropdown-menu-end dropdown-menu-card dropdown-menu-notification"
-              aria-labelledby="navbarDropdownNotification">
-              <div class="card card-notification shadow-none">
-                <div class="card-header bg-light shadow px-2">
-                  <div class="row g-1 justify-content-between align-items-center">
-                    <div class="col-auto">
-                      <h6 class="card-header-title mb-0 fw-bold">Timeline</h6>
-                    </div>
-                    <div class="col-auto ms-auto">
-                      <h6 class="fs--2 p-2 mb-0 badge rounded-pill bg-200 text-primary d-block">Target Days</h6>
-                    </div>
-                    <div class="col-auto">
-                      <h6 class="fs--2 p-2 mb-0 badge badge-soft-success rounded-pill d-block">Days Taken</h6>
-                    </div>
-                  </div>
-                </div>
+<!-- Calendar Icon Trigger -->
+<a class="px-1 m-r-5" role="button" pTooltip="Calendar" tooltipPosition="top" *ngIf="reqId != undefined && workflow==1"
+  (click)="showTimeline = true">
+  <i class="far fa-calendar-alt text-primary"></i>
+</a>
 
-                <div class="scrollbar-visible py-4 pe-4" style="max-height:15rem">
-                  <div *ngFor="let item of RequisitionLog">
-                    <div class="row g-3 timeline timeline-primary timeline-past pb-card">
-                      <div class="col ps-4 ms-2">
-                        <div class="row gx-0 border-bottom pb-card">
-                          <div class="col-auto">
-                            <p class="fs--2 mb-2 badge rounded-pill bg-200 text-primary d-block">
-                              {{item.daystoComplete}} days</p>
-                            <p class="fs--2 mb-0 badge rounded-pill d-block" [ngClass]="{'badge-soft-success': item.daysTaken <= item.daystoComplete, 
-                               'badge-soft-danger': item.daysTaken > item.daystoComplete}">
-                              {{item.daysTaken == null ? "0" + ' days ' : item.daysTaken + ' days ' }}
-                            </p>
-                          </div>
-                          <div class="col ms-2">
-                            <p class="fs--1 text-600 mb-0">{{item.message}}
-                              <b *ngIf="item.comment != null" class="text-primary"><br>Transition Comments -</b>
-                              {{item.comment}}
-                              <b *ngIf="item.remarks != null && item.remarks != ''"
-                                class="text-primary"><br>{{item.pageName}} Remarks -</b>{{item.remarks}}
-                            </p>
+<p-dialog [(visible)]="showTimeline" [modal]="true" [style]="{width: '80vw', maxWidth: '1200px'}" [draggable]="false"
+  header="Purchase Event Log">
 
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+  <p-table [value]="RequisitionLog" responsiveLayout="scroll"
+    [globalFilterFields]="['message','previousStatus','changedTo','byWhom','when','comment']"
+    styleClass="p-datatable-sm p-datatable-gridlines mt-3">
 
-              </div>
-            </div> -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="fw-bold">
+          Target / Days Taken
+        </th>
+        <th class="fw-bold" style="min-width: 10rem">
+          Activity
+          <p-columnFilter type="text" field="message" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" style="min-width: 10rem">
+          Previous status
+          <p-columnFilter type="text" field="previousStatus" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" style="min-width: 9rem">
+          Changed to
+          <p-columnFilter type="text" field="changedTo" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" style="min-width: 8rem">
+          By whom
+          <p-columnFilter type="text" field="byWhom" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" style="min-width: 7rem">
+          When
+          <p-columnFilter type="date" field="when" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" style="min-width: 10rem">
+          Transition Comments
+          <p-columnFilter type="text" field="comment" display="menu"></p-columnFilter>
+        </th>
+      </tr>
+    </ng-template>
 
+    <ng-template pTemplate="body" let-item>
+      <tr>
+        <td class="px-3 py-2">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill bg-200 text-primary">
+              {{ item.daysToComplete }} days
+            </span>
+            <span class="badge rounded-pill" [ngClass]="{
+                   'badge-soft-success': item.daysTaken <= item.daysToComplete,
+                   'badge-soft-danger': item.daysTaken > item.daysToComplete
+                }">
+              {{ item.daysTaken == null ? '0 days' : item.daysTaken + ' days' }}
+            </span>
+          </div>
+        </td>
+        <td class="px-3 py-2"
+          pTooltip="{{ item.message.includes(' in ') ? item.message.split(' in ')[1] : item.message }}"
+          tooltipPosition="left">
+          {{ item.message.includes(' in ') ? item.message.split(' in ')[1] : item.message }}
+        </td>
+        <td class="px-3 py-2" pTooltip="{{ item.previousStatus}}" tooltipPosition="left">{{ item.previousStatus ||
+          '-' }}</td>
+        <td class="px-3 py-2" pTooltip="{{ item.changedTo}}" tooltipPosition="left">{{ item.changedTo || '-' }}</td>
+        <td class="px-3 py-2" pTooltip="{{ item.byWhom }}" tooltipPosition="left">{{ item.byWhom || '-' }}</td>
+        <td class="px-3 py-2" pTooltip="{{ item.when | date:'dd-MM-yyyy'}}" tooltipPosition="left">
+          {{ item.when | date:'dd-MM-yyyy' }}
+        </td>
+        <td class="px-3 py-2" pTooltip="{{ item.comment }}" tooltipPosition="left">{{ item.comment || '-' }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
 
-           <!-- NEW Designe  -->
-            <a class="px-1 m-r-5 " id="navbarDropdownTable" href="#" role="button" data-bs-toggle="dropdown"
-              aria-haspopup="true" aria-expanded="false" pTooltip="Calendar" tooltipPosition="top"
-              *ngIf="reqId != undefined && workflow==1">
-              <i class="far fa-calendar-alt text-primary"></i></a>
-            <div class="dropdown-menu dropdown-menu-end dropdown-menu-card" style="min-width: 70vw;"
-              aria-labelledby="navbarDropdownTable" (click)="$event.stopPropagation()">
+</p-dialog>
 
-              <div class="card card-notification shadow-none">
-                <div class="card-header bg-light shadow px-2">
-                  <div class="row g-1 justify-content-between align-items-center">
-                    <div class="col-auto">
-                      <h5 class="card-header-title mb-0 fw-bold px-2">Timeline</h5>
-                    </div>
-                    <div class="col-auto ms-auto">
-                      <h6 class="fs--2 p-2 mb-0 badge rounded-pill bg-200 text-primary d-block">Target Days</h6>
-                    </div>
-                    <div class="col-auto">
-                      <h6 class="fs--2 p-2 mb-0 badge badge-soft-success rounded-pill d-block">Days Taken</h6>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Scrollable Table -->
-                <div class="scrollbar-visible" style="max-height:25rem; overflow-y:auto; padding:1rem;">
-                  <p-table [value]="RequisitionLog" responsiveLayout="scroll"
-                    styleClass="p-datatable-sm p-datatable-gridlines">
-
-                    <ng-template pTemplate="header">
-                      <tr>
-                        <th class="px-2 py-2 fw-bold">Target / Days Taken</th>
-                        <th class="px-8 py-2 fw-bold">Activity</th>
-                        <th class="px-4 py-2 fw-bold">Previous status</th>
-                        <th class="px-4 py-2 fw-bold">Changed to</th>
-                        <th class="px-4 py-2 fw-bold">By whom</th>
-                        <th class="px-4 py-2 fw-bold">When</th>
-                        <th class="px-3 py-2 fw-bold">Transition Comments</th>
-
-                      </tr>
-                    </ng-template>
-
-                    <ng-template pTemplate="body" let-item>
-                      <tr>
-                        <td class="px-3 py-2">
-                          <div class="d-flex align-items-center gap-2">
-                            <span class="badge rounded-pill bg-200 text-primary">
-                              {{ item.daysToComplete }} days
-                            </span>
-                            <span class="badge rounded-pill" [ngClass]="{
-                               'badge-soft-success': item.daysTaken <= item.daysToComplete,
-                               'badge-soft-danger': item.daysTaken > item.daysToComplete
-                                                                        }">
-                              {{ item.daysTaken == null ? '0 days' : item.daysTaken + ' days' }}
-                            </span>
-                          </div>
-                        </td>
-                        <td class="px-3 py-2"
-                          pTooltip="{{ item.message.includes(' in ') ? item.message.split(' in ')[1] : item.message }}"
-                          tooltipPosition="left">{{ item.message.includes(' in ') ? item.message.split(' in ')[1] :
-                          item.message }}</td>
-                        <td class="px-3 py-2" pTooltip="{{ item.previousStatus}}" tooltipPosition="left">{{ item.previousStatus || '-' }}</td>
-                        <td class="px-3 py-2" pTooltip="{{ item.changedTo}}" tooltipPosition="left">{{ item.changedTo || '-' }}</td>
-                        <td class="px-3 py-2" pTooltip="{{ item.byWhom }}" tooltipPosition="left"> {{ item.byWhom ||
-                          '-' }}
-                        </td>
-                        <!-- <td class="px-3 py-2" pTooltip="{{ item.when | date:'dd-MM-yyyy, h:mm a'}}" tooltipPosition="left">{{ item.when | date:'dd-MM-yyyy, h:mm a' }}</td> -->
-                        <td class="px-3 py-2" pTooltip="{{ item.when | date:'dd-MM-yyyy'}}"
-                          tooltipPosition="left">
-                          {{ item.when | date:'dd-MM-yyyy' }}
-                        </td>
-                        <td class="px-3 py-2" pTooltip="{{ item.comment }}" tooltipPosition="left">{{ item.comment ||
-                          '-' }}</td>
-                      </tr>
-                    </ng-template>
-                  </p-table>
-                </div>
-              </div>
-            </div>
-
-            <!-- END -->
+<!-- END -->
 
             <a class="px-1 m-r-5" type="button" tooltipPosition="top" pTooltip="Send for Approval"
               *ngIf="approvestatus === 'Draft' && workflow==0" aria-label="" (click)="sendApprove()">
