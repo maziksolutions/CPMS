@@ -1679,4 +1679,19 @@ GetjobsHistoryByJFId(id): Observable<any> {
       .pipe(catchError(this.handleError));
   }
   //#endregion
+
+
+  //#region Defect ChartFlow
+
+  //   getDefectChartData(formData): Observable<any> {
+  //   return this.httpClient.get<any>(this.linkurl + 'defectChartData/' + vesselId, httpOptions)
+  //     .pipe(catchError(this.handleError));
+  // }
+
+    getDefectChartData(status): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData/${status}`, httpOptions);
+  }
+  
+
+  //#endregion
 }

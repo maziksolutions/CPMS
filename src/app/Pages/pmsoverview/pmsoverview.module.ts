@@ -60,6 +60,7 @@ import { SideNavService } from 'src/app/services/sidenavi-service';
 import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
+import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -88,7 +89,8 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
     VesselMaterialListComponent,
     VesselMaterialCreateComponent,
     MaxDetailsLineReqComponent,
-    PMSDashboardComponent
+    PMSDashboardComponent,
+    DefectChartflowComponent
   ],
   imports: [
     CommonModule,

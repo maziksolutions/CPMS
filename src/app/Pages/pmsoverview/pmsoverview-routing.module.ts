@@ -25,6 +25,7 @@ import { MaterialReceiptComponent } from './material-receipt/material-receipt.co
 import { VesselMaterialListComponent } from './vessel-material-list/vessel-material-list.component';
 import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
+import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 
 const routes: Routes = [
   {
@@ -59,6 +60,8 @@ const routes: Routes = [
 
 
       { path: 'pmsDashboardComponent/:id', component: PMSDashboardComponent, canActivate: [Guard] },
+
+      { path: 'defectChart/:id', component: DefectChartflowComponent, canActivate: [Guard] },
     ]
   }
 ];
