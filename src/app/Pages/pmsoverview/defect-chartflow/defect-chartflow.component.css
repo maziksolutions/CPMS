@@ -1,0 +1,11 @@
+#lineChart {
+    margin: 10px auto;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .p-chart {
+  margin-left: 0 !important;
+  justify-content: flex-start;
+}
+

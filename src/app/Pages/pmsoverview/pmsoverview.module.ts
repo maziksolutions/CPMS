@@ -62,6 +62,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
 import { HighchartsChartModule } from 'highcharts-angular';
+import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -91,7 +92,8 @@ import { HighchartsChartModule } from 'highcharts-angular';
     VesselMaterialCreateComponent,
     MaxDetailsLineReqComponent,
     PMSDashboardComponent,
-    DefectPieChartComponent
+    DefectPieChartComponent,
+    DefectChartflowComponent
   ],
   imports: [
     CommonModule,

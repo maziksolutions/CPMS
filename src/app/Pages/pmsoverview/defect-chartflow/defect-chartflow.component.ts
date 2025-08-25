@@ -1,0 +1,557 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import * as moment from 'moment';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { ShipmasterService } from 'src/app/services/shipmaster.service';
+import { TypemasterService } from 'src/app/services/typemaster.service';
+import { UnitmasterService } from 'src/app/services/unitmaster.service';
+import { VesselManagementService } from 'src/app/services/vessel-management.service';
+
+declare let Swal, $: any;
+
+@Component({
+  selector: 'app-defect-chartflow',
+  templateUrl: './defect-chartflow.component.html',
+  styleUrls: ['./defect-chartflow.component.css']
+})
+export class DefectChartflowComponent implements OnInit {
+
+  VesselId: any;
+
+  //data: any;
+  options: any;
+  datasource: any;
+  datasource1: any;
+  monthlyData: any;
+  monthlyoptions: any;
+  searchForm: FormGroup;
+  searchForm1: FormGroup;
+  dropdownVesselSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+  selectVessel: string[] = [];
+  selectedVessel: string[] = [];
+  vesselss: any;
+  vesselName: any;
+  defectss: any;
+  reasonss: any;
+  categories: any;
+  flag = 0;
+  dataArray: string[] = []; 
+columns:any;
+  grandTotal: any = {};
+
+  data: any = { labels: [], datasets: [] };   // pehle se empty init
+
+  constructor(
+    private vesselManagementService: VesselManagementService, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,) { }
+
+  ngOnInit(): void {
+    this.searchForm = this.fb.group({
+      vesselIds: [''],
+      vesselId: [''],
+      fleetId: [''],
+      from: [''],
+      to: ['']    
+    });
+
+    this.searchForm1 = this.fb.group({   
+      reasonId: [''],
+      categoryId: [''],
+      defectTypeId: [''],
+
+    });
+
+    this.dropdownVesselSetting = {
+      singleSelection: false,
+      idField: 'vesselId',
+      textField: 'vesselName',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+
+    this.loadVessels();
+    // this.VesselId = localStorage.getItem('searchVessel');  
+    this.SearchData1(this.flag);
+    this.loadDefects();
+    this.loadReason();
+    this.loadCategory();
+
+  }
+
+  get sfm() { return this.searchForm.controls };
+  get sfm1() { return this.searchForm1.controls };
+
+  //#region  Vessle Multi-Select-Dropdown
+
+  onvesselSelect(event: any) {
+    let isSelect = event.vesselId;
+    if (isSelect) {
+      this.selectVessel.push(event.vesselId);
+    }
+  }
+
+  onVesselSelectAll(event: any) {
+    if (event)
+      this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
+  }
+
+  onVesselDeSelect(event: any) {
+    let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
+    if (rindex != -1) {
+      this.selectVessel.splice(rindex, 1)
+    }
+  }
+
+  onVesselDeSelectAll(event: any) {
+    this.selectVessel.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+
+  //#endregion
+
+  
+  
+  SearchData1(status: number) {
+    this.shipmasterService.getDefectChartData(status).subscribe((response: any) => {
+      console.log("!!!!!! Raw response:", response.data);
+
+      let rows = response.data;
+
+      // agar response nested array ke form me ho
+      const flatRows = Array.isArray(rows[0]) ? rows[0] : rows;
+      this.datasource = flatRows;
+
+      const jsonParsed = JSON.parse(response.data);
+      this.columns =  Object.keys(jsonParsed[0]) ;
+
+      console.log("columns:", this.columns);
+
+      if (this.datasource.length) {
+        this.buildChart(this.datasource);
+      } else {
+        this.data = { labels: [], datasets: [] };
+      }
+    });
+  }
+
+
+  buildChart(rows: any) {
+    
+  // Always ensure rows is array
+  const dataArray = Array.isArray(rows) ? rows : [rows];
+  const documentStyle = getComputedStyle(document.documentElement);
+
+   this.options = {
+    // responsive: true,
+    // maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: {
+          boxWidth: 12
+        }
+      }
+    },
+    // layout: {
+    //   padding: {
+    //     left: 0   // 👈 left align karega
+    //   }
+    // },
+    scales: {
+      x: {
+        ticks: {
+          // autoSkip: false,
+          // maxRotation: 0,   // 👈 labels seedhe
+          // minRotation: 0,
+          callback: function (val: any, index: number) {
+            const label = this.getLabelForValue(val);
+            // Agar label bahut lamba hai to split karke wrap
+            return label.split(/[\s-]+/); 
+          }
+        }
+      },
+      y: {
+        beginAtZero: true
+      }
+    }
+  };
+
+  // Labels and datasets ke arrays
+  const labels: string[] = [];
+  const category: any[] = [];
+  const malfunction: any[] = [];
+  const leak: any[] = [];
+  const others: any[] = [];
+  const humanError: any[] = [];
+  const corrosion: any[] = [];
+  const damage: any[] = [];
+  const vibration: any[] = [];
+  const automation: any[] = [];
+  const blockage: any[] = [];
+  const wearTear: any[] = [];
+  const rEPLACEMENT: any[] = [];
+  const total: any[] = [];
+
+
+  // Loop through rows
+
+const parsedData = JSON.parse(dataArray[0]);
+
+      // Create datasource1 for table
+    // this.datasource1 = parsedData.map((x: any) => {
+    //   return {
+    //     CategoryName: x.CategoryName,
+    //     Malfunction: x.Malfunction,
+    //     Leak: x.Leak,
+    //     Others: x.Others,
+    //     HumanError: x["Human Error"],
+    //     Corrosion: x.Corrosion,
+    //     Damage: x.Damage,
+    //     Vibration: x.Vibration,
+    //     Automation: x.Automation,
+    //     Blockage: x.Blockage,
+    //     WearTear: x["Wear & Tear"],
+    //     REPLACEMENT: x.REPLACEMENT
+    //   };
+    // });
+
+
+  const labelss = parsedData.map((x: any) => x.CategoryName);
+
+  // sab keys nikalo (CategoryName ke alawa)
+  const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
+
+  const colors = [
+    '--blue-500',
+    '--pink-500',
+    '--green-500',
+    '--yellow-500',
+    '--purple-500',
+    '--orange-500',
+    '--cyan-500',
+    '--teal-500',
+    '--red-500',
+    '--indigo-500',
+    '--black-500'
+  ];
+
+    const datasets = allKeys.map((key, index) => {
+    return {
+      label: key,   // 👈 ab static nahi, key ka naam aa jayega
+      data: parsedData.map((x: any) => x[key] ?? 0),
+      backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
+    };
+  });
+
+    this.datasource = {
+    labels: labelss,
+    datasets: datasets
+  };
+
+
+
+  // Table datasource (row-wise total)
+  this.datasource1 = parsedData.map((x: any) => {
+    const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+    return {
+      CategoryName: x.CategoryName,
+      ...x,
+      Total: rowTotal
+    };
+  });
+
+  this.grandTotal = {};
+    allKeys.forEach(key => {
+  this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
+});
+
+    this.grandTotal.Total = allKeys.reduce(
+      (sum, key) => sum + (this.grandTotal[key] ?? 0), 0
+    );
+
+    this.grandTotal.CategoryName = 'Grand Total';
+
+    
+
+    this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
+
+    this.datasource1.push(this.grandTotal);
+
+    console.log("!!!!!!!!!!!!!",this.grandTotal)
+  
+
+  this.datasource1 = parsedData.map((x: any) => {
+    
+ const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+  return {
+    CategoryName: x.CategoryName,
+    Malfunction: x.Malfunction ?? 0,
+    Leak: x.Leak ?? 0,
+    Others: x.Others ?? 0,
+    HumanError: x["Human Error"] ?? 0,
+    Corrosion: x.Corrosion ?? 0,
+    Damage: x.Damage ?? 0,
+    Vibration: x.Vibration ?? 0,
+    Automation: x.Automation ?? 0,
+    Blockage: x.Blockage ?? 0,
+    WearTear: x["Wear & Tear"] ?? 0,
+    REPLACEMENT: x.REPLACEMENT ?? 0,
+    Total: rowTotal,
+  };
+  }); 
+  // for (const x of parsedData) {
+  //   labels.push(
+  //     `${x.CategoryName}-${x.Malfunction}-${x.Leak}-${x.Others}-${x["Human Error"] ?? 0}-${x.Corrosion}-${x.Damage}-${x.Vibration}-${x.Automation}-${x.Blockage}-${x["Wear & Tear"] ?? 0}-${x.REPLACEMENT}`
+  //   );
+
+  //   category.push(x.CategoryName);
+  //   malfunction.push(x.Malfunction);
+  //   leak.push(x.Leak);
+  //   others.push(x.Others);
+  //   // humanError.push(x.HumanError);
+  //   humanError.push(x["Human Error"] ?? 0);
+  //   corrosion.push(x.Corrosion);
+  //   damage.push(x.Damage);
+  //   vibration.push(x.Vibration);
+  //   automation.push(x.Automation);
+  //   blockage.push(x.Blockage);
+  //   wearTear.push(x["Wear & Tear"] ?? 0);
+  //   rEPLACEMENT.push(x.REPLACEMENT);
+  // }
+
+  }
+    
+  getColor(index: number, documentStyle: CSSStyleDeclaration): string {
+    const colors = [
+      '--blue-500', '--pink-500', '--green-500',
+      '--yellow-500', '--purple-500', '--orange-500',
+      '--teal-500', '--cyan-500', '--red-500'
+    ];
+    return documentStyle.getPropertyValue(colors[index % colors.length]);
+  }
+
+  loadReason() {
+    this.typemasterService.getReasonMasters(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.reasonss = response.data;
+        } else {
+          this.reasonss = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadCategory() {
+    this.typemasterService.getCategories(0)
+      .subscribe((response) => {
+        if (response.status) {
+          
+          this.categories = response.data;
+        } else {
+          this.categories = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadDefects() {
+    this.unitmaster.getDefectTypes(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.defectss = response.data;
+        } else {
+          this.defectss = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadVessels() {
+    var vesselList = localStorage.getItem('vesselList')?.split(',');
+    this.vesselManagementService.getVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vesselss = response.data.filter(
+            function (e) {
+              return this.indexOf(e) < 0;
+            },
+            vesselList
+          );
+        } else {
+          this.vesselss = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  LoadKPITrend(data: any[]) {
+  
+
+  if (!data || data.length === 0) {
+    console.warn("Empty data passed to LoadKPITrend");
+    this.data = null;
+    return;
+  }
+
+  const documentStyle = getComputedStyle(document.documentElement);
+  const textColor = documentStyle.getPropertyValue('--text-color');
+  const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
+  const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
+
+  // Condition check properly
+  if (this.VesselId > 0 || (this.searchForm.controls.vesselId?.value ?? 0) <= 0) {
+    this.data = {
+      labels: data.map(x => `${x.year}-${x.month}`),
+      datasets: [
+        {
+          label: 'All equipments (%)',
+          data: data.map(x => x.yearlyRatio ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--blue-500'),
+          tension: 0.4,
+        },
+        {
+          label: 'Critical equipments (%)',
+          data: data.map(x => x.critYearlyRatio ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--pink-500'),
+          tension: 0.4
+        },
+        {
+          label: 'Max. TMSA KPI level 1 (%)',
+          data: data.map(x => x.tmsa ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--black-500'),
+          tension: 0.4
+        },
+        {
+          label: 'Company Max. TMSA KPI level (%)',
+          data: data.map(x => x.companyTMSA ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--green-500'),
+          tension: 0.4
+        }
+      ]
+    };
+  } else {
+    this.data = {
+      labels: data.map(x => `${x.year}-${x.month}`),
+      datasets: [
+        {
+          label: 'All equipments (%)',
+          data: data.map(x => x.yearlyRatio ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--blue-500'),
+          tension: 0.4,
+        },
+        {
+          label: 'Critical equipments (%)',
+          data: data.map(x => x.critYearlyRatio ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--pink-500'),
+          tension: 0.4
+        },
+        {
+          label: 'All equipments(vessel) (%)',
+          data: data.map(x => x.vesselYearlyRatio ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--yellow-500'),
+          tension: 0.4
+        },
+        {
+          label: 'Critical equipments(vessel) (%)',
+          data: data.map(x => x.vesselCritYearlyRatio ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--red-500'),
+          tension: 0.4
+        },
+        {
+          label: 'Max. TMSA KPI level 1 (%)',
+          data: data.map(x => x.tmsa ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--black-500'),
+          tension: 0.4
+        },
+        {
+          label: 'Company Max. TMSA KPI level (%)',
+          data: data.map(x => x.companyTMSA ?? 0),
+          fill: false,
+          borderColor: documentStyle.getPropertyValue('--green-500'),
+          tension: 0.4
+        }
+      ]
+    };
+  }
+
+  this.options = {
+    maintainAspectRatio: false,
+    aspectRatio: 0.6,
+    plugins: {
+      legend: {
+        labels: { color: textColor }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: textColorSecondary },
+        grid: { color: surfaceBorder, drawBorder: false }
+      },
+      y: {
+        beginAtZero: true,
+        ticks: {
+          color: textColorSecondary,
+          stepSize: 0.7,
+          callback: (value: number) => value + " %"
+        },
+        grid: { color: surfaceBorder, drawBorder: false }
+      }
+    }
+  };
+  }
+
+  resetSearch() {
+    this.searchForm.reset();
+    // $('#to').val(moment(new Date()).format('YYYY-MM'));
+    // $('#from').val(moment(new Date()).add(-365, 'd').format('YYYY-MM'));
+    this.searchForm.controls.vesselId.setValue('0');
+    this.selectedVessel = [];
+
+  }
+
+  exportExcel(): void {
+    var data = this.datasource;
+    // data = data.map(item => ({
+    //   VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
+    //   ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
+    //   DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+    //   RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"), JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
+
+
+    // }))
+    data.forEach((item) => {
+      delete item.id, delete item.isDeleted, delete item.vesselId
+    })
+    this.exportExcelService.exportAsExcelFile(data, 'Defect Chartflow', 'Defect Chartflow');
+
+  }
+
+
+
+
+
+
+  
+
+}

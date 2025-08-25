@@ -2222,7 +2222,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         cancelButtonText: 'No'
       }).then((result) => {
         if (result.value) {
-          if (this.serviceflag === 0) {
+          if (this.serviceflag == 0) {
             this.requisitionService.deleteService(numSelected).subscribe(result => {
               this.selectedservice = [];
               this.swal.success(message);
