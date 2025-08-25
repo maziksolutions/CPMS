@@ -1664,6 +1664,14 @@ GetjobsHistoryByJFId(id): Observable<any> {
   }
 
 
+//#region  Defect Pie Chart
+
+GetDefectPieChartByCategory(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}`, httpOptions);
+  }
+
+//#endregion
+
   //#region Dashboard KPI Tend
   KPIChart(vesselId): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'KPIChart/' + vesselId, httpOptions)
