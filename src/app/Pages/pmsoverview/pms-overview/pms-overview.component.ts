@@ -725,9 +725,6 @@ else{
   }
   loadShipComponentList(id, type) {
     //this.ngxUiLoaderService.start();
-    console.log(localStorage.getItem('searchVessel'));
-    console.log(localStorage.getItem('searchFleet'));
-
     this.pageTotal = 0;
     this.activeMaker = id;
     this.Type = type;
@@ -752,7 +749,6 @@ else{
         this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       }
       this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-   console.log(this.sfm.vesselId.value)
     this.sfm.excel.setValue('False');
     this.pmsHierarchyService.GetShipPmslist(this.searchForm.value)
       .subscribe(response => {

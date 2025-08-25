@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
@@ -7,7 +7,10 @@ import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
-
+import * as Highcharts from 'highcharts';
+import 'highcharts/modules/exporting';           // <-- Just import the module
+import 'highcharts/modules/export-data';          // (Optional: if you need CSV/XLS)
+import 'highcharts/modules/accessibility';        // (Optional: for accessibility features)
 declare let Swal, $: any;
 
 @Component({
@@ -42,6 +45,123 @@ columns:any;
 
   data: any = { labels: [], datasets: [] };   // pehle se empty init
 
+//#region  Pie Chart
+
+Highcharts = Highcharts;
+    textCategoryName:string;
+  chartOptions: Highcharts.Options = {
+    chart: {
+      type: 'pie'
+    },
+    title: {
+      text: 'Donut Chart Example'
+    },
+    plotOptions: {
+      pie: {
+        innerSize: '50%',
+        dataLabels: {
+          enabled: true
+        }
+      }
+    },
+    exporting: {
+    enabled: true , // <-- this enables the context menu
+     buttons: {
+    contextButton: {
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+    }
+  }
+  },
+    series: [
+      {
+        name: 'Data',
+        type: 'pie',
+        data: [
+          ['A', 30],
+          ['B', 50],
+          ['C', 20]
+        ]
+      }
+    ]
+  };
+   reasonChartOptions: Highcharts.Options = {
+    chart: {
+      type: 'pie'
+    },
+    title: {
+      text: 'Donut Chart Example'
+    },
+    plotOptions: {
+      pie: {
+        innerSize: '50%',
+        dataLabels: {
+          enabled: true
+        }
+      }
+    },
+    exporting: {
+    enabled: true , // <-- this enables the context menu
+     buttons: {
+    contextButton: {
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+    }
+  }
+  },
+    series: [
+      {
+        name: 'Data',
+        type: 'pie',
+        data: [
+          ['A', 30],
+          ['B', 50],
+          ['C', 20]
+        ]
+      }
+    ]
+  };
+  severityChartOptions: Highcharts.Options = {
+    chart: {
+      type: 'pie'
+    },
+    title: {
+      text: 'Donut Chart Example'
+    },
+    plotOptions: {
+      pie: {
+        innerSize: '50%',
+        dataLabels: {
+          enabled: true
+        }
+      }
+    },
+    exporting: {
+    enabled: true , // <-- this enables the context menu
+     buttons: {
+    contextButton: {
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+    }
+  }
+  },
+    series: [
+      {
+        name: 'Data',
+        type: 'pie',
+        data: [
+          ['A', 30],
+          ['B', 50],
+          ['C', 20]
+        ]
+      }
+    ]
+  };
+  dataSource:any;
+dataSourceReason:any;dataSourceSeverity:any;
+pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
+@ViewChild('myChart') chartComponent: any;
+
+//#endregion
+
+
   constructor(
     private vesselManagementService: VesselManagementService, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,) { }
 
@@ -71,12 +191,22 @@ columns:any;
       allowSearchFilter: true
     };
 
+
+this.pieChartSearchForm = this.fb.group({
+      status: [0],
+      type:['Defect Category']
+    });
+
     this.loadVessels();
     // this.VesselId = localStorage.getItem('searchVessel');  
     this.SearchData1(this.flag);
     this.loadDefects();
     this.loadReason();
     this.loadCategory();
+    
+this.loadPieChartDataByDefectType('Defect Category');
+this.loadPieChartDataByTrend();
+this.loadPieChartDataBySeverity();
 
   }
 
@@ -549,7 +679,138 @@ const parsedData = JSON.parse(dataArray[0]);
 
 
 
+//#region  Pie Chart
 
+loadPieChartDataByDefectType(type) {
+  if(type=='Defect Category'){
+    this.textCategoryName ='Category';
+  }
+  if(type=='Defect SubCategory'){
+    this.textCategoryName ='SubCategory';
+  }
+    this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
+      const rawData = response.data;
+      this.dataSource  = response.data;
+      const chartData = rawData
+        .filter(item => item.categoryName !== 'Total')
+        .map(item => ({
+          name: item.categoryName || 'Unknown',
+          y: item.percentage
+        }));
+
+      this.chartOptions = {
+        chart: {
+          type: 'pie'
+        },
+        title: {
+          text: 'Defects by '+this.textCategoryName
+        },
+        plotOptions: {
+          pie: {
+            innerSize: '50%',
+            dataLabels: {
+              enabled: true,
+              format: '{point.name}: {point.y:.2f}%'
+            }
+          }
+        },
+        tooltip: {
+          pointFormat: '{series.name}: <b>{point.y:.2f}%</b>'
+        },
+        series: [{
+          type: 'pie',
+          // name: 'Defect Share',
+          data: chartData
+        }]
+      };
+    });
+  }
+
+loadPieChartDataByTrend() {
+  this.pieChartSearchForm.controls.type.setValue('Reason');
+    this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
+      const rawData = response.data;
+      this.dataSourceReason  = response.data;
+      this.pieChartSearchForm.controls.type.setValue('Defect Category');
+      const chartData = rawData
+        .filter(item => item.categoryName !== 'Total')
+        .map(item => ({
+          name: item.categoryName || 'Unknown',
+          y: item.percentage
+        }));
+
+      this.reasonChartOptions = {
+        chart: {
+          type: 'pie'
+        },
+        title: {
+          text: 'Defects by Trend'
+        },
+        plotOptions: {
+          pie: {
+            innerSize: '50%',
+            dataLabels: {
+              enabled: true,
+              format: '{point.name}: {point.y:.2f}%'
+            }
+          }
+        },
+        tooltip: {
+          pointFormat: '{series.name}: <b>{point.y:.2f}%</b>'
+        },
+        series: [{
+          type: 'pie',
+          // name: 'Defect Share',
+          data: chartData
+        }]
+      };
+    });
+    
+  }
+
+
+
+ loadPieChartDataBySeverity() {
+  this.pieChartSearchForm.controls.type.setValue('Severity');
+    this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
+      const rawData = response.data;
+      this.dataSourceSeverity  = response.data;
+       this.pieChartSearchForm.controls.type.setValue('Defect Category');
+      const chartData = rawData
+        .filter(item => item.categoryName !== 'Total')
+        .map(item => ({
+          name: item.categoryName || 'Unknown',
+          y: item.percentage
+        }));
+
+      this.severityChartOptions = {
+        chart: {
+          type: 'pie'
+        },
+        title: {
+          text: 'Defects by Severity'
+        },
+        plotOptions: {
+          pie: {
+            innerSize: '50%',
+            dataLabels: {
+              enabled: true,
+              format: '{point.name}: {point.y:.2f}%'
+            }
+          }
+        },
+        tooltip: {
+          pointFormat: '{series.name}: <b>{point.y:.2f}%</b>'
+        },
+        series: [{
+          type: 'pie',
+          // name: 'Defect Share',
+          data: chartData
+        }]
+      };
+    });
+  }
+//#endregion
 
 
   

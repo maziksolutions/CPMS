@@ -77,13 +77,22 @@
 
           <ul class="nav nav-tabs" id="myTab" role="tablist">
             <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
-                aria-selected="true">Defect ChartFlow</a></li>
-            <!-- <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
-                    aria-selected="false">Monthly Overdue</a></li> -->
+                aria-selected="true">Bar Chart</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                aria-selected="true">Pie Chart</a></li>
           </ul>
 
 
-          <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+         
+
+          
+
+
+          <div class="tab-content border-top py-3" id="myTabContent">
+
+            <div class="tab-pane fade active show" id="tab1" role="tabpanel" >
+
+ <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
             dataKey="defectType" [resizableColumns]="true" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
             <!-- <ng-template pTemplate="header">
@@ -282,21 +291,172 @@
               </ng-template>
 
           </p-table>
-
-          <br>
+<br>
           <hr>
 
-
-          <div class="tab-content border-top py-3" id="myTabContent">
-
-            <div class="tab-pane fade active show" id="tab1" role="tabpanel" >
               <p-chart type="bar" [data]="datasource" [options]="options"  />
             </div>
 
-            <!-- <div class="tab-pane fade" id="tab2" role="tabpanel">
-                  <p-chart type="line" [data]="monthlyData" [options]="monthlyoptions" />
-                
-                </div> -->
+            <div class="tab-pane fade" id="tab2" role="tabpanel" >
+            <div class="card-body h-80">
+               <div class="d-flex mb-3 mt-0">
+        <div class="col">
+            <h5 class="mb-0 text-primary position-relative">
+                <span class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Type</span>
+                <span class="border border-300 position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
+            </h5>
+        </div>
+        <div class="col-auto ms-auto">
+            <form [formGroup]="pieChartSearchForm">
+                <div class="form-inline float-end">
+                    <select class="form-control form-small form-select" #type formControlName="type" (change)="loadPieChartDataByDefectType(type.value)">
+<option selected="" value="Defect Category">Defect Category</option>
+<option value="Defect SubCategory">Defect SubCategory</option>
+                    </select>
+                </div>
+                 </form>
+        </div>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="h-lg-100">
+            <div class="table-responsive scrollbar" style="height: 29.5rem;">
+                <table #myTable class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                    <thead class="bg-200 text-900 thead">
+                        <tr>
+                          <th class="sort pe-1 align-middle" data-sort="path" style="background-color: bisque !important;">Number</th>
+                          <th class="sort pe-1 align-middle" data-sort="views" style="background-color: bisque !important;"
+>Defect {{this.textCategoryName}}</th>
+                          <th class="sort pe-1 align-middle" data-sort="time" style="background-color: bisque !important;"
+>Total</th>
+                          <th class="sort pe-card align-middle" data-sort="exitRate" style="background-color: bisque !important;"
+>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        <tr *ngFor="let item of dataSource, let i=index ,  let last = last" [ngClass]="last ? 'last-row' : ''">
+                          <td class="align-middle">{{i+1}}</td>
+                          <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">{{item.categoryName}}</td>
+                          <td class="align-middle">{{item.defectCount}}</td>
+                          <td class="align-middle">{{item.percentage}}%</td>
+                        </tr>
+                      </tbody>
+                </table>
+            </div>
+            </div>
+        </div>
+      <div class="col-lg-8">
+        <div class="h-lg-100">
+   <highcharts-chart
+  [Highcharts]="Highcharts"
+  [options]="chartOptions"
+  style="width: 100%; height: 400px; display: block;"
+></highcharts-chart>
+</div>
+      </div>
+    </div>
+            </div>
+
+<div class="card-body h-100">
+    <div class="d-flex mb-3 mt-0">
+        <div class="col">
+            <h5 class="mb-0 text-primary position-relative">
+                <span class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Trend</span>
+                <span class="border border-300 position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
+            </h5>
+        </div>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="h-lg-100">
+                <div class="table-responsive scrollbar" style="height: 29.5rem;">
+                    <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+ <thead class="bg-200 text-900 thead">
+                        <tr>
+                          <th class="sort pe-1 align-middle" data-sort="path" style="background-color: bisque !important;">Number</th>
+                          <th class="sort pe-1 align-middle" data-sort="views" style="background-color: bisque !important;"
+>Defect Trend</th>
+                          <th class="sort pe-1 align-middle" data-sort="time" style="background-color: bisque !important;"
+>Total</th>
+                          <th class="sort pe-card align-middle" data-sort="exitRate" style="background-color: bisque !important;"
+>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        <tr *ngFor="let item of dataSourceReason, let i=index ,  let last = last" [ngClass]="last ? 'last-row' : ''">
+                          <td class="align-middle">{{i+1}}</td>
+                          <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">{{item.categoryName}}</td>
+                          <td class="align-middle">{{item.defectCount}}</td>
+                          <td class="align-middle">{{item.percentage}}%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+        <div class="h-lg-100">
+   <highcharts-chart
+  [Highcharts]="Highcharts"
+  [options]="reasonChartOptions"
+  style="width: 100%; height: 400px; display: block;"
+></highcharts-chart>
+</div>
+      </div>
+    </div>
+</div>
+<div class="card-body h-100">
+    <div class="d-flex mb-3 mt-0">
+        <div class="col">
+            <h5 class="mb-0 text-primary position-relative">
+                <span class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Severity</span>
+                <span class="border border-300 position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
+            </h5>
+        </div>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="h-lg-100">
+                <div class="table-responsive scrollbar" style="height: 29.5rem;">
+                    <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+ <thead class="bg-200 text-900 thead">
+                        <tr>
+                          <th class="sort pe-1 align-middle" data-sort="path" style="background-color: bisque !important;">Number</th>
+                          <th class="sort pe-1 align-middle" data-sort="views" style="background-color: bisque !important;"
+>Defect Severity</th>
+                          <th class="sort pe-1 align-middle" data-sort="time" style="background-color: bisque !important;"
+>Total</th>
+                          <th class="sort pe-card align-middle" data-sort="exitRate" style="background-color: bisque !important;"
+>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        <tr *ngFor="let item of dataSourceSeverity, let i=index ,  let last = last" [ngClass]="last ? 'last-row' : ''">
+                          <td class="align-middle">{{i+1}}</td>
+                          <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">{{item.categoryName}}</td>
+                          <td class="align-middle">{{item.defectCount}}</td>
+                          <td class="align-middle">{{item.percentage}}%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+        <div class="h-lg-100">
+   <highcharts-chart
+  [Highcharts]="Highcharts"
+  [options]="severityChartOptions"
+  style="width: 100%; height: 400px; display: block;"
+></highcharts-chart>
+</div>
+      </div>
+    </div>
+</div>
+
+
+            </div>
+            
           </div>
 
 

@@ -31,7 +31,7 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { ChartModule } from 'primeng/chart';
 import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
 import { ConfigServiceService } from './services/config-service.service';
-
+import { HighchartsChartModule } from 'highcharts-angular';
 const appInitializerFn = (configService: ConfigServiceService) => {
   return () => configService.setConfig();
 };
@@ -62,6 +62,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   ],
   imports: [
     AutoCompleteModule,
+      HighchartsChartModule,
     ButtonModule,
     TooltipModule,
     PaginatorModule,
@@ -76,7 +77,6 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     DialogModule,
     ChartModule,
     NgMultiSelectDropDownModule.forRoot(),
-
     // ✅ FIXED JWT MODULE
     JwtModule.forRoot({
       config: {
