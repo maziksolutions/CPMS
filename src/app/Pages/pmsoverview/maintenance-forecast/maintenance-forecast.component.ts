@@ -3149,10 +3149,7 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
               return;    
           }                
         }
-    }
-
-
-         
+    }         
 
         if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
           flag = 'Date Missing';
