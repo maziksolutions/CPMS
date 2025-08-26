@@ -1667,7 +1667,7 @@ GetjobsHistoryByJFId(id): Observable<any> {
 //#region  Defect Pie Chart
 
 GetDefectPieChartByCategory(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
   }
 
 //#endregion
@@ -1696,8 +1696,8 @@ GetDefectPieChartByCategory(formData): Observable<any> {
   //     .pipe(catchError(this.handleError));
   // }
 
-    getDefectChartData(status): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData/${status}`, httpOptions);
+    getDefectChartData(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
   }
   
 

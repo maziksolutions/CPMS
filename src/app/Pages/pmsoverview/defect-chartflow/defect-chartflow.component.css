@@ -9,3 +9,14 @@
   justify-content: flex-start;
 }
 
+.btn {
+  padding: 0.3125rem 0.75rem !important;
+}
+
+.btn-sm {
+  font-size: 0.80rem !important;
+}
+
+::ng-deep .defect-table.p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
+background-color: var(--pms-soft-info) !important;
+}

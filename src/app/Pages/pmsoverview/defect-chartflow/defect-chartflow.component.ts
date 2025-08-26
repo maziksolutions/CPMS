@@ -11,6 +11,7 @@ import * as Highcharts from 'highcharts';
 import 'highcharts/modules/exporting';           // <-- Just import the module
 import 'highcharts/modules/export-data';          // (Optional: if you need CSV/XLS)
 import 'highcharts/modules/accessibility';        // (Optional: for accessibility features)
+import { SwalToastService } from 'src/app/services/swal-toast.service';
 declare let Swal, $: any;
 
 @Component({
@@ -42,7 +43,7 @@ export class DefectChartflowComponent implements OnInit {
   dataArray: string[] = []; 
 columns:any;
   grandTotal: any = {};
-
+barChartSearchForm:FormGroup;
   data: any = { labels: [], datasets: [] };   // pehle se empty init
 
 //#region  Pie Chart
@@ -163,7 +164,7 @@ pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
 
 
   constructor(
-    private vesselManagementService: VesselManagementService, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,) { }
+    private vesselManagementService: VesselManagementService, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
 
   ngOnInit(): void {
     this.searchForm = this.fb.group({
@@ -194,9 +195,17 @@ pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
 
 this.pieChartSearchForm = this.fb.group({
       status: [0],
-      type:['Defect Category']
+      type:['Defect Category'],
+      fromDate:[''],
+      toDate:['']
     });
+this.barChartSearchForm = this.fb.group({   
+      sourceType: ['0'],
+      columnType: ['0'],     
+      fromDate: [''],
+      toDate: ['']    
 
+    });
     this.loadVessels();
     // this.VesselId = localStorage.getItem('searchVessel');  
     this.SearchData1(this.flag);
@@ -212,7 +221,8 @@ this.loadPieChartDataBySeverity();
 
   get sfm() { return this.searchForm.controls };
   get sfm1() { return this.searchForm1.controls };
-
+get sfmpc() { return this.pieChartSearchForm.controls };
+get bfm() { return this.barChartSearchForm.controls };
   //#region  Vessle Multi-Select-Dropdown
 
   onvesselSelect(event: any) {
@@ -246,7 +256,6 @@ this.loadPieChartDataBySeverity();
   
   SearchData1(status: number) {
     this.shipmasterService.getDefectChartData(status).subscribe((response: any) => {
-      console.log("!!!!!! Raw response:", response.data);
 
       let rows = response.data;
 
@@ -257,8 +266,6 @@ this.loadPieChartDataBySeverity();
       const jsonParsed = JSON.parse(response.data);
       this.columns =  Object.keys(jsonParsed[0]) ;
 
-      console.log("columns:", this.columns);
-
       if (this.datasource.length) {
         this.buildChart(this.datasource);
       } else {
@@ -268,191 +275,191 @@ this.loadPieChartDataBySeverity();
   }
 
 
-  buildChart(rows: any) {
+//   buildChart(rows: any) {
     
-  // Always ensure rows is array
-  const dataArray = Array.isArray(rows) ? rows : [rows];
-  const documentStyle = getComputedStyle(document.documentElement);
+//   // Always ensure rows is array
+//   const dataArray = Array.isArray(rows) ? rows : [rows];
+//   const documentStyle = getComputedStyle(document.documentElement);
 
-   this.options = {
-    // responsive: true,
-    // maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'top',
-        labels: {
-          boxWidth: 12
-        }
-      }
-    },
-    // layout: {
-    //   padding: {
-    //     left: 0   // 👈 left align karega
-    //   }
-    // },
-    scales: {
-      x: {
-        ticks: {
-          // autoSkip: false,
-          // maxRotation: 0,   // 👈 labels seedhe
-          // minRotation: 0,
-          callback: function (val: any, index: number) {
-            const label = this.getLabelForValue(val);
-            // Agar label bahut lamba hai to split karke wrap
-            return label.split(/[\s-]+/); 
-          }
-        }
-      },
-      y: {
-        beginAtZero: true
-      }
-    }
-  };
+//    this.options = {
+//     // responsive: true,
+//     // maintainAspectRatio: false,
+//     plugins: {
+//       legend: {
+//         position: 'top',
+//         labels: {
+//           boxWidth: 12
+//         }
+//       }
+//     },
+//     // layout: {
+//     //   padding: {
+//     //     left: 0   // 👈 left align karega
+//     //   }
+//     // },
+//     scales: {
+//       x: {
+//         ticks: {
+//           // autoSkip: false,
+//           // maxRotation: 0,   // 👈 labels seedhe
+//           // minRotation: 0,
+//           callback: function (val: any, index: number) {
+//             const label = this.getLabelForValue(val);
+//             // Agar label bahut lamba hai to split karke wrap
+//             return label.split(/[\s-]+/); 
+//           }
+//         }
+//       },
+//       y: {
+//         beginAtZero: true
+//       }
+//     }
+//   };
 
-  // Labels and datasets ke arrays
-  const labels: string[] = [];
-  const category: any[] = [];
-  const malfunction: any[] = [];
-  const leak: any[] = [];
-  const others: any[] = [];
-  const humanError: any[] = [];
-  const corrosion: any[] = [];
-  const damage: any[] = [];
-  const vibration: any[] = [];
-  const automation: any[] = [];
-  const blockage: any[] = [];
-  const wearTear: any[] = [];
-  const rEPLACEMENT: any[] = [];
-  const total: any[] = [];
-
-
-  // Loop through rows
-
-const parsedData = JSON.parse(dataArray[0]);
-
-      // Create datasource1 for table
-    // this.datasource1 = parsedData.map((x: any) => {
-    //   return {
-    //     CategoryName: x.CategoryName,
-    //     Malfunction: x.Malfunction,
-    //     Leak: x.Leak,
-    //     Others: x.Others,
-    //     HumanError: x["Human Error"],
-    //     Corrosion: x.Corrosion,
-    //     Damage: x.Damage,
-    //     Vibration: x.Vibration,
-    //     Automation: x.Automation,
-    //     Blockage: x.Blockage,
-    //     WearTear: x["Wear & Tear"],
-    //     REPLACEMENT: x.REPLACEMENT
-    //   };
-    // });
+//   // Labels and datasets ke arrays
+//   const labels: string[] = [];
+//   const category: any[] = [];
+//   const malfunction: any[] = [];
+//   const leak: any[] = [];
+//   const others: any[] = [];
+//   const humanError: any[] = [];
+//   const corrosion: any[] = [];
+//   const damage: any[] = [];
+//   const vibration: any[] = [];
+//   const automation: any[] = [];
+//   const blockage: any[] = [];
+//   const wearTear: any[] = [];
+//   const rEPLACEMENT: any[] = [];
+//   const total: any[] = [];
 
 
-  const labelss = parsedData.map((x: any) => x.CategoryName);
+//   // Loop through rows
 
-  // sab keys nikalo (CategoryName ke alawa)
-  const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
+// const parsedData = JSON.parse(dataArray[0]);
 
-  const colors = [
-    '--blue-500',
-    '--pink-500',
-    '--green-500',
-    '--yellow-500',
-    '--purple-500',
-    '--orange-500',
-    '--cyan-500',
-    '--teal-500',
-    '--red-500',
-    '--indigo-500',
-    '--black-500'
-  ];
-
-    const datasets = allKeys.map((key, index) => {
-    return {
-      label: key,   // 👈 ab static nahi, key ka naam aa jayega
-      data: parsedData.map((x: any) => x[key] ?? 0),
-      backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
-    };
-  });
-
-    this.datasource = {
-    labels: labelss,
-    datasets: datasets
-  };
+//       // Create datasource1 for table
+//     // this.datasource1 = parsedData.map((x: any) => {
+//     //   return {
+//     //     CategoryName: x.CategoryName,
+//     //     Malfunction: x.Malfunction,
+//     //     Leak: x.Leak,
+//     //     Others: x.Others,
+//     //     HumanError: x["Human Error"],
+//     //     Corrosion: x.Corrosion,
+//     //     Damage: x.Damage,
+//     //     Vibration: x.Vibration,
+//     //     Automation: x.Automation,
+//     //     Blockage: x.Blockage,
+//     //     WearTear: x["Wear & Tear"],
+//     //     REPLACEMENT: x.REPLACEMENT
+//     //   };
+//     // });
 
 
+//   const labelss = parsedData.map((x: any) => x.CategoryName);
 
-  // Table datasource (row-wise total)
-  this.datasource1 = parsedData.map((x: any) => {
-    const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-    return {
-      CategoryName: x.CategoryName,
-      ...x,
-      Total: rowTotal
-    };
-  });
+//   // sab keys nikalo (CategoryName ke alawa)
+//   const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
 
-  this.grandTotal = {};
-    allKeys.forEach(key => {
-  this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
-});
+//   const colors = [
+//     '--blue-500',
+//     '--pink-500',
+//     '--green-500',
+//     '--yellow-500',
+//     '--purple-500',
+//     '--orange-500',
+//     '--cyan-500',
+//     '--teal-500',
+//     '--red-500',
+//     '--indigo-500',
+//     '--black-500'
+//   ];
 
-    this.grandTotal.Total = allKeys.reduce(
-      (sum, key) => sum + (this.grandTotal[key] ?? 0), 0
-    );
+//     const datasets = allKeys.map((key, index) => {
+//     return {
+//       label: key,   // 👈 ab static nahi, key ka naam aa jayega
+//       data: parsedData.map((x: any) => x[key] ?? 0),
+//       backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
+//     };
+//   });
 
-    this.grandTotal.CategoryName = 'Grand Total';
+//     this.datasource = {
+//     labels: labelss,
+//     datasets: datasets
+//   };
+
+
+
+//   // Table datasource (row-wise total)
+//   this.datasource1 = parsedData.map((x: any) => {
+//     const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+//     return {
+//       CategoryName: x.CategoryName,
+//       ...x,
+//       Total: rowTotal
+//     };
+//   });
+
+//   this.grandTotal = {};
+//     allKeys.forEach(key => {
+//   this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
+// });
+
+//     this.grandTotal.Total = allKeys.reduce(
+//       (sum, key) => sum + (this.grandTotal[key] ?? 0), 0
+//     );
+
+//     this.grandTotal.CategoryName = 'Grand Total';
 
     
 
-    this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
+//     this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
 
-    this.datasource1.push(this.grandTotal);
+//     this.datasource1.push(this.grandTotal);
 
-    console.log("!!!!!!!!!!!!!",this.grandTotal)
+//     console.log("!!!!!!!!!!!!!",this.grandTotal)
   
 
-  this.datasource1 = parsedData.map((x: any) => {
+//   this.datasource1 = parsedData.map((x: any) => {
     
- const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-  return {
-    CategoryName: x.CategoryName,
-    Malfunction: x.Malfunction ?? 0,
-    Leak: x.Leak ?? 0,
-    Others: x.Others ?? 0,
-    HumanError: x["Human Error"] ?? 0,
-    Corrosion: x.Corrosion ?? 0,
-    Damage: x.Damage ?? 0,
-    Vibration: x.Vibration ?? 0,
-    Automation: x.Automation ?? 0,
-    Blockage: x.Blockage ?? 0,
-    WearTear: x["Wear & Tear"] ?? 0,
-    REPLACEMENT: x.REPLACEMENT ?? 0,
-    Total: rowTotal,
-  };
-  }); 
-  // for (const x of parsedData) {
-  //   labels.push(
-  //     `${x.CategoryName}-${x.Malfunction}-${x.Leak}-${x.Others}-${x["Human Error"] ?? 0}-${x.Corrosion}-${x.Damage}-${x.Vibration}-${x.Automation}-${x.Blockage}-${x["Wear & Tear"] ?? 0}-${x.REPLACEMENT}`
-  //   );
+//  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+//   return {
+//     CategoryName: x.CategoryName,
+//     Malfunction: x.Malfunction ?? 0,
+//     Leak: x.Leak ?? 0,
+//     Others: x.Others ?? 0,
+//     HumanError: x["Human Error"] ?? 0,
+//     Corrosion: x.Corrosion ?? 0,
+//     Damage: x.Damage ?? 0,
+//     Vibration: x.Vibration ?? 0,
+//     Automation: x.Automation ?? 0,
+//     Blockage: x.Blockage ?? 0,
+//     WearTear: x["Wear & Tear"] ?? 0,
+//     REPLACEMENT: x.REPLACEMENT ?? 0,
+//     Total: rowTotal,
+//   };
+//   }); 
+//   // for (const x of parsedData) {
+//   //   labels.push(
+//   //     `${x.CategoryName}-${x.Malfunction}-${x.Leak}-${x.Others}-${x["Human Error"] ?? 0}-${x.Corrosion}-${x.Damage}-${x.Vibration}-${x.Automation}-${x.Blockage}-${x["Wear & Tear"] ?? 0}-${x.REPLACEMENT}`
+//   //   );
 
-  //   category.push(x.CategoryName);
-  //   malfunction.push(x.Malfunction);
-  //   leak.push(x.Leak);
-  //   others.push(x.Others);
-  //   // humanError.push(x.HumanError);
-  //   humanError.push(x["Human Error"] ?? 0);
-  //   corrosion.push(x.Corrosion);
-  //   damage.push(x.Damage);
-  //   vibration.push(x.Vibration);
-  //   automation.push(x.Automation);
-  //   blockage.push(x.Blockage);
-  //   wearTear.push(x["Wear & Tear"] ?? 0);
-  //   rEPLACEMENT.push(x.REPLACEMENT);
-  // }
+//   //   category.push(x.CategoryName);
+//   //   malfunction.push(x.Malfunction);
+//   //   leak.push(x.Leak);
+//   //   others.push(x.Others);
+//   //   // humanError.push(x.HumanError);
+//   //   humanError.push(x["Human Error"] ?? 0);
+//   //   corrosion.push(x.Corrosion);
+//   //   damage.push(x.Damage);
+//   //   vibration.push(x.Vibration);
+//   //   automation.push(x.Automation);
+//   //   blockage.push(x.Blockage);
+//   //   wearTear.push(x["Wear & Tear"] ?? 0);
+//   //   rEPLACEMENT.push(x.REPLACEMENT);
+//   // }
 
-  }
+//   }
     
   getColor(index: number, documentStyle: CSSStyleDeclaration): string {
     const colors = [
@@ -810,9 +817,373 @@ loadPieChartDataByTrend() {
       };
     });
   }
+
+applyFilterPieChart(){
+  this.loadPieChartDataByDefectType(this.sfmpc.type.value);
+  this.loadPieChartDataByTrend();
+  this.loadPieChartDataBySeverity();
+}
+
+clearSearchInputPieChart(){
+this.sfmpc.type.setValue('Defect Category');
+this.sfmpc.fromDate.setValue(null);
+this.sfmpc.toDate.setValue(null);
+this.loadPieChartDataByDefectType(this.sfmpc.type.value);
+  this.loadPieChartDataByTrend();
+  this.loadPieChartDataBySeverity();
+  this.sfmpc.type.setValue('Defect Category');
+}
+
 //#endregion
 
 
+  SearchData() {
+
+    if(this.bfm.sourceType.value == "" || this.bfm.sourceType.value == null || this.bfm.sourceType.value == "0")
+    {
+      this.swal.error("Please select the SourceType");
+      return;
+    }
+
+    if(this.bfm.columnType.value == "" || this.bfm.columnType.value == null || this.bfm.columnType.value == "0")
+    {
+      this.swal.error("Please select the Reason");
+      return;
+    }
+
+    if(this.bfm.fromDate.value == "" || this.bfm.fromDate.value == null)
+    {
+      this.swal.error("Please select the Fromdate");
+      return;
+    }
+
+    if(this.bfm.toDate.value == "" || this.bfm.toDate.value == null)
+    {
+      this.swal.error("Please select the Todate");
+      return;
+    }
+
+    this.shipmasterService.getDefectChartData(this.barChartSearchForm.value).subscribe((response: any) => {
+
+  let rows = response.data;
+ 
+  const parsed = typeof rows[0] === 'string' ? JSON.parse(rows[0]) : rows;
+
+  this.datasource = parsed;
+  this.columns = this.datasource.length ? Object.keys(this.datasource[0]) : [];
+
+   const hasData = this.datasource.some(row => {
+        return Object.keys(row)
+          .filter(k => k !== 'CategoryName')
+          .some(key => (row[key] ?? 0) > 0);
+      });
+  if (hasData) {
+        this.buildChart(this.datasource); 
+      } else {        
+          this.datasource1 = [];   
+          this.columns = []; 
+          this.grandTotal = []; 
+          this.datasource = [];    
+          this.data = { labels: [], datasets: [] }; 
+         
+                            
+      }
+});
+
+  }
+
+
+  buildChart(rows: any) {
+  const parsedData = Array.isArray(rows) ? rows : [rows]; 
+
+
+     this.options = {
+    // responsive: true,
+    // maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: {
+          boxWidth: 12
+        }
+      }
+    },
+    // layout: {
+    //   padding: {
+    //     left: 0   // 👈 left align karega
+    //   }
+    // },
+    scales: {
+      x: {
+        ticks: {
+          // autoSkip: false,
+          // maxRotation: 0,   // 👈 labels seedhe
+          // minRotation: 0,
+          callback: function (val: any, index: number) {
+            const label = this.getLabelForValue(val);
+            // Agar label bahut lamba hai to split karke wrap
+            return label.split(/[\s-]+/); 
+          }
+        }
+      },
+      y: {
+        beginAtZero: true
+      }
+    }
+  };
+
+  const labelss = parsedData.map((x: any) => x.CategoryName);
+
+  const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
+
+  const documentStyle = getComputedStyle(document.documentElement);
+  const colors = [
+    '--blue-500', '--pink-500', '--green-500', '--yellow-500',
+    '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
+    '--red-500', '--indigo-500', '--black-500'
+  ];
+
+  const datasets = allKeys.map((key, index) => {
+    return {
+      label: key,
+      data: parsedData.map((x: any) => x[key] ?? 0),
+      backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
+    };
+  });
+
+  this.datasource = {
+    labels: labelss,
+    datasets: datasets
+  };
+  this.data = { labels: labelss, datasets: datasets };
+  // Table datasource
+  let grandTotal = 0;
+  this.datasource1 = parsedData.map((x: any) => {
+    const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+    return { ...x, Total: rowTotal };
+  });
+
+  // Grand Total row
+  this.grandTotal = {};
+  allKeys.forEach(key => {
+    this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
+  });
+  this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
+  this.grandTotal.CategoryName = "Grand Total";
+
+  this.datasource1.push(this.grandTotal);
+
   
+  this.datasource1 = parsedData.map((x: any) => {
+    
+ const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+  return {
+    CategoryName: x.CategoryName,
+    Malfunction: x.Malfunction ?? 0,
+    Leak: x.Leak ?? 0,
+    Others: x.Others ?? 0,
+    HumanError: x["Human Error"] ?? 0,
+    Corrosion: x.Corrosion ?? 0,
+    Damage: x.Damage ?? 0,
+    Vibration: x.Vibration ?? 0,
+    Automation: x.Automation ?? 0,
+    Blockage: x.Blockage ?? 0,
+    WearTear: x["Wear & Tear"] ?? 0,
+    REPLACEMENT: x.REPLACEMENT ?? 0,
+    Total: rowTotal,
+  };
+  }); 
+}
+
+
+
+//   buildChart(rows: any) {
+    
+//   // Always ensure rows is array
+//   const dataArray = Array.isArray(rows) ? rows : [rows];
+//   const documentStyle = getComputedStyle(document.documentElement);
+
+//    this.options = {
+//     // responsive: true,
+//     // maintainAspectRatio: false,
+//     plugins: {
+//       legend: {
+//         position: 'top',
+//         labels: {
+//           boxWidth: 12
+//         }
+//       }
+//     },
+//     // layout: {
+//     //   padding: {
+//     //     left: 0   // 👈 left align karega
+//     //   }
+//     // },
+//     scales: {
+//       x: {
+//         ticks: {
+//           // autoSkip: false,
+//           // maxRotation: 0,   // 👈 labels seedhe
+//           // minRotation: 0,
+//           callback: function (val: any, index: number) {
+//             const label = this.getLabelForValue(val);
+//             // Agar label bahut lamba hai to split karke wrap
+//             return label.split(/[\s-]+/); 
+//           }
+//         }
+//       },
+//       y: {
+//         beginAtZero: true
+//       }
+//     }
+//   };
+
+//   // Labels and datasets ke arrays
+//   const labels: string[] = [];
+//   const category: any[] = [];
+//   const malfunction: any[] = [];
+//   const leak: any[] = [];
+//   const others: any[] = [];
+//   const humanError: any[] = [];
+//   const corrosion: any[] = [];
+//   const damage: any[] = [];
+//   const vibration: any[] = [];
+//   const automation: any[] = [];
+//   const blockage: any[] = [];
+//   const wearTear: any[] = [];
+//   const rEPLACEMENT: any[] = [];
+//   const total: any[] = [];
+
+
+//   // Loop through rows
+
+// const parsedData = JSON.parse(dataArray[0]);
+
+//       // Create datasource1 for table
+//     // this.datasource1 = parsedData.map((x: any) => {
+//     //   return {
+//     //     CategoryName: x.CategoryName,
+//     //     Malfunction: x.Malfunction,
+//     //     Leak: x.Leak,
+//     //     Others: x.Others,
+//     //     HumanError: x["Human Error"],
+//     //     Corrosion: x.Corrosion,
+//     //     Damage: x.Damage,
+//     //     Vibration: x.Vibration,
+//     //     Automation: x.Automation,
+//     //     Blockage: x.Blockage,
+//     //     WearTear: x["Wear & Tear"],
+//     //     REPLACEMENT: x.REPLACEMENT
+//     //   };
+//     // });
+
+
+//   const labelss = parsedData.map((x: any) => x.CategoryName);
+
+//   // sab keys nikalo (CategoryName ke alawa)
+//   const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
+
+//   const colors = [
+//     '--blue-500',
+//     '--pink-500',
+//     '--green-500',
+//     '--yellow-500',
+//     '--purple-500',
+//     '--orange-500',
+//     '--cyan-500',
+//     '--teal-500',
+//     '--red-500',
+//     '--indigo-500',
+//     '--black-500'
+//   ];
+
+//     const datasets = allKeys.map((key, index) => {
+//     return {
+//       label: key,   // 👈 ab static nahi, key ka naam aa jayega
+//       data: parsedData.map((x: any) => x[key] ?? 0),
+//       backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
+//     };
+//   });
+
+//     this.datasource = {
+//     labels: labelss,
+//     datasets: datasets
+//   };
+
+
+
+//   // Table datasource (row-wise total)
+//   this.datasource1 = parsedData.map((x: any) => {
+//     const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+//     return {
+//       CategoryName: x.CategoryName,
+//       ...x,
+//       Total: rowTotal
+//     };
+//   });
+
+//   this.grandTotal = {};
+//     allKeys.forEach(key => {
+//   this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
+// });
+
+//     this.grandTotal.Total = allKeys.reduce(
+//       (sum, key) => sum + (this.grandTotal[key] ?? 0), 0
+//     );
+
+//     this.grandTotal.CategoryName = 'Grand Total';
+
+    
+
+//     this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
+
+//     this.datasource1.push(this.grandTotal);
+
+//     console.log("!!!!!!!!!!!!!",this.grandTotal)
+  
+
+//   this.datasource1 = parsedData.map((x: any) => {
+    
+//  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+//   return {
+//     CategoryName: x.CategoryName,
+//     Malfunction: x.Malfunction ?? 0,
+//     Leak: x.Leak ?? 0,
+//     Others: x.Others ?? 0,
+//     HumanError: x["Human Error"] ?? 0,
+//     Corrosion: x.Corrosion ?? 0,
+//     Damage: x.Damage ?? 0,
+//     Vibration: x.Vibration ?? 0,
+//     Automation: x.Automation ?? 0,
+//     Blockage: x.Blockage ?? 0,
+//     WearTear: x["Wear & Tear"] ?? 0,
+//     REPLACEMENT: x.REPLACEMENT ?? 0,
+//     Total: rowTotal,
+//   };
+//   }); 
+//   // for (const x of parsedData) {
+//   //   labels.push(
+//   //     `${x.CategoryName}-${x.Malfunction}-${x.Leak}-${x.Others}-${x["Human Error"] ?? 0}-${x.Corrosion}-${x.Damage}-${x.Vibration}-${x.Automation}-${x.Blockage}-${x["Wear & Tear"] ?? 0}-${x.REPLACEMENT}`
+//   //   );
+
+//   //   category.push(x.CategoryName);
+//   //   malfunction.push(x.Malfunction);
+//   //   leak.push(x.Leak);
+//   //   others.push(x.Others);
+//   //   // humanError.push(x.HumanError);
+//   //   humanError.push(x["Human Error"] ?? 0);
+//   //   corrosion.push(x.Corrosion);
+//   //   damage.push(x.Damage);
+//   //   vibration.push(x.Vibration);
+//   //   automation.push(x.Automation);
+//   //   blockage.push(x.Blockage);
+//   //   wearTear.push(x["Wear & Tear"] ?? 0);
+//   //   rEPLACEMENT.push(x.REPLACEMENT);
+//   // }
+
+//   }
+    
+ 
+
 
 }
