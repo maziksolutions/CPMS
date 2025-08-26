@@ -115,6 +115,8 @@ export class SepAddComponent implements OnInit {
       otherSeverities: [''],
       reasonId: ['', [Validators.required]],
       type: ['SEP'],
+      isCritical: [''],
+      isSignificant: [''],
     });
     this.commentsForm = this.fb.group({
       defectRemarkId: [0],
@@ -566,6 +568,7 @@ return;
     this.defectForm.controls.vesselId.setValue(this.patchVesselId);
   }
   
+  this.defectForm.controls.isCritical.setValue(this.isCritical);
   formData.append('data', JSON.stringify(this.defectForm.value));
   this.shipmasterService.AddSEPDefectData(formData)
     .subscribe(data => {
