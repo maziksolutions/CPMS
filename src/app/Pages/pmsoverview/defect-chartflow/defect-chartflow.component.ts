@@ -169,6 +169,10 @@ pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
     private vesselManagementService: VesselManagementService, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
 
   ngOnInit(): void {
+      const today = new Date();    
+    const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 6, today.getDate());
+    const formattedSixMonthsAgo = sixMonthsAgo.toISOString().split('T')[0]; 
+    const formattedToday = today.toISOString().split('T')[0];   
     this.searchForm = this.fb.group({
       vesselIds: [''],
       vesselId: [''],
@@ -201,16 +205,16 @@ this.pieChartSearchForm = this.fb.group({
       fromDate:[''],
       toDate:['']
     });
-this.barChartSearchForm = this.fb.group({   
-      sourceType: ['0'],
-      columnType: ['0'],     
-      fromDate: [''],
-      toDate: ['']    
+ this.barChartSearchForm = this.fb.group({   
+      sourceType: ['Category'],
+      columnType: ['Reason'],     
+      fromDate: [formattedSixMonthsAgo],
+      toDate: [formattedToday]    
 
     });
     this.loadVessels();
     // this.VesselId = localStorage.getItem('searchVessel');  
-    this.SearchData1(this.flag);
+    this.SearchData();
     this.loadDefects();
     this.loadReason();
     this.loadCategory();
@@ -1196,5 +1200,8 @@ buildChart(rows: any) {
     
  
 
-
+ getChartWidth() {
+  const labelsCount = this.datasourceBar?.labels?.length || 0;
+  return (labelsCount * 75) + 'px';
+}
 }

@@ -252,9 +252,16 @@
             </p-table>
  -->
 
-            <div class="card card-body mt-2">
-             <p-chart type="bar" [data]="datasourceBar" [options]="options" > </p-chart>
+             <div style="width:100%">
+              <div [style.min-width]="getChartWidth()">
+                <p-chart 
+                  type="bar" 
+                  [data]="datasourceBar" 
+                  [options]="options" style="width:100%" >
+                </p-chart>
+              </div>
             </div>
+
           </div>
 
 
