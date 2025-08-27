@@ -866,7 +866,6 @@ this.loadPieChartDataByDefectType(this.sfmpc.type.value);
     }
 
     this.shipmasterService.getDefectChartData(this.barChartSearchForm.value).subscribe((response: any) => {
-  console.log("!!!!!! Raw response:", response.data);
 
   let rows = response.data;
  
@@ -875,16 +874,11 @@ this.loadPieChartDataByDefectType(this.sfmpc.type.value);
   this.datasourceBar = parsed;
   this.columns = this.datasourceBar.length ? Object.keys(this.datasourceBar[0]) : [];
 
-debugger
    const hasData = this.datasourceBar.some(row => {
         return Object.keys(row)
           .filter(k => k !== 'CategoryName')
           .some(key => (row[key] ?? 0) > 0);
       });
-
-
-
-  console.log("columns:", this.columns);
 
   if (hasData) {
         this.buildChart(this.datasourceBar); 
@@ -924,7 +918,6 @@ buildChart(rows: any) {
           maxRotation: 0,   // 👈 labels seedhe
           minRotation: 0,
           callback: function (val: any, index: number) {
-            debugger
             const label = this.getLabelForValue(val);
             // Agar label bahut lamba hai to split karke wrap
             return label.split(/[\s-]+/); 
@@ -936,7 +929,6 @@ buildChart(rows: any) {
       }
     }
   };
-debugger
   const labelss = parsedData.map((x: any) => x.CategoryName ?? x.DefectType);
 //  const labelss1 = parsedData.map((x: any) => x.DefectType);
   
@@ -972,15 +964,12 @@ debugger
   // Table datasource
   this.datasource1 = parsedData.map((x: any) => {
     
-    console.log("X",x)
     const rowTotal = allKeys.reduce((sum, key) => {
   const value = x[key];
   return sum + (typeof value === 'number' ? value : 0);
 }, 0);
     return { ...x, Total: rowTotal };
   });
-
-  console.log("RTY",this.datasource1)
 
   // Grand Total row
 
@@ -992,7 +981,6 @@ debugger
   this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
   this.grandTotal.CategoryName = "Grand Total";
   this.grandTotal.DefectType = "Grand Total";
- console.log("Grand",this.grandTotal)
   this.datasource1.push(this.grandTotal);
 
   
