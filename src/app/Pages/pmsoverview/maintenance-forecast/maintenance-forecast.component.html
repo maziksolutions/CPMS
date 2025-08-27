@@ -293,7 +293,6 @@
                             >
                               Month
                             </div>  -->
-
                         <button type="button" class="btn btn-danger form-small m-r-5 btn-sm" data-bs-toggle="tooltip"
                           (click)="loadDirectComponentJobLink(0)" data-bs-placement="top" pTooltip="Close"
                           tooltipPosition="bottom" aria-label=""><i class="fas fa-ban"></i></button>
@@ -319,16 +318,17 @@
                           value="badgeTotal.index ? badgeTotal.index : 0">
                           <div class="cal-cell-top" (click)="FilterDirectByCalendar(day.date,'All')">
                             <span *ngFor="let item of events">
-                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2"
-                                (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
+                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge dueBorder fs--2" *ngIf="CompareDates(item.start,day.date) && 
                           item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
-                                {{item.badgeTotal}}
-                              </span>
-                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2"
+                                 <a class="fw-bold" href="javascript:void(0)" class="m-r-5"  (click)="filterType('Due Job')">  {{item.badgeTotal}} </a>
+                                <span  (click)="filterType('Due Job')"> <i class="fas  fa-check-square text-warning font-13 m-r-5"  ></i></span>                             
+                              
+                              </span>                             
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge odBorder fs--2"
                                 *ngIf="CompareDates(item.start,day.date) && 
-                            item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')"
-                                style="border-radius: 0;">
-                                {{item.badgeTotal}}
+                            item.title=='Overdue' && item.badgeTotal>0" style="border-radius: 0;">
+                                 <a class="fw-bold" href="javascript:void(0)"  class="m-r-5"  (click)="filterType('Overdue')">  {{item.badgeTotal}} </a>
+                                <span  (click)="filterType('Overdue')"> <i class="fas  fa-check-square text-danger font-13 m-r-5"  ></i></span>
                               </span>
                             </span>
                             <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber':locale

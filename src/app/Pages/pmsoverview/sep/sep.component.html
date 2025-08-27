@@ -147,10 +147,6 @@
     </div>
   </div> 
 
-
-
-
-
   <div class="card mb-2 bg-light">
     <div class="card-body">
       <div class="tab-content">
@@ -304,6 +300,10 @@
                                 
                                 <a *ngIf="data.isHidden==true"  href="javascript:void(0);" style="color: #333; float: right;" pTooltip="Hidden Defect" tooltipPosition="bottom">
                                   <i class="fas fa-eye-slash" aria-hidden="true" ></i></a>
+
+                                   <span *ngIf="data.isSignificant==true" aria-hidden="true"  pTooltip="Significant Defect" tooltipPosition="bottom"> <i class="fas fa-exclamation-circle text-danger font-12 m-r-5"  ></i></span>
+
+   <span pTooltip="Critical Defect"  *ngIf="data.isCritical==true" aria-hidden="true" tooltipPosition="bottom"> <i class="fas fa-exclamation-triangle text-danger font-12" ></i>    </span>
                             </td>
                             <td >
                                 <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>     

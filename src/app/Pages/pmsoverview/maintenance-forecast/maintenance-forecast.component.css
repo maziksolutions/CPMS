@@ -126,17 +126,25 @@ font-weight: 600;
   /* .cal-month-view .cal-day-badge {
     background-color:#fa9536!important;
   } */
-  .abcdef{
-    background-color:#d5bd13 !important;
+  .dueBorder{
+    border: 2px solid #d5bd13 !important;
+     background-color:#fff !important;
+     font-weight: bold !important;
+     font-size: 10px !important;
   }
   .cal-month-view .cal-day-badgess {
     background-color:#fa9536!important;
+   
   } 
-  .redss{
-    background-color:#d51f1f!important;
+  .odBorder{
+    border: 2px solid #d51f1f!important;
+     background-color:#fff !important;
+      font-weight: bold !important;
+     font-size: 10px !important;
   }
   .redDefect{
     color:#d51f1f!important;
+    
   }
   ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {
     height: 27px !important;

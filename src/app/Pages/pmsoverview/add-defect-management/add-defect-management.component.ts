@@ -26,42 +26,45 @@ declare let Swal, $: any;
 export class AddDefectManagementComponent implements OnInit {
   @ViewChild('Commentattachments') fileInputComment: ElementRef;
   @ViewChild('attachments') fileInput: ElementRef;
-  targetDate:any;submitIdentifiedDate:any;isMultiSelectDisable: boolean;
-  currentDate: any; CommentEditButton :boolean=false; rights: RightsModel;
-  listOfFiles: any[] = [];listOfCommentFiles: any[] = [];defectStatus:any;
+  targetDate: any; submitIdentifiedDate: any; isMultiSelectDisable: boolean;
+  currentDate: any; CommentEditButton: boolean = false; rights: RightsModel;
+  listOfFiles: any[] = []; listOfCommentFiles: any[] = []; defectStatus: any;
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
-  defects: any;IsCommentAttachments: boolean = false; users: any;defectNumber:any;
-  filterddefects: any;closeDefectForm: FormGroup;
-  desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[];attachmentCommentdataSource: any[]; fileToUpload: File;commentFileToUpload: File; fileUrl;
+  defects: any; IsCommentAttachments: boolean = false; users: any; defectNumber: any;
+  filterddefects: any; closeDefectForm: FormGroup;
+  desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[]; attachmentCommentdataSource: any[]; fileToUpload: File; commentFileToUpload: File; fileUrl;
   VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
-  selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];commentFileList: File[] = []; vessels: any[];rows: number = 20;rowsRemarks: number = 20;
+  selectedCompoCode: string; defect: boolean = false; fileList: File[] = []; commentFileList: File[] = []; vessels: any[]; rows: number = 20; rowsRemarks: number = 20;
   defectTT: boolean; dataSourceComments: any[]; dataSourceMyComments: any[];
-  UserRoleId: any; selectionattachment: any[];selectionCommentattachment: any[]; attachmentfrm: FormGroup;
-  userId: any; flagAttach: number;flagCommentAttach: number; userData: any[]; myFiles: string[] = [];
-  DefectRemarkId: any; atttachmentTotal: any;atttachmentCommentTotal: number=0; pkey: number = 0;commentMyFiles: string[] = [];
+  UserRoleId: any; selectionattachment: any[]; selectionCommentattachment: any[]; attachmentfrm: FormGroup;
+  userId: any; flagAttach: number; flagCommentAttach: number; userData: any[]; myFiles: string[] = [];
+  DefectRemarkId: any; atttachmentTotal: any; atttachmentCommentTotal: number = 0; pkey: number = 0; commentMyFiles: string[] = [];
   RemarksDate: any; attachmenttypelist: any; FileName: string = "Choose file";
-  DefectRemarksId: any;commentAttachmentfrm: FormGroup;CommentFileName: string = "Choose file";
-  CommentUserId: any;attachmentAllCommentsdataSource:any[];
-  hash: any;pageNumber: number = 0;pageNumberRemarks: number = 0;
-  atttachmentTotalCommentsdata: number=0;
-  flagAttachComments: number;fileListDefectPostpone: files[] = [];
-  severities: any;jobPostponeForm: FormGroup;
-  DefectStatus: any;dataDefectPostponeApprove:any[];
-  RectifiedDate: any;ActionToRectify:any;
-  IsDeleted: any;fileListDefectPostponeApproval: files[] = [];
-  targetVesselId: any;defectReasons: any;
-  patchVesselId: any;fileDefectId:any;secondApproverId:any;
-  checkCommentsData:any;userRole:any[];
+  DefectRemarksId: any; commentAttachmentfrm: FormGroup; CommentFileName: string = "Choose file";
+  CommentUserId: any; attachmentAllCommentsdataSource: any[];
+  hash: any; pageNumber: number = 0; pageNumberRemarks: number = 0;
+  atttachmentTotalCommentsdata: number = 0;
+  flagAttachComments: number; fileListDefectPostpone: files[] = [];
+  severities: any; jobPostponeForm: FormGroup;
+  DefectStatus: any; dataDefectPostponeApprove: any[];
+  RectifiedDate: any; ActionToRectify: any;
+  IsDeleted: any; fileListDefectPostponeApproval: files[] = [];
+  targetVesselId: any; defectReasons: any;
+  patchVesselId: any; fileDefectId: any; secondApproverId: any;
+  checkCommentsData: any; userRole: any[];
   UserByRoleId: any;
-  OpenStatus: string;shipComponentName:any;
-  isPostponeDefect:any;
-  reasons:any[];
-  sepValid:boolean = false;
+  OpenStatus: string; shipComponentName: any;
+  isPostponeDefect: any;
+  reasons: any[];
+  sepValid: boolean = false;
+  isCritical: any;
+  isSignificant: boolean;
+  maxTargetDate: any;
 
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService, private loader: NgxUiLoaderService,) { }
 
   ngOnInit(): void {
-    
+
     $('#defect').addClass('active');
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
@@ -70,10 +73,10 @@ export class AddDefectManagementComponent implements OnInit {
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
     this.currentDate = moment(new Date()).format('YYYY-MM-DDTHH:mm');
     //localStorage.setItem('Def', 'True');
-    if(localStorage.getItem('DefPost')=='True'){
+    if (localStorage.getItem('DefPost') == 'True') {
       localStorage.setItem('DefPost', 'True');
     }
-    else{
+    else {
       localStorage.setItem('Def', 'True');
     }
     //localStorage.getItem('Def')
@@ -103,7 +106,9 @@ export class AddDefectManagementComponent implements OnInit {
       defectClassificationId: ['', [Validators.required]],
       otherSeverities: [''],
       type: [''],
-      reasonId:['', [Validators.required]],
+      reasonId: ['', [Validators.required]],
+      isCritical: [''],
+      isSignificant: [''],
     });
     this.commentsForm = this.fb.group({
       defectRemarkId: [0],
@@ -162,7 +167,7 @@ export class AddDefectManagementComponent implements OnInit {
     });
     this.loadRights();
     this.loadCategory();
-     this.loadDefectType();
+    this.loadDefectType();
     this.loadDefectSeverity();
     this.loadVessels();
     this.loadDesiginationRoles('Shore');
@@ -172,11 +177,9 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadSepValidation();
     this.loadReason();
 
-
-
-if(this.targetLoc=='Vessel'){ 
-  this.defectForm.controls.vesselId.setValue(this.targetVesselId);
-}
+    if (this.targetLoc == 'Vessel') {
+      this.defectForm.controls.vesselId.setValue(this.targetVesselId);
+    }
     if (parseInt(this.DefectId) > 0) {
       // this.cancelEditComponent();
       this.defectForm.controls.others.disable();
@@ -194,17 +197,17 @@ if(this.targetLoc=='Vessel'){
   get dfm() { return this.defectForm.controls };
   get cfm() { return this.commentsForm.controls };
   get clfm() { return this.closeDefectForm.controls };
-  
+
   get afm() { return this.attachmentfrm.controls };
   get cafm() { return this.commentAttachmentfrm.controls };
 
   cancelEditComponent() {
-    this.CommentEditButton=false;
+    this.CommentEditButton = false;
     this.isMultiSelectDisable = true;
     $("input").attr("disabled", true);
     $(".disable-class").attr("disabled", false);
 
-     $("#btnSubmit").attr("disabled", false);
+    $("#btnSubmit").attr("disabled", false);
     $("#compAttach").attr("disabled", false);
     // $("select").attr("disabled", true);
     $('#compLoadAttach').prop('disabled', false);
@@ -216,7 +219,7 @@ if(this.targetLoc=='Vessel'){
     // $("#headerFleet").prop("disabled", false);
     // $("#remarks").prop("disabled", false);
     $("#rectifiedDate").prop("disabled", false);
-    
+
     $("#btnEdit").show();
     $("#btnSubmit").hide();
     $("#btnBack").attr("disabled", false);
@@ -232,13 +235,17 @@ if(this.targetLoc=='Vessel'){
     $("#attachToggle").attr("disabled", false);
     $("#btnSend").attr("disabled", false);
     $("#remarks").attr("disabled", false);
+
+    if (this.targetLoc == "Vessel")
+      $("#significant").attr("disabled", true);
+
     this.CheckCategory();
     this.CheckDefectType();
     //this.CheckDefectSeverity();
   }
 
   editComponent() {
-    this.CommentEditButton=true;
+    this.CommentEditButton = true;
     this.isMultiSelectDisable = false;
     $("input").attr("disabled", false);
     $(".disable-class").attr("disabled", false);
@@ -253,10 +260,10 @@ if(this.targetLoc=='Vessel'){
     $("#btnBack").attr("disabled", false);
     $("#btnSend").attr("disabled", false);
     $("#remarks").attr("disabled", false);
-    
-    if(this.DefectId>0){
-    $("#vesselIdd").attr("disabled", true);
-  }
+
+    if (this.DefectId > 0) {
+      $("#vesselIdd").attr("disabled", true);
+    }
     // if (this.JobEditForm.controls.asRequired.value == true) {
     //   this.JobEditForm.controls.frequencyType.disable();
     //   this.JobEditForm.controls.frequencyType.reset();
@@ -267,18 +274,38 @@ if(this.targetLoc=='Vessel'){
     //   this.JobEditForm.controls.alternateFrequency.disable();
     //   this.JobEditForm.controls.alternateFrequency.reset();
     // }
-  //  this.CheckDefectSeverity();
-  //    this.CheckDefectType();
-  //   this.CheckCategory();
-    
-    
+    //  this.CheckDefectSeverity();
+    //    this.CheckDefectType();
+    //   this.CheckCategory();
+
+    if (this.targetLoc == "Vessel")
+      $("#significant").attr("disabled", true);
   }
 
-  fillTargetDate(){
-    this.targetDate = new Date(this.dfm.identifiedDate.value);
-    this.targetDate.setDate(new Date(this.targetDate.getDate()+90))
-    this.targetDate= moment(new Date(this.targetDate)).format("YYYY-MM-DD");
-    this.dfm.targetDate.setValue(this.targetDate);
+  fillTargetDate() {
+    if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
+     
+      this.targetDate = new Date(this.dfm.identifiedDate.value);
+     
+      if (this.isCritical == true || this.isSignificant == true) {           
+       
+        if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30)))> new Date(this.dfm.targetDate.value))
+          {           
+             this.maxTargetDate = this.targetDate;              
+          } 
+          else
+          {           
+           this.maxTargetDate =this.targetDate;  
+           this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD")); 
+          }       
+      }
+      else {
+        this.targetDate.setDate(new Date(this.targetDate.getDate() + 90));
+        this.maxTargetDate = this.targetDate;  
+        this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));     
+      }     
+     
+    }
   }
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.maintenanceForecast).subscribe((response) => {
@@ -286,100 +313,100 @@ if(this.targetLoc=='Vessel'){
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();
-        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight =this.rights.hideDefect =this.rights.showHiddenDefect= this.rights.viewRight =this.rights.editDefectComment=false;
+        this.rights.addRight = this.rights.postponeApproval = this.rights.postponeRequest = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.hideDefect = this.rights.showHiddenDefect = this.rights.viewRight = this.rights.editDefectComment = false;
       }
       if (!this.rights.viewRight) {
         alert('you have no view right')
-        this.router.navigate(['welcome']);               
+        this.router.navigate(['welcome']);
       }
     }, (error) => {
       console.log(error);
     })
   }
-   loadUserRole(userRoleId,id){
+  loadUserRole(userRoleId, id) {
     this.userManagementService.getUserByRoleId(userRoleId)
-    .subscribe((response) => {
-      if (response.status) {
+      .subscribe((response) => {
+        if (response.status) {
           this.userRole = response.data;
           this.UserByRoleId = response.data.userId;
-          if(this.UserByRoleId>0){
+          if (this.UserByRoleId > 0) {
             // this.OpenStatus = 'Open';
             this.UpdateStatus(id);
           }
-          else{
-            this.OpenStatus='';
+          else {
+            this.OpenStatus = '';
           }
-      } else {
-        this.userRole = [];
-      }
-    },
-      (error) => {
-        console.log(error);
-      })
+        } else {
+          this.userRole = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
     //this.userId
-   }
+  }
   // getUserRole
   UpdateDefectData(id) {
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
         if (response.status) {
-          
+
           this.defectForm.patchValue(response.data);
           this.isPostponeDefect = response.data.isPostpone;
           this.defectNumber = response.data.defectNumber;
           this.defectStatus = response.data.defectStatus;
-         if (response.data.jobAssignedType=='Vessel' || this.targetLoc == 'Vessel'){
-          this.VesselSelect == true;
-         }else{
-this.VesselSelect == false;
-         }
-         this.checkValue();
-          if(response.data.shipComponentId != null){
-          this.shipComponentName = response.data.shipComponentMaster.shipComponentName;
-        }
-          this.cancelEditComponent();     
-          if (response.data.identifiedDate != null){
+          if (response.data.jobAssignedType == 'Vessel' || this.targetLoc == 'Vessel') {
+            this.VesselSelect == true;
+          } else {
+            this.VesselSelect == false;
+          }
+          this.checkValue();
+          if (response.data.shipComponentId != null) {
+            this.shipComponentName = response.data.shipComponentMaster.shipComponentName;
+          }
+          this.cancelEditComponent();
+          if (response.data.identifiedDate != null) {
             this.dfm.identifiedDate.setValue(response.data.identifiedDate.split('T')[0], 'dd-MM-yyyy');
           }
-          if(response.data.actionToRectify!='' || response.data.actionToRectify!=null){
+          if (response.data.actionToRectify != '' || response.data.actionToRectify != null) {
             this.ActionToRectify = response.data.actionToRectify;
           }
-          if (response.data.targetDate != null&& response.data.targetDate != 'null'){
+          if (response.data.targetDate != null && response.data.targetDate != 'null') {
             this.dfm.targetDate.setValue(response.data.targetDate.split('T')[0], 'dd-MM-yyyy');
-            this.targetDate =response.data.targetDate.split('T')[0], 'dd-MM-yyyy';
+            this.targetDate = response.data.targetDate.split('T')[0], 'dd-MM-yyyy';
           }
-          
-          if (response.data.rectifiedDate != null){
+
+          if (response.data.rectifiedDate != null) {
             this.dfm.rectifiedDate.setValue(response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy');
             this.RectifiedDate = response.data.rectifiedDate.split('T')[0], 'dd-MM-yyyy';
           }
-          if(response.data.shipComponentId!=null){
+          if (response.data.shipComponentId != null) {
             this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
           }
           this.IsDeleted = response.data.isDeleted;
-          this.DefectStatus = response.data.defectStatus;  
+          this.DefectStatus = response.data.defectStatus;
           this.UserRoleId = response.data.userRoleId;
           this.patchVesselId = response.data.vesselId;
-        //   if(response.data.defectStatus=='New'){
-        //   this.loadUserRole(this.UserRoleId,id);
-        // }
+          //   if(response.data.defectStatus=='New'){
+          //   this.loadUserRole(this.UserRoleId,id);
+          // }
           this.CheckCategory();
           this.CheckDefectType();
           //this.CheckDefectSeverity();
           this.loadComments();
           // this.dfm.JobAssignedTo.setValue(response.data.JobAssignedTo)
-          
+
         }
       },
         (error) => {
 
         });
   }
-  UpdateStatus(id){
-this.shipmasterService.DefectStatusOpen(id)
-.subscribe((response) => {
-  this.DefectStatus = response.data;
-});
+  UpdateStatus(id) {
+    this.shipmasterService.DefectStatusOpen(id)
+      .subscribe((response) => {
+        this.DefectStatus = response.data;
+      });
   }
   loadCategory() {
     this.typeService.GetcategoryList(0)
@@ -395,7 +422,7 @@ this.shipmasterService.DefectStatusOpen(id)
         })
   }
 
-  
+
   loadDefectSeverity() {
     this.unitservice.getDefectSeverities(0)
       .subscribe((response) => {
@@ -413,7 +440,7 @@ this.shipmasterService.DefectStatusOpen(id)
     this.typeService.getReasonMasters(0)
       .subscribe((response) => {
         if (response.status) {
-          this.reasons = response.data.filter(x=>x.reasonType=='Defect');
+          this.reasons = response.data.filter(x => x.reasonType == 'Defect');
         } else {
           this.reasons = [];
         }
@@ -426,8 +453,8 @@ this.shipmasterService.DefectStatusOpen(id)
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
-          if(this.targetLoc=='Vessel')this.vessels = response.data.filter(x=>x.vesselId==this.targetVesselId);
-           else this.vessels = response.data;
+          if (this.targetLoc == 'Vessel') this.vessels = response.data.filter(x => x.vesselId == this.targetVesselId);
+          else this.vessels = response.data;
         } else {
           this.vessels = [];
         }
@@ -480,8 +507,8 @@ this.shipmasterService.DefectStatusOpen(id)
         this.defectNumberData = response;
         this.dfm.defectNumber.setValue(response[0].defectNumber);
         this.UserRoleId = response[0].userRoleId;
-        this.DefectStatus= response[0].defectStatus;
-        this.IsDeleted= response[0].isDeleted;
+        this.DefectStatus = response[0].defectStatus;
+        this.IsDeleted = response[0].isDeleted;
       },
         (error) => {
           console.log(error);
@@ -490,92 +517,92 @@ this.shipmasterService.DefectStatusOpen(id)
 
   onSubmit() {
 
-  if (this.defectForm.invalid) {
-    this.swal.error("Please enter all mandatory fields.")
-    return;
-  }
+    if (this.defectForm.invalid) {
+      this.swal.error("Please enter all mandatory fields.")
+      return;
+    }
 
-  if (this.dfm.identifiedDate.value>new Date()) {
-    this.swal.error("Please enter valid identification date. It cannot be in future")
-    return;
-  }
-  
-  this.submitIdentifiedDate =new Date(this.dfm.identifiedDate.value)
-  this.submitIdentifiedDate.setDate(new Date(this.submitIdentifiedDate.getDate()+90))
-  this.submitIdentifiedDate= moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
+    if (this.dfm.identifiedDate.value > new Date()) {
+      this.swal.error("Please enter valid identification date. It cannot be in future")
+      return;
+    }
 
-//alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-if(this.dfm.targetDate.value>this.submitIdentifiedDate)
-  {
-this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
-return;
-}
-// alert(this.dfm.targetDate.value)
-// alert(this.dfm.identifiedDate.value)
-if(this.dfm.targetDate.value<this.dfm.identifiedDate.value)
-  {
-this.swal.error('Target date cannot be greater than Identified Date.')
-return;
-}
-  if (this.targetLoc == 'Vessel') {
-    this.defectForm.controls.site.setValue('Vessel');
-  }
-  else {
-    this.defectForm.controls.site.setValue('Office');
-  }
-  // if(this.targetLoc=='Office'){
-  //   this.defectForm.controls.jobAssignedType.setValue(false);
-  // }
-  const formData = new FormData();
-  if (this.DefectId > 0) {
-    this.defectForm.controls.defectId.setValue(this.DefectId);
-    this.defectForm.controls.vesselId.setValue(this.patchVesselId);
-  }
-  this.defectForm.controls.type.setValue('Defect');
-  formData.append('data', JSON.stringify(this.defectForm.value));
-      this.loader.start();
-  this.shipmasterService.AddDefectData(formData)
-    .subscribe(data => {
-      if (data.message == "data added") {
-        this.swal.success('Added successfully.');
-        this.loader.stop();
-        this.VesselId= this.defectForm.controls.vesselId.value;
-        this.DefectId = data.defectId;
-        this.cancelEditComponent();
-        this.getDefectNumber(data.defectId);
-        this.loadComments();
-        this.UpdateDefectData(this.DefectId);
-      }
+    this.submitIdentifiedDate = new Date(this.dfm.identifiedDate.value)
+    this.submitIdentifiedDate.setDate(new Date(this.submitIdentifiedDate.getDate() + 90))
+    this.submitIdentifiedDate = moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
-      else if (data.message == "updated") {
-        this.swal.success('Data has been updated successfully.');
-        this.loader.stop();
-        this.DefectId = data.defectId;
-        this.cancelEditComponent();
-        this.loadComments();
-        this.CloseDefectModal();
-        this.UpdateDefectData(this.DefectId);
-      }
-      else if (data.message == "duplicateCode") {
-        this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
-        this.loader.stop();
-      }
-      else if (data.message == "duplicate") {
-        this.swal.info('Data already exist. Please enter new data');
-        this.loader.stop();
-      }
-      else if (data.message == "not found") {
-        this.swal.info('Data exist not exist');
-        this.loader.stop();
-      }
-      else {
-        (error) => {
-        this.loader.stop();
+    //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
+    if (this.dfm.targetDate.value > this.submitIdentifiedDate) {
+      this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
+      return;
+    }
+    // alert(this.dfm.targetDate.value)
+    // alert(this.dfm.identifiedDate.value)
+    if (this.dfm.targetDate.value < this.dfm.identifiedDate.value) {
+      this.swal.error('Target date cannot be greater than Identified Date.')
+      return;
+    }
+    if (this.targetLoc == 'Vessel') {
+      this.defectForm.controls.site.setValue('Vessel');
+    }
+    else {
+      this.defectForm.controls.site.setValue('Office');
+    }
+    // if(this.targetLoc=='Office'){
+    //   this.defectForm.controls.jobAssignedType.setValue(false);
+    // }
+    const formData = new FormData();
+    if (this.DefectId > 0) {
+      this.defectForm.controls.defectId.setValue(this.DefectId);
+      this.defectForm.controls.vesselId.setValue(this.patchVesselId);
+    }
+    this.defectForm.controls.type.setValue('Defect');
+    this.defectForm.controls.isCritical.setValue(this.isCritical);
+     
+    formData.append('data', JSON.stringify(this.defectForm.value));
+    this.loader.start();
+    this.shipmasterService.AddDefectData(formData)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.loader.stop();
+          this.VesselId = this.defectForm.controls.vesselId.value;
+          this.DefectId = data.defectId;
+          this.cancelEditComponent();
+          this.getDefectNumber(data.defectId);
+          this.loadComments();
+          this.UpdateDefectData(this.DefectId);
         }
-      }
-    });
-     this.loader.stop();
-}
+
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
+          this.DefectId = data.defectId;
+          this.cancelEditComponent();
+          this.loadComments();
+          this.CloseDefectModal();
+          this.UpdateDefectData(this.DefectId);
+        }
+        else if (data.message == "duplicateCode") {
+          this.swal.info('Component Code already exist. Please enter a unique Code for this vessel.');
+          this.loader.stop();
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loader.stop();
+        }
+        else {
+          (error) => {
+            this.loader.stop();
+          }
+        }
+      });
+    this.loader.stop();
+  }
 
 
   searchComponents($event: any) {
@@ -596,55 +623,68 @@ return;
     this.defectForm.controls.shipComponentId.setValue(event.shipComponentId);
     // this.defectForm.controls.shipComponentName.setValue(ShipComponetName.shiComponentCode+'-'+ShipComponetName.shipComponentName);
     this.selectedCompoCode = event.shipComponentCode + '-' + event.shipComponentName;
+    this.isCritical = event.isCritical;  
+    if (event.isCritical) {
+      this.fillTargetDate();
+    }
+
+  }
+  onSignificantChange(event: any): void {
+    if (event.target.checked) {
+      this.isSignificant = true;
+      this.fillTargetDate()
+    }
+    else {
+      this.isSignificant = false;
+    }
   }
 
+  onSubmitCloseDefect() {
+    // const formData = new FormData();
+    //  this.loader.start();
+    this.clfm.defectId.setValue(this.DefectId);
+    this.clfm.defectRemarkId.setValue(this.DefectRemarkId);
+    this.clfm.rectifiedDate.setValue($('#rectifiedDate').val());
+    if (this.clfm.rectifiedDate.value < this.dfm.identifiedDate.value) {
+      this.swal.error('Please select Rectified date greater than Identified date');
+      return;
+    }
 
-onSubmitCloseDefect(){
-  // const formData = new FormData();
-//  this.loader.start();
-  this.clfm.defectId.setValue(this.DefectId);
-  this.clfm.defectRemarkId.setValue(this.DefectRemarkId);
-  this.clfm.rectifiedDate.setValue($('#rectifiedDate').val());
-if(this.clfm.rectifiedDate.value<this.dfm.identifiedDate.value){
-  this.swal.error('Please select Rectified date greater than Identified date');
-  return;
-}
-
-  if (this.targetLoc == 'Office') {
-    this.clfm.site.setValue('Office');
-  }
-  else {
-    this.clfm.site.setValue('Vessel');
-  }
-  this.loader.start();
-  // formData.append('data', JSON.stringify(this.closeDefectForm.value));
+    if (this.targetLoc == 'Office') {
+      this.clfm.site.setValue('Office');
+    }
+    else {
+      this.clfm.site.setValue('Vessel');
+    }
+    this.loader.start();
+    // formData.append('data', JSON.stringify(this.closeDefectForm.value));
     this.shipmasterService.AddCloseDefectSubmit(this.closeDefectForm.value)
-    .subscribe(data => {
-      if (data.message == "data added") {
-        this.swal.success('submited successfully.');
-        this.loader.stop();
-        this.cfm.remarks.setValue('');
-        this.UpdateDefectData(this.DefectId);
-        this.CloseDefectModal();
-        this.loadComments();
-      }
-    });
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('submited successfully.');
+          this.loader.stop();
+          this.cfm.remarks.setValue('');
+          this.UpdateDefectData(this.DefectId);
+          this.CloseDefectModal();
+          this.loadComments();
+        }
+      });
     this.loader.stop();
-}
-AcknowledgeAll(){
-  this.shipmasterService.AcknowledgeAll(this.DefectId)
-    .subscribe(data => {
-      if (data.message == "data added") {
-        this.swal.success('Acknowledge All successfully.');
-        this.loadComments();
-      }
-else if(data.message =="not found"){
-  this.swal.info('Acknowledge All not found.');
-  this.loadComments();
-}
-    });
-  
-}
+  }
+  AcknowledgeAll() {
+    this.shipmasterService.AcknowledgeAll(this.DefectId)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Acknowledge All successfully.');
+          this.loadComments();
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Acknowledge All not found.');
+          this.loadComments();
+        }
+      });
+
+  }
   //#region  Comments
   onSubmitComments() {
     if (this.cfm.remarks.value == '') {
@@ -661,10 +701,10 @@ else if(data.message =="not found"){
     }
     // alert(this.cfm.remarksDate.value)
     // return
-if(this.cfm.remarksDate.value>this.currentDate){
-    this.swal.info('Please enter remarks date less than  current date-time.');
-    return;
-  }
+    if (this.cfm.remarksDate.value > this.currentDate) {
+      this.swal.info('Please enter remarks date less than  current date-time.');
+      return;
+    }
     this.cfm.vesselId.setValue(this.dfm.vesselId.value)
     this.cfm.userRoleId.setValue(this.UserRoleId);
     if (this.DefectRemarkId > 0) {
@@ -698,24 +738,24 @@ if(this.cfm.remarksDate.value>this.currentDate){
       });
 
   }
-  loadattachments(){
-    if(this.IsCommentAttachments==false){
+  loadattachments() {
+    if (this.IsCommentAttachments == false) {
       this.loadattachment(0);
     }
-    else{
-     this.loadAllCommentsattachment(0); 
+    else {
+      this.loadAllCommentsattachment(0);
     }
   }
   CommentTabClick() {
-            $('html,body').animate({
-                scrollTop: $("#scroll").offset().top
-            },
-                'slow');
-            $("#scroll").animate({ scrollTop: $('#scroll').prop("scrollHeight")}, 1000);
+    $('html,body').animate({
+      scrollTop: $("#scroll").offset().top
+    },
+      'slow');
+    $("#scroll").animate({ scrollTop: $('#scroll').prop("scrollHeight") }, 1000);
 
-    
+
     this.fillattachmenttype();
-     this.loadattachment(0);
+    this.loadattachment(0);
     // this.loadAllCommentsattachment(0);
   }
 
@@ -723,17 +763,17 @@ if(this.cfm.remarksDate.value>this.currentDate){
     // if (localStorage.getItem('searchVessel')) {
     //   this.VesselId = localStorage.getItem('searchVessel');
     // }
-    if(this.patchVesselId>0){
+    if (this.patchVesselId > 0) {
       this.dfm.vesselId.setValue(this.patchVesselId)
     }
-    else{
+    else {
       this.dfm.vesselId.setValue(this.dfm.vesselId.value)
     }
     this.shipmasterService.GetDefectComments(this.dfm.vesselId.value, this.DefectId)
       .subscribe(response => {
         if (response.status) {
-        this.dataSourceComments = response.data;
-        this.checkCommentsData = 'Data';
+          this.dataSourceComments = response.data;
+          this.checkCommentsData = 'Data';
         }
         else {
           this.dataSourceComments = [];
@@ -741,82 +781,82 @@ if(this.cfm.remarksDate.value>this.currentDate){
         }
       });
   }
-  OpenCloseDefectModal(){
-    if(this.ActionToRectify=='' || this.ActionToRectify==null){
+  OpenCloseDefectModal() {
+    if (this.ActionToRectify == '' || this.ActionToRectify == null) {
       this.swal.info('Please fill the Action Taken to Rectify Defect input');
       return;
     }
-    if(this.DefectId>0 && this.checkCommentsData == 'null'){
+    if (this.DefectId > 0 && this.checkCommentsData == 'null') {
       this.swal.info('Please enter the comment before close defect.');
       return;
-    }    
+    }
 
-if(this.isPostponeDefect==4|| this.isPostponeDefect==1){
-    
+    if (this.isPostponeDefect == 4 || this.isPostponeDefect == 1) {
+
       var message = ""
       var title = "";
-  
-        message = "Postponement is canceled successfully.";
-        title = "The process for postponing this defect is currently ongoing."
-  
-        Swal.fire({
-          title: 'Do you want the postponement to be canceled?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.shipmasterService.CancelDefectPostpone(this.DefectId).subscribe(result => {
-              this.swal.success(message);
-              // this.loadData(this.flag);
-              $("#CloseDefectModal").modal('show');
-              this.UpdateDefectData(this.DefectId);
-    this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
-    $('#remarks123').val('');
-            })
-          }
-        })
-  }else{
-$("#CloseDefectModal").modal('show');
-    this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
-    $('#remarks123').val('');
-  }
+
+      message = "Postponement is canceled successfully.";
+      title = "The process for postponing this defect is currently ongoing."
+
+      Swal.fire({
+        title: 'Do you want the postponement to be canceled?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.CancelDefectPostpone(this.DefectId).subscribe(result => {
+            this.swal.success(message);
+            // this.loadData(this.flag);
+            $("#CloseDefectModal").modal('show');
+            this.UpdateDefectData(this.DefectId);
+            this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
+            $('#remarks123').val('');
+          })
+        }
+      })
+    } else {
+      $("#CloseDefectModal").modal('show');
+      this.clfm.rectifiedDate.setValue(this.dfm.rectifiedDate.value.split('T')[0]);
+      $('#remarks123').val('');
+    }
 
   }
 
-  
-  
+
+
   editComment(defectRemarkId, remarks, remarksDate) {
-if(this.DefectStatus=='Closed'){
-  $("#openEditCommentModal").modal('hide');
-}else{
+    if (this.DefectStatus == 'Closed') {
+      $("#openEditCommentModal").modal('hide');
+    } else {
 
-    $("#openEditCommentModal").modal('show');
+      $("#openEditCommentModal").modal('show');
 
-    this.cfm.remarks.setValue(remarks);
-    // this.cfm.remarksDate.setValue(remarksDate);
-    // this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
+      this.cfm.remarks.setValue(remarks);
+      // this.cfm.remarksDate.setValue(remarksDate);
+      // this.cfm.remarksDate.setValue(this.cfm.remarksDate.value.split('T')[0]);
 
 
-const date = new Date(remarksDate);
+      const date = new Date(remarksDate);
 
-    const yyyy = date.getFullYear();
-    const mm = ('0' + (date.getMonth() + 1)).slice(-2);
-    const dd = ('0' + date.getDate()).slice(-2);
-    const hh = ('0' + date.getHours()).slice(-2);
-    const min = ('0' + date.getMinutes()).slice(-2);
+      const yyyy = date.getFullYear();
+      const mm = ('0' + (date.getMonth() + 1)).slice(-2);
+      const dd = ('0' + date.getDate()).slice(-2);
+      const hh = ('0' + date.getHours()).slice(-2);
+      const min = ('0' + date.getMinutes()).slice(-2);
 
-const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+      const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
 
-    this.cfm.remarksDate.setValue(datetimeLocalFormat);
+      this.cfm.remarksDate.setValue(datetimeLocalFormat);
 
-    $('#remarks').val('');
-    this.RemarksDate = formatDate(remarksDate, 'MM-dd-yyyy');
-    this.DefectRemarkId = defectRemarkId;
+      $('#remarks').val('');
+      this.RemarksDate = formatDate(remarksDate, 'MM-dd-yyyy');
+      this.DefectRemarkId = defectRemarkId;
+    }
   }
-}
 
   CloseComment() {
     $("#openEditCommentModal").modal('hide');
@@ -843,12 +883,12 @@ const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
   }
   onPageChange(event: any) {
     if (event == undefined) {
-  
+
     }
     else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadattachment(this.flagAttach);
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadattachment(this.flagAttach);
     }
   }
   loadUser() {
@@ -1037,26 +1077,26 @@ const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
   }
 
   Updatesttachment(id) {
-    if(this.DefectStatus!='Closed'){
-    (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
-    (document.getElementById('collapse3') as HTMLElement).classList.add("show");
-    this.shipmasterService.GetattachmentById(id)
-      .subscribe((response) => {
-        if (response.status) {
-          this.attachmentfrm.patchValue(response.data);
-          this.fileUrl = response.data.filePath;
-          this.pkey = response.data.shipAttachmentId;
-          // this.FileName = response.data.filename;
-        }
-      },
-        (error) => {
+    if (this.DefectStatus != 'Closed') {
+      (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
+      (document.getElementById('collapse3') as HTMLElement).classList.add("show");
+      this.shipmasterService.GetattachmentById(id)
+        .subscribe((response) => {
+          if (response.status) {
+            this.attachmentfrm.patchValue(response.data);
+            this.fileUrl = response.data.filePath;
+            this.pkey = response.data.shipAttachmentId;
+            // this.FileName = response.data.filename;
+          }
+        },
+          (error) => {
 
-        });
+          });
+    }
+    else {
+      return;
+    }
   }
-  else{
-    return;
-  }
-}
 
   //#endregion
 
@@ -1064,7 +1104,7 @@ const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
   loadDefectType() {
     this.unitservice.getDefectTypes(0)
       .subscribe((response) => {
-        if (response.status) {  
+        if (response.status) {
           this.defects = response.data;
         } else {
           this.defects = [];
@@ -1077,34 +1117,32 @@ const datetimeLocalFormat = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
 
   CheckCategory() {
     var categoryId = this.defectForm.controls.defectCategoryId.value;
-    this.filterddefects = this.defects.filter(x=>x.categoryId==categoryId);
+    this.filterddefects = this.defects.filter(x => x.categoryId == categoryId);
     // this.defects.filter(x => x.categoryId == categoryId)
-// console.log(this.defects)
-if(categoryId>0 && this.categories!=null)
-  {    
-    if (this.categories.filter(x => x.categoryId == categoryId)[0].otherRequired == true)
-      this.defectForm.controls.others.enable();
-    else {
-      this.defectForm.controls.others.setValue('');
-      this.defectForm.controls.others.disable();
+    // console.log(this.defects)
+    if (categoryId > 0 && this.categories != null) {
+      if (this.categories.filter(x => x.categoryId == categoryId)[0].otherRequired == true)
+        this.defectForm.controls.others.enable();
+      else {
+        this.defectForm.controls.others.setValue('');
+        this.defectForm.controls.others.disable();
+      }
     }
-  }
   }
 
   CheckDefectType() {
     var defectTypeId = this.defectForm.controls.defectTypeId.value;
-    if(defectTypeId>0 && this.defects!=null)
-      {
-    if (this.defects.filter(x => x.defectTypeId == defectTypeId)[0].otherRequired == true)
-      this.defectForm.controls.otherTypes.enable();
-    else {
-      this.defectForm.controls.otherTypes.setValue('');
-      this.defectForm.controls.otherTypes.disable();
+    if (defectTypeId > 0 && this.defects != null) {
+      if (this.defects.filter(x => x.defectTypeId == defectTypeId)[0].otherRequired == true)
+        this.defectForm.controls.otherTypes.enable();
+      else {
+        this.defectForm.controls.otherTypes.setValue('');
+        this.defectForm.controls.otherTypes.disable();
+      }
     }
   }
-  }
 
-  
+
   // CheckDefectSeverity() {
   //   var defectClassificationId = this.defectForm.controls.defectClassificationId.value;
   //   if(defectClassificationId>0  && this.severities!=null)
@@ -1131,7 +1169,7 @@ if(categoryId>0 && this.categories!=null)
       else if (new Date(identifiedDate).getTime() > new Date(rectifiedDate).getTime()) {
         this.swal.error("Rectified date cannot be less than identified date. Please check.");
         return false;
-      }      
+      }
       else {
         return true;
       }
@@ -1145,295 +1183,295 @@ if(categoryId>0 && this.categories!=null)
     }
   }
 
-//#region Comments Attachment
+  //#region Comments Attachment
 
-openAttachmentPopup(defectRemarkId, vesselId,userId) {
-  if(this.DefectStatus=='Closed'){
-    $("#openAttachmentModal").modal('hide');
-  }else{
-  // if(this.userId==userId){
-    this.CommentUserId = userId;
-  $("#openAttachmentModal").modal('show');
-  this.DefectRemarksId = defectRemarkId;
-  this.VesselId = vesselId;
-  (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
-  (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
-  this.loadCommentAttachment(0);
-  }
-}
-// else{
-//   this.swal.info('This is not your comment.')
-// }
-// }
-
-CloseAttachment() {
-  $("#openAttachmentModal").modal('hide');
-  this.selectionCommentattachment = [];
-}
-
-loadCommentAttachment(status: number) {
-  this.selectionCommentattachment = [];
-  this.shipmasterService.getmattachment(status, 'Defect Remarks', this.DefectRemarksId)
-    .subscribe(response => {
-      this.flagCommentAttach = status;
-      this.attachmentCommentdataSource = response.data;
-      this.atttachmentCommentTotal = response.total;
-    });
-  this.loadUser();
-}
-
-DeleteCommentAttachment() {
-  if(this.userId==this.CommentUserId){
-  var message = ""
-  var title = "";
-
-  // if (this.flag == 1) {
-  //   message = "Un-archived successfully.";
-  //   title = "you want to un-archive data."
-  // }
-  // else {
-  message = "Archived successfully.";
-  title = "you want to archive data."
-
-  // }
-  const numSelected = this.attachmentCommentdataSource.filter((val) => this.selectionCommentattachment?.includes(val));
-  if (numSelected.length > 0) {
-    Swal.fire({
-      title: 'Are you sure?',
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
-          this.selectionCommentattachment = [];
-          this.swal.success(message);
-          this.loadCommentAttachment(this.flagAttach);
-        })
-      }
-    })
-  } else {
-    this.swal.info('Select at least one row');
-  }
-}
-else{
-  this.swal.info('This is not your Comment.');
-}
-}
-UnArchiveCommentDataachment() {
-  if(this.userId==this.CommentUserId){
-  var message = ""
-  var title = "";
-  // if (this.flag == 1) {
-  message = "Un-archived successfully.";
-  title = "you want to un-archive data."
-  // }
-  // else {
-  //   message = "Archived successfully.";
-  //   title = "you want to archive data."
-
-  // }
-
-  const numSelected = this.attachmentCommentdataSource.filter((val) => this.selectionCommentattachment?.includes(val));
-  if (numSelected.length > 0) {
-
-    Swal.fire({
-      title: 'Are you sure?',
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
-          this.selectionCommentattachment = [];
-          this.swal.success(message);
-          this.loadCommentAttachment(this.flagAttach);
-        })
-
-      }
-    })
-
-  } else {
-    this.swal.info('Select at least one row')
-  }
-}
-else{
-  this.swal.info('This is not your Comment.');
-}
-}
-
-submitCommentAttachmentfrm(form: any) {
-  if (this.commentMyFiles.length === 0) {
-    this.swal.error('Firstly please add attachment ');
-    return;
-  }
-this.cafm.tablePkeyId.setValue(this.DefectRemarksId);
-  let formValues = form.value;
-  formValues.defectRemarkId = this.DefectRemarkId;
-  const fmdata = new FormData();
-  fmdata.append('data', JSON.stringify(formValues));
-  if (this.commentFileToUpload != null) {
-    this.commentMyFiles.forEach((f) => fmdata.append('attachment', f));
-    //fmdata.append('attachment', this.myFiles);
-  }
-  this.shipmasterService.addattachment(fmdata)
-    .subscribe(res => {
-      if (res.message == "data added") {
-        this.swal.success('Added successfully.');
-        this.clearCommentAttachmentfrm();
-        this.fileInputComment.nativeElement.value = null;
-        this.loadCommentAttachment(0);
-        this.commentMyFiles.length === 0;
-      }
-      else if (res.message == "updated") {
-        this.swal.success('Data has been updated successfully.');
-        this.clearCommentAttachmentfrm();
-        this.fileInputComment.nativeElement.value = null;
-        this.loadCommentAttachment(0);
-        this.commentMyFiles.length === 0;
-      }
-      else if (res.message == "duplicate") {
-        this.swal.info('Data already exist. Please enter new data');
-      }
-      else if (res.message == "not found") {
-        this.swal.info('Data exist not exist');
-      }
-      else {
-
-      }
-    });
-}
-
-clearCommentAttachmentfrm() {
-  this.commentMyFiles = [];
-  this.commentMyFiles.length === 0;
-  this.commentFileList = [];
-  this.commentFileList.length === 0;
-  this.listOfCommentFiles = [];
-  this.listOfCommentFiles.length === 0;
-  this.commentAttachmentfrm.controls.attachmentTypeId.setValue('');
-  this.commentAttachmentfrm.controls.description.setValue('');
-  (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
-  (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
-}
-
-CommentFileSelect(event) {
-  if (event.target.files.length > 0) {
-    const file = event.target.files[0];
-    this.commentFileToUpload = file;
-    this.CommentFileName = file.name;
-    for (var i = 0; i <= event.target.files.length - 1; i++) {
-      this.commentMyFiles.push(event.target.files[i]);
-      var selectedFile = event.target.files[i];
-      if (this.listOfCommentFiles.indexOf(selectedFile.name) === -1) {
-        this.listOfCommentFiles.push(selectedFile);
-        this.commentFileList.push(selectedFile);
-      }
-
-    }
-  } else {
-    this.CommentFileName = "Choose file";
-  }
-}
-removeCommentSelectedFile(index) {
-  // Delete the item from fileNames list
-  this.listOfCommentFiles.splice(index, 1);
-  // delete file from FileList
-  this.commentFileList.splice(index, 1);
-}
-
-showComponentAttachment(filePath) {
-  if (filePath.indexOf(".") !== -1) {
-    window.open(environment.url + filePath);
-  }
-  else {
-    this.swal.info('No attachment found');
-  }
-  $('.tooltip').remove();
-}
-getUserName(userId) {
-  var UserName = this.users.filter(x => x.userId == userId);
-  return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
-}
-
-
-UpdateComponentAttachment(id) {
-  if(this.userId==this.CommentUserId){
-  (document.getElementById('collapse4') as HTMLElement).classList.remove("collapse");
-  (document.getElementById('collapse4') as HTMLElement).classList.add("show");
-  this.shipmasterService.GetattachmentById(id)
-    .subscribe((response) => {
-      if (response.status) {
-        this.commentAttachmentfrm.patchValue(response.data);
-        this.fileUrl = response.data.filePath;
-        this.pkey = response.data.shipAttachmentId;
-        // this.FileName = response.data.filename;
-      }
-    },
-      (error) => {
-
-      });
-    }
-    else{
+  openAttachmentPopup(defectRemarkId, vesselId, userId) {
+    if (this.DefectStatus == 'Closed') {
+      $("#openAttachmentModal").modal('hide');
+    } else {
+      // if(this.userId==userId){
+      this.CommentUserId = userId;
+      $("#openAttachmentModal").modal('show');
+      this.DefectRemarksId = defectRemarkId;
+      this.VesselId = vesselId;
       (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
-  (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+      (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+      this.loadCommentAttachment(0);
+    }
+  }
+  // else{
+  //   this.swal.info('This is not your comment.')
+  // }
+  // }
+
+  CloseAttachment() {
+    $("#openAttachmentModal").modal('hide');
+    this.selectionCommentattachment = [];
+  }
+
+  loadCommentAttachment(status: number) {
+    this.selectionCommentattachment = [];
+    this.shipmasterService.getmattachment(status, 'Defect Remarks', this.DefectRemarksId)
+      .subscribe(response => {
+        this.flagCommentAttach = status;
+        this.attachmentCommentdataSource = response.data;
+        this.atttachmentCommentTotal = response.total;
+      });
+    this.loadUser();
+  }
+
+  DeleteCommentAttachment() {
+    if (this.userId == this.CommentUserId) {
+      var message = ""
+      var title = "";
+
+      // if (this.flag == 1) {
+      //   message = "Un-archived successfully.";
+      //   title = "you want to un-archive data."
+      // }
+      // else {
+      message = "Archived successfully.";
+      title = "you want to archive data."
+
+      // }
+      const numSelected = this.attachmentCommentdataSource.filter((val) => this.selectionCommentattachment?.includes(val));
+      if (numSelected.length > 0) {
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
+              this.selectionCommentattachment = [];
+              this.swal.success(message);
+              this.loadCommentAttachment(this.flagAttach);
+            })
+          }
+        })
+      } else {
+        this.swal.info('Select at least one row');
+      }
+    }
+    else {
+      this.swal.info('This is not your Comment.');
+    }
+  }
+  UnArchiveCommentDataachment() {
+    if (this.userId == this.CommentUserId) {
+      var message = ""
+      var title = "";
+      // if (this.flag == 1) {
+      message = "Un-archived successfully.";
+      title = "you want to un-archive data."
+      // }
+      // else {
+      //   message = "Archived successfully.";
+      //   title = "you want to archive data."
+
+      // }
+
+      const numSelected = this.attachmentCommentdataSource.filter((val) => this.selectionCommentattachment?.includes(val));
+      if (numSelected.length > 0) {
+
+        Swal.fire({
+          title: 'Are you sure?',
+          text: title,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No'
+        }).then((result) => {
+          if (result.value) {
+            this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
+              this.selectionCommentattachment = [];
+              this.swal.success(message);
+              this.loadCommentAttachment(this.flagAttach);
+            })
+
+          }
+        })
+
+      } else {
+        this.swal.info('Select at least one row')
+      }
+    }
+    else {
+      this.swal.info('This is not your Comment.');
+    }
+  }
+
+  submitCommentAttachmentfrm(form: any) {
+    if (this.commentMyFiles.length === 0) {
+      this.swal.error('Firstly please add attachment ');
       return;
     }
-}
+    this.cafm.tablePkeyId.setValue(this.DefectRemarksId);
+    let formValues = form.value;
+    formValues.defectRemarkId = this.DefectRemarkId;
+    const fmdata = new FormData();
+    fmdata.append('data', JSON.stringify(formValues));
+    if (this.commentFileToUpload != null) {
+      this.commentMyFiles.forEach((f) => fmdata.append('attachment', f));
+      //fmdata.append('attachment', this.myFiles);
+    }
+    this.shipmasterService.addattachment(fmdata)
+      .subscribe(res => {
+        if (res.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.clearCommentAttachmentfrm();
+          this.fileInputComment.nativeElement.value = null;
+          this.loadCommentAttachment(0);
+          this.commentMyFiles.length === 0;
+        }
+        else if (res.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.clearCommentAttachmentfrm();
+          this.fileInputComment.nativeElement.value = null;
+          this.loadCommentAttachment(0);
+          this.commentMyFiles.length === 0;
+        }
+        else if (res.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+        }
+        else if (res.message == "not found") {
+          this.swal.info('Data exist not exist');
+        }
+        else {
 
-
-
-//#endregion
-
-//#region Comments All Attachments
-
-loadAllCommentsattachment(status: number) {
-  this.selectionattachment = [];
-  this.shipmasterService.loadAllCommentsattachment(status, 'Defect Remarks', this.DefectId)
-    .subscribe(response => {
-      this.flagAttachComments = status;
-      this.attachmentAllCommentsdataSource = response.data;
-      this.atttachmentTotalCommentsdata = response.total;
-    });
-}
-
-onPageChangeRemarksAttach(event: any) {
-  if (event == undefined) {
-
+        }
+      });
   }
-  else {
-  this.rowsRemarks =  event.rows;
-  this.pageNumberRemarks =  event.page;
-  this.loadAllCommentsattachment(this.flagAttachComments);
-  }
-}
-//#endregion
 
-//#region  Defect postpone
-openModalPostponeDefect() {
-  $(".abcd").attr("disabled", false);
-  $(".defectAssigneTo").attr("disabled", false);
-  $(".defectPostponeReason").attr("disabled", false);
-  $(".defectPostponeRemarks").attr("disabled", false);
-  $(".inputSelect").attr("disabled", false);
+  clearCommentAttachmentfrm() {
+    this.commentMyFiles = [];
+    this.commentMyFiles.length === 0;
+    this.commentFileList = [];
+    this.commentFileList.length === 0;
+    this.listOfCommentFiles = [];
+    this.listOfCommentFiles.length === 0;
+    this.commentAttachmentfrm.controls.attachmentTypeId.setValue('');
+    this.commentAttachmentfrm.controls.description.setValue('');
+    (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
+    (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+  }
+
+  CommentFileSelect(event) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.commentFileToUpload = file;
+      this.CommentFileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.commentMyFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.listOfCommentFiles.indexOf(selectedFile.name) === -1) {
+          this.listOfCommentFiles.push(selectedFile);
+          this.commentFileList.push(selectedFile);
+        }
+
+      }
+    } else {
+      this.CommentFileName = "Choose file";
+    }
+  }
+  removeCommentSelectedFile(index) {
+    // Delete the item from fileNames list
+    this.listOfCommentFiles.splice(index, 1);
+    // delete file from FileList
+    this.commentFileList.splice(index, 1);
+  }
+
+  showComponentAttachment(filePath) {
+    if (filePath.indexOf(".") !== -1) {
+      window.open(environment.url + filePath);
+    }
+    else {
+      this.swal.info('No attachment found');
+    }
+    $('.tooltip').remove();
+  }
+  getUserName(userId) {
+    var UserName = this.users.filter(x => x.userId == userId);
+    return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
+  }
+
+
+  UpdateComponentAttachment(id) {
+    if (this.userId == this.CommentUserId) {
+      (document.getElementById('collapse4') as HTMLElement).classList.remove("collapse");
+      (document.getElementById('collapse4') as HTMLElement).classList.add("show");
+      this.shipmasterService.GetattachmentById(id)
+        .subscribe((response) => {
+          if (response.status) {
+            this.commentAttachmentfrm.patchValue(response.data);
+            this.fileUrl = response.data.filePath;
+            this.pkey = response.data.shipAttachmentId;
+            // this.FileName = response.data.filename;
+          }
+        },
+          (error) => {
+
+          });
+    }
+    else {
+      (document.getElementById('collapse4') as HTMLElement).classList.add("collapse");
+      (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
+      return;
+    }
+  }
+
+
+
+  //#endregion
+
+  //#region Comments All Attachments
+
+  loadAllCommentsattachment(status: number) {
+    this.selectionattachment = [];
+    this.shipmasterService.loadAllCommentsattachment(status, 'Defect Remarks', this.DefectId)
+      .subscribe(response => {
+        this.flagAttachComments = status;
+        this.attachmentAllCommentsdataSource = response.data;
+        this.atttachmentTotalCommentsdata = response.total;
+      });
+  }
+
+  onPageChangeRemarksAttach(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rowsRemarks = event.rows;
+      this.pageNumberRemarks = event.page;
+      this.loadAllCommentsattachment(this.flagAttachComments);
+    }
+  }
+  //#endregion
+
+  //#region  Defect postpone
+  openModalPostponeDefect() {
+    $(".abcd").attr("disabled", false);
+    $(".defectAssigneTo").attr("disabled", false);
+    $(".defectPostponeReason").attr("disabled", false);
+    $(".defectPostponeRemarks").attr("disabled", false);
+    $(".inputSelect").attr("disabled", false);
     $("#openModalDefectPostpone").modal('show');
     // this.fileListDefectPostpone= [];
   }
 
 
   defectpostPone() {
-    let vesselId =this.VesselId;
+    let vesselId = this.VesselId;
     var flag;
     let defectPostpone: any[] = [];
     $("#tblDefectPostpone tr").each(function () {
-      var defectId = $(this).find("label:first").attr('id');      
+      var defectId = $(this).find("label:first").attr('id');
       var tagetDate = $(this).find("b:first").html();
       if (defectId > 0) {
-         if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
+        if ($('#defectPostponeDate' + defectId).val() != null && $('#defectPostponeDate' + defectId).val() != undefined && $('#defectPostponeDate' + defectId).val() == '') {
           flag = 'PostponeDate Missing';
           return;
         }
@@ -1441,8 +1479,8 @@ openModalPostponeDefect() {
           flag = 'Reason Missing';
           return;
         }
-        else {        
-         
+        else {
+
           if ($('#defectPostponeDate' + defectId).val() != undefined || $('#defectPostponeDate' + defectId).val() != null) {
             defectPostpone.push({
               defectId: defectId,
@@ -1473,21 +1511,20 @@ openModalPostponeDefect() {
       if (defectPostpone.length > 0) {
 
         defectPostpone.forEach(element => {
-          const formData = new FormData();  
+          const formData = new FormData();
           formData.append('data', JSON.stringify(element));
-          if(this.fileListDefectPostpone.filter(x=>x.id==element.defectId).length>0)
-            {
-           var file=this.fileListDefectPostpone.filter(x=>x.id==element.defectId)[0].file;  
-          formData.append('file', file,file.name);
-            }         
+          if (this.fileListDefectPostpone.filter(x => x.id == element.defectId).length > 0) {
+            var file = this.fileListDefectPostpone.filter(x => x.id == element.defectId)[0].file;
+            formData.append('file', file, file.name);
+          }
           this.shipmasterService.defectPostpone(formData).subscribe(data => {
             if (data.message) {
               this.swal.success('defect postponed successfully.');
               this.closeModalDefectpostpone();
               this.UpdateDefectData(this.DefectId);
             }
-          })  
-});        
+          })
+        });
       }
       else {
         this.swal.error('Please select valid defects to postpone.');
@@ -1501,7 +1538,7 @@ openModalPostponeDefect() {
     // this.dpfm.reasonId.setValue('');
     $("#openModalDefectPostpone").modal('hide');
     // this.selectionDefect = [];
-    this.fileListDefectPostpone= [];
+    this.fileListDefectPostpone = [];
   }
   loadUsers() {
     this.userManagementService.getUser(0)
@@ -1529,7 +1566,7 @@ openModalPostponeDefect() {
           console.log(error);
         })
   }
-  FileSelectDefectPostpone(event,defectId) {
+  FileSelectDefectPostpone(event, defectId) {
     if (event.target.files.length > 0) {
       const file = event.target.files[0];
       this.fileToUpload = file;
@@ -1541,125 +1578,124 @@ openModalPostponeDefect() {
           this.fileList.push(selectedFile);
           this.listOfFiles.push(selectedFile);
           this.fileListDefectPostpone.push({
-            id:defectId,
-            file:selectedFile,
-            fileName:""
-                      });
+            id: defectId,
+            file: selectedFile,
+            fileName: ""
+          });
         }
       }
     } else {
       this.FileName = "Choose file";
     }
   }
-//#endregion
-openPostPoneDefectsApprove() {
+  //#endregion
+  openPostPoneDefectsApprove() {
 
-  this.shipmasterService.GetDefectPostponeListByDefectId(this.DefectId)
+    this.shipmasterService.GetDefectPostponeListByDefectId(this.DefectId)
       .subscribe(response => {
         this.dataDefectPostponeApprove = response.data;
         this.secondApproverId = response.data[0].secondApproverId;
       });
     $("#openDefectPostPoneApprove").modal('show');
     //this.dataDefectPostponeApprove = this.selectionDefectPostpone;
-}
-ApproveDefectPostponeToSecond() {
-  var flag;
-  let defJson: any[] = [];
-  $("#tblPostponeApproveDefect tr").each(function () {
-    var defectPostponeId = $(this).find("label:first").attr('id');
-    var defectId = $(this).find("span:first").html();
-    var vesselId = $(this).find("b:first").html();
-    if (defectPostponeId > 0) {
-
-      if ($('#Remarks' + defectPostponeId).val() == '') {
-        flag = 'Remarks Missing';
-        return;
-      }
-      else {
-        defJson.push({
-          defectPostponeId: defectPostponeId,
-          vesselId:vesselId,
-          defectId:defectId,
-          postponeStatus: $('#Action' + defectPostponeId).val(),
-          approvalRemarks: $('#Remarks' + defectPostponeId).val(),
-          secondApprover: $('#defectAssigneTo' + defectPostponeId).val(),         
-          
-        })
-      }
-    }
-  })
-  if (flag == 'Remarks Missing') {
-    this.swal.error('Remarks is missing. Please enter remarks');
-    flag = '';
   }
-  else {
-    if (defJson.length > 0) {
-      defJson.forEach(element => {
-        const formData = new FormData();
-        formData.append('data', JSON.stringify(element));
-        if(this.fileListDefectPostponeApproval.filter(x=>x.id==element.defectId).length>0)
-          {
-         var file=this.fileListDefectPostponeApproval.filter(x=>x.id==element.defectId)[0].file;  
-        formData.append('file', file,file.name);
-          }  
-        this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
-          if (data.message) {
-            this.swal.success('Postpone status update successfully.')
-            //this.selectionPost = [];
-            this.closeDefectsPostponeApprove();
-            this.UpdateDefectData(this.DefectId);
-          }
-        })
-      });
+  ApproveDefectPostponeToSecond() {
+    var flag;
+    let defJson: any[] = [];
+    $("#tblPostponeApproveDefect tr").each(function () {
+      var defectPostponeId = $(this).find("label:first").attr('id');
+      var defectId = $(this).find("span:first").html();
+      var vesselId = $(this).find("b:first").html();
+      if (defectPostponeId > 0) {
+
+        if ($('#Remarks' + defectPostponeId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
+        }
+        else {
+          defJson.push({
+            defectPostponeId: defectPostponeId,
+            vesselId: vesselId,
+            defectId: defectId,
+            postponeStatus: $('#Action' + defectPostponeId).val(),
+            approvalRemarks: $('#Remarks' + defectPostponeId).val(),
+            secondApprover: $('#defectAssigneTo' + defectPostponeId).val(),
+
+          })
+        }
+      }
+    })
+    if (flag == 'Remarks Missing') {
+      this.swal.error('Remarks is missing. Please enter remarks');
+      flag = '';
     }
     else {
-      this.swal.error('Please select valid defects to postpone approval.');
-    }
-
-
-   
-  }
-}
-closeDefectsPostponeApprove() {
-  this.dataDefectPostponeApprove = [];
-  $("#openDefectPostPoneApprove").modal('hide');
-}
-FileSelectDefectPostponeApproval(event,defectId) {
-  if (event.target.files.length > 0) {
-    const file = event.target.files[0];
-    this.fileToUpload = file;
-    this.FileName = file.name;
-    for (var i = 0; i <= event.target.files.length - 1; i++) {
-      this.myFiles.push(event.target.files[i]);
-      var selectedFile = event.target.files[i];
-      if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
-        this.fileList.push(selectedFile);
-        this.listOfFiles.push(selectedFile);
-        this.fileListDefectPostponeApproval.push({
-          id:defectId,
-          file:selectedFile,
-          fileName:""
-                    });
-        this.fileDefectId=defectId;
+      if (defJson.length > 0) {
+        defJson.forEach(element => {
+          const formData = new FormData();
+          formData.append('data', JSON.stringify(element));
+          if (this.fileListDefectPostponeApproval.filter(x => x.id == element.defectId).length > 0) {
+            var file = this.fileListDefectPostponeApproval.filter(x => x.id == element.defectId)[0].file;
+            formData.append('file', file, file.name);
+          }
+          this.shipmasterService.ApproveDefectPostpone(formData).subscribe(data => {
+            if (data.message) {
+              this.swal.success('Postpone status update successfully.')
+              //this.selectionPost = [];
+              this.closeDefectsPostponeApprove();
+              this.UpdateDefectData(this.DefectId);
+            }
+          })
+        });
       }
+      else {
+        this.swal.error('Please select valid defects to postpone approval.');
+      }
+
+
+
     }
-  } else {
-    this.FileName = "Choose file";
   }
-}
+  closeDefectsPostponeApprove() {
+    this.dataDefectPostponeApprove = [];
+    $("#openDefectPostPoneApprove").modal('hide');
+  }
+  FileSelectDefectPostponeApproval(event, defectId) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.fileToUpload = file;
+      this.FileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.myFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+          this.fileList.push(selectedFile);
+          this.listOfFiles.push(selectedFile);
+          this.fileListDefectPostponeApproval.push({
+            id: defectId,
+            file: selectedFile,
+            fileName: ""
+          });
+          this.fileDefectId = defectId;
+        }
+      }
+    } else {
+      this.FileName = "Choose file";
+    }
+  }
 
 
-ChangeToSEP() {
-  var message = ""
-  var title = "";
+  ChangeToSEP() {
+    var message = ""
+    var title = "";
 
-  // if (this.flag == 1) {
-  //   message = "Un-archived successfully.";
-  //   title = "you want to un-archive data."
-  // }
-  // else {
-  message = "Defect has been changed to SEP.";
-  title = "Do you want to change this defect as SEP.?"
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Defect has been changed to SEP.";
+    title = "Do you want to change this defect as SEP.?"
 
     Swal.fire({
       title: 'Are you sure?',
@@ -1670,32 +1706,31 @@ ChangeToSEP() {
       cancelButtonText: 'No'
     }).then((result) => {
       if (result.value) {
-        this.shipmasterService.defectToSEP(this.DefectId).subscribe(result => {         
+        this.shipmasterService.defectToSEP(this.DefectId).subscribe(result => {
           this.swal.success(message);
-          this.router.navigate(['/pmsOverview/defect/'+ this.getLink(0)]); 
+          this.router.navigate(['/pmsOverview/defect/' + this.getLink(0)]);
         })
       }
-    }) 
+    })
 
-}
+  }
 
-loadSepValidation()  {
-  if(localStorage.getItem('sepValid'))
-    {
-      this.sepValid= Boolean(localStorage.getItem('sepValid'));
+  loadSepValidation() {
+    if (localStorage.getItem('sepValid')) {
+      this.sepValid = Boolean(localStorage.getItem('sepValid'));
     }
-}
-ReverseDefectStatus(){
-  var message = ""
-  var title = "";
+  }
+  ReverseDefectStatus() {
+    var message = ""
+    var title = "";
 
-  // if (this.flag == 1) {
-  //   message = "Un-archived successfully.";
-  //   title = "you want to un-archive data."
-  // }
-  // else {
-  message = "Defect status has been changed.";
-  title = "Do you want to change this defect status.?"
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Defect status has been changed.";
+    title = "Do you want to change this defect status.?"
 
     Swal.fire({
       title: 'Are you sure?',
@@ -1706,15 +1741,15 @@ ReverseDefectStatus(){
       cancelButtonText: 'No'
     }).then((result) => {
       if (result.value) {
-        this.shipmasterService.ReverseDefectStatus(this.DefectId).subscribe(result => {         
+        this.shipmasterService.ReverseDefectStatus(this.DefectId).subscribe(result => {
           this.swal.success(message);
           this.UpdateDefectData(this.DefectId);
           this.getDefectNumber(this.DefectId);
         })
       }
-    }) 
-}
-getLink(Id) {
-  return `${btoa(Id)}`;
-}
+    })
+  }
+  getLink(Id) {
+    return `${btoa(Id)}`;
+  }
 }
