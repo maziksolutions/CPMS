@@ -1660,6 +1660,14 @@ GetjobsHistoryByJFId(id): Observable<any> {
   }
 
 
+//#region  Defect Pie Chart
+
+GetDefectPieChartByCategory(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+  }
+
+//#endregion
+
   //#region Dashboard KPI Tend
   KPIChart(vesselId): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'KPIChart/' + vesselId, httpOptions)
@@ -1674,5 +1682,20 @@ GetjobsHistoryByJFId(id): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'rptOverDue', httpOptions)
       .pipe(catchError(this.handleError));
   }
+  //#endregion
+
+
+  //#region Defect ChartFlow
+
+  //   getDefectChartData(formData): Observable<any> {
+  //   return this.httpClient.get<any>(this.linkurl + 'defectChartData/' + vesselId, httpOptions)
+  //     .pipe(catchError(this.handleError));
+  // }
+
+    getDefectChartData(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+  }
+  
+
   //#endregion
 }

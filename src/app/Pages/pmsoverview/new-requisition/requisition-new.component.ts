@@ -148,6 +148,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   departmentlist: any[];
   FitlerDetailLineData: string = 'all';
   MaxDetailstatus: any;
+  showTimeline: boolean = false;
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Attachments', tooltip: 'Attachments', index: 1 },
@@ -2222,7 +2223,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         cancelButtonText: 'No'
       }).then((result) => {
         if (result.value) {
-          if (this.serviceflag === 0) {
+          if (this.serviceflag == 0) {
             this.requisitionService.deleteService(numSelected).subscribe(result => {
               this.selectedservice = [];
               this.swal.success(message);

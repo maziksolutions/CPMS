@@ -154,7 +154,7 @@ export class WelcomeComponent implements OnInit {
       this.PMS_View = true;
     }
 
-    if (this.modules.includes(' QHSE')) {
+    if (this.modules.includes('QHSE')) {
       this.QHSE_View = true;
     }
 

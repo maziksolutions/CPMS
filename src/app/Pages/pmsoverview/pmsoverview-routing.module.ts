@@ -25,6 +25,8 @@ import { MaterialReceiptComponent } from './material-receipt/material-receipt.co
 import { VesselMaterialListComponent } from './vessel-material-list/vessel-material-list.component';
 import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-material-create.component';
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
+import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
+import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 
 const routes: Routes = [
   {
@@ -56,9 +58,11 @@ const routes: Routes = [
       { path: 'MaterialReceiptNew/:id', component: MaterialReceiptComponent, canActivate: [Guard] },
       { path: 'vesselMaterialList', component: VesselMaterialListComponent, canActivate: [Guard] },
       { path: 'vesselMaterial/:id', component: VesselMaterialCreateComponent, canActivate: [Guard] },
-
+{ path: 'defectPieChartComponent', component: DefectPieChartComponent, canActivate: [Guard] },
 
       { path: 'pmsDashboardComponent/:id', component: PMSDashboardComponent, canActivate: [Guard] },
+
+      { path: 'defectChart/:id', component: DefectChartflowComponent, canActivate: [Guard] },
     ]
   }
 ];
