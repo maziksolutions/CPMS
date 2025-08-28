@@ -22,10 +22,73 @@ declare let Swal, $: any;
   styleUrls: ['./defect-chartflow.component.css']
 })
 export class DefectChartflowComponent implements OnInit {
-
+Highcharts1 : typeof Highcharts = Highcharts;
   VesselId: any;
+barOptions: Highcharts.Options = {
+  chart: {
+    type: 'column'
+  },
+  title: {
+    text: 'Defect Type'
+  },
+  xAxis: {
+    categories: [],
+    crosshair: true
+  },
+  yAxis: {
+    min: 0,
+    title: {
+      text: 'Total Defects'
+    },
+    stackLabels: {
+      enabled: true,
+      style: {
+        // fontWeight: 'bold',
+        color: 'gray'
+      }
+    }
+  },
+  tooltip: {
+    shared: true,
+    formatter: function () {
+      let s = `<b>${this.x}</b><br/>`;
+      this.points?.forEach((point) => {
+        s += `<span style="color:${point.color}">\u25CF</span> ${point.series.name}: <b>${point.y}</b><br/>`;
+      });
+      return s;
+    }
+  },
+  plotOptions: {
+    column: {
+      stacking: 'normal',
+      borderRadius: 4,
+      pointPadding: 0.1,
+      borderWidth: 0
+    }
+  },
+  exporting: {
+    enabled: true,
+    buttons: {
+      contextButton: {
+        menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG', 'downloadCSV']
+      }
+    }
+  },
+  series: [{
+    // Placeholder dummy series to allow chart to render initially
+    type: 'column',
+    name: 'Loading',
+    data: [0]
+  }]
+};
 
-  //data: any;
+
+
+
+  data: any;
+  
+  
+  
   options: any;
   datasource: any;
   datasource1: any;
@@ -46,10 +109,10 @@ export class DefectChartflowComponent implements OnInit {
 columns:any;
   grandTotal: any = {};
 barChartSearchForm:FormGroup;
-  data: any = { labels: [], datasets: [] };   // pehle se empty init
+  // data: any = { labels: [], datasets: [] };   // pehle se empty init
 
   datasourceBar: any;
-
+updateFlag: boolean = false;
 //#region  Pie Chart
 
   Highcharts = Highcharts;
@@ -951,119 +1014,119 @@ this.loadPieChartDataByDefectType(this.sfmpc.type.value);
 });
 
   }
-buildChart(rows: any) {
-  const parsedData = Array.isArray(rows) ? rows : [rows]; 
-     this.options = {
-     responsive: true,
-    // maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'top',
-        labels: {
-          boxWidth: 12
-        }
-      }
-    },
-    // layout: {
-    //   padding: {
-    //     left: 0   // 👈 left align karega
-    //   }
-    // },
-    scales: {
-      x: {
-        ticks: {
-          autoSkip: true,
-          maxRotation: 0,   // 👈 labels seedhe
-          minRotation: 0,
-          callback: function (val: any, index: number) {
-            const label = this.getLabelForValue(val);
-            // Agar label bahut lamba hai to split karke wrap
-            return label.split(/[\s-]+/); 
-          }
-        }
-      },
-      y: {
-        beginAtZero: true
-      }
-    }
-  };
-  const labelss = parsedData.map((x: any) => x.CategoryName ?? x.DefectType);
-//  const labelss1 = parsedData.map((x: any) => x.DefectType);
+// buildChart(rows: any) {
+//   const parsedData = Array.isArray(rows) ? rows : [rows]; 
+//      this.options = {
+//      responsive: true,
+//     // maintainAspectRatio: false,
+//     plugins: {
+//       legend: {
+//         position: 'top',
+//         labels: {
+//           boxWidth: 12
+//         }
+//       }
+//     },
+//     // layout: {
+//     //   padding: {
+//     //     left: 0   // 👈 left align karega
+//     //   }
+//     // },
+//     scales: {
+//       x: {
+//         ticks: {
+//           autoSkip: true,
+//           maxRotation: 0,   // 👈 labels seedhe
+//           minRotation: 0,
+//           callback: function (val: any, index: number) {
+//             const label = this.getLabelForValue(val);
+//             // Agar label bahut lamba hai to split karke wrap
+//             return label.split(/[\s-]+/); 
+//           }
+//         }
+//       },
+//       y: {
+//         beginAtZero: true
+//       }
+//     }
+//   };
+//   const labelss = parsedData.map((x: any) => x.CategoryName ?? x.DefectType);
+// //  const labelss1 = parsedData.map((x: any) => x.DefectType);
   
-  const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName' && k !== 'DefectType');
+//   const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName' && k !== 'DefectType');
 
-  const documentStyle = getComputedStyle(document.documentElement);
-  const colors = [
-    '--blue-500', '--pink-500', '--green-500', '--yellow-500',
-    '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
-    '--red-500', '--indigo-500', '--black-500'
-  ];
+//   const documentStyle = getComputedStyle(document.documentElement);
+//   const colors = [
+//     '--blue-500', '--pink-500', '--green-500', '--yellow-500',
+//     '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
+//     '--red-500', '--indigo-500', '--black-500'
+//   ];
 
-  const datasets = allKeys.map((key, index) => {
-    return {
-      label: key,
-      data: parsedData.map((x: any) => x[key] ?? 0),
-      backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
-    };
-  });
+//   const datasets = allKeys.map((key, index) => {
+//     return {
+//       label: key,
+//       data: parsedData.map((x: any) => x[key] ?? 0),
+//       backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
+//     };
+//   });
 
-  this.datasourceBar = {
-    labels: labelss,
-    datasets: datasets
-  };
-  this.data = { labels: labelss, datasets: datasets };
-
-
-//  this.columns = Object.keys(this.datasource1[0]).filter(c => c !== "CategoryName");
+//   this.datasourceBar = {
+//     labels: labelss,
+//     datasets: datasets
+//   };
+//   this.data = { labels: labelss, datasets: datasets };
 
 
+// //  this.columns = Object.keys(this.datasource1[0]).filter(c => c !== "CategoryName");
 
 
-  // Table datasource
-  this.datasource1 = parsedData.map((x: any) => {
-    
-    const rowTotal = allKeys.reduce((sum, key) => {
-  const value = x[key];
-  return sum + (typeof value === 'number' ? value : 0);
-}, 0);
-    return { ...x, Total: rowTotal };
-  });
 
-  // Grand Total row
 
-  this.grandTotal = {};
-  allKeys.forEach(key => {
-    this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
-  });
-  
-  this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
-  this.grandTotal.CategoryName = "Grand Total";
-  this.grandTotal.DefectType = "Grand Total";
-  this.datasource1.push(this.grandTotal);
-
-  
+//   // Table datasource
 //   this.datasource1 = parsedData.map((x: any) => {
     
-//  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-//   return {
-//     CategoryName: x.CategoryName,
-//     Malfunction: x.Malfunction ?? 0,
-//     Leak: x.Leak ?? 0,
-//     Others: x.Others ?? 0,
-//     HumanError: x["Human Error"] ?? 0,
-//     Corrosion: x.Corrosion ?? 0,
-//     Damage: x.Damage ?? 0,
-//     Vibration: x.Vibration ?? 0,
-//     Automation: x.Automation ?? 0,
-//     Blockage: x.Blockage ?? 0,
-//     WearTear: x["Wear & Tear"] ?? 0,
-//     REPLACEMENT: x.REPLACEMENT ?? 0,
-//     Total: rowTotal,
-//   };
-//   }); 
+//     const rowTotal = allKeys.reduce((sum, key) => {
+//   const value = x[key];
+//   return sum + (typeof value === 'number' ? value : 0);
+// }, 0);
+//     return { ...x, Total: rowTotal };
+//   });
+
+//   // Grand Total row
+
+//   this.grandTotal = {};
+//   allKeys.forEach(key => {
+//     this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
+//   });
+  
+//   this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
+//   this.grandTotal.CategoryName = "Grand Total";
+//   this.grandTotal.DefectType = "Grand Total";
+//   this.datasource1.push(this.grandTotal);
+
+  
+// //   this.datasource1 = parsedData.map((x: any) => {
+    
+// //  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+// //   return {
+// //     CategoryName: x.CategoryName,
+// //     Malfunction: x.Malfunction ?? 0,
+// //     Leak: x.Leak ?? 0,
+// //     Others: x.Others ?? 0,
+// //     HumanError: x["Human Error"] ?? 0,
+// //     Corrosion: x.Corrosion ?? 0,
+// //     Damage: x.Damage ?? 0,
+// //     Vibration: x.Vibration ?? 0,
+// //     Automation: x.Automation ?? 0,
+// //     Blockage: x.Blockage ?? 0,
+// //     WearTear: x["Wear & Tear"] ?? 0,
+// //     REPLACEMENT: x.REPLACEMENT ?? 0,
+// //     Total: rowTotal,
+// //   };
+// //   }); 
 
 
-}
+// }
 
 
 //   buildChart(rows: any) {
@@ -1252,7 +1315,56 @@ buildChart(rows: any) {
 
 //   }
     
- 
+buildChart(rows: any[]) {
+  const parsedData = Array.isArray(rows) ? rows : [rows];
+  if (!parsedData.length) return;
+
+  const labels = parsedData.map((x: any) => x.CategoryName ?? x.DefectType);
+  const allKeys = Object.keys(parsedData[0]).filter(
+    k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName'
+  );
+  const documentStyle = getComputedStyle(document.documentElement);
+  const cssColorVars = [
+    '--blue-500', '--pink-500', '--green-500', '--yellow-500',
+    '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
+    '--red-500', '--indigo-500', '--black-500'
+  ];
+
+  const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
+    type: 'column',
+    name: key,
+    data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
+    color: documentStyle.getPropertyValue(cssColorVars[idx % cssColorVars.length]).trim(),
+    stack: 'defects'
+  }));
+
+  // Replace categories and series
+  (this.barOptions.xAxis as Highcharts.XAxisOptions).categories = labels;
+  this.barOptions.series = [...seriesData];
+
+  // Trigger chart update
+  this.updateFlag = false;
+  setTimeout(() => {
+    this.updateFlag = true;
+  }, 0);
+
+  // Table datasource
+  this.datasource1 = parsedData.map((x: any) => {
+    const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+    return { ...x, Total: rowTotal };
+  });
+
+  // Grand Total row
+  this.grandTotal = {};
+  allKeys.forEach(key => {
+    this.grandTotal[key] = parsedData.reduce((sum, x) => sum + (x[key] ?? 0), 0);
+  });
+  this.grandTotal.Total = this.datasource1.reduce((sum, r) => sum + (r.Total ?? 0), 0);
+  this.grandTotal.CategoryName = 'Grand Total';
+  this.grandTotal.DefectType = 'Grand Total';
+
+  this.datasource1.push(this.grandTotal);
+}
 
  getChartWidth() {
   const labelsCount = this.datasourceBar?.labels?.length || 0;

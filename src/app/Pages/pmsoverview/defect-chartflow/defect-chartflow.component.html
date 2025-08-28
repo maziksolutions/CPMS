@@ -35,11 +35,11 @@
                     <form [formGroup]="barChartSearchForm">
                       <div class="d-flex gap-2">
                         <div class="col-sm">
-                          <label>Select Source Type</label>
+                          <label>Select Row Type</label>
                           <fieldset class="form-group mb-0">
                             <select class="form-select m-r-5 form-small" formControlName="sourceType"
                               style="width: 255px !important;">
-                              <option value="0" disabled>Select SourceType</option>
+                              <option value="0" disabled>Select Row Type</option>
                               <option value="Category">Category</option>
                               <option value="SubCategory">SubCategory</option>
                               <option value="Reason">Reason</option>
@@ -51,7 +51,7 @@
                           <fieldset class="form-group mb-0">
                             <select class="form-select m-r-5 form-small" formControlName="columnType"
                               style="width: 255px !important;">
-                              <option value="0" disabled>Select Column</option>
+                              <option value="0" disabled>Select Column Type</option>
                               <option value="Reason">Reason</option>
                               <option value="Severity">Severity</option>
 
@@ -103,10 +103,10 @@
               <div class="col-auto ms-auto">
                 <span class="ps-2 position-relative z-index-2">
 
-                  <a class="badge rounded-pill badge-soft-success fs--2 border border-success" type="button"
+                  <!-- <a class="badge rounded-pill badge-soft-success fs--2 border border-success" type="button"
                     data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
                     (click)="exportExcel()" aria-label=""><i class="fas fa-file-excel" style="color: green;"></i> Export
-                    to Excel</a>
+                    to Excel</a> -->
 
                 </span>
               </div>
@@ -245,7 +245,7 @@
             </p-table>
  -->
 
-             <div style="width:100%">
+             <!-- <div style="width:100%">
               <div [style.min-width]="getChartWidth()">
                 <p-chart 
                   type="bar" 
@@ -253,8 +253,18 @@
                   [options]="options" style="width:100%" >
                 </p-chart>
               </div>
-            </div>
+            </div> -->
+<div class="card h-lg-100">
+<highcharts-chart
+  [Highcharts]="Highcharts"
+  [options]="barOptions"
+  [(update)]="updateFlag"
+  [oneToOne]="true"
+  style="width: 100%; height: 500px; display: block;">
+</highcharts-chart>
 
+
+                  </div>
           </div>
 
 
