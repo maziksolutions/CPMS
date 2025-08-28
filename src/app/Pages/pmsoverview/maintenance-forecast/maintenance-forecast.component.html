@@ -2378,9 +2378,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </div>
             </div>
           </div>
-          <div class="modal-body" style="font-weight: 400;" style="max-height: 80vh !important;">
+          <div class="modal-body" style="font-weight: 400;" style="max-height: 75vh !important;">
             <div class="form">
-              <div class="table-responsive scrollbar" style="max-height: 80vh !important;">
+              <div class="table-responsive scrollbar" style="max-height: 75vh !important;">
 
 
                 <table id="tblDirectJobPlanCalender"
@@ -2410,7 +2410,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   </thead>
                   <tbody>
                     <tr *ngFor="let planCrew of dataJobPlanSourceCalender">
-                      <td>
+                      <td style="padding-right: 11px !important;">
 <input type="checkbox" class="checkId"  (change)="toggleSelect($event,planCrew.shipComponentJobLinkId)" 
     id='{{planCrew.shipComponentJobLinkId}}'>
 
@@ -2437,7 +2437,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                            <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'" id='{{"PrevCounter"+planCrew.shipComponentJobLinkId}}'><em>{{planCrew.currentCounterValue}}</em></span>                           
                        
                       </td>
-                      <td>
+                      <td style="padding-right: 14px !important;">
                         <select class="m-l-5 form-control form-small form-select ggg" disabled
                           id='{{"maintenanceCause"+planCrew.shipComponentJobLinkId}}'>
                           <option value="0" disabled selected>Select Cause</option>
@@ -2446,11 +2446,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           </option>
                         </select>
                       </td>
-                      <td>
+                      <td style="padding-right: 14px !important;">
                         <textarea rows="1" id='{{"completionRemarks"+planCrew.shipComponentJobLinkId}}'
                           class="form-control m-l-5 abcd ggg completionRemarkss" disabled></textarea>
                       </td>
-                      <td>
+                      <td style="padding-right: 11px !important;">
                         <textarea rows="1" style="border: 1px solid red; width: 95%;"
                           id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5 abcd ggg overDueRemarkss"
                           *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'" disabled></textarea>
