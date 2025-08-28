@@ -843,7 +843,10 @@ this.loadPieChartDataByDefectType(this.sfmpc.type.value);
 //#endregion
 
   SearchData() {
-    
+    if(this.bfm.sourceType.value=="Reason" && this.bfm.columnType.value=="Reason"){
+      this.swal.error("Do not select the same value in both SourceType and ColumnType.");
+      return;
+    }
 
     if(this.bfm.sourceType.value == "" || this.bfm.sourceType.value == null || this.bfm.sourceType.value == "0")
     {
