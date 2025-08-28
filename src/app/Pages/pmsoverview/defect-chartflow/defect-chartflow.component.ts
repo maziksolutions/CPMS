@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import * as moment from 'moment';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
@@ -12,6 +12,8 @@ import 'highcharts/modules/exporting';           // <-- Just import the module
 import 'highcharts/modules/export-data';          // (Optional: if you need CSV/XLS)
 import 'highcharts/modules/accessibility';        // (Optional: for accessibility features)
 import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { Keys } from '../../Shared/localKeys';
+import { environment } from 'src/environments/environment';
 declare let Swal, $: any;
 
 @Component({
@@ -161,18 +163,26 @@ Highcharts = Highcharts;
 dataSourceReason:any;dataSourceSeverity:any;
 pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
 @ViewChild('myChart') chartComponent: any;
-
+targetLoc: string;FleetId:any;
 //#endregion
 
 
   constructor(
-    private vesselManagementService: VesselManagementService, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
+    private vesselManagementService: VesselManagementService, private router: Router, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
 
   ngOnInit(): void {
       const today = new Date();    
     const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 6, today.getDate());
     const formattedSixMonthsAgo = sixMonthsAgo.toISOString().split('T')[0]; 
     const formattedToday = today.toISOString().split('T')[0];   
+
+const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    }
+
+this.targetLoc = environment.location;
     this.searchForm = this.fb.group({
       vesselIds: [''],
       vesselId: [''],
@@ -202,8 +212,10 @@ pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
 this.pieChartSearchForm = this.fb.group({
       status: [0],
       type:['Defect Category'],
-      fromDate:[''],
-      toDate:['']
+      fromDate:[formattedSixMonthsAgo],
+      toDate:[formattedToday],
+      fleetId:[''],
+      vesselId:['']
     });
  this.barChartSearchForm = this.fb.group({   
       sourceType: ['Category'],
@@ -212,6 +224,33 @@ this.pieChartSearchForm = this.fb.group({
       toDate: [formattedToday]    
 
     });
+
+
+
+if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.vesselName = environment.vesselname;
+      this.pieChartSearchForm.controls.vesselId.setValue(environment.vesselId);
+      // this.loadData(0);
+    }
+    else {
+      if (localStorage.getItem('searchVessel')) {
+        this.pieChartSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.VesselId = localStorage.getItem('searchVessel');
+        // this.loadData(0);
+      } else {
+        this.VesselId = null;
+      }
+      if (localStorage.getItem('searchFleet')) {
+        this.pieChartSearchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
+        this.FleetId = localStorage.getItem('searchFleet');
+        // this.loadData(0);
+      }
+      else {
+        this.FleetId = null;
+      }
+    }
+
     this.loadVessels();
     // this.VesselId = localStorage.getItem('searchVessel');  
     this.SearchData();
@@ -701,6 +740,12 @@ loadPieChartDataByDefectType(type) {
   if(type=='Defect SubCategory'){
     this.textCategoryName ='SubCategory';
   }
+
+this.VesselId = localStorage.getItem('searchVessel');
+      this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
+
+
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
       const rawData = response.data;
       this.dataSource  = response.data;
@@ -741,6 +786,9 @@ loadPieChartDataByDefectType(type) {
 
 loadPieChartDataByTrend() {
   this.pieChartSearchForm.controls.type.setValue('Reason');
+  this.VesselId = localStorage.getItem('searchVessel');
+      this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
       const rawData = response.data;
       this.dataSourceReason  = response.data;
@@ -785,6 +833,9 @@ loadPieChartDataByTrend() {
 
  loadPieChartDataBySeverity() {
   this.pieChartSearchForm.controls.type.setValue('Severity');
+  this.VesselId = localStorage.getItem('searchVessel');
+      this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
       const rawData = response.data;
       this.dataSourceSeverity  = response.data;

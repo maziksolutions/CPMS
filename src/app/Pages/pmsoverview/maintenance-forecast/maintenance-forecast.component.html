@@ -2356,9 +2356,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
 
 <div class="modal fade" id="openModalDirectCalender" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-    aria-hidden="true">
-    <div class="modal-dialog mt-6  modal-xl" role="document">
-      <div class="modal-content border-0">
+    aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog mt-6 modal-xl" role="document" >
+      <div class="modal-content border-0" >
         <form (ngSubmit)="JobPlanDirectCalender()" [formGroup]="JobPlanForm">
           <div class="modal-header">
             <div class="col-xl-6 col-lg-12">
@@ -2378,13 +2378,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </div>
             </div>
           </div>
-          <div class="modal-body" style="font-weight: 400;">
+          <div class="modal-body" style="font-weight: 400;" style="max-height: 80vh !important;">
             <div class="form">
-              <div class="table-responsive scrollbar">
+              <div class="table-responsive scrollbar" style="max-height: 80vh !important;">
 
 
                 <table id="tblDirectJobPlanCalender"
-                  class="table table-hover table-striped scrollbar-visible table-sm small table-bordered overflow-hidden">
+                  class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
                   <thead>
                     <tr>
                       <th style="width: 30px;">
@@ -2428,7 +2428,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <input type="date" [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
                           style="border: 1px solid red;" class="form-control form-small abcd" onkeydown="return false;" disabled>
                       </td>
-                      <td>
+                      <td style="padding-right: 14px !important;">
                         <input type="number" min="0" style="border: 1px solid red;"
                           *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
                           id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
