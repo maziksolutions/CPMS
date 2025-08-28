@@ -1319,29 +1319,28 @@ buildChart(rows: any[]) {
   const parsedData = Array.isArray(rows) ? rows : [rows];
   if (!parsedData.length) return;
 
-  const labels = parsedData.map((x: any) => x.CategoryName ?? x.DefectType);
+  const labels = parsedData.map((x: any) => x.CategoryName ?? x.DefectType?? x.ReasonName);
   const allKeys = Object.keys(parsedData[0]).filter(
     k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName'
   );
   const documentStyle = getComputedStyle(document.documentElement);
-  const cssColorVars = [
-    '--blue-500', '--pink-500', '--green-500', '--yellow-500',
-    '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
-    '--red-500', '--indigo-500', '--black-500'
-  ];
+  // const cssColorVars = [
+  //   '--blue-500', '--pink-500', '--green-500', '--yellow-500',
+  //   '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
+  //   '--red-500', '--indigo-500', '--black-500'
+  // ];
 
   const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
     type: 'column',
     name: key,
     data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
-    color: documentStyle.getPropertyValue(cssColorVars[idx % cssColorVars.length]).trim(),
+    // color: documentStyle.getPropertyValue(cssColorVars[idx % cssColorVars.length]).trim(),
     stack: 'defects'
   }));
 
   // Replace categories and series
   (this.barOptions.xAxis as Highcharts.XAxisOptions).categories = labels;
   this.barOptions.series = [...seriesData];
-
   // Trigger chart update
   this.updateFlag = false;
   setTimeout(() => {
