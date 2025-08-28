@@ -1683,8 +1683,8 @@
           <hr class="mb-3">
           <div class="row">
             <div class="col-xl-12 col-lg-12">
-              <div class="row g-3 mb-2">
-                <div class="col-sm">
+              <div class="row g-3 mb-3">
+                <div class="col-3">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Responsibility</label>
                     <select class="form-control form-small form-select" id="" formControlName="responsibilityId"
@@ -1697,7 +1697,7 @@
                   </fieldset>
                 </div>
 
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Calendar Frequency</label>
                     <select class="form-control form-small form-select" id=""
@@ -1711,7 +1711,7 @@
                   </fieldset>
                 </div>
 
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Interval</label>
 
@@ -1719,10 +1719,10 @@
 
                   </fieldset>
                 </div>
-                <div class="col-sm">
+                <div class="col-3">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Counter</label>
-                    <select class="form-control form-small form-select" id=""
+                    <select #counterbased class="form-control form-small form-select" id=""
                       (change)="calculatewindowsday('alternatefrequency')" [(ngModel)]="alternatefrequencytype"
                       formControlName="alternateFrequencyType">
                       <option value="null">NA</option>
@@ -1730,7 +1730,7 @@
                     </select>
                   </fieldset>
                 </div>
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Hours</label>
                     <input type="number"  min="0" class="form-control form-small"
@@ -1740,27 +1740,39 @@
                 </div>
               </div>
               <div class="row g-3 mb-3">
-                <div class="col-sm">
+                <div class="col-3">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Last Done Date</label>
                     <input class="form-control datetimepicker form-small" id="datepicker"
                     formControlName="lastDoneDate" (change)="calculateDue()" type="date" placeholder="dd/mm/yyyy">   
                   </fieldset>
                 </div>
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Calendar Based Due Date</label>
                     <input class="form-control datetimepicker form-small" [readonly]="true"  id="datepicker"
                     formControlName="nextScheduleDate" type="date" placeholder="dd/mm/yyyy"> 
                   </fieldset>
                 </div>
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Counter Based Due Date</label>
                     <input class="form-control form-small" [readonly]="true" formControlName="estScheduleDate" type="date" placeholder="dd/mm/yyyy">
                   </fieldset>
                 </div>
-                <div class="col-sm">
+
+                <div class="col-3" *ngIf="counterbased.value=='Hourly'">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Counter Value on Last Completion</label>
+                    <input type="number"  min="0" class="form-control form-small" 
+                      placeholder="Counter value" formControlName="lastCounterValue">
+                  </fieldset>
+                </div>
+                
+              </div>
+
+               <div class="row g-3 mb-3" >
+                <div class="col-3">
                   <div class="form-group mb-0">
                     <div class="form-check form-switch mb-0">
                       <br>                        
@@ -1768,7 +1780,7 @@
                     </div>
                   </div>
                   </div>   
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Window Period Start</label>
 
@@ -1777,7 +1789,7 @@
 
                   </fieldset>
                 </div>
-                <div class="col-sm">
+                <div class="col-2">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Window Period End</label>
 
@@ -1785,9 +1797,8 @@
                   </fieldset>
                 </div>
               </div>
-
-              <div class="row g-3 mb-1">
-                <div class="col-sm">
+              <div class="row g-3 mt-1">
+                <div class="col-3">
                   <div class="form-group mb-0">
                     <div class="form-check form-switch">
 
@@ -1799,7 +1810,7 @@
                   </div>
                 </div>
 
-                <div class="col-sm">
+                <div class="col-2">
                   <div class="form-group mb-0">
                     <div class="form-check form-switch">
                       <input class="form-check-input" id="" type="checkbox" [(ngModel)]="CompanyApproval"
@@ -1808,7 +1819,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="col-sm">
+                <div class="col-2">
                   <div class="form-group mb-0">
                     <div class="form-check form-switch">
                       <input class="form-check-input" id="" type="checkbox" [(ngModel)]="TechForm"
@@ -1817,7 +1828,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="col-sm">
+                <div class="col-2">
                   <div class="form-group mb-0">
                     <div class="form-check form-switch">
                       <input class="form-check-input" id="" type="checkbox" [(ngModel)]="Task" formControlName="task">
@@ -1828,8 +1839,7 @@
               </div>
             </div>
           </div>
-        </div>
-    
+        </div>    
     </form>
   </div>
 </div>
