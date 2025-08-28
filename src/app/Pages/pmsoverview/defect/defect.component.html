@@ -7,14 +7,14 @@
         <h5 class="mb-0 ">Defect Management</h5>
         <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
         <span class="btn-sm p-0">Defect Management</span>
-      </div>
-      <div *ngIf="this.activeTab!='tab6'" class="col-lg-9">
-        <div class="form-inline float-end m-t-10">
-          <div class="float-end form-inline">
-            <form [formGroup]="defectForm">           
-              <div style="float: left;">
+      </div></div>
+      <div class="row">
+      <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
+        <div class="form-inline m-t-10">       
+            <form [formGroup]="defectForm">          
+             
               <select class="form-control form-small form-select m-r-5" formControlName="significant"
-                (change)="loadDefectData($any($event.target).value)" style="width: 120px;">
+                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
                 <option selected="" value="All">All</option>
                 <option value="Significant">Significant</option>
                 <option value="Critical">Critical</option>
@@ -23,20 +23,20 @@
 
 
               <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
-                (change)="loadDefectData($any($event.target).value)" style="width: 120px;">
+                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
                 <option selected="" value="All">All</option>
                 <option value="Open">Open</option>
                 <option value="Closed">Closed</option>
                 <option value="Completed">Completed</option>
               </select>
               <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
-                (change)="loadDefectData($any($event.target).value)" style="width: 120px;">
+                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
                 <option selected="" value="All">All</option>
                 <option value="OverDue">OverDue</option>
                 <option value="Not OverDue">Not OverDue</option>
               </select>
               <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
-                (change)="loadDataDefectToStatus($any($event.target).value)" style="width: 120px;">
+                (change)="loadDataDefectToStatus($any($event.target).value)" style="width: 160px;">
                 <option selected="" value="0">Active Data</option>
                 <option value="1">Archive Data</option>
                 <option value="2">All Data</option>
@@ -50,8 +50,8 @@
                 (click)="applyFilterDefect()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
                 type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
                   class="fa fa-search" aria-hidden="true"></i></button>
-           </div>
-              <div style="float: left; width: 110px;">             
+           
+                       
               <button class="btn btn-primary form-small m-r-3 mb-1" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                 (click)="clearSearchInputDefect()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
@@ -89,12 +89,11 @@
                                  <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Unhide Defect" tooltipPosition="bottom"  (click)="UnHideDefects()"
                               aria-label=""><i
                                  class="fa fa-eye"></i></a> -->
-</div>
-            </form>
-          </div>
+
+            </form>          
         </div>
       </div>
-      <div *ngIf="this.activeTab=='tab6'" class="col-lg-9">
+      <div *ngIf="this.activeTab=='tab6'" class="col-lg-12">
         <form [formGroup]="searchForm">
           <div class="form-inline float-end m-t-10">
             <div class="float-end form-inline">

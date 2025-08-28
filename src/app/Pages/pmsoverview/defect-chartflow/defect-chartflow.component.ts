@@ -50,8 +50,8 @@ barChartSearchForm:FormGroup;
 
 //#region  Pie Chart
 
-Highcharts = Highcharts;
-    textCategoryName:string;
+  Highcharts = Highcharts;
+  textCategoryName:string;
   chartOptions: Highcharts.Options = {
     chart: {
       type: 'pie'
@@ -859,13 +859,13 @@ this.loadPieChartDataByDefectType(this.sfmpc.type.value);
 
     if(this.bfm.fromDate.value == "" || this.bfm.fromDate.value == null)
     {
-      this.swal.error("Please select the Fromdate");
+      this.swal.error("Please select the from date");
       return;
     }
 
     if(this.bfm.toDate.value == "" || this.bfm.toDate.value == null)
     {
-      this.swal.error("Please select the Todate");
+      this.swal.error("Please select the to date");
       return;
     }
 
