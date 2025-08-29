@@ -458,7 +458,7 @@ get bfm() { return this.barChartSearchForm.controls };
     this.barChartSearchForm.controls.toDate.setValue(this.formattedToday); 
   }
 
-  exportExcel(): void { 
+ exportExcel(): void { 
   
   var data = this.datasourceBar;
   
@@ -525,6 +525,7 @@ get bfm() { return this.barChartSearchForm.controls };
 
   this.exportExcelService.exportAsExcelFile(this.datasource1, 'DefectType Chart', 'DefectType Chart');
 }
+
 
 
   SearchData() {
