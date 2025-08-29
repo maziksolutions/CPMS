@@ -1663,7 +1663,8 @@ GetjobsHistoryByJFId(id): Observable<any> {
 //#region  Defect Pie Chart
 
 GetDefectPieChartByCategory(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+  var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&VesselId=${vesselId}&FleetId=${formData.fleetId}`, httpOptions);
   }
 
 //#endregion
