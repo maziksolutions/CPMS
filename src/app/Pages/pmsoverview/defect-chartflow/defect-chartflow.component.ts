@@ -301,15 +301,20 @@ pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
 targetLoc: string;FleetId:any;
 //#endregion
 
+today: any;
+  sixMonthsAgo: any;
+  formattedSixMonthsAgo: any;
+  formattedToday: any;
 
   constructor(
     private vesselManagementService: VesselManagementService, private router: Router, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
 
   ngOnInit(): void {
-      const today = new Date();    
-    const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 6, today.getDate());
-    const formattedSixMonthsAgo = sixMonthsAgo.toISOString().split('T')[0]; 
-    const formattedToday = today.toISOString().split('T')[0];   
+      this.today = new Date();
+    this.sixMonthsAgo = new Date(this.today.getFullYear(), this.today.getMonth() - 6, this.today.getDate());
+    this.formattedSixMonthsAgo = this.sixMonthsAgo.toISOString().split('T')[0];
+    this.formattedToday = this.today.toISOString().split('T')[0];
+  
 
 const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
@@ -347,16 +352,16 @@ this.targetLoc = environment.location;
 this.pieChartSearchForm = this.fb.group({
       status: [0],
       type:['Defect Category'],
-      fromDate:[formattedSixMonthsAgo],
-      toDate:[formattedToday],
+      fromDate:[this.formattedSixMonthsAgo],
+      toDate:[this.formattedToday],
       fleetId:[''],
       vesselId:['']
     });
  this.barChartSearchForm = this.fb.group({   
       sourceType: ['Category'],
       columnType: ['Reason'],     
-      fromDate: [formattedSixMonthsAgo],
-      toDate: [formattedToday]    
+      fromDate: [this.formattedSixMonthsAgo],
+      toDate: [this.formattedToday]    
 
     });
 
@@ -406,7 +411,7 @@ this.loadPieChartDataByCritical();
 get sfmpc() { return this.pieChartSearchForm.controls };
 get bfm() { return this.barChartSearchForm.controls };
 
-  
+  //#region  Bar Chart
   
   SearchData1(status: number) {
     this.shipmasterService.getDefectChartData(status).subscribe((response: any) => {
@@ -428,16 +433,6 @@ get bfm() { return this.barChartSearchForm.controls };
     });
   }
 
-    
-  getColor(index: number, documentStyle: CSSStyleDeclaration): string {
-    const colors = [
-      '--blue-500', '--pink-500', '--green-500',
-      '--yellow-500', '--purple-500', '--orange-500',
-      '--teal-500', '--cyan-500', '--red-500'
-    ];
-    return documentStyle.getPropertyValue(colors[index % colors.length]);
-  }
-
 
   loadCategory() {
     this.typemasterService.getCategories(0)
@@ -455,156 +450,82 @@ get bfm() { return this.barChartSearchForm.controls };
   }
 
 
-  LoadKPITrend(data: any[]) {
-  
-
-  if (!data || data.length === 0) {
-    console.warn("Empty data passed to LoadKPITrend");
-    this.data = null;
-    return;
-  }
-
-  const documentStyle = getComputedStyle(document.documentElement);
-  const textColor = documentStyle.getPropertyValue('--text-color');
-  const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
-  const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
-
-  // Condition check properly
-  if (this.VesselId > 0 || (this.searchForm.controls.vesselId?.value ?? 0) <= 0) {
-    this.data = {
-      labels: data.map(x => `${x.year}-${x.month}`),
-      datasets: [
-        {
-          label: 'All equipments (%)',
-          data: data.map(x => x.yearlyRatio ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--blue-500'),
-          tension: 0.4,
-        },
-        {
-          label: 'Critical equipments (%)',
-          data: data.map(x => x.critYearlyRatio ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--pink-500'),
-          tension: 0.4
-        },
-        {
-          label: 'Max. TMSA KPI level 1 (%)',
-          data: data.map(x => x.tmsa ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--black-500'),
-          tension: 0.4
-        },
-        {
-          label: 'Company Max. TMSA KPI level (%)',
-          data: data.map(x => x.companyTMSA ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--green-500'),
-          tension: 0.4
-        }
-      ]
-    };
-  } else {
-    this.data = {
-      labels: data.map(x => `${x.year}-${x.month}`),
-      datasets: [
-        {
-          label: 'All equipments (%)',
-          data: data.map(x => x.yearlyRatio ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--blue-500'),
-          tension: 0.4,
-        },
-        {
-          label: 'Critical equipments (%)',
-          data: data.map(x => x.critYearlyRatio ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--pink-500'),
-          tension: 0.4
-        },
-        {
-          label: 'All equipments(vessel) (%)',
-          data: data.map(x => x.vesselYearlyRatio ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--yellow-500'),
-          tension: 0.4
-        },
-        {
-          label: 'Critical equipments(vessel) (%)',
-          data: data.map(x => x.vesselCritYearlyRatio ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--red-500'),
-          tension: 0.4
-        },
-        {
-          label: 'Max. TMSA KPI level 1 (%)',
-          data: data.map(x => x.tmsa ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--black-500'),
-          tension: 0.4
-        },
-        {
-          label: 'Company Max. TMSA KPI level (%)',
-          data: data.map(x => x.companyTMSA ?? 0),
-          fill: false,
-          borderColor: documentStyle.getPropertyValue('--green-500'),
-          tension: 0.4
-        }
-      ]
-    };
-  }
-
-  this.options = {
-    maintainAspectRatio: false,
-    aspectRatio: 0.6,
-    plugins: {
-      legend: {
-        labels: { color: textColor }
-      }
-    },
-    scales: {
-      x: {
-        ticks: { color: textColorSecondary },
-        grid: { color: surfaceBorder, drawBorder: false }
-      },
-      y: {
-        beginAtZero: true,
-        ticks: {
-          color: textColorSecondary,
-          stepSize: 0.7,
-          callback: (value: number) => value + " %"
-        },
-        grid: { color: surfaceBorder, drawBorder: false }
-      }
-    }
-  };
-  }
-
   resetSearch() {
-    this.searchForm.reset();
-    // $('#to').val(moment(new Date()).format('YYYY-MM'));
-    // $('#from').val(moment(new Date()).add(-365, 'd').format('YYYY-MM'));
-    this.searchForm.controls.vesselId.setValue('0');
-    this.selectedVessel = [];
-
+    this.barChartSearchForm.reset();   
+    this.barChartSearchForm.controls.sourceType.setValue('Category');
+    this.barChartSearchForm.controls.columnType.setValue('Reason');
+    this.barChartSearchForm.controls.fromDate.setValue(this.formattedSixMonthsAgo);
+    this.barChartSearchForm.controls.toDate.setValue(this.formattedToday); 
   }
 
-  exportExcel(): void {
-    var data = this.datasource;
-    // data = data.map(item => ({
-    //   VesselName: item.vesselName, DefectNumber: this.rights.showHiddenDefect == true ? item.defectNumber : item.externalCode, Description: item.defectDescription,
-    //   ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
-    //   DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
-    //   RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY"), JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
+  exportExcel(): void { 
+  
+  var data = this.datasourceBar;
+  
+  const parsedData = Array.isArray(data) ? data : [data];
+  if (!parsedData.length) return;
 
 
-    // }))
-    data.forEach((item) => {
-      delete item.id, delete item.isDeleted, delete item.vesselId
-    })
-    this.exportExcelService.exportAsExcelFile(data, 'Defect Chartflow', 'Defect Chartflow');
+  let allKeys = Object.keys(parsedData[0]).filter(
+    k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName' && k !== 'Equipment'
+  );
+ 
+  const useDefectType = parsedData[0].DefectType !== undefined && parsedData[0].DefectType !== null;
+  const useCategoryName = parsedData[0].CategoryName !== undefined && parsedData[0].CategoryName !== null;
+  const useReasonName = parsedData[0].ReasonName !== undefined && parsedData[0].ReasonName !== null;
+  const useEquipment = parsedData[0].Equipment !== undefined && parsedData[0].Equipment !== null;
+  
+  this.datasource1 = parsedData.map((x: any) => {
+    const row: any = {};
+    
+    if (useDefectType) {
+      row.DefectType = x.DefectType ?? '';
+    } else if (useCategoryName) {
+      row.CategoryName = x.CategoryName ?? '';
+    } else if (useReasonName) {
+      row.ReasonName = x.ReasonName ?? '';
+    } else if (useEquipment) {
+      row.Equipment = x.Equipment ?? '';
+    }
+   
+    allKeys.forEach(key => {
+      row[key] = x[key] ?? 0;
+    });
+    
+    row.Total = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
 
+    return row;
+  });
+  
+  this.grandTotal = {};
+
+  if (useDefectType) {
+    this.grandTotal.DefectType = 'Grand Total';
+  } else if (useCategoryName) {
+    this.grandTotal.CategoryName = 'Grand Total';
+  } else if (useReasonName) {
+    this.grandTotal.ReasonName = 'Grand Total';
+  } else if (useEquipment) {
+    this.grandTotal.Equipment = 'Grand Total';
   }
+
+  allKeys.forEach(key => {
+    this.grandTotal[key] = parsedData.reduce((sum, x) => sum + (x[key] ?? 0), 0);
+  });
+
+  this.grandTotal.Total = this.datasource1.reduce((sum, r) => sum + (r.Total ?? 0), 0);
+  
+  this.datasource1.push(this.grandTotal);
+ 
+  data.forEach((item) => {
+    delete item.id; 
+    delete item.isDeleted; 
+    delete item.vesselId;
+  });
+
+  this.exportExcelService.exportAsExcelFile(this.datasource1, 'DefectType Chart', 'DefectType Chart');
+}
+
 
   SearchData() {
     if(this.bfm.sourceType.value=="Reason" && this.bfm.columnType.value=="Reason"){
@@ -715,10 +636,7 @@ buildChart(rows: any[]) {
   this.datasource1.push(this.grandTotal);
 }
 
- getChartWidth() {
-  const labelsCount = this.datasourceBar?.labels?.length || 0;
-  return (labelsCount * 75) + 'px';
-}
+//#endregion
 
 //#region  Pie Chart
 
