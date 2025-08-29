@@ -1026,16 +1026,17 @@
                               class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                           <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
                         </span>
-
-
-
                       </td>
                       <td>
                         {{data.vesselName}}
                       </td>
                       <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
-                        <i class="fas fa-calendar-check  m-r-5 " *ngIf="data.jobStatus=='Planned'"></i>
-                        <i class="fa fa-calendar-times due  m-r-5 " *ngIf="data.jobStatus=='Postpone'"></i>
+                     
+                     <i class="fas fa-calendar-check  m-r-5 " *ngIf="data.jobStatus=='Planned'"></i>
+                     <i class="fa fa-calendar-times  m-r-5 " [ngClass]="{ 
+  'due': data.jobStatus === 'Postpone' && data.postponeStatus != 'Approved', 
+  'normal': data.jobStatus === 'Postpone' && data.postponeStatus === 'Approved' 
+}" *ngIf="data.jobStatus=='Postpone'"></i>
 
 
                         <a href="javascript:void(0)" [ngClass]="{'red':data.jobCritical==true}" tooltipPosition="bottom"
@@ -2239,9 +2240,6 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 </div>
 
 
-
-
-
   <div class="modal fade" id="openModalDirect" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
     aria-hidden="true">
     <div class="modal-dialog mt-6  modal-xl" role="document">
@@ -2534,8 +2532,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         {{planCrew.shipComponentName}}
                         -{{planCrew.shipComponentCode}}
                       </td>
-                      <td><span
-                          id='{{"pNo"+planCrew.shipComponentJobLinkId}}'>{{planCrew.jobStatus!='Postpone'?'1st':'2nd'}}</span>
+                      <td>
+                        <span
+                          id='{{"pNo"+planCrew.shipComponentJobLinkId}}'>{{planCrew.jobStatus!='Postpone'?'1st':'2nd'}}
+                        </span>
                       </td>
                       <td>
                         <span id='{{"dueDate"+planCrew.shipComponentJobLinkId}}'>
@@ -2550,8 +2550,16 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <span id='{{"fType"+planCrew.shipComponentJobLinkId}}' hidden>
                           {{(planCrew.counterId>0 && planCrew.alternateFrequency>0)?'Hours':planCrew.frequencyType}}
                         </span>
-                        {{(planCrew.counterId>0 && planCrew.alternateFrequency>0)?(planCrew.alternateFrequency+ '
-                        Hours'):(planCrew.frequency+'-'+planCrew.frequencyType)}}
+                       <span id='{{"fr"+planCrew.shipComponentJobLinkId}}' hidden>
+                        {{(planCrew.counterId>0 && planCrew.alternateFrequency>0)?(planCrew.alternateFrequency):(planCrew.frequencyType=='Yearly'?planCrew.frequency*12:planCrew.frequency)}}
+                        </span>
+
+                      {{(planCrew.counterId>0 && planCrew.alternateFrequency>0)?(planCrew.alternateFrequency):(planCrew.frequency)}}
+                        {{(planCrew.counterId>0 && planCrew.alternateFrequency>0)?('
+                        Hours'):(planCrew.frequencyType)}}<br>
+
+                        {{planCrew.frequencyType=='Yearly'?'(in Months:'+planCrew.frequency*12+')':''}}
+                        
                       </td>
                       <td style="width: 320px; background-color: #bed3e9;"
                         *ngIf="(planCrew.postponeNumber==null || planCrew.postponeNumber<2) && planCrew.postponeStatus!='Requested' && planCrew.postponeStatus!='Pending' && planCrew.postponeStatus!='Rejected' && planCrew.isPostpone==true">
@@ -2568,7 +2576,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           id='{{"postponeDate"+planCrew.shipComponentJobLinkId}}' class="form-control form-small abcd"
                           hidden />
 
-                        <input type="number" min="0" (keyup)="onInput(planCrew.shipComponentJobLinkId)"
+                        <input type="number" min="0" (blur)="onInput(planCrew.shipComponentJobLinkId)"
                           placeholder="Interval" style="width: 40%; float: left;"
                           id='{{"postponeFreq"+planCrew.shipComponentJobLinkId}}' class="form-control form-small m-l-5">
                         <br>

@@ -1801,19 +1801,23 @@ this.ngxUiLoaderService.stop();
 
     var pNo = 0;
     var frequency = $('#fType' + Id).html();
-    var type = $('#frequency' + Id).val();
-
-    if ($('#pNo' + Id).html() == '1st')
+    var type = $('#frequency' + Id).val(); 
+   
+    if ($('#pNo' + Id).text().trim() === '1st')
+    {     
       pNo = 1;
-    else if ($('#pNo' + Id).html() == '2nd')
+    }
+    else if ($('#pNo' + Id).html() === '2nd')
+    {
       pNo = 2;
+    }
 
     this.shipmasterService.GetEstimatedDate(jobForcastId, frequency, pNo, type)
       .subscribe((response) => {      
         if(frequency.trim()=='Hours')
         $('#estimation' + Id).text('Max limit(hrs): ' + response["data"]);
       else
-        $('#estimation' + Id).text('Max limit(days): ' + response["data"]);
+        $('#estimation' + Id).text('Max limit(months): ' + response["data"]);
 
         if (response["data"].toString().includes('-')) {
           $('#postponeDate' + Id).on('focus', function () {
@@ -4164,15 +4168,33 @@ loadLazyData(event: any) {
       var jobForcastId = $(this).find("b:first").html();
       var vesselId = $(this).find("strong:first").html();
       if (shipComponentJobLinkId > 0) {
-        if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
+
+     if (parseInt($('#postponeFreq' + shipComponentJobLinkId).val()) > parseInt($('#estimation' + shipComponentJobLinkId).html().split(':')[1])) {
+      this.swal.info('Postpone interval cannot exceed max limit.')
+      $('#postponeFreq' + shipComponentJobLinkId).val('');
+    }
+    else  if (parseInt($('#postponeFreq' + shipComponentJobLinkId).val()) <= parseInt($('#fr' + shipComponentJobLinkId).html())) {
+      this.swal.info('The postpone interval must be equal to or greater than the frequency')
+      $('#postponeFreq' + shipComponentJobLinkId).val('');
+    }
+                
+     else  if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
           flag = 'Remarks Missing';
           return;
         }
+
+
+        
         // else if ($('#frequency' + shipComponentJobLinkId).val() == 'Frequency' && ($('#postponeFreq' + shipComponentJobLinkId).val() == undefined || $('#postponeFreq' + shipComponentJobLinkId).val() == '')) {
         //   flag = 'Frequency Missing';
         //   return;
         // }
         else if ($('#frequency' + shipComponentJobLinkId).val() == 'Date' && ($('#postponeDate' + shipComponentJobLinkId).val() == undefined || $('#postponeDate' + shipComponentJobLinkId).val() == '')) {
+          flag = 'Frequency Missing';
+          return;
+        }
+
+        else if ($('#frequency' + shipComponentJobLinkId).val() == 'Frequency' && ($('#postponeFreq' + shipComponentJobLinkId).val() == undefined || $('#postponeFreq' + shipComponentJobLinkId).val() == '')) {
           flag = 'Frequency Missing';
           return;
         }
@@ -4235,6 +4257,18 @@ loadLazyData(event: any) {
       }
     }
   }
+
+  onInput(Id) {
+    if (parseInt($('#postponeFreq' + Id).val()) > parseInt($('#estimation' + Id).html().split(':')[1])) {
+      this.swal.info('Postpone interval cannot exceed max limit.')
+      $('#postponeFreq' + Id).val('');
+    }
+    else  if (parseInt($('#postponeFreq' + Id).val()) <= parseInt($('#fr' + Id).html())) {
+      this.swal.info('The postpone interval must be equal to or greater than the frequency')
+      $('#postponeFreq' + Id).val('');
+    }
+  }
+
   completeJob(shipComponentJobLinkId, workOrderId, jsa, jsaFilled) {
     //  alert(this.aaaa)
     if (jsa == true && jsaFilled != true) {
@@ -4295,13 +4329,7 @@ loadLazyData(event: any) {
       return true;
   }
 
-  onInput(Id) {
-    if (parseInt($('#postponeFreq' + Id).val()) > parseInt($('#estimation' + Id).html().split(':')[1])) {
-      this.swal.info('Postpone interval cannot exceed max limit.')
-      $('#postponeFreq' + Id).val('');
-    }
 
-  }
 
   JSAsubmit() {
     var flag;

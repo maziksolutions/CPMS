@@ -101,7 +101,7 @@ export class AddDefectManagementComponent implements OnInit {
       actionToRectify: [''],
       actionToPrevent: [''],
       shipComponentId: [''],
-      shipComponentName: [''],
+      shipComponentName: ['', [Validators.required]],
       site: [''],
       defectClassificationId: ['', [Validators.required]],
       otherSeverities: [''],
@@ -284,27 +284,25 @@ export class AddDefectManagementComponent implements OnInit {
 
   fillTargetDate() {
     if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
-     
+
       this.targetDate = new Date(this.dfm.identifiedDate.value);
-     
-      if (this.isCritical == true || this.isSignificant == true) {           
-       
-        if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30)))> new Date(this.dfm.targetDate.value))
-          {           
-             this.maxTargetDate = this.targetDate;              
-          } 
-          else
-          {           
-           this.maxTargetDate =this.targetDate;  
-           this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD")); 
-          }       
+
+      if (this.isCritical == true || this.isSignificant == true) {
+
+        if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30))) > new Date(this.dfm.targetDate.value)) {
+          this.maxTargetDate = this.targetDate;
+        }
+        else {
+          this.maxTargetDate = this.targetDate;
+          this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
+        }
       }
       else {
         this.targetDate.setDate(new Date(this.targetDate.getDate() + 90));
-        this.maxTargetDate = this.targetDate;  
-        this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));     
-      }     
-     
+        this.maxTargetDate = this.targetDate;
+        this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
+      }
+
     }
   }
   loadRights() {
@@ -383,6 +381,17 @@ export class AddDefectManagementComponent implements OnInit {
           if (response.data.shipComponentId != null) {
             this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
           }
+          else {
+            this.dfm.shipComponentName.setValue('Not Applicable');
+          }
+
+          if (response.data.isCritical == true) {
+            this.isCritical = true;
+          }
+          else {
+            this.isCritical = false;
+          }
+
           this.IsDeleted = response.data.isDeleted;
           this.DefectStatus = response.data.defectStatus;
           this.UserRoleId = response.data.userRoleId;
@@ -557,8 +566,9 @@ export class AddDefectManagementComponent implements OnInit {
       this.defectForm.controls.vesselId.setValue(this.patchVesselId);
     }
     this.defectForm.controls.type.setValue('Defect');
+
     this.defectForm.controls.isCritical.setValue(this.isCritical);
-     
+
     formData.append('data', JSON.stringify(this.defectForm.value));
     this.loader.start();
     this.shipmasterService.AddDefectData(formData)
@@ -605,6 +615,31 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
 
+  // searchComponents($event: any) {
+  //   if (this.dfm.vesselId.value == '') {
+  //     this.swal.error('Please select vessel');
+  //     return;
+  //   }
+
+  //   this.shipmasterService.loadComponentautodata($event.query, this.dfm.vesselId.value).subscribe(
+  //     (response) => {
+  //       this.selected = response;
+  //     }
+  //   );
+  // }
+
+  // getEngPosts(event) {
+  //   this.dfm.shipComponentId.setValue(event.shipComponentId);
+  //   this.defectForm.controls.shipComponentId.setValue(event.shipComponentId);
+  //   // this.defectForm.controls.shipComponentName.setValue(ShipComponetName.shiComponentCode+'-'+ShipComponetName.shipComponentName);
+  //   this.selectedCompoCode = event.shipComponentCode + '-' + event.shipComponentName;
+  //   this.isCritical = event.isCritical;  
+  //   if (event.isCritical) {
+  //     this.fillTargetDate();
+  //   }
+
+  // }
+
   searchComponents($event: any) {
     if (this.dfm.vesselId.value == '') {
       this.swal.error('Please select vessel');
@@ -613,22 +648,50 @@ export class AddDefectManagementComponent implements OnInit {
 
     this.shipmasterService.loadComponentautodata($event.query, this.dfm.vesselId.value).subscribe(
       (response) => {
+        // Remove existing 'NA' if somehow already present
+        response = response.filter(item => item.shipComponentDetails !== 'Not Applicable');
+
+        // Add 'NA' at the top
+        response.unshift({
+          shipComponentId: null,
+          shipComponentCode: 'Not Applicable',
+          shipComponentName: 'Not Applicable',
+          shipComponentDetails: 'Not Applicable',
+          isCritical: false
+        });
+
         this.selected = response;
       }
     );
   }
 
+
   getEngPosts(event) {
+    if (event.shipComponentDetails === 'Not Applicable') {
+      this.dfm.shipComponentId.setValue(null);
+      this.defectForm.controls.shipComponentId.setValue(null);
+      this.selectedCompoCode = 'Not Applicable';
+      this.isCritical = false;
+      return;
+    }
+
     this.dfm.shipComponentId.setValue(event.shipComponentId);
     this.defectForm.controls.shipComponentId.setValue(event.shipComponentId);
-    // this.defectForm.controls.shipComponentName.setValue(ShipComponetName.shiComponentCode+'-'+ShipComponetName.shipComponentName);
     this.selectedCompoCode = event.shipComponentCode + '-' + event.shipComponentName;
-    this.isCritical = event.isCritical;  
+    this.isCritical = event.isCritical;
+
     if (event.isCritical) {
       this.fillTargetDate();
     }
-
   }
+
+
+
+
+
+
+
+
   onSignificantChange(event: any): void {
     if (event.target.checked) {
       this.isSignificant = true;
