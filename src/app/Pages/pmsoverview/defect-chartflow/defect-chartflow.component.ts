@@ -222,8 +222,80 @@ updateFlag: boolean = false;
       }
     ]
   };
+
+ significantChartOptions: Highcharts.Options = {
+    chart: {
+      type: 'pie'
+    },
+    title: {
+      text: 'Donut Chart Example'
+    },
+    plotOptions: {
+      pie: {
+        innerSize: '50%',
+        dataLabels: {
+          enabled: true
+        }
+      }
+    },
+    exporting: {
+    enabled: true , // <-- this enables the context menu
+     buttons: {
+    contextButton: {
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+    }
+  }
+  },
+    series: [
+      {
+        name: 'Data',
+        type: 'pie',
+        data: [
+          ['A', 30],
+          ['B', 50],
+          ['C', 20]
+        ]
+      }
+    ]
+  };
+criticalChartOptions: Highcharts.Options = {
+    chart: {
+      type: 'pie'
+    },
+    title: {
+      text: 'Donut Chart Example'
+    },
+    plotOptions: {
+      pie: {
+        innerSize: '50%',
+        dataLabels: {
+          enabled: true
+        }
+      }
+    },
+    exporting: {
+    enabled: true , // <-- this enables the context menu
+     buttons: {
+    contextButton: {
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+    }
+  }
+  },
+    series: [
+      {
+        name: 'Data',
+        type: 'pie',
+        data: [
+          ['A', 30],
+          ['B', 50],
+          ['C', 20]
+        ]
+      }
+    ]
+  };
+
   dataSource:any;
-dataSourceReason:any;dataSourceSeverity:any;
+dataSourceReason:any;dataSourceSeverity:any;dataSourceSignificant:any;dataSourceCritical:any;
 pieChartSearchForm:FormGroup;platformId = inject(PLATFORM_ID);
 @ViewChild('myChart') chartComponent: any;
 targetLoc: string;FleetId:any;
@@ -314,51 +386,25 @@ if (environment.location == 'Vessel') {
       }
     }
 
-    this.loadVessels();
     // this.VesselId = localStorage.getItem('searchVessel');  
     this.SearchData();
-    this.loadDefects();
-    this.loadReason();
     this.loadCategory();
     
+    //#region  pieChart
 this.loadPieChartDataByDefectType('Defect Category');
 this.loadPieChartDataByTrend();
 this.loadPieChartDataBySeverity();
+this.loadPieChartDataBySignificant();
+this.loadPieChartDataByCritical();
 
+
+//#endregion
   }
 
   get sfm() { return this.searchForm.controls };
   get sfm1() { return this.searchForm1.controls };
 get sfmpc() { return this.pieChartSearchForm.controls };
 get bfm() { return this.barChartSearchForm.controls };
-  //#region  Vessle Multi-Select-Dropdown
-
-  onvesselSelect(event: any) {
-    let isSelect = event.vesselId;
-    if (isSelect) {
-      this.selectVessel.push(event.vesselId);
-    }
-  }
-
-  onVesselSelectAll(event: any) {
-    if (event)
-      this.selectVessel = event.map((x: { vesselId: any; }) => x.vesselId);
-  }
-
-  onVesselDeSelect(event: any) {
-    let rindex = this.selectVessel.findIndex(vesselId => vesselId == event.vesselId);
-    if (rindex != -1) {
-      this.selectVessel.splice(rindex, 1)
-    }
-  }
-
-  onVesselDeSelectAll(event: any) {
-    this.selectVessel.length = 0;
-    // this.selectedCountries.splice(0, this.selectedCountries.length);
-  }
-
-
-  //#endregion
 
   
   
@@ -382,192 +428,6 @@ get bfm() { return this.barChartSearchForm.controls };
     });
   }
 
-
-//   buildChart(rows: any) {
-    
-//   // Always ensure rows is array
-//   const dataArray = Array.isArray(rows) ? rows : [rows];
-//   const documentStyle = getComputedStyle(document.documentElement);
-
-//    this.options = {
-//     // responsive: true,
-//     // maintainAspectRatio: false,
-//     plugins: {
-//       legend: {
-//         position: 'top',
-//         labels: {
-//           boxWidth: 12
-//         }
-//       }
-//     },
-//     // layout: {
-//     //   padding: {
-//     //     left: 0   // 👈 left align karega
-//     //   }
-//     // },
-//     scales: {
-//       x: {
-//         ticks: {
-//           // autoSkip: false,
-//           // maxRotation: 0,   // 👈 labels seedhe
-//           // minRotation: 0,
-//           callback: function (val: any, index: number) {
-//             const label = this.getLabelForValue(val);
-//             // Agar label bahut lamba hai to split karke wrap
-//             return label.split(/[\s-]+/); 
-//           }
-//         }
-//       },
-//       y: {
-//         beginAtZero: true
-//       }
-//     }
-//   };
-
-//   // Labels and datasets ke arrays
-//   const labels: string[] = [];
-//   const category: any[] = [];
-//   const malfunction: any[] = [];
-//   const leak: any[] = [];
-//   const others: any[] = [];
-//   const humanError: any[] = [];
-//   const corrosion: any[] = [];
-//   const damage: any[] = [];
-//   const vibration: any[] = [];
-//   const automation: any[] = [];
-//   const blockage: any[] = [];
-//   const wearTear: any[] = [];
-//   const rEPLACEMENT: any[] = [];
-//   const total: any[] = [];
-
-
-//   // Loop through rows
-
-// const parsedData = JSON.parse(dataArray[0]);
-
-//       // Create datasource1 for table
-//     // this.datasource1 = parsedData.map((x: any) => {
-//     //   return {
-//     //     CategoryName: x.CategoryName,
-//     //     Malfunction: x.Malfunction,
-//     //     Leak: x.Leak,
-//     //     Others: x.Others,
-//     //     HumanError: x["Human Error"],
-//     //     Corrosion: x.Corrosion,
-//     //     Damage: x.Damage,
-//     //     Vibration: x.Vibration,
-//     //     Automation: x.Automation,
-//     //     Blockage: x.Blockage,
-//     //     WearTear: x["Wear & Tear"],
-//     //     REPLACEMENT: x.REPLACEMENT
-//     //   };
-//     // });
-
-
-//   const labelss = parsedData.map((x: any) => x.CategoryName);
-
-//   // sab keys nikalo (CategoryName ke alawa)
-//   const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
-
-//   const colors = [
-//     '--blue-500',
-//     '--pink-500',
-//     '--green-500',
-//     '--yellow-500',
-//     '--purple-500',
-//     '--orange-500',
-//     '--cyan-500',
-//     '--teal-500',
-//     '--red-500',
-//     '--indigo-500',
-//     '--black-500'
-//   ];
-
-//     const datasets = allKeys.map((key, index) => {
-//     return {
-//       label: key,   // 👈 ab static nahi, key ka naam aa jayega
-//       data: parsedData.map((x: any) => x[key] ?? 0),
-//       backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
-//     };
-//   });
-
-//     this.datasource = {
-//     labels: labelss,
-//     datasets: datasets
-//   };
-
-
-
-//   // Table datasource (row-wise total)
-//   this.datasource1 = parsedData.map((x: any) => {
-//     const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-//     return {
-//       CategoryName: x.CategoryName,
-//       ...x,
-//       Total: rowTotal
-//     };
-//   });
-
-//   this.grandTotal = {};
-//     allKeys.forEach(key => {
-//   this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
-// });
-
-//     this.grandTotal.Total = allKeys.reduce(
-//       (sum, key) => sum + (this.grandTotal[key] ?? 0), 0
-//     );
-
-//     this.grandTotal.CategoryName = 'Grand Total';
-
-    
-
-//     this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
-
-//     this.datasource1.push(this.grandTotal);
-
-//     console.log("!!!!!!!!!!!!!",this.grandTotal)
-  
-
-//   this.datasource1 = parsedData.map((x: any) => {
-    
-//  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-//   return {
-//     CategoryName: x.CategoryName,
-//     Malfunction: x.Malfunction ?? 0,
-//     Leak: x.Leak ?? 0,
-//     Others: x.Others ?? 0,
-//     HumanError: x["Human Error"] ?? 0,
-//     Corrosion: x.Corrosion ?? 0,
-//     Damage: x.Damage ?? 0,
-//     Vibration: x.Vibration ?? 0,
-//     Automation: x.Automation ?? 0,
-//     Blockage: x.Blockage ?? 0,
-//     WearTear: x["Wear & Tear"] ?? 0,
-//     REPLACEMENT: x.REPLACEMENT ?? 0,
-//     Total: rowTotal,
-//   };
-//   }); 
-//   // for (const x of parsedData) {
-//   //   labels.push(
-//   //     `${x.CategoryName}-${x.Malfunction}-${x.Leak}-${x.Others}-${x["Human Error"] ?? 0}-${x.Corrosion}-${x.Damage}-${x.Vibration}-${x.Automation}-${x.Blockage}-${x["Wear & Tear"] ?? 0}-${x.REPLACEMENT}`
-//   //   );
-
-//   //   category.push(x.CategoryName);
-//   //   malfunction.push(x.Malfunction);
-//   //   leak.push(x.Leak);
-//   //   others.push(x.Others);
-//   //   // humanError.push(x.HumanError);
-//   //   humanError.push(x["Human Error"] ?? 0);
-//   //   corrosion.push(x.Corrosion);
-//   //   damage.push(x.Damage);
-//   //   vibration.push(x.Vibration);
-//   //   automation.push(x.Automation);
-//   //   blockage.push(x.Blockage);
-//   //   wearTear.push(x["Wear & Tear"] ?? 0);
-//   //   rEPLACEMENT.push(x.REPLACEMENT);
-//   // }
-
-//   }
     
   getColor(index: number, documentStyle: CSSStyleDeclaration): string {
     const colors = [
@@ -578,19 +438,6 @@ get bfm() { return this.barChartSearchForm.controls };
     return documentStyle.getPropertyValue(colors[index % colors.length]);
   }
 
-  loadReason() {
-    this.typemasterService.getReasonMasters(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.reasonss = response.data;
-        } else {
-          this.reasonss = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
 
   loadCategory() {
     this.typemasterService.getCategories(0)
@@ -607,39 +454,6 @@ get bfm() { return this.barChartSearchForm.controls };
         })
   }
 
-  loadDefects() {
-    this.unitmaster.getDefectTypes(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.defectss = response.data;
-        } else {
-          this.defectss = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
-
-  loadVessels() {
-    var vesselList = localStorage.getItem('vesselList')?.split(',');
-    this.vesselManagementService.getVessels(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.vesselss = response.data.filter(
-            function (e) {
-              return this.indexOf(e) < 0;
-            },
-            vesselList
-          );
-        } else {
-          this.vesselss = [];
-        }
-      },
-        (error) => {
-          console.log(error);
-        })
-  }
 
   LoadKPITrend(data: any[]) {
   
@@ -792,7 +606,119 @@ get bfm() { return this.barChartSearchForm.controls };
 
   }
 
+  SearchData() {
+    if(this.bfm.sourceType.value=="Reason" && this.bfm.columnType.value=="Reason"){
+      this.swal.error("Do not select the same value in both SourceType and ColumnType.");
+      return;
+    }
 
+    if(this.bfm.sourceType.value == "" || this.bfm.sourceType.value == null || this.bfm.sourceType.value == "0")
+    {
+      this.swal.error("Please select the SourceType");
+      return;
+    }
+
+    if(this.bfm.columnType.value == "" || this.bfm.columnType.value == null || this.bfm.columnType.value == "0")
+    {
+      this.swal.error("Please select the Reason");
+      return;
+    }
+
+    if(this.bfm.fromDate.value == "" || this.bfm.fromDate.value == null)
+    {
+      this.swal.error("Please select the from date");
+      return;
+    }
+
+    if(this.bfm.toDate.value == "" || this.bfm.toDate.value == null)
+    {
+      this.swal.error("Please select the to date");
+      return;
+    }
+
+    this.shipmasterService.getDefectChartData(this.barChartSearchForm.value).subscribe((response: any) => {
+
+  let rows = response.data;
+ 
+  const parsed = typeof rows[0] === 'string' ? JSON.parse(rows[0]) : rows;
+
+  this.datasourceBar = parsed;
+  this.columns = this.datasourceBar.length ? Object.keys(this.datasourceBar[0]) : [];
+
+   const hasData = this.datasourceBar.some(row => {
+        return Object.keys(row)
+          .filter(k => k !== 'CategoryName')
+          .some(key => (row[key] ?? 0) > 0);
+      });
+
+  if (hasData) {
+        this.buildChart(this.datasourceBar); 
+      } 
+      else {        
+          this.datasource1 = [];   
+          this.columns = []; 
+          this.grandTotal = []; 
+          this.datasourceBar = [];    
+          this.data = { labels: [], datasets: [] };
+      }
+});
+
+  }
+    
+buildChart(rows: any[]) {
+  const parsedData = Array.isArray(rows) ? rows : [rows];
+  if (!parsedData.length) return;
+
+  const labels = parsedData.map((x: any) => x.CategoryName ?? x.DefectType?? x.ReasonName?? x.Equipment);
+  const allKeys = Object.keys(parsedData[0]).filter(
+    k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName'&& k !== 'Equipment'
+  );
+  const documentStyle = getComputedStyle(document.documentElement);
+  // const cssColorVars = [
+  //   '--blue-500', '--pink-500', '--green-500', '--yellow-500',
+  //   '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
+  //   '--red-500', '--indigo-500', '--black-500'
+  // ];
+
+  const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
+    type: 'column',
+    name: key,
+    data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
+    // color: documentStyle.getPropertyValue(cssColorVars[idx % cssColorVars.length]).trim(),
+    stack: 'defects'
+  }));
+
+  // Replace categories and series
+  (this.barOptions.xAxis as Highcharts.XAxisOptions).categories = labels;
+  this.barOptions.series = [...seriesData];
+  // Trigger chart update
+  this.updateFlag = false;
+  setTimeout(() => {
+    this.updateFlag = true;
+  }, 0);
+
+  // Table datasource
+  this.datasource1 = parsedData.map((x: any) => {
+    const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
+    return { ...x, Total: rowTotal };
+  });
+
+  // Grand Total row
+  this.grandTotal = {};
+  allKeys.forEach(key => {
+    this.grandTotal[key] = parsedData.reduce((sum, x) => sum + (x[key] ?? 0), 0);
+  });
+  this.grandTotal.Total = this.datasource1.reduce((sum, r) => sum + (r.Total ?? 0), 0);
+  this.grandTotal.CategoryName = 'Grand Total';
+  this.grandTotal.DefectType = 'Grand Total';
+
+  this.datasource1.push(this.grandTotal);
+}
+
+ getChartWidth() {
+  const labelsCount = this.datasourceBar?.labels?.length || 0;
+  return (labelsCount * 75) + 'px';
+}
 
 //#region  Pie Chart
 
@@ -915,7 +841,96 @@ loadPieChartDataByTrend() {
           type: 'pie'
         },
         title: {
-          text: 'Defects by Severity'
+          text: 'Defects by Classification'
+        },
+        plotOptions: {
+          pie: {
+            innerSize: '50%',
+            dataLabels: {
+              enabled: true,
+              format: '{point.name}: {point.y:.2f}%'
+            }
+          }
+        },
+        tooltip: {
+          pointFormat: '{series.name}: <b>{point.y:.2f}%</b>'
+        },
+        series: [{
+          type: 'pie',
+          // name: 'Defect Share',
+          data: chartData
+        }]
+      };
+    });
+  }
+
+
+loadPieChartDataBySignificant() {
+  this.pieChartSearchForm.controls.type.setValue('Significant');
+  this.VesselId = localStorage.getItem('searchVessel');
+      this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
+    this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
+      const rawData = response.data;
+      this.dataSourceSignificant  = response.data;
+       this.pieChartSearchForm.controls.type.setValue('Defect Category');
+      const chartData = rawData
+        .filter(item => item.categoryName !== 'Total')
+        .map(item => ({
+          name: item.categoryName || 'Unknown',
+          y: item.percentage
+        }));
+
+      this.significantChartOptions = {
+        chart: {
+          type: 'pie'
+        },
+        title: {
+          text: 'Defects by Significant'
+        },
+        plotOptions: {
+          pie: {
+            innerSize: '50%',
+            dataLabels: {
+              enabled: true,
+              format: '{point.name}: {point.y:.2f}%'
+            }
+          }
+        },
+        tooltip: {
+          pointFormat: '{series.name}: <b>{point.y:.2f}%</b>'
+        },
+        series: [{
+          type: 'pie',
+          // name: 'Defect Share',
+          data: chartData
+        }]
+      };
+    });
+  }
+
+  loadPieChartDataByCritical() {
+  this.pieChartSearchForm.controls.type.setValue('Critical');
+  this.VesselId = localStorage.getItem('searchVessel');
+      this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
+    this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
+      const rawData = response.data;
+      this.dataSourceCritical  = response.data;
+       this.pieChartSearchForm.controls.type.setValue('Defect Category');
+      const chartData = rawData
+        .filter(item => item.categoryName !== 'Total')
+        .map(item => ({
+          name: item.categoryName || 'Unknown',
+          y: item.percentage
+        }));
+
+      this.criticalChartOptions = {
+        chart: {
+          type: 'pie'
+        },
+        title: {
+          text: 'Defects by Critical'
         },
         plotOptions: {
           pie: {
@@ -956,417 +971,5 @@ this.loadPieChartDataByDefectType(this.sfmpc.type.value);
 
 //#endregion
 
-  SearchData() {
-    if(this.bfm.sourceType.value=="Reason" && this.bfm.columnType.value=="Reason"){
-      this.swal.error("Do not select the same value in both SourceType and ColumnType.");
-      return;
-    }
 
-    if(this.bfm.sourceType.value == "" || this.bfm.sourceType.value == null || this.bfm.sourceType.value == "0")
-    {
-      this.swal.error("Please select the SourceType");
-      return;
-    }
-
-    if(this.bfm.columnType.value == "" || this.bfm.columnType.value == null || this.bfm.columnType.value == "0")
-    {
-      this.swal.error("Please select the Reason");
-      return;
-    }
-
-    if(this.bfm.fromDate.value == "" || this.bfm.fromDate.value == null)
-    {
-      this.swal.error("Please select the from date");
-      return;
-    }
-
-    if(this.bfm.toDate.value == "" || this.bfm.toDate.value == null)
-    {
-      this.swal.error("Please select the to date");
-      return;
-    }
-
-    this.shipmasterService.getDefectChartData(this.barChartSearchForm.value).subscribe((response: any) => {
-
-  let rows = response.data;
- 
-  const parsed = typeof rows[0] === 'string' ? JSON.parse(rows[0]) : rows;
-
-  this.datasourceBar = parsed;
-  this.columns = this.datasourceBar.length ? Object.keys(this.datasourceBar[0]) : [];
-
-   const hasData = this.datasourceBar.some(row => {
-        return Object.keys(row)
-          .filter(k => k !== 'CategoryName')
-          .some(key => (row[key] ?? 0) > 0);
-      });
-
-  if (hasData) {
-        this.buildChart(this.datasourceBar); 
-      } 
-      else {        
-          this.datasource1 = [];   
-          this.columns = []; 
-          this.grandTotal = []; 
-          this.datasourceBar = [];    
-          this.data = { labels: [], datasets: [] };
-      }
-});
-
-  }
-// buildChart(rows: any) {
-//   const parsedData = Array.isArray(rows) ? rows : [rows]; 
-//      this.options = {
-//      responsive: true,
-//     // maintainAspectRatio: false,
-//     plugins: {
-//       legend: {
-//         position: 'top',
-//         labels: {
-//           boxWidth: 12
-//         }
-//       }
-//     },
-//     // layout: {
-//     //   padding: {
-//     //     left: 0   // 👈 left align karega
-//     //   }
-//     // },
-//     scales: {
-//       x: {
-//         ticks: {
-//           autoSkip: true,
-//           maxRotation: 0,   // 👈 labels seedhe
-//           minRotation: 0,
-//           callback: function (val: any, index: number) {
-//             const label = this.getLabelForValue(val);
-//             // Agar label bahut lamba hai to split karke wrap
-//             return label.split(/[\s-]+/); 
-//           }
-//         }
-//       },
-//       y: {
-//         beginAtZero: true
-//       }
-//     }
-//   };
-//   const labelss = parsedData.map((x: any) => x.CategoryName ?? x.DefectType);
-// //  const labelss1 = parsedData.map((x: any) => x.DefectType);
-  
-//   const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName' && k !== 'DefectType');
-
-//   const documentStyle = getComputedStyle(document.documentElement);
-//   const colors = [
-//     '--blue-500', '--pink-500', '--green-500', '--yellow-500',
-//     '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
-//     '--red-500', '--indigo-500', '--black-500'
-//   ];
-
-//   const datasets = allKeys.map((key, index) => {
-//     return {
-//       label: key,
-//       data: parsedData.map((x: any) => x[key] ?? 0),
-//       backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
-//     };
-//   });
-
-//   this.datasourceBar = {
-//     labels: labelss,
-//     datasets: datasets
-//   };
-//   this.data = { labels: labelss, datasets: datasets };
-
-
-// //  this.columns = Object.keys(this.datasource1[0]).filter(c => c !== "CategoryName");
-
-
-
-
-//   // Table datasource
-//   this.datasource1 = parsedData.map((x: any) => {
-    
-//     const rowTotal = allKeys.reduce((sum, key) => {
-//   const value = x[key];
-//   return sum + (typeof value === 'number' ? value : 0);
-// }, 0);
-//     return { ...x, Total: rowTotal };
-//   });
-
-//   // Grand Total row
-
-//   this.grandTotal = {};
-//   allKeys.forEach(key => {
-//     this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
-//   });
-  
-//   this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
-//   this.grandTotal.CategoryName = "Grand Total";
-//   this.grandTotal.DefectType = "Grand Total";
-//   this.datasource1.push(this.grandTotal);
-
-  
-// //   this.datasource1 = parsedData.map((x: any) => {
-    
-// //  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-// //   return {
-// //     CategoryName: x.CategoryName,
-// //     Malfunction: x.Malfunction ?? 0,
-// //     Leak: x.Leak ?? 0,
-// //     Others: x.Others ?? 0,
-// //     HumanError: x["Human Error"] ?? 0,
-// //     Corrosion: x.Corrosion ?? 0,
-// //     Damage: x.Damage ?? 0,
-// //     Vibration: x.Vibration ?? 0,
-// //     Automation: x.Automation ?? 0,
-// //     Blockage: x.Blockage ?? 0,
-// //     WearTear: x["Wear & Tear"] ?? 0,
-// //     REPLACEMENT: x.REPLACEMENT ?? 0,
-// //     Total: rowTotal,
-// //   };
-// //   }); 
-
-
-// }
-
-
-//   buildChart(rows: any) {
-    
-//   // Always ensure rows is array
-//   const dataArray = Array.isArray(rows) ? rows : [rows];
-//   const documentStyle = getComputedStyle(document.documentElement);
-
-//    this.options = {
-//     // responsive: true,
-//     // maintainAspectRatio: false,
-//     plugins: {
-//       legend: {
-//         position: 'top',
-//         labels: {
-//           boxWidth: 12
-//         }
-//       }
-//     },
-//     // layout: {
-//     //   padding: {
-//     //     left: 0   // 👈 left align karega
-//     //   }
-//     // },
-//     scales: {
-//       x: {
-//         ticks: {
-//           // autoSkip: false,
-//           // maxRotation: 0,   // 👈 labels seedhe
-//           // minRotation: 0,
-//           callback: function (val: any, index: number) {
-//             const label = this.getLabelForValue(val);
-//             // Agar label bahut lamba hai to split karke wrap
-//             return label.split(/[\s-]+/); 
-//           }
-//         }
-//       },
-//       y: {
-//         beginAtZero: true
-//       }
-//     }
-//   };
-
-//   // Labels and datasets ke arrays
-//   const labels: string[] = [];
-//   const category: any[] = [];
-//   const malfunction: any[] = [];
-//   const leak: any[] = [];
-//   const others: any[] = [];
-//   const humanError: any[] = [];
-//   const corrosion: any[] = [];
-//   const damage: any[] = [];
-//   const vibration: any[] = [];
-//   const automation: any[] = [];
-//   const blockage: any[] = [];
-//   const wearTear: any[] = [];
-//   const rEPLACEMENT: any[] = [];
-//   const total: any[] = [];
-
-
-//   // Loop through rows
-
-// const parsedData = JSON.parse(dataArray[0]);
-
-//       // Create datasource1 for table
-//     // this.datasource1 = parsedData.map((x: any) => {
-//     //   return {
-//     //     CategoryName: x.CategoryName,
-//     //     Malfunction: x.Malfunction,
-//     //     Leak: x.Leak,
-//     //     Others: x.Others,
-//     //     HumanError: x["Human Error"],
-//     //     Corrosion: x.Corrosion,
-//     //     Damage: x.Damage,
-//     //     Vibration: x.Vibration,
-//     //     Automation: x.Automation,
-//     //     Blockage: x.Blockage,
-//     //     WearTear: x["Wear & Tear"],
-//     //     REPLACEMENT: x.REPLACEMENT
-//     //   };
-//     // });
-
-
-//   const labelss = parsedData.map((x: any) => x.CategoryName);
-
-//   // sab keys nikalo (CategoryName ke alawa)
-//   const allKeys = Object.keys(parsedData[0]).filter(k => k !== 'CategoryName');
-
-//   const colors = [
-//     '--blue-500',
-//     '--pink-500',
-//     '--green-500',
-//     '--yellow-500',
-//     '--purple-500',
-//     '--orange-500',
-//     '--cyan-500',
-//     '--teal-500',
-//     '--red-500',
-//     '--indigo-500',
-//     '--black-500'
-//   ];
-
-//     const datasets = allKeys.map((key, index) => {
-//     return {
-//       label: key,   // 👈 ab static nahi, key ka naam aa jayega
-//       data: parsedData.map((x: any) => x[key] ?? 0),
-//       backgroundColor: documentStyle.getPropertyValue(colors[index % colors.length])
-//     };
-//   });
-
-//     this.datasource = {
-//     labels: labelss,
-//     datasets: datasets
-//   };
-
-
-
-//   // Table datasource (row-wise total)
-//   this.datasource1 = parsedData.map((x: any) => {
-//     const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-//     return {
-//       CategoryName: x.CategoryName,
-//       ...x,
-//       Total: rowTotal
-//     };
-//   });
-
-//   this.grandTotal = {};
-//     allKeys.forEach(key => {
-//   this.grandTotal[key] = parsedData.reduce((sum: number, x: any) => sum + (x[key] ?? 0), 0);
-// });
-
-//     this.grandTotal.Total = allKeys.reduce(
-//       (sum, key) => sum + (this.grandTotal[key] ?? 0), 0
-//     );
-
-//     this.grandTotal.CategoryName = 'Grand Total';
-
-    
-
-//     this.grandTotal.Total = this.datasource1.reduce((s, r) => s + (r.Total ?? 0), 0);
-
-//     this.datasource1.push(this.grandTotal);
-
-//     console.log("!!!!!!!!!!!!!",this.grandTotal)
-  
-
-//   this.datasource1 = parsedData.map((x: any) => {
-    
-//  const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-//   return {
-//     CategoryName: x.CategoryName,
-//     Malfunction: x.Malfunction ?? 0,
-//     Leak: x.Leak ?? 0,
-//     Others: x.Others ?? 0,
-//     HumanError: x["Human Error"] ?? 0,
-//     Corrosion: x.Corrosion ?? 0,
-//     Damage: x.Damage ?? 0,
-//     Vibration: x.Vibration ?? 0,
-//     Automation: x.Automation ?? 0,
-//     Blockage: x.Blockage ?? 0,
-//     WearTear: x["Wear & Tear"] ?? 0,
-//     REPLACEMENT: x.REPLACEMENT ?? 0,
-//     Total: rowTotal,
-//   };
-//   }); 
-//   // for (const x of parsedData) {
-//   //   labels.push(
-//   //     `${x.CategoryName}-${x.Malfunction}-${x.Leak}-${x.Others}-${x["Human Error"] ?? 0}-${x.Corrosion}-${x.Damage}-${x.Vibration}-${x.Automation}-${x.Blockage}-${x["Wear & Tear"] ?? 0}-${x.REPLACEMENT}`
-//   //   );
-
-//   //   category.push(x.CategoryName);
-//   //   malfunction.push(x.Malfunction);
-//   //   leak.push(x.Leak);
-//   //   others.push(x.Others);
-//   //   // humanError.push(x.HumanError);
-//   //   humanError.push(x["Human Error"] ?? 0);
-//   //   corrosion.push(x.Corrosion);
-//   //   damage.push(x.Damage);
-//   //   vibration.push(x.Vibration);
-//   //   automation.push(x.Automation);
-//   //   blockage.push(x.Blockage);
-//   //   wearTear.push(x["Wear & Tear"] ?? 0);
-//   //   rEPLACEMENT.push(x.REPLACEMENT);
-//   // }
-
-//   }
-    
-buildChart(rows: any[]) {
-  const parsedData = Array.isArray(rows) ? rows : [rows];
-  if (!parsedData.length) return;
-
-  const labels = parsedData.map((x: any) => x.CategoryName ?? x.DefectType?? x.ReasonName);
-  const allKeys = Object.keys(parsedData[0]).filter(
-    k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName'
-  );
-  const documentStyle = getComputedStyle(document.documentElement);
-  // const cssColorVars = [
-  //   '--blue-500', '--pink-500', '--green-500', '--yellow-500',
-  //   '--purple-500', '--orange-500', '--cyan-500', '--teal-500',
-  //   '--red-500', '--indigo-500', '--black-500'
-  // ];
-
-  const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
-    type: 'column',
-    name: key,
-    data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
-    // color: documentStyle.getPropertyValue(cssColorVars[idx % cssColorVars.length]).trim(),
-    stack: 'defects'
-  }));
-
-  // Replace categories and series
-  (this.barOptions.xAxis as Highcharts.XAxisOptions).categories = labels;
-  this.barOptions.series = [...seriesData];
-  // Trigger chart update
-  this.updateFlag = false;
-  setTimeout(() => {
-    this.updateFlag = true;
-  }, 0);
-
-  // Table datasource
-  this.datasource1 = parsedData.map((x: any) => {
-    const rowTotal = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
-    return { ...x, Total: rowTotal };
-  });
-
-  // Grand Total row
-  this.grandTotal = {};
-  allKeys.forEach(key => {
-    this.grandTotal[key] = parsedData.reduce((sum, x) => sum + (x[key] ?? 0), 0);
-  });
-  this.grandTotal.Total = this.datasource1.reduce((sum, r) => sum + (r.Total ?? 0), 0);
-  this.grandTotal.CategoryName = 'Grand Total';
-  this.grandTotal.DefectType = 'Grand Total';
-
-  this.datasource1.push(this.grandTotal);
-}
-
- getChartWidth() {
-  const labelsCount = this.datasourceBar?.labels?.length || 0;
-  return (labelsCount * 75) + 'px';
-}
 }

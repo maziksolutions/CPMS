@@ -2392,9 +2392,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
       </th>
                       <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
                       <th style="width: 150px; text-wrap:  wrap;">Component</th>
+                      <th style="width: 130px;">Due Date</th>
                       <th style="width: 130px;">Completion Date</th>
                       <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
+                      <th style="width: 130px;">Responsibility</th>
                       <th>Completion Remarks&nbsp;
                         <input class="form-check-input" id=""  type="checkbox" (change)="copyCompletionRemarks($event)">&nbsp;
                           <small class="form-check-label text-bold-600"  for="">(Copy)</small>
@@ -2425,7 +2427,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         -{{planCrew.shipComponentCode}}
                       </td>
                       <td>
-                        <input type="date" [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
+                        <input type="date" #dueDate [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"dueDate"+planCrew.shipComponentJobLinkId}}'
+                          style="border: 1px solid red;" class="form-control form-small" onkeydown="return false;" disabled>
+                      </td>
+                      <td>
+                        <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
                           style="border: 1px solid red;" class="form-control form-small abcd" onkeydown="return false;" disabled>
                       </td>
                       <td style="padding-right: 14px !important;">
@@ -2446,11 +2452,25 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           </option>
                         </select>
                       </td>
+<td>
+                    <!-- <span id='{{"PrevRes"+planCrew.shipComponentJobLinkId}}'>{{planCrew.responisbility}}</span> -->
+                    <select class="m-l-5 form-control form-small form-select ggg"
+                      id='{{"responsibilities"+planCrew.shipComponentJobLinkId}}' disabled>
+                      <option value="0" disabled>Select Responsibility</option>
+                      <option value="{{planCrew.responsibilityId}}" selected="{{planCrew.responsibilityId}}">{{planCrew.userPosition}}</option>                      
+                      <option *ngFor="let item of responsibilities" value="{{item.userPositionId}}">
+                        {{item.positionName | titlecase}}
+                      </option>
+                    </select>
+                  </td>
+
+
+
                       <td style="padding-right: 14px !important;">
                         <textarea rows="1" id='{{"completionRemarks"+planCrew.shipComponentJobLinkId}}'
                           class="form-control m-l-5 abcd ggg completionRemarkss" disabled></textarea>
                       </td>
-                      <td style="padding-right: 11px !important;">
+                      <td style="padding-right: 11px !important;" *ngIf="CompletionDate.value>dueDate.value">
                         <textarea rows="1" style="border: 1px solid red; width: 95%;"
                           id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5 abcd ggg overDueRemarkss"
                           *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'" disabled></textarea>
