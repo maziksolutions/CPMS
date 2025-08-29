@@ -1,5 +1,4 @@
 <div class="card px-3 py-2 mb-1">
-  <!--/.bg-holder-->
 
   <div class="position-relative">
     <div class="row">
@@ -35,14 +34,16 @@
                     <form [formGroup]="barChartSearchForm">
                       <div class="d-flex gap-2">
                         <div class="col-sm">
-                          <label>Select Source Type</label>
+                          <label>Select Row Type</label>
                           <fieldset class="form-group mb-0">
                             <select class="form-select m-r-5 form-small" formControlName="sourceType"
                               style="width: 255px !important;">
-                              <option value="0" disabled>Select SourceType</option>
+                              <option value="0" disabled>Select Row Type</option>
                               <option value="Category">Category</option>
                               <option value="SubCategory">SubCategory</option>
                               <option value="Reason">Reason</option>
+                              <option value="Equipment">Equipment</option>
+                              
                             </select>
                           </fieldset>
                         </div>
@@ -51,9 +52,9 @@
                           <fieldset class="form-group mb-0">
                             <select class="form-select m-r-5 form-small" formControlName="columnType"
                               style="width: 255px !important;">
-                              <option value="0" disabled>Select Column</option>
+                              <option value="0" disabled>Select Column Type</option>
                               <option value="Reason">Reason</option>
-                              <option value="Severity">Severity</option>
+                              <option value="Classification">Classification</option>
 
                             </select>
                           </fieldset>
@@ -80,6 +81,11 @@
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i>
                             Search</button>
+                            <button class="btn btn-primary form-small m-r-5" (click)="resetSearch()"
+                            style="border-top-left-radius: .25rem; border-bottom-left-radius: .25rem" type="button"
+                            data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Reset"
+                            tooltipPosition="bottom" aria-label=""><i class="fa fa-eraser" aria-hidden="true"></i>
+                            Reset</button>
                         </div>
                       </div>
                       <!-- </div> -->
@@ -155,106 +161,18 @@
 
 
 
-<!--OLD Code 27.08.2025-->
 
-<!-- 
-            <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
-              dataKey="defectType" [resizableColumns]="true" responsiveLayout="stack"
-              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
-              <ng-template pTemplate="header">
-                <tr>
-                  <th>Number</th>
-                  <th *ngFor="let col of columns" pSortableColumn="{{col}}">
-                    {{ col }}
-                    <p-sortIcon [field]="col"></p-sortIcon>
-                    <p-columnFilter [field]="col" type="text" display="menu"></p-columnFilter>
-                  </th>
-                  <th>Total</th>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="body" let-data let-i="rowIndex">
-                <tr [ngClass]="{'font-bold': data.CategoryName === 'Grand Total'}"
-                  [ngStyle]="data.CategoryName === 'Grand Total' ? {'background-color':'antiquewhite'} : {}">
-
-                  <td>
-                    {{i + 1}}.
-                  </td>
-                  <td>
-                    {{data.CategoryName}}
-                  </td>
-                  <td>
-                    {{data.Malfunction}}
-                  </td>
-                  <td>
-                    {{data.Leak}}
-                  </td>
-                  <td>
-                    {{data.Others}}
-                  </td>
-                  <td>
-                    {{data.HumanError}}
-                  </td>
-                  <td>
-                    {{data.Corrosion}}
-                  </td>
-                  <td>
-                    {{data.Damage}}
-                  </td>
-                  <td>
-                    {{data.Vibration}}
-                  </td>
-                  <td>
-                    {{data.Automation}}
-                  </td>
-                  <td>
-                    {{data.Blockage}}
-                  </td>
-                  <td>
-                    {{data.WearTear}}
-                  </td>
-                  <td>
-                    {{data.REPLACEMENT}}
-                  </td>
-                  <td>
-                    {{data.Total}}
-                  </td>
-
-                </tr>
-              </ng-template>
+<div class="card h-lg-100">
+<highcharts-chart
+  [Highcharts]="Highcharts"
+  [options]="barOptions"
+  [(update)]="updateFlag"
+  [oneToOne]="true"
+  style="width: 100%; height: 500px; display: block;">
+</highcharts-chart>
 
 
-              <ng-template pTemplate="footer">
-                <tr style="font-weight:bold;">
-                  <td style="background-color: antiquewhite !important;"></td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.CategoryName }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Malfunction }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Leak }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Others }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal["Human Error"] }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal["Corrosion"] }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Damage }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Vibration }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Automation }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal.Blockage }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal["Wear & Tear"] }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal["REPLACEMENT"] }}</td>
-                  <td style="background-color: antiquewhite !important;">{{ grandTotal["Total"] }}</td>
-                </tr>
-              </ng-template>
-
-            </p-table>
- -->
-
-             <div style="width:100%">
-              <div [style.min-width]="getChartWidth()">
-                <p-chart 
-                  type="bar" 
-                  [data]="datasourceBar" 
-                  [options]="options" style="width:100%" >
-                </p-chart>
-              </div>
-            </div>
-
+                  </div>
           </div>
 
 
@@ -319,7 +237,7 @@
               <div class="row g-3">
                 <div class="col-lg-4">
                   <div class="card h-lg-100">
-                    <div class="table-responsive scrollbar" style="height: 29.5rem;">
+                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
                       <table #myTable class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
                         <thead>
                           <tr>
@@ -347,7 +265,7 @@
                 <div class="col-lg-8">
                   <div class="card h-lg-100">
                     <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions"
-                      style="width: 100%; height: 400px; display: block;"></highcharts-chart>
+                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
                   </div>
                 </div>
               </div>
@@ -368,7 +286,7 @@
               <div class="row g-3">
                 <div class="col-lg-4">
                   <div class="card h-lg-100">
-                    <div class="table-responsive scrollbar" style="height: 29.5rem;">
+                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
                       <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
                         <thead>
                           <tr>
@@ -395,7 +313,7 @@
                 <div class="col-lg-8">
                   <div class="card h-lg-100">
                     <highcharts-chart [Highcharts]="Highcharts" [options]="reasonChartOptions"
-                      style="width: 100%; height: 400px; display: block;"></highcharts-chart>
+                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
                   </div>
                 </div>
               </div>
@@ -405,8 +323,7 @@
                 <div class="col">
                   <h5 class="mb-0 text-primary position-relative">
                     <span
-                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
-                      Severity</span>
+                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Classification</span>
                     <span
                       class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
                   </h5>
@@ -415,12 +332,12 @@
               <div class="row g-3">
                 <div class="col-lg-4">
                   <div class="card h-lg-100">
-                    <div class="table-responsive scrollbar" style="height: 29.5rem;">
+                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
                       <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
                         <thead>
                           <tr>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Severity</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Classification</th>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
                             <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
                           </tr>
@@ -442,13 +359,105 @@
                 <div class="col-lg-8">
                   <div class="card h-lg-100">
                     <highcharts-chart [Highcharts]="Highcharts" [options]="severityChartOptions"
-                      style="width: 100%; height: 400px; display: block;"></highcharts-chart>
+                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
+                  </div>
+                </div>
+              </div>
+            </div>
+<div class="card-body py-3 px-0">
+              <div class="d-flex mb-3 mt-0">
+                <div class="col">
+                  <h5 class="mb-0 text-primary position-relative">
+                    <span
+                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Significant</span>
+                    <span
+                      class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
+                  </h5>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-lg-4">
+                  <div class="card h-lg-100">
+                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
+                      <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                        <thead>
+                          <tr>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Significant</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
+                            <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
+                          </tr>
+                        </thead>
+                        <tbody class="list">
+                          <tr *ngFor="let item of dataSourceSignificant, let i=index ,  let last = last"
+                            [ngClass]="last ? 'last-row' : ''">
+                            <td class="align-middle">{{i+1}}</td>
+                            <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
+                              {{item.categoryName}}</td>
+                            <td class="align-middle">{{item.defectCount}}</td>
+                            <td class="align-middle">{{item.percentage}}%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="card h-lg-100">
+                    <highcharts-chart [Highcharts]="Highcharts" [options]="significantChartOptions"
+                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
                   </div>
                 </div>
               </div>
             </div>
 
 
+            <div class="card-body py-3 px-0">
+              <div class="d-flex mb-3 mt-0">
+                <div class="col">
+                  <h5 class="mb-0 text-primary position-relative">
+                    <span
+                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Critical</span>
+                    <span
+                      class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
+                  </h5>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-lg-4">
+                  <div class="card h-lg-100">
+                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
+                      <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                        <thead>
+                          <tr>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Critical</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
+                            <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
+                          </tr>
+                        </thead>
+                        <tbody class="list">
+                          <tr *ngFor="let item of dataSourceCritical, let i=index ,  let last = last"
+                            [ngClass]="last ? 'last-row' : ''">
+                            <td class="align-middle">{{i+1}}</td>
+                            <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
+                              {{item.categoryName}}</td>
+                            <td class="align-middle">{{item.defectCount}}</td>
+                            <td class="align-middle">{{item.percentage}}%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="card h-lg-100">
+                    <highcharts-chart [Highcharts]="Highcharts" [options]="criticalChartOptions"
+                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>
