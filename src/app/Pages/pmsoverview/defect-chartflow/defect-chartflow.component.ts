@@ -458,40 +458,43 @@ get bfm() { return this.barChartSearchForm.controls };
     this.barChartSearchForm.controls.toDate.setValue(this.formattedToday); 
   }
 
- exportExcel(): void { 
-  
+exportExcel(): void {  
   var data = this.datasourceBar;
-  
+
   const parsedData = Array.isArray(data) ? data : [data];
   if (!parsedData.length) return;
 
-
+  
   let allKeys = Object.keys(parsedData[0]).filter(
     k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName' && k !== 'Equipment'
   );
- 
-  const useDefectType = parsedData[0].DefectType !== undefined && parsedData[0].DefectType !== null;
-  const useCategoryName = parsedData[0].CategoryName !== undefined && parsedData[0].CategoryName !== null;
-  const useReasonName = parsedData[0].ReasonName !== undefined && parsedData[0].ReasonName !== null;
-  const useEquipment = parsedData[0].Equipment !== undefined && parsedData[0].Equipment !== null;
-  
+
+
+  const useDefectType = 'DefectType' in parsedData[0];
+  const useCategoryName = 'CategoryName' in parsedData[0];
+  const useReasonName  = 'ReasonName' in parsedData[0];
+  const useEquipment   = 'Equipment' in parsedData[0];
+
   this.datasource1 = parsedData.map((x: any) => {
     const row: any = {};
-    
+
     if (useDefectType) {
-      row.DefectType = x.DefectType ?? '';
-    } else if (useCategoryName) {
+      row.DefectType = x.DefectType ?? ''; 
+    }
+    if (useCategoryName) {
       row.CategoryName = x.CategoryName ?? '';
-    } else if (useReasonName) {
+    }
+    if (useReasonName) {
       row.ReasonName = x.ReasonName ?? '';
-    } else if (useEquipment) {
+    }
+    if (useEquipment) {
       row.Equipment = x.Equipment ?? '';
     }
    
     allKeys.forEach(key => {
       row[key] = x[key] ?? 0;
     });
-    
+   
     row.Total = allKeys.reduce((sum, key) => sum + (x[key] ?? 0), 0);
 
     return row;
@@ -499,24 +502,19 @@ get bfm() { return this.barChartSearchForm.controls };
   
   this.grandTotal = {};
 
-  if (useDefectType) {
-    this.grandTotal.DefectType = 'Grand Total';
-  } else if (useCategoryName) {
-    this.grandTotal.CategoryName = 'Grand Total';
-  } else if (useReasonName) {
-    this.grandTotal.ReasonName = 'Grand Total';
-  } else if (useEquipment) {
-    this.grandTotal.Equipment = 'Grand Total';
-  }
+  if (useDefectType) this.grandTotal.DefectType = 'Grand Total';
+  if (useCategoryName) this.grandTotal.CategoryName = 'Grand Total';
+  if (useReasonName) this.grandTotal.ReasonName = 'Grand Total';
+  if (useEquipment) this.grandTotal.Equipment = 'Grand Total';
 
   allKeys.forEach(key => {
     this.grandTotal[key] = parsedData.reduce((sum, x) => sum + (x[key] ?? 0), 0);
   });
 
   this.grandTotal.Total = this.datasource1.reduce((sum, r) => sum + (r.Total ?? 0), 0);
-  
+
   this.datasource1.push(this.grandTotal);
- 
+
   data.forEach((item) => {
     delete item.id; 
     delete item.isDeleted; 
