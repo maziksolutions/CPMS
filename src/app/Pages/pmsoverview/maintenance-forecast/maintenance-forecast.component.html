@@ -321,7 +321,7 @@
                               <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge dueBorder fs--2" *ngIf="CompareDates(item.start,day.date) && 
                           item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;" (click)="FilterDirectByCalendar(day.date,'All','Due Job')">
                                  <a class="fw-bold" href="javascript:void(0)" class="m-r-5" >  {{item.badgeTotal}} </a>
-                                <span  (click)="filterTypeDirect(day.date,'All','Due Job')"> <i class="fas  fa-check-square text-warning font-13 m-r-5"  ></i></span>                             
+                                <span *ngIf="CheckCurrentDates(day.date)"  (click)="filterTypeDirect(day.date,'All','Due Job')"> <i class="fas  fa-check-square text-warning font-13 m-r-5"  ></i></span>                             
                               
                               </span>                             
                               <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge odBorder fs--2"
@@ -2274,9 +2274,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                     <tr>
                       <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
                       <th style="width: 150px; text-wrap:  wrap;">Component</th>
+                       <th style="width: 100px;">Due Date</th>
                       <th style="width: 130px;">Completion Date</th>
                       <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
+                      <th style="width: 130px;">Responsibility</th>
                       <th>Completion Remarks
                         <!-- <a class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted" [ngClass]="{'notvalid': isprocedureChecked==false}" href="#openProcedure" matTooltip="Maintenance procedure detail" type="button" data-bs-toggle="modal" 
                       aria-expanded="false"><i
@@ -2297,7 +2299,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         -{{planCrew.shipComponentCode}}
                       </td>
                       <td>
-                        <input type="date" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
+                        <input type="date" #dueDate [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"dueDate"+planCrew.shipComponentJobLinkId}}' class="form-control form-small" onkeydown="return false;" disabled>
+                      </td>
+                      <td>
+                        <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
                           style="border: 1px solid red;" class="form-control form-small abcd" onkeydown="return false;">
                       </td>
                       <td>
@@ -2320,6 +2325,17 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <!-- {{planCrew.maintenanceCause}} -->
                         <!-- <input type="date" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
                       </td>
+                      <td>
+                    <!-- <span id='{{"PrevRes"+planCrew.shipComponentJobLinkId}}'>{{planCrew.responisbility}}</span> -->
+                    <select class="m-l-5 form-control form-small form-select ggg"
+                      id='{{"responsibilities"+planCrew.shipComponentJobLinkId}}' disabled>
+                      <option value="0" disabled>Select Responsibility</option>
+                      <option value="{{planCrew.responsibilityId}}" selected="{{planCrew.responsibilityId}}">{{planCrew.userPosition}}</option>                      
+                      <option *ngFor="let item of responsibilities" value="{{item.userPositionId}}">
+                        {{item.positionName | titlecase}}
+                      </option>
+                    </select>
+                  </td>
                       <!-- <td>
                     <input type="number"  min="0" id='{{"timeTaken"+planCrew.shipComponentJobLinkId}}' class="form-control form-small">
                   </td> -->
@@ -2390,8 +2406,8 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
       </th>
                       <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
                       <th style="width: 150px; text-wrap:  wrap;">Component</th>
-                      <th style="width: 130px;">Due Date</th>
-                      <th style="width: 130px;">Completion Date</th>
+                      <th style="width: 100px;">Due Date</th>
+                      <th style="width: 120px;">Completion Date</th>
                       <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
                       <th style="width: 130px;">Responsibility</th>
@@ -2402,7 +2418,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         
                       </th>
                       <th>Overdue Remarks&nbsp;
-<input class="form-check-input" id=""  type="checkbox" (change)="copyOverdueRemarks($event)">&nbsp;
+                      <input class="form-check-input" id=""  type="checkbox" (change)="copyOverdueRemarks($event)">&nbsp;
                           <small class="form-check-label text-bold-600"  for="">(Copy)</small>
 
                       </th>
@@ -2424,9 +2440,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         {{planCrew.shipComponentName}}
                         -{{planCrew.shipComponentCode}}
                       </td>
+                      
                       <td>
-                        <input type="date" #dueDate [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"dueDate"+planCrew.shipComponentJobLinkId}}'
-                          style="border: 1px solid red;" class="form-control form-small" onkeydown="return false;" disabled>
+                        <input type="date" #dueDate [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"dueDate"+planCrew.shipComponentJobLinkId}}' class="form-control form-small" onkeydown="return false;" disabled>
                       </td>
                       <td>
                         <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'

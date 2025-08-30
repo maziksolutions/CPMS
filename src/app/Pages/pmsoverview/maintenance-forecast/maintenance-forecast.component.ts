@@ -5265,7 +5265,11 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
 
 
   //#endregions
-
+  CheckCurrentDates(Datdte) {  
+    var DateStart = new Date();
+    if (DateStart.getDate() == Datdte.getDate())
+      return true;
+  }
 
   CompareDates(DateStart, Datdte) {
     if (DateStart.getTime() == Datdte.getTime())
