@@ -137,13 +137,13 @@ font-weight: 600;
    
   } 
   .odBorder{
-    border: 2px solid #d51f1f!important;
+    border: 2px solid #ff6363!important;
      background-color:#fff !important;
       font-weight: bold !important;
      font-size: 10px !important;
   }
   .redDefect{
-    color:#d51f1f!important;
+    color: #ff6363!important;
     
   }
   ::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret {

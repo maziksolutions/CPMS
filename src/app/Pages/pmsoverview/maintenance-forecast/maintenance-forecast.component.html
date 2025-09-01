@@ -2220,7 +2220,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   </td>
                   <td>
                  <input type="date" id='{{"nextScheduleDate"+planCrew.shipComponentJobLinkId}}'
-                      class="form-control form-small abcd" style="border: 1px solid red;">
+                      class="form-control form-small abcd" style="border: 1px solid #ff6363;">
                   </td>
                 </tr>
               </table>
@@ -2241,7 +2241,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
 
   <div class="modal fade" id="openModalDirect" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-    aria-hidden="true">
+    aria-hidden="true" data-bs-backdrop="static">
     <div class="modal-dialog mt-6  modal-xl" role="document">
       <div class="modal-content border-0">
         <form (ngSubmit)="JobPlanDirect()" [formGroup]="JobPlanForm">
@@ -2274,7 +2274,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                     <tr>
                       <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
                       <th style="width: 150px; text-wrap:  wrap;">Component</th>
-                       <th style="width: 100px;">Due Date</th>
+                       <th style="width: 110px;">Due Date</th>
                       <th style="width: 130px;">Completion Date</th>
                       <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
@@ -2303,10 +2303,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       </td>
                       <td>
                         <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
-                          style="border: 1px solid red;" class="form-control form-small abcd" onkeydown="return false;">
+                          style="border: 1px solid #ff6363;" class="form-control form-small abcd" onkeydown="return false;">
                       </td>
                       <td>
-                        <input type="number" min="0" style="border: 1px solid red;"
+                        <input type="number" min="0" style="border: 1px solid #ff6363;"
                           *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
                           id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
                           class="form-control form-small m-l-5">
@@ -2344,7 +2344,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           class="form-control m-l-5 abcd"></textarea>
                       </td>
                       <td>
-                        <textarea rows="1" style="border: 1px solid red; width: 95%;"
+                        <textarea rows="1" style="border: 1px solid #ff6363; width: 95%;"
                           id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5 abcd"
                           *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'"></textarea>
                         <!-- <input type="text" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
@@ -2406,7 +2406,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
       </th>
                       <th style="width: 150px; text-wrap:  wrap;">Maintenance</th>
                       <th style="width: 150px; text-wrap:  wrap;">Component</th>
-                      <th style="width: 100px;">Due Date</th>
+                      <th style="width: 110px;">Due Date</th>
                       <th style="width: 120px;">Completion Date</th>
                       <th style="width: 150px;">Current Counter</th>
                       <th style="width: 130px;">Maintenance Cause</th>
@@ -2446,10 +2446,10 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       </td>
                       <td>
                         <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
-                          style="border: 1px solid red;" class="form-control form-small abcd" onkeydown="return false;" disabled>
+                          style="border: 1px solid #ff6363;" class="form-control form-small abcd" onkeydown="return false;" disabled>
                       </td>
                       <td style="padding-right: 14px !important;">
-                        <input type="number" min="0" style="border: 1px solid red;"
+                        <input type="number" min="0" style="border: 1px solid #ff6363;"
                           *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'"
                           id='{{"currentCounterReading"+planCrew.shipComponentJobLinkId}}'
                           class="form-control form-small m-l-5 ggg" disabled>
@@ -2485,7 +2485,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           class="form-control m-l-5 abcd ggg completionRemarkss" disabled></textarea>
                       </td>
                       <td style="padding-right: 11px !important;" *ngIf="CompletionDate.value>dueDate.value">
-                        <textarea rows="1" style="border: 1px solid red; width: 95%;"
+                        <textarea rows="1" style="border: 1px solid #ff6363; width: 95%;"
                           id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5 abcd ggg overDueRemarkss"
                           *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'" disabled></textarea>
                         <!-- <input type="text" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
@@ -2507,11 +2507,6 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
       </div>
     </div>
   </div>
-
-
-
-
-
 
 
   <div class="modal fade" id="openModalPostpone" tabindex="-1" role="dialog"
@@ -2616,7 +2611,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           placeholder="Interval" style="width: 40%; float: left;"
                           id='{{"postponeFreq"+planCrew.shipComponentJobLinkId}}' class="form-control form-small m-l-5">
                         <br>
-                        <label style="color: red; font-size: 11px; margin: 3px 10px; float: left;"
+                        <label style="color: #ff6363; font-size: 11px; margin: 3px 10px; float: left;"
                           id='{{"estimation"+planCrew.shipComponentJobLinkId}}'></label>
                       </td>
                       <td
