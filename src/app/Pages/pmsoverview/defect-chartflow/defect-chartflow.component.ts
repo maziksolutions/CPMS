@@ -50,13 +50,13 @@ barOptions: Highcharts.Options = {
   },
   tooltip: {
     shared: true,
-    formatter: function () {
-      let s = `<b>${this.x}</b><br/>`;
-      this.points?.forEach((point) => {
-        s += `<span style="color:${point.color}">\u25CF</span> ${point.series.name}: <b>${point.y}</b><br/>`;
-      });
-      return s;
-    }
+    // formatter: function () {
+    //   let s = `<b>${this.x}</b><br/>`;
+    //   this.points?.forEach((point) => {
+    //     s += `<span style="color:${point.color}">\u25CF</span> ${point.series.name}: <b>${point.y}</b><br/>`;
+    //   });
+    //   return s;
+    // }
   },
   plotOptions: {
     column: {
@@ -878,8 +878,8 @@ applyFilterPieChart(){
 
 clearSearchInputPieChart(){
 this.sfmpc.type.setValue('Defect Category');
-this.sfmpc.fromDate.setValue(null);
-this.sfmpc.toDate.setValue(null);
+this.sfmpc.fromDate.setValue(this.formattedSixMonthsAgo);
+this.sfmpc.toDate.setValue(this.formattedToday);
 this.loadPieChartDataByDefectType(this.sfmpc.type.value);
   this.loadPieChartDataByTrend();
   this.loadPieChartDataBySeverity();
