@@ -1673,11 +1673,11 @@
         <div class="col-xl-4 col-lg-12">
           <div class="float-end">
 
-             <button class="btn btn-danger form-small" *ngIf="['Component'].includes(type.value)" type="button"
+             <button class="btn btn-primary form-small" *ngIf="['Component'].includes(type.value)" type="button"
                             (click)="ClickOnAddToCart()" pTooltip="Add To Cart" tooltipPosition="bottom"
-                            data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-tasks text-primary"></i></button>
+                            data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-cart-plus"></i></button>
 
-                          <span class="m-r-5" *ngIf="['Component'].includes(type.value)">|</span>
+                          <span class="px-3" *ngIf="['Component'].includes(type.value)">|</span>
 
             <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title=""
               type="button" (click)="closeModalCompnentsLinkSpare()"><i class="fas fa-ban"></i></button>
