@@ -2277,14 +2277,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                        <th style="width: 110px;">Due Date</th>
                       <th style="width: 130px;">Completion Date</th>
                       <th style="width: 150px;">Current Counter</th>
-                      <th style="width: 130px;">Maintenance Cause</th>
-                      <th style="width: 130px;">Responsibility</th>
-                      <th>Completion Remarks
+                      <th style="width: 150px;">Maintenance Cause</th>
+                      <th style="width: 150px;">Responsibility</th>
+                      <th style="width: 150px;">Completion Remarks
                         <!-- <a class="mat-tooltip-trigger btn btn-primary mb-2 form-small ng-star-inserted" [ngClass]="{'notvalid': isprocedureChecked==false}" href="#openProcedure" matTooltip="Maintenance procedure detail" type="button" data-bs-toggle="modal" 
                       aria-expanded="false"><i
                       class="fas fa-cogs"></i></a> -->
                       </th>
-                      <th>Overdue Remarks</th>
+                      <th style="width: 150px;">Overdue Remarks</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2314,7 +2314,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                            <span *ngIf="planCrew.alternateFrequency>0 && planCrew.alternateFrequencyType=='Hourly'" id='{{"PrevCounter"+planCrew.shipComponentJobLinkId}}'><em>{{planCrew.currentCounterValue}}</em></span>                           
                        
                       </td>
-                      <td>
+                      <td style="padding-right: 13px !important;">
                         <select class="m-l-5 form-control form-small form-select"
                           id='{{"maintenanceCause"+planCrew.shipComponentJobLinkId}}'>
                           <option value="0" disabled selected>Select Cause</option>
