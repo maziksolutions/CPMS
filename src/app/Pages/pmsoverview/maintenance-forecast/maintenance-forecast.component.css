@@ -89,7 +89,7 @@ font-weight: 600;
     z-index: 1051 !important;
   }
   ::ng-deep .cal-month-view .cal-cell-top {
-    min-height: 40px !important;
+    min-height: 70px !important;
   }
   
   ::ng-deep .cal-month-view .cal-day-cell {
@@ -98,7 +98,43 @@ font-weight: 600;
   
   ::ng-deep .cal-month-view .cal-header .cal-cell {
     font-size: 0.90rem !important;
+    border: 1px solid;
+    background-color: var(--pms-300) !important;
+    border-color: var(--pms-400) !important;
   }
+
+  ::ng-deep .cal-month-view .cal-days {
+    border-color: var(--pms-400) !important;
+  }
+
+  ::ng-deep .cal-month-view .cal-day-cell.cal-today {
+    background-color: var(--pms-300) !important;
+}
+
+::ng-deep .cal-month-view {
+    background-color: var(--pms-100) !important;
+}
+
+::ng-deep .cal-month-view .cal-cell-row:hover {
+    background-color: var(--pms-100) !important;
+}
+
+::ng-deep .cal-month-view .cal-cell-row .cal-cell:hover, .cal-month-view .cal-cell.cal-has-events.cal-open {
+    background-color: var(--pms-200) !important;
+}
+
+::ng-deep .cal-month-view .cal-day-cell.cal-weekend .cal-day-number {
+    color: var(--pms-danger) !important;
+    font-weight: 600;
+}
+
+  ::ng-deep .cal-month-view .cal-day-cell:not(:last-child) {
+    border-right-color: var(--pms-400) !important;
+}
+
+  ::ng-deep .cal-month-view .cal-days .cal-cell-row {
+    border-bottom-color: var(--pms-400) !important;
+}
   
   ::ng-deep .cal-week-view .cal-time {
     font-size: 0.90rem !important;
@@ -106,6 +142,22 @@ font-weight: 600;
   
   ::ng-deep .cal-week-view .cal-day-headers .cal-header {
     font-size: 0.90rem !important;
+  }
+
+  ::ng-deep .cal-month-view .cal-day-badge {
+    min-width: 32px !important;
+    margin-left: 5px !important;
+    margin-top: 50px !important;
+  }
+
+  ::ng-deep .job-count .due-job {
+    position: absolute;
+    right: 5px;
+  }
+
+  ::ng-deep .job-count .overdue-job {
+    position: absolute;
+    right: 40px;
   }
   
   .maint-forcast-cal .btn {

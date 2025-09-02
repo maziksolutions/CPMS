@@ -307,7 +307,7 @@
                             <div class="col-auto d-flex align-items-center pe-3"><span
                                 class="dot bg-danger"></span><span>Overdue Jobs</span></div>
                             <div class="col-auto d-flex align-items-center pe-3"><span
-                                class="dot abcdef "></span><span>Due Jobs</span></div>
+                                class="dot bg-warning"></span><span>Due Jobs</span></div>
                           </div>
                           <div class="col-auto">&nbsp;</div>
                         </div>
@@ -316,20 +316,22 @@
 
                         <ng-template #customCellTemplate let-day="day" let-locale="locale"
                           value="badgeTotal.index ? badgeTotal.index : 0">
-                          <div class="cal-cell-top" >
-                            <span *ngFor="let item of events">
-                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge dueBorder fs--2" *ngIf="CompareDates(item.start,day.date) && 
+                          <div class="cal-cell-top position-relative" >
+                            <span *ngFor="let item of events" class="job-count">
+                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="due-job cal-day-badge badge rounded-pill bg-warning fs--2" *ngIf="CompareDates(item.start,day.date) && 
                           item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;" (click)="FilterDirectByCalendar(day.date,'All','Due Job')">
-                                 <a class="fw-bold" href="javascript:void(0)" class="m-r-5" >  {{item.badgeTotal}} </a>
-                                <span *ngIf="CheckCurrentDates(day.date)"  (click)="filterTypeDirect(day.date,'All','Due Job')"> <i class="fas  fa-check-square text-warning font-13 m-r-5"  ></i></span>                             
-                              
+                                 <!-- <a class="fw-bold" href="javascript:void(0)" class="m-r-5" >  {{item.badgeTotal}} </a>
+                                <span *ngIf="CheckCurrentDates(day.date)"  (click)="filterTypeDirect(day.date,'All','Due Job')"> <i class="fas  fa-check-square text-warning font-13 m-r-5"  ></i></span>  -->
+                               {{item.badgeTotal}} 
                               </span>                             
-                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge odBorder fs--2"
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="overdue-job cal-day-badge badge rounded-pill bg-danger fs--2" (click)="FilterDirectByCalendar(day.date,'All','Overdue')"
                                 *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Overdue' && item.badgeTotal>0" style="border-radius: 0;">
-                                 <a class="fw-bold" href="javascript:void(0)"  class="m-r-5" (click)="FilterDirectByCalendar(day.date,'All','Overdue')">  {{item.badgeTotal}} </a>
-                                <span  (click)="filterTypeDirect(day.date,'All','Overdue')"> <i class="fas  fa-check-square text-danger font-13 m-r-5"  ></i></span>
-                              </span>
+                                 <!-- <a class="fw-bold" href="javascript:void(0)"  class="m-r-5" (click)="FilterDirectByCalendar(day.date,'All','Overdue')">  {{item.badgeTotal}} </a>
+                                <span  (click)="filterTypeDirect(day.date,'All','Overdue')"> <i class="fas  fa-check-square text-danger font-13 m-r-5"  ></i></span>-->
+                              {{item.badgeTotal}} 
+                              </span> 
+                              
                             </span>
                             <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber':locale
                               }}</span>
@@ -744,7 +746,7 @@
                           <div class="col-auto d-flex align-items-center pe-3"><span
                               class="dot bg-danger"></span><span>Overdue Jobs</span></div>
                           <div class="col-auto d-flex align-items-center pe-3"><span
-                              class="dot abcdef "></span><span>Due Jobs</span></div>
+                              class="dot bg-warning"></span><span>Due Jobs</span></div>
                         </div>
                         <div class="col-auto">&nbsp;</div>
                       </div>
@@ -754,14 +756,14 @@
 
                         <ng-template #customCellTemplateMtoP let-day="day" let-locale="locale"
                           value="badgeTotal.index ? badgeTotal.index : 0">
-                          <div class="cal-cell-top" (click)="FilterMtoPByCalendar(day.date,'All')">
-                            <span *ngFor="let item of events">
-                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2"
+                          <div class="cal-cell-top position-relative" (click)="FilterMtoPByCalendar(day.date,'All')">
+                            <span *ngFor="let item of events" class="job-count">
+                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge badge rounded-pill bg-warning fs--2"
                                 (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
                                 {{item.badgeTotal}}
                               </span>
-                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2"
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="overdue-job cal-day-badge badge rounded-pill bg-danger fs--2"
                                 *ngIf="CompareDates(item.start,day.date) && 
                               item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')"
                                 style="border-radius: 0;">
@@ -1191,7 +1193,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <div class="col-auto d-flex align-items-center pe-3"><span
                               class="dot bg-danger"></span><span>Overdue Jobs</span></div>
                           <div class="col-auto d-flex align-items-center pe-3"><span
-                              class="dot abcdef "></span><span>Due Jobs</span></div>
+                              class="dot bg-warning"></span><span>Due Jobs</span></div>
                         </div>
                         <div class="col-auto">&nbsp;</div>
                       </div>
@@ -1201,14 +1203,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                         <ng-template #customCellTemplateWO let-day="day" let-locale="locale"
                           value="badgeTotal.index ? badgeTotal.index : 0">
-                          <div class="cal-cell-top" (click)="FilterWOCalendar(day.date,'All')">
-                            <span *ngFor="let item of events">
-                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2"
+                          <div class="cal-cell-top position-relative"  (click)="FilterWOCalendar(day.date,'All')">
+                            <span *ngFor="let item of events" class="job-count">
+                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge badge rounded-pill bg-warning fs--2"
                                 (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
                                 {{item.badgeTotal}}
                               </span>
-                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2"
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="overdue-job cal-day-badge badge rounded-pill bg-danger fs--2"
                                 *ngIf="CompareDates(item.start,day.date) && 
                               item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')"
                                 style="border-radius: 0;">
@@ -1486,7 +1488,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                           <div class="col-auto d-flex align-items-center pe-3"><span
                               class="dot bg-danger"></span><span>Overdue Jobs</span></div>
                           <div class="col-auto d-flex align-items-center pe-3"><span
-                              class="dot abcdef "></span><span>Due Jobs</span></div>
+                              class="dot bg-warning"></span><span>Due Jobs</span></div>
                         </div>
                         <div class="col-auto">&nbsp;</div>
                       </div>
@@ -1496,14 +1498,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
                         <ng-template #customCellTemplatePostpone let-day="day" let-locale="locale"
                           value="badgeTotal.index ? badgeTotal.index : 0">
-                          <div class="cal-cell-top" (click)="FilterPostponeCalendar(day.date,'All')">
+                          <div class="cal-cell-top position-relative" (click)="FilterPostponeCalendar(day.date,'All')">
                             <span *ngFor="let item of events">
-                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge abcdef fs--2"
+                              <span pTooltip="Due Jobs" tooltipPosition="bottom" class="cal-day-badge badge rounded-pill bg-warning fs--2"
                                 (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
                             item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
                                 {{item.badgeTotal}}
                               </span>
-                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="cal-day-badge redss fs--2"
+                              <span pTooltip="Overdue Jobs" tooltipPosition="bottom" class="overdue-job cal-day-badge badge rounded-pill bg-danger fs--2"
                                 *ngIf="CompareDates(item.start,day.date) && 
                               item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')"
                                 style="border-radius: 0;">
@@ -2445,7 +2447,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         <input type="date" #dueDate [value]="(planCrew.nextScheduleDate != null ? (planCrew.nextScheduleDate | date:'yyyy-MM-dd') : (planCrew.estScheduleDate | date:'yyyy-MM-dd'))" [max]="todayDirect" id='{{"dueDate"+planCrew.shipComponentJobLinkId}}' class="form-control form-small" onkeydown="return false;" disabled>
                       </td>
                       <td>
-                        <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}'
+                        <input type="date" #CompletionDate [value]="this.selectedDate | date:'yyyy-MM-dd'" [max]="todayDirect" id='{{"completionDate"+planCrew.shipComponentJobLinkId}}' 
                           style="border: 1px solid #ff6363;" class="form-control form-small abcd" onkeydown="return false;" disabled>
                       </td>
                       <td style="padding-right: 14px !important;">

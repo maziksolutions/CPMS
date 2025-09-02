@@ -1853,7 +1853,6 @@ toggleSelectAll(event: any) {
       $("#completionRemarks").removeAttr('disabled');
        $("#overDueRemarks").removeAttr('disabled');
       //  $("#responsibilities").removeAttr('disabled');
-       
        $(".checkId").prop("checked", true);
   }
 else {
@@ -1945,6 +1944,8 @@ else {
     }
 
 }
+
+
   openModalDirectCalender() {
     this.ngxUiLoaderService.start();
       $("#openModalDirectCalender").modal('show');
@@ -2089,7 +2090,7 @@ closeModalDirectCalender() {
           this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');
           // }
           // if (response.data.procedureReference != null && response.data.procedureReference != '') {
-          //   var ProReference = response.data.procedureReference.split(',');
+            // var ProReference = response.data.procedureReference.split(',');
           //   this.DocumentReferenceData = this.ReferenceData.filter(x => ProReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
           this.DocumentReferenceData = response.data?.scheduleReference.replace(/\//g, ' ').split('*');
 
@@ -2477,7 +2478,9 @@ this.selectedDate = date;
             this.dataDirectJobSource = response.data;
             this.dataJobPlanSourceCalender= response.data;
             this.directPageCalenTotal = response.total.total;
-
+if(this.todayDirect==this.formatDate(date)){
+this.openModalDirectCalender();
+}
             this.AnalysisTotal = response.total.total;
             this.AnalysisOverDue = response.total.overdue;
             this.AnalysisDue = response.total.criticalDue;
