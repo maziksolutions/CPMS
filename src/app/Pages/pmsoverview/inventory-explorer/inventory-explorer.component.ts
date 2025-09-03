@@ -1126,6 +1126,7 @@ this.ngxUiLoaderService.start();
 
   getCompnentsLinkSpare(shipSpareId) {
     this.ShipSpareId = shipSpareId;
+    this.selectionComponent = [];
     this.shipmasterService.GetComponentBySpareId(shipSpareId)
       .subscribe((response) => {
         this.dataComponentSpareSource = response.data;
@@ -1288,7 +1289,6 @@ this.ngxUiLoaderService.start();
   }
 
   ClickOnAddToCart() {
-    debugger
     $(".test1").val('');
     if (this.isStore == false) {
       this.selectedShipIds = this.selectionComponent.filter(x => x.shipSpareId).map(x => x.shipSpareId);
@@ -1311,7 +1311,6 @@ this.ngxUiLoaderService.start();
           if (result.value) {
             let cartJson: any[] = [];
             this.selectionComponent?.forEach((item) => {
-              debugger
               cartJson.push({
                 shipSpareId: item.shipSpareId,
                 shipComponentSpareId: item.shipComponentSpareId,
@@ -1321,7 +1320,6 @@ this.ngxUiLoaderService.start();
                 createdBy: localStorage.getItem(Keys.userId)
               });
             });
-            debugger
             const formData = new FormData();
             formData.append('data', JSON.stringify(cartJson));
             this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
@@ -1383,7 +1381,6 @@ this.ngxUiLoaderService.start();
   }
 
   ClickOnViewCart(shipId, roleId) {
-    debugger
     if (this.dropType) {
       this.selectedCartItem = []
       this.matchingAccountCodes = []
@@ -1541,9 +1538,7 @@ this.ngxUiLoaderService.start();
     this.shipmasterService.ViewCartlistsPagination(this.searchFormViewCart.value)
       .subscribe((response) => {
         if (response.status) {
-          debugger
           this.cartDataSource = response.data;
-          console.log("cart",this.cartDataSource)
           this.totalRecords = response.total;
           this.selectedCartItem =[];
         }

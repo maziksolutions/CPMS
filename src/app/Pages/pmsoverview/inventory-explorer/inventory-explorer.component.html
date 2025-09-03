@@ -391,7 +391,7 @@
                     <ng-template pTemplate="header">
                       <tr>
                         <th style="width:70px !important;" pResizableColumn>
-                          <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                          <p-tableHeaderCheckbox *ngIf="type.value!='Component'"></p-tableHeaderCheckbox>
                           <!-- <a pTooltip="View Linked Components" tooltipPosition="bottom"><i class="fas fa-cog text-primary mx-1" ></i></a> -->
                           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </th>
