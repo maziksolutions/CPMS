@@ -1694,7 +1694,8 @@ GetDefectPieChartByCategory(formData): Observable<any> {
   // }
 
     getDefectChartData(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+      var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FleetId=${formData.fleetId}&VesselId=${vesselId}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
   }
   
 

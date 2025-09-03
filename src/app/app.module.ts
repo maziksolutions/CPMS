@@ -82,7 +82,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
       config: {
         tokenGetter: tokenGetter,
         skipWhenExpired: true, //      IGNORE client PC time/date mismatch
-        allowedDomains: ["PMS-PC:8081"], // replace with PMS server IP:Port
+        allowedDomains: ["https://PMSAPI.maziksolutions.com/"], // replace with PMS server IP:Port
         disallowedRoutes: []
       }
     }),

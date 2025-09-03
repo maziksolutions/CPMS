@@ -1,12 +1,9 @@
 import { Component, inject, OnInit, PLATFORM_ID, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import * as moment from 'moment';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
-import { UnitmasterService } from 'src/app/services/unitmaster.service';
-import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import * as Highcharts from 'highcharts';
 import 'highcharts/modules/exporting';           // <-- Just import the module
 import 'highcharts/modules/export-data';          // (Optional: if you need CSV/XLS)
@@ -29,7 +26,7 @@ barOptions: Highcharts.Options = {
     type: 'column'
   },
   title: {
-    text: 'Defect Type'
+    text: 'Defect Trend'
   },
   xAxis: {
     categories: [],
@@ -44,19 +41,19 @@ barOptions: Highcharts.Options = {
       enabled: true,
       style: {
         // fontWeight: 'bold',
-        color: 'gray'
+        // color: 'gray'
       }
     }
   },
   tooltip: {
     shared: true,
-    formatter: function () {
-      let s = `<b>${this.x}</b><br/>`;
-      this.points?.forEach((point) => {
-        s += `<span style="color:${point.color}">\u25CF</span> ${point.series.name}: <b>${point.y}</b><br/>`;
-      });
-      return s;
-    }
+    // formatter: function () {
+    //   let s = `<b>${this.x}</b><br/>`;
+    //   this.points?.forEach((point) => {
+    //     s += `<span style="color:${point.color}">\u25CF</span> ${point.series.name}: <b>${point.y}</b><br/>`;
+    //   });
+    //   return s;
+    // }
   },
   plotOptions: {
     column: {
@@ -70,7 +67,7 @@ barOptions: Highcharts.Options = {
     enabled: true,
     buttons: {
       contextButton: {
-        menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG', 'downloadCSV']
+        menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadCSV']
       }
     }
   },
@@ -82,12 +79,7 @@ barOptions: Highcharts.Options = {
   }]
 };
 
-
-
-
   data: any;
-  
-  
   
   options: any;
   datasource: any;
@@ -136,7 +128,7 @@ updateFlag: boolean = false;
     enabled: true , // <-- this enables the context menu
      buttons: {
     contextButton: {
-      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadCSV']
     }
   }
   },
@@ -171,7 +163,7 @@ updateFlag: boolean = false;
     enabled: true , // <-- this enables the context menu
      buttons: {
     contextButton: {
-      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadCSV']
     }
   }
   },
@@ -206,7 +198,7 @@ updateFlag: boolean = false;
     enabled: true , // <-- this enables the context menu
      buttons: {
     contextButton: {
-      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator','downloadCSV']
     }
   }
   },
@@ -242,7 +234,7 @@ updateFlag: boolean = false;
     enabled: true , // <-- this enables the context menu
      buttons: {
     contextButton: {
-      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadCSV']
     }
   }
   },
@@ -277,7 +269,7 @@ criticalChartOptions: Highcharts.Options = {
     enabled: true , // <-- this enables the context menu
      buttons: {
     contextButton: {
-      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadSVG','downloadCSV']
+      menuItems: ['downloadPNG', 'downloadJPEG', 'separator', 'downloadCSV']
     }
   }
   },
@@ -306,8 +298,7 @@ today: any;
   formattedSixMonthsAgo: any;
   formattedToday: any;
 
-  constructor(
-    private vesselManagementService: VesselManagementService, private router: Router, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private unitmaster: UnitmasterService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
+  constructor(private router: Router, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,private swal: SwalToastService) { }
 
   ngOnInit(): void {
       this.today = new Date();
@@ -361,8 +352,9 @@ this.pieChartSearchForm = this.fb.group({
       sourceType: ['Category'],
       columnType: ['Reason'],     
       fromDate: [this.formattedSixMonthsAgo],
-      toDate: [this.formattedToday]    
-
+      toDate: [this.formattedToday],    
+      fleetId:[''],
+      vesselId:['']
     });
 
 
@@ -371,11 +363,14 @@ if (environment.location == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
       this.pieChartSearchForm.controls.vesselId.setValue(environment.vesselId);
+      this.barChartSearchForm.controls.vesselId.setValue(environment.vesselId);
+      
       // this.loadData(0);
     }
     else {
       if (localStorage.getItem('searchVessel')) {
         this.pieChartSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.barChartSearchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
         this.VesselId = localStorage.getItem('searchVessel');
         // this.loadData(0);
       } else {
@@ -383,6 +378,7 @@ if (environment.location == 'Vessel') {
       }
       if (localStorage.getItem('searchFleet')) {
         this.pieChartSearchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
+        this.barChartSearchForm.controls.fleetId.patchValue(JSON.parse(localStorage.getItem('searchFleet') as string));
         this.FleetId = localStorage.getItem('searchFleet');
         // this.loadData(0);
       }
@@ -556,6 +552,11 @@ exportExcel(): void {
       return;
     }
 
+this.VesselId = localStorage.getItem('searchVessel');
+      this.bfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+      this.bfm.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
+
+
     this.shipmasterService.getDefectChartData(this.barChartSearchForm.value).subscribe((response: any) => {
 
   let rows = response.data;
@@ -646,11 +647,13 @@ loadPieChartDataByDefectType(type) {
   if(type=='Defect SubCategory'){
     this.textCategoryName ='SubCategory';
   }
+   if(type=='Equipment'){
+    this.textCategoryName ='Equipment';
+  }
 
-this.VesselId = localStorage.getItem('searchVessel');
+      this.VesselId = localStorage.getItem('searchVessel');
       this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
-
 
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
       const rawData = response.data;
@@ -711,7 +714,7 @@ loadPieChartDataByTrend() {
           type: 'pie'
         },
         title: {
-          text: 'Defects by Trend'
+          text: 'Defects by Reason'
         },
         plotOptions: {
           pie: {
@@ -803,7 +806,7 @@ loadPieChartDataBySignificant() {
           type: 'pie'
         },
         title: {
-          text: 'Defects by Significant'
+          text: 'Defects by Severity'
         },
         plotOptions: {
           pie: {
@@ -878,8 +881,8 @@ applyFilterPieChart(){
 
 clearSearchInputPieChart(){
 this.sfmpc.type.setValue('Defect Category');
-this.sfmpc.fromDate.setValue(null);
-this.sfmpc.toDate.setValue(null);
+this.sfmpc.fromDate.setValue(this.formattedSixMonthsAgo);
+this.sfmpc.toDate.setValue(this.formattedToday);
 this.loadPieChartDataByDefectType(this.sfmpc.type.value);
   this.loadPieChartDataByTrend();
   this.loadPieChartDataBySeverity();

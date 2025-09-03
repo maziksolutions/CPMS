@@ -99,8 +99,7 @@
               <div class="col">
                 <h5 class="mb-0 text-primary position-relative">
                   <span
-                    class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
-                    Type</span>
+                    class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Trend</span>
                   <span
                     class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
 
@@ -188,18 +187,19 @@
                             <select class="form-control form-select" formControlName="type">
                               <option selected="" value="Defect Category">Defect Category</option>
                               <option value="Defect SubCategory">Defect SubCategory</option>
+                              <option value="Equipment">Equipment</option>
                             </select>
                           </fieldset>
                         </div>
 
                         <div class="col-sm">
-                          <label>From date</label>
+                          <label>From Date</label>
                           <fieldset class="form-group mb-0">
                             <input class="form-control datetimepicker m-r-10" type="date" formControlName="fromDate">
                           </fieldset>
                         </div>
                         <div class="col-sm">
-                          <label>To date</label>
+                          <label>To Date</label>
                           <fieldset class="form-group mb-0">
                             <input class="form-control datetimepicker m-r-10" type="date" formControlName="toDate">
                           </fieldset>
@@ -212,7 +212,7 @@
                           <button class="btn btn-primary m-r-5" type="button" data-bs-toggle="tooltip"
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                             (click)="clearSearchInputPieChart()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
-                            Clear</button>
+                            Reset</button>
                         </div>
                       </div>
                     </form>
@@ -274,7 +274,7 @@
                   <h5 class="mb-0 text-primary position-relative">
                     <span
                       class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
-                      Trend</span>
+                      Reason</span>
                     <span
                       class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
                   </h5>
@@ -288,7 +288,7 @@
                         <thead>
                           <tr>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Trend</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Reason</th>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
                             <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
                           </tr>
@@ -374,7 +374,7 @@
                         <thead>
                           <tr>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Significant</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Severity</th>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
                             <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
                           </tr>

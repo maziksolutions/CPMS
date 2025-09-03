@@ -102,6 +102,9 @@ export class InventoryExplorerComponent {
   cartItemSelected: any; pageSizeOptions: number[] = [20, 50, 100]; cartCurrentPage: number = 1; cartPageSize: number = 20;
   totalCartRecords: number = 0; cartPageTotal: number = 0; fullData: any[] = []; filteredCartData: any[] = [];
 
+
+  selectionComponent: any[];
+
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService, private reqService: RequisitionService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,
     private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,
@@ -718,7 +721,17 @@ this.ngxUiLoaderService.start();
       next: response => {
         this.ngxUiLoaderService.stop();
         if (response.status) {
-          this.dataSource = response.data;
+          
+          // Remove duplicates based on inventoryName        
+          const allData = response.data;
+
+          this.dataSource = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
+        //  this.dataSource = response.data;        
+
           this.pageTotal = response.total;
           // this.dataSource.paginator = this.mainDirect;
         }
@@ -1113,6 +1126,7 @@ this.ngxUiLoaderService.start();
 
   getCompnentsLinkSpare(shipSpareId) {
     this.ShipSpareId = shipSpareId;
+    this.selectionComponent = [];
     this.shipmasterService.GetComponentBySpareId(shipSpareId)
       .subscribe((response) => {
         this.dataComponentSpareSource = response.data;
@@ -1277,13 +1291,14 @@ this.ngxUiLoaderService.start();
   ClickOnAddToCart() {
     $(".test1").val('');
     if (this.isStore == false) {
-      this.selectedShipIds = this.selection.filter(x => x.shipSpareId).map(x => x.shipSpareId);
+      this.selectedShipIds = this.selectionComponent.filter(x => x.shipSpareId).map(x => x.shipSpareId);
 
-      if (this.selection.length == null || this.selection.length == 0) {
+      if (this.selectionComponent.length == null || this.selectionComponent.length == 0) {
         this.swal.info('Select at least one row')
         $("#addToCartModal").modal('hide');
         return;
       }
+    
       else {
         Swal.fire({
           title: 'Are you sure?',
@@ -1295,7 +1310,7 @@ this.ngxUiLoaderService.start();
         }).then((result) => {
           if (result.value) {
             let cartJson: any[] = [];
-            this.selection?.forEach((item) => {
+            this.selectionComponent?.forEach((item) => {
               cartJson.push({
                 shipSpareId: item.shipSpareId,
                 shipComponentSpareId: item.shipComponentSpareId,
@@ -1310,7 +1325,7 @@ this.ngxUiLoaderService.start();
             this.shipmasterService.SubmitAddToCakt(formData).subscribe(data => {
               if (data.message) {
                 this.swal.success('Cart updated successfully.')
-                this.selection = [];
+                this.selectionComponent = [];
                 this.CloseAddToCartModal();
                 this.CloseStoreCart();
               }
@@ -1376,7 +1391,14 @@ this.ngxUiLoaderService.start();
       this.LoadProjectnameAndcode()
       if (this.dropType === 'Store') {
         this.loadOrderType('Store')
-      } else {
+      } 
+
+      if (this.dropType === 'Component') {
+        this.loadCartData(shipId);
+      } 
+      
+      
+      else {
         this.loadOrderType('Spare')
       }
       this.cartItemModal = true;
@@ -1894,9 +1916,19 @@ else{
       .subscribe({
         next: (response) => {
           this.SearchPagination = true;
-          this.dataSource = response.data;
+
+            const allData = response.data;
+
+          // inventoryName ke basis par unique data nikalna
+          this.dataSource = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
+        //  this.dataSource = response.data;
           this.isStore = false;
-          this.pageTotal = response.total;
+          this.pageTotal = this.dataSource.length;
+        //  this.pageTotal = this.dataSource.total;
           this.ngxUiLoaderService.stop();
         },
         error: (err) => {
