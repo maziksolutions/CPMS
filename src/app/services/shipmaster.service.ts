@@ -116,9 +116,19 @@ export class ShipmasterService {
   GetComponentSparess(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}componentSparess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
   }
+
+
+// New Code 03.09.2025
+  GetComponentBySpareId1(shipSpareId: number, pageNumber: number, pageSize: number, inventoryName: any, vesselId: any) {
+   return this.httpClient.get<any[]>(`${this.linkurl}componentBySpareId1/${shipSpareId}/${pageNumber}/${pageSize}/${inventoryName}/${vesselId}`, httpOptions);
+}
+
+
+// OLD Code 03.09.2025
   GetComponentBySpareId(shipSpareId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}componentBySpareId/${shipSpareId}`, httpOptions);
   }
+
   ArchiveComponentSpare(pmsgroup: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveComponentSpare/`, pmsgroup, httpOptions);
   }

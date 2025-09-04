@@ -105,6 +105,8 @@ export class InventoryExplorerComponent {
 
   selectionComponent: any[];
 
+  loading: boolean;
+
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService, private reqService: RequisitionService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,
     private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,
@@ -1119,29 +1121,58 @@ this.ngxUiLoaderService.start();
     else {
       this.rowsCompnentsLinkSpare = event.rows;
       this.pageNumberCompnentsLinkSpare = event.page;
-      this.getCompnentsLinkSpare(this.ShipSpareId);
+      this.getCompnentsLinkSpare(this.ShipSpareId, '');
     }
   }
 
+    loadComponentData(event: any, inventoryName: any) {
 
-  getCompnentsLinkSpare(shipSpareId) {
-    this.ShipSpareId = shipSpareId;
-    this.selectionComponent = [];
-    this.shipmasterService.GetComponentBySpareId(shipSpareId)
-      .subscribe((response) => {
+    this.loading = true;
+    let pageNumber = (event.first / event.rows) + 1;
+    let pageSize = event.rows;
+
+    this.shipmasterService.GetComponentBySpareId1(this.ShipSpareId, pageNumber, pageSize, inventoryName, this.VesselId)
+      .subscribe((response: any) => {
         this.dataComponentSpareSource = response.data;
         this.componentSpareTotal = response.total;
         $("#openModalCompnentsLinkSpare").modal('show');
-
-
-      },
-        (error) => {
-          console.log(error);
-        })
+        this.loading = false;
+      }, error => {
+        console.log(error);
+        this.loading = false;
+      });
   }
+
+    getCompnentsLinkSpare(shipSpareId, inventoryName) {
+    this.ShipSpareId = shipSpareId;
+    const defaultEvent = { first: 0, rows: 200 };
+    this.loadComponentData(defaultEvent, inventoryName);
+    $("#openModalCompnentsLinkSpare").modal('show');
+    
+  }
+
+  //OLD Code 04.09.2025
+
+  // getCompnentsLinkSpare(shipSpareId) {
+  //   this.ShipSpareId = shipSpareId;
+  //   this.selectionComponent = [];
+  //   this.shipmasterService.GetComponentBySpareId(shipSpareId)
+  //     .subscribe((response) => {
+  //       this.dataComponentSpareSource = response.data;
+  //       this.componentSpareTotal = response.total;
+  //       $("#openModalCompnentsLinkSpare").modal('show');
+
+
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
+
   closeModalCompnentsLinkSpare() {
     $("#openModalCompnentsLinkSpare").modal('hide');
   }
+
   ClickOnStockReconciliation() {
     if (this.isStore == false) {
       if (this.selection.length == null || this.selection.length == 0) {
@@ -1391,13 +1422,7 @@ this.ngxUiLoaderService.start();
       this.LoadProjectnameAndcode()
       if (this.dropType === 'Store') {
         this.loadOrderType('Store')
-      } 
-
-      if (this.dropType === 'Component') {
-        this.loadCartData(shipId);
-      } 
-      
-      
+      }       
       else {
         this.loadOrderType('Spare')
       }

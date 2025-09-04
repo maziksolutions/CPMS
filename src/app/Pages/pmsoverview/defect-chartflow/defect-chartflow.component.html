@@ -20,8 +20,12 @@
       <div class="tab-pane preview-tab-pane active" role="tabpanel">
         <ul class="nav nav-tabs bg-white shadow rounded-3" id="myTab" role="tablist">
           <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
-              aria-selected="true">Bar Chart</a></li>
-          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="true">Pie
+              aria-selected="true">Category Chart</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+              aria-selected="true">Region
+              Chart</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
+              aria-selected="true">Trend
               Chart</a></li>
         </ul>
         <div class="tab-content border-top" id="myTabContent">
@@ -42,8 +46,8 @@
                               <option value="Category">Category</option>
                               <option value="SubCategory">SubCategory</option>
                               <option value="Reason">Reason</option>
-                              <option value="Equipment">Equipment</option>
-                              
+                              <!-- <option value="Equipment">Equipment</option> -->
+
                             </select>
                           </fieldset>
                         </div>
@@ -81,7 +85,7 @@
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i>
                             Search</button>
-                            <button class="btn btn-primary form-small m-r-5" (click)="resetSearch()"
+                          <button class="btn btn-primary form-small m-r-5" (click)="resetSearch()"
                             style="border-top-left-radius: .25rem; border-bottom-left-radius: .25rem" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Reset"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-eraser" aria-hidden="true"></i>
@@ -99,7 +103,8 @@
               <div class="col">
                 <h5 class="mb-0 text-primary position-relative">
                   <span
-                    class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Trend</span>
+                    class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
+                    Trend</span>
                   <span
                     class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
 
@@ -117,115 +122,63 @@
               </div>
             </div>
 
-              <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true"
-                scrollHeight="calc(100vh - 335px)" dataKey="defectType" [resizableColumns]="true"
-                responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
-                <ng-template pTemplate="header">
-                  <tr>
-                    <th pResizableColumn>Number</th>
-                    <th *ngFor="let col of columns" pSortableColumn="{{col}}" pResizableColumn>
-                      {{ col }}
-                      <p-sortIcon [field]="col"></p-sortIcon>
-                      <p-columnFilter [field]="col" type="text" display="menu"></p-columnFilter>
-                    </th>
-                    <th pResizableColumn>Total</th>
-                  </tr>
-                </ng-template>
+            <p-table #dt1 [value]="datasource1" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+              dataKey="defectType" [resizableColumns]="true" responsiveLayout="stack"
+              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pResizableColumn>Number</th>
+                  <th *ngFor="let col of columns" pSortableColumn="{{col}}" pResizableColumn>
+                    {{ col }}
+                    <p-sortIcon [field]="col"></p-sortIcon>
+                    <p-columnFilter [field]="col" type="text" display="menu"></p-columnFilter>
+                  </th>
+                  <th pResizableColumn>Total</th>
+                </tr>
+              </ng-template>
 
-                <ng-template pTemplate="body" let-data let-i="rowIndex">
-              <tr *ngIf="data.CategoryName !== 'Grand Total'" [ngClass]="{'font-bold': data.CategoryName === 'Grand Total'}"
+              <ng-template pTemplate="body" let-data let-i="rowIndex">
+                <tr *ngIf="data.CategoryName !== 'Grand Total'"
+                  [ngClass]="{'font-bold': data.CategoryName === 'Grand Total'}"
                   [ngStyle]="data.CategoryName === 'Grand Total' ? {'background-color':'antiquewhite'} : {}">
 
-                <td pResizableColumn>{{ i + 1 }}.</td>               
+                  <td pResizableColumn>{{ i + 1 }}.</td>
 
-                <td *ngFor="let col of columns" pResizableColumn>
-                  {{ data[col] }}
-                </td>
-                <td pResizableColumn>{{data.Total}}</td>
-              </tr>
-            </ng-template>
+                  <td *ngFor="let col of columns" pResizableColumn>
+                    {{ data[col] }}
+                  </td>
+                  <td pResizableColumn>{{data.Total}}</td>
+                </tr>
+              </ng-template>
 
-                <ng-template pTemplate="footer">
-                  <tr style="font-weight:bold;">
-                    <td pResizableColumn></td>
-                    <td *ngFor="let col of columns" pResizableColumn>
-                      {{ grandTotal[col] }}
-                    </td>
-                    <td pResizableColumn>{{grandTotal["Total"]}}</td>
-                   
-                  </tr>
-                </ng-template>
+              <ng-template pTemplate="footer">
+                <tr style="font-weight:bold;">
+                  <td pResizableColumn></td>
+                  <td *ngFor="let col of columns" pResizableColumn>
+                    {{ grandTotal[col] }}
+                  </td>
+                  <td pResizableColumn>{{grandTotal["Total"]}}</td>
 
-              </p-table>
+                </tr>
+              </ng-template>
 
-<div class="card h-lg-100">
-<highcharts-chart
-  [Highcharts]="Highcharts"
-  [options]="barOptions"
-  [(update)]="updateFlag"
-  [oneToOne]="true"
-  style="width: 100%; height: 450px; display: block;">
-</highcharts-chart>
+            </p-table>
 
+            <div class="card h-lg-100">
+              <highcharts-chart [Highcharts]="Highcharts" [options]="barOptions" [(update)]="updateFlag"
+                [oneToOne]="true" style="width: 100%; height: 450px; display: block;">
+              </highcharts-chart>
 
-                  </div>
-          </div>
-
-
-          <!--Mohit work starts here-->
-
-          <div class="tab-pane fade py-3" id="tab2" role="tabpanel">
-            <div class="p-3 mb-1 border bg-100 rounded">
-              <div class="position-relative">
-                <div class="row">
-                  <div class="col-lg-12">
-                    <form [formGroup]="pieChartSearchForm">
-                      <div class="d-flex gap-2">
-                        <div class="col-sm">
-                          <label>Select Type</label>
-                          <fieldset class="form-group mb-0">
-                            <select class="form-control form-select" formControlName="type">
-                              <option selected="" value="Defect Category">Defect Category</option>
-                              <option value="Defect SubCategory">Defect SubCategory</option>
-                              <option value="Equipment">Equipment</option>
-                            </select>
-                          </fieldset>
-                        </div>
-
-                        <div class="col-sm">
-                          <label>From Date</label>
-                          <fieldset class="form-group mb-0">
-                            <input class="form-control datetimepicker m-r-10" type="date" formControlName="fromDate">
-                          </fieldset>
-                        </div>
-                        <div class="col-sm">
-                          <label>To Date</label>
-                          <fieldset class="form-group mb-0">
-                            <input class="form-control datetimepicker m-r-10" type="date" formControlName="toDate">
-                          </fieldset>
-                        </div>
-                        <div class="col-sm">
-                          <label class="d-block">&nbsp;</label>
-                          <button class="btn btn-primary m-r-5" type="button" pTooltip="Search" tooltipPosition="bottom"
-                            data-bs-toggle="tooltip" (click)="applyFilterPieChart()" data-bs-placement="top" title=""
-                            aria-label=""><i class="fa fa-search" aria-hidden="true"></i> Search</button>
-                          <button class="btn btn-primary m-r-5" type="button" data-bs-toggle="tooltip"
-                            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                            (click)="clearSearchInputPieChart()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
-                            Reset</button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </div>
             </div>
+
+
             <div class="card-body py-3 px-0">
               <div class="d-flex mb-3 mt-0">
                 <div class="col">
                   <h5 class="mb-0 text-primary position-relative">
                     <span
-                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Category</span>
+                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
+                      Category</span>
                     <span
                       class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
                   </h5>
@@ -267,6 +220,107 @@
                 </div>
               </div>
             </div>
+
+          </div>
+
+
+          <!--Mohit work starts here-->
+
+          <div class="tab-pane fade py-3" id="tab2" role="tabpanel">
+            <div class="p-3 mb-1 border bg-100 rounded">
+              <div class="position-relative">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <form [formGroup]="pieChartSearchForm">
+                      <div class="d-flex gap-2">
+                        <!-- <div class="col-sm">
+                          <label>Select Type</label>
+                          <fieldset class="form-group mb-0">
+                            <select class="form-control form-select" formControlName="type">
+                              <option selected="" value="Defect Category">Defect Category</option>
+                              <option value="Defect SubCategory">Defect SubCategory</option>
+                              <option value="Equipment">Equipment</option>
+                            </select>
+                          </fieldset>
+                        </div> -->
+
+                        <div class="col-sm">
+                          <label>From Date</label>
+                          <fieldset class="form-group mb-0">
+                            <input class="form-control datetimepicker m-r-10" type="date" formControlName="fromDate">
+                          </fieldset>
+                        </div>
+                        <div class="col-sm">
+                          <label>To Date</label>
+                          <fieldset class="form-group mb-0">
+                            <input class="form-control datetimepicker m-r-10" type="date" formControlName="toDate">
+                          </fieldset>
+                        </div>
+                        <div class="col-sm">
+                          <label class="d-block">&nbsp;</label>
+                          <button class="btn btn-primary m-r-5" type="button" pTooltip="Search" tooltipPosition="bottom"
+                            data-bs-toggle="tooltip" (click)="applyFilterPieChart()" data-bs-placement="top" title=""
+                            aria-label=""><i class="fa fa-search" aria-hidden="true"></i> Search</button>
+                          <button class="btn btn-primary m-r-5" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                            (click)="clearSearchInputPieChart()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
+                            Reset</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="card-body py-3 px-0">
+              <div class="d-flex mb-3 mt-0">
+                <div class="col">
+                  <h5 class="mb-0 text-primary position-relative">
+                    <span
+                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect
+                      Category</span>
+                    <span
+                      class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
+                  </h5>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-lg-4">
+                  <div class="card h-lg-100">
+                    <div class="table-responsive scrollbar" style="height: 30rem;">
+                      <table #myTable class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                        <thead>
+                          <tr>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect
+                              {{this.textCategoryName}}</th>
+                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
+                            <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
+                          </tr>
+                        </thead>
+                        <tbody class="list">
+                          <tr *ngFor="let item of dataSource, let i=index ,  let last = last"
+                            [ngClass]="last ? 'last-row' : ''">
+                            <td class="align-middle">{{i+1}}</td>
+                            <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
+                              {{item.categoryName}}</td>
+                            <td class="align-middle">{{item.defectCount}}</td>
+                            <td class="align-middle">{{item.percentage}}%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="card h-lg-100">
+                    <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions"
+                      style="width: 100%; height: 450px; display: block;"></highcharts-chart>
+                  </div>
+                </div>
+              </div>
+            </div> -->
 
             <div class="card-body py-3 px-0">
               <div class="d-flex mb-3 mt-0">
@@ -315,137 +369,181 @@
                 </div>
               </div>
             </div>
-       <hr class="border border-info">
-              <div class="row g-3">
-                <div class="col-lg-4">
- <!-- <div class="d-flex mb-3 mt-4">
-                <div class="col">
-                  <h5 class="mb-0 text-primary position-relative">
-                    <span
-                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Classification</span>
-                    <span
-                      class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
-                  </h5>
-                </div>
-              </div> -->
-                  <div class="card h-lg-100">
-                    <highcharts-chart [Highcharts]="Highcharts" [options]="severityChartOptions"
-                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
-                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
-                      <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
-                        <thead>
-                          <tr>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Classification</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
-                            <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
-                          </tr>
-                        </thead>
-                        <tbody class="list">
-                          <tr *ngFor="let item of dataSourceSeverity, let i=index ,  let last = last"
-                            [ngClass]="last ? 'last-row' : ''">
-                            <td class="align-middle">{{i+1}}</td>
-                            <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
-                              {{item.categoryName}}</td>
-                            <td class="align-middle">{{item.defectCount}}</td>
-                            <td class="align-middle">{{item.percentage}}%</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                     
-                  </div>
-                </div>
-                <div class="col-lg-4">                 
-                   <!-- <div class="d-flex mb-3 mt-4">
-                <div class="col">
-                  <h5 class="mb-0 text-primary position-relative">
-                    <span
-                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Significant</span>
-                    <span
-                      class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
-                  </h5>
-                </div></div> -->
-                  <div class="card h-lg-100">
-                    <highcharts-chart [Highcharts]="Highcharts" [options]="significantChartOptions"
-                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
-                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
-                      <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
-                        <thead>
-                          <tr>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Severity</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
-                            <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
-                          </tr>
-                        </thead>
-                        <tbody class="list">
-                          <tr *ngFor="let item of dataSourceSignificant, let i=index ,  let last = last"
-                            [ngClass]="last ? 'last-row' : ''">
-                            <td class="align-middle">{{i+1}}</td>
-                            <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
-                              {{item.categoryName}}</td>
-                            <td class="align-middle">{{item.defectCount}}</td>
-                            <td class="align-middle">{{item.percentage}}%</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div> 
+           
+         
+          </div>
 
-                  </div>
-                </div>              
-              
-                <div class="col-lg-4">
 
-                 <!-- <div class="d-flex mb-3 mt-4">
+
+            <!--Tab #3 Starts Here-->
+
+          
+          <div class="tab-pane fade py-3" id="tab3" role="tabpanel">
+
+              <div class="d-flex mb-3 mt-0">
                 <div class="col">
                   <h5 class="mb-0 text-primary position-relative">
                     <span
-                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Defect Critical</span>
+                      class="badge rounded-pill bg-soft-info text-primary px-3 position-relative z-index-2 border border-info text-wrap">Trend Chart</span>
                     <span
                       class="border border-info position-absolute top-50 translate-middle-y w-100 start-0 z-index-1"></span>
                   </h5>
                 </div>
-              </div> -->
-                  <div class="card h-lg-100">
-                   
-                    <highcharts-chart [Highcharts]="Highcharts" [options]="criticalChartOptions"
-                      style="width: 100%; height: 250px; display: block;"></highcharts-chart>
-                   
-                    <div class="table-responsive scrollbar" style="height: 19.5rem;">
-                      <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
-                        <thead>
-                          <tr>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Critical</th>
-                            <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
-                            <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
-                          </tr>
-                        </thead>
-                        <tbody class="list">
-                          <tr *ngFor="let item of dataSourceCritical, let i=index ,  let last = last"
-                            [ngClass]="last ? 'last-row' : ''">
-                            <td class="align-middle">{{i+1}}</td>
-                            <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
-                              {{item.categoryName}}</td>
-                            <td class="align-middle">{{item.defectCount}}</td>
-                            <td class="align-middle">{{item.percentage}}%</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    
+              </div>
+
+            <div class="p-3 mb-1 border bg-100 rounded">
+              <div class="position-relative">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <form [formGroup]="pieChartSearchForm1">
+                      <div class="d-flex gap-2"> 
+                        <div class="col-sm">
+                          <label>From Date</label>
+                          <fieldset class="form-group mb-0">
+                            <input class="form-control datetimepicker m-r-10" type="date" formControlName="fromDate">
+                          </fieldset>
+                        </div>
+                        <div class="col-sm">
+                          <label>To Date</label>
+                          <fieldset class="form-group mb-0">
+                            <input class="form-control datetimepicker m-r-10" type="date" formControlName="toDate">
+                          </fieldset>
+                        </div>
+                        <div class="col-sm">
+                          <label class="d-block">&nbsp;</label>
+                          
+                          <button class="btn btn-primary m-r-5" type="button" pTooltip="Search" tooltipPosition="bottom"
+                            data-bs-toggle="tooltip" (click)="applyFilterPieChart1()" data-bs-placement="top" title=""
+                            aria-label=""><i class="fa fa-search" aria-hidden="true"></i> Search</button>
+
+                          <button class="btn btn-primary m-r-5" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                            (click)="clearSearchInputPieChart1()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
+                            Reset</button>
+                        </div>
+                      </div>
+                    </form>
                   </div>
-                </div>                
+                </div>
               </div>
             </div>
+
+
+            <!-- <hr class="border border-info"> -->
+
+
+            <div class="row g-3">
+              <div class="col-lg-4">              
+                <div class="card h-lg-100">
+                  <highcharts-chart [Highcharts]="Highcharts" [options]="severityChartOptions"
+                    style="width: 100%; height: 250px; display: block;"></highcharts-chart>
+                  <div class="table-responsive scrollbar" style="height: 19.5rem;">
+                    <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                      <thead>
+                        <tr>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Classification</th>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
+                          <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
+                        </tr>
+                      </thead>
+                      <tbody class="list">
+                        <tr *ngFor="let item of dataSourceSeverity, let i=index ,  let last = last"
+                          [ngClass]="last ? 'last-row' : ''">
+                          <td class="align-middle">{{i+1}}</td>
+                          <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
+                            {{item.categoryName}}</td>
+                          <td class="align-middle">{{item.defectCount}}</td>
+                          <td class="align-middle">{{item.percentage}}%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+              <div class="col-lg-4">
+                
+                <div class="card h-lg-100">
+                  <highcharts-chart [Highcharts]="Highcharts" [options]="significantChartOptions"
+                    style="width: 100%; height: 250px; display: block;"></highcharts-chart>
+                  <div class="table-responsive scrollbar" style="height: 19.5rem;">
+                    <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                      <thead>
+                        <tr>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Severity</th>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
+                          <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
+                        </tr>
+                      </thead>
+                      <tbody class="list">
+                        <tr *ngFor="let item of dataSourceSignificant, let i=index ,  let last = last"
+                          [ngClass]="last ? 'last-row' : ''">
+                          <td class="align-middle">{{i+1}}</td>
+                          <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
+                            {{item.categoryName}}</td>
+                          <td class="align-middle">{{item.defectCount}}</td>
+                          <td class="align-middle">{{item.percentage}}%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+               
+                <div class="card h-lg-100">
+
+                  <highcharts-chart [Highcharts]="Highcharts" [options]="criticalChartOptions"
+                    style="width: 100%; height: 250px; display: block;"></highcharts-chart>
+
+                  <div class="table-responsive scrollbar" style="height: 19.5rem;">
+                    <table class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                      <thead>
+                        <tr>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="views">Defect Critical</th>
+                          <th class="sort pe-1 align-middle bg-soft-info" data-sort="time">Total</th>
+                          <th class="sort pe-card align-middle bg-soft-info" data-sort="exitRate">Percentage</th>
+                        </tr>
+                      </thead>
+                      <tbody class="list">
+                        <tr *ngFor="let item of dataSourceCritical, let i=index ,  let last = last"
+                          [ngClass]="last ? 'last-row' : ''">
+                          <td class="align-middle">{{i+1}}</td>
+                          <td class="align-middle" pTooltip="{{item.categoryName}}" tooltipPosition="bottom">
+                            {{item.categoryName}}</td>
+                          <td class="align-middle">{{item.defectCount}}</td>
+                          <td class="align-middle">{{item.percentage}}%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+
+
+
+
           </div>
+
+
+           <!--Tab #3 Starts Here-->
+
+
 
         </div>
 
-
       </div>
-    </div>
 
+
+    </div>
   </div>
 
+</div>
