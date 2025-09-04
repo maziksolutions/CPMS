@@ -1851,7 +1851,7 @@ toggleSelectAll(event: any) {
       $(".ggg").removeAttr('disabled');
       $("#maintenanceCause").removeAttr('disabled');
       $("#completionRemarks").removeAttr('disabled');
-       $("#overDueRemarks").removeAttr('disabled');
+      //  $("#overDueRemarks").removeAttr('disabled');
       //  $("#responsibilities").removeAttr('disabled');
        $(".checkId").prop("checked", true);
   }
@@ -1860,7 +1860,7 @@ else {
       $(".ggg").prop("disabled", true);
       $("#maintenanceCause").prop("disabled", true);
       $("#completionRemarks").prop("disabled", true);
-       $("#overDueRemarks").prop("disabled", true);
+      //  $("#overDueRemarks").prop("disabled", true);
       //  $("#responsibilities").prop("disabled", true);
        $(".checkId").prop("checked", false);
 }
@@ -1929,7 +1929,7 @@ if (event.target.checked == true) {
       $("#currentCounterReading" + shipComponentJobLinkId).removeAttr('disabled');
       $("#maintenanceCause" + shipComponentJobLinkId).removeAttr('disabled');
       $("#completionRemarks" + shipComponentJobLinkId).removeAttr('disabled');
-       $("#overDueRemarks" + shipComponentJobLinkId).removeAttr('disabled');
+      //  $("#overDueRemarks" + shipComponentJobLinkId).removeAttr('disabled');
        $("#responsibilities" + shipComponentJobLinkId).removeAttr('disabled');
        
 }
@@ -1938,7 +1938,7 @@ else {
       $("#currentCounterReading" + shipComponentJobLinkId).prop("disabled", true);
       $("#maintenanceCause" + shipComponentJobLinkId).prop("disabled", true);
       $("#completionRemarks" + shipComponentJobLinkId).prop("disabled", true);
-       $("#overDueRemarks" + shipComponentJobLinkId).prop("disabled", true);
+      //  $("#overDueRemarks" + shipComponentJobLinkId).prop("disabled", true);
        $("#responsibilities" + shipComponentJobLinkId).prop("disabled", true);
        
     }

@@ -2489,7 +2489,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <td style="padding-right: 11px !important;" *ngIf="CompletionDate.value>dueDate.value">
                         <textarea rows="1" style="border: 1px solid #ff6363; width: 95%;"
                           id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control m-l-5 abcd ggg overDueRemarkss"
-                          *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'" disabled></textarea>
+                          *ngIf="checkDirectDue(planCrew.nextScheduleDate,planCrew.estScheduleDate,planCrew.windowStart,planCrew.windowEnd)=='OverDue'"></textarea>
                         <!-- <input type="text" id='{{"overDueRemarks"+planCrew.shipComponentJobLinkId}}' class="form-control form-small"> -->
                       </td>
                     </tr>
