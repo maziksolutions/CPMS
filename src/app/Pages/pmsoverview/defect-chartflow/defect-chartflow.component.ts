@@ -45,6 +45,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
+      credits: {
+    enabled: false
+  },
     tooltip: {
       shared: true,
       // formatter: function () {
@@ -124,6 +127,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
+      credits: {
+    enabled: false
+  },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -159,6 +165,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
+  credits: {
+    enabled: false
+  },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -202,6 +211,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
+  credits: {
+    enabled: false
+  },
     series: [
       {
         name: 'Data',
@@ -213,6 +225,7 @@ export class DefectChartflowComponent implements OnInit {
         ]
       }
     ]
+
   };
 
   significantChartOptions: Highcharts.Options = {
@@ -230,6 +243,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
+      credits: {
+    enabled: false
+  },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -265,6 +281,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
+      credits: {
+    enabled: false
+  },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
