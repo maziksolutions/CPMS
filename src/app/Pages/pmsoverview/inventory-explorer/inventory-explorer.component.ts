@@ -725,16 +725,16 @@ this.ngxUiLoaderService.start();
         if (response.status) {
           
           // Remove duplicates based on inventoryName        
-          // const allData = response.data;
+          const allData = response.data;
 
-          // this.dataSource = allData.filter(
-          //   (item, index, self) =>
-          //     index === self.findIndex((t) => t.inventoryName === item.inventoryName)
-          // );
+          this.dataSource = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
 
-          this.dataSource = response.data;
-          this.pageTotal = response.total;
-          console.log("Pagination",this.pageTotal)
+        //  this.dataSource = response.data;        
+
+          this.pageTotal = this.dataSource.length;
           // this.dataSource.paginator = this.mainDirect;
         }
         else {
