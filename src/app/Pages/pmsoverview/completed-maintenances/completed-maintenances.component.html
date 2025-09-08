@@ -72,7 +72,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                   >
                   <ng-template pTemplate="header">
                     <tr>
-                      <th style="min-width:80px !important;" pSortableColumn="action" pResizableColumn >
+                      <th style="min-width:90px !important;" pSortableColumn="action" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                           &nbsp;
                           <!-- <p-columnFilter type="text" field="action" display="menu"></p-columnFilter>
@@ -157,7 +157,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                         <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom" 
                         type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fas fa-eye"></i></a>
-                        <a *ngIf="data.plannedDate!=null" class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom" 
+                        <a *ngIf="data.plannedDate!=null" class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom" 
                         type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fas fa-edit"></i></a>
                     </td>
@@ -219,7 +219,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
 
 <div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true">
-  <div class="modal-dialog mt-6 modal-xl " role="document">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
     <div class="modal-content border-0">    
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
@@ -569,9 +569,9 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
 
  <div class="modal fade" id="openModalJobDetail" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
     aria-hidden="true" data-bs-backdrop="static">
-    <div class="modal-dialog mt-6 modal-xl " role="document">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
       <div class="modal-content border-0">
-        <form [formGroup]="searchForm">
+        
 
           <div class="modal-header">
             <div class="col-xl-6 col-lg-12">
@@ -595,7 +595,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
 
         </div> -->
           <div class="modal-body" style="font-weight: 400;">
-
+<form [formGroup]="searchForm">
             <div class="card mb-3">
               <div class="card-header bg-light">
 
@@ -744,8 +744,6 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
               </div>
             </div>
 
-
-
             <div class="card mb-3">
               <div class="card-header bg-light">
 
@@ -830,8 +828,9 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                 </div>
               </div>
             </div>
+            </form>
           </div>
-        </form>
+        
       </div>
     </div>
   </div>
@@ -1100,7 +1099,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
 
 <div class="modal fade" id="openEditModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
   aria-hidden="true">
-  <div class="modal-dialog mt-6 modal-xl " role="document">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
     <div class="modal-content border-0">    
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12" >
