@@ -172,12 +172,10 @@ export class UserManagementService {
 
   //#endregion
 
-  //#region DesignationRoles
-
+  //#region DesignationRoles  
   getDesignationRoles(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}DesignationRoles?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
   }
-
   getDesignationRole(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getDesignationRole/${status}`, httpOptions);
   }
