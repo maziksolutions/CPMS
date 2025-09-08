@@ -36,7 +36,7 @@
               <ul class="nav collapse" id="dashboard" routerLinkActive="in" [ngClass]="{'show': routeUrl=='dashboard'}">
 <li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"
                     [routerLink]="['/pmsOverview/dashboard']" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Dashboard</span>
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">KPI Dashboard</span>
                     </div>
                   </a>
                 </li>
@@ -46,7 +46,11 @@
                     </div>
                   </a>
                 </li>
-
+<li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"  [routerLink]="['/pmsOverview/pmsDashboardComponent/'+getLink(0)]" aria-expanded="false" *ngIf="targetLoc=='Office'">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Dashboard</span>
+                    </div>
+                  </a>
+                </li>
               </ul>
             </li>
 
@@ -83,11 +87,7 @@
                   </a>
                 </li>
 
-                   <li routerLinkActive="active" id="overview" class="nav-item"><a class="nav-link"  [routerLink]="['/pmsOverview/pmsDashboardComponent/'+getLink(0)]" aria-expanded="false" *ngIf="targetLoc=='Office'">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Dashboard</span>
-                    </div>
-                  </a>
-                </li>
+                   
 
                 <li routerLinkActive="active" class="nav-item" id="maintenanceForecast"
                   *ngIf="pmsOverViewRights[0]?.viewRight"><a class="nav-link"
