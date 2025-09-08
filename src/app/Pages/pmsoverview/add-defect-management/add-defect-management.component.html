@@ -197,7 +197,7 @@
                 [disabled]="isMultiSelectDisable" [filter]="true" filterBy="categoryName" [showClear]="true"
                 placeholder="Select Category">
                 <ng-template pTemplate="categories" let-selectedOption>
-                  <div class="flex align-items-center gap-2">
+                  <div class="flex align-items-center gap-2" >
                     <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{ selectedOption.categoryName }}</div>
                   </div>
                 </ng-template>
@@ -230,12 +230,12 @@
                 placeholder="Select defect Sub Category">
                 <ng-template pTemplate="filterddefects" let-selectedOption>
                   <div class="flex align-items-center gap-2">
-                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="bottom">{{ selectedOption.defectType }}</div>
+                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{ selectedOption.defectType }}</div>
                   </div>
                 </ng-template>
                 <ng-template let-country pTemplate="item">
                   <div class="flex align-items-center gap-2">
-                    <div pTooltip="{{country.description}}" tooltipPosition="bottom">{{ country.defectType }}</div>
+                    <div pTooltip="{{country.description}}" tooltipPosition="right">{{ country.defectType }}</div>
                   </div>
                 </ng-template>
               </p-dropdown>
