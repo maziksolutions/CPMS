@@ -21,3 +21,19 @@ label{
   border-collapse: separate !important;
   border-spacing: 0 !important;
 }
+#divSaf span::after{
+    content: "\a";
+    white-space: pre;
+}
+#divOp span::after{
+    content: "\a";
+    white-space: pre;
+}
+#divOp label
+{
+    margin-bottom: 0 !important;
+}
+#divSaf label
+{
+    margin-bottom: 0 !important;
+}
