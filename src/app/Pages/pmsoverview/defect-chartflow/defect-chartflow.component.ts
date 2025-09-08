@@ -11,6 +11,9 @@ import 'highcharts/modules/accessibility';        // (Optional: for accessibilit
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Keys } from '../../Shared/localKeys';
 import { environment } from 'src/environments/environment';
+import { RightsModel } from '../../Models/page-rights';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { moduleEnum, pmsOverviewEnum, registerNavEnum } from '../../Shared/rights-enum';
 declare let Swal, $: any;
 
 @Component({
@@ -83,7 +86,6 @@ export class DefectChartflowComponent implements OnInit {
   };
 
   data: any;
-
   options: any;
   datasource: any;
   datasource1: any;
@@ -104,10 +106,15 @@ export class DefectChartflowComponent implements OnInit {
   columns: any;
   grandTotal: any = {};
   barChartSearchForm: FormGroup;
-  // data: any = { labels: [], datasets: [] };   // pehle se empty init
 
   datasourceBar: any;
   updateFlag: boolean = false;
+
+   rights: RightsModel = new RightsModel();
+
+   rights1: RightsModel = new RightsModel();
+   rights2: RightsModel = new RightsModel();;
+
   //#region  Pie Chart
 
   Highcharts = Highcharts;
@@ -321,7 +328,9 @@ export class DefectChartflowComponent implements OnInit {
   formattedSixMonthsAgo: any;
   formattedToday: any;
 
-  constructor(private router: Router, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private typemasterService: TypemasterService, private swal: SwalToastService) { }
+  activeTab: string = ''; // default tab
+
+  constructor(private router: Router, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
 
   ngOnInit(): void {
     this.today = new Date();
@@ -429,6 +438,7 @@ export class DefectChartflowComponent implements OnInit {
 
     // this.VesselId = localStorage.getItem('searchVessel');  
     this.SearchData();
+    this.loadRights();
 
 
     //#region  pieChart
@@ -448,6 +458,57 @@ export class DefectChartflowComponent implements OnInit {
   get sfmpc1() { return this.pieChartSearchForm1.controls };
   get bfm() { return this.barChartSearchForm.controls };
 
+
+
+loadRights() {
+  // Category Chart Rights
+  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.categoryDefectChart)
+    .subscribe((response) => {
+      this.rights = response.status ? response.data : new RightsModel();
+      if (!response.status) this.rights.viewRight = false;
+
+      if (this.rights.viewRight) {
+        this.datasource1 = response.data;
+         this.setDefaultActiveTab('tab1');
+      }
+
+    });
+
+  // Reason Chart Rights
+  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.reasonDefectChart)
+    .subscribe((response) => {
+      this.rights1 = response.status ? response.data : new RightsModel();
+      if (!response.status) this.rights1.viewRight = false;
+
+       if (this.rights1.viewRight) {
+        this.dataSourceReason = response.data;
+         this.setDefaultActiveTab('tab2');
+      }
+
+    });
+
+  // Trend Chart Rights
+  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.trendDefectChart)
+    .subscribe((response) => {
+      this.rights2 = response.status ? response.data : new RightsModel();
+      if (!response.status) this.rights2.viewRight = false;
+
+      if (this.rights2.viewRight) {
+        this.dataSourceSeverity = response.data;
+        this.dataSourceSignificant = response.data;
+        this.dataSourceCritical = response.data;
+
+          this.setDefaultActiveTab('tab3');
+      }
+
+    });
+}
+
+    setDefaultActiveTab(tabId: string) {           
+      if (!this.activeTab) {
+        this.activeTab = tabId;
+      }
+    }
 
   //#region  Bar Chart
 
@@ -642,7 +703,7 @@ export class DefectChartflowComponent implements OnInit {
   //#region  Pie Chart
 
   loadPieChartDataByDefectType(type) {
-debugger
+
     if (type == 'Category' || type == 'Defect Category') {
       this.textCategoryName = 'Defect Category';
       this.sfmdpc.type.setValue('Defect Category')
@@ -746,7 +807,7 @@ debugger
 
 
   loadPieChartDataBySeverity() {
-    debugger
+    
     this.pieChartSearchForm1.controls.type.setValue('Severity');
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
