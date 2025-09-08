@@ -110,10 +110,10 @@ export class DefectChartflowComponent implements OnInit {
   datasourceBar: any;
   updateFlag: boolean = false;
 
-   rights: RightsModel = new RightsModel();
+   categoryrights: RightsModel = new RightsModel();
 
-   rights1: RightsModel = new RightsModel();
-   rights2: RightsModel = new RightsModel();;
+   reasonrights: RightsModel = new RightsModel();
+   trendrights: RightsModel = new RightsModel();;
 
   //#region  Pie Chart
 
@@ -464,10 +464,10 @@ loadRights() {
   // Category Chart Rights
   this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.categoryDefectChart)
     .subscribe((response) => {
-      this.rights = response.status ? response.data : new RightsModel();
-      if (!response.status) this.rights.viewRight = false;
+      this.categoryrights = response.status ? response.data : new RightsModel();
+      if (!response.status) this.categoryrights.viewRight = false;
 
-      if (this.rights.viewRight) {
+      if (this.categoryrights.viewRight) {
         this.datasource1 = response.data;
          this.setDefaultActiveTab('tab1');
       }
@@ -477,10 +477,10 @@ loadRights() {
   // Reason Chart Rights
   this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.reasonDefectChart)
     .subscribe((response) => {
-      this.rights1 = response.status ? response.data : new RightsModel();
-      if (!response.status) this.rights1.viewRight = false;
+      this.reasonrights = response.status ? response.data : new RightsModel();
+      if (!response.status) this.reasonrights.viewRight = false;
 
-       if (this.rights1.viewRight) {
+       if (this.reasonrights.viewRight) {
         this.dataSourceReason = response.data;
          this.setDefaultActiveTab('tab2');
       }
@@ -490,10 +490,10 @@ loadRights() {
   // Trend Chart Rights
   this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.trendDefectChart)
     .subscribe((response) => {
-      this.rights2 = response.status ? response.data : new RightsModel();
-      if (!response.status) this.rights2.viewRight = false;
+      this.trendrights = response.status ? response.data : new RightsModel();
+      if (!response.status) this.trendrights.viewRight = false;
 
-      if (this.rights2.viewRight) {
+      if (this.trendrights.viewRight) {
         this.dataSourceSeverity = response.data;
         this.dataSourceSignificant = response.data;
         this.dataSourceCritical = response.data;

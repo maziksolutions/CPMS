@@ -20,19 +20,19 @@
       <div class="tab-pane preview-tab-pane active" role="tabpanel">
         <ul class="nav nav-tabs bg-white shadow rounded-3" id="myTab" role="tablist">
 
-          <li class="nav-item" *ngIf="rights?.viewRight">
+          <li class="nav-item" *ngIf="categoryrights?.viewRight">
             <a class="nav-link" [class.active]="activeTab === 'tab1'" data-bs-toggle="tab" href="#tab1" role="tab">
               Category Chart
             </a>
           </li>
 
-          <li class="nav-item" *ngIf="rights1?.viewRight">
+          <li class="nav-item" *ngIf="reasonrights?.viewRight">
             <a class="nav-link" [class.active]="activeTab === 'tab2'" data-bs-toggle="tab" href="#tab2" role="tab">
               Reason Chart
             </a>
           </li>
 
-          <li class="nav-item" *ngIf="rights2?.viewRight">
+          <li class="nav-item" *ngIf="trendrights?.viewRight">
             <a class="nav-link" [class.active]="activeTab === 'tab3'" data-bs-toggle="tab" href="#tab3" role="tab">
               Trend Chart
             </a>
@@ -44,7 +44,7 @@
           <!-- <div class="tab-pane fade active show py-3" id="tab1" role="tabpanel" *ngIf="rights?.viewRight"> -->
 
           <div class="tab-pane fade py-3" [class.show]="activeTab==='tab1'" [class.active]="activeTab==='tab1'"
-            id="tab1" *ngIf="rights?.viewRight">
+            id="tab1" *ngIf="categoryrights?.viewRight">
 
             <div class="d-flex mb-3 mt-3">
               <div class="col">
@@ -250,10 +250,10 @@
 
           <!--Mohit work starts here-->
 
-          <!-- <div class="tab-pane fade py-3" id="tab2" role="tabpanel" *ngIf="rights1?.viewRight"> -->
+          <!-- <div class="tab-pane fade py-3" id="tab2" role="tabpanel" *ngIf="reasonrights?.viewRight"> -->
 
           <div class="tab-pane fade py-3" [class.show]="activeTab==='tab2'" [class.active]="activeTab ==='tab2'"
-            id="tab2" *ngIf="rights1?.viewRight">
+            id="tab2" *ngIf="reasonrights?.viewRight">
 
             <div class="d-flex mb-3 mt-0">
               <div class="col">
@@ -411,7 +411,7 @@
           <!-- <div class="tab-pane fade py-3" id="tab3" role="tabpanel" *ngIf="rights2?.viewRight"> -->
 
           <div class="tab-pane fade py-3" [class.show]="activeTab==='tab3'" [class.active]="activeTab==='tab3'"
-            id="tab3" *ngIf="rights2?.viewRight">
+            id="tab3" *ngIf="trendrights?.viewRight">
 
             <div class="d-flex mb-3 mt-0">
               <div class="col">
