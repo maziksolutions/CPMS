@@ -77,7 +77,6 @@ export class DesignationRolesComponent implements OnInit {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
-
       });
   }
 

@@ -734,7 +734,7 @@ this.ngxUiLoaderService.start();
 
         //  this.dataSource = response.data;        
 
-          this.pageTotal = response.total;
+          this.pageTotal = this.dataSource.length;
           // this.dataSource.paginator = this.mainDirect;
         }
         else {
