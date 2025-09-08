@@ -198,12 +198,12 @@
                 placeholder="Select Category">
                 <ng-template pTemplate="categories" let-selectedOption>
                   <div class="flex align-items-center gap-2">
-                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="bottom">{{ selectedOption.categoryName }}</div>
+                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{ selectedOption.categoryName }}</div>
                   </div>
                 </ng-template>
                 <ng-template let-country pTemplate="item">
                   <div class="flex align-items-center gap-2">
-                    <div pTooltip="{{country.description}}" tooltipPosition="bottom">{{ country.categoryName }}</div>
+                    <div pTooltip="{{country.description}}" tooltipPosition="right">{{ country.categoryName }}</div>
                   </div>
                 </ng-template>
               </p-dropdown>
