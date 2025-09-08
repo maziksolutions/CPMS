@@ -56,7 +56,7 @@ export class AddDefectManagementComponent implements OnInit {
   OpenStatus: string; shipComponentName: any;
   isPostponeDefect: any;
   reasons: any[];
-  sepValid: boolean = false;
+  sepValid: boolean = false; 
   isCritical: any;
   isSignificant: boolean;
   maxTargetDate: any;
@@ -391,7 +391,7 @@ export class AddDefectManagementComponent implements OnInit {
           else {
             this.isCritical = false;
           }
-
+this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
           this.IsDeleted = response.data.isDeleted;
           this.DefectStatus = response.data.defectStatus;
           this.UserRoleId = response.data.userRoleId;

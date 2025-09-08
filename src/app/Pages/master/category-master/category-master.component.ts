@@ -291,12 +291,16 @@ export class CategoryMasterComponent implements OnInit {
   }
 
   exportAsXLSX(data: any[]): void {
+data = data.map(item => ({
+CategoryCode:item.categoryCode,CategoryName:item.categoryName,CategoryType:item.categoryType,Description:item.description,
+OtherSpecificationRequired:item.otherRequired==true?'Yes':'No'
 
-    this.neworderarray = data.sort((a, b) => a[1] - (b[1]));
-    this.neworderarray.forEach(function (item) {
-      delete item.categoryId, delete item.isDeleted, delete item.recDate, delete item.modifiedDate, delete item.modifiedBy, delete item.createdBy
-    });
-    this.exportExcelService.exportAsExcelFile(data, 'CategoryType', 'CategoryType');
+}));
+    // this.neworderarray = data.sort((a, b) => a[1] - (b[1]));
+    // this.neworderarray.forEach(function (item) {
+    //   delete item.categoryId, delete item.isDeleted, delete item.recDate, delete item.modifiedDate, delete item.modifiedBy, delete item.createdBy
+    // });
+    this.exportExcelService.exportAsExcelFile(data, 'Category Master', 'Category Master');
   }
   exportLoadSheet() {
     var data;

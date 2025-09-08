@@ -1,6 +1,6 @@
 
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RightsModel } from '../../Models/page-rights';
 import { Router } from '@angular/router';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
@@ -19,6 +19,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { LazyLoadEvent } from 'primeng/api';
 import { PaginatorState } from 'primeng/paginator';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-completed-maintenances',
@@ -56,9 +57,19 @@ export class CompletedMaintenancesComponent implements OnInit {
   sortField: string = '';
   sortOrder: number = 1;
   first: number = 0;
-  FormattedFromDate: any; FormattedToDate: any
+  FormattedFromDate: any; FormattedToDate: any;operationalProcedure:any;
+ProcedureData: any;safetyProcedure:any;ShipOperationalData: any;isprocedureChecked: any = false;
+editResponsibilities:any[];cause:any[];isResaonCheck: any = false;
+compConditions:any[];editjobForm:FormGroup; private selectedAccessModules: any[] = [];  private selectedReasons: any[] = [];
+JobName:string;ShipComponentName:string;TimeTaken:any; CompletionDate:any;reasons:any[];
+ShipComponentCode:string;PlannedDate:any;TargetDate:any;CurrentCounterValue:any; LastCounterValue:any;
+ status: string;attachmentfrm: FormGroup;
+
+  fileUrl;myFiles: string[] = [];listOfFiles: any[] = [];selectionattachment:any[];fileToUpload: File;
+  @ViewChild('attachments') fileInput: ElementRef;attachmenttypelist: any;FileName: string = "Choose file";
+    fileList: File[] = [];EditVesselId:any;
   constructor(private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private fb: FormBuilder, private router: Router, private swal: SwalToastService, private pmsGroupService: PmsgroupService,
-    private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private unitmasterService: UnitmasterService, private ngxUiLoaderService: NgxUiLoaderService) { }
+    private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private unitmasterService: UnitmasterService, private ngxUiLoaderService: NgxUiLoaderService,private typemasterService: TypemasterService,) { }
   ngOnInit(): void {
     $('#maintenanceForecast').removeClass('active');
     const userSession = localStorage.getItem(Keys.token);
@@ -136,6 +147,27 @@ export class CompletedMaintenancesComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
+this.editjobForm = this.fb.group({
+      workOrderId: [''],
+      componentConditionId: [''],
+      componentConditionAfterId: [''],
+      symptoms: [''],
+      completionRemarks: [''],
+      responsibilityId: [''],
+      maintenanceCause: [''],
+      overDueRemarks: [''],
+});
+this.attachmentfrm = this.fb.group({
+      shipAttachmentId: [0],
+      attachmentTypeId: ['', [Validators.required]],
+      tableName: ['tblShipWorkOrder'],
+      tablePkeyId: [this.WorkOrderId],
+      pageName: ['Work Order'],
+      attachment: [''],
+      description: [''],
+      vesselId: [],
+    });
+    
     const now = new Date();
     this.today = now.toISOString().split('T')[0];
     this.loadRights();
@@ -175,6 +207,8 @@ export class CompletedMaintenancesComponent implements OnInit {
   }
   get sfm() { return this.searchForm.controls };
   get msfm() { return this.maintenanceHistorySearchForm.controls };
+  get efm() { return this.editjobForm.controls };
+  get afm() { return this.attachmentfrm.controls };
   // ngAfterViewInit() {
   //   if (this.targetLoc == 'Vessel') {
   //     this.VesselId = environment.vesselId;
@@ -303,7 +337,7 @@ export class CompletedMaintenancesComponent implements OnInit {
         }
       });
     this.LoadWorkOrderSpares(id);
-    this.loadattachment(id);
+    
   }
 
   dropdownloaddata(status: number) {
@@ -553,6 +587,7 @@ export class CompletedMaintenancesComponent implements OnInit {
       .subscribe((response) => {
         if (response.status) {
           this.responsibilities = response.data.filter(x => x.siteRole == 'Vessel');
+            this.editResponsibilities = response.data;
         } else {
           this.responsibilities = [];
         }
@@ -739,5 +774,559 @@ export class CompletedMaintenancesComponent implements OnInit {
 
   //#endregion
 
+//#region  Edit Job Details
+
+
+ openEditModal(id) {
+    $("#openEditModal").modal('show');
+    this.loadCompCondition();
+    this.loadResponsibility();
+    this.loadCause();
+    this.loadReasonMaster();
+    this.getWorkOrderdetail(id);
+    // this.getJsaDataByJoin(id);
+    // $("#openModalJSA").modal('hide');
+  }
+getWorkOrderdetail(id){
+this.shipmasterService.getWorkOrderdetail(id).subscribe((response) => {
+        if (response.status) {
+this.editjobForm.patchValue(response.data);
+this.JobName = response.data.jobName;
+this.ShipComponentName= response.data.shipComponentName;
+this.ShipComponentCode= response.data.shipComponentCode;
+this.PlannedDate= response.data.plannedDate;
+this.TargetDate= response.data.targetDate;
+this.CompletionDate= response.data.completionDate;
+this.TimeTaken= response.data.timeTaken;
+this.CurrentCounterValue= response.data.currentCounterValue;
+this.LastCounterValue= response.data.lastCounterValue;
+this.WorkOrderId = response.data.workOrderId;
+this.EditVesselId = response.data.vesselId;
+this.checkOverDue(response.data.nextScheduleDate, response.data.estScheduleDate, response.data.windowStart, response.data.windowEnd, response.data.nonRoutineValue);
+
+ if (response.data.safetyProcedure != null && response.data.safetyProcedure != '') {
+            this.safetyProcedure = response.data.safetyProcedure.split(',');
+                    }
+if (response.data.operationalProcedure != null && response.data.operationalProcedure != '') {
+            this.operationalProcedure = response.data.operationalProcedure.split(',');          
+            this.loadShipReference(response.data.operationalProcedure.split(',')[0]);
+          }
+        }
+        else {
+          // this.workOrderDetails = [];
+        }
+      });
+      this.loadattachment(id);
+      this.fillattachmenttype();
+    // this.LoadWorkOrderSpares(id);
+    // this.loadattachment(id);
+  
+}
+ CloseEditModal() {
+    $("#openEditModal").modal('hide');
+  }
+
+loadCompCondition() {
+    this.unitmasterService.getComponentConditions(0)
+      .subscribe(response => {
+        this.compConditions = response.data;
+      })
+  }
+ updateCheckbox(event: any) {
+    let isChecked = event.target.checked;
+    if (isChecked) {
+      this.selectedAccessModules.push(event.target.value);
+    } else {
+      let rindex = this.selectedAccessModules.findIndex(rank => rank == event.target.value);
+      if (rindex != -1) {
+        this.selectedAccessModules.splice(rindex, 1)
+      }
+    }
+  }
+
+ closeModalPlan() {
+    $("#openModalPlan").modal('hide');
+    $("#openEditModal").modal('show');
+  }
+  openModalPlan() {
+
+    this.SetProcData();
+    $("#openModalPlan").modal('show');
+  }
+
+ loadProcedure() {
+    this.unitmasterService.getMaintenanceProcedures(0)
+      .subscribe(response => {
+        if (response.status) {
+          this.ProcedureData = response.data;         
+        } else {
+          this.ProcedureData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+   SetProcData()
+  {
+    if (this.safetyProcedure != null && this.safetyProcedure != '') {
+      if (this.ProcedureData != null && this.ProcedureData != undefined) 
+        {
+        var description=this.ProcedureData?.filter(x => this.safetyProcedure?.includes(x.procedureId.toString())).map(x => x.description).join(',');
+        if(description!= null && description != undefined)
+      this.SafetyProcedureData = description.split('/*');
+    else
+    this.SafetyProcedureData=description;
+    }
+  }
+    if (this.operationalProcedure != null && this.operationalProcedure != '') {      
+      // this.OperationalProcedureData = this.ShipOperationalData.filter(x => this.operationalProcedure.includes(x.shipProcedureId.toString())).map(x => x.description).join(',').split('/*');
+     if( this.ShipOperationalData?.description != null && this.ShipOperationalData?.description != undefined)
+      this.OperationalProcedureData = this.ShipOperationalData?.description.split('/*');
+    else
+    this.OperationalProcedureData = this.ShipOperationalData?.description;
+    }
+  }
+
+
+loadShipReference(Id:any){
+   
+      this.shipmasterService.getMaintenanceProcedureById(Id)
+        .subscribe((response) => {
+          if (response.status) {
+            this.ShipOperationalData = response.data;
+              } 
+              else {
+                this.ShipOperationalData = [];
+              }
+        },
+          (error) => {  
+    });    
+  }
+
+ addRemarks() {
+    if (this.selectedAccessModules.length > 0) {
+      this.isprocedureChecked = true;
+    }
+    else {
+      this.isprocedureChecked = false;
+    }
+    var strRemarks = this.selectedAccessModules.join('. ');
+    this.editjobForm.controls.completionRemarks.setValue(strRemarks);
+    this.closeModalPlan();
+  }
+  loadCause() {
+    this.pmsGroupService.getCauses(0)
+      .subscribe(response => {
+        this.cause = response.data;
+      })
+  }
+
+ closeModalReason() {
+    $("#openModalOverDue").modal('hide');
+    $("#openEditModal").modal('show');
+  }
+  openModalOverDue() {
+    $("#openModalOverDue").modal('show');
+  }
+
+loadReasonMaster() {
+    this.typemasterService.getReasonForcastMasters(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.reasons = response.data.filter(x => x.reasonType == 'Overdue');
+        } else {
+          this.reasons = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+   updateOverDueReasons(event: any) {
+    let isChecked = event.target.checked;
+    if (isChecked) {
+      this.selectedReasons.push(event.target.value);
+    } else {
+      let rindex = this.selectedReasons.findIndex(x => x == event.target.value);
+      if (rindex != -1) {
+        this.selectedReasons.splice(rindex, 1)
+      }
+    }
+  }
+   addOverDueReasons() {
+    if (this.selectedReasons.length > 0) {
+      this.isResaonCheck = true;
+    }
+    else {
+      this.isResaonCheck = false;
+    }
+    var strRemarks = this.selectedReasons.join('. ');
+    this.editjobForm.controls.overDueRemarks.setValue(strRemarks);
+    this.closeModalReason();
+  }
+
+ checkOverDue(next, est, start, end, nonRoutineValue) {
+    //console.log(`${next}${est}${start}${end}${nonRoutineValue}`)
+
+    if (start != null) {
+
+      var daysBefore;
+      var daysAfter;
+      var nonBefore;
+      var nonRout;
+      var getStartPeriod = start.split('(');
+      var getEndPeriod = end.split('(');
+      if (nonRoutineValue != null)
+        nonRout = nonRoutineValue.split('(');
+
+      if (next != null && est != null) {
+        if (next > est) {
+
+          if (getStartPeriod.length > 1) daysBefore = Math.round(getStartPeriod[1].split(')')[0] / 24);
+          else daysBefore = Math.round(getStartPeriod[0] / 24);
+
+          if (getEndPeriod.length > 1) daysAfter = Math.round(getEndPeriod[1].split(')')[0] / 24);
+          else daysAfter = Math.round(getEndPeriod[0] / 24);
+
+          if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date())
+            this.status = 'OverDue';
+          else this.status = 'Normal';
+
+          if (nonRoutineValue != null) {
+            if (nonRout.length > 1) nonBefore = Math.round(nonRout[1].split(')')[0] / 24);
+            else nonBefore = Math.round(nonRout[0] / 24);
+
+
+            if (new Date(moment(new Date(est)).add(-nonBefore, 'd').toString()) >= new Date())
+              this.status = 'Non-Routine';
+          }
+
+        }
+        else {
+
+          daysBefore = getStartPeriod[0];
+          daysAfter = getEndPeriod[0];
+
+          if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) this.status = 'OverDue';
+          else this.status = '';
+
+          if (nonRoutineValue != null) {
+            nonBefore = Math.round(nonRout[0] / 24);
+
+            if (new Date(moment(new Date(next)).add(-nonBefore, 'd').toString()) >= new Date())
+              this.status = 'Non-Routine';
+          }
+        }
+      }
+      else if (next != null && est == null) {
+
+        daysBefore = getStartPeriod[0];
+        daysAfter = getEndPeriod[0];
+
+        if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) this.status = 'OverDue';
+        else this.status = '';
+
+        if (nonRoutineValue != null) {
+          nonBefore = Math.round(nonRout[0] / 24);
+          if (new Date(moment(new Date(next)).add(-nonBefore, 'd').toString()) >= new Date())
+            this.status = 'Non-Routine';
+        }
+
+      }
+      else if (next == null && est != null) {
+
+        if (getStartPeriod.length > 1) daysBefore = Math.round(getStartPeriod[1].split(')')[0] / 24);
+        else daysBefore = Math.round(getStartPeriod[0] / 24);
+
+        if (getEndPeriod.length > 1) daysAfter = Math.round(getEndPeriod[1].split(')')[0] / 24);
+        else daysAfter = Math.round(getEndPeriod[0] / 24);
+
+        if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) this.status = 'OverDue';
+        else this.status = '';
+
+        if (nonRoutineValue != null) {
+          if (nonRout.length > 1) nonBefore = Math.round(nonRout[1].split(')')[0] / 24);
+          else nonBefore = Math.round(nonRout[0] / 24);
+
+          if (new Date(moment(new Date(est)).add(-nonBefore, 'd').toString()) >= new Date())
+            this.status = 'Non-Routine';
+        }
+
+      }
+    }
+
+  }
+
+
+ onSubmit() {
+    // debugger
+    // this.loader.start();
+  var message = "";
+ if(this.efm.componentConditionId.value=='' ){
+
+   $("#componentCondition").addClass('ng-invalid');
+   message += '-Please select the component condition.\n';
+   // this.swal.error('Please select the component condition.');
+   // return;
+ }
+
+ if(this.efm.maintenanceCause.value==''){
+   $("#maintenanceCause").addClass('ng-invalid');
+   message += '-Please select the maintenance cause.\n';
+   // this.swal.error('Please select the Maintenance Cause.');
+   // return;
+ }
+//  if (this.isprocedureChecked == false) {
+//    message += '-Please select maintenance prodecure.\n';
+//    // this.swal.error('Please select maintenance prodecure');
+//    // return false;
+//  }
+//  if (this.isResaonCheck == false && this.status == 'OverDue') {
+//    message += '-Please select overdue reason.\n';
+//    // this.swal.error('Please select overdue reason.');
+//    // return false;
+//  }
+ if(message.length>0){
+  this.swal.error(message.replace("\n", "<br>"));
+   return;
+ } 
+       else {
+    
+         const formData = new FormData();
+         if (this.WorkOrderId > 0)
+           this.editjobForm.controls.workOrderId.setValue(this.WorkOrderId);
+         formData.append('data', JSON.stringify(this.editjobForm.value));
+             this.ngxUiLoaderService.start();
+         this.shipmasterService.EditWorkOrder(formData)
+           .subscribe(data => {
+             if (data.message == "data added") {
+               this.swal.success('Maintenance Edited successfully.');
+               this.ngxUiLoaderService.stop();
+              //  this.router.navigateByUrl("/pmsOverview/maintenanceForecast");
+             }
+             else if (data.message == "updated") {
+               this.swal.success('Data has been updated successfully.');
+                this.ngxUiLoaderService.stop();
+              //  this.router.navigateByUrl("/pmsOverview/maintenanceForecast");
+             }
+             else if (data.message == "duplicate") {
+               this.swal.info('Data already exist. Please enter new data');
+              this.ngxUiLoaderService.stop();
+             }
+             else if (data.message == "not found") {
+               this.swal.info('Data exist not exist');
+                this.ngxUiLoaderService.stop();
+             }
+             else {
+                  (error) => {
+                  this.ngxUiLoaderService.stop();
+                }
+             }
+           });
+           this.ngxUiLoaderService.stop();
+       }
+   }
+
+//#endregion
+
+//#region  Attachment
+
+addAttachmentCollapse(){
+    this.attachmentfrm.controls.shipAttachmentId.setValue(0);
+    this.attachmentfrm.controls.attachmentTypeId.setValue('');
+    this.fileUrl=undefined;
+    this.myFiles = [];this.listOfFiles= [];
+  }
+ Deleteattachment() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+      message = "Archived successfully.";
+      title = "you want to archive data."
+
+    // }
+    const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.archiveattachments(numSelected).subscribe(result => {
+            this.selectionattachment=[];
+            this.swal.success(message);
+            this.loadattachment(this.WorkOrderId);
+          })
+        }
+      })
+    }
+  }
+
+  UnArchiveDataachment(){
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+      message = "Un-archived successfully.";
+      title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.UnArchiveattachments(numSelected).subscribe(result => {
+            this.selectionattachment=[];
+            this.swal.success(message);
+            this.loadattachment(this.WorkOrderId);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+
+ submitattachmentfrm(form: any) {
+ 
+    if (this.WorkOrderId == 0) {
+      this.swal.error('Firstly please add (select) the maintenance ');
+      return;
+    }
+    if (this.myFiles.length === 0 && this.fileUrl==undefined){
+      this.swal.error('Firstly please add attachment ');
+      return;
+    }
+    this.afm.tablePkeyId.setValue(this.WorkOrderId);
+    this.afm.vesselId.setValue(this.EditVesselId);
+    let formValues = form.value;
+    formValues.workOrderId = this.WorkOrderId;
+    formValues.vesselId = this.EditVesselId;
+    formValues.tablePkeyId = this.WorkOrderId;
+    const fmdata = new FormData();
+    fmdata.append('data', JSON.stringify(formValues));
+    if (this.fileToUpload != null) {
+      this.myFiles.forEach((f) => fmdata.append('attachment', f));
+    }
+    this.ngxUiLoaderService.start();
+    this.shipmasterService.addattachment(fmdata)
+      .subscribe(res => {
+        if (res.message == "data added") {
+          this.swal.success('Added successfully.'); 
+          this.ngxUiLoaderService.stop();
+          this.clearattachmentfrm();
+          this.loadattachment(this.WorkOrderId);
+          this.fileInput.nativeElement.value = null;
+        }
+        else if (res.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
+          this.clearattachmentfrm();
+          this.loadattachment(this.WorkOrderId);
+          this.fileInput.nativeElement.value = null;
+        }
+        else if (res.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
+        }
+        else if (res.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
+        }
+        else {
+          (error) => {
+         this.ngxUiLoaderService.stop();
+        }
+        }
+      });
+      this.ngxUiLoaderService.stop();
+  }
+
+Updatesttachment(id) {
+    (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse3') as HTMLElement).classList.add("show");
+    this.shipmasterService.GetattachmentById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.attachmentfrm.patchValue(response.data);
+          this.fileUrl = response.data.filePath;
+        }
+      },
+        (error) => {
+
+        });
+  }
+
+ clearattachmentfrm() {
+    this.myFiles = []; this.listOfFiles = [];
+    this.attachmentfrm.controls.attachmentTypeId.setValue('');
+    this.attachmentfrm.controls.description.setValue('');
+    (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+    (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+  }
+ fillattachmenttype() {
+    this.typemasterService.getAttachmentTypes(0)
+      .subscribe(response => {
+        if (response.status) {
+            this.attachmenttypelist = response.data;
+
+        } else {
+          this.attachmenttypelist = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+FileSelect(event) {
+    if (event.target.files.length > 0) {
+      const file = event.target.files[0];
+      this.fileToUpload = file;
+      this.FileName = file.name;
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        this.myFiles.push(event.target.files[i]);
+        var selectedFile = event.target.files[i];
+        if (this.listOfFiles.indexOf(selectedFile.name) === -1) {
+          this.fileList.push(selectedFile);
+          this.listOfFiles.push(selectedFile);
+        }
+      }
+    } else {
+      this.FileName = "Choose file";
+    }
+  }
+   removeSelectedFile(index) {
+    // Delete the item from fileNames list
+    this.listOfFiles.splice(index, 1);
+    // delete file from FileList
+    this.fileList.splice(index, 1);
+  }
+//#endregion
 
 }

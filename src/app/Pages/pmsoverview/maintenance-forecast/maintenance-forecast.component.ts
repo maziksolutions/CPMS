@@ -1805,7 +1805,7 @@ this.ngxUiLoaderService.stop();
     else if ($('#pNo' + Id).html() === '2nd')
     {
       pNo = 2;
-    }
+    } 
 
     this.shipmasterService.GetEstimatedDate(jobForcastId, frequency, pNo, type)
       .subscribe((response) => {      
@@ -3591,7 +3591,7 @@ loadLazyData(event: any) {
         this.SearchPaginationWO = 'Yes';
         this.SearchPaginationSearchWO = 'No';
         this.CalendarPaginationWO = 'No';
-        this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
+        // this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
         
         this.ngxUiLoaderService.stop();
       },

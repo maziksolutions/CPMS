@@ -1280,7 +1280,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
               <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-work3">
  <div class="card-body" id="LineRowShow">
-                        <p-table #tablew *ngIf="activeTab=='tab3'" [value]="dataWorkOrder" [lazy]="true" [customSort]="true" [rows]="rowsWorkOrder" [totalRecords]="workOrderPageTotal" [scrollable]="true" [virtualScroll]="true" [resizableColumns]="true" dataKey="workOrderId" [sortField]="sortField"[sortOrder]="sortOrder" (onSort)="onSort($event)"
+                        <p-table #tablew *ngIf="activeTab=='tab3'" [value]="dataWorkOrder" [lazy]="true"[rows]="rowsWorkOrder" [totalRecords]="workOrderPageTotal" [scrollable]="true" [virtualScroll]="true" [resizableColumns]="true" dataKey="workOrderId"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selection" 
                   >
@@ -2402,7 +2402,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                 <table id="tblDirectJobPlanCalender"
                   class="table table-hover table-striped scrollbar-visible table-sm small table-bordered">
                   <thead>
-                    <tr>
+                    <tr> 
                       <th style="width: 30px;">
         <input type="checkbox" (change)="toggleSelectAll($event)">
       </th>

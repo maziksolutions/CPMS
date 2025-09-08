@@ -467,6 +467,8 @@ export class ShipmasterService {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);
   }
   addattachment(formData): Observable<any> {
+    console.log(formData);
+    // return null;
     return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
   }
 
@@ -926,6 +928,9 @@ getSEPDefectList(formData: any): Observable<any> {
   CompleteJob(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}completeJob`, formData);
   }
+    EditWorkOrder(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}editWorkOrder`, formData);
+  }
   DraftJob(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}draftJob`, formData);
   }
@@ -1011,7 +1016,10 @@ GetCompletedWorkOrderList(formData): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
-
+getWorkOrderdetail(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getWorkOrderdetail/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
   WorkOrderSpareSubmit(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}workOrderSpareSubmit`, formData);
   }
