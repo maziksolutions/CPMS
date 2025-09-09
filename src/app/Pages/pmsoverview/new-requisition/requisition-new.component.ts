@@ -34,6 +34,7 @@ import { Keys } from '../../Shared/localKeys';
 import { LoaderService } from 'src/app/services/Loader.service';
 import { OrderRefDirectPopUpComponent } from './Common/order-ref-direct-pop-up/order-ref-direct-pop-up.component';
 import { OrderRefPopUpComponent } from './Common/order-ref-pop-up/order-ref-pop-up.component';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
 
 declare var $: any;
 declare let Swal, PerfectScrollbar: any;
@@ -78,7 +79,7 @@ export interface Port {
   providers: [DialogService]
 })
 export class RequisitionNewComponent implements OnInit, OnDestroy {
-
+  @ViewChild('ActionEventLogTable') ActionEventLogTable !: Table;
   makers: any;
   flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
   @ViewChild('attachments') fileInput: ElementRef;
@@ -299,6 +300,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   CategoryType: any;
   fullTransitionRole: any;
 
+  Actionshow: boolean = false;
+  ReqActionData: any[] = [];
+  selectedReqLog: any;
+  selectedAction: string = "Create";
+
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
     private pmsService: PmsgroupService, private authStatusService: AuthStatusService, private userService: UserManagementService,
@@ -306,7 +312,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     private shipmasterService: ShipmasterService, private requisitionService: RequisitionService,
     private datePipe: DatePipe, private typemasterService: TypemasterService, private sanitizer: DomSanitizer, private http: HttpClient,
     private unitmasterservice: UnitmasterService, private routeService: RouteService, private workflowservice: WorkflowService,
-    private loaderService: LoaderService
+    private loaderService: LoaderService,private exportExcelService: ExportExcelService,
   ) { }
   ngOnDestroy(): void {
     this.displayValue = ''
@@ -397,6 +403,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       attachment: [''],
       description: [''],
       vesselId: [],
+      requisitionId: [],
+      workflowStatus:[],
     });
 
     this.TempItemsForm = this.fb.group({
@@ -537,6 +545,86 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
     commentControl?.updateValueAndValidity();
   }
+
+  
+
+  openAction(data) {
+    
+    this.selectedReqLog = data;
+    
+    this.requisitionService.GetReqActionData(data,this.selectedAction).subscribe(response => {
+      debugger
+      if (response.status == true) {
+        this.ReqActionData = response.data.map(item => ({
+                           ...item, addedDate: item.addedDate ? new Date(item.addedDate) : null
+                         }));
+        this.Actionshow = true;
+        this.showTimeline = false;
+      }
+      else {
+        this.ReqActionData = [];
+        this.Actionshow = true;
+        this.showTimeline = false;
+        // this.selectedAction = "Create";
+        this.swal.error("No records have been created yet for this action and transition.");
+      }
+    })
+  }
+
+  Actionclose() {
+    this.Actionshow = false;
+    this.showTimeline = true;
+    this.selectedReqLog = [];
+    this.selectedAction = "Create";
+  }
+
+onActionChange(event: any) {
+  this.selectedAction = event.target.value;
+  this.openAction(this.selectedReqLog);
+}
+
+generateActionExcel(){
+debugger
+ if (!this.ReqActionData || this.ReqActionData.length === 0) {
+    this.swal.info('No data to Export');
+    return;
+  }
+
+  // paginator se current page ka data nikaalna
+  const start = this.ActionEventLogTable.first ?? 0;             // current page start index
+  const end = start + (this.ActionEventLogTable.rows ?? 20);     // current page size
+  const currentPageData = this.ReqActionData.slice(start, end);
+
+  if (currentPageData.length === 0) {
+    this.swal.info('No data on current page to Export');
+    return;
+  }
+  this.exportActionAsXLSX(currentPageData);
+}
+
+  exportActionAsXLSX(data: any[]): void {
+
+    function formatDate(dateString: string): string {
+      const date = new Date(dateString);
+      const day = date.getDate().toString().padStart(2, '0');
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      const year = date.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+
+    let Showdata = data.map(item => ({
+      'Page / Table Name': item.pageName +" ("+(item.tableName)+") ",
+      'Actions': item.actions,
+      'Column Name': item.columnName,
+      'Old Value': item.oldValue == "Empty" ? '-' : item.oldValue,
+      'New Value': item.newValue ?? '-',
+      'Log Date Time (UTC)': item.addedDate !== null ? formatDate(item.addedDate) : '',
+      'Added By/ Modified By': item.userName,
+    }))
+
+    this.exportExcelService.exportAsExcelFile(Showdata, 'Action Event Log', 'Action Event Log');
+  }
+
 
   loadRemarks(id) {
     this.remarkList = []
@@ -2929,7 +3017,8 @@ ENDSEC;`;
       title = "you want to archive data."
 
     }
-    const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));;
+    const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val))
+        .map(item => ({ ...item, ReqId: this.reqId, workflowStatus: this.approvestatus }));
     if (numSelected.length > 0) {
       Swal.fire({
         title: 'Are you sure?',
@@ -2986,6 +3075,9 @@ ENDSEC;`;
     }
 
     this.getDataReqwithId(this.reqId);
+
+    this.atfm.requisitionId.setValue(this.reqId);
+    this.atfm.workflowStatus.setValue(this.approvestatus);
 
     this.atfm.tablePkeyId.setValue(this.GetItemId);
 
@@ -3114,6 +3206,8 @@ ENDSEC;`;
             attachment: [''],
             description: [''],
             vesselId: [],
+            requisitionId: [],
+            workflowStatus: [],
 
           });
 
@@ -3884,7 +3978,14 @@ ENDSEC;`;
   GetRequisitionLog() {
     this.requisitionService.GetRequisitionLog(this.reqId)
       .subscribe(response => {
-        this.RequisitionLog = response.data
+               if(response.data.length > 0){
+          this.RequisitionLog = response.data.map(item => ({
+                           ...item, when: item.when ? new Date(item.when) : null
+                         }));
+        }
+        else{
+          this.RequisitionLog = [];
+        }
       })
   }
 

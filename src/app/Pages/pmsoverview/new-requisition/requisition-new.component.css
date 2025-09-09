@@ -423,3 +423,6 @@
     border: 0px !important;
 }
 
+::ng-deep .pagenationRAD .p-dropdown{
+width: 5rem !important;
+}
