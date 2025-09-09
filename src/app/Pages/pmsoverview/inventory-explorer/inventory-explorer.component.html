@@ -341,10 +341,11 @@
                           <a class="m-r-5" routerLink="/pmsOverview/RequisitionsNew" pTooltip="Create Requisition"
                             tooltipPosition="bottom"><i class="fas fa-money-check-alt text-secondary"
                               aria-hidden="true"></i></a>
-                          <span class="m-r-5" *ngIf="['Component','Store'].includes(type.value)">|</span>
+                          <span class="m-r-5" *ngIf="['Store'].includes(type.value)">|</span>
                           <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
                             data-bs-original-title="Edit" aria-label=""><i class="fas fa-edit text-primary"></i></a>  -->
-                          <a class="px-2 m-r-5" *ngIf="['Component','Store'].includes(type.value)" type="button"
+                          
+                            <a class="px-2 m-r-5" *ngIf="['Store'].includes(type.value)" type="button"
                             (click)="ClickOnAddToCart()" pTooltip="Add To Cart" tooltipPosition="bottom"
                             data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-tasks text-primary"></i></a>
                           <span class="m-r-5" *ngIf="['Component','Store'].includes(type.value)">|</span>
@@ -390,7 +391,7 @@
                     <ng-template pTemplate="header">
                       <tr>
                         <th style="width:70px !important;" pResizableColumn>
-                          <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                          <p-tableHeaderCheckbox *ngIf="type.value!='Component'"></p-tableHeaderCheckbox>
                           <!-- <a pTooltip="View Linked Components" tooltipPosition="bottom"><i class="fas fa-cog text-primary mx-1" ></i></a> -->
                           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                         </th>
@@ -401,14 +402,14 @@
                             <p-sortIcon field="inventoryName"></p-sortIcon>
                           </div>
                         </th>
-                        <th pSortableColumn="componentName" pResizableColumn>
+                        <th *ngIf="this.dropType !== 'Component'" pSortableColumn="componentName" pResizableColumn>
                           <div class=" p-d-flex p-jc-between p-ai-center">
                             Component<br>Name
                             <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
                             <p-sortIcon field="componentName"></p-sortIcon>
                           </div>
                         </th>
-                        <th pSortableColumn="componentCode" pResizableColumn>
+                        <th *ngIf="this.dropType !== 'Component'" pSortableColumn="componentCode" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Component<br>Code
                             <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
@@ -486,12 +487,16 @@
                     </ng-template>
                     <ng-template pTemplate="body" let-data>
                       <tr [ngClass]="{'highlight': data.shipSpareId==selectedIndex}">
+
                         <td>
-                          <p-tableCheckbox [value]="data"></p-tableCheckbox>&nbsp;
-                          <a href="javascript:void(0)" (click)="getCompnentsLinkSpare(data.shipSpareId)"
+                          <p-tableCheckbox *ngIf="dropType !== 'Component'" [value]="data"></p-tableCheckbox>&nbsp;
+                          <a href="javascript:void(0)"
+                            (click)="getCompnentsLinkSpare(data.shipSpareId, data.inventoryName)"
                             pTooltip="View Linked Components" tooltipPosition="bottom"> <i
                               class="fas fa-cog text-primary mx-1"></i></a>
                         </td>
+						
+
                         <td pTooltip="{{data.inventoryName==''|| data.inventoryName==null?'-':data.inventoryName}}"
                           tooltipPosition="top">
 
@@ -502,12 +507,15 @@
                             <span>{{data.inventoryName==''||
                               data.inventoryName==null?'-':data.inventoryName}}</span></a>
                         </td>
-                        <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
+
+                        <td *ngIf="dropType !== 'Component'" pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                           {{data.componentName}}
                         </td>
-                        <td pTooltip="{{data.componentCode}}" tooltipPosition="bottom">
+
+                        <td *ngIf="dropType !== 'Component'" pTooltip="{{data.componentCode}}" tooltipPosition="bottom">
                           {{data.componentCode}}
                         </td>
+
                         <td pTooltip="{{data.partNo==''|| data.partNo==null?'-':data.partNo}}" tooltipPosition="bottom">
                           <span>{{data.partNo==''|| data.partNo==null?'-':data.partNo}}</span>
                         </td>
@@ -1667,8 +1675,16 @@
         <div class="col-xl-4 col-lg-12">
           <div class="float-end">
 
+             <button class="btn btn-primary form-small" *ngIf="['Component'].includes(type.value)" type="button"
+                            (click)="ClickOnAddToCart()" pTooltip="Add To Cart" tooltipPosition="bottom"
+                            data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-cart-plus"></i></button>
+
+            <span class="px-3" *ngIf="['Component'].includes(type.value)">|</span>
+
             <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title=""
               type="button" (click)="closeModalCompnentsLinkSpare()"><i class="fas fa-ban"></i></button>
+
+
           </div>
         </div>
       </div>
@@ -1678,9 +1694,15 @@
             <div class="col">
               <p-table #dt1 [value]="dataComponentSpareSource" [rowHover]="true" [scrollable]="true" scrollHeight="68vh"
                 dataKey="shipComponentSpareId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
-                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                [(selection)]="selectionComponent">                
+
                 <ng-template pTemplate="header">
                   <tr>
+                    <th>
+                      <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+
                     <th pSortableColumn="shipComponentCode" pResizableColumn>
                       <div class="p-d-flex p-jc-between p-ai-center">
                         Component Code
@@ -1756,6 +1778,10 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
                   <tr>
+                    <td>
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>&nbsp;
+                    </td>                    
+
                     <td pTooltip="{{data.shipComponentCode}}" tooltipPosition="bottom">
                       {{data.shipComponentCode}}
                     </td>

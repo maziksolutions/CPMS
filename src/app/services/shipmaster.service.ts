@@ -116,9 +116,19 @@ export class ShipmasterService {
   GetComponentSparess(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}componentSparess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
   }
+
+
+// New Code 03.09.2025
+  GetComponentBySpareId1(shipSpareId: number, pageNumber: number, pageSize: number, inventoryName: any, vesselId: any) {
+   return this.httpClient.get<any[]>(`${this.linkurl}componentBySpareId1/${shipSpareId}/${pageNumber}/${pageSize}/${inventoryName}/${vesselId}`, httpOptions);
+}
+
+
+// OLD Code 03.09.2025
   GetComponentBySpareId(shipSpareId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}componentBySpareId/${shipSpareId}`, httpOptions);
   }
+
   ArchiveComponentSpare(pmsgroup: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveComponentSpare/`, pmsgroup, httpOptions);
   }
@@ -457,6 +467,8 @@ export class ShipmasterService {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);
   }
   addattachment(formData): Observable<any> {
+    console.log(formData);
+    // return null;
     return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
   }
 
@@ -916,6 +928,9 @@ getSEPDefectList(formData: any): Observable<any> {
   CompleteJob(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}completeJob`, formData);
   }
+    EditWorkOrder(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}editWorkOrder`, formData);
+  }
   DraftJob(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}draftJob`, formData);
   }
@@ -1001,7 +1016,10 @@ GetCompletedWorkOrderList(formData): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
-
+getWorkOrderdetail(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getWorkOrderdetail/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
   WorkOrderSpareSubmit(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}workOrderSpareSubmit`, formData);
   }
@@ -1120,16 +1138,12 @@ GetjobsHistoryByJFId(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}GetexceldataCriticalSpare/${seletedvesselidexcel}/${exceltype}`, httpOptions);
   }
 
-  GetCrticalSpare(vesselId): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}CriticalSparePDF/${vesselId}`, httpOptions);
+  GetCrticalSpare(vesselId, type = 'critical'): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}CriticalSparePDF/${vesselId}/${type}`, httpOptions);
   }
 
 
   //#endregion
-
-
-
-
 
   //#endregion
 
@@ -1667,7 +1681,8 @@ GetjobsHistoryByJFId(id): Observable<any> {
 //#region  Defect Pie Chart
 
 GetDefectPieChartByCategory(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}`, httpOptions);
+  var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&VesselId=${vesselId}&FleetId=${formData.fleetId}`, httpOptions);
   }
 
 //#endregion
@@ -1696,8 +1711,9 @@ GetDefectPieChartByCategory(formData): Observable<any> {
   //     .pipe(catchError(this.handleError));
   // }
 
-    getDefectChartData(status): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData/${status}`, httpOptions);
+    getDefectChartData(formData): Observable<any> {
+      var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FleetId=${formData.fleetId}&VesselId=${vesselId}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
   }
   
 

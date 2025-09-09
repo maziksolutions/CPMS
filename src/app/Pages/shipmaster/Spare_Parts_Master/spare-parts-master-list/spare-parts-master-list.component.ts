@@ -196,8 +196,7 @@ export class SparePartsMasterListComponent implements OnInit{
           this.first = -1;
         }
           this.ngxUiLoaderService.stop();
-        }); 
-         this.ngxUiLoaderService.stop();       
+        });        
   }
    
     filteredData() {
@@ -648,13 +647,14 @@ export class SparePartsMasterListComponent implements OnInit{
 
       this.ssfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       this.ssfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-
+      this.ngxUiLoaderService.start();
       this.shipmasterService.ShipComponentSearch(this.OverviewSearchForm.value)
         .subscribe((response) => {
         //  this.dataSource = response.data;
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
           this.pageTotalSearch = response.total;
+          this.ngxUiLoaderService.stop();
         })
       }    
   }

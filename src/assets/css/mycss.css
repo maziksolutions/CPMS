@@ -623,3 +623,8 @@ th {
 .virtualScrollId table  {
   border-collapse: separate !important;
 } 
+
+.form-control
+{
+  padding: 0.3rem !important;
+}

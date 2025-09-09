@@ -70,8 +70,8 @@ import { PaginatorState } from 'primeng/paginator';
    DefectPostponeId:any;
    
     flagDefectAttac;
-  selectionDefectPostpone: any[];
-  IsSecondApprover:boolean=false;
+    selectionDefectPostpone: any[];
+    IsSecondApprover:boolean=false;
     nowDate: any;
     reasons: any; defectReasons: any;
     users: any;
@@ -213,7 +213,8 @@ import { PaginatorState } from 'primeng/paginator';
         rights: [''],
         defectStatus:[''],
         dueStatus:[''],
-        type:['']
+        type:[''],
+        significant: ['']
       });
     
       this.searchForm = this.fb.group({
@@ -228,6 +229,7 @@ import { PaginatorState } from 'primeng/paginator';
         excel: [''],
         selectDueDate: [''],
         jobType: [''],
+       
       });
       this.defectAttachmentfrm = this.fb.group({
         shipAttachmentId: [0],
@@ -271,6 +273,7 @@ import { PaginatorState } from 'primeng/paginator';
       this.defectForm.controls.vesselId.setValue('0');
       this.defectForm.controls.defectStatus.setValue('All');
       this.defectForm.controls.dueStatus.setValue('All');
+      this.defectForm.controls.significant.setValue('All');
     }  
   
     ngAfterViewInit() {       
@@ -712,6 +715,9 @@ import { PaginatorState } from 'primeng/paginator';
       const formData = this.defectForm.value;
       this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
+
+          console.log(response.data);
+          
           this.defectFlag = status;
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);

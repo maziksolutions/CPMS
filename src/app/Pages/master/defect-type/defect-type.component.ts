@@ -50,6 +50,7 @@ export class DefectTypeComponent implements OnInit{
       defectType: ['', [Validators.required]],
       otherRequired: [''],
       categoryId: ['', [Validators.required]],
+      description:['']
     });
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -267,11 +268,18 @@ loadCategories(){
       });
   }
   exportAsXLSX(data: any[]): void {
-    data.forEach((item) => {
-      delete item.defectTypeId,
-        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-    })
-    this.exportExcelService.exportAsExcelFile(data, 'Component Condition', 'Component Condition');
+
+data = data.map(item => ({
+DefectSubCategory:item.defectType,DefectCategory:item.categoryMaster?.categoryName,Description:item.description,
+OtherSpecificationRequired:item.otherRequired==true?'Yes':'No'
+
+}));
+
+    // data.forEach((item) => {
+    //   delete item.defectTypeId,
+    //     delete item.recDate, delete item.categoryMaster,delete item.categoryId, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+    // })
+    this.exportExcelService.exportAsExcelFile(data, 'Defect Sub Category', 'Defect Sub Category');
   }
   exportLoadSheet() {
     var data;

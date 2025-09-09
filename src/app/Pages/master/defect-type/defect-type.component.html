@@ -96,14 +96,25 @@
                     </div>
 
 
-                    <div class="col-md-2">
+                    
+                </div>
+                <div class="row mb-2">
+            <div class="col">
+              <fieldset class="form-group mb-0">
+                <textarea rows="3" class="form-control" spellcheck="true" placeholder="Description" formControlName="description"
+                   maxlength="500"></textarea>
+              </fieldset>
+            </div>
+          </div>
+          <div class="row">
+          <div class="col-md-2">
                         <button *ngIf="rights?.ammendRight || this.fm.defectTypeId.value=='0'" type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="defectForm.invalid  || !defectForm.dirty"><i
                                 class="fas fa-save"></i></button>
                         <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" (click)="close()" 
                             data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom"  aria-label=""><i
                                 class="fas fa-ban"></i></button>
                     </div>
-                </div>
+                    </div>
             </form>
         </div>
     </div>
@@ -143,6 +154,13 @@
                       <p-sortIcon field="categoryName"></p-sortIcon>
                     </div>      
                   </th>
+                  <th pSortableColumn="description" pResizableColumn >
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                        Description
+                      <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                      <p-sortIcon field="description"></p-sortIcon>
+                    </div>      
+                  </th>
                   <th pSortableColumn="otherRequired" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Other Specification Required
@@ -166,6 +184,9 @@
                 </td>
                 <td>
                       {{data.categoryMaster?.categoryName}}   
+                </td>
+                <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                      {{data.description}}   
                 </td>
                 <td>                    
                         {{data.otherRequired==true?'Yes':'No'}}    

@@ -8,11 +8,11 @@
 label{
     font-weight: 600 !important;
 }
-
+/* 
 .modal.show .modal-dialog {    
     max-height: 80vh !important;
     overflow-y: scroll;
-}
+} */
 .offcanvas-end
   {
    min-width: 37% !important;
@@ -21,3 +21,23 @@ label{
   border-collapse: separate !important;
   border-spacing: 0 !important;
 }
+#divSaf span::after{
+    content: "\a";
+    white-space: pre;
+}
+#divOp span::after{
+    content: "\a";
+    white-space: pre;
+}
+#divOp label
+{
+    margin-bottom: 0 !important;
+}
+#divSaf label
+{
+    margin-bottom: 0 !important;
+}
+
+/* .modal-dialog{
+  overflow-y: none !important;
+} */

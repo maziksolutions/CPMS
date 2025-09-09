@@ -1550,19 +1550,30 @@ else{
         this.swal.error("Select Vessel")
       }
       else {
-        if (exceltype == 'CriticalSpare') {
+        if (exceltype == 'critical') {
           this.ngxUiLoaderService.start();
-          this.shipmasterService.GetCrticalSpare(this.VesselId)
+          this.shipmasterService.GetCrticalSpare(this.VesselId, exceltype)
             .subscribe(response => {
 
-              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("DDMMYYhhmmss").toString();
+              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("ddMMyyhhmmss").toString();
 
               saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
 
               this.ngxUiLoaderService.stop();
             });
         }
+       else if (exceltype == 'owner') {
+          this.ngxUiLoaderService.start();
+          this.shipmasterService.GetCrticalSpare(this.VesselId,exceltype)
+            .subscribe(response => {
 
+              let filename = "OwenerEssentialSpares" + this.vesselName + '_' + moment(new Date()).format("ddMMyyhhmmss").toString();
+
+              saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
+
+              this.ngxUiLoaderService.stop();
+            });
+        }
         else {
           this.shipmasterService.Getexceldata(this.VesselId, exceltype)
             .subscribe(response => {

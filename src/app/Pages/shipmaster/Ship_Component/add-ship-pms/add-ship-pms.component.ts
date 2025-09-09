@@ -155,6 +155,7 @@ export class AddShipPmsComponent implements OnInit{
         accountCode: [''],
         departmentId: [''],
         componentCode: ['', [Validators.required]],
+        lastCounterValue:['']
       });
       this.attachmentfrm = this.fb.group({
         shipAttachmentId: [0],
@@ -192,7 +193,8 @@ export class AddShipPmsComponent implements OnInit{
         companyApproval: [''],
         techForm: [''],
         task: [''],
-        manualWindow: ['']
+        manualWindow: [''],
+        lastCounterValue: ['']
       });
       this.searchSapreForm = this.fb.group({
         pageNumber: [''],

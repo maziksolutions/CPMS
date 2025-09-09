@@ -88,7 +88,7 @@ export class MaintenanceForecastComponent implements OnInit {
   flagWorkOrder; flagAttac; flagDefectAttac;
   selection: any[];
   selectionPostpone: any[]; selectionDefectPostpone: any[];
-  selectionDir: any[];
+  selectionDir: any[];selectionDirCalender: any[];
   selectionPost: any[];
   safetyProcedureData: any; operationalProcData: any;
   jobForCastId: any; MaintenanceForecast: any; ReferenceData: any;
@@ -282,13 +282,13 @@ Next:any;
   DefectVesselId: any;
   IsRedirect: boolean;
   maintenanceHistoryData:any[];
-
+dataJobPlanSourceCalender:any[];
 sortField: string = '';
 sortOrder: number = 1; 
-
+selectedDate:any;
 firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: number = 0;
-
-
+selectAll: boolean = false;
+checkedJobPlanSourceCalender: any[] = [];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, private datePipe : DatePipe) {
   }
@@ -713,8 +713,6 @@ firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: num
   getMaintenanceName() {
     // this.MaintenanceName =  numSelected.map(x=>x.maintenance?.jobName).join(',');
     this.dataJobPlanSource = this.selection;
-
-
     // console.log(this.dataJobPlanSource)
     // this.dataJobPlanSource.data = numSelected.map(x=>x.dataJobSource);
   }
@@ -1035,7 +1033,6 @@ this.sdpfm.type.setValue('Direct')
       // this.loadUserFleetData();
       // this.loadComponentJobLink(this.flagMtoPlan)
       // this.loadVessels();
-      // this.loadResponsibility();
       // this.loadJobGroup();
       // this.loadComponents();
       this.ResetSearch();
@@ -1052,7 +1049,6 @@ this.sdpfm.type.setValue('Direct')
       this.selectionPostpone = [];
       this.getJobJSAData();
       // this.loadVessels();
-      // this.loadResponsibility();
       // this.loadJobGroup();
       // this.loadComponents();
       //this.loadWorkOrder(0);
@@ -1082,7 +1078,6 @@ this.sdpfm.type.setValue('Direct')
       this.selectionPostpone = [];
       this.fillattachmenttype();
       // this.loadVessels();
-      // this.loadResponsibility();
       // this.loadJobGroup();
       // this.loadComponents();
       //this.loadJobPostpone(0);
@@ -1761,7 +1756,6 @@ this.ngxUiLoaderService.stop();
       $("#openModalPlan").modal('show');
       $(".abcd").val('');
       this.dataJobPlanSource = this.selection;
-
       // $("#tblJobPlan tr").each(function () {
       //   alert($(this).find("label:first").attr('id'))
       //   var shipComponentJobLinkId = $(this).find("label:first").attr('id');
@@ -1776,7 +1770,7 @@ this.ngxUiLoaderService.stop();
   openModalPostpone() {
     if (this.selection.length > 0) {
       $("#openModalPostpone").modal('show');
-      this.dataJobPlanSource = this.selection;
+      this.dataJobPlanSource = this.selection;    
     }
     else
       this.swal.error('Please select maintenance to postpone.')
@@ -1802,16 +1796,24 @@ this.ngxUiLoaderService.stop();
 
     var pNo = 0;
     var frequency = $('#fType' + Id).html();
-    var type = $('#frequency' + Id).val();
-
-    if ($('#pNo' + Id).html() == '1st')
+    var type = $('#frequency' + Id).val(); 
+   
+    if ($('#pNo' + Id).text().trim() === '1st')
+    {     
       pNo = 1;
-    else if ($('#pNo' + Id).html() == '2nd')
+    }
+    else if ($('#pNo' + Id).html() === '2nd')
+    {
       pNo = 2;
+    } 
 
     this.shipmasterService.GetEstimatedDate(jobForcastId, frequency, pNo, type)
-      .subscribe((response) => {
-        $('#estimation' + Id).text('Max limit: ' + response["data"]);
+      .subscribe((response) => {      
+        if(frequency.trim()=='Hours')
+        $('#estimation' + Id).text('Max limit(hrs): ' + response["data"]);
+      else
+        $('#estimation' + Id).text('Max limit(months): ' + response["data"]);
+
         if (response["data"].toString().includes('-')) {
           $('#postponeDate' + Id).on('focus', function () {
             this.max = response["data"].toString().split('-').reverse().join("-").toString();
@@ -1842,6 +1844,127 @@ this.ngxUiLoaderService.stop();
     else
       this.swal.error('Please select maintenance to complete directly.')
   }
+
+toggleSelectAll(event: any) {
+  if (event.target.checked == true) {
+ $(".abcd").removeAttr('disabled');
+      $(".ggg").removeAttr('disabled');
+      $("#maintenanceCause").removeAttr('disabled');
+      $("#completionRemarks").removeAttr('disabled');
+      //  $("#overDueRemarks").removeAttr('disabled');
+      //  $("#responsibilities").removeAttr('disabled');
+       $(".checkId").prop("checked", true);
+  }
+else {
+   $(".abcd").prop("disabled", true);
+      $(".ggg").prop("disabled", true);
+      $("#maintenanceCause").prop("disabled", true);
+      $("#completionRemarks").prop("disabled", true);
+      //  $("#overDueRemarks").prop("disabled", true);
+      //  $("#responsibilities").prop("disabled", true);
+       $(".checkId").prop("checked", false);
+}
+}
+
+copyCompletionRemarks(event: any){
+if (event.target.checked==true) {
+  
+    let valueToCopy = '';
+    $('.completionRemarkss').each(function () {
+      if (!$(this).prop('disabled') && $(this).val()) {
+        valueToCopy = $(this).val();
+        return false; // break the loop
+      }
+    });
+if (valueToCopy !== '') {
+      $('.completionRemarkss').each(function () {
+        if (!$(this).prop('disabled')) {
+          $(this).val(valueToCopy);
+        }
+      });
+    }
+}
+else {
+
+  $('.completionRemarkss').each(function () {
+    if (!$(this).prop('disabled')) {
+      $(this).val('');
+    }
+  });
+}
+}
+
+copyOverdueRemarks(event: any){
+if (event.target.checked==true) {
+  
+    let valueToCopy = '';
+    $('.overDueRemarkss').each(function () {
+      if (!$(this).prop('disabled') && $(this).val()) {
+        valueToCopy = $(this).val();
+        return false; // break the loop
+      }
+    });
+if (valueToCopy !== '') {
+      $('.overDueRemarkss').each(function () {
+        if (!$(this).prop('disabled')) {
+          $(this).val(valueToCopy);
+        }
+      });
+    }
+}
+else {
+  
+  $('.overDueRemarkss').each(function () {
+    if (!$(this).prop('disabled')) {
+      $(this).val('');
+    }
+  });
+}
+}
+
+toggleSelect(event,shipComponentJobLinkId){
+
+if (event.target.checked == true) {
+      $("#completionDate" + shipComponentJobLinkId).removeAttr('disabled');
+      $("#currentCounterReading" + shipComponentJobLinkId).removeAttr('disabled');
+      $("#maintenanceCause" + shipComponentJobLinkId).removeAttr('disabled');
+      $("#completionRemarks" + shipComponentJobLinkId).removeAttr('disabled');
+      //  $("#overDueRemarks" + shipComponentJobLinkId).removeAttr('disabled');
+       $("#responsibilities" + shipComponentJobLinkId).removeAttr('disabled');
+       
+}
+else {
+      $("#completionDate" + shipComponentJobLinkId).prop("disabled", true);
+      $("#currentCounterReading" + shipComponentJobLinkId).prop("disabled", true);
+      $("#maintenanceCause" + shipComponentJobLinkId).prop("disabled", true);
+      $("#completionRemarks" + shipComponentJobLinkId).prop("disabled", true);
+      //  $("#overDueRemarks" + shipComponentJobLinkId).prop("disabled", true);
+       $("#responsibilities" + shipComponentJobLinkId).prop("disabled", true);
+       
+    }
+
+}
+
+
+  openModalDirectCalender() {
+    this.ngxUiLoaderService.start();
+      $("#openModalDirectCalender").modal('show');
+      this.loadResponsibility();
+       this.dataJobPlanSourceCalender = this.dataJobPlanSourceCalender;
+      $(".abcd").val('');
+      this.ngxUiLoaderService.stop();
+  }
+closeModalDirectCalender() {
+    this.JobPlanForm.reset();
+    this.jpfm.maintenancePlanningId.setValue(0);
+    this.jpfm.responsibilityId.setValue(0);
+    this.jpfm.shipComponentJobLinkId.setValue(0);
+    this.jpfm.shipMaintenanceId.setValue(0);
+    $("#openModalDirectCalender").modal('hide');
+    this.selectedDate = null;
+     this.dataJobPlanSourceCalender = [];
+  }
+
   closeModalpostpone() {
     this.JobPlanForm.reset();
     this.jpfm.maintenancePlanningId.setValue(0);
@@ -1967,7 +2090,7 @@ this.ngxUiLoaderService.stop();
           this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');
           // }
           // if (response.data.procedureReference != null && response.data.procedureReference != '') {
-          //   var ProReference = response.data.procedureReference.split(',');
+            // var ProReference = response.data.procedureReference.split(',');
           //   this.DocumentReferenceData = this.ReferenceData.filter(x => ProReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
           this.DocumentReferenceData = response.data?.scheduleReference.replace(/\//g, ' ').split('*');
 
@@ -2132,42 +2255,7 @@ this.sfm.type.setValue('MtoP')
           this.ngxUiLoaderService.stop();
         })
   }
-  //Set Ship
-  // setShip(shipid) {
-  //   this.VesselId = shipid;
-  //   // this.loadDirectComponentJobLink(0);
-  //   // this.loadComponentJobLink(0);
-  //   // this.loadWorkOrder(0);
-  //   // this.loadJobPostpone(0);
-  //   //  this.tabSelect('tab1');
-  //   //  this.tabSelect('tab2');
-  //   //  this.tabSelect('tab3');
-  //   //  this.tabSelect('tab4');
-  //   this.currentPage = 0;
-  //   if (this.activeTab == 'tab1') {
-  //     this.loadResponsibility();
-  //     this.loadJobGroup();
-  //     this.loadComponents();
-  //     this.loadDirectComponentJobLink(0);
-  //   }
-  //   else if (this.activeTab == 'tab2') {
-  //     this.loadResponsibility();
-  //     this.loadJobGroup();
-  //     this.loadComponents();
-  //     this.loadComponentJobLink(0);
-  //     // this.loadMtoPlanDataCalender();
-  //   }
-  //   else if (this.activeTab == 'tab3') {
-  //     this.loadResponsibility();
-  //     this.loadJobGroup();
-  //     this.loadComponents();
-  //     this.loadWorkOrder(0);
-  //     // this.loadWorkOrderCalender();
-  //   }
-  //   else {
-  //     this.loadJobPostpone(0);
-  //   }
-  // }
+
   overDueCartClickDirect(status: number, type) {
 
 
@@ -2225,7 +2313,7 @@ this.sfm.type.setValue('MtoP')
   }
   //  maintenance.isCritical
   loadDirectComponentJobLink(status: number) {
-    
+    this.selectedDate = null;
     (document.getElementById('calenderDirect') as HTMLElement).classList.remove("show");
     if (localStorage.getItem('searchVessel')) {
       this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -2334,7 +2422,9 @@ this.ngxUiLoaderService.start();
   //   if(this.viewDate.getMonth()+1<new Date().getMonth()+1){
   // this.swal.info('Please select current or next month');
   // return;
-  FilterDirectByCalendar(date, type) {
+  FilterDirectByCalendar(date, type,filterType) {
+this.calenderFilterType =filterType;
+this.selectedDate = date;
     if (new Date(date) < new Date(moment(new Date()).startOf('day').toString()) && (new Date(date).getMonth() + 1 <= new Date().getMonth() + 1) && (new Date().getMonth() + 1 >= this.viewDate.getMonth() + 1)) {
       this.swal.info('You cannot select date less than  current date. Please select valid date.')
       this.SearchPagination = 'No';
@@ -2377,6 +2467,7 @@ this.ngxUiLoaderService.start();
       this.isDirectSearch = false;
       this.cdfm.pageNumber.setValue(this.currentCalenPage);
       this.cdfm.pageSize.setValue(this.rowsDirectCal);
+      this.ngxUiLoaderService.start();
       this.shipmasterService.GetmaintenanceDirectByCalender(this.CalendarDirectForm.value)
         .subscribe((response) => {
           if (response.status == true) {
@@ -2385,13 +2476,17 @@ this.ngxUiLoaderService.start();
             this.SimplePagination = 'No';
             this.SimplePaginationByCard = 'No';
             this.dataDirectJobSource = response.data;
+            this.dataJobPlanSourceCalender= response.data;
             this.directPageCalenTotal = response.total.total;
-
+if(this.todayDirect==this.formatDate(date)){
+this.openModalDirectCalender();
+}
             this.AnalysisTotal = response.total.total;
             this.AnalysisOverDue = response.total.overdue;
             this.AnalysisDue = response.total.criticalDue;
             this.AnalysisCriOverDue = response.total.criticalOverdue;
             this.AnalysisCriDue = response.total.due;
+            this.ngxUiLoaderService.stop();
           }
           else {
             this.SearchPagination = 'No';
@@ -2406,7 +2501,9 @@ this.ngxUiLoaderService.start();
             this.AnalysisDue = 0;
             this.AnalysisCriOverDue = 0;
             this.AnalysisCriDue = 0;
+            this.ngxUiLoaderService.stop();
           }
+          this.ngxUiLoaderService.stop();
         },
           (error) => {
             console.log(error);
@@ -3146,10 +3243,7 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
               return;    
           }                
         }
-    }
-
-
-         
+    }         
 
         if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
           flag = 'Date Missing';
@@ -3209,6 +3303,208 @@ if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
       this.ngxUiLoaderService.stop();
     }
   }
+
+
+JobPlanDirectCalender(){
+  let flag;
+  let jobPlanJson: any[] = [];
+  
+$("#tblDirectJobPlanCalender tr").each(function () {
+var shipComponentJobLinkId = $(this).find("label:first").attr('id');
+      var maintenanceId = $(this).find("span:first").html();
+      var jobForcastId = $(this).find("b:first").html();
+      if (shipComponentJobLinkId > 0) {
+
+
+
+
+
+
+var chkBox = $(this).find("input:checkbox")[0];
+        if (chkBox == undefined) {
+          return;
+        }
+        else if (chkBox.checked == false) {
+          return;
+        }
+
+else {
+
+if ($('#overDueRemarks' + shipComponentJobLinkId).val() != null && $('#overDueRemarks' + shipComponentJobLinkId).val() != undefined && $('#overDueRemarks' + shipComponentJobLinkId).val() == '') {
+          flag = 'Remarks Missing';
+          return;
+        }
+
+        if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() == '') {
+          flag = 'Counter Missing';
+          return;
+        }
+
+      
+if ( $('#PrevCounter' + shipComponentJobLinkId).length > 0) {
+      const old = $('#PrevCounter' + shipComponentJobLinkId).text();
+     if ($('#currentCounterReading' + shipComponentJobLinkId).val() != null && $('#currentCounterReading' + shipComponentJobLinkId).val() != undefined && $('#currentCounterReading' + shipComponentJobLinkId).val() != '' && old != '') {
+          var current=$('#currentCounterReading' + shipComponentJobLinkId).val();                
+          if(parseInt(current)<parseInt(old))
+          {
+              flag = 'Invalid counter';
+              return;    
+          }                
+        }
+    }         
+        if ($('#completionDate' + shipComponentJobLinkId).val() == null || $('#completionDate' + shipComponentJobLinkId).val() == undefined || $('#completionDate' + shipComponentJobLinkId).val() == '') {
+          flag = 'Date Missing';
+          return;
+        }
+
+if ($('#dueDate' + shipComponentJobLinkId).val() >$('#completionDate' + shipComponentJobLinkId).val()) {
+          $('#overDueRemarks' + shipComponentJobLinkId).val(null);
+        }
+
+
+jobPlanJson.push({
+            shipMaintenanceId: maintenanceId,
+            shipComponentJobLinkId: shipComponentJobLinkId,
+            jobForecastId: jobForcastId,
+            responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
+            // targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
+            completionDate: $('#completionDate' + shipComponentJobLinkId).val(),
+            CurrentCounterValue: $('#currentCounterReading' + shipComponentJobLinkId).val(),
+            maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
+            // timeTaken:$('#timeTaken' + shipComponentJobLinkId).val(),
+            completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
+            overDueRemarks: $('#overDueRemarks' + shipComponentJobLinkId).val(),
+            maintenancePlanningId: 0,
+            workOrderStatus: 'Completed'
+          })
+
+
+}
+      }
+});
+
+if (flag == 'Date Missing') {
+      this.swal.error('Completion date is missing. Please select completion date.');
+      flag = '';
+    }
+    else if (flag == 'Remarks Missing') {
+      this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
+      flag = '';
+    }
+     else if (flag == 'Invalid counter') {
+      this.swal.error('Please check counters value, current ocunter value cannot be less than previous counter value.');
+      flag = '';
+    }
+    else if (flag == 'Counter Missing') {
+      this.swal.error('For counter based maintenances, counter reading is required. Please enter current counter reading.');
+      flag = '';
+    }
+    else {
+       this.ngxUiLoaderService.start();
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(jobPlanJson));
+      this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
+        if (data.message) {
+          this.swal.success('Direct Job Completed Successfully.')
+          this.ngxUiLoaderService.stop();
+          this.selectionDir = [];
+          this.closeModalDirectCalender();
+          this.FilterDirectByCalendar(this.cdfm.selectedDate.value, this.cdfm.type.value,this.calenderFilterType);
+          this.LoadDueCountsCalenderDirect();
+          this.selectedDate = null;
+          // this.loadComponentJobLink(0);
+          this.loadWorkOrder(0);
+        }
+            this.ngxUiLoaderService.stop();
+      });
+      // this.ngxUiLoaderService.stop();
+    }
+
+
+
+
+
+//   this.checkedJobPlanSourceCalender.forEach(planCrew => {
+//     if (!planCrew.selected) return; // Skip unselected rows
+// const shipComponentJobLinkId = planCrew.shipComponentJobLinkId;
+//     const maintenanceId = planCrew.shipMaintenanceId;
+//     const jobForcastId = planCrew.jobForcastId;
+
+//     const overDueRemarks = $('#overDueRemarks' + shipComponentJobLinkId).val();
+//     const currentCounter = $('#currentCounterReading' + shipComponentJobLinkId).val();
+//     const prevCounter = $('#PrevCounter' + shipComponentJobLinkId).text();
+//     const completionDate = $('#completionDate' + shipComponentJobLinkId).val();
+
+//     if ($('#overDueRemarks' + shipComponentJobLinkId).length > 0 && (overDueRemarks == null || overDueRemarks == '')) {
+//       flag = 'Remarks Missing';
+//       return;
+//     }
+
+//     if ($('#currentCounterReading' + shipComponentJobLinkId).length > 0 && (currentCounter == null || currentCounter == '')) {
+//       flag = 'Counter Missing';
+//       return;
+//     }
+
+//     if (prevCounter && currentCounter && parseInt(currentCounter) < parseInt(prevCounter)) {
+//       flag = 'Invalid counter';
+//       return;
+//     }
+
+//     if (completionDate == null || completionDate == '') {
+//       flag = 'Date Missing';
+//       return;
+//     }
+// jobPlanJson.push({
+//       shipMaintenanceId: maintenanceId,
+//       shipComponentJobLinkId: shipComponentJobLinkId,
+//       jobForecastId: jobForcastId,
+//       completionDate: completionDate,
+//       CurrentCounterValue: currentCounter,
+//       maintenanceCause: $('#maintenanceCause' + shipComponentJobLinkId).val(),
+//       completionRemarks: $('#completionRemarks' + shipComponentJobLinkId).val(),
+//       overDueRemarks: overDueRemarks,
+//       maintenancePlanningId: 0,
+//       workOrderStatus: 'Completed'
+//     });
+//   });
+
+// if (flag == 'Date Missing') {
+//     this.swal.error('Completion date is missing. Please select completion date.');
+//     return;
+//   } else if (flag == 'Remarks Missing') {
+//     this.swal.error('Overdue remarks is missing. Please enter overdue remarks');
+//     return;
+//   } else if (flag == 'Invalid counter') {
+//     this.swal.error('Current counter value cannot be less than previous counter value.');
+//     return;
+//   } else if (flag == 'Counter Missing') {
+//     this.swal.error('Counter reading is required for counter-based maintenance.');
+//     return;
+//   }
+//   // if (jobPlanJson.length == 0) {
+//   //   this.swal.error('Please select at least one maintenance job to complete.');
+//   //   return;
+//   // }
+// this.ngxUiLoaderService.start();
+//   const formData = new FormData();
+//   formData.append('data', JSON.stringify(jobPlanJson));
+//   this.shipmasterService.JobPlanDirectSubmit(formData).subscribe(data => {
+//     if (data.message) {
+//       this.swal.success('Direct Job Completed Successfully.');
+//       this.selectionDir = [];
+//       this.closeModalDirect();
+//       this.loadDirectComponentJobLink(0);
+//       this.loadWorkOrder(0);
+//     }
+//     this.ngxUiLoaderService.stop();
+//   }, error => {
+//     this.ngxUiLoaderService.stop();
+//     this.swal.error('Something went wrong while submitting.');
+//   });
+
+
+}
+
 
   loadReference() {
     this.unitmasterService.getMaintenanceReferences(0)
@@ -3295,7 +3591,7 @@ loadLazyData(event: any) {
         this.SearchPaginationWO = 'Yes';
         this.SearchPaginationSearchWO = 'No';
         this.CalendarPaginationWO = 'No';
-        this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
+        // this.workOrderVessel = response.data?.shipComponentJobLink?.components?.vesselId;
         
         this.ngxUiLoaderService.stop();
       },
@@ -3825,15 +4121,33 @@ loadLazyData(event: any) {
       var jobForcastId = $(this).find("b:first").html();
       var vesselId = $(this).find("strong:first").html();
       if (shipComponentJobLinkId > 0) {
-        if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
+
+     if (parseInt($('#postponeFreq' + shipComponentJobLinkId).val()) > parseInt($('#estimation' + shipComponentJobLinkId).html().split(':')[1])) {
+      this.swal.info('Postpone interval cannot exceed max limit.')
+      $('#postponeFreq' + shipComponentJobLinkId).val('');
+    }
+    else  if (parseInt($('#postponeFreq' + shipComponentJobLinkId).val()) <= parseInt($('#fr' + shipComponentJobLinkId).html())) {
+      this.swal.info('The postpone interval must be equal to or greater than the frequency')
+      $('#postponeFreq' + shipComponentJobLinkId).val('');
+    }
+                
+     else  if ($('#postponeRemarks' + shipComponentJobLinkId).val() != null && $('#postponeRemarks' + shipComponentJobLinkId).val() != undefined && $('#postponeRemarks' + shipComponentJobLinkId).val() == '') {
           flag = 'Remarks Missing';
           return;
         }
+
+
+        
         // else if ($('#frequency' + shipComponentJobLinkId).val() == 'Frequency' && ($('#postponeFreq' + shipComponentJobLinkId).val() == undefined || $('#postponeFreq' + shipComponentJobLinkId).val() == '')) {
         //   flag = 'Frequency Missing';
         //   return;
         // }
         else if ($('#frequency' + shipComponentJobLinkId).val() == 'Date' && ($('#postponeDate' + shipComponentJobLinkId).val() == undefined || $('#postponeDate' + shipComponentJobLinkId).val() == '')) {
+          flag = 'Frequency Missing';
+          return;
+        }
+
+        else if ($('#frequency' + shipComponentJobLinkId).val() == 'Frequency' && ($('#postponeFreq' + shipComponentJobLinkId).val() == undefined || $('#postponeFreq' + shipComponentJobLinkId).val() == '')) {
           flag = 'Frequency Missing';
           return;
         }
@@ -3896,6 +4210,18 @@ loadLazyData(event: any) {
       }
     }
   }
+
+  onInput(Id) {
+    if (parseInt($('#postponeFreq' + Id).val()) > parseInt($('#estimation' + Id).html().split(':')[1])) {
+      this.swal.info('Postpone interval cannot exceed max limit.')
+      $('#postponeFreq' + Id).val('');
+    }
+    else  if (parseInt($('#postponeFreq' + Id).val()) <= parseInt($('#fr' + Id).html())) {
+      this.swal.info('The postpone interval must be equal to or greater than the frequency')
+      $('#postponeFreq' + Id).val('');
+    }
+  }
+
   completeJob(shipComponentJobLinkId, workOrderId, jsa, jsaFilled) {
     //  alert(this.aaaa)
     if (jsa == true && jsaFilled != true) {
@@ -3956,13 +4282,7 @@ loadLazyData(event: any) {
       return true;
   }
 
-  onInput(Id) {
-    if (parseInt($('#postponeFreq' + Id).val()) > parseInt($('#estimation' + Id).html().split(':')[1])) {
-      this.swal.info('Postpone interval cannot exceed max limit.')
-      $('#postponeFreq' + Id).val('');
-    }
 
-  }
 
   JSAsubmit() {
     var flag;
@@ -4685,7 +5005,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
     else {
       this.rowsDirectCal = event.rows;
       this.currentCalenPage = event.page;
-      this.FilterDirectByCalendar(this.cdfm.selectedDate.value, this.CalType);
+      this.FilterDirectByCalendar(this.cdfm.selectedDate.value, this.CalType,this.calenderFilterType);
     }
   }
   onPageChangeDirectCard(event: any) {
@@ -4948,7 +5268,11 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
 
 
   //#endregions
-
+  CheckCurrentDates(Datdte) {  
+    var DateStart = new Date();
+    if (DateStart.getDate() == Datdte.getDate())
+      return true;
+  }
 
   CompareDates(DateStart, Datdte) {
     if (DateStart.getTime() == Datdte.getTime())
@@ -4980,6 +5304,14 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
   filterType(type) {
     this.calenderFilterType = type;
   }
+
+filterTypeDirect(selectedDate,CalType,type) {
+    this.calenderFilterType = type;
+    this.FilterDirectByCalendar(selectedDate, CalType,type);
+    this.openModalDirectCalender();
+  }
+
+
   //get Percentage of Jobs analysis
   getPercent(total, count) {
     if (count <= 0 || total <= 0) {

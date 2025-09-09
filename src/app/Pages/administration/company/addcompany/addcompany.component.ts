@@ -21,7 +21,7 @@ export class AddcompanyComponent {
   designationRoles: any;  PageTotal: number;companyName: any;page: number = 1;
   private selectedAccessModules: any[] = [];
   companyType: any;departments: any;
-  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE',];
+  selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', 'QHSE','STEP','Account','RestHours','Technical'];
   CompanyLogoFile: File;
   logoName: string = ''; uploadlogo: string = "Choose Image";
   private selectedDepartments: any[] = [];

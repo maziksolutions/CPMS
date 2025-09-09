@@ -9,3 +9,26 @@
   justify-content: flex-start;
 }
 
+.btn {
+  padding: 0.3125rem 0.75rem !important;
+}
+
+.btn-sm {
+  font-size: 0.80rem !important;
+}
+
+::ng-deep .defect-table.p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
+background-color: var(--pms-soft-info) !important;
+}
+
+::ng-deep .highcharts-label text {
+  font-weight: 600 !important;
+  font-size: 0.8em !important;
+  color: var(--pms-headings-color) !important;
+  fill: unset !important;
+}
+
+::ng-deep .highcharts-label tspan {
+  /* fill: unset !important; */
+  stroke: unset !important;
+}

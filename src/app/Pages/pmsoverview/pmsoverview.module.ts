@@ -60,7 +60,7 @@ import { SideNavService } from 'src/app/services/sidenavi-service';
 import { MaxDetailsLineReqComponent } from './max-details-line-req/max-details-line-req.component';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
-import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
+// import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 @NgModule({
@@ -92,7 +92,7 @@ import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.co
     VesselMaterialCreateComponent,
     MaxDetailsLineReqComponent,
     PMSDashboardComponent,
-    DefectPieChartComponent,
+    // DefectPieChartComponent,
     DefectChartflowComponent
   ],
   imports: [
