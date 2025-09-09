@@ -662,10 +662,43 @@ loadRights() {
       k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName' && k !== 'Equipment'
     );
     const documentStyle = getComputedStyle(document.documentElement);
+const balancedColors = [
+  '#7cb5ec', // 1 - Soft Blue
+  '#90ed7d', // 3 - Light Green
+  '#f7a35c', // 4 - Soft Orange
+  '#8085e9', // 5 - Light Purple
+  '#f15c80', // 6 - Coral Pink
+  '#e4d354', // 7 - Mustard Yellow
+  '#2b908f', // 8 - Teal
+  '#f45b5b', // 9 - Light Red
+  '#91e8e1', //10 - Aqua Blue
+  '#8d4654', //11 - Rose Brown
+  '#7798BF', //12 - Steel Blue
+  '#aaeeee', //13 - Ice Blue
+  '#ff0066', //14 - Hot Pink
+  '#eeaaee', //15 - Light Purple Pink
+  '#55BF3B', //16 - Green Apple
+  '#DF5353', //17 - Soft Maroon
+  '#aaeeee', //18 - Sky Ice Blue
+  '#DDDF00', //19 - Lemon Yellow
+  '#24CBE5', //20 - Cyan
+  '#64E572', //21 - Mint Green
+  '#FF9655', //22 - Peach
+  '#FFF263', //23 - Pale Yellow
+  '#6AF9C4', //24 - Aqua Mint
+  '#BC8F8F', //25 - Rosy Brown
+  '#CD9BCD', //26 - Soft Violet
+  '#A9A9A9', //27 - Dark Gray
+  '#66CDAA', //28 - Medium Aqua
+  '#D2B48C', //29 - Tan
+  '#FFA07A',  //30 - Light Salmon
+  '#434348', // 2 - Charcoal Grey
+];
 
     const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
       type: 'column',
       name: key,
+      color: balancedColors[idx % balancedColors.length], 
       data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
 
       stack: 'defects'
@@ -705,11 +738,11 @@ loadRights() {
   loadPieChartDataByDefectType(type) {
 
     if (type == 'Category' || type == 'Defect Category') {
-      this.textCategoryName = 'Defect Category';
+      this.textCategoryName = 'Category';
       this.sfmdpc.type.setValue('Defect Category')
     }
     if (type == 'SubCategory') {
-      this.textCategoryName = 'Defect SubCategory';
+      this.textCategoryName = 'SubCategory';
       this.sfmdpc.type.setValue('Defect SubCategory')
     }
     this.VesselId = localStorage.getItem('searchVessel');
@@ -719,16 +752,44 @@ loadRights() {
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartReasonSearchForm.value).subscribe(response => {
       const rawData = response.data;
       this.dataSource = response.data;
-
-      console.log('hun',this.dataSource)
-
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
         .map(item => ({
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // 1 - Soft Blue
+  '#90ed7d', // 3 - Light Green
+  '#f7a35c', // 4 - Soft Orange
+  '#8085e9', // 5 - Light Purple
+  '#f15c80', // 6 - Coral Pink
+  '#e4d354', // 7 - Mustard Yellow
+  '#2b908f', // 8 - Teal
+  '#f45b5b', // 9 - Light Red
+  '#91e8e1', //10 - Aqua Blue
+  '#8d4654', //11 - Rose Brown
+  '#7798BF', //12 - Steel Blue
+  '#aaeeee', //13 - Ice Blue
+  '#ff0066', //14 - Hot Pink
+  '#eeaaee', //15 - Light Purple Pink
+  '#55BF3B', //16 - Green Apple
+  '#DF5353', //17 - Soft Maroon
+  '#aaeeee', //18 - Sky Ice Blue
+  '#DDDF00', //19 - Lemon Yellow
+  '#24CBE5', //20 - Cyan
+  '#64E572', //21 - Mint Green
+  '#FF9655', //22 - Peach
+  '#FFF263', //23 - Pale Yellow
+  '#6AF9C4', //24 - Aqua Mint
+  '#BC8F8F', //25 - Rosy Brown
+  '#CD9BCD', //26 - Soft Violet
+  '#A9A9A9', //27 - Dark Gray
+  '#66CDAA', //28 - Medium Aqua
+  '#D2B48C', //29 - Tan
+  '#FFA07A',  //30 - Light Salmon
+  '#434348', // 2 - Charcoal Grey
+];
       this.chartOptions = {
         chart: {
           type: 'pie'
@@ -736,6 +797,7 @@ loadRights() {
         title: {
           text: 'Defects by ' + this.textCategoryName
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -775,7 +837,38 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // 1 - Soft Blue
+  '#90ed7d', // 3 - Light Green
+  '#f7a35c', // 4 - Soft Orange
+  '#8085e9', // 5 - Light Purple
+  '#f15c80', // 6 - Coral Pink
+  '#e4d354', // 7 - Mustard Yellow
+  '#2b908f', // 8 - Teal
+  '#f45b5b', // 9 - Light Red
+  '#91e8e1', //10 - Aqua Blue
+  '#8d4654', //11 - Rose Brown
+  '#7798BF', //12 - Steel Blue
+  '#aaeeee', //13 - Ice Blue
+  '#ff0066', //14 - Hot Pink
+  '#eeaaee', //15 - Light Purple Pink
+  '#55BF3B', //16 - Green Apple
+  '#DF5353', //17 - Soft Maroon
+  '#aaeeee', //18 - Sky Ice Blue
+  '#DDDF00', //19 - Lemon Yellow
+  '#24CBE5', //20 - Cyan
+  '#64E572', //21 - Mint Green
+  '#FF9655', //22 - Peach
+  '#FFF263', //23 - Pale Yellow
+  '#6AF9C4', //24 - Aqua Mint
+  '#BC8F8F', //25 - Rosy Brown
+  '#CD9BCD', //26 - Soft Violet
+  '#A9A9A9', //27 - Dark Gray
+  '#66CDAA', //28 - Medium Aqua
+  '#D2B48C', //29 - Tan
+  '#FFA07A',  //30 - Light Salmon
+  '#434348', // 2 - Charcoal Grey
+];
       this.reasonChartOptions = {
         chart: {
           type: 'pie'
@@ -783,6 +876,7 @@ loadRights() {
         title: {
           text: 'Defects by Reason'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -815,7 +909,6 @@ loadRights() {
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm1.value).subscribe(response => {
       const rawData = response.data;
       this.dataSourceSeverity = response.data;
-      console.log("Severity", this.dataSourceSeverity)
       this.pieChartSearchForm1.controls.type.setValue('Defect Category');
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
@@ -823,7 +916,38 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // 1 - Soft Blue
+  '#90ed7d', // 3 - Light Green
+  '#f7a35c', // 4 - Soft Orange
+  '#8085e9', // 5 - Light Purple
+  '#f15c80', // 6 - Coral Pink
+  '#e4d354', // 7 - Mustard Yellow
+  '#2b908f', // 8 - Teal
+  '#f45b5b', // 9 - Light Red
+  '#91e8e1', //10 - Aqua Blue
+  '#8d4654', //11 - Rose Brown
+  '#7798BF', //12 - Steel Blue
+  '#aaeeee', //13 - Ice Blue
+  '#ff0066', //14 - Hot Pink
+  '#eeaaee', //15 - Light Purple Pink
+  '#55BF3B', //16 - Green Apple
+  '#DF5353', //17 - Soft Maroon
+  '#aaeeee', //18 - Sky Ice Blue
+  '#DDDF00', //19 - Lemon Yellow
+  '#24CBE5', //20 - Cyan
+  '#64E572', //21 - Mint Green
+  '#FF9655', //22 - Peach
+  '#FFF263', //23 - Pale Yellow
+  '#6AF9C4', //24 - Aqua Mint
+  '#BC8F8F', //25 - Rosy Brown
+  '#CD9BCD', //26 - Soft Violet
+  '#A9A9A9', //27 - Dark Gray
+  '#66CDAA', //28 - Medium Aqua
+  '#D2B48C', //29 - Tan
+  '#FFA07A',  //30 - Light Salmon
+  '#434348', // 2 - Charcoal Grey
+];
       this.severityChartOptions = {
         chart: {
           type: 'pie'
@@ -831,6 +955,7 @@ loadRights() {
         title: {
           text: 'Defects by Classification'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -862,8 +987,6 @@ loadRights() {
       const rawData = response.data;
       this.dataSourceSignificant = response.data;
 
-      console.log("Significant", this.dataSourceSignificant)
-
       this.pieChartSearchForm1.controls.type.setValue('Defect Category');
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
@@ -871,7 +994,38 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // 1 - Soft Blue
+  '#90ed7d', // 3 - Light Green
+  '#f7a35c', // 4 - Soft Orange
+  '#8085e9', // 5 - Light Purple
+  '#f15c80', // 6 - Coral Pink
+  '#e4d354', // 7 - Mustard Yellow
+  '#2b908f', // 8 - Teal
+  '#f45b5b', // 9 - Light Red
+  '#91e8e1', //10 - Aqua Blue
+  '#8d4654', //11 - Rose Brown
+  '#7798BF', //12 - Steel Blue
+  '#aaeeee', //13 - Ice Blue
+  '#ff0066', //14 - Hot Pink
+  '#eeaaee', //15 - Light Purple Pink
+  '#55BF3B', //16 - Green Apple
+  '#DF5353', //17 - Soft Maroon
+  '#aaeeee', //18 - Sky Ice Blue
+  '#DDDF00', //19 - Lemon Yellow
+  '#24CBE5', //20 - Cyan
+  '#64E572', //21 - Mint Green
+  '#FF9655', //22 - Peach
+  '#FFF263', //23 - Pale Yellow
+  '#6AF9C4', //24 - Aqua Mint
+  '#BC8F8F', //25 - Rosy Brown
+  '#CD9BCD', //26 - Soft Violet
+  '#A9A9A9', //27 - Dark Gray
+  '#66CDAA', //28 - Medium Aqua
+  '#D2B48C', //29 - Tan
+  '#FFA07A',  //30 - Light Salmon
+  '#434348', // 2 - Charcoal Grey
+];
       this.significantChartOptions = {
         chart: {
           type: 'pie'
@@ -879,6 +1033,7 @@ loadRights() {
         title: {
           text: 'Defects by Severity'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -910,8 +1065,6 @@ loadRights() {
       const rawData = response.data;
       this.dataSourceCritical = response.data;
 
-      console.log("Critical", this.dataSourceCritical)
-
       this.pieChartSearchForm1.controls.type.setValue('Defect Category');
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
@@ -919,7 +1072,38 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // 1 - Soft Blue
+  '#90ed7d', // 3 - Light Green
+  '#f7a35c', // 4 - Soft Orange
+  '#8085e9', // 5 - Light Purple
+  '#f15c80', // 6 - Coral Pink
+  '#e4d354', // 7 - Mustard Yellow
+  '#2b908f', // 8 - Teal
+  '#f45b5b', // 9 - Light Red
+  '#91e8e1', //10 - Aqua Blue
+  '#8d4654', //11 - Rose Brown
+  '#7798BF', //12 - Steel Blue
+  '#aaeeee', //13 - Ice Blue
+  '#ff0066', //14 - Hot Pink
+  '#eeaaee', //15 - Light Purple Pink
+  '#55BF3B', //16 - Green Apple
+  '#DF5353', //17 - Soft Maroon
+  '#aaeeee', //18 - Sky Ice Blue
+  '#DDDF00', //19 - Lemon Yellow
+  '#24CBE5', //20 - Cyan
+  '#64E572', //21 - Mint Green
+  '#FF9655', //22 - Peach
+  '#FFF263', //23 - Pale Yellow
+  '#6AF9C4', //24 - Aqua Mint
+  '#BC8F8F', //25 - Rosy Brown
+  '#CD9BCD', //26 - Soft Violet
+  '#A9A9A9', //27 - Dark Gray
+  '#66CDAA', //28 - Medium Aqua
+  '#D2B48C', //29 - Tan
+  '#FFA07A',  //30 - Light Salmon
+  '#434348', // 2 - Charcoal Grey
+];
       this.criticalChartOptions = {
         chart: {
           type: 'pie'
@@ -927,6 +1111,7 @@ loadRights() {
         title: {
           text: 'Defects by Critical'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',

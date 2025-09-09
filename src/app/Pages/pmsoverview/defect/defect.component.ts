@@ -190,8 +190,11 @@ import { PaginatorState } from 'primeng/paginator';
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
     }
-   
+    ngOnDestroy() {
+    $('#defect').removeClass('active');
+  }
     ngOnInit(): void {    
+      $('#defect').addClass('active');
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined) {
         this.swal.infoPopUp("Your session has expired. please log in again to continue")
