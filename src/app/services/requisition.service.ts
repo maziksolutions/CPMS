@@ -228,6 +228,11 @@ export class RequisitionService {
     return this.httpClient.post<any>(`${this.linkurl}UpdateItemField`, { data, field }, httpOptions);
   }
 
+
+  GetReqActionData(ActionData: any, action: string): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}ReqActionData?action=${action}`, ActionData, httpOptions);
+  }
+
   getAllSpareitems(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterItemsInfo/${status}`, httpOptions);
   }
