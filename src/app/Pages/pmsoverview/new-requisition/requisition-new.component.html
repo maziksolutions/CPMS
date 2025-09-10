@@ -205,10 +205,10 @@
   <i class="far fa-calendar-alt text-primary"></i>
 </a>
 
-<p-dialog [(visible)]="showTimeline" [modal]="true" [style]="{width: '80vw', maxWidth: '1200px'}" [draggable]="false"
-  header="Purchase Event Log">
+<p-dialog [(visible)]="showTimeline" [modal]="true" [style]="{width: '80vw', maxWidth: '1200px'}"
+  [draggable]="false" header="Purchase Event Log">
 
-  <p-table [value]="RequisitionLog" responsiveLayout="scroll"
+  <p-table [value]="RequisitionLog" responsiveLayout="scroll" [resizableColumns]="true"
     [globalFilterFields]="['message','previousStatus','changedTo','byWhom','when','comment']"
     styleClass="p-datatable-sm p-datatable-gridlines mt-3">
 
@@ -217,27 +217,27 @@
         <th class="fw-bold">
           Target / Days Taken
         </th>
-        <th class="fw-bold" style="min-width: 10rem">
+        <th class="fw-bold" pResizableColumn style="min-width: 10rem">
           Activity
           <p-columnFilter type="text" field="message" display="menu"></p-columnFilter>
         </th>
-        <th class="fw-bold" style="min-width: 10rem">
+        <th class="fw-bold" pResizableColumn style="min-width: 10rem">
           Previous status
           <p-columnFilter type="text" field="previousStatus" display="menu"></p-columnFilter>
         </th>
-        <th class="fw-bold" style="min-width: 9rem">
+        <th class="fw-bold" pResizableColumn style="min-width: 9rem">
           Changed to
           <p-columnFilter type="text" field="changedTo" display="menu"></p-columnFilter>
         </th>
-        <th class="fw-bold" style="min-width: 8rem">
+        <th class="fw-bold" pResizableColumn style="min-width: 8rem">
           By whom
           <p-columnFilter type="text" field="byWhom" display="menu"></p-columnFilter>
         </th>
-        <th class="fw-bold" style="min-width: 7rem">
+        <th class="fw-bold" pResizableColumn style="min-width: 7rem">
           When
           <p-columnFilter type="date" field="when" display="menu"></p-columnFilter>
         </th>
-        <th class="fw-bold" style="min-width: 10rem">
+        <th class="fw-bold" pResizableColumn style="min-width: 10rem">
           Transition Comments
           <p-columnFilter type="text" field="comment" display="menu"></p-columnFilter>
         </th>
@@ -248,6 +248,9 @@
       <tr>
         <td class="px-3 py-2">
           <div class="d-flex align-items-center gap-2">
+            <a role="button" (click)="openAction(item)" pTooltip="Action Event Log" tooltipPosition="left">
+              <i class="fas fa-user-cog text-primary"></i>
+            </a>
             <span class="badge rounded-pill bg-200 text-primary">
               {{ item.daysToComplete }} days
             </span>
@@ -274,6 +277,124 @@
         <td class="px-3 py-2" pTooltip="{{ item.comment }}" tooltipPosition="left">{{ item.comment || '-' }}</td>
       </tr>
     </ng-template>
+  </p-table>
+
+</p-dialog>
+
+<!-- END -->
+
+<!-- Action Event Log -->
+
+<p-dialog [(visible)]="Actionshow" [modal]="true" [style]="{width: '80vw', maxWidth: '1200px'}" 
+[draggable]="false" [closable]="false">
+
+  <ng-template pTemplate="header">
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <span style="font-weight: 600;font-size: 1.25rem !important;">Action Event Log
+        <span class="text-warning m-l-5" style="font-size: 0.958rem;">
+          {{ReqActionData[0]?.documentHeader}}
+          <ng-container *ngIf="ReqActionData[0]?.documentHeader">
+            <span class="text-black">|</span>
+          </ng-container>
+          {{ReqActionData[0]?.workflowStatus}}
+        </span>
+      </span>
+      <a type="button" (click)="Actionclose()"><i class="fas fa-times" style="font-size: 1.3rem;"></i>
+      </a>
+    </div>
+  </ng-template>
+
+  <div class="row mt-3">
+    <div class="col-auto">
+      <select class="form-control form-small form-select" style="width: 150px;" [value]="selectedAction"
+        [(ngModel)]="selectedAction" (change)="onActionChange($event)">
+        <option value="Create">Create</option>
+        <option value="Update">Update</option>
+        <option value="Archive">Archive</option>
+        <option value="UnArchived">UnArchived</option>
+      </select>
+    </div>
+
+    <div class="col-auto ms-auto">
+      <button class="btn btn-sm btn-success" (click)="generateActionExcel()">Export to Excel</button>
+  
+    </div>
+  </div>
+
+
+  <p-table #ActionEventLogTable [value]="ReqActionData" responsiveLayout="scroll" [resizableColumns]="true"
+    [globalFilterFields]="['pageName','actions','columnName','oldValue','newValue','addedDate','userName']"
+    styleClass="p-datatable-sm p-datatable-gridlines mt-3 pagenationRAD"  [paginator]="true" 
+    [rows]="20" [rowsPerPageOptions]="[20,40,80,100]" [lazy]="false">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="fw-bold" pResizableColumn>
+          Sr. No
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          Page / Table Name
+           <p-columnFilter type="text" field="pageName" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          Actions
+           <p-columnFilter type="text" field="actions" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          Column Name
+           <p-columnFilter type="text" field="columnName" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          Old Value
+           <p-columnFilter type="text" field="oldValue" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          New Value
+           <p-columnFilter type="text" field="newValue" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          Log Date Time (UTC)
+           <p-columnFilter type="date" field="addedDate" display="menu"></p-columnFilter>
+        </th>
+        <th class="fw-bold" pResizableColumn>
+          Added By/ Modified By
+           <p-columnFilter type="text" field="userName" display="menu"></p-columnFilter>
+        </th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item let-i="rowIndex">
+      <tr>
+        <td class="px-3 py-2">{{ i + 1 }}</td>
+        <td class="px-3 py-2">
+          {{ item.pageName}}<br>
+          <span class="text-primary" >({{item.tableName}})</span>
+        </td>
+        <td class="px-3 py-2">
+          {{ item.actions}}
+        </td>
+        <td class="px-3 py-2" pTooltip="{{ item.columnName}}" tooltipPosition="left">
+          {{ item.columnName}}
+        </td>
+        <td class="px-3 py-2" pTooltip="{{ item.oldValue}}" tooltipPosition="left">
+          {{ item.oldValue == "Empty" ? '-' : item.oldValue}}
+        </td>
+        <td class="px-3 py-2" pTooltip="{{ item.newValue ?? '-'}}" tooltipPosition="left">
+          {{ item.newValue ?? '-'}}
+        </td>
+        <td class="px-3 py-2">
+          {{ item.addedDate | date:'dd-MM-yyyy, hh:mm a' }}
+        </td>
+        <td class="px-3 py-2">
+          {{ item.userName}}
+        </td>
+      </tr>
+    </ng-template>
+            <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="7" style="text-align: center;">No Data found.</td>
+          </tr>
+        </ng-template>
   </p-table>
 
 </p-dialog>

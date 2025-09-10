@@ -662,10 +662,64 @@ loadRights() {
       k => k !== 'CategoryName' && k !== 'DefectType' && k !== 'ReasonName' && k !== 'Equipment'
     );
     const documentStyle = getComputedStyle(document.documentElement);
+const balancedColors = [
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
+];
 
     const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
       type: 'column',
       name: key,
+      color: balancedColors[idx % balancedColors.length], 
       data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
 
       stack: 'defects'
@@ -705,12 +759,16 @@ loadRights() {
   loadPieChartDataByDefectType(type) {
 
     if (type == 'Category' || type == 'Defect Category') {
-      this.textCategoryName = 'Defect Category';
-      this.sfmdpc.type.setValue('Defect Category')
+      this.textCategoryName = 'Category';
+      this.sfmdpc.type.setValue('Defect Category');
     }
     if (type == 'SubCategory') {
-      this.textCategoryName = 'Defect SubCategory';
-      this.sfmdpc.type.setValue('Defect SubCategory')
+      this.textCategoryName = 'SubCategory';
+      this.sfmdpc.type.setValue('Defect SubCategory');
+    }
+    if (type == 'Reason') {
+      this.textCategoryName = 'Reason';
+      this.sfmdpc.type.setValue('Reason');
     }
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmdpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
@@ -719,16 +777,65 @@ loadRights() {
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartReasonSearchForm.value).subscribe(response => {
       const rawData = response.data;
       this.dataSource = response.data;
-
-      console.log('hun',this.dataSource)
-
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
         .map(item => ({
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
+];
       this.chartOptions = {
         chart: {
           type: 'pie'
@@ -736,6 +843,7 @@ loadRights() {
         title: {
           text: 'Defects by ' + this.textCategoryName
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -775,7 +883,59 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
+];
       this.reasonChartOptions = {
         chart: {
           type: 'pie'
@@ -783,6 +943,7 @@ loadRights() {
         title: {
           text: 'Defects by Reason'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -815,7 +976,6 @@ loadRights() {
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm1.value).subscribe(response => {
       const rawData = response.data;
       this.dataSourceSeverity = response.data;
-      console.log("Severity", this.dataSourceSeverity)
       this.pieChartSearchForm1.controls.type.setValue('Defect Category');
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
@@ -823,7 +983,59 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
+];
       this.severityChartOptions = {
         chart: {
           type: 'pie'
@@ -831,6 +1043,7 @@ loadRights() {
         title: {
           text: 'Defects by Classification'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -862,8 +1075,6 @@ loadRights() {
       const rawData = response.data;
       this.dataSourceSignificant = response.data;
 
-      console.log("Significant", this.dataSourceSignificant)
-
       this.pieChartSearchForm1.controls.type.setValue('Defect Category');
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
@@ -871,7 +1082,59 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
+];
       this.significantChartOptions = {
         chart: {
           type: 'pie'
@@ -879,6 +1142,7 @@ loadRights() {
         title: {
           text: 'Defects by Severity'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',
@@ -910,8 +1174,6 @@ loadRights() {
       const rawData = response.data;
       this.dataSourceCritical = response.data;
 
-      console.log("Critical", this.dataSourceCritical)
-
       this.pieChartSearchForm1.controls.type.setValue('Defect Category');
       const chartData = rawData
         .filter(item => item.categoryName !== 'Total')
@@ -919,7 +1181,59 @@ loadRights() {
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-
+const balancedColors = [
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
+];
       this.criticalChartOptions = {
         chart: {
           type: 'pie'
@@ -927,6 +1241,7 @@ loadRights() {
         title: {
           text: 'Defects by Critical'
         },
+        colors: balancedColors,
         plotOptions: {
           pie: {
             innerSize: '50%',

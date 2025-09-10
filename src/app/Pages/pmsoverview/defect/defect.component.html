@@ -9,8 +9,114 @@
         <span class="btn-sm p-0">Defect Management</span>
       </div></div>
       <div class="row">
-      <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
+      <!-- <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
         <div class="form-inline m-t-10">       
+            <form [formGroup]="defectForm">          
+             
+              <select class="form-control form-small form-select m-r-5" formControlName="significant"
+                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                <option selected="" value="All">All</option>
+                <option value="Significant">Significant</option>
+                <option value="Critical">Critical</option>
+                <option value="Both">Both</option>
+              </select>
+
+              <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
+                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                <option selected="" value="All">All</option>
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+                <option value="Completed">Completed</option>
+              </select>
+              <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
+                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                <option selected="" value="All">All</option>
+                <option value="OverDue">OverDue</option>
+                <option value="Not OverDue">Not OverDue</option>
+              </select>
+              <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
+                (change)="loadDataDefectToStatus($any($event.target).value)" style="width: 160px;">
+                <option selected="" value="0">Active Data</option>
+                <option value="1">Archive Data</option>
+                <option value="2">All Data</option>
+              </select>
+              
+              <input type="text" class="form-control form-small" formControlName="keyword"
+                (keydown.enter)="applyFilterDefect()" placeholder="Search"
+                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                   <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom"
+                (click)="applyFilterDefect()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+                type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
+                  class="fa fa-search" aria-hidden="true"></i></button>
+           
+                       
+              <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                (click)="clearSearchInputDefect()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+              <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)" (click)="openModalPostponeDefect()"
+                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+                aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
+                <button type="button" class="btn btn-primary form-small m-r-3 " data-bs-toggle="tooltip"
+                data-bs-placement="top" href="javascript:void(0)" title="" (click)="AddDefect()"
+                data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
+              
+                <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="btn btn-danger form-small m-r-3"
+                type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
+                tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-white"></i></a>
+              
+                <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5 " type="button"
+                data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top" pTooltip="UnArchive"
+                tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>
+             
+                <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="btn btn-primary m-r-5 " type="button"
+                data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top" pTooltip="UnArchive"
+                tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>           
+
+
+              <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                (click)="generateExcelDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+
+                  <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseTile" aria-expanded="true" aria-controls="collapseTile"
+                pTooltip="Defect Statistics" tooltipPosition="bottom"><i class="fas fa-chart-line"></i></button>
+
+            </form>          
+        </div>
+      </div> -->
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="card mb-2 bg-light">
+  <div class="card-body">
+    <div class="tab-content">
+      <div class="tab-pane preview-tab-pane active" role="tabpanel">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item"><a class="nav-link active" id="tablink1" (click)="tabSelect('tab5')" data-bs-toggle="tab"
+              href="#tab5" role="tab" aria-selected="true">Defects <span *ngIf="this.PageTotalDefect>0"
+                pTooltip="UnRead Defects" tooltipPosition="bottom">({{this.PageTotalDefect}})</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="tablink6" (click)="tabSelect('tab6')" data-bs-toggle="tab"
+              href="#tab6" role="tab" aria-selected="false">Postpone Defects</a></li>
+        </ul>
+        <div class="tab-content border-top py-3" id="myTabContent">
+
+          <div class="tab-pane fade active show" id="tab5" role="tabpanel">
+
+<div class="card px-3 py-2 mb-1 bg-500">
+  <div class="position-relative">
+    <div class="row">
+      <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
+        <div class="form-inline">       
             <form [formGroup]="defectForm">          
              
               <select class="form-control form-small form-select m-r-5" formControlName="significant"
@@ -51,26 +157,26 @@
                   class="fa fa-search" aria-hidden="true"></i></button>
            
                        
-              <button class="btn btn-primary form-small m-r-3 mb-1" type="button" data-bs-toggle="tooltip"
+              <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
                 data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                 (click)="clearSearchInputDefect()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              <a class="btn btn-primary postpone m-r-3 mb-1" href="javascript:void(0)" (click)="openModalPostponeDefect()"
+              <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)" (click)="openModalPostponeDefect()"
                 pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
                 aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
 
-                <button type="button" class="btn btn-primary form-small m-r-3 mb-1" data-bs-toggle="tooltip"
+                <button type="button" class="btn btn-primary form-small m-r-3 " data-bs-toggle="tooltip"
                 data-bs-placement="top" href="javascript:void(0)" title="" (click)="AddDefect()"
                 data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
               
-                <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="btn btn-danger form-small m-r-3 mb-1"
+                <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="btn btn-danger form-small m-r-3"
                 type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
                 tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-white"></i></a>
               
-                <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5 mb-1" type="button"
+                <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5 " type="button"
                 data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top" pTooltip="UnArchive"
                 tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>
              
-                <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="btn btn-primary m-r-5 mb-1" type="button"
+                <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="btn btn-primary m-r-5 " type="button"
                 data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top" pTooltip="UnArchive"
                 tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>           
 
@@ -92,7 +198,7 @@
             </form>          
         </div>
       </div>
-      <div *ngIf="this.activeTab=='tab6'" class="col-lg-12">
+      <div *ngIf="this.activeTab=='tab6'" class="col-lg-9">
         <form [formGroup]="searchForm">
           <div class="form-inline float-end m-t-10">
             <div class="float-end form-inline">
@@ -221,23 +327,6 @@
 
 
 
-
-
-
-<div class="card mb-2 bg-light">
-  <div class="card-body">
-    <div class="tab-content">
-      <div class="tab-pane preview-tab-pane active" role="tabpanel">
-        <ul class="nav nav-tabs" id="myTab" role="tablist">
-          <li class="nav-item"><a class="nav-link active" id="tablink1" (click)="tabSelect('tab5')" data-bs-toggle="tab"
-              href="#tab5" role="tab" aria-selected="true">Defects <span *ngIf="this.PageTotalDefect>0"
-                pTooltip="UnRead Defects" tooltipPosition="bottom">({{this.PageTotalDefect}})</span></a></li>
-          <li class="nav-item"><a class="nav-link" id="tablink6" (click)="tabSelect('tab6')" data-bs-toggle="tab"
-              href="#tab6" role="tab" aria-selected="false">Postpone Defects</a></li>
-        </ul>
-        <div class="tab-content border-top py-3" id="myTabContent">
-
-          <div class="tab-pane fade active show" id="tab5" role="tabpanel">
             <!-- <div class="row">
                   <div class="col-xl-6 col-lg-12">
                         <h4 class="card-title proper-case">Defect Management</h4>
@@ -468,6 +557,37 @@
 
           </div>
           <div class="tab-pane fade" id="tab6" role="tabpanel">
+
+
+<div class="card px-3 py-2 mb-1  bg-500">
+  <div class="position-relative">
+    <div class="row">
+      <div *ngIf="this.activeTab=='tab6'" class="col-lg-12">
+ <form [formGroup]="searchForm">
+          <div class="form-inline float-end">
+              <input type="text" class="form-control form-small" (keydown.enter)="applyFilterDefctPostpone()"
+                formControlName="keyword" placeholder="Search"
+                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+              <button class="btn btn-primary form-small m-r-5" (click)="applyFilterDefctPostpone()"
+                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom" aria-label=""><i
+                  class="fa fa-search" aria-hidden="true"></i></button>
+              <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                (click)="clearSearchInputDefectPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+              <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip"
+                data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                (click)="generateExcelPostponeDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+              <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)"
+                pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneDefectsApprove()"
+                type="button"><i class="fas fa-check-square"></i></a>
+          </div>
+        </form>
+      </div>
+    </div>
+    </div>
+    </div>
+
             <p-table #tblDefectPostpone [value]="postponeDefectsDataSource" [rowHover]="true" [scrollable]="true"
               scrollHeight="calc(100vh - 200px)" dataKey="defectPostponeId" [resizableColumns]="true" [rows]="200"
               responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
