@@ -382,7 +382,7 @@ export class AddDefectManagementComponent implements OnInit {
             this.dfm.shipComponentName.setValue(response.data.shipComponentMaster?.shipComponentName);
           }
           else {
-            this.dfm.shipComponentName.setValue('Not Applicable');
+            this.dfm.shipComponentName.setValue('Others');
           }
 
           if (response.data.isCritical == true) {
@@ -649,14 +649,14 @@ this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
     this.shipmasterService.loadComponentautodata($event.query, this.dfm.vesselId.value).subscribe(
       (response) => {
         // Remove existing 'NA' if somehow already present
-        response = response.filter(item => item.shipComponentDetails !== 'Not Applicable');
+        response = response.filter(item => item.shipComponentDetails !== 'Others');
 
         // Add 'NA' at the top
         response.unshift({
           shipComponentId: null,
-          shipComponentCode: 'Not Applicable',
-          shipComponentName: 'Not Applicable',
-          shipComponentDetails: 'Not Applicable',
+          shipComponentCode: 'Others',
+          shipComponentName: 'Others',
+          shipComponentDetails: 'Others',
           isCritical: false
         });
 
@@ -667,10 +667,10 @@ this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
 
 
   getEngPosts(event) {
-    if (event.shipComponentDetails === 'Not Applicable') {
+    if (event.shipComponentDetails === 'Others') {
       this.dfm.shipComponentId.setValue(null);
       this.defectForm.controls.shipComponentId.setValue(null);
-      this.selectedCompoCode = 'Not Applicable';
+      this.selectedCompoCode = 'Others';
       this.isCritical = false;
       return;
     }
