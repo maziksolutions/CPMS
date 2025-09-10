@@ -1,0 +1,222 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+            <div class="col-lg-4">
+                <h5 class="mb-0 font-medium-1">Defect Chart Configuration</h5>
+                <span class="btn-sm ps-0 text-primary fw-bold">Configuration<span
+                        class="fas fa-chevron-right ms-1 fs--2"></span></span>&nbsp;<span class="btn-sm p-0">Defect
+                    Chart Configuration</span>
+            </div>
+
+            <div class="col-lg-8">
+
+                <form [formGroup]="searchForm">
+                    <div class="form-inline float-end mt-2">
+                        <select class="form-control form-small form-select" formControlName="status" #docStatus
+                            (change)="loadData($any($event.target).value)">
+                            <option selected="" value="0">Active Data</option>
+                            <option value="1">Archive Data</option>
+                            <option value="2">All Data</option>
+                        </select>
+                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                        <input type="text" class="form-control form-small" formControlName="keyword"
+                            (keydown.enter)="applyFilter()" placeholder="Search"
+                            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                        <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()" pTooltip="Search"
+                            tooltipPosition="bottom" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+                            type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
+                                class="fa fa-search" aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                            (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
+                        <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
+                            pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" (click)="clear()"
+                            data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><i
+                                class="fas fa-plus text-primary"></i></a>
+
+                        <a  *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button"
+                            data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
+                            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
+                            
+                        <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
+                            (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+                            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+
+                        <a *ngIf="rights?.deleteRight && docStatus.value=='2'"  class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
+                            (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+                            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+
+                        <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button"
+                            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                            (click)="generateExcel()" aria-label=""><i class="fas fa-file-excel"></i></a>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="card mb-2 bg-light">
+    <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1"
+        data-bs-parent="#accordionExample">
+        <div class="accordion-body">
+            <form (ngSubmit)="onSubmit(defectChartForm)" [formGroup]="defectChartForm">
+                <div class="row mb-3">
+
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <fieldset class="form-group mb-0">
+                                <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Category"
+                                    [ngModelOptions]="{standalone: true}" [(ngModel)]="selectCategory"
+                                    [data]="categoryData" class="multiselect-dropdown"
+                                    [settings]="dropdownCategorySetting" (onSelect)="onCategorySelect($event)"
+                                    (onSelectAll)="onCategorySelectAll($event)"
+                                    (onDeSelect)="onCategoryDeSelect($event)"
+                                    (onDeSelectAll)="onCategoryDeSelectAll($event)" re>
+                                </ng-multiselect-dropdown>
+                            </fieldset>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <fieldset class="form-group mb-0">
+                                <ng-multiselect-dropdown [disabled]="isMultiSelectDisable"
+                                    placeholder="Select Sub Category" [ngModelOptions]="{standalone: true}"
+                                    [(ngModel)]="selectsubCategory" [data]="subCategoryData"
+                                    class="multiselect-dropdown" [settings]="dropdownSubCategorySetting"
+                                    (onSelect)="onSubCategorySelect($event)"
+                                    (onSelectAll)="onSubCategorySelectAll($event)"
+                                    (onDeSelect)="onSubCategoryDeSelect($event)"
+                                    (onDeSelectAll)="onSubCategoryDeSelectAll($event)">
+                                </ng-multiselect-dropdown>
+                            </fieldset>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <fieldset class="form-group mb-0">
+                                <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Reason"
+                                    [ngModelOptions]="{standalone: true}" [(ngModel)]="selectReason" [data]="reasonData"
+                                    class="multiselect-dropdown" [settings]="dropdownReasonSetting"
+                                    (onSelect)="onReasonSelect($event)" (onSelectAll)="onReasonSelectAll($event)"
+                                    (onDeSelect)="onReasonDeSelect($event)"
+                                    (onDeSelectAll)="onReasonDeSelectAll($event)">
+                                </ng-multiselect-dropdown>
+                            </fieldset>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-3">
+                        <fieldset class="form-group mb-0">
+                            <fieldset class="form-group mb-0">
+                                <ng-multiselect-dropdown [disabled]="isMultiSelectDisable"
+                                    placeholder="Select Classification" [ngModelOptions]="{standalone: true}"
+                                    [(ngModel)]="selectClassification" [data]="classificationData"
+                                    class="multiselect-dropdown" [settings]="dropdownClassificationSetting"
+                                    (onSelect)="onClassificationSelect($event)"
+                                    (onSelectAll)="onClassificationSelectAll($event)"
+                                    (onDeSelect)="onClassificationDeSelect($event)"
+                                    (onDeSelectAll)="onClassificationDeSelectAll($event)">
+                                </ng-multiselect-dropdown>
+                            </fieldset>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    
+                    <div class="col-md-2">
+                        <button *ngIf="rights?.ammendRight || this.fm.defectConfigurationId.value=='0'" type="submit"
+                            class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                            pTooltip="Save" tooltipPosition="bottom" aria-label="" ><i class="fas fa-save"></i></button>
+
+                        <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip"
+                            (click)="close()" data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom"
+                            aria-label=""><i class="fas fa-ban"></i></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+            dataKey="defectConfigurationId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+
+            <ng-template pTemplate="header">
+
+                <tr>
+
+                    <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                    </th>
+
+                    <th pSortableColumn="componentCondition" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Category
+                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="componentCondition" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Sub Category
+                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="componentCondition" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Reason
+                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="componentCondition" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Classification
+                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+                <tr [ngClass]="{'highlight': (data.defectConfigurationId==selectedIndex)}">
+                    <td>
+                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <a (click)="Updatedata(data.defectConfigurationId)" class="show px-2 m-r-5" type="button"
+                            data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"
+                            data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                            {{data.categoryNames}}</a>
+                    </td>
+
+                    <td>{{data.subCategoryNames}}</td>
+                    <td>{{data.reasonNames}}</td>
+                    <td>{{data.classificationNames}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+        <div class=" justify-content-center">
+            <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+                currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries"
+                [first]="first" [rows]="rows" [totalRecords]="this.PageTotal"
+                [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+        </div>
+    </div>

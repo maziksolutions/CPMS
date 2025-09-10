@@ -666,4 +666,45 @@ UnArchiveDefectSeverity(defectType: any[]): Observable < string > {
 }  
 //#endregion
 
+
+
+//#region Defect Chart Configuration Starts Here 09.09.2025
+
+getDefectChartConfiguration(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}defectChartConfiguration/${status}`, httpOptions);
+}
+
+filterDefectChartConfiguration(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}filterDefectChartConfigurations?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+
+getDefectChartConfigurationById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'defectChartConfigurationById/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+
+addDefectChartConfiguration(formData): Observable<any> {
+  debugger
+  return this.httpClient.post<any>(this.linkurl + 'addDefectChartConfiguration', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+archiveDefectChartConfiguration(defectType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveDefectChartConfigurations/`, defectType, httpOptions);  
+}  
+
+UnArchiveDefectChartConfiguration(defectType: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}unArchiveDefectChartConfigurations/`, defectType, httpOptions);  
+}  
+
+
+//#endregion
+
+
+
+
+
+
+
 }

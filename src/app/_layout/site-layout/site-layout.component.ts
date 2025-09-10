@@ -81,7 +81,9 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/userBasedAccessRights') ||
           url.includes('/master/FileExplorer') ||
           url.includes('/master/configureemail') ||
-          url.includes('/master/certificateScheduler');
+          url.includes('/master/certificateScheduler')
+          || 
+          url.includes('/master/defectChartConfiguration');
 
         this.isRegisterSection = url.includes('/master/jobType') ||
           url.includes('/master/inventorytype') ||
@@ -100,7 +102,7 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/makerMaster') ||
           url.includes('/master/defectClassification') ||
           url.includes('/master/flagState') ||
-          url.includes('/master/overdueActivityRatio');
+          url.includes('/master/overdueActivityRatio') 
 
         this.isPmsMasterSection = url.includes('/PMSmaster/spareAssembly/') ||
           url.includes('/PMSmaster/classificationSurvey') ||

@@ -36,6 +36,7 @@ import { CertificateExplorerComponent } from '../pmsoverview/certificate-explore
 import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
 import { IssuedByComponent } from './issued-by/issued-by.component';
 import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
+import { DefectChartConfigurationComponent } from './defect-chart-configuration/defect-chart-configuration.component';
 
 const routes: Routes = [
   {
@@ -72,6 +73,7 @@ const routes: Routes = [
       { path: 'certificateScheduler', component: CertificateSchedulerComponent,canActivate:[Guard]}, 
       { path: 'issuedBy', component: IssuedByComponent,canActivate:[Guard]}, 
       { path: 'overdueActivityRatio', component: OverdueActivityRatioComponent,canActivate:[Guard]},
+      { path: 'defectChartConfiguration', component: DefectChartConfigurationComponent,canActivate:[Guard]},
       //{ path: 'certificateDetail/:id', component: CertificateDetailComponent,canActivate:[Guard]},
       
       

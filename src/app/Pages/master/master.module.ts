@@ -50,6 +50,7 @@ import { CertificateExplorerComponent } from '../pmsoverview/certificate-explore
 import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/certificate-detail.component';
 import { IssuedByComponent } from './issued-by/issued-by.component';
 import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
+import { DefectChartConfigurationComponent } from './defect-chart-configuration/defect-chart-configuration.component';
 
 @NgModule({
   declarations: [
@@ -86,7 +87,8 @@ import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-
     VesselCertificateComponent,
     CertificateSchedulerComponent,
     IssuedByComponent,
-    OverdueActivityRatioComponent,    
+    OverdueActivityRatioComponent,
+    DefectChartConfigurationComponent,    
   ],
   imports: [
     CommonModule,
