@@ -153,39 +153,37 @@
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
 
             <ng-template pTemplate="header">
-
                 <tr>
-
                     <th style="width:50px !important;">
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                     </th>
 
-                    <th pSortableColumn="componentCondition" pResizableColumn>
+                    <th pSortableColumn="categoryNames" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Category
-                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
-                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                            <p-columnFilter type="text" field="categoryNames" display="menu"></p-columnFilter>
+                            <p-sortIcon field="categoryNames"></p-sortIcon>
                         </div>
                     </th>
-                    <th pSortableColumn="componentCondition" pResizableColumn>
+                    <th pSortableColumn="subCategoryNames" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Sub Category
-                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
-                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                            <p-columnFilter type="text" field="subCategoryNames" display="menu"></p-columnFilter>
+                            <p-sortIcon field="subCategoryNames"></p-sortIcon>
                         </div>
                     </th>
-                    <th pSortableColumn="componentCondition" pResizableColumn>
+                    <th pSortableColumn="reasonNames" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Reason
-                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
-                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                            <p-columnFilter type="text" field="reasonNames" display="menu"></p-columnFilter>
+                            <p-sortIcon field="reasonNames"></p-sortIcon>
                         </div>
                     </th>
-                    <th pSortableColumn="componentCondition" pResizableColumn>
+                    <th pSortableColumn="classificationNames" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Classification
-                            <p-columnFilter type="text" field="componentCondition" display="menu"></p-columnFilter>
-                            <p-sortIcon field="componentCondition"></p-sortIcon>
+                            <p-columnFilter type="text" field="classificationNames" display="menu"></p-columnFilter>
+                            <p-sortIcon field="classificationNames"></p-sortIcon>
                         </div>
                     </th>
                 </tr>
@@ -195,16 +193,20 @@
                     <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
-                    <td>
+                    <td [ngClass]="{'red': data.isDeleted}" class="nowrap-off" pTooltip="{{data.categoryNames}}"
+                        tooltipPosition="bottom">
                         <a (click)="Updatedata(data.defectConfigurationId)" class="show px-2 m-r-5" type="button"
                             data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}"
                             data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
                             {{data.categoryNames}}</a>
                     </td>
 
-                    <td>{{data.subCategoryNames}}</td>
-                    <td>{{data.reasonNames}}</td>
-                    <td>{{data.classificationNames}}</td>
+                    <td [ngClass]="{'red': data.isDeleted}" class="nowrap-off" pTooltip="{{data.subCategoryNames}}"
+                        tooltipPosition="bottom">{{data.subCategoryNames}}</td>
+                    <td [ngClass]="{'red': data.isDeleted}" class="nowrap-off" pTooltip="{{data.reasonNames}}"
+                        tooltipPosition="bottom">{{data.reasonNames}}</td>
+                    <td [ngClass]="{'red': data.isDeleted}" class="nowrap-off" pTooltip="{{data.classificationNames}}"
+                        tooltipPosition="bottom">{{data.classificationNames}}</td>
                 </tr>
             </ng-template>
             <ng-template pTemplate="emptymessage">
