@@ -663,36 +663,57 @@ loadRights() {
     );
     const documentStyle = getComputedStyle(document.documentElement);
 const balancedColors = [
-  '#7cb5ec', // 1 - Soft Blue
-  '#90ed7d', // 3 - Light Green
-  '#f7a35c', // 4 - Soft Orange
-  '#8085e9', // 5 - Light Purple
-  '#f15c80', // 6 - Coral Pink
-  '#e4d354', // 7 - Mustard Yellow
-  '#2b908f', // 8 - Teal
-  '#f45b5b', // 9 - Light Red
-  '#91e8e1', //10 - Aqua Blue
-  '#8d4654', //11 - Rose Brown
-  '#7798BF', //12 - Steel Blue
-  '#aaeeee', //13 - Ice Blue
-  '#ff0066', //14 - Hot Pink
-  '#eeaaee', //15 - Light Purple Pink
-  '#55BF3B', //16 - Green Apple
-  '#DF5353', //17 - Soft Maroon
-  '#aaeeee', //18 - Sky Ice Blue
-  '#DDDF00', //19 - Lemon Yellow
-  '#24CBE5', //20 - Cyan
-  '#64E572', //21 - Mint Green
-  '#FF9655', //22 - Peach
-  '#FFF263', //23 - Pale Yellow
-  '#6AF9C4', //24 - Aqua Mint
-  '#BC8F8F', //25 - Rosy Brown
-  '#CD9BCD', //26 - Soft Violet
-  '#A9A9A9', //27 - Dark Gray
-  '#66CDAA', //28 - Medium Aqua
-  '#D2B48C', //29 - Tan
-  '#FFA07A',  //30 - Light Salmon
-  '#434348', // 2 - Charcoal Grey
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
 ];
 
     const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
@@ -739,11 +760,15 @@ const balancedColors = [
 
     if (type == 'Category' || type == 'Defect Category') {
       this.textCategoryName = 'Category';
-      this.sfmdpc.type.setValue('Defect Category')
+      this.sfmdpc.type.setValue('Defect Category');
     }
     if (type == 'SubCategory') {
       this.textCategoryName = 'SubCategory';
-      this.sfmdpc.type.setValue('Defect SubCategory')
+      this.sfmdpc.type.setValue('Defect SubCategory');
+    }
+    if (type == 'Reason') {
+      this.textCategoryName = 'Reason';
+      this.sfmdpc.type.setValue('Reason');
     }
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmdpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
@@ -759,36 +784,57 @@ const balancedColors = [
           y: item.percentage
         }));
 const balancedColors = [
-  '#7cb5ec', // 1 - Soft Blue
-  '#90ed7d', // 3 - Light Green
-  '#f7a35c', // 4 - Soft Orange
-  '#8085e9', // 5 - Light Purple
-  '#f15c80', // 6 - Coral Pink
-  '#e4d354', // 7 - Mustard Yellow
-  '#2b908f', // 8 - Teal
-  '#f45b5b', // 9 - Light Red
-  '#91e8e1', //10 - Aqua Blue
-  '#8d4654', //11 - Rose Brown
-  '#7798BF', //12 - Steel Blue
-  '#aaeeee', //13 - Ice Blue
-  '#ff0066', //14 - Hot Pink
-  '#eeaaee', //15 - Light Purple Pink
-  '#55BF3B', //16 - Green Apple
-  '#DF5353', //17 - Soft Maroon
-  '#aaeeee', //18 - Sky Ice Blue
-  '#DDDF00', //19 - Lemon Yellow
-  '#24CBE5', //20 - Cyan
-  '#64E572', //21 - Mint Green
-  '#FF9655', //22 - Peach
-  '#FFF263', //23 - Pale Yellow
-  '#6AF9C4', //24 - Aqua Mint
-  '#BC8F8F', //25 - Rosy Brown
-  '#CD9BCD', //26 - Soft Violet
-  '#A9A9A9', //27 - Dark Gray
-  '#66CDAA', //28 - Medium Aqua
-  '#D2B48C', //29 - Tan
-  '#FFA07A',  //30 - Light Salmon
-  '#434348', // 2 - Charcoal Grey
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
 ];
       this.chartOptions = {
         chart: {
@@ -838,36 +884,57 @@ const balancedColors = [
           y: item.percentage
         }));
 const balancedColors = [
-  '#7cb5ec', // 1 - Soft Blue
-  '#90ed7d', // 3 - Light Green
-  '#f7a35c', // 4 - Soft Orange
-  '#8085e9', // 5 - Light Purple
-  '#f15c80', // 6 - Coral Pink
-  '#e4d354', // 7 - Mustard Yellow
-  '#2b908f', // 8 - Teal
-  '#f45b5b', // 9 - Light Red
-  '#91e8e1', //10 - Aqua Blue
-  '#8d4654', //11 - Rose Brown
-  '#7798BF', //12 - Steel Blue
-  '#aaeeee', //13 - Ice Blue
-  '#ff0066', //14 - Hot Pink
-  '#eeaaee', //15 - Light Purple Pink
-  '#55BF3B', //16 - Green Apple
-  '#DF5353', //17 - Soft Maroon
-  '#aaeeee', //18 - Sky Ice Blue
-  '#DDDF00', //19 - Lemon Yellow
-  '#24CBE5', //20 - Cyan
-  '#64E572', //21 - Mint Green
-  '#FF9655', //22 - Peach
-  '#FFF263', //23 - Pale Yellow
-  '#6AF9C4', //24 - Aqua Mint
-  '#BC8F8F', //25 - Rosy Brown
-  '#CD9BCD', //26 - Soft Violet
-  '#A9A9A9', //27 - Dark Gray
-  '#66CDAA', //28 - Medium Aqua
-  '#D2B48C', //29 - Tan
-  '#FFA07A',  //30 - Light Salmon
-  '#434348', // 2 - Charcoal Grey
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
 ];
       this.reasonChartOptions = {
         chart: {
@@ -917,36 +984,57 @@ const balancedColors = [
           y: item.percentage
         }));
 const balancedColors = [
-  '#7cb5ec', // 1 - Soft Blue
-  '#90ed7d', // 3 - Light Green
-  '#f7a35c', // 4 - Soft Orange
-  '#8085e9', // 5 - Light Purple
-  '#f15c80', // 6 - Coral Pink
-  '#e4d354', // 7 - Mustard Yellow
-  '#2b908f', // 8 - Teal
-  '#f45b5b', // 9 - Light Red
-  '#91e8e1', //10 - Aqua Blue
-  '#8d4654', //11 - Rose Brown
-  '#7798BF', //12 - Steel Blue
-  '#aaeeee', //13 - Ice Blue
-  '#ff0066', //14 - Hot Pink
-  '#eeaaee', //15 - Light Purple Pink
-  '#55BF3B', //16 - Green Apple
-  '#DF5353', //17 - Soft Maroon
-  '#aaeeee', //18 - Sky Ice Blue
-  '#DDDF00', //19 - Lemon Yellow
-  '#24CBE5', //20 - Cyan
-  '#64E572', //21 - Mint Green
-  '#FF9655', //22 - Peach
-  '#FFF263', //23 - Pale Yellow
-  '#6AF9C4', //24 - Aqua Mint
-  '#BC8F8F', //25 - Rosy Brown
-  '#CD9BCD', //26 - Soft Violet
-  '#A9A9A9', //27 - Dark Gray
-  '#66CDAA', //28 - Medium Aqua
-  '#D2B48C', //29 - Tan
-  '#FFA07A',  //30 - Light Salmon
-  '#434348', // 2 - Charcoal Grey
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
 ];
       this.severityChartOptions = {
         chart: {
@@ -995,36 +1083,57 @@ const balancedColors = [
           y: item.percentage
         }));
 const balancedColors = [
-  '#7cb5ec', // 1 - Soft Blue
-  '#90ed7d', // 3 - Light Green
-  '#f7a35c', // 4 - Soft Orange
-  '#8085e9', // 5 - Light Purple
-  '#f15c80', // 6 - Coral Pink
-  '#e4d354', // 7 - Mustard Yellow
-  '#2b908f', // 8 - Teal
-  '#f45b5b', // 9 - Light Red
-  '#91e8e1', //10 - Aqua Blue
-  '#8d4654', //11 - Rose Brown
-  '#7798BF', //12 - Steel Blue
-  '#aaeeee', //13 - Ice Blue
-  '#ff0066', //14 - Hot Pink
-  '#eeaaee', //15 - Light Purple Pink
-  '#55BF3B', //16 - Green Apple
-  '#DF5353', //17 - Soft Maroon
-  '#aaeeee', //18 - Sky Ice Blue
-  '#DDDF00', //19 - Lemon Yellow
-  '#24CBE5', //20 - Cyan
-  '#64E572', //21 - Mint Green
-  '#FF9655', //22 - Peach
-  '#FFF263', //23 - Pale Yellow
-  '#6AF9C4', //24 - Aqua Mint
-  '#BC8F8F', //25 - Rosy Brown
-  '#CD9BCD', //26 - Soft Violet
-  '#A9A9A9', //27 - Dark Gray
-  '#66CDAA', //28 - Medium Aqua
-  '#D2B48C', //29 - Tan
-  '#FFA07A',  //30 - Light Salmon
-  '#434348', // 2 - Charcoal Grey
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
 ];
       this.significantChartOptions = {
         chart: {
@@ -1073,36 +1182,57 @@ const balancedColors = [
           y: item.percentage
         }));
 const balancedColors = [
-  '#7cb5ec', // 1 - Soft Blue
-  '#90ed7d', // 3 - Light Green
-  '#f7a35c', // 4 - Soft Orange
-  '#8085e9', // 5 - Light Purple
-  '#f15c80', // 6 - Coral Pink
-  '#e4d354', // 7 - Mustard Yellow
-  '#2b908f', // 8 - Teal
-  '#f45b5b', // 9 - Light Red
-  '#91e8e1', //10 - Aqua Blue
-  '#8d4654', //11 - Rose Brown
-  '#7798BF', //12 - Steel Blue
-  '#aaeeee', //13 - Ice Blue
-  '#ff0066', //14 - Hot Pink
-  '#eeaaee', //15 - Light Purple Pink
-  '#55BF3B', //16 - Green Apple
-  '#DF5353', //17 - Soft Maroon
-  '#aaeeee', //18 - Sky Ice Blue
-  '#DDDF00', //19 - Lemon Yellow
-  '#24CBE5', //20 - Cyan
-  '#64E572', //21 - Mint Green
-  '#FF9655', //22 - Peach
-  '#FFF263', //23 - Pale Yellow
-  '#6AF9C4', //24 - Aqua Mint
-  '#BC8F8F', //25 - Rosy Brown
-  '#CD9BCD', //26 - Soft Violet
-  '#A9A9A9', //27 - Dark Gray
-  '#66CDAA', //28 - Medium Aqua
-  '#D2B48C', //29 - Tan
-  '#FFA07A',  //30 - Light Salmon
-  '#434348', // 2 - Charcoal Grey
+  '#7cb5ec', // Soft Blue
+  '#90ed7d', // Light Green
+  '#f7a35c', // Soft Orange
+  '#8085e9', // Light Purple
+  '#f15c80', // Coral Pink
+  '#e4d354', // Mustard Yellow
+  '#2b908f', // Teal Blue
+  '#f45b5b', // Salmon Red
+  '#91e8e1', // Aqua Blue
+  '#8d4654', // Rose Brown
+  '#7798BF', // Steel Blue
+  '#aaeeee', // Ice Blue
+  '#ff0066', // Hot Pink
+  '#eeaaee', // Lavender Pink
+  '#55BF3B', // Apple Green
+  '#DF5353', // Soft Red
+  '#DDDF00', // Bright Yellow
+  '#24CBE5', // Cyan
+  '#64E572', // Mint Green
+  '#FF9655', // Light Peach
+  '#FFF263', // Pale Yellow
+  '#6AF9C4', // Mint Aqua
+  '#BC8F8F', // Rosy Brown
+  '#CD9BCD', // Soft Violet
+  '#A9A9A9', // Dark Gray
+  '#66CDAA', // Medium Aqua
+  '#D2B48C', // Tan
+  '#FFA07A', // Light Salmon
+  '#B0E0E6', // Powder Blue
+  '#BA55D3', // Medium Orchid
+  '#98FB98', // Pale Green
+  '#AFEEEE', // Pale Turquoise
+  '#D8BFD8', // Thistle
+  '#FFB6C1', // Light Pink
+  '#20B2AA', // Light Sea Green
+  '#87CEFA', // Light Sky Blue
+  '#9370DB', // Medium Purple
+  '#FFDEAD', // Navajo White
+  '#40E0D0', // Turquoise
+  '#DB7093', // Pale Violet Red
+  '#5F9EA0', // Cadet Blue
+  '#FFD700', // Gold
+  '#C71585', // Medium Violet Red
+  '#66B2FF', // Sky Blue
+  '#228B22', // Forest Green
+  '#FF7F50', // Coral
+  '#4682B4', // Steel Blue (Darker)
+  '#9ACD32', // Yellow Green
+  '#DA70D6', // Orchid
+  '#E9967A',  // Dark Salmon
+  '#434348', // Charcoal Gray
 ];
       this.criticalChartOptions = {
         chart: {
