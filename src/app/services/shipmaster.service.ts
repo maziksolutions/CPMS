@@ -1682,7 +1682,7 @@ GetjobsHistoryByJFId(id): Observable<any> {
 
 GetDefectPieChartByCategory(formData): Observable<any> {
   var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&VesselId=${vesselId}&FleetId=${formData.fleetId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}defectPieChartByCategory?Status=${formData.status}&Type=${formData.type}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&VesselId=${vesselId}&FleetId=${formData.fleetId}&DataType=${formData.dataType}`, httpOptions);
   }
 
 //#endregion
@@ -1713,7 +1713,7 @@ GetDefectPieChartByCategory(formData): Observable<any> {
 
     getDefectChartData(formData): Observable<any> {
       var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FleetId=${formData.fleetId}&VesselId=${vesselId}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FleetId=${formData.fleetId}&VesselId=${vesselId}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DataType=${formData.dataType}`, httpOptions);
   }
   
 
