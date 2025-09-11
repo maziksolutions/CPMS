@@ -75,17 +75,21 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     AppRoutingModule,
     CommonModule, 
     DialogModule,
-    ChartModule,
+    ChartModule,   
+
     NgMultiSelectDropDownModule.forRoot(),
+
     // ✅ FIXED JWT MODULE
     JwtModule.forRoot({
       config: {
         tokenGetter: tokenGetter,
         skipWhenExpired: true, //      IGNORE client PC time/date mismatch
-        allowedDomains: ["https://PMSAPI.maziksolutions.com/"], // replace with PMS server IP:Port
+        allowedDomains:["https://livepms.maziksolutions.com:443", "http://livepms.maziksolutions.com:80"], // replace with PMS server IP:Port
         disallowedRoutes: []
       }
-    }),
+    }), 
+
+
  NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     NgxUiLoaderRouterModule,
     CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
