@@ -787,6 +787,16 @@ const balancedColors = [
       this.textCategoryName = 'Reason';
       this.sfmdpc.type.setValue('Reason');
     }
+
+if(this.sepValid==true){
+  // this.bfm.dataType.setValue('SEP');
+  this.sfmdpc.dataType.setValue('SEP');
+}
+else{
+  // this.bfm.dataType.setValue('Defect');
+  this.sfmdpc.dataType.setValue('Defect');
+}
+
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmdpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmdpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
@@ -887,6 +897,14 @@ const balancedColors = [
   loadPieChartDataByTrend() {
     this.pieChartSearchForm.controls.type.setValue('Reason');
     this.VesselId = localStorage.getItem('searchVessel');
+    if(this.sepValid==true){
+  // this.bfm.dataType.setValue('SEP');
+  this.sfmpc.dataType.setValue('SEP');
+}
+else{
+  // this.bfm.dataType.setValue('Defect');
+  this.sfmpc.dataType.setValue('Defect');
+}
     this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
@@ -983,7 +1001,14 @@ const balancedColors = [
 
 
   loadPieChartDataBySeverity() {
-    
+     if(this.sepValid==true){
+  // this.bfm.dataType.setValue('SEP');
+  this.sfmpc1.dataType.setValue('SEP');
+}
+else{
+  // this.bfm.dataType.setValue('Defect');
+  this.sfmpc1.dataType.setValue('Defect');
+}
     this.pieChartSearchForm1.controls.type.setValue('Severity');
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
@@ -1083,6 +1108,14 @@ const balancedColors = [
   loadPieChartDataBySignificant() {
     this.pieChartSearchForm1.controls.type.setValue('Significant');
     this.VesselId = localStorage.getItem('searchVessel');
+     if(this.sepValid==true){
+  // this.bfm.dataType.setValue('SEP');
+  this.sfmpc1.dataType.setValue('SEP');
+}
+else{
+  // this.bfm.dataType.setValue('Defect');
+  this.sfmpc1.dataType.setValue('Defect');
+}
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmpc1.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm1.value).subscribe(response => {
@@ -1181,6 +1214,14 @@ const balancedColors = [
   loadPieChartDataByCritical() {
     this.pieChartSearchForm1.controls.type.setValue('Critical');
     this.VesselId = localStorage.getItem('searchVessel');
+     if(this.sepValid==true){
+  // this.bfm.dataType.setValue('SEP');
+  this.sfmpc1.dataType.setValue('SEP');
+}
+else{
+  // this.bfm.dataType.setValue('Defect');
+  this.sfmpc1.dataType.setValue('Defect');
+}
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmpc1.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm1.value).subscribe(response => {
