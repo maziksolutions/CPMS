@@ -144,6 +144,7 @@ export class DefectChartConfigurationComponent implements OnInit {
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, configurationEnum.defectChartConfiguration).subscribe((response) => {
       if (response.status) {
+        console.log(response.data)
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();

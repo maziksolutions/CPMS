@@ -492,6 +492,7 @@ loadRightsShipPms() {
 loadRightsConfig() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsConfigEnums.join(',')).subscribe((response) => {
       if (response.status) {
+        console.log(response.data)
         this.pmsConfig = response.data;
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
