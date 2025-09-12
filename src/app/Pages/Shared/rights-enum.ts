@@ -30,7 +30,7 @@ export enum registerNavEnum {
     vesselCertificate = 'vesselCertificate',
     issuedBy = 'issuedBy',
     overdueActivityRatio= 'overdueActivityRatio',
-    defectChartConfiguration= 'defectChartConfiguration',
+    
   }
   export enum unitMasterNavEnum {
   
@@ -101,6 +101,7 @@ export enum registerNavEnum {
     FileExplorer = 'FileExplorer',
     vesselCertificate = 'vesselCertificate',
     certificateScheduler= 'certificateScheduler',
+    defectChartConfiguration= 'defectChartConfiguration',
     
   }
   export enum pmsOverviewEnum {

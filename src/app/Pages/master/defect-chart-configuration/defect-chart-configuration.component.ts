@@ -6,7 +6,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { Router } from '@angular/router';
 import { UserManagementService } from 'src/app/services/user-management.service';
-import { moduleEnum, registerNavEnum } from '../../Shared/rights-enum';
+import { configurationEnum, moduleEnum } from '../../Shared/rights-enum';
 import { Keys } from '../../Shared/localKeys';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
@@ -142,8 +142,9 @@ export class DefectChartConfigurationComponent implements OnInit {
   get sfm() { return this.searchForm.controls };
 
   loadRights() {
-    this.userManagementService.checkAccessRight(moduleEnum.PMS, registerNavEnum.defectChartConfiguration).subscribe((response) => {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, configurationEnum.defectChartConfiguration).subscribe((response) => {
       if (response.status) {
+        console.log(response.data)
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();
