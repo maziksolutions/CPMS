@@ -11,7 +11,7 @@
   display: none !important;
 }
 .dueHeader{
-  color: var(--pms-badge-soft-warning-color);  
+  color: #ffb91d !important; 
 }
 .notDueHeader{
   color: #008127;  
