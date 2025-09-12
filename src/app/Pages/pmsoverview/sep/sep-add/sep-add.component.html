@@ -211,12 +211,12 @@
         [showClear]="true"
         placeholder="Select Category">
         <ng-template pTemplate="categories" let-selectedOption>
-          <div class="flex align-items-center gap-2">
+          <div class="flex align-items-center gap-2" pTooltip="{{selectedOption.description}}" tooltipPosition="right">
               <div>{{ selectedOption.categoryName }}</div>
           </div>
       </ng-template>
       <ng-template let-country pTemplate="item">
-        <div class="flex align-items-center gap-2">
+        <div class="flex align-items-center gap-2" pTooltip="{{country.description}}" tooltipPosition="right">
             <div>{{ country.categoryName }}</div>
         </div>
     </ng-template>        
@@ -251,12 +251,12 @@
         [showClear]="true"
         placeholder="Select defect Sub Category">
         <ng-template pTemplate="filterddefects" let-selectedOption>
-          <div class="flex align-items-center gap-2">
+          <div class="flex align-items-center gap-2" pTooltip="{{selectedOption.description}}" tooltipPosition="right">
               <div>{{ selectedOption.defectType }}</div>
           </div>
       </ng-template>
       <ng-template let-country pTemplate="item">
-        <div class="flex align-items-center gap-2">
+        <div class="flex align-items-center gap-2" pTooltip="{{country.description}}" tooltipPosition="right">
             <div>{{ country.defectType }}</div>
         </div>
     </ng-template>        
