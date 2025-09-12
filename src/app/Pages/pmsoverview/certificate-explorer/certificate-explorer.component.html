@@ -85,18 +85,18 @@
                     <a class="dropdown-item" 
                         type="button" data-bs-toggle="modal" aria-label="">
                       <p style="margin-bottom:5px !important;">
-                      <span title="Not Due"> <i class="far fa-clock font-13 m-r-5  notDueHeader"></i>: Not Due </span></p>
+                      <span title="Not Due"> <i class="fas fa-clock font-13 m-r-5  notDueHeader"></i>: Not Due </span></p>
                     </a>
                     <a class="dropdown-item" 
                         type="button" data-bs-toggle="modal" aria-label="">
                       <p style="margin-bottom:5px !important;">
                       <p style="margin-bottom: 5px !important;" >
-                      <span title="Due"> <i class="far fa-clock font-13 m-r-5  dueHeader"></i>: Due in Window Period </span></p>
+                      <span title="Due"> <i class="fas fa-clock font-13 m-r-5  dueHeader"></i>: Due in Window Period </span></p>
                     </a>
                     <a class="dropdown-item" 
                         type="button" data-bs-toggle="modal" aria-label="">
                       <p style="margin-bottom: 5px !important;">
-                      <span  title="Overdue"><i class="far fa-clock font-13 m-r-5  red"></i> : Over Due</span>
+                      <span  title="Overdue"><i class="fas fa-clock font-13 m-r-5  red"></i> : Over Due</span>
                       </p>
                     </a>
                     
@@ -234,7 +234,7 @@
                     <i class="fa fa-folder" style="color: #5fbcfa; font-size: 14px;"></i> 
                   </a>
 
-                  <i class="far fa-clock m-l-5 m-r-5" *ngIf="data.type!='' && data.type!=null" [ngClass]="{'red':data.expiryStatus=='Overdue', 'dueHeader':data.expiryStatus=='Due','notDueHeader':data.expiryStatus!='Due' && data.expiryStatus!='Overdue'}"
+                  <i class="fas fa-clock m-l-5 m-r-5" *ngIf="data.type!='' && data.type!=null" [ngClass]="{'red':data.expiryStatus=='Overdue', 'dueHeader':data.expiryStatus=='Due','notDueHeader':data.expiryStatus!='Due' && data.expiryStatus!='Overdue'}"
                   aria-hidden="true" style="font-size: 14px; "></i>
                 </td>
                 <td *ngIf="isColumnVisible('Type')">
