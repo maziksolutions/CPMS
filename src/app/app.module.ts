@@ -32,6 +32,7 @@ import { ChartModule } from 'primeng/chart';
 import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
 import { ConfigServiceService } from './services/config-service.service';
 import { HighchartsChartModule } from 'highcharts-angular';
+import { environment } from 'src/environments/environment';
 const appInitializerFn = (configService: ConfigServiceService) => {
   return () => configService.setConfig();
 };
@@ -84,7 +85,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
       config: {
         tokenGetter: tokenGetter,
         skipWhenExpired: true, //      IGNORE client PC time/date mismatch
-        allowedDomains:["https://livepms.maziksolutions.com:443", "http://livepms.maziksolutions.com:80"], // replace with PMS server IP:Port
+        allowedDomains:[environment.allowedDom], // replace with PMS server IP:Port
         disallowedRoutes: []
       }
     }), 
