@@ -67,7 +67,7 @@ ShipComponentCode:string;PlannedDate:any;TargetDate:any;CurrentCounterValue:any;
 
   fileUrl;myFiles: string[] = [];listOfFiles: any[] = [];selectionattachment:any[];fileToUpload: File;
   @ViewChild('attachments') fileInput: ElementRef;attachmenttypelist: any;FileName: string = "Choose file";
-    fileList: File[] = [];EditVesselId:any;
+    fileList: File[] = [];EditVesselId:any;sepValid:boolean=false;
   constructor(private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private fb: FormBuilder, private router: Router, private swal: SwalToastService, private pmsGroupService: PmsgroupService,
     private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private unitmasterService: UnitmasterService, private ngxUiLoaderService: NgxUiLoaderService,private typemasterService: TypemasterService,) { }
   ngOnInit(): void {
@@ -90,6 +90,7 @@ ShipComponentCode:string;PlannedDate:any;TargetDate:any;CurrentCounterValue:any;
     // futureDate.setMonth();
     //  this.maintenanceHistorySearchForm.controls.fromDate.setValue(fromDate);
     //    this.maintenanceHistorySearchForm.controls.toDate.setValue(toDate);
+    this.sepValid=Boolean(localStorage.getItem('sepValid'));
     this.targetLoc = environment.location;
     this.searchForm = this.fb.group({
       pageNumber: [''],

@@ -157,7 +157,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                         <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom" 
                         type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fas fa-eye"></i></a>
-                        <a *ngIf="data.plannedDate!=null" class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom" 
+                        <a *ngIf="data.plannedDate!=null && this.targetLoc=='Office' && this.sepValid==true" class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom" 
                         type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fas fa-edit"></i></a>
                     </td>
