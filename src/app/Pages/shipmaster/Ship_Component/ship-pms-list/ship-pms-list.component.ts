@@ -371,6 +371,7 @@ export class ShipPmsListComponent implements OnInit {
       { header: 'Instrument', key: 'Instrument', width: 15 },
       // { header: 'CalibrationEquipment', key: 'CalibrationEquipment', width: 20 },
       { header: 'Inactive', key: 'Inactive', width: 15 },
+       { header: 'IsOwnerEssential', key: 'IsOwnerEssential', width: 15 },
       { header: 'Power', key: 'Power', width: 15 },
       { header: 'Poles', key: 'Poles', width: 15 },
       { header: 'RPM', key: 'RPM', width: 15 },

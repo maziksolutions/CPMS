@@ -80,6 +80,7 @@ export class WelcomeComponent implements OnInit {
     private vesselManagementService: VesselManagementService, private vendorService: VendorService,
   ) { }
   ngOnInit(): void {
+     this.userManagementService.startHeartbeat();
     const token = localStorage.getItem('jwtToken');
     const userId = localStorage.getItem('userId');
     const userName = localStorage.getItem('userName');
@@ -254,8 +255,12 @@ export class WelcomeComponent implements OnInit {
 
   //   })
   // }
-
-  logout() {
+ logout() {   
+    this.userManagementService.logoutRecord();
+    this.clearLocalStorage();
+    this.router.navigateByUrl('/login');
+  }
+  logoutOld() {
     const currentDate = new Date();
     const logInTime = localStorage.getItem(Keys.logInTime);
     const logoutTime = currentDate.toLocaleTimeString();

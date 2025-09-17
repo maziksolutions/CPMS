@@ -41,15 +41,19 @@
                 <a *ngIf="rights?.deleteRight && (docStatus.value=='0' || docStatus.value=='2')" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
                         data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash text-danger"></i></a>
+
                             <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>
+
                             <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
                             data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                 class="fas fa-trash-restore text-primary"></i></a>  
               
               <a *ngIf="rights?.importRight" class="px-1" type="button" (click)="generateExcel()" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-excel text-success"></i></a>
-              <a *ngIf="rights?.importRight" class="px-1" (click)="exportLoadSheet()" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom"  aria-label=""><i  class="fas fa-file-export text-primary"></i></a>  
+
+              <a *ngIf="rights?.importRight" class="px-1" (click)="exportLoadSheet()" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom"  aria-label=""><i  class="fas fa-file-export text-primary"></i></a>
+                
               <a *ngIf="rights?.addRight"  class="" type="button" data-bs-toggle="tooltip" (click)="openModal()" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-download text-primary"></i></a>              
 </div>
 </form>

@@ -112,6 +112,7 @@ export class AdministrationLayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.userManagementService.startHeartbeat();
     this.targetLoc = environment.location;
     this.purchaseUrl = environment.purl;
     this.accountUrl = environment.aurl;
@@ -317,8 +318,13 @@ export class AdministrationLayoutComponent implements OnInit {
   //   })
   // }
 
-
-  logout() {
+  logout() {  
+    this.userManagementService.logoutRecord();
+    this.clearLocalStorage();
+    this.router.navigateByUrl('/login');
+  }
+  
+  logoutOld() {
     const currentDate = new Date();
     const logInTime = localStorage.getItem(Keys.logInTime);
     const logoutTime = currentDate.toLocaleTimeString();
