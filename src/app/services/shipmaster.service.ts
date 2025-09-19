@@ -826,7 +826,7 @@ getSEPDefectList(formData: any): Observable<any> {
   //#region  Inventory Side Search
   InventorySpareSearch(formData): Observable<any> {
     // var vesselId=environment.location=='Vessel'?null:formData.vessel;
-    return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}InventorySpareSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${formData.vesselId}&FilterType=${formData.filterType}&InventoryCode=${formData.inventoryCode}&InventoryName=${formData.inventoryName}&PartNumber=${formData.partNumber}&ShipSpareAssemblyId=${formData.shipSpareAssemblyId}&PriorityId=${formData.priorityId}&CategoryId=${formData.categoryId}&PositionId=${formData.positionId}&ShipComponentId=${formData.shipComponentId}&Critical=${formData.critical}&Hazardous=${formData.hazardous}&Excel=${formData.excel}&RobFilter=${formData.robFilter}`, httpOptions);
   }
 
   InventoryStoreSearch(formData): Observable<any> {
@@ -873,9 +873,7 @@ getSEPDefectList(formData: any): Observable<any> {
   }
   GetMtoPByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
-      &Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
   GetWOByCalender(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;

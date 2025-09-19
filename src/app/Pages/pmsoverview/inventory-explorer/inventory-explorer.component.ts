@@ -42,7 +42,7 @@ export class InventoryExplorerComponent {
   ShipSpareAssemblyId: any; Id: any; VesselId: any;
   storeGroups: any; positions: any;
   SpareCritical: boolean = false; SpareHazardous: boolean = false; FilterToggle: string = '9'; FilterToggleStore: string = '9';
-  selection: any[]; total: any; StoreCritical: boolean = false;
+  selection: any[]; total: any; StoreCritical: boolean = false;RobFilter: boolean = false;
   prevROB: any; shipComponents: any;
   selectedIndex: any; priorities: any;
   // testing datasocurce
@@ -204,7 +204,8 @@ export class InventoryExplorerComponent {
       hazardous: [''],
       pageNumber: [''],
       excel: [''],
-      pageSize: [this.pageSize]
+      pageSize: [this.pageSize],
+      robFilter:[]
     });
     this.StoreSideSearchForm = this.fb.group({
       vesselId: [localStorage.getItem('searchVessel')],

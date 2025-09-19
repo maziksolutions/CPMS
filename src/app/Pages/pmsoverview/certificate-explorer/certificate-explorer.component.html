@@ -23,6 +23,9 @@
             <option value="Default">Default</option>
             <option value="Overdue">Overdue</option>
             <option value="Due">Due</option>
+            <option value="Duein15Days">Due in 15 Days</option>
+            <option value="Duein30Days">Due in 30 Days</option>
+            <option value="Duein60Days">Due in 60 Days</option>
           </select>
           <span class="p-l-5 p-r-5 mm-t-3">|</span>
           <select class="form-control form-small form-select" formControlName="certType" (change)="loadType($any($event.target).value)">
