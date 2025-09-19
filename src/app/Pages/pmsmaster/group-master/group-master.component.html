@@ -503,23 +503,23 @@
 
 
                       <div class="float-end mb-2">
-                        <button type="button" class="btn btn-danger" style="margin-left: 10px;" pTooltip="Cancel" tooltipPosition="bottom"
+                        <button type="button" class="btn btn-danger" style="margin-left: 10px;" pTooltip="Close" tooltipPosition="bottom"
                           data-mdb-dismiss="modal" (click)="closeModal()">
                           <i class="fas fa-ban"></i>
                         </button>
                       </div>
                     </div>
                   </div>
-                  <p-table #dt1 [value]="storeLinkedDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="inventoryType" [resizableColumns]="true" [rows]="200"
+                  <p-table #dt2 [value]="storeLinkedDataSource"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="pmsGroupId" [resizableColumns]="true" [rows]="200"
                   responsiveLayout="stack"
                   styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                    [(selection)]="selectionLinkedStore" 
                   >
                   <ng-template pTemplate="header">
                     <tr>
-                      <th style="width:50px !important;">
+                      <!-- <th style="width:50px !important;">
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
-                    </th>
+                    </th> -->
           
                       <th pSortableColumn="groupName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
@@ -553,9 +553,9 @@
                   </ng-template>
                   <ng-template pTemplate="body" let-data>
                     <tr>
-                      <td>
+                      <!-- <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                    </td>
+                    </td> -->
                     <td>
                         {{data.groupName }}    
                     </td>
