@@ -177,6 +177,7 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.userManagementService.startHeartbeat();
     this.showAlerts=false
     $(".disable-class").attr("disabled", false);
     this.targetLoc = environment.location;
@@ -213,19 +214,7 @@ export class SiteLayoutComponent implements OnInit {
       userId: [this.userId],
       sepPassword: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/), Validators.minLength(8), Validators.maxLength(20)]],
 
-    })
-    this.usertimelogForm = this.fb.group({
-      userActiveRecordId: [0],
-      userId: [''],
-      module: ["PMS"],
-      loginTime: [''],
-      city: [''],
-      country: [''],
-      ip: [''],
-      timespent: [''],
-      logOutTime: [''],
-      minutes: [''],
-    });
+    })   
 
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -623,19 +612,7 @@ loadRightsConfig() {
 
 
   logout() {
-    const currentDate = new Date();
-    const logInTime = localStorage.getItem(Keys.logInTime);
-    const logoutTime = currentDate.toLocaleTimeString();
-    const logInDate = new Date(`${currentDate.toLocaleDateString()} ${logInTime}`);
-    const logoutDate = new Date(`${currentDate.toLocaleDateString()} ${logoutTime}`);
-    this.utfm.loginTime.setValue(logInTime);
-    this.utfm.logOutTime.setValue(logoutTime);
-    const timeSpentMilliseconds = logoutDate.getTime() - logInDate.getTime();
-    const minutes = Math.floor(timeSpentMilliseconds / 60000);
-    this.Minutues = minutes;
-    const seconds = Math.floor((timeSpentMilliseconds % 60000) / 1000);
-    const timespan = { minutes, seconds };
-    this.UpdateusereEntryylog(timespan);
+    this.userManagementService.logoutRecord();
     this.clearLocalStorage();
     this.router.navigateByUrl('/login');
   }

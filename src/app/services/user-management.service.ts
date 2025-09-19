@@ -21,6 +21,11 @@ const httpOptions = {
   providedIn: 'root'
 })
 export class UserManagementService {
+
+ private intervalId: any;
+  private readonly intervalTime = 900000; // 60,000 ms = 1 minute
+
+
   baseUrl = environment.apiurl;
   private linkurl = this.baseUrl + 'UserManagement/';
   constructor(private httpClient: HttpClient, private router: Router, private jwtHelper: JwtHelperService) { }
@@ -539,5 +544,32 @@ export class UserManagementService {
 
   //#endregion
 
+
+
+  //#region Hartbeat
+  startHeartbeat() {   
+    this.intervalId = setInterval(() => {
+      this.httpClient.post(this.linkurl+'heartbeat', {}).subscribe({
+        next: () => console.log('Heartbeat sent'),
+        error: err => console.error('Heartbeat failed', err)
+      });
+    }, this.intervalTime);
+  }
+
+  stopHeartbeat() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+  }
+
+ logoutRecord() {  
+      this.httpClient.post(this.linkurl+'heartbeat', {}).subscribe({
+        next: () => console.log('Heartbeat sent'),
+        error: err => console.error('Heartbeat failed', err)
+      });   
+  }
+
+
+  //#endregion
 
 }

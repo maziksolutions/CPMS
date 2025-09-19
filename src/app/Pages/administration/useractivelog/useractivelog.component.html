@@ -130,11 +130,11 @@
        
 
             <div class="row">
-              <div class="col-xl-4 col-lg-12">
-                <h4 class="card-title proper-case font-medium-1">Consolidated Details</h4>
+              <div class="col-xl-10 col-lg-12">
+                <h4 class="card-title proper-case font-medium-1">Application Usage Report <span style="font-size: 11px !important; font-weight: normal !important;">(User Time Spent Overview)</span></h4>
                
               </div>
-              <div class="col-xl-8 col-lg-12">          
+              <div class="col-xl-2 col-lg-12">          
                 <form [formGroup]="searchForm" >
                 <div class="form-inline float-end m-t-13">
                   <h6><b>Total - {{PageTotal}}</b></h6>
@@ -169,28 +169,28 @@
                         </th>
                         <th pSortableColumn="loginTime" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
-                             Today user spending time  
+                             Current date (mins) 
                             <p-columnFilter type="text" field="loginTime" display="menu"></p-columnFilter>
                             <p-sortIcon field="loginTime"></p-sortIcon>
                           </div>      
                         </th>
                         <th pSortableColumn="country" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            last week User spending time  
+                            Last week (mins)
                             <p-columnFilter type="text" field="country" display="menu"></p-columnFilter>
                             <p-sortIcon field="country"></p-sortIcon>
                           </div>      
                         </th>
                         <th pSortableColumn="city" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            last Month User spending time  
+                            Last month (mins)
                             <p-columnFilter type="text" field="city" display="menu"></p-columnFilter>
                             <p-sortIcon field="city"></p-sortIcon>
                           </div>      
                         </th>
                         <th pSortableColumn="ip" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
-                            Average Minutes
+                            Average mins/session
                             <p-columnFilter type="text" field="ip" display="menu"></p-columnFilter>
                             <p-sortIcon field="ip"></p-sortIcon>
                           </div>      
@@ -204,17 +204,18 @@
                               <span  [ngClass]="{'red':data.isDeleted==true}" > {{data.userName}} </span>
                       </td>
                       <td>
-                          <span  [ngClass]="{'red':data.isDeleted==true}" > {{data.totalMinutesForToday}} Minutes</span>
+                          <span  [ngClass]="{'red':data.isDeleted==true}" > {{  getFormattedTime(data.totalMinutesForToday) }}</span>
             
                       </td>
                       <td>
-                          <span  [ngClass]="{'red':data.isDeleted==true}" > {{data.totalMinutesForLastWeek}} Minutes</span>
+                          <span  [ngClass]="{'red':data.isDeleted==true}" >   {{  getFormattedTime(data.totalMinutesForLastWeek) }}</span>
                       </td>
                       <td>
-                          <span  [ngClass]="{'red':data.isDeleted==true}" > {{data.totalMinutesForLastMonth}} Minutes </span>
+                          <span  [ngClass]="{'red':data.isDeleted==true}" > 
+                            {{  getFormattedTime(data.totalMinutesForLastMonth) }}   </span>
                       </td>
                       <td>        
-                          <span [ngClass]="{'red': data.isDeleted}" >{{ data.averageMinutes }} Minutes</span>         
+                          <span [ngClass]="{'red': data.isDeleted}" >{{ data.averageMinutes }}m</span>         
                     </td>
                       </tr>
                     </ng-template>
@@ -276,33 +277,33 @@
                 <ng-template pTemplate="header">
                   <tr>
                      
-                    <th pSortableColumn="departmentName" pResizableColumn >
+                    <th pSortableColumn="userName" pResizableColumn >
                       <div class="p-d-flex p-jc-between p-ai-center">
                          User
-                        <p-columnFilter type="text" field="departmentName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="departmentName"></p-sortIcon>
+                        <p-columnFilter type="text" field="userName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="userName"></p-sortIcon>
                       </div>      
                     </th>
-                    <th pSortableColumn="roleName" pResizableColumn >
+                    <th pSortableColumn="loginTime" pResizableColumn >
                       <div class="p-d-flex p-jc-between p-ai-center">
-                       Login Time
-                        <p-columnFilter type="text" field="roleName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="roleName"></p-sortIcon>
+                       Login time
+                        <p-columnFilter type="text" field="loginTime" display="menu"></p-columnFilter>
+                        <p-sortIcon field="loginTime"></p-sortIcon>
                       </div>      
                     </th>
-                    <th pSortableColumn="companyName" pResizableColumn >
+                    <th pSortableColumn="lastActiveTime" pResizableColumn >
                       <div class="p-d-flex p-jc-between p-ai-center">
-                        Logout Time
-                        <p-columnFilter type="text" field="companyName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="companyName"></p-sortIcon>
+                        Last active time
+                        <p-columnFilter type="text" field="lastActiveTime" display="menu"></p-columnFilter>
+                        <p-sortIcon field="lastActiveTime"></p-sortIcon>
                       </div>      
                     </th>
 
-                    <th pSortableColumn="companyName" pResizableColumn >
+                    <th pSortableColumn="timespent" pResizableColumn >
                       <div class="p-d-flex p-jc-between p-ai-center">
-                      Spending Time
-                        <p-columnFilter type="text" field="companyName" display="menu"></p-columnFilter>
-                        <p-sortIcon field="companyName"></p-sortIcon>
+                      Time Spent(mins)
+                        <p-columnFilter type="text" field="timespent" display="menu"></p-columnFilter>
+                        <p-sortIcon field="timespent"></p-sortIcon>
                       </div>      
                     </th>
                   </tr>
@@ -314,13 +315,13 @@
                   </td>
              
                   <td>
-                    <span>{{data.loginTime}}</span>
+                    <span>{{data.loginTime | date:'dd-MMM-yyyy hh:mm:ss'}}</span>
                 </td>
                   <td>
-                      <span >{{data.logOutTime}}</span>
+                      <span >{{data.lastActiveTime | date:'dd-MMM-yyyy hh:mm:ss'}}</span>
                   </td>
                 <td>
-                  <span>{{data.timespent}}</span>
+                  <span>{{data.minutes}}</span>
               </td>
                   </tr>
                 </ng-template>

@@ -385,6 +385,7 @@ export class SparePartsMasterListComponent implements OnInit{
         //{ header: 'electronicCode', key: 'electronicCode', width: 20 },
         { header: 'Location', key: 'Location', width: 15 },
         { header: 'inactive', key: 'inactive', width: 15 },
+        { header: 'IsOwnerEssential', key: 'IsOwnerEssential', width: 15 },
         //{ header: 'tools', key: 'tools', width: 20 },
         { header: 'instrument', key: 'instrument', width: 15 },
         // { header: 'FFA', key: 'FFA', width: 15 },
