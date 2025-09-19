@@ -613,15 +613,25 @@ export class ExportExcelService {
       }
 
       worksheet.columns.forEach(column => {
-        var maxLength = 0;
-        column["eachCell"] ? (function (cell) {
-          var columnLength = cell.value ? cell.value.toString().length : 25;
-          if (columnLength > maxLength) {
-            maxLength = columnLength + 2;
-          }
-        }) : (maxLength = maxLength);
-        column.width = maxLength < 15 ? 15 : maxLength;
-      });
+  if (!column) return; // skip if undefined
+
+  let maxLength = 10;
+
+  column.eachCell?.({ includeEmpty: true }, cell => {
+    let value = cell.value;
+
+    if (value && typeof value === 'object' && 'richText' in value) {
+      value = value.richText.map((r: any) => r.text).join('');
+    }
+
+    const columnLength = value ? value.toString().length : 0;
+    if (columnLength > maxLength) {
+      maxLength = columnLength;
+    }
+  });
+
+  column.width = Math.max(10, Math.min(maxLength + 2, 50));
+});
     }
 
     workbook.xlsx.writeBuffer().then((data) => {
