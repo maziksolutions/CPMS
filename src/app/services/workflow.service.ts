@@ -236,10 +236,10 @@ export class WorkflowService {
 
 
   //#region WorkQueueTransitionRole
-
   GetWorkFlowTranisitions(id: number, url: string, state: string, page: string): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
-    return this.httpClient.get<any[]>(`${this.linkurl}GetWorkFlowTranisitions/${id}/${url}/${state}/${page}`, { headers: updatedHeaders });
+    return this.httpClient.get<any[]>(`${this.linkurl}GetWorkFlowTranisitions?Id=${id}&Url=${encodeURIComponent(url)}
+    &State=${encodeURIComponent(state)}&Page=${encodeURIComponent(page)}`, { headers: updatedHeaders });
   }
 
   getWorkQueueTransitionRole(id, reqId): Observable<any> {
@@ -316,9 +316,9 @@ export class WorkflowService {
   }
   //#endregion
 
-  //#region  User Roles
+  //#region  User Roles 
   UsersByRole(url, state): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}usersByRole/${url}/${state}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}usersByRole?url=${url}&state=${state}`, httpOptions);
   }
   //#endregion
 
