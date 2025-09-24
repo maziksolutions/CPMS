@@ -724,7 +724,7 @@ this.ngxUiLoaderService.start();
       next: response => {
         this.ngxUiLoaderService.stop();
         if (response.status) {
-          
+          debugger
           // Remove duplicates based on inventoryName        
           const allData = response.data;
 
@@ -1134,7 +1134,9 @@ this.ngxUiLoaderService.start();
 
     this.shipmasterService.GetComponentBySpareId1(this.ShipSpareId, pageNumber, pageSize, inventoryName, this.VesselId)
       .subscribe((response: any) => {
+        debugger
         this.dataComponentSpareSource = response.data;
+
         this.componentSpareTotal = response.total;
         $("#openModalCompnentsLinkSpare").modal('show');
         this.loading = false;
@@ -1612,7 +1614,9 @@ this.ngxUiLoaderService.start();
     }
   }
   exportAsXLSXGeneric(data: any[], type: 'spare' | 'store' | 'component' | 'location', fileTitle: string): void {
+debugger
     const mappedData = data.map(item => {
+
       const formattedDate = item.lastDeliveredDate == null || item.lastDeliveredDate === ''
         ? '-' : moment(new Date(item.lastDeliveredDate)).format('DD-MM-YYYY');
 
@@ -1629,6 +1633,8 @@ this.ngxUiLoaderService.start();
         : {};
 
       const commonFields = {
+        componentName: item.componentName ?? '',
+        ComponentCode: item.componentCode ?? '',
         PartNumber: item.partNo ?? '',
         'Storage Position': item.position ?? '',
         Critical: item.critical === true ? 'Yes' : 'No',
@@ -1658,7 +1664,7 @@ this.ngxUiLoaderService.start();
         ...commonFields
       };
     });
-
+debugger
     this.exportExcelService.exportAsExcelFile(mappedData, fileTitle, fileTitle);
   }
   generateExcelAssembly() {
@@ -1675,10 +1681,19 @@ if (this.SearchPagination) {
       this.ngxUiLoaderService.start();
       this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
         next: (response) => {
+debugger
+        const allData = response.data;
+          response.data = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
           this.ngxUiLoaderService.stop();
           if (response.data.length == 0)
             this.swal.info('No data to Export');
+
           else
+            
             this.exportAsXLSXGeneric(response.data, 'spare', 'Inventory Explorer Spares');
         },
         error: (err) => {
@@ -1707,6 +1722,14 @@ else{
     this.ngxUiLoaderService.start();
     this.shipmasterService.Getspareassemblylist(this.SpareSearchForm.getRawValue()).subscribe({
       next: (response) => {
+
+        const allData = response.data;
+          response.data = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
+
         this.ngxUiLoaderService.stop();
         if (response.data.length == 0)
           this.swal.info('No data to Export');
@@ -1733,6 +1756,15 @@ else{
       this.ngxUiLoaderService.start();
       this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
         next: (response) => {
+
+
+           const allData = response.data;
+          response.data = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
+
           this.ngxUiLoaderService.stop();
           if (response.data.length == 0)
             this.swal.info('No data to Export');
@@ -1795,6 +1827,13 @@ if (this.SearchPagination) {
       this.ngxUiLoaderService.start();
       this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
         next: (response) => {
+
+           const allData = response.data;
+          response.data = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
           this.ngxUiLoaderService.stop();
           if (response.data.length == 0)
             this.swal.info('No data to Export');
@@ -1858,6 +1897,13 @@ this.activeAssembly = 0;
     this.shipmasterService.InventoryStoreSearch(this.StoreSideSearchForm.value)
       .subscribe({
         next: (response) => {
+
+           const allData = response.data;
+          response.data = allData.filter(
+            (item, index, self) =>
+              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          );
+
 this.ngxUiLoaderService.stop();
         if (response.data.length == 0)
           this.swal.info('No data to Export');
