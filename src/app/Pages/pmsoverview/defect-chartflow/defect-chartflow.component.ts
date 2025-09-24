@@ -1186,7 +1186,7 @@ const balancedColors = [
           type: 'pie'
         },
         title: {
-          text: 'Defects by Severity'
+          text: 'Significant Defect'
         },
         colors: balancedColors,
         plotOptions: {
@@ -1292,7 +1292,7 @@ const balancedColors = [
           type: 'pie'
         },
         title: {
-          text: 'Defects by Critical'
+          text: 'Critical Defect'
         },
         colors: balancedColors,
         plotOptions: {

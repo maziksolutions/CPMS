@@ -1555,7 +1555,7 @@ else{
           this.shipmasterService.GetCrticalSpare(this.VesselId, exceltype)
             .subscribe(response => {
 
-              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("ddMMyyhhmmss").toString();
+              let filename = "MaintenanceAndTechnicalManual_" + this.vesselName + '_' + moment(new Date()).format("DDMMYYYYhhmmss").toString();
 
               saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
 
@@ -1567,7 +1567,7 @@ else{
           this.shipmasterService.GetCrticalSpare(this.VesselId,exceltype)
             .subscribe(response => {
 
-              let filename = "OwenerEssentialSpares" + this.vesselName + '_' + moment(new Date()).format("ddMMyyhhmmss").toString();
+              let filename = "OwnerEssentialSpares" + this.vesselName + '_' + moment(new Date()).format("DDMMYYYYhhmmss").toString();
 
               saveAs(environment.url + response.data[0].filePath.toString(), filename.toString());
 
