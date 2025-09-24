@@ -115,7 +115,7 @@ export class UserManagementService {
   }
 
   getActiveRecord2(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getActiveRecord2?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&UserId=${formData.userId}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getActiveRecord2?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&UserId=${formData.userId}&KeyWord=${formData.keyword}&Excel=${formData.excel}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
   }
   //#endregion
 
