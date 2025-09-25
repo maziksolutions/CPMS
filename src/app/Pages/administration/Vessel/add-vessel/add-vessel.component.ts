@@ -236,7 +236,8 @@ export class AddVesselComponent implements OnInit{
         isCertificateLocked: [''],
          syncthingCode: [''],
         syncthingAPIKey: [''],
-        isParallelRun:['']
+        isParallelRun:[''],
+        isParallelEmail:['']
         
       });
       this.updateVesselForm = this.fb.group({
@@ -248,6 +249,7 @@ export class AddVesselComponent implements OnInit{
         isPMSCompleted: [''],
         isCertificateLocked: [''],
         isParallelRun:[''],
+        isParallelEmail:[''],
         moduleAccess: [''],
       });
       this.loadRights();   
