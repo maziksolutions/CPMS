@@ -12,13 +12,13 @@
 
                 <form [formGroup]="searchForm">
                     <div class="form-inline float-end mt-2">
-                        <select class="form-control form-small form-select" formControlName="status" #docStatus
+                        <!-- <select class="form-control form-small form-select" formControlName="status" #docStatus
                             (change)="loadData($any($event.target).value)">
                             <option selected="" value="0">Active Data</option>
                             <option value="1">Archive Data</option>
                             <option value="2">All Data</option>
-                        </select>
-                        <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                        </select> 
+                        <span class="p-l-10 p-r-10 mm-t-3">|</span>-->
                         <input type="text" class="form-control form-small" formControlName="keyword"
                             (keydown.enter)="applyFilter()" placeholder="Search"
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
@@ -31,12 +31,12 @@
                             (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                         <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                        <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
+                        <a *ngIf="rights?.addRight && dataSource.length <= 0" class="accordion-btn collapsed px-2 m-r-1" type="button"
                             pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" (click)="clear()"
                             data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><i
                                 class="fas fa-plus text-primary"></i></a>
 
-                        <a  *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button"
+                        <!-- <a  *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button"
                             data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
                             tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
                             
@@ -46,7 +46,7 @@
 
                         <a *ngIf="rights?.deleteRight && docStatus.value=='2'"  class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
                             (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
-                            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+                            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a> -->
 
                         <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
@@ -69,6 +69,7 @@
                     <div class="col-3">
                         <fieldset class="form-group mb-0">
                             <fieldset class="form-group mb-0">
+                                <label>Select Category</label>
                                 <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Category"
                                     [ngModelOptions]="{standalone: true}" [(ngModel)]="selectCategory"
                                     [data]="categoryData" class="multiselect-dropdown"
@@ -84,6 +85,7 @@
                     <div class="col-3">
                         <fieldset class="form-group mb-0">
                             <fieldset class="form-group mb-0">
+                                 <label>Select Sub Category</label>
                                 <ng-multiselect-dropdown [disabled]="isMultiSelectDisable"
                                     placeholder="Select Sub Category" [ngModelOptions]="{standalone: true}"
                                     [(ngModel)]="selectsubCategory" [data]="subCategoryData"
@@ -100,6 +102,7 @@
                     <div class="col-3">
                         <fieldset class="form-group mb-0">
                             <fieldset class="form-group mb-0">
+                                <label>Select Reason</label>
                                 <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Reason"
                                     [ngModelOptions]="{standalone: true}" [(ngModel)]="selectReason" [data]="reasonData"
                                     class="multiselect-dropdown" [settings]="dropdownReasonSetting"
@@ -114,6 +117,7 @@
                     <div class="col-3">
                         <fieldset class="form-group mb-0">
                             <fieldset class="form-group mb-0">
+                                 <label>Select Classification</label>
                                 <ng-multiselect-dropdown [disabled]="isMultiSelectDisable"
                                     placeholder="Select Classification" [ngModelOptions]="{standalone: true}"
                                     [(ngModel)]="selectClassification" [data]="classificationData"
@@ -154,9 +158,9 @@
 
             <ng-template pTemplate="header">
                 <tr>
-                    <th style="width:50px !important;">
+                    <!-- <th style="width:50px !important;">
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
-                    </th>
+                    </th> -->
 
                     <th pSortableColumn="categoryNames" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
@@ -190,9 +194,9 @@
             </ng-template>
             <ng-template pTemplate="body" let-data>
                 <tr [ngClass]="{'highlight': (data.defectConfigurationId==selectedIndex)}">
-                    <td>
+                    <!-- <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                    </td>
+                    </td> -->
                     <td [ngClass]="{'red': data.isDeleted}" class="nowrap-off" pTooltip="{{data.categoryNames}}"
                         tooltipPosition="bottom">
                         <a (click)="Updatedata(data.defectConfigurationId)" class="show px-2 m-r-5" type="button"
