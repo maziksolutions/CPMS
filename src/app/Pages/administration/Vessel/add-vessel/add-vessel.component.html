@@ -947,12 +947,11 @@ aria-hidden="true">
                                 </div>
                               </div>
 
-                                 <div class="col-sm" *ngIf="updateVesselForm.get('isParallelRun')?.value">
-                                <div class="d-flex gap-3">
-                                    <label class="text-bold-600 text-nowrap">Is Email</label>
-                                    <input class="form-control" type="email"
-                                      formControlName="isParallelEmail" required="true"/>
-                                </div>
+                                <div class="col-sm" *ngIf="updateVesselForm.get('isParallelRun')?.value">
+                                    <div class="d-flex gap-3">
+                                        <label class="text-bold-600 text-nowrap">Is Email</label>
+                                        <input class="form-control" type="email" formControlName="isParallelEmail" />
+                                    </div>
                               </div>
                         </div>
 

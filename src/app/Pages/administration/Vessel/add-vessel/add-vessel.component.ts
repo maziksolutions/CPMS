@@ -261,6 +261,22 @@ export class AddVesselComponent implements OnInit{
       this.loadECDISs();
       this.loadCountry();
       // this.loadSeaport(); 
+
+
+ this.updateVesselForm.get('isParallelRun')?.valueChanges.subscribe(run => {
+    const emailControl = this.updateVesselForm.get('isParallelEmail');
+
+    if (run) {
+      emailControl?.setValidators([Validators.required, Validators.email]);
+    } else {
+      emailControl?.clearValidators();
+      emailControl?.setValue(''); // reset if unchecked
+    }
+
+    emailControl?.updateValueAndValidity();
+  });
+
+
     }
     ngAfterViewInit()
     {
