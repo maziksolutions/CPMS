@@ -936,7 +936,7 @@ aria-hidden="true">
                         </div>
 
                         <div class="row">
-                                <div class="col-sm">
+                                <div class="col-sm-4">
                                 <div class="form-group mb-0">
                                   <div class="form-check form-switch">
                                     <label class="form-check-label text-bold-600" for="">Is on Parallel Run</label>
@@ -944,6 +944,14 @@ aria-hidden="true">
                                       formControlName="isParallelRun">
                                     
                                   </div>
+                                </div>
+                              </div>
+
+                                 <div class="col-sm" *ngIf="updateVesselForm.get('isParallelRun')?.value">
+                                <div class="d-flex gap-3">
+                                    <label class="text-bold-600 text-nowrap">Is Email</label>
+                                    <input class="form-control" type="email"
+                                      formControlName="isParallelEmail" required="true"/>
                                 </div>
                               </div>
                         </div>
