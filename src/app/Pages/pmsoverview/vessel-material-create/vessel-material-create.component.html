@@ -232,10 +232,12 @@
                 </select> -->
 
                 <a class="px-1 m-r-5" type="button" pTooltip="Add" tooltipPosition="top" aria-label=""
-                    (click)="addDeliveryInfo()" *ngIf="!isAllFullReceived && MaterialReceipt.status !=='Closed'">
+                    (click)="addDeliveryInfo()" *ngIf="!isAllFullReceived && MaterialReceipt.status !=='Closed'
+                    && this.MaterialRecOffice === false">
                     <i class="fas fa-plus text-primary"></i></a>
                 <a class="px-1 m-r-5" type="button" pTooltip="{{deletetooltip}}" tooltipPosition="top" aria-label=""
-                    (click)="deleteDelInfo()" *ngIf="MaterialReceipt.status !=='Closed'">
+                    (click)="deleteDelInfo()" *ngIf="MaterialReceipt.status !=='Closed' 
+                    && this.MaterialRecOffice === false">
                     <i class="fas fa-trash text-danger IteamIcon"></i></a>
                 <a class="form-small text-primary float-end" type="button" pTooltip="Modify Column"
                     tooltipPosition="top" aria-label="" (click)="showDelInfoModifyDialog()"><i

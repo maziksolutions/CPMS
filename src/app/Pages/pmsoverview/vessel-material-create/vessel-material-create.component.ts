@@ -57,6 +57,7 @@ export class VesselMaterialCreateComponent {
     { name: 'RR', tooltip: 'Receipt Remarks', index: 14 },
     { name: 'Storage Location', tooltip: 'Storage Location', index: 15 },
   ];
+  MaterialRecOffice: any;
 
   constructor(private router: Router, private swal: SwalToastService, private authStatusService: AuthStatusService,
     private purchaseService: PurchaseMasterService, private route: ActivatedRoute, private unitMasterService: UnitmasterService,
@@ -133,10 +134,11 @@ export class VesselMaterialCreateComponent {
     this.materialReceiptService.getVesselMaterialReceiptById(materialId).subscribe({
       next: (res) => {
         if (res.status === true) {
-
+debugger
           this.MaterialReceipt = res.data
           // this.poId = res.data.poMasterId
           this.defaultOrderType = this.MaterialReceipt.defaultOrderType
+           this.MaterialRecOffice = this.MaterialReceipt.materialRecOffice;
 
           if (this.MaterialReceipt.orderReferenceType === 'Component' || this.MaterialReceipt.orderReferenceType === 'Spare') {
             this.reqService.getDisplayComponent(this.MaterialReceipt.orderReference, this.MaterialReceipt.vesselId).subscribe(des => {
