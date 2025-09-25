@@ -157,7 +157,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                         <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom" 
                         type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fas fa-eye"></i></a>
-                        <a *ngIf="data.plannedDate!=null && this.targetLoc=='Office' && this.sepValid==true" class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom" 
+                        <a *ngIf="data.plannedDate!=null && this.targetLoc=='Office' && rights.ammendRight==true" class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom" 
                         type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal"
                         aria-expanded="false"><i class="fas fa-edit"></i></a>
                     </td>
@@ -1127,9 +1127,9 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
       <h6 class="card-title proper-case">
   <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
   {{ JobName }}
-  <span class="ms-2">
+  <!-- <span class="ms-2">
     ({{ editjobForm.get('targetDate')?.value ? 'Planned Maintenance' : 'Direct Maintenance' }})
-  </span>
+  </span> -->
 </h6>   
     </div>
     <!-- <div class="col-xl-3 col-lg-12 text-end"> 
@@ -1374,14 +1374,14 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
               </div>
               <div class="col-xl-6 col-lg-12">
                 <div class="form-inline float-end">
-                  <select class="form-control form-small form-select" #docStatus3
+                  <!-- <select class="form-control form-small form-select" #docStatus3
                     (change)="loadattachment($any($event.target).value)"
                     >
                     <option selected="" value="0">Active Data</option>
                     <option value="1">Archive Data</option>
                     <option value="2">All Data</option>
                   </select>
-                  <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                  <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
                   <!-- <button class="btn btn-primary form-small accordion-btn collapsed px-2 float-end m-r-5" type="button"
                     data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
                     aria-controls="collapse1"><i class="fas fa-plus"></i></button> -->
@@ -1393,7 +1393,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                     <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" (click)="addAttachmentCollapse()"
                     aria-controls="collapse1"><i class="fas fa-plus text-primary"></i></a>               
       
-                    <a *ngIf="docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
+                    <!-- <a *ngIf="docStatus3.value=='0' || docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="Deleteattachment()"
                     data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                         class="fas fa-trash text-danger"></i></a>
                         <a *ngIf="docStatus3.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
@@ -1401,7 +1401,7 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
                             class="fas fa-trash-restore text-primary"></i></a>
                         <a *ngIf="docStatus3.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveDataachment()"
                         data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
-                            class="fas fa-trash-restore text-primary"></i></a>
+                            class="fas fa-trash-restore text-primary"></i></a> -->
       
       
                 </div>
@@ -1504,6 +1504,9 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
             >
               <ng-template pTemplate="header">
                 <tr >
+                  <th style="min-width:120px !important;" rowspan="2">
+                    <!-- <p-tableHeaderCheckbox></p-tableHeaderCheckbox> -->
+                  </th>
                   <th pSortableColumn="attachmentTypeName" pResizableColumn >
                     <div class="p-d-flex p-jc-between p-ai-center">
                         Attachment Type
@@ -1540,13 +1543,14 @@ dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [sortField]="sortFi
               </ng-template>
               <ng-template pTemplate="body" let-data>
                 <tr>
-                
+                  <!-- <td>
+                 <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                 </td> -->
                 <td>
                    <a *ngIf="data.isDeleted==false" (click)="Updatesttachment(data.shipAttachmentId)" class="show px-2 m-r-5"
                         type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
                         aria-controls="collapse3" pTooltip="{{data.attachmentTypeName}}" tooltipPosition="bottom">
                         {{data.attachmentTypeName}}</a>
-
                 </td>
                 <td>
                   <span pTooltip="{{data.filename}}" tooltipPosition="bottom"> {{data.filename}}</span>

@@ -67,7 +67,7 @@ ShipComponentCode:string;PlannedDate:any;TargetDate:any;CurrentCounterValue:any;
 
   fileUrl;myFiles: string[] = [];listOfFiles: any[] = [];selectionattachment:any[];fileToUpload: File;
   @ViewChild('attachments') fileInput: ElementRef;attachmenttypelist: any;FileName: string = "Choose file";
-    fileList: File[] = [];EditVesselId:any;sepValid:boolean=false;
+    fileList: File[] = [];EditVesselId:any;overdueRemarks:any;
   constructor(private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private fb: FormBuilder, private router: Router, private swal: SwalToastService, private pmsGroupService: PmsgroupService,
     private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private unitmasterService: UnitmasterService, private ngxUiLoaderService: NgxUiLoaderService,private typemasterService: TypemasterService,) { }
   ngOnInit(): void {
@@ -90,7 +90,7 @@ ShipComponentCode:string;PlannedDate:any;TargetDate:any;CurrentCounterValue:any;
     // futureDate.setMonth();
     //  this.maintenanceHistorySearchForm.controls.fromDate.setValue(fromDate);
     //    this.maintenanceHistorySearchForm.controls.toDate.setValue(toDate);
-    this.sepValid=Boolean(localStorage.getItem('sepValid'));
+    // this.sepValid=Boolean(localStorage.getItem('sepValid'));
     this.targetLoc = environment.location;
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -803,6 +803,7 @@ this.CurrentCounterValue= response.data.currentCounterValue;
 this.LastCounterValue= response.data.lastCounterValue;
 this.WorkOrderId = response.data.workOrderId;
 this.EditVesselId = response.data.vesselId;
+this.overdueRemarks = response.data.overdueRemarks;
 this.checkOverDue(response.data.nextScheduleDate, response.data.estScheduleDate, response.data.windowStart, response.data.windowEnd, response.data.nonRoutineValue);
 
  if (response.data.safetyProcedure != null && response.data.safetyProcedure != '') {
@@ -1096,6 +1097,8 @@ loadReasonMaster() {
        else {
     
          const formData = new FormData();
+// return;
+
          if (this.WorkOrderId > 0)
            this.editjobForm.controls.workOrderId.setValue(this.WorkOrderId);
          formData.append('data', JSON.stringify(this.editjobForm.value));
