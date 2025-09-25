@@ -207,18 +207,18 @@ debugger
   }
 
   //#region  Delivery Info Section
-  getItems() {    
+  getItems() {
     if (this.defaultOrderType.toLowerCase() != "service") {
       this.materialReceiptService.GetVesselItemsData(this.MaterialReceiptId, 0).subscribe({
         next: (res) => {
           if (res.status === true) {
-            this.poItemDatasource = res.data            
+            this.poItemDatasource = res.data
           }
         }
       })
     } else {
       this.materialReceiptService.GetVesselPOServiceJobData(this.MaterialReceiptId, 0).subscribe({
-        next: (res) => {          
+        next: (res) => {
           if (res.status === true) {
             this.poItemDatasource = res.data
           }
@@ -302,7 +302,7 @@ debugger
     return date.toISOString().split('T')[0];
   }
   updateDelInfo(data) {
-
+    debugger
     this.delInfoId = data.materialDelInfoId;
     this.delInfoHeader = 'Update Delivery Info'
     this.btn = 'Update'
@@ -323,29 +323,42 @@ debugger
     this.DeliveryInfoDialog = true
     this.poItemDatasource = []
     if (data.deliveryAt === 'Vessel') {
-      this.materialReceiptService.GetVesselItemsData(this.MaterialReceiptId, data.materialDelInfoId).subscribe({
-        next: (res) => {
-          if (res.status === true) {
-            this.poItemDatasource = res.data
-            console.log(res.data)
-            for (const item of res.data) {
-              if (item.positionId != '' && item.positionId != null) {
-                const objProcR = item.positionId.split(',');
-
-                this.dropdownList = objProcR
-                  .map(item => {
-                    return this.PositionMaster.find(x => x.positionId == item)
-                  });
-                const merge4 = this.dropdownList.flat(1);
-                this.dropdownList = merge4;
-
-                item.position = this.dropdownList;
-                item.lengthloction = this.dropdownList.length
+      if (this.defaultOrderType.toLowerCase() != "service") {
+        this.materialReceiptService.GetVesselItemsData(this.MaterialReceiptId, data.materialDelInfoId).subscribe({
+          next: (res) => {
+            if (res.status === true) {
+              this.poItemDatasource = res.data       
+              for (const item of res.data) {
+                if (item.positionId != '' && item.positionId != null) {
+                  const objProcR = item.positionId.split(',');
+                  this.dropdownList = objProcR
+                    .map(item => {
+                      return this.PositionMaster.find(x => x.positionId == item)
+                    });
+                  const merge4 = this.dropdownList.flat(1);
+                  this.dropdownList = merge4;
+                  item.position = this.dropdownList;
+                  item.lengthloction = this.dropdownList.length
+                }
               }
             }
           }
-        }
-      })
+        })
+      } else {
+        this.materialReceiptService.GetVesselPOServiceJobData(this.MaterialReceiptId, data.materialDelInfoId).subscribe({
+          next: (res) => {
+            if (res.status === true) {
+              this.poItemDatasource = res.data          
+            }
+          },
+          error: (err) => {
+            console.log(err.message);
+          },
+          complete: () => {
+            console.log('Request completed.');
+          }
+        })
+      }
     }
   }
 
