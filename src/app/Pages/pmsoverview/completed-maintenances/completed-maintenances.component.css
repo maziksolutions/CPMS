@@ -41,3 +41,9 @@ label{
 /* .modal-dialog{
   overflow-y: none !important;
 } */
+
+
+.red
+  {
+    color:#f54141 !important;
+  }
