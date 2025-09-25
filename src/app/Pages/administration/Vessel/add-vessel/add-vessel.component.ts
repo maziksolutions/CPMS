@@ -267,7 +267,7 @@ export class AddVesselComponent implements OnInit{
     const emailControl = this.updateVesselForm.get('isParallelEmail');
 
     if (run) {
-      emailControl?.setValidators([Validators.required, Validators.email]);
+      emailControl?.setValidators([Validators.required,  Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)]);
     } else {
       emailControl?.clearValidators();
       emailControl?.setValue(''); // reset if unchecked
