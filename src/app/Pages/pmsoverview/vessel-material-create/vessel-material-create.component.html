@@ -451,9 +451,7 @@
     <div class="card-body collapse" id="items">
         <div class="tab-content">
             <div class="tab-pane preview-tab-pane active" role="tabpanel" id="list-view">
-
                 <div class="table-responsive scrollbar">
-
                     <p-table #poItemsDt [value]="MaterialReceiptItems" [responsive]="true" [rowHover]="true"
                         [scrollable]="true" scrollHeight="370px" [resizableColumns]="true"
                         [showCurrentPageReport]="true" responsiveLayout="stack" [(selection)]="selectedItems"
@@ -799,12 +797,10 @@
                             </tr>
                         </ng-template>
                     </p-table>
-
                 </div>
             </div>
         </div>
     </div>
-
 </div>
 <!-- END -->
 
@@ -1132,7 +1128,6 @@
                             </ng-template>
                         </p-cellEditor>
                     </td>
-
                     <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.quality}}" tooltipPosition="left"
                         *ngIf="this.defaultOrderType.toLowerCase() != 'service'">
                         <p-cellEditor>
@@ -1285,7 +1280,8 @@
         </div>
     </div>
     <p-footer>
-        <p-button styleClass="btn btn-primary form-small m-r-5" (click)="UpdateDelInfoColumns()">Ok</p-button>
+        <p-button styleClass="btn btn-primary form-small text-white m-r-5 mt-2"
+            (click)="UpdateDelInfoColumns()">Submit</p-button>
     </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
@@ -1306,7 +1302,6 @@
                         <th pResizableColumn>Show</th>
                     </tr>
                 </ng-template>
-
                 <ng-template pTemplate="body" let-data>
                     <tr>
                         <td pTooltip="{{data.tooltip}}" tooltipPosition="left">
@@ -1330,7 +1325,7 @@
         </div>
     </div>
     <p-footer>
-        <p-button styleClass="btn btn-primary form-small m-r-5" (click)="updateSave()">Ok</p-button>
+        <p-button styleClass="btn btn-primary form-small text-white m-r-5 mt-2" (click)="updateSave()">Submit</p-button>
     </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
