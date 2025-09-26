@@ -237,6 +237,7 @@ export class AddVesselComponent implements OnInit{
          syncthingCode: [''],
         syncthingAPIKey: [''],
         isParallelRun:[''],
+        qhseActivated:[''],
         isParallelEmail:['']
         
       });
@@ -248,6 +249,7 @@ export class AddVesselComponent implements OnInit{
         isOperational: [''],
         isPMSCompleted: [''],
         isCertificateLocked: [''],
+        qhseActivated:[''],
         isParallelRun:[''],
         isParallelEmail:[''],
         moduleAccess: [''],
