@@ -236,7 +236,9 @@ export class AddVesselComponent implements OnInit{
         isCertificateLocked: [''],
          syncthingCode: [''],
         syncthingAPIKey: [''],
-        isParallelRun:['']
+        isParallelRun:[''],
+        qhseActivated:[''],
+        isParallelEmail:['']
         
       });
       this.updateVesselForm = this.fb.group({
@@ -247,7 +249,9 @@ export class AddVesselComponent implements OnInit{
         isOperational: [''],
         isPMSCompleted: [''],
         isCertificateLocked: [''],
+        qhseActivated:[''],
         isParallelRun:[''],
+        isParallelEmail:[''],
         moduleAccess: [''],
       });
       this.loadRights();   
@@ -259,6 +263,22 @@ export class AddVesselComponent implements OnInit{
       this.loadECDISs();
       this.loadCountry();
       // this.loadSeaport(); 
+
+
+ this.updateVesselForm.get('isParallelRun')?.valueChanges.subscribe(run => {
+    const emailControl = this.updateVesselForm.get('isParallelEmail');
+
+    if (run) {
+      emailControl?.setValidators([Validators.required,  Validators.pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)]);
+    } else {
+      emailControl?.clearValidators();
+      emailControl?.setValue(''); // reset if unchecked
+    }
+
+    emailControl?.updateValueAndValidity();
+  });
+
+
     }
     ngAfterViewInit()
     {
