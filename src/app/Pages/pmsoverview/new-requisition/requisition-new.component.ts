@@ -82,7 +82,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   @ViewChild('ActionEventLogTable') ActionEventLogTable !: Table;
   makers: any;
   flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
-  @ViewChild('attachments') fileInput: ElementRef;
+  @ViewChild('fileInputs') fileInput: ElementRef;
   @ViewChild('tableWrapper', { static: false }) tableWrapper!: ElementRef;
   RequisitionForm: FormGroup; serviceTypeForm: FormGroup; jobListForm: FormGroup; isRequisitionApproved: boolean = false;
   temporaryNumber: any;
@@ -3093,14 +3093,14 @@ ENDSEC;`;
 
     this.purchaseService.addattachment(fmdata)
       .subscribe(res => {
-
+debugger
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
           this.clearItemAttachmentfrm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
           this.myItemFiles.length === 0;
-          this.fileInput.nativeElement.value = null;
+           this.fileInput.nativeElement.value = '';
         }
         else if (res.message == "updated") {
 
@@ -3109,7 +3109,7 @@ ENDSEC;`;
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
           this.myItemFiles.length === 0;
-          this.fileInput.nativeElement.value = null;
+           this.fileInput.nativeElement.value = '';
 
         }
         else if (res.message == "duplicate") {
