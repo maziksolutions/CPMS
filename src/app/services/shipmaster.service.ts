@@ -466,8 +466,7 @@ export class ShipmasterService {
   UnArchiveattachments(attachments: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveattachment/`, attachments, httpOptions);
   }
-  addattachment(formData): Observable<any> {
-    console.log(formData);
+  addattachment(formData): Observable<any> { 
     // return null;
     return this.httpClient.post(this.linkurl + 'addattachment', formData).pipe(catchError(this.handleError));
   }

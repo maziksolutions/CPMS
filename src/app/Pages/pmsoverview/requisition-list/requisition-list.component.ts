@@ -458,7 +458,6 @@ export class RequisitionListComponent implements OnInit {
   }
 
   onFilterChange(event: any) {
-    console.log('Selected match mode:', this.selectedMatchMode);
   }
 
   ngAfterViewInit() {
@@ -742,7 +741,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   FilterSearch(form) {
-    debugger
+    
     this.sfm.toDate.setValue(form.value.toDate);
     this.sfm.fromDate.setValue(form.value.fromDate);
     this.sfm.category.setValue(form.value.category);
@@ -826,7 +825,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   loadData(status: number) {
-    debugger
+    
     if (this.sfm.keyword.value == "") {
       this.ngxUiLoaderService.start();
     }
@@ -951,7 +950,7 @@ export class RequisitionListComponent implements OnInit {
 
     this.requisitionService.GetRequisitionMasterList(this.searchForm.getRawValue()).subscribe({
       next: (response) => {
-        debugger
+        
         this.ngxUiLoaderService.stop();
         this.flag = status;
         if (this.targetLoc == "Vessel") {
@@ -1048,7 +1047,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   filteredData() {
-    debugger
+    
     this.VesselId = this.sfm.vesselId.value;
     localStorage.setItem('searchVessels', this.VesselId);
     this.page = 1; this.currentPage = 0;
@@ -1056,7 +1055,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   filteredVessels(id) {
-    debugger
+    
     this.FleetId = id;
     //this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel');
@@ -1073,7 +1072,7 @@ export class RequisitionListComponent implements OnInit {
 
 
   AssigneeFiltervalueWith(Val) {
-    debugger
+    
     this.AssigneeValue = parseInt(Val);
     if (this.AssigneeValue != -1) {
       this.requisitionService.getRoleList(this.AssigneeValue)
@@ -1308,7 +1307,7 @@ ENDSEC;`;
   }
 
   onSearchColumnName(event: any) {
-    debugger
+    
     const selectedColumn = event.target.value;
     this.searchForm.get('columnName')?.setValue(selectedColumn);
     this.keyword = this.searchForm.get('keyword')?.value;
@@ -1319,7 +1318,7 @@ ENDSEC;`;
   }
 
   ClearSearch(searchInput: HTMLInputElement, openStatus: HTMLSelectElement) {
-    debugger
+    
     this.searchKeyword = '';
     searchInput.value = '';
     this.columnName = '';
@@ -1339,7 +1338,7 @@ ENDSEC;`;
   }
 
   clearFilter(openStatus: HTMLSelectElement) {
-    debugger
+    
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -1568,7 +1567,7 @@ ENDSEC;`;
   }
 
   onSearch(query: string) {
-    debugger
+    
     this.searchKeyword = query.toLowerCase();
     this.sfm.keyword.setValue(query);
     if (this.columnName)
@@ -1877,7 +1876,7 @@ ENDSEC;`;
       if (storeData.length > 0) {
         this.requisitionService.approveTempItems(storeData)
           .subscribe(response => {
-            debugger
+            
             this.swal.success('Data has been successfully Update.')
             this.addModalOfficeStoreItem = false;
 

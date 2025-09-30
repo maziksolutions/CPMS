@@ -718,9 +718,6 @@ import { PaginatorState } from 'primeng/paginator';
       const formData = this.defectForm.value;
       this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
-
-          console.log(response.data);
-          
           this.defectFlag = status;
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);

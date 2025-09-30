@@ -109,8 +109,7 @@ export class UseractivelogComponent {
   }
 
 
-  loadData2(status: number) {
-    debugger
+  loadData2(status: number) {    
     this.selection = [];
     this.sfm1.pageNumber.setValue(this.pageNumber);
     this.sfm1.pageSize.setValue(this.rows);
@@ -168,8 +167,7 @@ export class UseractivelogComponent {
   }
 
 
-  clearSearchInput() {
-    debugger
+  clearSearchInput() {    
     this.sfm1.keyword.setValue('');
     this.sfm1.userId.setValue(0);
     this.sfm1.fromDate.setValue('');

@@ -292,7 +292,7 @@ export class ComponentSetUpComponent implements OnInit {
 
 
   public filter(filterText: string) {
-    debugger
+    
     let filteredTreeData;
     if (filterText) {
       filteredTreeData = this.fullData.map(r => ({ ...r, group: r.subGroup?.filter(c => c.groupName?.toLocaleLowerCase().indexOf(filterText.toLocaleLowerCase()) > -1) }))
@@ -312,8 +312,7 @@ export class ComponentSetUpComponent implements OnInit {
   // define method
   loadTemplateTree() {
     this.pmsHierarchyService.getTemplateTreeBySP(0)
-      .subscribe((data: TemplateTree[]) => {
-        debugger
+      .subscribe((data: TemplateTree[]) => {        
         this.fullData = data;
         this.dataSourceTree = this.transformData(data);
       });
@@ -360,8 +359,7 @@ export class ComponentSetUpComponent implements OnInit {
   //#endregion
   //#region get component On Click
 
-  GetComponentData(id) {
-    debugger
+  GetComponentData(id) {    
     if (this.ShipId <= 0 || this.ShipId == undefined) {
       this.swal.error('Please select vessel first');
     }
@@ -458,14 +456,12 @@ export class ComponentSetUpComponent implements OnInit {
   //#endregion
   loadPositions() {
     this.shipmasterService.getworkingPositions(0).subscribe({
-      next: (response) => {
-        debugger
+      next: (response) => {        
         if (response.status) {
           this.workingPositions = response.data;
         } else {
           this.workingPositions = [];
-        }
-        console.log(this.workingPositions)
+        }       
       },
       error: (error) => {
         console.log(error);

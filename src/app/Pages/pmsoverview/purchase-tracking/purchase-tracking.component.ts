@@ -413,8 +413,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.clearFilter(openStatus);
   }
 
-  clearFilter(openStatus: HTMLSelectElement) {
-    debugger
+  clearFilter(openStatus: HTMLSelectElement) {    
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -479,8 +478,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.loadData(0);
   }
 
-  loadData(status: number) {
-    debugger
+  loadData(status: number) {    
     const storedKeyword = localStorage.getItem('searchKeyword');
     if (storedKeyword) {
       this.sfm.keyword.setValue(storedKeyword);

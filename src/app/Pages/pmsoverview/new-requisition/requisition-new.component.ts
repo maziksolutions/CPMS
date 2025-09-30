@@ -553,7 +553,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.selectedReqLog = data;
     
     this.requisitionService.GetReqActionData(data,this.selectedAction).subscribe(response => {
-      debugger
+      
       if (response.status == true) {
         this.ReqActionData = response.data.map(item => ({
                            ...item, addedDate: item.addedDate ? new Date(item.addedDate) : null
@@ -584,7 +584,7 @@ onActionChange(event: any) {
 }
 
 generateActionExcel(){
-debugger
+
  if (!this.ReqActionData || this.ReqActionData.length === 0) {
     this.swal.info('No data to Export');
     return;
@@ -1098,7 +1098,6 @@ debugger
             }
             return spareMaster
           }).filter(spareMaster => spareMaster)
-          console.log(this.spareItemDataSource)
         }
         else if (this.defaultOrderType[0] === 'Store') {
 
@@ -1569,7 +1568,7 @@ debugger
     return Array.from(uniqueNames);
   }
   updatePagination(data: any[]) {
-    debugger
+    
     this.filteredData = data;
     this.totalRecords = data.length;
     this.pageTotal = Math.ceil(this.totalRecords / this.pageSize);
@@ -2054,7 +2053,7 @@ debugger
 
     this.requisitionService.addItemsDataList(this.items, this.orderReferenceType).subscribe({
       next: res => {
-        debugger
+        
         if (res.status === true) {
           this.swal.success('Items have been added successfully.');
           this.itemDataSource = [];
@@ -2248,7 +2247,7 @@ debugger
 
     this.requisitionService.getServiceType(status, this.reqId).subscribe(res => {
       if (res.status === true) {
-        debugger
+        
         const dataWithExpansion = res.data.map((item) => {
           // Ensure each item in jobList has the isExpanded property
           item.jobList = item.jobList.map(job => ({ ...job, isExpanded: false }));
@@ -2610,7 +2609,7 @@ debugger
       }
     }
     else if (partName == 'items' && updatedData) {
-      debugger
+      
       if (this.reqId) {
         const itemToSend = {
           ...updatedData,
@@ -2657,7 +2656,7 @@ debugger
 
 
   FinalApprove(form: any, Action) {
-    debugger
+    
     if (this.workflow == 1) {
       if (form.value.assignee == "" || form.value.assignee == null && form.value.workQueueTransitionId == "" || form.value.workQueueTransitionId == null) {
         this.ActionStatus = Action;
@@ -3093,7 +3092,7 @@ ENDSEC;`;
 
     this.purchaseService.addattachment(fmdata)
       .subscribe(res => {
-debugger
+
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
           this.clearItemAttachmentfrm();
@@ -3352,7 +3351,7 @@ debugger
     this.itemrows = parseInt(selectedValue)
   }
   onPageChange(event: any) {
-    debugger
+    
     this.itemPageNumber = event.page;
     this.itemRow = event.rows;
 
@@ -3369,7 +3368,7 @@ debugger
   }
 
   InputDateCheck(): string {
-    debugger
+    
     const today = new Date().toISOString().split('T')[0];
     const ExpectedDeliveryDate = document.querySelector('[name="expectedDeliveryDate"]') as HTMLInputElement;
     const ExpectedDeliveryDateValue = ExpectedDeliveryDate?.value;
@@ -3424,7 +3423,7 @@ debugger
   }
 
   onDateChanged(event: Event) {
-    debugger
+    
     const value = (event.target as HTMLInputElement).value;
     if (!value || value.length !== 10) return;
 
@@ -3556,7 +3555,7 @@ debugger
       const userName = localStorage.getItem('userName');
       const refreshToken = localStorage.getItem('refreshToken');
       if (token && refreshToken) {
-        debugger
+        
         const baseUrl = this.purchaseUrl + 'Requisition/RfqCreate/' + this.rfqId;
         const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
             &refreshToken=${encodeURIComponent(refreshToken || '')}`;
@@ -4288,7 +4287,7 @@ debugger
     if (this.requisitionFullData.orderReferenceType == 'Component' || this.requisitionFullData.orderReferenceType == 'Spare') {
 
       numSelected.forEach(element => {
-        debugger
+        
         const dataItemSpare = this.fb.group({
           tempItemId: element.itemsId,
           lineNo: element.lineNo,
@@ -4318,7 +4317,7 @@ debugger
     if (this.requisitionFullData.orderReferenceType === 'Group' || this.requisitionFullData.orderReferenceType === 'Store') {
 
       numSelected.forEach(element => {
-        debugger
+        
         const tempItemGroup = this.fb.group({
           tempItemId: element.itemsId,
           lineNo: element.lineNo,
@@ -4587,7 +4586,7 @@ debugger
       if (numSelected.length > 0) {
 
         numSelected.forEach(element => {
-          debugger
+          
           const tempItemreject = this.fb.group({
             tempItemId: element.itemsId,
             lineNo: element.lineNo,
@@ -5503,7 +5502,7 @@ debugger
   }
 
   MAXLoadItemsData(status: number) {
-    debugger
+    
     const iconElement = document.querySelector('.MaxIcon') as HTMLElement;
 
     if (iconElement) {

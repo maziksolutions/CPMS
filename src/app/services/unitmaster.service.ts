@@ -684,8 +684,7 @@ getDefectChartConfigurationById(id):Observable<any>{
 }
 
 
-addDefectChartConfiguration(formData): Observable<any> {
-  debugger
+addDefectChartConfiguration(formData): Observable<any> {  
   return this.httpClient.post<any>(this.linkurl + 'addDefectChartConfiguration', formData, httpOptions)
   .pipe(catchError(this.handleError));
 }

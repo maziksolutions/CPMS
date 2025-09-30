@@ -133,7 +133,7 @@ export class VesselMaterialCreateComponent {
     this.materialReceiptService.getVesselMaterialReceiptById(materialId).subscribe({
       next: (res) => {
         if (res.status === true) {
-debugger
+
           this.MaterialReceipt = res.data
           // this.poId = res.data.poMasterId
           this.defaultOrderType = this.MaterialReceipt.defaultOrderType
@@ -301,7 +301,7 @@ debugger
     return date.toISOString().split('T')[0];
   }
   updateDelInfo(data) {
-    debugger
+    
     this.delInfoId = data.materialDelInfoId;
     this.delInfoHeader = 'Update Delivery Info'
     this.btn = 'Update'
@@ -354,7 +354,7 @@ debugger
             console.log(err.message);
           },
           complete: () => {
-            console.log('Request completed.');
+          
           }
         })
       }
@@ -387,7 +387,7 @@ debugger
         console.log(err.message);
       },
       complete: () => {
-        console.log('Request completed.');
+      
       }
     })
   }
@@ -401,7 +401,7 @@ debugger
         console.log(err.message);
       },
       complete: () => {
-        console.log('Request completed.');
+      
       }
     })
   }

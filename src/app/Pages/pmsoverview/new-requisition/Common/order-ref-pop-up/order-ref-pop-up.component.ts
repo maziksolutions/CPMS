@@ -21,8 +21,7 @@ export class OrderRefPopUpComponent implements OnInit {
 
   constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, public dialog: DialogService,) { }
 
-  ngOnInit(): void {
-    debugger
+  ngOnInit(): void {    
     const data = this.config.data
     this.orderType = data.orderType
     this.orderTypeId = data.orderTypeId
