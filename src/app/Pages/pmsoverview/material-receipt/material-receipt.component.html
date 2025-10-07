@@ -2205,7 +2205,7 @@
                             <ng-template pTemplate="input">
                                 <input pInputText type="text"
                                     [ngModel]="data.quantityReceived === 0 ? '' : data.quantityReceived"
-                                    (ngModelChange)="data.quantityReceived = $event === '' ? 0 : formatQuantity($event)"
+                                    (ngModelChange)="onQuantityChange($event, data)"
                                     class="form-control" [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9"
                                     DecimalNumber pattern="^\d{1,6}(\.\d{0,2})?$" required
                                     [disabled]="data.remainingQty === 0 && data.quantityReceived===null">

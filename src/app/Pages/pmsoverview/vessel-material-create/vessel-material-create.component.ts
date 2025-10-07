@@ -531,4 +531,21 @@ export class VesselMaterialCreateComponent {
   //     }
   //   })
   // }
+
+    onQuantityChange(value: any, data: any) {   
+  let qty = parseFloat(value);
+  if (isNaN(qty)) {
+    data.quantityReceived = 0;
+    return;
+  }
+  // Prevent more than remainingQty
+  if (qty > data.remainingQty) {
+    data.quantityReceived = data.remainingQty;
+      return;
+  } else {
+    data.quantityReceived = this.formatQuantity(value);
+    return;
+  }
+}
+
 }
