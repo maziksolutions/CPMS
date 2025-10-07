@@ -175,8 +175,8 @@ Next:any;
   MainCritical: boolean = false;
   MainOwnerEssential: boolean = false;
   DirectMaintenanceCritical: boolean = false; DirectOwnerEssential: boolean = false;
-  WorkOrderMaintenanceCritical: boolean = false;
-  PostponeMaintenanceCritical: boolean = false;
+  WorkOrderMaintenanceCritical: boolean = false;WOOwnerEssential: boolean = false;
+  PostponeMaintenanceCritical: boolean = false;PostponedOwnerEssential: boolean = false;
   DryDockToggle: boolean = false;
   ShowDate: boolean = false;
   ShowDropDown: boolean = false;
@@ -480,7 +480,8 @@ checkedJobPlanSourceCalender: any[] = [];
       responsibilityIds: [''],
       fleetId: [''],
       excel: [''],
-      frequency:['']
+      frequency:[''],
+      ownerEssential:[''],
     });
     this.PostponeJobSearchForm = this.fb.group({
       vesselPO: [''],
@@ -506,7 +507,8 @@ checkedJobPlanSourceCalender: any[] = [];
       responsibilityIds: [''],
       dryDock: [''],
       fleetId: [''],
-      excel: ['']
+      excel: [''],
+      ownerEssential: [''],
     });
 
     this.JobPlanForm = this.fb.group({
@@ -968,7 +970,7 @@ this.sdpfm.type.setValue('Direct')
     this.DirectOwnerEssential = false;
     this.sdpfm.componentCritical.setValue(false);
     this.sdpfm.maintenanceCritical.setValue(false);
-    this.sdpfm.ownerEssential.setValue(false);
+    this.sdpfm.ownerEssential.setValue('');
     this.sdpfm.priorityId.setValue('');
     this.DirectDueinMonth = null;
 
@@ -1162,7 +1164,7 @@ this.sdpfm.type.setValue('Direct')
     this.OverDue = false;
     $("#DueJobs").attr("checked", false);
     $("#OverDues").attr("checked", false);
-    this.ssfm.filterType.setValue(9);
+    this.ssfm.filterType.setValue(8);
     this.ssfm.jobTypeId.setValue('');
     this.ssfm.jobGroupId.setValue('');
     this.ssfm.jobStatus.setValue('');
@@ -1175,12 +1177,13 @@ this.sdpfm.type.setValue('Direct')
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
     this.ssfm.toDate.setValue('');
+    this.ssfm.ownerEssential.setValue('');
     this.CompCritical = false;
     this.MainCritical = false;
     this.MainOwnerEssential = false;
     this.ssfm.componentCritical.setValue(false);
     this.ssfm.maintenanceCritical.setValue(false);
-    this.ssfm.ownerEssential.setValue(false);
+    
     this.DueinMonth = null;
 
     if (localStorage.getItem('searchVessel')) {
@@ -1412,18 +1415,20 @@ this.ngxUiLoaderService.stop();
     // this.swofm.jobStatus.setValue('');
     this.swofm.dateType.setValue(0);
     this.swofm.frequencyType.setValue('');
+    this.swofm.filterType.setValue(8);
     this.swofm.frequency.setValue('');
     this.swofm.fromDate.setValue('');
     this.swofm.toDate.setValue('');
     this.swofm.responsibilityIds.setValue([]);
     this.swofm.componentWs.setValue([]);
     this.swofm.priorityId.setValue('');
+    this.swofm.ownerEssential.setValue('');
     this.WorkOrderComponentCritical = false;
     this.WorkOrderMaintenanceCritical = false;
     this.swofm.componentCritical.setValue(false);
     this.swofm.maintenanceCritical.setValue(false);
     this.DirectDueinMonth = null;
-
+    this.WOOwnerEssential = false;
     if (localStorage.getItem('searchVessel')) {
       // this.selectedVessel.push(this.vessels.filter(x => x.vesselId == this.VesselId));
       // const merge1 = this.selectedVessel.flat(1);
@@ -1543,16 +1548,16 @@ this.ngxUiLoaderService.stop();
     this.OverDue = false;
     $("#DueJobs").attr("checked", false);
     $("#OverDues").attr("checked", false);
-    this.spofm.filterType.setValue(9);
+    this.spofm.filterType.setValue(8);
     this.spofm.dateType.setValue(0);
     this.spofm.dateTypeInput.setValue(0);
     this.selectPostponeComponent.length = 0;
     this.spofm.jobTypeId.setValue('');
     this.spofm.jobGroupId.setValue('');
     this.spofm.jobStatus.setValue('');
+    this.spofm.ownerEssential.setValue('');
     this.spofm.frequencyType.setValue('');
     this.spofm.priorityId.setValue('');
-
     this.spofm.responsibilityIds.setValue([]);
     this.spofm.componentPs.setValue([]);
     this.spofm.fromDate.setValue('');
@@ -1561,6 +1566,7 @@ this.ngxUiLoaderService.stop();
     this.PostponeMaintenanceCritical = false;
     this.spofm.dryDock.setValue('');
     this.DryDockToggle = false;
+    this.PostponedOwnerEssential = false;
     this.spofm.componentCritical.setValue(false);
     this.spofm.maintenanceCritical.setValue(false);
     this.postponeDueinMonth = null;

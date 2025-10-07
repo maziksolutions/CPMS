@@ -152,7 +152,7 @@
             <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail"
               tooltipPosition="bottom" type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
               aria-expanded="false"><i class="fas fa-eye"></i></a>
-            <a *ngIf="data.plannedDate!=null && this.targetLoc=='Office' && rights.ammendRight==true"
+            <a *ngIf="this.targetLoc=='Office' && rights.ammendRight==true"
               class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom"
               type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal" aria-expanded="false"><i
                 class="fas fa-edit"></i></a>
@@ -1194,7 +1194,7 @@
                   </fieldset>
                 </div>
               </div>
-              <div class="row g-3 mt-1">
+              <div class="row g-3 mt-1" *ngIf="this.PlannedDate!=null">
 
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
@@ -1274,7 +1274,7 @@
                     <label for="" class="m-b-5">Assignee</label>
                     <div class="dropdownwithset">
                       <p-dropdown [options]="editResponsibilities" optionLabel="positionName" dataKey="userPositionId"
-                        optionValue="userPositionId" formControlName="responsibilityId" [filter]="true"
+                        optionValue="userPositionId" formControlName="responsibilityId" [filter]="true" [disabled]="PlannedDate == null"
                         filterBy="positionName" [showClear]="true" placeholder="Select Assignee">
                         <ng-template pTemplate="editResponsibilities" let-selectedOption>
                           <div class="flex align-items-center gap-2">
@@ -1322,8 +1322,8 @@
 
 
               </div>
-              <div class="row g-3 mb-1">
-                <div class="col-sm">
+              <div class="row g-3 mb-1" *ngIf="this.PlannedDate!=null">
+                <div class="col-sm" >
                   <fieldset class="form-group mb-0 bg-300 card-body">
                     <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
                       <div class="float-end">
@@ -1358,7 +1358,12 @@
                   </fieldset>
                 </div>
               </div>
-
+<div class="row mb-1" *ngIf="this.PlannedDate==null">
+  <div class="col-sm" >
+    <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
+  <textarea rows="4" class="form-control" formControlName="overDueRemarks"></textarea>
+  </div>
+</div>
             </div>
           </form>
         </div>
