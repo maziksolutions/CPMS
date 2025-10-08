@@ -154,6 +154,7 @@ isSubmitting:boolean=false;
         setTimeout(() => {
           Swal.close();
           if (response.success) {
+            localStorage.removeItem('sepValid');
             localStorage.setItem(Keys.userId, response.userId);
             localStorage.setItem(Keys.site, response.site);
             localStorage.setItem(Keys.userName, response.userName);

@@ -1359,10 +1359,15 @@
                 </div>
               </div>
 <div class="row mb-1" *ngIf="this.PlannedDate==null">
-  <div class="col-sm" >
+  <div class="col-sm">
+    <label for="" class="m-b-5 font-small-3">Completion Remarks</label>
+  <textarea rows="4" class="form-control" formControlName="completionRemarks"></textarea>
+  </div>
+  <div class="col-sm" *ngIf="this.overdueRemarks!=null && this.overdueRemarks!=''">
     <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
   <textarea rows="4" class="form-control" formControlName="overDueRemarks"></textarea>
   </div>
+  
 </div>
             </div>
           </form>
