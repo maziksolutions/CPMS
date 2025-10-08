@@ -505,11 +505,9 @@ loadEmployee(event: TableLazyLoadEvent) {
   return Object.values(grouped).map(vesselGroup => {
     (vesselGroup as any).groups = (vesselGroup as any).groups.map(group => {
       group.certificates = Object.values(group.certificates);
-      return group;
-       console.log("..........data123........", group)
+      return group;     
     });
-    return vesselGroup;
-    console.log("..........data........", vesselGroup)
+    return vesselGroup;   
   });
 }
 

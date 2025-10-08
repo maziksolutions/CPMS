@@ -166,7 +166,6 @@ export class PurchaseTrackingComponent implements OnInit {
     this.loadRequisitionTrackModifyColumn();
     this.LoadDepartment();
     this.loadFleetVessels();
-    this.LoadShowStage();
     this.LoadOrdertype();
 
 
@@ -341,10 +340,31 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
   LoadShowStage() {
-    this.workflowservice.Getshowstage(0)
-      .subscribe(response => {
-        this.stages = response;
-      });
+    debugger
+    const roleId = parseInt(this.sfm.roleId.getRawValue())
+    const category = parseInt(this.sfm.category.getRawValue())
+    const isOpen = parseInt(this.sfm.isOpen.getRawValue())
+    const fromDate = this.sfm.fromDate.getRawValue()
+    const toDate = this.sfm.toDate.getRawValue()
+    const haz = parseInt(this.sfm.hazCri.getRawValue())
+    const department = parseInt(this.sfm.department.getRawValue())
+    const fleetId = this.sfm.fleetId.getRawValue() ?? 0
+
+    const data = {
+      status: 0,
+      vesselId: localStorage.getItem('searchVessel') ?? 0,
+      fleetId: fleetId,
+      assignee: roleId,
+      category: category,
+      isOpen: isOpen,
+      fromDate: fromDate,
+      toDate: toDate,
+      hazCri: haz,
+      department: department
+    }
+    this.workflowservice.GetShowStage(data).subscribe(response => {
+      this.stages = response;
+    });
   }
 
   toggleMenu(): void {
@@ -414,7 +434,6 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
   clearFilter(openStatus: HTMLSelectElement) {
-    debugger
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -480,7 +499,6 @@ export class PurchaseTrackingComponent implements OnInit {
   }
 
   loadData(status: number) {
-    debugger
     const storedKeyword = localStorage.getItem('searchKeyword');
     if (storedKeyword) {
       this.sfm.keyword.setValue(storedKeyword);
@@ -570,7 +588,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.sfm.track.setValue(this.selectedTrack);
     this.sfm.stage.setValue(this.selectedStage);
     this.sfm.excel.setValue('');
-
+    this.LoadShowStage()
     this.requisitionService.purchaseTracksListsList(this.searchForm.getRawValue())
       .subscribe((response) => {
         this.flag = status;

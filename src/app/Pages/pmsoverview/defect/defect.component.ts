@@ -718,9 +718,6 @@ import { PaginatorState } from 'primeng/paginator';
       const formData = this.defectForm.value;
       this.shipmasterService.getDefectList(formData)
         .subscribe(response => {
-
-          console.log(response.data);
-          
           this.defectFlag = status;
           this.dataSourceDefect = response.data;
           this.UnReadCount = response.data.filter(x => x.isRead == false);
@@ -882,6 +879,9 @@ import { PaginatorState } from 'primeng/paginator';
       this.selectionDefect = [];
       this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
       this.defectForm.controls.pageSize.setValue(this.rowsDefect);
+
+       this.defectForm.controls.excel.setValue('True');
+
       if (localStorage.getItem('searchVessel')) {
         this.defectForm.controls.vesselId.setValue(localStorage.getItem('searchVessel') as string);
         this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
@@ -900,12 +900,13 @@ import { PaginatorState } from 'primeng/paginator';
         this.defectForm.controls.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
       }
       this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.defectForm.controls.excel.setValue('False');
+      // this.defectForm.controls.excel.setValue('False');
       this.shipmasterService.getDefectList(this.defectForm.value)
         .subscribe((response) => {
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
+            
             this.exportAsXLSXDefect(JSON.parse(JSON.stringify(response.data)));
   
         });

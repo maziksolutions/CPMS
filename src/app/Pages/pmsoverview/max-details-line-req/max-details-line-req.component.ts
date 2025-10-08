@@ -138,13 +138,13 @@ export class MaxDetailsLineReqComponent {
     });
 
      this.requisitionService.QueryRequested$.subscribe((query: any) => {
-      debugger
+      
      this.Ipfm.keyword.setValue(query);
       this.loadItemsData(0);
     });
 
     this.requisitionService.DeleteRequested$.subscribe((val: any) => {
-      debugger
+      
       if (val == 'maxdelete') {
         this.deleteItems();
       }
@@ -157,7 +157,7 @@ export class MaxDetailsLineReqComponent {
   get atfm() { return this.attachmentfrm.controls };
 
   loadItemsData(status: number) {
-    debugger
+    
     this.loaderService.setLoadingStatus(true)
     this.selectedItems = []
     if (status == 1) {

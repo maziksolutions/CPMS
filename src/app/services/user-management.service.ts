@@ -456,7 +456,7 @@ export class UserManagementService {
 
 
   addPageAlert(formData): Observable<any> {
-    console.log(formData)
+  
     return this.httpClient.post<any>(this.linkurl + 'addPageAlert', formData, httpOptions)
       .pipe(catchError(this.handleError));
   }

@@ -143,8 +143,7 @@ export class DefectChartConfigurationComponent implements OnInit {
 
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, configurationEnum.defectChartConfiguration).subscribe((response) => {
-      if (response.status) {
-        console.log(response.data)
+      if (response.status) {      
         this.rights = response.data;
       } else {
         this.rights = new RightsModel();
@@ -166,8 +165,7 @@ export class DefectChartConfigurationComponent implements OnInit {
     this.typemasterService.getCategories(0)
       .subscribe(response => {
         if (response.status) {
-          this.categoryData = response.data.filter(x => x.categoryType == 'Defect');
-          console.log("Category", this.categoryData)
+          this.categoryData = response.data.filter(x => x.categoryType == 'Defect');       
         } else {
           this.categoryData = [];
         }
@@ -207,7 +205,6 @@ export class DefectChartConfigurationComponent implements OnInit {
       .subscribe(response => {
         if (response.status) {
           this.subCategoryData = response.data;
-          console.log("subCategoryData", this.subCategoryData)
         } else {
           this.subCategoryData = [];
         }
@@ -247,7 +244,6 @@ export class DefectChartConfigurationComponent implements OnInit {
       .subscribe(response => {
         if (response.status) {
           this.reasonData = response.data.filter(x => x.reasonType == 'Defect');
-          console.log("reasonData", this.reasonData)
         } else {
           this.reasonData = [];
         }
@@ -287,8 +283,7 @@ export class DefectChartConfigurationComponent implements OnInit {
     this.unitmasterService.getDefectSeverities(0)
       .subscribe(response => {
         if (response.status) {
-          this.classificationData = response.data;
-          console.log("defectClassificationId", this.classificationData)
+          this.classificationData = response.data;        
         } else {
           this.classificationData = [];
         }
@@ -330,7 +325,6 @@ export class DefectChartConfigurationComponent implements OnInit {
       .subscribe(response => {
         this.flag = status;
         this.dataSource = response.data;
-        console.log("data", this.dataSource)
         this.PageTotal = response.total;
         this.clear();
         if (response.total == 0) {
@@ -340,8 +334,7 @@ export class DefectChartConfigurationComponent implements OnInit {
       });
   }
 
-  onSubmit(form: any) {
-    debugger
+  onSubmit(form: any) {    
     if ((!this.selectCategory || this.selectCategory.length === 0) || (!this.selectsubCategory || this.selectsubCategory.length === 0) || (!this.selectReason || this.selectReason.length === 0) || (!this.selectClassification || this.selectClassification.length === 0) ) {
     alert("All fields are required please select fields");
     return;
@@ -416,8 +409,6 @@ export class DefectChartConfigurationComponent implements OnInit {
             })
             const merge3 = this.selectCategory.flat(1);
             this.selectCategory = merge3;
-
-            console.log("data", this.selectCategory)
           }
 
           var objDocR1 = [];

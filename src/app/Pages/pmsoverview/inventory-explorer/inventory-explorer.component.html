@@ -691,7 +691,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div> 
           </div>
         </ng-template>
         <ng-template pTemplate>
@@ -1964,9 +1964,9 @@
 
 
       </div>
-      <div class="row g-3">
-        <div class="row g-3">
-          <div class="col-sm" style="max-width: 29% !important;">
+      
+        <div class="row g-3 mt-1">
+          <div class="col-sm">
             <!-- <label for="" class="m-b-2">&nbsp;</label> -->
             <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="SpareCritical"
               formControlName="critical">
@@ -1978,15 +1978,23 @@
               formControlName="hazardous">
             <label class="form-check-label text-bold-600 " for="">Hazardous</label>
           </div>
-          <div class="col-sm">
+
+<div class="col-sm" style="max-width: 29% !important;">
+            <!-- <label for="" class="m-b-2">&nbsp;</label> -->
+            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="IsOwnerEssential"
+              formControlName="isOwnerEssential">
+            <label class="form-check-label text-bold-600 " for="">Owner Essential</label>
+          </div>
+        </div>
+<div class="row g-3">
+  <div class="col-sm">
             <!-- <label for="" class="m-b-2">&nbsp;</label> -->
             <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="RobFilter"
               formControlName="robFilter">
             <label class="form-check-label text-bold-600 " for="">ROB less then Min Level</label>
           </div>
-        </div>
-
-
+</div>
+<div class="row g-3">
         <div class="float-end">
           <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas">Search</button>
           <button type="button" (click)="SearchReset()" class="btn btn-secondary">Reset</button>

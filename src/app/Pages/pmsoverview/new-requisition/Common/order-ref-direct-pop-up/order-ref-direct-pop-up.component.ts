@@ -165,16 +165,16 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   get sfm() { return this.searchForm.controls };
 
   onBeforeExpand(event: any) {
-    debugger
+    
     const treeTableEl = document.querySelector('.p-treetable-scrollable-body') as HTMLElement;
     if (treeTableEl) {
       this.scrollPosition = treeTableEl.scrollTop;
     }
   }
   onAfterExpand(event: any) {
-    debugger
+    
     setTimeout(() => {
-      debugger
+      
       const treeTableEl = document.querySelector('.p-treetable-scrollable-body') as HTMLElement;
       if (treeTableEl) {
         treeTableEl.scrollTop = this.scrollPosition;
@@ -182,7 +182,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }, 100); // Slight delay to let rendering settle
   }
   spareItemSearch(query: string) {
-    debugger
+    
     const lowerTerm = query.toLowerCase();
     if (this.ComponentType === 'Store') {
       const filtered = this.fullData.filter(item =>
@@ -207,7 +207,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }
   }
   updatePagination(data: any[]) {
-    debugger
+    
     this.filteredData = data;
     this.totalRecords = data.length;
     this.pageTotal = Math.ceil(this.totalRecords / this.pageSize);
@@ -224,7 +224,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     return to > this.totalRecords ? this.totalRecords : to;
   }
   paginateData() {
-    debugger
+    
     const start = (this.currentPage - 1) * this.pageSize;
     const end = start + this.pageSize;
     const pagedData = this.filteredData.slice(start, end);
@@ -448,7 +448,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   private handleSelectedComponent(data: any, addToSelection: boolean) {
-    debugger
+    
     const node = data.node.data
     if (addToSelection) {
       this.selectedComponentIds.push(node.groupId);
@@ -490,7 +490,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }
   }
   toggleSelection(event: any, data: any): void {
-    debugger
+    
     const node = data.node.data
     if (this.selectedComponentIds.length === 0 && this.selectedComponentName.length === 0 && this.selectedAccountCode.length === 0) {
       this.matchingAccountCodes = [];
@@ -626,7 +626,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
         selectable: isParentHighlighted == true ? isParentHighlighted : isSelected
 
       };
-      debugger
+      
       if (node.subGroup) { // Handle both object and array cases for subGroup
         if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
           treeNode.children = this.transformGroupData(Object.values(node.subGroup), ids);
@@ -642,10 +642,10 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     });
   }
   loadAccountCodes(accountCode, accountCodeList) {
-    debugger
+    
     this.reqService.checkAccountCode(accountCode, this.orderTypeId).subscribe({
       next: (res) => {
-        debugger
+        
         if (res.status === true) {
           this.apiCalled = true
           if (res.accounts.length > 0) {
@@ -688,7 +688,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   private selectedGroupHandling(data: any, addToSelection: boolean) {
-    debugger
+    
     const node = data.node.data
     if (addToSelection) {
       this.selectedGroupIds.push(node.groupId);
@@ -734,7 +734,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }
   }
   toggleGroupSelection(event: any, data: any): void {
-    debugger
+    
     const node = data.node.data
     if (this.selectedGroupIds.length === 0 && this.selectedGroupName.length === 0 && this.selectedAccountCode.length === 0) {
       this.matchingAccountCodes = [];
@@ -756,7 +756,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     if (!isNaN(accountCodeAsNumber) && accountCodeAsNumber != null) {
       if (checkbox.checked && !this.apiCalled && selectedActData.length === 0) {
         this.reqService.checkAccountCode(accountCodeToCheck, this.orderTypeId).subscribe(res => {
-          debugger
+          
           if (res.status === true) {
             this.apiCalled = true
             if (res.accounts.length > 0) {
@@ -865,7 +865,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   saveComponent() {
-    debugger
+    
     this.displayValue = '';
     this.saveValue = '';
     this.savedIds = '';
@@ -946,7 +946,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
 
           this.reqService.getComIdBySpareIds(spareItemSaveValue).subscribe(res => {
             this.loaderService.setLoadingStatus(false);
-            debugger
+            
             this.saveValue = res.data
             const selectedSavedIds = this.savedComponentIds.map(item => item).join(',');
             this.savedIds = selectedSavedIds ? `${selectedSavedIds},${this.saveValue}` : this.saveValue;
@@ -989,7 +989,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
           this.saveValue = this.selectedStoreItems.map(item => (item.group.pmsGroupId).toString()).join(',')
           this.reqService.getDisplayGroupsItems(this.saveValue).subscribe(res => {
             if (res.status === true) {
-              debugger
+              
               this.displayValue = res.data;
               const selectedSavedIds = this.savedGroupIds.map(item => item).join(',');
               const selectedIds = selectedSavedIds ? selectedSavedIds.split(',') : [];
@@ -1116,7 +1116,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
 
   //#region Spare Cart Items Checkbox Handling
   onCheckboxChange(event: any, data: any): void {
-    debugger
+    
     if (this.selectedSpareItems.length === 0 && this.matchingAccountCodes.length === 0) {
       this.matchingAccountCodes = [];
       this.apiCalled = false;
@@ -1188,7 +1188,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
 
   //#region Store Cart Items Checkbox Handling
   onStoreCheckboxChange(event: any, data: any): void {
-    debugger
+    
     if (this.selectedStoreItems.length === 0 && this.matchingAccountCodes.length === 0) {
       this.matchingAccountCodes = [];
       this.apiCalled = false;

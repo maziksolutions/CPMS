@@ -279,19 +279,16 @@ export class CompletedMaintenancesComponent implements OnInit {
     return `${year}-${month}-${day}`;
   }
 
-  onStatusChange() {
-    debugger
+  onStatusChange() {    
     this.selectedStatus = +this.searchFormAttachment.get('status1')?.value;
     this.loadattachment(this.WorkOrderId, this.selectedStatus,);
   }
 
-  loadattachment(id, selectedStatus) {
-    debugger
+  loadattachment(id, selectedStatus) {    
     this.shipmasterService.getmattachment(selectedStatus, 'Work Order', id)
       .subscribe(response => {
         this.flag = status;
-        this.attachmentdataSource = response.data;
-        console.log("Hii11",this.attachmentdataSource);
+        this.attachmentdataSource = response.data;     
       });
   }
 
@@ -778,9 +775,6 @@ export class CompletedMaintenancesComponent implements OnInit {
 
 
           // }
-
-          // console.log( this.SafetyProcedureData )
-          // 
         }
         else {
           this.MaintenanceForecast = null;

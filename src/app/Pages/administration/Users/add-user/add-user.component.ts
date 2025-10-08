@@ -685,8 +685,7 @@ if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
   }
   getVesselsChecked(vesselId: number) {
 
-    let index = this.operatingVessels.findIndex(vessel => vessel == vesselId);
-    console.log("...........", index);
+    let index = this.operatingVessels.findIndex(vessel => vessel == vesselId);  
     if (index != -1) {
       return true;
     }

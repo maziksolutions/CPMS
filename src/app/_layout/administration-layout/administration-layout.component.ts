@@ -360,7 +360,7 @@ export class AdministrationLayoutComponent implements OnInit {
     this.userManagementService.UpdateUserActiveRecord(formData)
       .subscribe(
         response => {
-          console.log('Response:', response);
+        
         },
         error => {
           console.error('Error:', error);

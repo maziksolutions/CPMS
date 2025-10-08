@@ -1291,10 +1291,8 @@ onComponentJobEditSubmit() {
     this.loadUser();
 }
 
-openFile(id: number): void {
-  debugger
-  this.shipmasterService.getfiles(id).subscribe(blob => {
-    debugger
+openFile(id: number): void {  
+  this.shipmasterService.getfiles(id).subscribe(blob => {    
     const fileURL = URL.createObjectURL(blob);
     window.open(fileURL); // open in new browser tab
   });

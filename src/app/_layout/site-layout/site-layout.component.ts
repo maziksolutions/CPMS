@@ -155,7 +155,6 @@ export class SiteLayoutComponent implements OnInit {
     if (!this.sepValid) return; // Ensure timer doesn't start if sepValid is false
 
     this.timeoutId = setTimeout(() => {
-      console.log('Inactivity detected');
       this.startCountdown();
     }, IdleUserTimes.IdleTime);
   }
@@ -166,8 +165,7 @@ export class SiteLayoutComponent implements OnInit {
       this.countdownValue--;
       console.log('You will logout in:', this.countdownValue, 'seconds');
       if (this.countdownValue <= 0) {
-        clearInterval(this.countdownId);
-        console.log('User idle');
+        clearInterval(this.countdownId);       
         this.userInactive.next(true);
         localStorage.clear();
         location.reload();
@@ -480,8 +478,7 @@ loadRightsShipPms() {
 
 loadRightsConfig() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsConfigEnums.join(',')).subscribe((response) => {
-      if (response.status) {
-        console.log(response.data)
+      if (response.status) {      
         this.pmsConfig = response.data;
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
@@ -634,7 +631,7 @@ loadRightsConfig() {
     this.userManagementService.UpdateUserActiveRecord(formData)
       .subscribe(
         response => {
-          console.log('Response:', response);
+        
         },
         error => {
           console.error('Error:', error);

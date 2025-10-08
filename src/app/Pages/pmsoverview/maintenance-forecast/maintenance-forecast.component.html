@@ -3359,9 +3359,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <label class="form-check-label text-bold-600" for="">Maintenance Critical</label>
           </div>
           <div class="col-sm">
-            <!-- <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
               [(ngModel)]="DirectOwnerEssential" formControlName="ownerEssential">
-            <label class="form-check-label text-bold-600" for="">Owner Essential</label> -->
+            <label class="form-check-label text-bold-600" for="">Owner Essential</label>
           </div>
         </div>
         <div class="py-2 px-3 bg-light border mb-2">
@@ -3583,9 +3583,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <label class="form-check-label text-bold-600" for="">Maintenance Critical</label>
           </div>
           <div class="col-sm">
-            <!-- <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
               [(ngModel)]="MainOwnerEssential" formControlName="ownerEssential">
-            <label class="form-check-label text-bold-600" for="">Owner Essential</label> -->
+            <label class="form-check-label text-bold-600" for="">Owner Essential</label>
           </div>
         </div>
 
@@ -3812,7 +3812,11 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               [(ngModel)]="WorkOrderMaintenanceCritical" formControlName="maintenanceCritical">
             <label class="form-check-label text-bold-600" for="">Maintenance Critical</label>
           </div>
-          <div class="col-sm"></div>
+          <div class="col-sm">
+            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+              [(ngModel)]="WOOwnerEssential" formControlName="ownerEssential">
+            <label class="form-check-label text-bold-600" for="">Owner Essential</label>
+          </div>
         </div>
 
         <!-- <div class="row g-3 mb-3">
@@ -4039,7 +4043,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
           </div>
         </div>
-        <div class="row g-3 mb-3">
+        <div class="row g-3 mb-2">
           <div class="col-4">
             <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
               [(ngModel)]="PostponeComponentCritical" formControlName="componentCritical">
@@ -4054,6 +4058,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <input class="form-check-input float-none m-l-0 m-r-5" id="dryDock" type="checkbox"
               [(ngModel)]="DryDockToggle" formControlName="dryDock">
             <label class="form-check-label text-bold-600" for="">DryDock Postpone Job</label>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm">
+            <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+              [(ngModel)]="PostponedOwnerEssential" formControlName="ownerEssential">
+            <label class="form-check-label text-bold-600" for="">Owner Essential</label>
           </div>
         </div>
         <div class="py-2 px-3 bg-light border mb-2">

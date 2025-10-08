@@ -41,7 +41,7 @@ export class InventoryExplorerComponent {
   dataSourceStore: any[]; vessels: any; checkvessels: boolean = false;
   ShipSpareAssemblyId: any; Id: any; VesselId: any;
   storeGroups: any; positions: any;
-  SpareCritical: boolean = false; SpareHazardous: boolean = false; FilterToggle: string = '9'; FilterToggleStore: string = '9';
+  SpareCritical: boolean = false; IsOwnerEssential: boolean = false; SpareHazardous: boolean = false; FilterToggle: string = '9'; FilterToggleStore: string = '9';
   selection: any[]; total: any; StoreCritical: boolean = false; RobFilter: boolean = false;
   prevROB: any; shipComponents: any;
   selectedIndex: any; priorities: any;
@@ -205,7 +205,8 @@ export class InventoryExplorerComponent {
       pageNumber: [''],
       excel: [''],
       pageSize: [this.pageSize],
-      robFilter: []
+      robFilter: [],
+      isOwnerEssential: [],
     });
     this.StoreSideSearchForm = this.fb.group({
       vesselId: [localStorage.getItem('searchVessel')],
@@ -1613,8 +1614,7 @@ export class InventoryExplorerComponent {
         break;
     }
   }
-  exportAsXLSXGeneric(data: any[], type: 'spare' | 'store' | 'component' | 'location', fileTitle: string): void {
-    debugger
+  exportAsXLSXGeneric(data: any[], type: 'spare' | 'store' | 'component' | 'location', fileTitle: string): void {    
     const mappedData = data.map(item => {
 
       const formattedDate = item.lastDeliveredDate == null || item.lastDeliveredDate === ''
@@ -1630,8 +1630,7 @@ export class InventoryExplorerComponent {
           ComponentName: item.componentName ?? '',
           ComponentCode: item.componentCode ?? ''
         }
-        : {};
-      debugger
+        : {};      
       const commonFields = {
         componentName: item.componentName ?? '',
         ComponentCode: item.componentCode ?? '',
@@ -1681,9 +1680,6 @@ export class InventoryExplorerComponent {
       this.ngxUiLoaderService.start();
       this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
         next: (response) => {
-
-          console.log("Component", response.data);
-
           const allData = this.dataSource;
           response.data = allData.filter(
             (item, index, self) =>
@@ -1828,9 +1824,6 @@ export class InventoryExplorerComponent {
       this.ngxUiLoaderService.start();
       this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
         next: (response) => {
-
-          console.log("Location", response.data);
-
           const allData = this.dataSource;
           response.data = allData.filter(
             (item, index, self) =>

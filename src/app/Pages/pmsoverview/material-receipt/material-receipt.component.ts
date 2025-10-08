@@ -255,8 +255,7 @@ export class MaterialReceiptComponent {
   getPO(materialId) {
 
     this.materialReceiptService.getMaterialReceiptById(materialId).subscribe(res => {
-      if (res.status === true) {
-        debugger
+      if (res.status === true) {        
         this.MaterialReceipt = res.data
         this.poId = res.data.poMasterId
 
@@ -305,7 +304,7 @@ export class MaterialReceiptComponent {
   loadDeliveryInfo(id) {
     this.deliveryInfoDatasource = []
     this.materialReceiptService.getDeliveryInfoByMaterialRecId(id).subscribe(res => {
-      debugger
+      
       if (res.status === true) {
         const result = res.data
         result.forEach(element => {
@@ -363,7 +362,7 @@ export class MaterialReceiptComponent {
 
     this.materialReceiptService.getVendorInfoByMaterialId(id).subscribe(res => {
       if (res.status === true) {
-        debugger
+        
         this.vendors = res.data
         this.vendorDatainObjForm = res.data[0];
         if (this.vendorDatainObjForm.termsOfDelivery === 'Ex Works' && ['Spare', 'Store'].includes(this.defaultOrderType)) {
@@ -411,7 +410,7 @@ export class MaterialReceiptComponent {
   loadMatItems(matRecId, delInfoId) {
     this.materialReceiptService.getMaterialItems(matRecId, delInfoId).subscribe({
       next: (res) => {
-        debugger
+        
         this.MaterialReceiptItems = res.data;
         this.isAllFullReceived = this.MaterialReceiptItems.every(i => i.remainingQty === 0)
       },
@@ -419,13 +418,13 @@ export class MaterialReceiptComponent {
         console.log(err.message);
       },
       complete: () => {
-        console.log('Request completed.');
+       
       }
     })
   }
 
   loadItems(matRecId) {
-    debugger
+    
     this.MaterialReceiptItems = []
     if (this.selectedDeliveryInfo.length === 1) {
       const data = this.selectedDeliveryInfo[0]
@@ -450,7 +449,7 @@ export class MaterialReceiptComponent {
         console.log(err.message);
       },
       complete: () => {
-        console.log('Request completed.');
+     
       }
     })
   }
@@ -669,7 +668,7 @@ export class MaterialReceiptComponent {
     let HeaderName = this.DelInfoHeaderName;
     this.purchaseService.GetMaterialDelInfoModifyColumn(this.userId, tableName, HeaderName)
       .subscribe(response => {
-        debugger
+        
         this.delInfoColumns = response.data;
       });
   }
@@ -1347,7 +1346,7 @@ export class MaterialReceiptComponent {
     }
   }
   saveDelInfo() {
-    debugger
+    
     if (this.defaultOrderType.toLowerCase() == 'service') {
       this.deliveryInfoForm.value.packagingReceiving = 0
     }
@@ -1552,4 +1551,21 @@ export class MaterialReceiptComponent {
   //     });
 
   // }
+
+    onQuantityChange(value: any, data: any) {   
+  let qty = parseFloat(value);
+  if (isNaN(qty)) {
+    data.quantityReceived = 0;
+    return;
+  }
+  // Prevent more than remainingQty
+  if (qty > data.remainingQty) {
+    data.quantityReceived = data.remainingQty;
+      return;
+  } else {
+    data.quantityReceived = this.formatQuantity(value);
+    return;
+  }
+}
+
 }

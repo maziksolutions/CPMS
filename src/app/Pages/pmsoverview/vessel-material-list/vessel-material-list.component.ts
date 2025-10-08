@@ -358,8 +358,7 @@ export class VesselMaterialListComponent {
     }
   }
 
-  loadData(status: number) {
-    debugger
+  loadData(status: number) {    
     this.selectedRfq = [];
 
     const storedKeyword = localStorage.getItem('searchKeyword');
