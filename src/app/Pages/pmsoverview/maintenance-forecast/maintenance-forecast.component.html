@@ -937,7 +937,7 @@
                         <ng-template pTemplate="header">
                           <tr>
                             <th style="min-width:100px !important;" pResizableColumn>
-                              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>                             
+                              <p-checkbox [(ngModel)]="selectAllMtoP"  [binary]="true" (onChange)="toggleSelectAllMtoP($event)" ></p-checkbox>                             
                           </th>
                 
                             <th pSortableColumn="vesselName" pResizableColumn >
