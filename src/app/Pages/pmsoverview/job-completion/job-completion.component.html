@@ -135,7 +135,7 @@
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Completion Date</label>
-                  <input class="form-control datetimepicker form-small" type="date" placeholder="dd/mm/yyyy" formControlName="completionDate" id="completionDate"
+                  <input #compDate class="form-control datetimepicker form-small" type="date" placeholder="dd/mm/yyyy" formControlName="completionDate" id="completionDate" (change)="checkOverDue(nextScheduleDate,estScheduleDate,windowStart,windowEnd,nonRoutineValue,compDate.value)"
                     data-options='{"disableMobile":true}' [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
                 </fieldset>
               </div>
