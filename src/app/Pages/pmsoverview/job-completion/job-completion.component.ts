@@ -80,7 +80,11 @@ export class JobCompletionComponent implements OnInit{
   totalRecords:number=0;
 
 searchFormSpareParts: FormGroup;
-
+nextScheduleDate:any;
+estScheduleDate:any;
+windowStart:any;
+windowEnd:any;
+nonRoutineValue:any;
 
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
@@ -259,7 +263,14 @@ get spfm() { return this.searchFormSpareParts.controls }
           this.workOrderForm.controls.componentConditionId.setValue('');
           this.workOrderForm.controls.maintenanceCause.setValue('');       
          
-          this.checkOverDue(response.data.jobForecast?.nextScheduleDate, response.data.jobForecast?.estScheduleDate, response.data.shipComponentJobLink?.windowStart, response.data.shipComponentJobLink?.windowEnd, response.data.shipMaintenanceMaster?.maintenanceMaster?.nonRoutineValue);
+
+this.nextScheduleDate = response.data.jobForecast?.nextScheduleDate;
+this.estScheduleDate = response.data.jobForecast?.estScheduleDate;
+this.windowStart = response.data.shipComponentJobLink?.windowStart;
+this.windowEnd = response.data.shipComponentJobLink?.windowEnd;
+this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.nonRoutineValue;
+
+          this.checkOverDue(this.nextScheduleDate, this.estScheduleDate, this.windowStart, this.windowEnd, this.nonRoutineValue,new Date());
           this.loadCounterName(response.data.shipComponentJobLink?.shipComponentId);
           this.ShipMaintenanceAttachment(response.data.shipMaintenanceMaster?.shipMaintenanceId);
 
@@ -842,8 +853,9 @@ get spfm() { return this.searchFormSpareParts.controls }
     }
     $('.tooltip').remove();
   }
-  checkOverDue(next, est, start, end, nonRoutineValue) {
-    //console.log(`${next}${est}${start}${end}${nonRoutineValue}`)
+
+  checkOverDue(next, est, start, end, nonRoutineValue,compDate) {
+let completionDate = new Date(compDate);
 
     if (start != null) {
 
@@ -865,7 +877,7 @@ get spfm() { return this.searchFormSpareParts.controls }
           if (getEndPeriod.length > 1) daysAfter = Math.round(getEndPeriod[1].split(')')[0] / 24);
           else daysAfter = Math.round(getEndPeriod[0] / 24);
 
-          if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date())
+          if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < completionDate)
             this.status = 'OverDue';
           else this.status = 'Normal';
 
@@ -874,7 +886,7 @@ get spfm() { return this.searchFormSpareParts.controls }
             else nonBefore = Math.round(nonRout[0] / 24);
 
 
-            if (new Date(moment(new Date(est)).add(-nonBefore, 'd').toString()) >= new Date())
+            if (new Date(moment(new Date(est)).add(-nonBefore, 'd').toString()) >= completionDate)
               this.status = 'Non-Routine';
           }
 
@@ -884,13 +896,13 @@ get spfm() { return this.searchFormSpareParts.controls }
           daysBefore = getStartPeriod[0];
           daysAfter = getEndPeriod[0];
 
-          if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) this.status = 'OverDue';
+          if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < completionDate) this.status = 'OverDue';
           else this.status = '';
 
           if (nonRoutineValue != null) {
             nonBefore = Math.round(nonRout[0] / 24);
 
-            if (new Date(moment(new Date(next)).add(-nonBefore, 'd').toString()) >= new Date())
+            if (new Date(moment(new Date(next)).add(-nonBefore, 'd').toString()) >= completionDate)
               this.status = 'Non-Routine';
           }
         }
@@ -900,12 +912,12 @@ get spfm() { return this.searchFormSpareParts.controls }
         daysBefore = getStartPeriod[0];
         daysAfter = getEndPeriod[0];
 
-        if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < new Date()) this.status = 'OverDue';
+        if (new Date(moment(new Date(next)).add(daysAfter, 'd').toString()) < completionDate) this.status = 'OverDue';
         else this.status = '';
 
         if (nonRoutineValue != null) {
           nonBefore = Math.round(nonRout[0] / 24);
-          if (new Date(moment(new Date(next)).add(-nonBefore, 'd').toString()) >= new Date())
+          if (new Date(moment(new Date(next)).add(-nonBefore, 'd').toString()) >= completionDate)
             this.status = 'Non-Routine';
         }
 
@@ -918,14 +930,14 @@ get spfm() { return this.searchFormSpareParts.controls }
         if (getEndPeriod.length > 1) daysAfter = Math.round(getEndPeriod[1].split(')')[0] / 24);
         else daysAfter = Math.round(getEndPeriod[0] / 24);
 
-        if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < new Date()) this.status = 'OverDue';
+        if (new Date(moment(new Date(est)).add(daysAfter, 'd').toString()) < completionDate) this.status = 'OverDue';
         else this.status = '';
 
         if (nonRoutineValue != null) {
           if (nonRout.length > 1) nonBefore = Math.round(nonRout[1].split(')')[0] / 24);
           else nonBefore = Math.round(nonRout[0] / 24);
 
-          if (new Date(moment(new Date(est)).add(-nonBefore, 'd').toString()) >= new Date())
+          if (new Date(moment(new Date(est)).add(-nonBefore, 'd').toString()) >= completionDate)
             this.status = 'Non-Routine';
         }
 

@@ -118,7 +118,7 @@ Next:any;
   selectPostponeComponent: string[] = [];
   selectGroupPlan: string[] = [];
   dropdownComponentSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
-  selectVessel: string[] = [];
+  selectVessel: string[] = [];selectAllMtoP:boolean=false;
   selectGroupDirect: string[] = [];
   selectDirectVessel: string[] = [];
   selectResponsibilityPlan: string[] = [];
@@ -1977,6 +1977,7 @@ closeModalDirectCalender() {
     this.jpfm.responsibilityId.setValue(0);
     this.jpfm.shipComponentJobLinkId.setValue(0);
     this.jpfm.shipMaintenanceId.setValue(0);
+    this.selectAllMtoP=false;
     $("#openModalPostpone").modal('hide');
     this.selection = [];
   }
@@ -2028,6 +2029,7 @@ closeModalDirectCalender() {
     this.jpfm.responsibilityId.setValue(0);
     this.jpfm.shipComponentJobLinkId.setValue(0);
     this.jpfm.shipMaintenanceId.setValue(0);
+    this.selectAllMtoP=false;
     $("#openModalPlan").modal('hide');
     this.selection = [];
   }
@@ -5389,5 +5391,21 @@ trackByFn(index: number, item: any) {
   return item.jobForcastId; // or unique identifier
 }
 
+toggleSelectAllMtoP(event: any){
+  if (event.checked) {
+    // Select only those rows where jobStatus != 'Planned'
+    this.selection = this.dataJobSource.filter(row => row.jobStatus !== 'Planned');
+document.querySelector('.p-checkbox .p-checkbox-box')?.classList.add('p-highlight');
+    // p-highlight
+document.querySelector('.p-checkbox .p-checkbox-box')?.classList.add('p-checkbox-icon');
+// document.querySelector('.p-checkbox .p-checkbox-box')?.classList.add('p-highlight');
 
+  } else {
+    this.selection = [];
+    document.querySelector('.p-checkbox .p-checkbox-box')?.classList.remove('p-highlight');
+    // p-highlight
+document.querySelector('.p-checkbox .p-checkbox-box')?.classList.remove('p-checkbox-icon');
+  }
+  this.selectAllMtoP = this.selection.length === this.dataJobSource.filter(r => r.jobStatus !== 'Planned').length;
+}
 }

@@ -541,7 +541,7 @@ this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
     this.submitIdentifiedDate = moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
     //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-    if (this.dfm.targetDate.value > this.submitIdentifiedDate) {
+    if (this.dfm.targetDate.value > this.submitIdentifiedDate && this.isPostponeDefect==null) {
       this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
       return;
     }
