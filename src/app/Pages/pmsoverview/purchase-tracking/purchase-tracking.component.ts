@@ -641,7 +641,7 @@ export class PurchaseTrackingComponent implements OnInit {
   }
   exportAsXLSX(data: any[]): void {
     const visibleColumnNames = this.modifiycolumnList.filter(x => x.visible == true).map(x => x.columnName);
-
+    let Showdata: any[] = []
     if (this.selectedTrack == 'Requisition Track' && this.targetLoc == 'Office') {
       data.forEach(item => {
         let referenceDocuments: string[] = [];
@@ -650,43 +650,71 @@ export class PurchaseTrackingComponent implements OnInit {
         }
         item.referenceDocument = referenceDocuments.join(', ');
       });
+      Showdata = data.map(item => ({
+        'Vessel Name': item.vesselName,
+        'Requisition Number': item.requisitionNumber,
+        'Purchase Number': item.poNumber,
+        'RFQ Number': item.rfqHeader,
+        'PO Number': item.referenceDocument,
+        'Material Receipt': item.materialReceipt.length == 0 ? '-' : item.materialReceipt.map(po => po.poHeader).join(', '),
+        'Current Status': item.currentStatus,
+        'Assignee': item.assignee,
+        'Origin': item.originSite,
+        'Requisition Create Date': item.requisitionCreateDate,
+        'PO Create Date': item.poDate,
+        'Description': item.description,
+        'Priority': item.priority,
+        'Department': item.department,
+        'Type': item.type,
+        'Category': item.category,
+        'Account Code': item.accountCode,
+        'Delivery Requested Date/Port': item.deliveryRequestedDatePort,
+        'PO Amount and Currency': item.poAmountWithCurrency,
+        'PO Amount in Base Currency': item.poAmountInBC,
+        'Suppllier': item.suppllier,
+        'Vendor Refference': item.vendorRefference,
+        'Radiness Date': item.radinessDate,
+        'Order Availability Location': item.orderAvailabilityLocation,
+        'Airway Bill No': item.airwayBillNo,
+        'Estimated Arrival Time': item.estimatedArrivlTime,
+        'Order Origin': item.orderOrigin,
+        'Order Delevery Location': item.orderDeleveryLocation,
+        'Invoice No': item.invoiceNo,
+        'Invoice Currency': item.invoiceCurrency,
+        'Invoice Status': item.invoiceStatus,
+        'Invoice Due Date': item.invoiceDueDate,
+        'Invoice Amount In Base Currency': item.invoiceAmountInBC,
+      }))
+    } else {
+      Showdata = data.map(item => ({
+        'Vessel Name': item.vesselName,
+        'Purchase Number': item.poNumber,
+        'Current Status': item.currentStatus,
+        'Origin': item.originSite,
+        'Assignee': item.assignee,
+        'PO Create Date': item.poDate,
+        'Description': item.description,
+        'Priority': item.priority,
+        'Type': item.type,
+        'Category': item.category,
+        'PO Amount and Currency': item.poAmountWithCurrency,
+        'PO Amount in Base Currency': item.poAmountInBC,
+        'Suppllier': item.suppllier,
+        'Vendor Refference': item.vendorRefference,
+        'Radiness Date': item.radinessDate,
+        'Order Availability Location': item.orderAvailabilityLocation,
+        'Airway Bill No': item.airwayBillNo,
+        'Estimated Arrival Time': item.estimatedArrivlTime,
+        'Order Origin': item.orderOrigin,
+        'Order Delevery Location': item.orderDeleveryLocation,
+        'Invoice No': item.invoiceNo,
+        'Invoice Currency': item.invoiceCurrency,
+        'Invoice Status': item.invoiceStatus,
+        'Invoice Due Date': item.invoiceDueDate,
+        'Invoice Amount In Base Currency': item.invoiceAmountInBC,
+        'Account Code': item.accountCode,
+      }))
     }
-
-    let Showdata = data.map(item => ({
-      'Vessel Name': item.vesselName,
-      'Requisition Number': item.requisitionNumber,
-      'Purchase Number': item.poNumber,
-      'RFQ Number': item.rfqHeader,
-      'PO Number': item.referenceDocument,
-      'Material Receipt': item.materialReceipt.length == 0 ? '-' : item.materialReceipt.map(po => po.poHeader).join(', '),
-      'Current Status': item.status,
-      'Assignee': item.assignee,
-      'Origin': item.originSite,
-      'Requisition Create Date': item.requisitionCreateDate,
-      'PO Create Date': item.poDate,
-      'Description': item.description,
-      'Priority': item.priority,
-      'Department': item.department,
-      'Type': item.type,
-      'Category': item.category,
-      'Account Code': item.accountCode,
-      'Delivery Requested Date/Port': item.deliveryRequestedDatePort,
-      'PO Amount and Currency': item.poAmountWithCurrency,
-      'PO Amount in Base Currency': item.poAmountInBC,
-      'Suppllier': item.suppllier,
-      'Vendor Refference': item.vendorRefference,
-      'Radiness Date': item.radinessDate,
-      'Order Availability Location': item.orderAvailabilityLocation,
-      'Airway Bill No': item.airwayBillNo,
-      'Estimated Arrival Time': item.estimatedArrivlTime,
-      'Order Origin': item.orderOrigin,
-      'Order Delevery Location': item.orderDeleveryLocation,
-      'Invoice No': item.invoiceNo,
-      'Invoice Currency': item.invoiceCurrency,
-      'Invoice Status': item.invoiceStatus,
-      'Invoice Due Date': item.invoiceDueDate,
-      'Invoice Amount In Base Currency': item.invoiceAmountInBC,
-    }))
 
     const filteredShowdata = Showdata.map(item => {
       let newItem = {};
