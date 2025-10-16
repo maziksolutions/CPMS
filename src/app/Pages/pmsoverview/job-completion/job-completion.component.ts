@@ -745,7 +745,7 @@ get spfm() { return this.searchFormSpareParts.controls }
             attachmentTypeRequired += 'PHOTOS' + ',';
           }
 
-          if (attachmentTypeRequired != null || attachmentTypeRequired != undefined) {
+          if (attachmentTypeRequired != null && attachmentTypeRequired != undefined) {
             this.attachmenttypelist = response.data.filter(x => attachmentTypeRequired.split(',').includes(x.attachmentTypeName));
           }
           else
