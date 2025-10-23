@@ -289,6 +289,7 @@ selectedDate:any;
 firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: number = 0;
 selectAll: boolean = false;
 checkedJobPlanSourceCalender: any[] = [];
+  postUsers: any;
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, private datePipe : DatePipe) {
   }
@@ -1613,8 +1614,10 @@ this.ngxUiLoaderService.stop();
       .subscribe((response) => {
         if (response.status) {
           this.users = response.data;
+            this.postUsers =  response.data.filter(x=>x.site=='Office');
         } else {
           this.users = [];
+           this.postUsers =[];
         }
       },
         (error) => {
@@ -4918,9 +4921,9 @@ loadLazyData(event: any) {
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
       VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode,ParentComponent:item.parentComponentName, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition, 
-NextDueDate: this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY'),
+NextDueDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY") == '01-Jan-1970' ?'': (this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY')),
 Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
-      LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
+      LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY") !== '01-Jan-1970' ? moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY") : '',
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
 
@@ -5145,9 +5148,9 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
   exportAsXLSXMtoPlan(data: any[]): void {
     data = data.map(item => ({
       VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName + '-' + item.shipComponentCode, Responsibility: item.userPosition,
-      NextDueDate: this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY'),
+      NextDueDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY") == '01-Jan-1970' ?'':(this.datePipe.transform((this.setDue(item.nextScheduleDate,item.estScheduleDate,item.alternateFrequency,item.frequency)), 'dd-MMM-YYYY')),
       Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.frequencyType) : '') + '' + ((item.frequency > 0 && item.alternateFrequency > 0) ? ', ' : '') + '' + (item.alternateFrequency > 0 ? (item.alternateFrequency + ' ' + item.alternateFrequencyType) : ''),
-      LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY"),
+      LastDoneDate: moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY") !== '01-Jan-1970' ? moment(new Date(item.lastDoneDate)).format("DD-MMM-YYYY") : '',
       Priority: item.prioirty,
       // OperationProcedure: item.operationProcedure, SafetyProcedure: item.safetyProcedure, ScheduleReference: item.scheduleReference, ProcedureReference: item.procedureReference,
     }))
@@ -5203,7 +5206,8 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
   exportAsXLSXWorkOrder(data: any[]): void {
     data = data.map(item => ({
       WorkOrderNo: item.workOrderNo,
-      VesselName: item.vesselName, Maintenance: item.jobName, Component: item.shipComponentName + '-' + item.shipComponentCode, TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      VesselName: item.vesselName, Maintenance: item.jobName, Component: item.shipComponentName + '-' + item.shipComponentCode, TargetDate: 
+      moment(new Date(item.targetDate)).format("DD-MMM-YYYY") !== '01-Jan-1970' ? moment(new Date(item.targetDate)).format("DD-MMM-YYYY") : '',
       Responsibility: item.positionName
     }))
 
@@ -5265,7 +5269,8 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
   exportAsXLSXPostponeJob(data: any[]): void {
     data = data.map(item => ({
       VesselName: item.vesselName, Maintenance: item.jobName, MaintenanceCode: item.jobCode, Component: item.shipComponentName,
-      ComponentCode: item.shipComponentCode, AssignTo: item.approver, PostponedDate: moment(new Date(item.postponeDate)).format("DD-MMM-YYYY"), Priority: item.prioirty,
+      ComponentCode: item.shipComponentCode, AssignTo: item.approver, PostponedDate: 
+      moment(new Date(item.postponeDate)).format("DD-MMM-YYYY") !== '01-Jan-1970' ? moment(new Date(item.postponeDate)).format("DD-MMM-YYYY") : '', Priority: item.prioirty,
       PostponeRequest: item.postponeRequest, Status: item.postponeStatus
     }))
     data.forEach((item) => {

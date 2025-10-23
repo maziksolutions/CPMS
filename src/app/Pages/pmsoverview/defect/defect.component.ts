@@ -186,6 +186,7 @@ import { PaginatorState } from 'primeng/paginator';
     postReasons: any;
 
     first: number = 0;
+    posponeUsers: any;
 
     constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
       private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService,private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
@@ -395,8 +396,10 @@ import { PaginatorState } from 'primeng/paginator';
         .subscribe((response) => {
           if (response.status) {
             this.users = response.data;
+            this.posponeUsers = response.data.filter(x=>x.site=='Office');
           } else {
             this.users = [];
+            this.posponeUsers =[];
           }
         },
           (error) => {

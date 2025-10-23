@@ -756,7 +756,7 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
             attachmentTypeRequired += 'PHOTOS' + ',';
           }
 
-          if (attachmentTypeRequired != null || attachmentTypeRequired != undefined) {
+          if (attachmentTypeRequired != null && attachmentTypeRequired != undefined) {
             this.attachmenttypelist = response.data.filter(x => attachmentTypeRequired.split(',').includes(x.attachmentTypeName));
           }
           else

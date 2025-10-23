@@ -1178,7 +1178,7 @@
                         <select class="m-l-5 form-control form-small form-select"
                           id='{{"defectAssigneTo"+item.defectId}}'>
                           <option value="" selected disabled>Select User</option>
-                          <option *ngFor="let item of users" value="{{item.userId}}">
+                          <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                             {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                           </option>
                         </select>
@@ -1298,7 +1298,7 @@
                       <select class="m-l-5 form-control form-small form-select" [(ngModel)]="firstApprover"
                         id='{{"defectAssigneTo"+item.defectId}}' [value]="item.firstApproverId">
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
@@ -1311,7 +1311,7 @@
                       <select class="m-l-5 form-control form-small form-select" [(ngModel)]="SecondApprover"
                         id='{{"defectAssigneToSeconnd"+item.defectId}}'>
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
@@ -1542,7 +1542,7 @@
                         class="m-l-5 form-control form-small form-select"
                         id='{{"defectAssigneTo"+postpone.defectPostponeId}}'>
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
