@@ -2620,7 +2620,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         *ngIf="(planCrew.postponeNumber==null || planCrew.postponeNumber<2) && planCrew.postponeStatus!='Requested' && planCrew.postponeStatus!='Pending' && planCrew.postponeStatus!='Rejected' && planCrew.isPostpone==true">
                         <select class="m-l-5 form-control form-small form-select"
                           id='{{"approvedBy"+planCrew.shipComponentJobLinkId}}'>
-                          <option *ngFor="let item of users" value="{{item.userId}}">
+                          <option *ngFor="let item of postUsers" value="{{item.userId}}">
                             {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                           </option>
                         </select>
@@ -2866,7 +2866,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   ==this.UserId )" class="m-l-5 form-control form-small form-select"
                         id='{{"defectAssigneTo"+postpone.jobPostponeId}}'>
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of postUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
