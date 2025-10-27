@@ -63,6 +63,7 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 // import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
+import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templates.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -93,7 +94,8 @@ import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.co
     MaxDetailsLineReqComponent,
     PMSDashboardComponent,
     // DefectPieChartComponent,
-    DefectChartflowComponent
+    DefectChartflowComponent,
+    PurchaseTemplatesComponent
   ],
   imports: [
     CommonModule,

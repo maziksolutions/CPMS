@@ -18,7 +18,8 @@
                     [(ngModel)]="searchTermGroup" (input)="dt2.filterGlobal($any($event.target).value, 'contains')" />
             </div>
         </div>
-        <div class="flex justify-content-end align-items-center" *ngIf="['Store', 'Spare'].includes(ComponentType)">
+        <div class="flex justify-content-end align-items-center"
+            *ngIf="['Store', 'Spare','Template'].includes(ComponentType)">
             <div class="input-group">
                 <input type="text" pInputText placeholder="Search...." class="form-control" [(ngModel)]="searchTermItem"
                     (input)="spareItemSearch($any($event.target).value)" />
@@ -28,6 +29,8 @@
             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search Clear"
             tooltipPosition="bottom" aria-label="" (click)="clearSearch()"><i
                 class="fa fa-solid fa-eraser"></i></button>
+        <button *ngIf="['Template'].includes(ComponentType)" type="button" class="btn btn-primary ms-1"
+            (click)="saveAll()">Add All</button>
     </div>
 </h4>
 <div class="scroll-wrapper" [ngSwitch]="ComponentType">
@@ -241,7 +244,7 @@
     <!-- End Here-->
 
     <!--  Store Cart Item Table Data Start Here-->
-    <div style="margin-top: 0.1rem; overflow-y: auto !important; overflow-x: auto !important;" *ngSwitchDefault>
+    <div style="margin-top: 0.1rem; overflow-y: auto !important; overflow-x: auto !important;" *ngSwitchCase="'Store'">
         <p-table [value]="storeItemDataSource" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
             [(selection)]="selectedStoreItems" dataKey="shipStoreId" [resizableColumns]="true" responsiveLayout="stack"
             scrollDirection="both"
@@ -346,10 +349,126 @@
         </p-table>
     </div>
     <!-- End Here-->
+
+    <!--  Template Item Table Data Start Here-->
+    <div style="margin-top: 0.2rem; margin-bottom: 1.5rem; overflow-y: auto !important; overflow-x: auto !important;"
+        *ngSwitchDefault>
+        <p-table [value]="itemsDatasource" [rowHover]="true" [scrollable]="true" scrollHeight="350px"
+            [(selection)]="selectedTemplate" dataKey="storeId" [resizableColumns]="true" responsiveLayout="stack"
+            table.scrollDirection="both"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines custom-table mb-3">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th pResizableColumn>
+                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th pSortableColumn="itemName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Item Name
+                            <p-columnFilter type="text" field="itemName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="itemName"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="groupName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Group Name
+                            <p-columnFilter type="text" field="groupName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="groupName"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="partNo" pResizableColumn pTooltip="IMPA Code" tooltipPosition="left">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            IMPA Code
+                            <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                            <p-sortIcon field="partNo"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="reqQty" pResizableColumn pTooltip="Required Quantity" tooltipPosition="left">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Req Qty
+                            <p-columnFilter type="text" field="reqQty" display="menu"></p-columnFilter>
+                            <p-sortIcon field="reqQty"></p-sortIcon>
+                        </div>
+                    </th>
+                    <th pSortableColumn="unit" pResizableColumn pTooltip="Unit" tooltipPosition="left">
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Unit
+                            <p-columnFilter type="text" field="unit" display="menu"></p-columnFilter>
+                            <p-sortIcon field="unit"></p-sortIcon>
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.itemName}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.itemName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.itemName}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.groupName}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.groupName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.groupName}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.partNo}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.partNo">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.partNo}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.reqQty}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.reqQty">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.reqQty ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td class="nowrap-off" pTooltip="{{data.unit}}" tooltipPosition="left">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.unit">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.unit ?? '-'}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+    <!-- End Here-->
 </div>
 <div class="footer bg-200">
     <div>
-        <div style="text-align: center;" class="float-start" *ngIf="['Store', 'Spare'].includes(ComponentType)">
+        <div style="text-align: center;" class="float-start"
+            *ngIf="['Store', 'Spare','Template'].includes(ComponentType)">
             <button (click)="firstPage()" [disabled]="currentPage === 1" class="border-0 btn btn-primary"><i
                     class="fas fa-angle-double-left"></i></button>
             <button (click)="prevPage()" [disabled]="currentPage === 1" class="border-0 btn btn-primary"><i

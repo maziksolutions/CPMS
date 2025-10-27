@@ -1,14 +1,24 @@
- <div class="modal-body mt-0">
+<div class="modal-body mt-0">
     <div class="mb-3 d-flex align-items-center" *ngIf="orderType === 'Spare' || orderType === 'Service'">
         <button class="btn btn-primary me-2" data-bs-placement="top" (click)="openModal('Component')">Component</button>
         <span class="text-muted">or</span>
         <button class="btn btn-primary ms-2" data-bs-placement="top" (click)="openModal('Spare')">Cart
             Item</button>
     </div>
-    <div class="mb-3 d-flex align-items-center" *ngIf="orderType === 'Store'">
-        <button class="btn btn-primary me-2" data-bs-placement="top" (click)="openModal('Group')">Store Group</button>
-        <span class="text-muted">or</span>
-        <button class="btn btn-primary ms-2" data-bs-placement="top" (click)="openModal('Store')">Cart
-            Item</button>
+    <div class="mb-3 d-flex flex-column align-items-center" *ngIf="orderType === 'Store'">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-primary me-2" data-bs-placement="top" (click)="openModal('Group')">
+                Store Group</button>
+            <span class="text-muted">or</span>
+            <fieldset class="form-group mb-0 flex-grow-1">
+                <select class="form-control form-small form-select" [(ngModel)]="templateId" required
+                    (change)="onTemplateChange($event)">
+                    <option value="0" selected disabled>Select Template</option>
+                    <option *ngFor="let item of  templateList" value="{{item.templateId}}">
+                        {{item.templateName | titlecase}}
+                    </option>
+                </select>
+            </fieldset>
+        </div>        
     </div>
 </div>

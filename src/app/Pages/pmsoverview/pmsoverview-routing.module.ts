@@ -27,6 +27,7 @@ import { VesselMaterialCreateComponent } from './vessel-material-create/vessel-m
 import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 // import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
 import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
+import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templates.component';
 
 const routes: Routes = [
   {
@@ -48,7 +49,7 @@ const routes: Routes = [
       { path: 'sep', component: SEPComponent, canActivate: [Guard] },
       { path: 'addSEP/:id/:vesselId', component: SepAddComponent, canActivate: [Guard] },
       { path: 'RequisitionTracking', component: PurchaseTrackingComponent, canActivate: [Guard] },
-      { path: 'Requisitionslist', component: RequisitionListComponent, canActivate: [Guard]},
+      { path: 'Requisitionslist', component: RequisitionListComponent, canActivate: [Guard] },
       { path: 'RequisitionsNew', component: RequisitionNewComponent, canActivate: [Guard] },
       {
         path: 'RequisitionsNew/:requisitionId',
@@ -58,7 +59,8 @@ const routes: Routes = [
       { path: 'MaterialReceiptNew/:id', component: MaterialReceiptComponent, canActivate: [Guard] },
       { path: 'vesselMaterialList', component: VesselMaterialListComponent, canActivate: [Guard] },
       { path: 'vesselMaterial/:id', component: VesselMaterialCreateComponent, canActivate: [Guard] },
-// { path: 'defectPieChartComponent', component: DefectPieChartComponent, canActivate: [Guard] },
+      { path: 'RequisitionTemplates', component: PurchaseTemplatesComponent, canActivate: [Guard] },
+      // { path: 'defectPieChartComponent', component: DefectPieChartComponent, canActivate: [Guard] },
 
       { path: 'pmsDashboardComponent/:id', component: PMSDashboardComponent, canActivate: [Guard] },
 
