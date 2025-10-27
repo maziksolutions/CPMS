@@ -190,6 +190,11 @@ export class SEPComponent {
   completedDefectCount: any;
   criticalOpenDefect: number = 0;
   criticalCloseDefectCount: number = 0; criticalOverdueDefectCount: number = 0; criticalCompletedDefectCount: number = 0; totalCriticalDefectCount: number = 0; totalDefectCount: number = 0;
+
+
+significantOpenDefect: number = 0;
+  significantCloseDefectCount: number = 0; significantCompletedDefectCount: number = 0; totalsignificantDefectCount: number = 0;
+
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
 
@@ -741,6 +746,12 @@ export class SEPComponent {
         this.criticalOverdueDefectCount = response.total.criticalOverdueDefectCount;
         this.criticalCompletedDefectCount = response.total.criticalCompletedDefectCount;
         this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
+
+        this.significantOpenDefect = response.total.significantOpenDefect;
+        this.significantCloseDefectCount = response.total.significantCloseDefectCount;
+        this.significantCompletedDefectCount = response.total.significantCompletedDefectCount;
+        this.totalsignificantDefectCount = response.total.totalSignificantDefectCount;
+
         this.ngxUiLoaderService.stop();
       });
   }

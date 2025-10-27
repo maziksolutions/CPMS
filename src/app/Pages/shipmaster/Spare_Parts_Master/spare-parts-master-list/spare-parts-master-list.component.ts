@@ -169,7 +169,7 @@ export class SparePartsMasterListComponent implements OnInit{
   
   
     loaddata(status: number) {
-      
+      this.isSearch=false;
       this.selection=[];
       if (this.Id !='0' && localStorage.getItem("searchCompany") != null) {
         
@@ -317,17 +317,27 @@ export class SparePartsMasterListComponent implements OnInit{
 
 
     generateExcel() {    
+      this.ngxUiLoaderService.start();
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
       this.sfm.excel.setValue('True');
       this.shipmasterService.GetShipSpareslist(this.searchForm.getRawValue())
       .subscribe((response) => {
+
+if(this.isSearch==true){
+  response.data=this.dataSource;
+}
+else{
+  response.data=response.data;
+}
+
         if (response.data.length == 0)
         this.swal.info('No data to Export');
       else
       this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
   
       });
+      this.ngxUiLoaderService.stop();
     }
     exportAsXLSX(data: any[]): void {
       var exceldata = data;
@@ -711,6 +721,7 @@ export class SparePartsMasterListComponent implements OnInit{
     this.ssfm.critical.setValue('');   
     this.ssfm.hazardous.setValue('');   
     this.ssfm.isOwnerEssential.setValue('');  
+    this.isSearch=false;
   this.loaddata(0);
   }
 

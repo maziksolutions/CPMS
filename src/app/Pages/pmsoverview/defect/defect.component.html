@@ -265,6 +265,24 @@
 
             </div>
           </li>
+
+<li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
+            <div class="form-inline">
+              <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Significant Defect Details ></h6>
+              <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp; -->
+              <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open -
+                {{this.significantOpenDefect}}</span>&nbsp;
+              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed -
+                {{this.significantCloseDefectCount}}</span>&nbsp;
+              <br>
+              <span class="badge rounded-pill badge-soft-success fw-normal"
+                style="font-size: 11px !important;">Completed - {{this.significantCompletedDefectCount}}</span>&nbsp;
+              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total -
+                {{this.totalsignificantDefectCount}}</span>
+
+            </div>
+          </li>
+
           <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
             <div class="form-inline">
               <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">OverDue Defect Details ></h6>
@@ -275,6 +293,7 @@
 
             </div>
           </li>
+          
         </ul>
       </div>
     </div>
@@ -1178,7 +1197,7 @@
                         <select class="m-l-5 form-control form-small form-select"
                           id='{{"defectAssigneTo"+item.defectId}}'>
                           <option value="" selected disabled>Select User</option>
-                          <option *ngFor="let item of users" value="{{item.userId}}">
+                          <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                             {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                           </option>
                         </select>
@@ -1298,7 +1317,7 @@
                       <select class="m-l-5 form-control form-small form-select" [(ngModel)]="firstApprover"
                         id='{{"defectAssigneTo"+item.defectId}}' [value]="item.firstApproverId">
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
@@ -1311,7 +1330,7 @@
                       <select class="m-l-5 form-control form-small form-select" [(ngModel)]="SecondApprover"
                         id='{{"defectAssigneToSeconnd"+item.defectId}}'>
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
@@ -1542,7 +1561,7 @@
                         class="m-l-5 form-control form-small form-select"
                         id='{{"defectAssigneTo"+postpone.defectPostponeId}}'>
                         <option value="" selected disabled>Select User</option>
-                        <option *ngFor="let item of users" value="{{item.userId}}">
+                        <option *ngFor="let item of posponeUsers" value="{{item.userId}}">
                           {{item.firstName | titlecase}} {{item.lastName | titlecase}}
                         </option>
                       </select>
