@@ -33,6 +33,7 @@ import { LoaderService } from 'src/app/services/Loader.service';
 import { OrderRefDirectPopUpComponent } from './Common/order-ref-direct-pop-up/order-ref-direct-pop-up.component';
 import { OrderRefPopUpComponent } from './Common/order-ref-pop-up/order-ref-pop-up.component';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { DocViewerComponent } from './Common/doc-viewer/doc-viewer.component';
 
 declare var $: any;
 declare let Swal, PerfectScrollbar: any;
@@ -3169,36 +3170,29 @@ ENDSEC;`;
       });
   }
 
-  showItemAttachment(filePath) {
-    if (filePath.indexOf(".") !== -1) {
-      window.open(environment.url + filePath);
-    }
-    else {
-      this.swal.info('No attachment found');
-    }
-    $('.tooltip').remove();
+  // showItemAttachment(filePath) {
+  //   if (filePath.indexOf(".") !== -1) {
+  //     window.open(environment.url + filePath);
+  //   }
+  //   else {
+  //     this.swal.info('No attachment found');
+  //   }
+  //   $('.tooltip').remove();
 
+  // }
 
-    // let parts: string[] = filePath.split('\\');
-    // let filename: string | undefined = parts.pop();
+showItemAttachment(filePath: string) {
+  const baseUrl = environment.url.endsWith('/') ? environment.url : environment.url + '/';
+  this.dialog.open(DocViewerComponent, {
+    width: '80%',
+    contentStyle: { 'max-height': '90vh', overflow: 'auto', padding: '0' },
+    styleClass: 'custom-dialog-container',  // ✅ this replaces panelClass
+    data: { filepath: baseUrl+filePath, filename: null },
+    closable: true,
+    showHeader: false 
+  });
+}
 
-    // if (filePath.indexOf(".") !== -1) {
-
-    //   this.requisitionService.DownloadReqAttach(filename)
-    //     .subscribe((response) => {
-    //       var bolb = new Blob([response], { type: response.type });
-    //       var a = document.createElement("a");
-    //       a.href = URL.createObjectURL(bolb);
-    //       a.download = filename || 'defaultFilename.txt';;
-    //       a.click();
-
-    //     })
-    // }
-    // else {
-    //   this.swal.info('No attachment found');
-    // }
-    // $('.tooltip').remove();
-  }
   //#endregion
 
   //#region Edit ROB Pop Up Modal

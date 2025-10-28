@@ -249,9 +249,12 @@
                   <tr>
                     <td class="px-3 py-2">
                       <div class="d-flex align-items-center gap-2">
-                        <a role="button" (click)="openAction(item)" pTooltip="Action Event Log" tooltipPosition="left">
+                        <a *ngIf="item.actionEventShow"  role="button" (click)="openAction(item)" pTooltip="Action Event Log" tooltipPosition="left">
                           <i class="fas fa-user-cog text-primary"></i>
                         </a>
+                        
+                         <a *ngIf="item.actionEventShow == false" style="padding-left: 1rem;"></a>
+
                         <span class="badge rounded-pill bg-200 text-primary">
                           {{ item.daysToComplete }} days
                         </span>
@@ -2029,7 +2032,7 @@
 
             <th pSortableColumn="download" pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">
-                Download
+                View
               </div>
             </th>
           </tr>
@@ -2068,7 +2071,7 @@
             <td>
               <a href="javascript:void(0)" [ngClass]="{'red': deletetooltip == 'UnArchive'}"
                 (click)="showItemAttachment(data.filePath)">
-                <i class="fas fa-download"></i>
+                <i class="far fa-file-alt"></i>
               </a>
             </td>
           </tr>
