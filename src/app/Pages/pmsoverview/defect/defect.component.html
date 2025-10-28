@@ -7,8 +7,9 @@
         <h5 class="mb-0 ">Defect Management</h5>
         <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
         <span class="btn-sm p-0">Defect Management</span>
-      </div></div>
-      <div class="row">
+      </div>
+    </div>
+    <div class="row">
       <!-- <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
         <div class="form-inline m-t-10">       
             <form [formGroup]="defectForm">          
@@ -85,7 +86,7 @@
             </form>          
         </div>
       </div> -->
-      
+
     </div>
   </div>
 </div>
@@ -112,251 +113,242 @@
 
           <div class="tab-pane fade active show" id="tab5" role="tabpanel">
 
-<div class="card px-3 py-2 mb-1 bg-500">
-  <div class="position-relative">
-    <div class="row">
-      <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
-        <div class="form-inline float-end">       
-            <form [formGroup]="defectForm">          
-             
-              <select class="form-control form-small form-select m-r-5" formControlName="significant"
-                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
-                <option selected="" value="All">All</option>
-                <option value="Significant">Significant</option>
-                <option value="Critical">Critical</option>
-                <option value="Both">Both</option>
-              </select>
+            <div class="card px-3 py-2 mb-1 bg-400">
+              <div class="position-relative">
+                <div class="row">
+                  <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
+                    <div class="form-inline float-end">
+                      <form [formGroup]="defectForm">
 
-              <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
-                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
-                <option selected="" value="All">All</option>
-                <option value="Open">Open</option>
-                <option value="Closed">Closed</option>
-                <option value="Completed">Completed</option>
-              </select>
-              <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
-                (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
-                <option selected="" value="All">All</option>
-                <option value="OverDue">OverDue</option>
-                <option value="Not OverDue">Not OverDue</option>
-              </select>
-              <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
-                (change)="loadDataDefectToStatus($any($event.target).value)" style="width: 160px;">
-                <option selected="" value="0">Active Data</option>
-                <option value="1">Archive Data</option>
-                <option value="2">All Data</option>
-              </select>
-              <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
-              
-              <input type="text" class="form-control form-small" formControlName="keyword"
-                (keydown.enter)="applyFilterDefect()" placeholder="Search"
-                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-                   <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom"
-                (click)="applyFilterDefect()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
-                type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
-                  class="fa fa-search" aria-hidden="true"></i></button>
-           
-                       
-              <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                (click)="clearSearchInputDefect()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)" (click)="openModalPostponeDefect()"
-                pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
-                aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+                        <select class="form-control form-small form-select m-r-5" formControlName="significant"
+                          (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="All">All</option>
+                          <option value="Significant">Significant</option>
+                          <option value="Critical">Critical</option>
+                          <option value="Both">Both</option>
+                        </select>
 
-                <button type="button" class="btn btn-primary form-small m-r-3 " data-bs-toggle="tooltip"
-                data-bs-placement="top" href="javascript:void(0)" title="" (click)="AddDefect()"
-                data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
-              
-                <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'" class="btn btn-danger form-small m-r-3"
-                type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
-                tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-white"></i></a>
-              
-                <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5 " type="button"
-                data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top" pTooltip="UnArchive"
-                tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>
-             
-                <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="btn btn-primary m-r-5 " type="button"
-                data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top" pTooltip="UnArchive"
-                tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>           
+                        <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
+                          (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="All">All</option>
+                          <option value="Open">Open</option>
+                          <option value="Closed">Closed</option>
+                          <option value="Completed">Completed</option>
+                        </select>
+                        <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
+                          (change)="loadDefectData($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="All">All</option>
+                          <option value="OverDue">OverDue</option>
+                          <option value="Not OverDue">Not OverDue</option>
+                        </select>
+                        <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
+                          (change)="loadDataDefectToStatus($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="0">Active Data</option>
+                          <option value="1">Archive Data</option>
+                          <option value="2">All Data</option>
+                        </select>
+                        <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
+
+                        <input type="text" class="form-control form-small" formControlName="keyword"
+                          (keydown.enter)="applyFilterDefect()" placeholder="Search"
+                          style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                        <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom"
+                          (click)="applyFilterDefect()"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
+                            class="fa fa-search" aria-hidden="true"></i></button>
 
 
-              <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
-                data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                (click)="generateExcelDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+                        <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                          data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                          (click)="clearSearchInputDefect()" aria-label=""><i
+                            class="fa fa-solid fa-eraser"></i></button>
+                        <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)"
+                          (click)="openModalPostponeDefect()" pTooltip="Postpone Defect" tooltipPosition="bottom"
+                          type="button" data-bs-toggle="modal" aria-expanded="false"><i
+                            class="fa fa-calendar-times"></i></a>
 
-                  <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapseTile" aria-expanded="true" aria-controls="collapseTile"
-                pTooltip="Defect Statistics" tooltipPosition="bottom"><i class="fas fa-chart-line"></i></button>
-              <!-- <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
+                        <button type="button" class="btn btn-primary form-small m-r-3 " data-bs-toggle="tooltip"
+                          data-bs-placement="top" href="javascript:void(0)" title="" (click)="AddDefect()"
+                          data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
+
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'"
+                          class="btn btn-danger form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                          (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom"
+                          aria-label=""><i class="fas fa-trash text-white"></i></a>
+
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5 "
+                          type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top"
+                          pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash-restore text-white"></i></a>
+
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="btn btn-primary m-r-5 "
+                          type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top"
+                          pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash-restore text-white"></i></a>
+
+
+                        <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                          (click)="generateExcelDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+
+                        <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true"
+                          aria-controls="collapseTile" pTooltip="Defect Statistics" tooltipPosition="bottom"><i
+                            class="fas fa-chart-line"></i></button>
+                        <!-- <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
                               aria-label=""><i
                                  class="fas fa-eye-slash"></i></a>
                                  <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Unhide Defect" tooltipPosition="bottom"  (click)="UnHideDefects()"
                               aria-label=""><i
                                  class="fa fa-eye"></i></a> -->
 
-            </form>          
-        </div>
-      </div>
-      <div *ngIf="this.activeTab=='tab6'" class="col-lg-9">
-        <form [formGroup]="searchForm">
-          <div class="form-inline float-end m-t-10">
-            <div class="float-end form-inline">
-              <input type="text" class="form-control form-small" (keydown.enter)="applyFilterDefctPostpone()"
-                formControlName="keyword" placeholder="Search"
-                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-              <button class="btn btn-primary form-small m-r-5" (click)="applyFilterDefctPostpone()"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom" aria-label=""><i
-                  class="fa fa-search" aria-hidden="true"></i></button>
-              <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                (click)="clearSearchInputDefectPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                (click)="generateExcelPostponeDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
-              <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)"
-                pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneDefectsApprove()"
-                type="button"><i class="fas fa-check-square"></i></a>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<div *ngIf="this.activeTab!='tab6'" class="accordion-collapse collapse mb-3" id="collapseTile"
-  aria-labelledby="heading1" data-bs-parent="#accordionExample">
-  <div class="accordion-body p-0">
-    <div class="card">
-      <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-2.png);">
-      </div>
-      <div class="card-body p-0" style="padding: 0 !important;">
-        <ul class="mb-0 list-unstyled">
-          <li class="alert mb-0 rounded-0 py-2 px-3 border-top border-x-0 border-top-0">
-            <div class="form-inline">
-              <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Defect Details ></h6>
-              <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.overdueDefectCount}}</span>&nbsp; -->
-              <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open -
-                {{this.openDefectCount}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed -
-                {{this.closeDefectCount}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-success fw-normal"
-                style="font-size: 11px !important;">Completed - {{this.completedDefectCount}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total -
-                {{this.totalDefectCount}}</span>
-            </div>
-          </li>
-          <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
-            <div class="form-inline">
-              <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Critical Defect Details ></h6>
-              <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp; -->
-              <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open -
-                {{this.criticalOpenDefect}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed -
-                {{this.criticalCloseDefectCount}}</span>&nbsp;
-              <br>
-              <span class="badge rounded-pill badge-soft-success fw-normal"
-                style="font-size: 11px !important;">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total -
-                {{this.totalCriticalDefectCount}}</span>
-
-            </div>
-          </li>
-
-<li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
-            <div class="form-inline">
-              <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Significant Defect Details ></h6>
-              <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp; -->
-              <span class="badge rounded-pill badge-soft-success fw-normal" style="font-size: 11px !important;">Open -
-                {{this.significantOpenDefect}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Closed -
-                {{this.significantCloseDefectCount}}</span>&nbsp;
-              <br>
-              <span class="badge rounded-pill badge-soft-success fw-normal"
-                style="font-size: 11px !important;">Completed - {{this.significantCompletedDefectCount}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-info fw-normal" style="font-size: 11px !important;">Total -
-                {{this.totalsignificantDefectCount}}</span>
-
-            </div>
-          </li>
-
-          <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
-            <div class="form-inline">
-              <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">OverDue Defect Details ></h6>
-              <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue -
-                {{this.overdueDefectCount}}</span>&nbsp;
-              <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Critical
-                Overdue - {{this.criticalOverdueDefectCount}}</span>
-
-            </div>
-          </li>
-          
-        </ul>
-      </div>
-    </div>
-    <!-- <div class="row g-3 mb-1">
-        <div class="col-sm-6 col-md-6">
-          <div class="card" >
-            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);"> </div>
-            <div class="card-body">
-              <div class="row flex-between-center mt-2">
-                <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2"> Defect Details</h6>                 
-                </div>
-              </div> 
-                <div class="col-auto form-inline mt-2">
-                  <h6 class="mb-md-0 mb-lg-2"> Defect Details</h6>  
-                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
-                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.openDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.closeDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.completedDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-6">
-          <div class="card" >
-            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
-            <div class="card-body">
-              <div class="row flex-between-center mt-2">
-                <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Critical Defect Details</h6>                 
-                </div>
-              </div>
-                <div class="col-auto form-inline mt-2">   
-                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Critical Defect Details</h6>                
-                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp;
-                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.criticalOpenDefect}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.criticalCloseDefectCount}}</span>&nbsp;
-                  <br>
-                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
-                  
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-  </div>
-</div>
-
-
-
-            <!-- <div class="row">
-                  <div class="col-xl-6 col-lg-12">
-                        <h4 class="card-title proper-case">Defect Management</h4>
+                      </form>
                     </div>
-                    </div> -->
-            <!-- <hr class="mb-0"> -->
-            <!-- <p-table #tblDefect [value]="dataSourceDefect"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="20"
-                        responsiveLayout="stack"
-                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                         [(selection)]="selectionDefect" 
-                        > -->
+                  </div>
+                  <div *ngIf="this.activeTab=='tab6'" class="col-lg-9">
+                    <form [formGroup]="searchForm">
+                      <div class="form-inline float-end m-t-10">
+                        <div class="float-end form-inline">
+                          <input type="text" class="form-control form-small"
+                            (keydown.enter)="applyFilterDefctPostpone()" formControlName="keyword" placeholder="Search"
+                            style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                          <button class="btn btn-primary form-small m-r-5" (click)="applyFilterDefctPostpone()"
+                            style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                            data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
+                            tooltipPosition="bottom" aria-label=""><i class="fa fa-search"
+                              aria-hidden="true"></i></button>
+                          <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                            (click)="clearSearchInputDefectPostpone()" aria-label=""><i
+                              class="fa fa-solid fa-eraser"></i></button>
+                          <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                            data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                            (click)="generateExcelPostponeDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+                          <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)"
+                            pTooltip="Approve or Reject Postpone" tooltipPosition="bottom"
+                            (click)="openPostPoneDefectsApprove()" type="button"><i class="fas fa-check-square"></i></a>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="accordion-collapse collapse mb-3 mt-4" id="collapseTile" aria-labelledby="heading1"
+              data-bs-parent="#accordionExample">
+              <div class="accordion-body p-0">
+                <div class="row g-3 mb-1">
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Defect Details
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning"> Open: {{openDefectCount}}</span> &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 11px !important;">Closed: {{closeDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 11px !important; ">Completed: {{completedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Critical Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalCriticalDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning"> Open: {{criticalOpenDefect}}</span>
+                            &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 11px !important;">Closed: {{criticalCloseDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 11px !important; ">Completed: {{criticalCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Significant Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalsignificantDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning"> Open: {{significantOpenDefect}}</span>
+                            &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 11px !important;">Closed: {{significantCloseDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 11px !important; ">Completed: {{significantCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Overdue Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{overdueDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-danger"> Critical:
+                              {{criticalOverdueDefectCount}}</span> &nbsp;
+
+                            <span class="badge rounded-pill badge-soft-danger fw-normal float-end"
+                              style="font-size: 11px !important; ">Significant:
+                              {{significantCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+
 
             <p-table #tblDefect [value]="dataSourceDefect" [rowHover]="true" [scrollable]="true"
               scrollHeight="calc(100vh - 200px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
@@ -501,12 +493,12 @@
                       <i class="fas fa-eye-slash" aria-hidden="true"></i></a>
 
 
-                      <span pTooltip="Critical Defect" *ngIf="data.isCritical==true" aria-hidden="true"
-                      tooltipPosition="bottom" class="m-r-3"> <i class="fas fa-exclamation-triangle text-warning font-12"></i> </span>
+                    <span pTooltip="Critical Defect" *ngIf="data.isCritical==true" aria-hidden="true"
+                      tooltipPosition="bottom" class="m-r-3"> <i
+                        class="fas fa-exclamation-triangle text-warning font-12"></i> </span>
 
                     <span *ngIf="data.isSignificant==true" aria-hidden="true" pTooltip="Significant Defect"
-                      tooltipPosition="bottom"> <i
-                        class="fas fa-exclamation-circle text-warning font-12"></i></span>                   
+                      tooltipPosition="bottom"> <i class="fas fa-exclamation-circle text-warning font-12"></i></span>
                   </td>
                   <td>
                     <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>
@@ -578,34 +570,36 @@
           <div class="tab-pane fade" id="tab6" role="tabpanel">
 
 
-<div class="card px-3 py-2 mb-1  bg-500">
-  <div class="position-relative">
-    <div class="row">
-      <div *ngIf="this.activeTab=='tab6'" class="col-lg-12">
- <form [formGroup]="searchForm">
-          <div class="form-inline float-end">
-              <input type="text" class="form-control form-small" (keydown.enter)="applyFilterDefctPostpone()"
-                formControlName="keyword" placeholder="Search"
-                style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-              <button class="btn btn-primary form-small m-r-5" (click)="applyFilterDefctPostpone()"
-                style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom" aria-label=""><i
-                  class="fa fa-search" aria-hidden="true"></i></button>
-              <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-                (click)="clearSearchInputDefectPostpone()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-              <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip"
-                data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
-                (click)="generateExcelPostponeDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
-              <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)"
-                pTooltip="Approve or Reject Postpone" tooltipPosition="bottom" (click)="openPostPoneDefectsApprove()"
-                type="button"><i class="fas fa-check-square"></i></a>
-          </div>
-        </form>
-      </div>
-    </div>
-    </div>
-    </div>
+            <div class="card px-3 py-2 mb-1  bg-500">
+              <div class="position-relative">
+                <div class="row">
+                  <div *ngIf="this.activeTab=='tab6'" class="col-lg-12">
+                    <form [formGroup]="searchForm">
+                      <div class="form-inline float-end">
+                        <input type="text" class="form-control form-small" (keydown.enter)="applyFilterDefctPostpone()"
+                          formControlName="keyword" placeholder="Search"
+                          style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                        <button class="btn btn-primary form-small m-r-5" (click)="applyFilterDefctPostpone()"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search"
+                          tooltipPosition="bottom" aria-label=""><i class="fa fa-search"
+                            aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                          data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                          (click)="clearSearchInputDefectPostpone()" aria-label=""><i
+                            class="fa fa-solid fa-eraser"></i></button>
+                        <a class="btn m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                          (click)="generateExcelPostponeDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+                        <a class="btn btn-primary m-r-5" *ngIf="rights?.postponeApproval" href="javascript:void(0)"
+                          pTooltip="Approve or Reject Postpone" tooltipPosition="bottom"
+                          (click)="openPostPoneDefectsApprove()" type="button"><i class="fas fa-check-square"></i></a>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <p-table #tblDefectPostpone [value]="postponeDefectsDataSource" [rowHover]="true" [scrollable]="true"
               scrollHeight="calc(100vh - 200px)" dataKey="defectPostponeId" [resizableColumns]="true" [rows]="200"
