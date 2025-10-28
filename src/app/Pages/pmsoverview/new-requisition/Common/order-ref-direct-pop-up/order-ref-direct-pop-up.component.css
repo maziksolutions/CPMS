@@ -132,6 +132,10 @@
     overflow: hidden;
 }
 
+::ng-deep .custom-swal {
+    z-index: 13000 !important;
+}
+
 
 /* ::ng-deep .p-datatable thead th {
     position: sticky;

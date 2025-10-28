@@ -4,6 +4,7 @@ import { OrderRefDirectPopUpComponent } from '../order-ref-direct-pop-up/order-r
 import { CustomDialogConfig } from 'src/app/Pages/Models/response-model';
 import { FooterComponent } from '../footer';
 import { Footer } from 'primeng/api';
+import { LoaderService } from 'src/app/services/Loader.service';
 
 
 let dialogRef: DynamicDialogRef;
@@ -17,11 +18,15 @@ export class OrderRefPopUpComponent implements OnInit {
   orderType: string; componentType: string; orderTypeId: number; selectedCartItems: any; vesselId: any
   dataSourceTree: any; groupTableSourceTree: any; groupTableDataSource: any[]; storeItemDataSource: any[]
   spareItemDataSource: any[]; selectedComponentIds: any; selectedGrpId: any; selectedGroups: any
-  selectedComIds: any; selectedAccountCode: any; itemData: any; savedIds: string = '';
+  selectedComIds: any; selectedAccountCode: any; itemData: any; savedIds: string = ''; templateId: any = '0';
+  templateList: any[] = []; template: any;
 
-  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, public dialog: DialogService,) { }
+  constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, public dialog: DialogService,
+    private loaderService: LoaderService
+  ) { }
 
-  ngOnInit(): void {    
+  ngOnInit(): void {
+    debugger
     const data = this.config.data
     this.orderType = data.orderType
     this.orderTypeId = data.orderTypeId
@@ -38,6 +43,7 @@ export class OrderRefPopUpComponent implements OnInit {
     this.selectedAccountCode = data.selectedAccountCode
     this.itemData = data.selectedItems
     this.savedIds = data.savedIds
+    this.templateList = data.templates
   }
 
   openModal(type: string) {
@@ -57,7 +63,6 @@ export class OrderRefPopUpComponent implements OnInit {
         }
       );
     } else if (type === 'Group') {
-
       dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
         width: '100vh',
         modal: true,
@@ -72,7 +77,6 @@ export class OrderRefPopUpComponent implements OnInit {
         }
       });
     } else if (type === 'Spare') {
-
       dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
         width: '800px',
         header: "Cart Items",
@@ -86,7 +90,6 @@ export class OrderRefPopUpComponent implements OnInit {
         }
       });
     } else if (type === 'Store') {
-
       dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
         width: '800px',
         header: "Cart Items",
@@ -97,6 +100,19 @@ export class OrderRefPopUpComponent implements OnInit {
           modalTitle: "Order Reference", componentType: type, savedIds: this.savedIds,
           storeTableData: this.storeItemDataSource, orderTypeId: this.orderTypeId,
           selectedCartItems: this.selectedCartItems, selectedAccountCode: this.selectedAccountCode
+        }
+      });
+    }
+    else if (type === 'Template') {
+      dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
+        width: '800px',
+        header: "Template Items",
+        styleClass: 'StoreDialog',
+        contentStyle: { "max-height": "800px", "overflow": "auto" },
+        baseZIndex: 10000,
+        data: {
+          modalTitle: "Order Reference", componentType: type, savedIds: this.savedIds, orderType: this.orderType,
+          templateId: this.templateId, orderTypeId: this.orderTypeId, template: this.template
         }
       });
     }
@@ -112,6 +128,12 @@ export class OrderRefPopUpComponent implements OnInit {
         this.ref.close();
       }
     })
+  }
+
+  onTemplateChange(event: any) {
+    this.templateId = event.target.value;
+    this.template = this.templateList.find(i => i.templateId === parseInt(this.templateId))
+    this.openModal('Template')
   }
 
   closeModal(): void {

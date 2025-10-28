@@ -50,27 +50,24 @@ export class RequisitionService {
     return this.httpClient.get<any[]>(`${this.linkurl}GetRequisitionMasterWithVessel/${vesselId}/${status}`, httpOptions);
   }
 
-
   archiveRequisitionMaster(Requisition: any[]): Observable<string> {
-
     return this.httpClient.post<string>(`${this.linkurl}archiveRequisitionMaster/`, Requisition, httpOptions);
   }
-
 
   unarchiveRequisitionMaster(Requisition: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}UnarchiveRequisitionMaster/`, Requisition, httpOptions);
   }
 
-  GetRequisitionMasterList(formData): Observable<any> {    
+  GetRequisitionMasterList(formData): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
 
-     return this.httpClient.get<any[]>(`${this.linkurl}RequisitionMasterLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+    return this.httpClient.get<any[]>(`${this.linkurl}RequisitionMasterLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
       &Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&targetLoc=${formData.targetLoc}
       &category=${formData.category}&isOpen=${formData.isOpen}&fromDate=${formData.fromDate}&toDate=${formData.toDate}&hazCri=${formData.hazCri}
       &assignee=${formData.assignee}&excel=${formData.excel}&isTemp=${formData.isTemp}&ColumnName=${formData.columnName}
       &department=${formData.department}&categorySearch=${formData.categorySearch}`, { headers: updatedHeaders });
-   }
+  }
 
   getOrderTypeById(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getOrderTypeById/' + id, httpOptions)
@@ -92,8 +89,6 @@ export class RequisitionService {
       .pipe(catchError(this.handleError))
   }
 
-
-
   // Add New unit
   addRequisitionByCartItems(formData): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
@@ -106,7 +101,6 @@ export class RequisitionService {
     return this.httpClient.post<any>(this.linkurl + 'addRequisitionMaster', formData, { headers: updatedHeaders })
       .pipe(catchError(this.handleError));
   }
-
 
   archiveOrderType(jobType: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveOrderType/`, jobType, httpOptions);
@@ -195,6 +189,7 @@ export class RequisitionService {
       keyword: formData.keyword,
       vesselId: formData.vesselId,
       ids: formData.ids,
+      orderReferenceType: formData.orderReferenceType,
       excludedItemIds: excludedItemIds,
       reqId: formData.reqId
     };
@@ -596,8 +591,58 @@ export class RequisitionService {
   ExistItemsStoreDirect(data: any[]): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}existItemsStoreDirect/`, data, httpOptions);
   }
-
   //#END TEMP ITEM
+
+  //#region  Purchase Templates
+  GetPurchaseTemplates(vesselId): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}getPurchaseTemplates/${vesselId}`, httpOptions)
+      .pipe(catchError(this.handleError))
+  }
+  GetPurchaseTemplatePaginator(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    const payload = {
+      pageNumber: formData.pageNumber,
+      pageSize: formData.pageSize,
+      status: formData.status,
+      keyword: formData.keyword,
+      reqId: 0
+    };
+
+    return this.httpClient.post<any[]>(`${this.linkurl}getPurchaseTemplatePaginator`, payload, { headers: updatedHeaders });
+  }
+  addPurchaseTemplate(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addPurchaseTemplate', formData)
+      .pipe(catchError(this.handleError));
+  }
+  getStoresByKeyword(formData): Observable<any> {
+    return this.httpClient.post<any[]>(`${this.linkurl}getStoresByKeyword`, formData, httpOptions);
+  }
+  ArchivePurchaseTemplate(data: any[]): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}archivePurchaseTemplate/`, data, httpOptions);
+  }
+  //#endregion
+
+  //#region  Purchase Templates Items
+  GetPurchaseTemplateItemPaginator(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+
+    return this.httpClient.post<any[]>(`${this.linkurl}getPurchaseTemplateItemPaginator`, formData, { headers: updatedHeaders });
+  }
+  AddPurchaseTemplateItem(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addPurchaseTemplateItem', formData)
+      .pipe(catchError(this.handleError));
+  }
+  UpdatePurchaseTemplateItem(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'updatePurchaseTemplateItem', formData)
+      .pipe(catchError(this.handleError));
+  }
+  ArchiveTemplateItems(data: any[]): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}archivePurchaseTemplateItems/`, data, httpOptions);
+  }
+  getGroupData(query: string) {
+    return this.httpClient.get<any[]>(`${this.linkurl}searchGroupData/${query}`, httpOptions);
+  }
+  //#endregion
 
   MaxLoadDetail(status: any) {
     this.HiteStatus.next(status);

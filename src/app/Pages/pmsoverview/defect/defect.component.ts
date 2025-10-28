@@ -42,7 +42,7 @@ import { PaginatorState } from 'primeng/paginator';
     SimplePagination: string; SimplePaginationByCard: string;
    
     totalDefectCount:number=0;totalCriticalDefectCount:number=0;
-    viewDate: Date = new Date();files: any;   
+    viewDate: Date = new Date();files: any;   totalsignificantDefectCount:number=0;
     postponePageTotalSearch: number;
     viewDate1: Date = new Date();   
     colorChange: string; colorChangeYellow: string;
@@ -182,6 +182,7 @@ import { PaginatorState } from 'primeng/paginator';
     InProgresDefect: any;
     inProgresDefectCount: any;
     completedDefectCount:number=0;criticalOpenDefect:number=0;criticalCloseDefectCount:number=0;criticalOverdueDefectCount:number=0;criticalCompletedDefectCount:number=0;
+    significantOpenDefect:number=0;significantCloseDefectCount:number=0;significantCompletedDefectCount:number=0;
     dataSourceDefectPostpone:any[];
     postReasons: any;
 
@@ -743,6 +744,13 @@ import { PaginatorState } from 'primeng/paginator';
         this.criticalOverdueDefectCount = response.total.criticalOverdueDefectCount;
         this.criticalCompletedDefectCount = response.total.criticalCompletedDefectCount;
         this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
+
+this.significantOpenDefect = response.total.significantOpenDefect;
+        this.significantCloseDefectCount = response.total.significantCloseDefectCount;
+        this.significantCompletedDefectCount = response.total.significantCompletedDefectCount;
+        this.totalsignificantDefectCount = response.total.totalSignificantDefectCount;
+
+
          this.ngxUiLoaderService.stop();
         });
         this.ngxUiLoaderService.stop();

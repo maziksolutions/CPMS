@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-declare let Swal:any;
+declare let Swal: any;
 @Injectable({
   providedIn: 'root'
 })
@@ -17,25 +17,25 @@ export class SwalToastService {
   });
   constructor() { }
 
-  success(message:string){
+  success(message: string) {
     this.toast.fire({
-      icon:'success',
-      title:message
+      icon: 'success',
+      title: message
     })
-      }
-      error(message:string){
-        this.toast.fire({
-          icon:'error',
-          title:message
-        })
-      }
-      info(message:string){
-        this.toast.fire({
-          icon:'info',
-          title:message
-        })
-      }
-   warning(message: string) {
+  }
+  error(message: string) {
+    this.toast.fire({
+      icon: 'error',
+      title: message
+    })
+  }
+  info(message: string) {
+    this.toast.fire({
+      icon: 'info',
+      title: message
+    })
+  }
+  warning(message: string) {
     this.toast.fire({
       icon: 'warning',
       title: message,
@@ -44,27 +44,38 @@ export class SwalToastService {
     });
   }
 
-      infoPopUp(message:string){
-        Swal.fire({
-          title:'Alert!',
-          text: message,
-          showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-          },
-          hideClass: {
-            popup: 'animate__animated animate__fadeOutUp'
-          }
-        })
+  infoPopUp(message: string) {
+    Swal.fire({
+      title: 'Alert!',
+      text: message,
+      showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+      },
+      hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
       }
-      erroalert()  
-      {  
-        Swal.fire({  
-          icon: 'error',  
-          title: 'Oops...',  
-          text: 'Something went wrong!',  
-          footer: '<a href>Why do I have this issue?</a>'  
-        })  
-      } 
-
+    })
+  }
+  erroalert() {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Something went wrong!',
+      footer: '<a href>Why do I have this issue?</a>'
+    })
+  }
+  showMessage(message: string, type: 'success' | 'error' | 'info' | 'warning' = 'success') {
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon: type,
+      title: message,
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      background: '#fff',
+      color: '#333'
+    })
+  }
 
 }

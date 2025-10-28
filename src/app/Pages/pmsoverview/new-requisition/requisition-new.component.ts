@@ -21,15 +21,13 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
-import { ReqItemsModel } from '../../Models/reqItems-model';
+import { ReqItemsModel, TemplateItemsModel } from '../../Models/reqItems-model';
 import { saveAs } from 'file-saver';
 import { DropdownFilterOptions } from 'primeng/dropdown';
 import { RightsModel } from '../../Models/page-rights';
 import { PurchaseLinkNavEnum, moduleEnum } from '../../Shared/rights-enum';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { WorkflowService } from 'src/app/services/workflow.service';
-import { GroupTemplateTree, response } from '../../Models/response-model';
-import { TreeNode } from 'primeng/api';
 import { Keys } from '../../Shared/localKeys';
 import { LoaderService } from 'src/app/services/Loader.service';
 import { OrderRefDirectPopUpComponent } from './Common/order-ref-direct-pop-up/order-ref-direct-pop-up.component';
@@ -79,52 +77,23 @@ export interface Port {
   providers: [DialogService]
 })
 export class RequisitionNewComponent implements OnInit, OnDestroy {
-  @ViewChild('ActionEventLogTable') ActionEventLogTable !: Table;
-  makers: any;
+  @ViewChild('ActionEventLogTable') ActionEventLogTable !: Table; makers: any;
   flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
   @ViewChild('fileInputs') fileInput: ElementRef;
   @ViewChild('tableWrapper', { static: false }) tableWrapper!: ElementRef;
   RequisitionForm: FormGroup; serviceTypeForm: FormGroup; jobListForm: FormGroup; isRequisitionApproved: boolean = false;
-  temporaryNumber: any;
-  AddTempItemSpare: FormGroup;
-  AddTempItemStore: FormGroup;
-  TempItemRejectForm: FormGroup;
-  TempStoreItemRejectForm: FormGroup;
-  SpareAddRejectForm: FormGroup;
-  StoreAddRejectForm: FormGroup;
-  GroupAddForm: FormGroup;
+  temporaryNumber: any; AddTempItemSpare: FormGroup; AddTempItemStore: FormGroup; TempItemRejectForm: FormGroup;
+  TempStoreItemRejectForm: FormGroup; SpareAddRejectForm: FormGroup; StoreAddRejectForm: FormGroup; GroupAddForm: FormGroup;
 
-  serviceObject: any = {}; isEditMode = false;
-  //ng prime
-  leftTableDataSource: any[] = [];
-  selectedLeftTableItems: any[] = [];
-  rightTableDataSource: any[] = [];
-  selectedRightTableItems: any[] = [];
-  dt2: Table;
-  itemDataSource: any[];
-  selectedItems: any[]; AttachlistwithID: any;
-  dt3: Table; selectedItemIndex: number = -1; listViewItems: any;
-  spareItemDataSource: any[];
-  storeItemDataSource: any[];
-  attachmentdataSource: any[];
-  selectionattachment: any[];
-  dt4: Table;
-  //end
-  dialogDisplay: boolean = false; isUserChange: boolean = false;
-  codeAccount: any;
-  ReqData: any;
-  fileToUpload: File; fileUrl;
-  myFiles: string[] = [];
-  listOfFiles: any[] = [];
-  FileName: string = "Choose file";
-  fileList: File[] = [];
-  requisitionWithIDAutoSave: any;
-  attachmenttypelist: any;
-  myPlaceholder: string = 'Select Port/Country';
-  tempGroupItemPlaceHolder = 'Select Group Name';
-  PlaceholderSpare: string = 'Search Spare Item';
-  PlaceholderSpareHierarchy: string = 'Search Hierarchy';
-  PlaceholderComponent: string = 'Search Ship Component';
+  serviceObject: any = {}; isEditMode = false; leftTableDataSource: any[] = []; selectedLeftTableItems: any[] = [];
+  rightTableDataSource: any[] = []; selectedRightTableItems: any[] = []; dt2: Table; itemDataSource: any[];
+  selectedItems: any[]; AttachlistwithID: any; dt3: Table; selectedItemIndex: number = -1; listViewItems: any;
+  spareItemDataSource: any[]; storeItemDataSource: any[]; attachmentdataSource: any[]; selectionattachment: any[];
+  dt4: Table; dialogDisplay: boolean = false; isUserChange: boolean = false; codeAccount: any; ReqData: any;
+  fileToUpload: File; fileUrl; myFiles: string[] = []; listOfFiles: any[] = []; FileName: string = "Choose file";
+  fileList: File[] = []; requisitionWithIDAutoSave: any; attachmenttypelist: any; myPlaceholder: string = 'Select Port/Country';
+  tempGroupItemPlaceHolder = 'Select Group Name'; PlaceholderSpare: string = 'Search Spare Item';
+  PlaceholderSpareHierarchy: string = 'Search Hierarchy'; PlaceholderComponent: string = 'Search Ship Component';
   PlaceholderStore: string = 'Search Store Item';
 
   portList: Port[] | undefined; filteredPorts: string | undefined = ''; selectedPort: any | undefined;
@@ -136,19 +105,16 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   finalHeader: string; finallyHeader: any; requisitionFullData: any; documentHeader: string; filteredOrderTypes: any
   itemData: any[] = []; pageNumber = 1; cartItemId: string = ''; itemdata: any; serviceTypeDataSource: any[];
   location = environment.location; items: ReqItemsModel[] = []; headabb: string; headCode: string; GetItemId: any; userData: any;
-  myItemFiles: any[] = []; fileItemToUpload: File; fileItemUrl; listItemOfFiles: any[] = [];
-  fileItemList: File[] = []; modalTarget: string = '';
-  modal: string = ''; displayDialog: boolean = false; showRobPopUp: boolean = false; dataStockReconciliation: any[] = []; type: any
-  updateAttachment: boolean = false; updateAttachmentName: any; updateAttachmentDescription: any;
-  updateAttachmentTypeId: any; selectedGroup: any | undefined; filteredGroups: string | undefined = ''; GroupList: Group[] | undefined;
-  selectGroup: any; savedIds: string = ''; unitmasterlist: any; descriptionData: any[] = []; isDescription: boolean = false;
-  itemrows: number = 20; rights: any; AutoSaveEditDisabled: boolean = false; fileDes: string; AccountCodeList: any; selectedIds: any;
-  selectedGroups: any; selectedComIds: any; selectedComponentIds: any; vesselId: any; Itemflag: number = 0; serviceflag: number = 0;
-  selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any; scrollHeight: string = '';
-  rowsPerPageOptions: number[] = [200, 400, 600, 1000]; itemPageNumber: number = 0; itemRow: number = 200; ItemPaginationForm: FormGroup;
-  departmentlist: any[];
-  FitlerDetailLineData: string = 'all';
-  MaxDetailstatus: any;
+  myItemFiles: any[] = []; fileItemToUpload: File; fileItemUrl; listItemOfFiles: any[] = []; fileItemList: File[] = [];
+  modalTarget: string = ''; modal: string = ''; displayDialog: boolean = false; showRobPopUp: boolean = false;
+  dataStockReconciliation: any[] = []; type: any; updateAttachment: boolean = false; updateAttachmentName: any;
+  updateAttachmentDescription: any; updateAttachmentTypeId: any; selectedGroup: any | undefined; filteredGroups: string | undefined = '';
+  GroupList: Group[] | undefined; selectGroup: any; savedIds: string = ''; unitmasterlist: any; descriptionData: any[] = [];
+  isDescription: boolean = false; itemrows: number = 20; rights: any; AutoSaveEditDisabled: boolean = false; fileDes: string;
+  AccountCodeList: any; selectedIds: any; selectedGroups: any; selectedComIds: any; selectedComponentIds: any; vesselId: any;
+  Itemflag: number = 0; serviceflag: number = 0; selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any;
+  scrollHeight: string = ''; rowsPerPageOptions: number[] = [200, 400, 600, 1000]; itemPageNumber: number = 0; itemRow: number = 200;
+  ItemPaginationForm: FormGroup; departmentlist: any[]; FitlerDetailLineData: string = 'all'; MaxDetailstatus: any;
   showTimeline: boolean = false;
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
@@ -173,102 +139,36 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     { name: 'Remarks', tooltip: 'Remarks', index: 19 },
   ];
 
-  modifiycolumnList: any;
-  WorkQueueTransition: any;
-  WorkQueueTransitionRole: any;
-  WorkFlowForm: FormGroup;
-  selected: any;
-  userName: string;
-  userFulldata: any;
-  RequisitionLog: any;
-  ApproveRight: boolean = false;
-  RejectRight: boolean = false;
-  CancelRight: boolean = false;
-  WorkQueueTransManual: any[] = [];
-  HideTransationAfterManual: boolean = false;
-  transationRight: boolean = false;
-  ViewRFQButton: boolean = false;
-  DraftIconView: boolean = false;
-  ReviewIcon: boolean = false;
-  ApproveIcon: boolean = false;
-  RejectIcon: boolean = false;
-  workflow: number;
-  DocHeader: number;
-  TempHeaderView: boolean = false;
-  FinalHeaderView: boolean = false;
-  WorkQueueTransApprove: any[] = [];
-  WorkQueueTransReject: any[] = [];
-  ShowTransationAction: boolean = false;
-  WorkQueueTransAction: any[];
-  HideTransationBeforeManual: boolean = true;
-  WorkQueueTransCancel: any[] = [];
-  AssigneeDateHide: boolean = true;
-  ActionStatus: any;
-  WQTransitiondata: any;
-  GetTranstion: any[];
-  ShowUserName: boolean = false;
-  DescriptionName: any;
-  WorkQueueTransCreate: any[] = [];
-  RTOFileshow: boolean = false;
-  ViewRFQPage: boolean = false;
-  vesselName: string;
+  modifiycolumnList: any; WorkQueueTransition: any; WorkQueueTransitionRole: any; WorkFlowForm: FormGroup; selected: any; userName: string;
+  userFulldata: any; RequisitionLog: any; ApproveRight: boolean = false; RejectRight: boolean = false; CancelRight: boolean = false;
+  WorkQueueTransManual: any[] = []; HideTransationAfterManual: boolean = false; transationRight: boolean = false; workflow: number;
+  ViewRFQButton: boolean = false; DraftIconView: boolean = false; ReviewIcon: boolean = false; ApproveIcon: boolean = false;
+  RejectIcon: boolean = false; DocHeader: number; TempHeaderView: boolean = false; FinalHeaderView: boolean = false;
+  WorkQueueTransApprove: any[] = []; WorkQueueTransReject: any[] = []; ShowTransationAction: boolean = false; WorkQueueTransAction: any[];
+  HideTransationBeforeManual: boolean = true; WorkQueueTransCancel: any[] = []; AssigneeDateHide: boolean = true; ActionStatus: any;
+  WQTransitiondata: any; GetTranstion: any[]; ShowUserName: boolean = false; DescriptionName: any; WorkQueueTransCreate: any[] = [];
+  RTOFileshow: boolean = false; ViewRFQPage: boolean = false; vesselName: string; TempItemsForm: FormGroup; TempStoreItemsForm: FormGroup;
+  tempItemsStore: any[] = []; officeItemApprovel: any[]; ReqItems: number; WQTTargetData: any; CreateRFQTargetDate: string;
 
-  TempItemsForm: FormGroup;
-  TempStoreItemsForm: FormGroup;
-  tempItemsStore: any[] = [];
-  officeItemApprovel: any[];
-  ReqItems: number;
-  WQTTargetData: any;
-  CreateRFQTargetDate: string;
-
-  ItemspageNumber: number = 0;
-  Itemspage: number = 1;
-  Itemsrows: number = 20;
-  ItemsearchForm: FormGroup;
-  MaxAssigneedate: string;
-  undisabled: boolean = false;
-
-  selectedComp: { componentId: number, componentCode: string }[] = [];
+  ItemspageNumber: number = 0; Itemspage: number = 1; Itemsrows: number = 20; ItemsearchForm: FormGroup; MaxAssigneedate: string;
+  undisabled: boolean = false; selectedComp: { componentId: number, componentCode: string }[] = [];
   selectedShipComp: { shipComponentId: number, shipComponentName: string }[] = [];
   selectedShipSpareAssembly: { shipSpareAssemblyId: number, spareAssembly: string }[] = [];
   selectedHierarchy: { componentId: number, componentCode: string }[] = [];
   selectedrejectShipComp: { shipComponentId: number, shipComponentName: string }[] = [];
   RejectShipSpareAssembly: { shipSpareAssemblyId: number, spareAssembly: string }[] = [];
-  filteredComponent: any;
-  filteredSpare: any[] = [];
-  selectedSpareItem: { shipSpareId: number, inventoryName: string }[] = [];
-  // selectedStoreItem: { shipStoreId: number, inventoryName: string }[] = [];
-  SelectedGroupData: { groupId: number; groupName: string; }[] = [];
-  ShipStoreMasterList: any;
-  filteredStore: any[];
-  ShipComponentData: any;
-  filteredShipComponent: any[];
-  addModalOfficeItem: boolean = false;
-  rejectModalOfficeItem: boolean = false;
-  rejectSpareAdd: boolean = false;
-  formattedComponentNames: string;
-  filteredHierarchy: any[];
-  selectedSpareAssembly: any[];
-  RejectShipComponent: any;
-  TempItemIcon: boolean = false;
-  tempItemGroupTree: any[];
-  groupTreeVisible: boolean = false;
-  selectedNode: any = null;
-  addModalOfficeStoreItem: boolean = false;
-  rejectModalOfficeStoreItem: boolean = false;
-  rejectStoreAdd: boolean = false;
-  selectedstore: any[];
-  selectedIndexRejectSpareAdd: any;
-  selectedStoreVal: any;
-  VesselId: string | null;
-  private attachmentAvailableSubject = new BehaviorSubject<boolean>(false);
-  attachmentAvailable$ = this.attachmentAvailableSubject.asObservable();
-  attachment: boolean = false; displayRemarks: boolean = false; remarkList: any[] = [];
-  currentUser: any; FullNameUser: string = '';
-  ShowIcon: boolean = false; rfqId: number = 0;
-  attachmentModalVisible: boolean = false;
-  isAttachmentButtonVisible: boolean = false; addItemsPopUp: boolean = false;
-  isOfficeUser: boolean = false; freezReq: boolean = false;
+  filteredComponent: any; filteredSpare: any[] = []; selectedSpareItem: { shipSpareId: number, inventoryName: string }[] = [];
+  SelectedGroupData: { groupId: number; groupName: string; }[] = []; ShipStoreMasterList: any; filteredStore: any[];
+  ShipComponentData: any; filteredShipComponent: any[]; addModalOfficeItem: boolean = false;
+  rejectModalOfficeItem: boolean = false; rejectSpareAdd: boolean = false; formattedComponentNames: string; filteredHierarchy: any[];
+  selectedSpareAssembly: any[]; RejectShipComponent: any; TempItemIcon: boolean = false; tempItemGroupTree: any[];
+  groupTreeVisible: boolean = false; selectedNode: any = null; addModalOfficeStoreItem: boolean = false;
+  rejectModalOfficeStoreItem: boolean = false; rejectStoreAdd: boolean = false; selectedstore: any[]; selectedIndexRejectSpareAdd: any;
+  selectedStoreVal: any; VesselId: string | null; private attachmentAvailableSubject = new BehaviorSubject<boolean>(false);
+  attachmentAvailable$ = this.attachmentAvailableSubject.asObservable(); attachment: boolean = false;
+  displayRemarks: boolean = false; remarkList: any[] = []; currentUser: any; FullNameUser: string = '';
+  ShowIcon: boolean = false; rfqId: number = 0; attachmentModalVisible: boolean = false;
+  isAttachmentButtonVisible: boolean = false; addItemsPopUp: boolean = false; isOfficeUser: boolean = false; freezReq: boolean = false;
   isAssigneeUser: boolean = false; lockAll: boolean = false; modifiyServiceColumnList: any; expandedRows = {};
 
   ServiceHeaderName: { name: string, tooltip: string, index: number }[] = [
@@ -287,23 +187,12 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   currentPage: number = 1; pageTotal: number = 0; totalRecords: number = 0; filteredData: any[] = [];
   pageSizeOptions: number[] = [20, 50, 100]; fullData: any; selectedComponentItems: any[] = []; currentIds: string = '';
   pageSize: number = 20; totalItems: number = 0; purchaseUrl: string; fullItemsDatasource: any[] = []; filterItemsData: any[] = [];
-  filterPageTotal: number = 0; tableVisible: boolean = true;
+  filterPageTotal: number = 0; tableVisible: boolean = true; isTemplateSelected: boolean = false;
 
-
-  ExistTempItem: boolean = false;
-  TempFilterData: any;
-  selectedExistItem: any[];
-  TempExist: boolean = false;
-  ExistItemValue: any[] = [];
-  MaxDetaildisplay: any = false;
-  TempAddRight: any;
-  CategoryType: any;
-  fullTransitionRole: any;
-
-  Actionshow: boolean = false;
-  ReqActionData: any[] = [];
-  selectedReqLog: any;
-  selectedAction: string = "Create";
+  ExistTempItem: boolean = false; TempFilterData: any; selectedExistItem: any[]; TempExist: boolean = false; ExistItemValue: any[] = [];
+  MaxDetaildisplay: any = false; TempAddRight: any; CategoryType: any; fullTransitionRole: any; Actionshow: boolean = false;
+  ReqActionData: any[] = []; selectedReqLog: any; selectedAction: string = "Create"; purchaseTemplates: any[] = [];
+  templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any;
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -312,7 +201,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     private shipmasterService: ShipmasterService, private requisitionService: RequisitionService,
     private datePipe: DatePipe, private typemasterService: TypemasterService, private sanitizer: DomSanitizer, private http: HttpClient,
     private unitmasterservice: UnitmasterService, private routeService: RouteService, private workflowservice: WorkflowService,
-    private loaderService: LoaderService,private exportExcelService: ExportExcelService,
+    private loaderService: LoaderService, private exportExcelService: ExportExcelService,
   ) { }
   ngOnDestroy(): void {
     this.displayValue = ''
@@ -346,20 +235,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.loadMaker();
     this.loadReqItemModifyColumn();
     this.loadData(0);
-    // this.Loadgroup();
-    // this.LoadComponent();
-    // this.LoadStore();
-    // this.LoadSpare();
 
     this.fillattachmenttype();
-    // this.sortItems();
     this.sideNavService.setActiveComponent(true);
-
-    // this.RequisitionForm.get('delivery')?.valueChanges.subscribe((headerValue) => {
-    //   if (headerValue && headerValue.delInfoId === 0) {
-    //     // this.autoSave('delivery');
-    //   }
-    // });
 
     this.WorkFlowForm = this.fb.group({
       workFlowId: [0],
@@ -404,7 +282,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       description: [''],
       vesselId: [],
       requisitionId: [],
-      workflowStatus:[],
+      workflowStatus: [],
     });
 
     this.TempItemsForm = this.fb.group({
@@ -484,9 +362,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       pageSize: [this.Itemsrows],
       status: ['0'],
       keyword: [''],
+      orderReferenceType: [''],
       vesselId: [''],
       reqId: [''],
       componentId: [''],
+      templateId: ['0'],
       ids: ['']
     });
 
@@ -507,10 +387,23 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   get Isfm() { return this.ItemsearchForm.controls };
   get Ipfm() { return this.ItemPaginationForm.controls };
 
+  loadTemplates(vesselId) {
+    this.requisitionService.GetPurchaseTemplates(vesselId).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          this.purchaseTemplates = res.data
+        } else {
+          this.purchaseTemplates = []
+        }
+      }
+    })
+  }
+
   ngAfterViewInit() {
     if (this.targetLoc == 'Vessel') {
       this.vesselId = environment.vesselId;
       this.loadData(0);
+      this.loadTemplates(this.vesselId)
     }
     else {
       this.vesselId = localStorage.getItem('searchVessel');
@@ -518,6 +411,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.selectedVesselId = this.vesselId
         const formPart = this.RequisitionForm.get('header');
         formPart?.setValue({ vesselId: this.vesselId })
+        this.loadTemplates(this.vesselId)
       } else {
         this.selectedVesselId = '0'
       }
@@ -546,18 +440,15 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     commentControl?.updateValueAndValidity();
   }
 
-  
+
 
   openAction(data) {
-    
     this.selectedReqLog = data;
-    
-    this.requisitionService.GetReqActionData(data,this.selectedAction).subscribe(response => {
-      
+    this.requisitionService.GetReqActionData(data, this.selectedAction).subscribe(response => {
       if (response.status == true) {
         this.ReqActionData = response.data.map(item => ({
-                           ...item, addedDate: item.addedDate ? new Date(item.addedDate) : null
-                         }));
+          ...item, addedDate: item.addedDate ? new Date(item.addedDate) : null
+        }));
         this.Actionshow = true;
         this.showTimeline = false;
       }
@@ -578,29 +469,29 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.selectedAction = "Create";
   }
 
-onActionChange(event: any) {
-  this.selectedAction = event.target.value;
-  this.openAction(this.selectedReqLog);
-}
-
-generateActionExcel(){
-
- if (!this.ReqActionData || this.ReqActionData.length === 0) {
-    this.swal.info('No data to Export');
-    return;
+  onActionChange(event: any) {
+    this.selectedAction = event.target.value;
+    this.openAction(this.selectedReqLog);
   }
 
-  // paginator se current page ka data nikaalna
-  const start = this.ActionEventLogTable.first ?? 0;             // current page start index
-  const end = start + (this.ActionEventLogTable.rows ?? 20);     // current page size
-  const currentPageData = this.ReqActionData.slice(start, end);
+  generateActionExcel() {
 
-  if (currentPageData.length === 0) {
-    this.swal.info('No data on current page to Export');
-    return;
+    if (!this.ReqActionData || this.ReqActionData.length === 0) {
+      this.swal.info('No data to Export');
+      return;
+    }
+
+    // paginator se current page ka data nikaalna
+    const start = this.ActionEventLogTable.first ?? 0;             // current page start index
+    const end = start + (this.ActionEventLogTable.rows ?? 20);     // current page size
+    const currentPageData = this.ReqActionData.slice(start, end);
+
+    if (currentPageData.length === 0) {
+      this.swal.info('No data on current page to Export');
+      return;
+    }
+    this.exportActionAsXLSX(currentPageData);
   }
-  this.exportActionAsXLSX(currentPageData);
-}
 
   exportActionAsXLSX(data: any[]): void {
 
@@ -613,7 +504,7 @@ generateActionExcel(){
     }
 
     let Showdata = data.map(item => ({
-      'Page / Table Name': item.pageName +" ("+(item.tableName)+") ",
+      'Page / Table Name': item.pageName + " (" + (item.tableName) + ") ",
       'Actions': item.actions,
       'Column Name': item.columnName,
       'Old Value': item.oldValue == "Empty" ? '-' : item.oldValue,
@@ -711,7 +602,6 @@ generateActionExcel(){
   }
 
   initForm(): void {
-
     this.RequisitionForm = this.fb.group({
       header: this.fb.group({
         requisitionId: [0],
@@ -897,10 +787,8 @@ generateActionExcel(){
       })
   }
   LoadProjectnameAndcodeInEditMode() {
-
     this.purchaseService.getProjectNCForReq(0)
       .subscribe(response => {
-
         if (this.selectedVesselId != "0") {
           const Vesselset = this.RequisitionForm.get('header')
           if (Vesselset) {
@@ -914,24 +802,27 @@ generateActionExcel(){
       })
   }
   LoadProjectnameAndcode() {
-
     if (!this.reqId) {
       this.purchaseService.getProjectNCForReq(0)
         .subscribe(response => {
-
-          if (this.selectedVesselId != "0") {
+          if (this.selectedVesselId !== "0") {
             const Vesselset = this.RequisitionForm.get('header')
             if (Vesselset) {
               Vesselset.value.vesselId = this.selectedVesselId
             }
             this.projectnameAndcode = response.data.filter(i => i.projectName !== 'Dispatch');
-            if (this.defaultOrderType.length > 0)
+            if (this.defaultOrderType.length > 0) {
               this.getCartItems(this.defaultOrderType)
+              this.loadTemplates(this.selectedVesselId)
+            }
+            // this.loadTemplates(this.selectedVesselId)
           }
           else {
             this.projectnameAndcode = response.data.filter(i => i.projectName !== 'Dispatch');
-            if (this.defaultOrderType.length > 0)
+            if (this.defaultOrderType.length > 0) {
               this.getCartItems(this.defaultOrderType)
+              this.loadTemplates(this.vesselId)
+            }
           }
         })
     }
@@ -964,17 +855,15 @@ generateActionExcel(){
         // this.loadGroupsComponent()
         let Type = 'Store';
         this.getCartItems(Type)
+        if (this.selectedVesselId) {
+          this.loadTemplates(this.selectedVesselId)
+        }
       }
       this.RequisitionForm.get('header')?.patchValue({ orderReference: '' });
       this.cdr.markForCheck();
       if (this.headsite === 'V') {
         this.headCode = this.Vessels.filter(x => x.vesselId === parseInt(this.selectedVesselId)).map(x => x.vesselCode);
       }
-
-      // Update document header element
-      // const documentHeaderElement = document.getElementById('documentHeader') as HTMLHeadingElement;
-      // documentHeaderElement.innerHTML = `<i class="fas fa-radiation text-danger"></i><i class="fas fa-exclamation-triangle text-danger"></i> REQ – ${this.headsite} – ${this.headCode} – ${this.headabb} – ${this.currentyear} – ${this.headserialNumber}`;
-      // documentHeaderElement.innerHTML = ` REQ – ${this.headsite} – ${this.headCode} – ${this.headabb} – ${this.currentyear} – ${this.temporaryNumber}`;
       this.autoSave('header')
     })
   }
@@ -1058,7 +947,6 @@ generateActionExcel(){
   // }
 
   search($event: any) {
-
     this.typemasterService.loadautodata($event.query).subscribe(
       (response) => {
         this.selected = response;
@@ -1116,13 +1004,17 @@ generateActionExcel(){
 
   //#region Order Description Pop Up 
   openModal() {
+    debugger
+    if (this.reqId > 0) {
+      if (this.requisitionFullData.isTemplateSelected) {
+        this.swal.error('You have already selected templates. Modifications are not allowed once templates are added.')
+        return
+      }
+    }
     const orderType = this.defaultOrderType[0]
     if (orderType != undefined) {
       if (!this.isDescription) {
         if (orderType === 'Spare' || orderType === 'Service') {
-          // const isSpareDataEmpty = this.spareItemDataSource?.length === 0;
-          // if (orderType === 'Spare') {
-          // if (isSpareDataEmpty) {
           dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
             width: '800px',
             header: "Component Description",
@@ -1135,74 +1027,45 @@ generateActionExcel(){
               savedIds: this.savedIds, vesselId: this.selectedVesselId
             }
           });
-          // } else {
-          //   const selectedCartItems = this.itemDataSource
-          //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
-          //     width: '20vw',
-          //     header: "Order Description",
-          //     contentStyle: { "overflow": "auto" },
-          //     styleClass: 'customDialog',
-          //     baseZIndex: 10000,
-          //     data: {
-          //       orderType: orderType, spareTableData: this.spareItemDataSource, selectedComponentIds: this.selectedIds,
-          //       componentType: 'Component', dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId,
-          //       selectedCartItems: selectedCartItems, display: this.dialogDisplay = true, selectedComIds: this.selectedComponentIds,
-          //       selectedAccountCode: this.selectedAccountCode, selectedItems: this.itemdata, savedIds: this.savedIds,
-          //       vesselId: this.selectedVesselId
-          //     }
-          //   });
-          // }
-          // } else if (orderType === 'Service') {
-          //   // if (isSpareDataEmpty) {
-          //   dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
-          //     width: '800px',
-          //     header: "Component Description",
-          //     contentStyle: { "overflow": "auto" },
-          //     baseZIndex: 10000,
-          //     styleClass: 'dynamicDialog',
-          //     data: {
-          //       componentType: 'Component', orderType: orderType, selectedComponentIds: this.selectedIds, selectedItems: this.itemdata,
-          //       dataSourceTree: this.componentTreeData, orderTypeId: this.selectedOrderTypeId, selectedComIds: this.selectedComponentIds,
-          //       savedIds: this.savedIds, vesselId: this.selectedVesselId
-          //     }
-          //   });
-          // }
         } else {
-          // const isStoreDataEmpty = this.storeItemDataSource.length === 0;
-          // if (isStoreDataEmpty) {
-          dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
-            width: '100vh',
-            modal: true,
-            header: "Group Description",
-            styleClass: 'dynamicDialog',
-            baseZIndex: 1,
-            data: {
-              componentType: 'Group', orderType: orderType, vesselId: this.selectedVesselId, selectedGroups: this.selectedGroups,
-              groupTableData: this.groupTreeData, orderTypeId: this.selectedOrderTypeId, selectedGrpId: this.saveValue,
-              savedIds: this.savedIds
-            }
-          });
-          // } else {
-          //   const selectedCartItems = this.itemDataSource
-          //   dialogRef = this.dialog.open(OrderRefPopUpComponent, {
-          //     width: '20vw',
-          //     header: "Order Description",
-          //     contentStyle: { "max-height": "80vh", "overflow": "auto" },
-          //     styleClass: 'customDialog',
-          //     baseZIndex: 10000,
-          //     data: {
-          //       orderType: orderType, groupTableData: this.groupTreeData, vesselId: this.selectedVesselId,
-          //       storeTableData: this.storeItemDataSource, orderTypeId: this.selectedOrderTypeId, selectedAccountCode: this.selectedAccountCode,
-          //       selectedCartItems: selectedCartItems, selectedGrpId: this.saveValue, selectedGroups: this.selectedGroups, savedIds: this.savedIds
-          //     }
-          //   });
-          // }
+          const isTemplateEmpty = this.reqId > 0 ? true : this.purchaseTemplates.length === 0;
+          if (isTemplateEmpty) {
+            dialogRef = this.dialog.open(OrderRefDirectPopUpComponent, {
+              width: '100vh',
+              modal: true,
+              header: "Group Description",
+              styleClass: 'dynamicDialog',
+              baseZIndex: 1,
+              data: {
+                componentType: 'Group', orderType: orderType, vesselId: this.selectedVesselId, selectedGroups: this.selectedGroups,
+                groupTableData: this.groupTreeData, orderTypeId: this.selectedOrderTypeId, selectedGrpId: this.saveValue,
+                savedIds: this.savedIds
+              }
+            });
+          } else {
+            debugger
+            dialogRef = this.dialog.open(OrderRefPopUpComponent, {
+              width: '28vw',
+              header: "Order Description",
+              contentStyle: { "max-height": "80vh", "overflow": "auto" },
+              styleClass: 'customDialog',
+              baseZIndex: 10000,
+              data: {
+                orderType: orderType, groupTableData: this.groupTreeData, vesselId: this.selectedVesselId,
+                orderTypeId: this.selectedOrderTypeId, selectedAccountCode: this.selectedAccountCode,
+                templates: this.purchaseTemplates, selectedGrpId: this.saveValue, selectedGroups: this.selectedGroups,
+                savedIds: this.savedIds
+              }
+            });
+          }
         }
       }
     }
     dialogRef.onClose.subscribe(result => {
+      debugger
       if (result.result === 'success') {
         const data = result.dataToSend
+        console.log(data)
         if (data.savedIds !== '') {
           this.savedIds = data.savedIds
         }
@@ -1213,9 +1076,12 @@ generateActionExcel(){
           }
           // this.displayValue = ''
           //this.saveValue = ''
-
-          this.orderReferenceType = data.orderReferenceType;
-          this.AccountCodeList = data.accountCodeList
+          if (data.orderReferenceType === 'Template') {
+            this.orderReferenceType = data.orderReferenceType;
+          } else {
+            this.orderReferenceType = data.orderReferenceType;
+            this.AccountCodeList = data.accountCodeList
+          }
           if (data.orderReferenceType === 'Component' || data.orderReferenceType === 'Spare') {
             this.requisitionService.getComponentDisplayIds(data.saveValue).pipe(
               switchMap(res1 => {
@@ -1274,6 +1140,7 @@ generateActionExcel(){
           else {
             this.displayValue = data.displayValue;
           }
+          debugger
           // this.saveValue = data.saveValue;          
           const orderType = data.defaultOrderType
           if (orderType !== 'Service') {
@@ -1292,6 +1159,12 @@ generateActionExcel(){
               this.requisitionService.getGroupsIds(this.saveValue).subscribe(res => {
                 this.selectedGroups = res.data
               })
+              this.autoSave('header')
+            } else if (data.orderReferenceType === 'Template') {
+              this.saveValue = data.saveValue
+              this.isTemplateSelected = true
+              this.templateItems = [];
+              this.templateItems = data.cartItems
               this.autoSave('header')
             }
           }
@@ -1328,6 +1201,7 @@ generateActionExcel(){
   getReqData(id) {
     this.requisitionService.getRequisitionById(id)
       .subscribe(response => {
+        debugger
         this.saveValue = ''; this.savedIds = ''
         const requisitionData = response.data;
         const formPart = this.RequisitionForm.get('header');
@@ -1336,6 +1210,7 @@ generateActionExcel(){
         this.approvestatus = requisitionData.approvedReq;
         this.finallyHeader = requisitionData.documentHeader;
         this.vesselId = requisitionData.vesselId;
+        this.loadTemplates(this.vesselId)
         this.requisitionFullData = response.data;
         this.orderReferenceType = requisitionData.orderReferenceType
         this.saveValue = requisitionData.orderReference
@@ -1368,51 +1243,71 @@ generateActionExcel(){
           );
         } else if (requisitionData.orderReferenceType === 'Group' || requisitionData.orderReferenceType === 'Store') {
           apiCalls.push(this.requisitionService.getGroupsIds(this.saveValue));
+        } else if (requisitionData.orderReferenceType === 'Template') {
+          // No API call — handled locally
+          this.handleTemplateProcess(requisitionData);
         }
 
-        forkJoin(apiCalls).subscribe({
-          next: result => {
-            if (['Component', 'Spare'].includes(requisitionData.orderReferenceType)) {
-              const [displayComponentRes, componentDisplayIdsRes] = result;
-              this.handleComponentData(displayComponentRes, componentDisplayIdsRes, requisitionData);
-            } else if (requisitionData.orderReferenceType === 'Group' || requisitionData.orderReferenceType === 'Store') {
-              this.handleGroupData(result[0]);
-            }
-            if (!['Component', 'Spare'].includes(requisitionData.orderReferenceType)) {
-              this.displayValue = requisitionData.descriptionData
-            }
-
-            // Load delivery info and order type data
-            this.loadDeliveryInfo();
-            this.loadOrderTypeByEditReq().subscribe({
-              next: res => {
-                this.filteredOrderTypes = res;
-
-                setTimeout(() => {
-                  this.selectedOrderTypeId = requisitionData.orderTypeId;
-                  this.defaultOrderType = this.filteredOrderTypes
-                    .filter(x => x.orderTypeId === parseInt(this.selectedOrderTypeId))
-                    .map(x => x.defaultOrderType);
-
-                  if (['Spare', 'Service'].includes(this.defaultOrderType[0])) {
-                    this.LoadShipCompnent();
-                    this.getCartItems(this.defaultOrderType);
-                    this.loadServiceModifyColumn();
-                  } else if (this.defaultOrderType[0] === 'Store') {
-                    this.getCartItems(this.defaultOrderType);
-                  }
-                  formPart?.patchValue(this.mapFormData(requisitionData));
-                }, 100);
-              },
-              error: (err) => {
-                console.error(err);
+        if (apiCalls.length > 0) {
+          forkJoin(apiCalls).subscribe({
+            next: result => {
+              debugger
+              if (['Component', 'Spare'].includes(requisitionData.orderReferenceType)) {
+                const [displayComponentRes, componentDisplayIdsRes] = result;
+                this.handleComponentData(displayComponentRes, componentDisplayIdsRes, requisitionData);
+              } else if (requisitionData.orderReferenceType === 'Group' || requisitionData.orderReferenceType === 'Store') {
+                this.handleGroupData(result[0]);
               }
-            });
-          },
-          error: (error) => {
-            console.error(error);
-          }
-        })
+              if (!['Component', 'Spare'].includes(requisitionData.orderReferenceType)) {
+                this.displayValue = requisitionData.descriptionData
+              }
+
+              // Load delivery info and order type data
+              this.loadDeliveryInfo();
+              this.loadOrderTypeByEditReq().subscribe({
+                next: res => {
+                  this.filteredOrderTypes = res;
+                  setTimeout(() => {
+                    this.selectedOrderTypeId = requisitionData.orderTypeId;
+                    this.defaultOrderType = this.filteredOrderTypes
+                      .filter(x => x.orderTypeId === parseInt(this.selectedOrderTypeId))
+                      .map(x => x.defaultOrderType);
+
+                    if (['Spare', 'Service'].includes(this.defaultOrderType[0])) {
+                      this.LoadShipCompnent();
+                      this.getCartItems(this.defaultOrderType);
+                      this.loadServiceModifyColumn();
+                    } else if (this.defaultOrderType[0] === 'Store') {
+                      this.getCartItems(this.defaultOrderType);
+                    }
+                    formPart?.patchValue(this.mapFormData(requisitionData));
+                  }, 100);
+                },
+                error: (err) => {
+                  console.error(err);
+                }
+              });
+            },
+            error: (error) => {
+              console.error(error);
+            }
+          })
+        } else {
+          this.loadDeliveryInfo();
+          this.loadOrderTypeByEditReq().subscribe({
+            next: res => {
+              this.filteredOrderTypes = res;
+              setTimeout(() => {
+                this.selectedOrderTypeId = requisitionData.orderTypeId;
+                this.defaultOrderType = this.filteredOrderTypes
+                  .filter(x => x.orderTypeId === parseInt(this.selectedOrderTypeId))
+                  .map(x => x.defaultOrderType);
+                formPart?.patchValue(this.mapFormData(requisitionData));
+              }, 100);
+            },
+            error: (err) => console.error(err)
+          });
+        }
 
         this.reqId = requisitionData.requisitionId;
         this.selectedVesselId = requisitionData.vesselId;
@@ -1423,6 +1318,12 @@ generateActionExcel(){
           this.loadServiceType(0);
         }
       });
+  }
+  handleTemplateProcess(requisitionData: any) {
+    debugger;
+    this.displayValue = requisitionData.descriptionData || [];
+    // this.template = requisitionData.templateName || 'Default Template';
+    this.isTemplateSelected = requisitionData.isTemplateSelected;
   }
   setApprovalStatus(approvestatus: string) {
     if (this.workflow == 0) {
@@ -1461,7 +1362,6 @@ generateActionExcel(){
   }
   handleGroupData(groupDataRes: any) {
     if (groupDataRes.status) {
-
       this.selectedGroups = groupDataRes.data;
     }
   }
@@ -1562,13 +1462,11 @@ generateActionExcel(){
     return Array.from(uniqueNames);
   }
   getUniqueSerialNo(serialNo) {
-
     const data = serialNo.split(',');
     const uniqueNames = new Set(data);
     return Array.from(uniqueNames);
   }
   updatePagination(data: any[]) {
-    
     this.filteredData = data;
     this.totalRecords = data.length;
     this.pageTotal = Math.ceil(this.totalRecords / this.pageSize);
@@ -1576,11 +1474,13 @@ generateActionExcel(){
     this.paginateData();
   }
   getSpareItems(itemType: string, ids: any, reqId: number) {
+    debugger
     this.Isfm.pageNumber.setValue(this.currentPage);
     this.Isfm.pageSize.setValue(this.pageSize);
     this.Isfm.vesselId.setValue(this.selectedVesselId)
     this.Isfm.ids.setValue(ids)
     this.Isfm.reqId.setValue(reqId)
+    this.Isfm.orderReferenceType.setValue(this.orderReferenceType)
     let excludedItemIds;
     if (this.rightTableDataSource.length > 0) {
       excludedItemIds = this.rightTableDataSource.map(item => item.itemsId).join(',');
@@ -1603,7 +1503,7 @@ generateActionExcel(){
           this.loaderService.setLoadingStatus(false);
         }
       });
-    } else if (['Store', 'Group'].includes(itemType)) {
+    } else if (['Store', 'Group', 'Template'].includes(itemType)) {
       this.requisitionService.getGroupsInfo(this.ItemsearchForm.value, excludedItemIds).subscribe({
         next: res => {
           this.totalItems = res.total;
@@ -1627,12 +1527,21 @@ generateActionExcel(){
 
   ItemclearSearchInput() {
     this.Isfm.keyword.setValue('');
-    this.ItemApplyFilter()
+    if (this.orderReferenceType !== 'Template') {
+      this.ItemApplyFilter()
+    } else {
+      this.leftTableDataSource = this.selectedLeftTableItems = []
+      this.totalItems = this.pageTotal = 0
+    }
   }
 
   ItemApplyFilter() {
     if (this.reqId) {
       this.Itemspage = 1; this.ItemspageNumber = 0;
+      if (this.orderReferenceType === 'Template') {
+        this.Isfm.templateId.setValue('0')
+        this.currentIds = '0'
+      }
       this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
     }
   }
@@ -1807,6 +1716,7 @@ generateActionExcel(){
     this.loadItemsData(this.Itemflag);
   }
   loadItemsData(status: number) {
+    debugger
     this.loaderService.setLoadingStatus(true)
     this.selectedItems = []
     if (status == 1) {
@@ -1832,6 +1742,7 @@ generateActionExcel(){
     if (this.reqId)
       this.requisitionService.getItemsInfoByPaginator(this.ItemPaginationForm.value).subscribe({
         next: response => {
+          debugger
           this.itemDataSource = [];
           this.fullItemsDatasource = [];
           this.cdr.detectChanges();
@@ -1879,17 +1790,32 @@ generateActionExcel(){
   //#endregion
 
   //#region Items Pop Up view 
+  onTemplateChange(event: any) {
+    debugger
+    const id = event.target.value;
+    if (this.reqId) {
+      this.currentPage = 1;
+      let selectedItemsData: any[] = []
+      this.selectedComponentItems = selectedItemsData;
+      this.currentIds = id
+      this.Isfm.keyword.setValue('')
+      this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
+    }
+  }
   clearItemsDialogBox() {
     this.selectedComponentName = [];
+    this.Isfm.keyword.setValue('')
   }
   onPageSizeChange() {
     this.currentPage = 1;
     this.pageTotal = Math.ceil(this.totalItems / this.pageSize);
-    this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
+    if (this.currentIds !== '0')
+      this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
   }
   firstPage() {
     this.currentPage = 1; // Set current page to 1
-    this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
+    if (this.currentIds !== '0')
+      this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
   }
   prevPage() {
     if (this.currentPage > 1) {
@@ -1905,7 +1831,8 @@ generateActionExcel(){
   }
   lastPage() {
     this.currentPage = this.pageTotal;
-    this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
+    if (this.currentIds !== '0')
+      this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
   }
   formatPageNumber(currentPage: number, pageTotal: number): number {
     return pageTotal === 0 ? 0 : currentPage;
@@ -1916,14 +1843,16 @@ generateActionExcel(){
     const pagedData = this.fullData.slice(start, end);
     if (['Spare', 'Component'].includes(this.orderReferenceType)) {
       this.leftTableDataSource = pagedData;
-    } else if (['Store', 'Group'].includes(this.orderReferenceType)) {
+    } else if (['Store', 'Group', 'Template'].includes(this.orderReferenceType)) {
       this.leftTableDataSource = pagedData;
     }
   }
   get showingFrom(): number {
+    if (this.totalItems === 0) return 0;
     return (this.currentPage - 1) * this.pageSize + 1;
   }
   get showingTo(): number {
+    if (this.totalItems === 0) return 0;
     const to = this.currentPage * this.pageSize;
     return to > this.totalItems ? this.totalItems : to;
   }
@@ -1931,10 +1860,21 @@ generateActionExcel(){
     this.requisitionService.GetComponentDropdown(ids, type).subscribe({
       next: (res) => {
         if (res.status === true) {
-          this.componentDropdownList = res.data;
-          if (this.componentDropdownList.length == 1) {
-            this.selectedComponentName = [this.componentDropdownList[0]]
-            this.getComponentItems()
+          if (type !== 'Template') {
+            this.componentDropdownList = res.data;
+            if (this.componentDropdownList.length == 1) {
+              this.selectedComponentName = [this.componentDropdownList[0]]
+              this.getComponentItems()
+            }
+          } else {
+            this.templateList = res.data
+            this.Isfm.templateId.setValue('0')
+
+            this.fullData = this.leftTableDataSource = [];
+            this.totalItems = 0;
+            this.currentPage = 1;
+            this.pageSize = this.pageSizeOptions[0]; // optional reset to first option
+            this.pageTotal = 0;
           }
         }
       }
@@ -1954,12 +1894,10 @@ generateActionExcel(){
     this.checkAddItems()
     this.addItemsPopUp = true
   }
-  checkAddItems() {
-    if (this.savedIds !== undefined && this.savedIds !== null && this.savedIds !== '') {
-      this.getComponentDropdown(this.orderReferenceType, this.savedIds);
-    } else {
-      this.getComponentDropdown(this.orderReferenceType, this.saveValue);
-    }
+  checkAddItems() {   
+      const hasSavedIds = this.savedIds !== undefined && this.savedIds !== null && this.savedIds !== '';
+      const referenceValue = hasSavedIds ? this.savedIds : this.saveValue;
+      this.getComponentDropdown(this.orderReferenceType, referenceValue);  
   }
 
   moveItemToRight(): void {
@@ -2053,7 +1991,7 @@ generateActionExcel(){
 
     this.requisitionService.addItemsDataList(this.items, this.orderReferenceType).subscribe({
       next: res => {
-        
+
         if (res.status === true) {
           this.swal.success('Items have been added successfully.');
           this.itemDataSource = [];
@@ -2247,7 +2185,7 @@ generateActionExcel(){
 
     this.requisitionService.getServiceType(status, this.reqId).subscribe(res => {
       if (res.status === true) {
-        
+
         const dataWithExpansion = res.data.map((item) => {
           // Ensure each item in jobList has the isExpanded property
           item.jobList = item.jobList.map(job => ({ ...job, isExpanded: false }));
@@ -2406,6 +2344,7 @@ generateActionExcel(){
 
   autoSave(partName: string, updatedData?: any): void {
     if (partName == 'header') {
+      debugger
       const formPart = this.RequisitionForm.get(partName);
       if (this.isRequisitionApproved) {
         const documentHeaderElement = document.getElementById('documentHeader') as HTMLHeadingElement;
@@ -2435,7 +2374,8 @@ generateActionExcel(){
         projectNameCodeId: [formPart?.value.projectNameCodeId, Validators.required],
         remarks: formPart?.value.remarks,
         accountCodeList: [this.formatAccountCodeList(this.AccountCodeList) || ''],
-        orderReferenceType: [this.orderReferenceType, Validators.required]
+        orderReferenceType: [this.orderReferenceType, Validators.required],
+        isTemplateSelected: this.isTemplateSelected
       })
       if (this.reqId === 0 || this.reqId === undefined) {
         this.reqData.patchValue({ documentHeader: headerValue })
@@ -2505,6 +2445,7 @@ generateActionExcel(){
         var payload = {
           Requisition: this.reqData.value,
           items: this.items,
+          templateItems: this.templateItems,
           workflow: this.workflow.toString()
         }
         if (payload) {
@@ -2609,7 +2550,7 @@ generateActionExcel(){
       }
     }
     else if (partName == 'items' && updatedData) {
-      
+
       if (this.reqId) {
         const itemToSend = {
           ...updatedData,
@@ -2656,7 +2597,6 @@ generateActionExcel(){
 
 
   FinalApprove(form: any, Action) {
-    
     if (this.workflow == 1) {
       if (form.value.assignee == "" || form.value.assignee == null && form.value.workQueueTransitionId == "" || form.value.workQueueTransitionId == null) {
         this.ActionStatus = Action;
@@ -3017,7 +2957,7 @@ ENDSEC;`;
 
     }
     const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val))
-        .map(item => ({ ...item, ReqId: this.reqId, workflowStatus: this.approvestatus }));
+      .map(item => ({ ...item, ReqId: this.reqId, workflowStatus: this.approvestatus }));
     if (numSelected.length > 0) {
       Swal.fire({
         title: 'Are you sure?',
@@ -3099,7 +3039,7 @@ ENDSEC;`;
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
           this.myItemFiles.length === 0;
-           this.fileInput.nativeElement.value = '';
+          this.fileInput.nativeElement.value = '';
         }
         else if (res.message == "updated") {
 
@@ -3108,7 +3048,7 @@ ENDSEC;`;
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
           this.myItemFiles.length === 0;
-           this.fileInput.nativeElement.value = '';
+          this.fileInput.nativeElement.value = '';
 
         }
         else if (res.message == "duplicate") {
@@ -3351,7 +3291,7 @@ ENDSEC;`;
     this.itemrows = parseInt(selectedValue)
   }
   onPageChange(event: any) {
-    
+
     this.itemPageNumber = event.page;
     this.itemRow = event.rows;
 
@@ -3368,7 +3308,7 @@ ENDSEC;`;
   }
 
   InputDateCheck(): string {
-    
+
     const today = new Date().toISOString().split('T')[0];
     const ExpectedDeliveryDate = document.querySelector('[name="expectedDeliveryDate"]') as HTMLInputElement;
     const ExpectedDeliveryDateValue = ExpectedDeliveryDate?.value;
@@ -3423,7 +3363,7 @@ ENDSEC;`;
   }
 
   onDateChanged(event: Event) {
-    
+
     const value = (event.target as HTMLInputElement).value;
     if (!value || value.length !== 10) return;
 
@@ -3555,7 +3495,7 @@ ENDSEC;`;
       const userName = localStorage.getItem('userName');
       const refreshToken = localStorage.getItem('refreshToken');
       if (token && refreshToken) {
-        
+
         const baseUrl = this.purchaseUrl + 'Requisition/RfqCreate/' + this.rfqId;
         const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
             &refreshToken=${encodeURIComponent(refreshToken || '')}`;
@@ -3976,12 +3916,12 @@ ENDSEC;`;
   GetRequisitionLog() {
     this.requisitionService.GetRequisitionLog(this.reqId)
       .subscribe(response => {
-               if(response.data.length > 0){
+        if (response.data.length > 0) {
           this.RequisitionLog = response.data.map(item => ({
-                           ...item, when: item.when ? new Date(item.when) : null
-                         }));
+            ...item, when: item.when ? new Date(item.when) : null
+          }));
         }
-        else{
+        else {
           this.RequisitionLog = [];
         }
       })
@@ -4287,7 +4227,7 @@ ENDSEC;`;
     if (this.requisitionFullData.orderReferenceType == 'Component' || this.requisitionFullData.orderReferenceType == 'Spare') {
 
       numSelected.forEach(element => {
-        
+
         const dataItemSpare = this.fb.group({
           tempItemId: element.itemsId,
           lineNo: element.lineNo,
@@ -4317,7 +4257,7 @@ ENDSEC;`;
     if (this.requisitionFullData.orderReferenceType === 'Group' || this.requisitionFullData.orderReferenceType === 'Store') {
 
       numSelected.forEach(element => {
-        
+
         const tempItemGroup = this.fb.group({
           tempItemId: element.itemsId,
           lineNo: element.lineNo,
@@ -4586,7 +4526,7 @@ ENDSEC;`;
       if (numSelected.length > 0) {
 
         numSelected.forEach(element => {
-          
+
           const tempItemreject = this.fb.group({
             tempItemId: element.itemsId,
             lineNo: element.lineNo,
@@ -5502,7 +5442,7 @@ ENDSEC;`;
   }
 
   MAXLoadItemsData(status: number) {
-    
+
     const iconElement = document.querySelector('.MaxIcon') as HTMLElement;
 
     if (iconElement) {

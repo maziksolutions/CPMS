@@ -40,9 +40,23 @@ export class ReqItemsModel {
     storageLocation: string;
     attachments: string;
     remarks: string;
-    material:string;
-    description:string;
+    material: string;
+    description: string;
     pmReqId: number
+}
+
+export class TemplateItemsModel {
+    templateItemId: number;
+    storeId: number;
+    itemCode: string;
+    itemName: string;
+    partNo: string;
+    reqQty: number;
+    unit: number;
+    groupName: string;
+    groupCode: string;
+    templateId: number;
+    groupId: number;
 }
 
 export interface ServiceTypeData {
@@ -50,7 +64,7 @@ export interface ServiceTypeData {
     serviceName: string;
     serviceDesc: string;
     remarks: string;
-    jobList: any[];   
+    jobList: any[];
     pmReqId: number;
-    isExpanded: boolean; 
-  }
+    isExpanded: boolean;
+}

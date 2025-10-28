@@ -2429,8 +2429,7 @@ export class InventoryExplorerComponent {
       value += '.' + (parts[1] ? parts[1].substring(0, 2) : '');
     }
     const integerPart = value.split('.')[0];
-    if (integerPart.length > 6) {
-      // this.swal.error("Quantity Received cannot exceed 6 digits before the decimal point.");
+    if (integerPart.length > 6) {  
       return;
     }
     return value;

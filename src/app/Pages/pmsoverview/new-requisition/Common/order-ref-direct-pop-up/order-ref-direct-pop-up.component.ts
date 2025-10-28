@@ -12,7 +12,7 @@ import { RequisitionService } from 'src/app/services/requisition.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { environment } from 'src/environments/environment';
 
-let dialogRef: DynamicDialogRef;
+let dialogRef: DynamicDialogRef; declare let Swal;
 interface PageEvent {
   first: number;
   rows: number;
@@ -42,6 +42,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   rows: number = 20; selectedComIds: any; selectedGrpIds: any; selectedGroups: any; savedGrpIds: number[] = [];
   HighlightComIds: any; anyErrorMsg: string = ''; FilterComponentTree: ComponentTemplateTree[]; selectedAccount: any;
   itemData: any[] = []; selectedAccountCodeList: any[] = []; fullData: any[]; private scrollPosition: number = 10;
+  templateId: any; TemplateItemSearchForm: FormGroup; itemsDatasource: any[] = []; selectedTemplate: any[] = []; template: any;
 
   constructor(public ref: DynamicDialogRef, public config: DynamicDialogConfig, private reqService: RequisitionService,
     private fb: FormBuilder, private swal: SwalToastService, private cdr: ChangeDetectorRef, private ngxUiLoaderService: NgxUiLoaderService,
@@ -99,6 +100,13 @@ export class OrderRefDirectPopUpComponent implements OnInit {
       status: ['0'],
       keyword: ['']
     });
+    this.TemplateItemSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      reqId: []
+    });
 
     if (this.ComponentType === 'Spare') {
       this.spareItemDataSource = data.spareTableData
@@ -153,6 +161,13 @@ export class OrderRefDirectPopUpComponent implements OnInit {
         }
       });
     }
+    if (this.ComponentType === 'Template') {
+      this.templateId = data.templateId
+      this.template = data.template
+      if (this.templateId) {
+        this.loadTemplateItem(this.templateId)
+      }
+    }
     if (this.spareItemDataSource && this.selectedCartItems) {
       this.spareItemDataSource = this.spareItemDataSource.filter(spare => {
         // Check if the spare item's ID exists in the selectedSpares array
@@ -163,18 +178,19 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }
   }
   get sfm() { return this.searchForm.controls };
+  get Tsfm() { return this.TemplateItemSearchForm.controls };
 
   onBeforeExpand(event: any) {
-    
+
     const treeTableEl = document.querySelector('.p-treetable-scrollable-body') as HTMLElement;
     if (treeTableEl) {
       this.scrollPosition = treeTableEl.scrollTop;
     }
   }
   onAfterExpand(event: any) {
-    
+
     setTimeout(() => {
-      
+
       const treeTableEl = document.querySelector('.p-treetable-scrollable-body') as HTMLElement;
       if (treeTableEl) {
         treeTableEl.scrollTop = this.scrollPosition;
@@ -182,7 +198,6 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }, 100); // Slight delay to let rendering settle
   }
   spareItemSearch(query: string) {
-    
     const lowerTerm = query.toLowerCase();
     if (this.ComponentType === 'Store') {
       const filtered = this.fullData.filter(item =>
@@ -193,7 +208,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
         (item?.minimumLevel?.toString() ?? '').toLowerCase().includes(lowerTerm)
       )
       this.updatePagination(filtered);
-    } else {
+    } if (this.ComponentType === 'Spare') {
       const filtered = this.fullData.filter(item =>
         item?.inventoryName?.toLowerCase().includes(lowerTerm) ||
         item?.shipComponentName?.toLowerCase().includes(lowerTerm) ||
@@ -204,10 +219,19 @@ export class OrderRefDirectPopUpComponent implements OnInit {
         (item?.partNo?.toString() ?? '').toLowerCase().includes(lowerTerm)
       )
       this.updatePagination(filtered);
+    } else {
+      const filtered = this.fullData.filter(item =>
+        item?.itemName?.toLowerCase().includes(lowerTerm) ||
+        item?.groupName?.toLowerCase().includes(lowerTerm) ||
+        (item?.unit?.toString() ?? '').toLowerCase().includes(lowerTerm) ||
+        (item?.reqQty?.toString() ?? '').toLowerCase().includes(lowerTerm) ||
+        (item?.partNo?.toString() ?? '').toLowerCase().includes(lowerTerm)
+      )
+      this.updatePagination(filtered);
     }
   }
   updatePagination(data: any[]) {
-    
+
     this.filteredData = data;
     this.totalRecords = data.length;
     this.pageTotal = Math.ceil(this.totalRecords / this.pageSize);
@@ -218,13 +242,11 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   get showingFrom(): number {
     return (this.currentPage - 1) * this.pageSize + 1;
   }
-
   get showingTo(): number {
     const to = this.currentPage * this.pageSize;
     return to > this.totalRecords ? this.totalRecords : to;
   }
   paginateData() {
-    
     const start = (this.currentPage - 1) * this.pageSize;
     const end = start + this.pageSize;
     const pagedData = this.filteredData.slice(start, end);
@@ -233,6 +255,8 @@ export class OrderRefDirectPopUpComponent implements OnInit {
       this.spareItemDataSource = pagedData;
     } else if (this.ComponentType === 'Store') {
       this.storeItemDataSource = pagedData;
+    } else if (this.ComponentType === 'Template') {
+      this.itemsDatasource = pagedData;
     }
   }
   onPageSizeChange() {
@@ -270,7 +294,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     } else if (this.ComponentType === 'Group') {
       this.searchTermGroup = '';
       this.dt2?.filterGlobal('', 'contains');
-    } else if (['Store', 'Spare'].includes(this.ComponentType)) {
+    } else if (['Store', 'Spare', 'Template'].includes(this.ComponentType)) {
       this.searchTermItem = '';
       this.spareItemSearch('');
     }
@@ -312,7 +336,6 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   checkCombination(array, item1, item2) {
-
     for (let i = 0; i < array.length; i++) {
 
       if (array[i].item1 == item1 && array[i].item2 == item2) {
@@ -448,7 +471,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   private handleSelectedComponent(data: any, addToSelection: boolean) {
-    
+
     const node = data.node.data
     if (addToSelection) {
       this.selectedComponentIds.push(node.groupId);
@@ -490,7 +513,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }
   }
   toggleSelection(event: any, data: any): void {
-    
+
     const node = data.node.data
     if (this.selectedComponentIds.length === 0 && this.selectedComponentName.length === 0 && this.selectedAccountCode.length === 0) {
       this.matchingAccountCodes = [];
@@ -626,7 +649,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
         selectable: isParentHighlighted == true ? isParentHighlighted : isSelected
 
       };
-      
+
       if (node.subGroup) { // Handle both object and array cases for subGroup
         if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
           treeNode.children = this.transformGroupData(Object.values(node.subGroup), ids);
@@ -642,10 +665,10 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     });
   }
   loadAccountCodes(accountCode, accountCodeList) {
-    
+
     this.reqService.checkAccountCode(accountCode, this.orderTypeId).subscribe({
       next: (res) => {
-        
+
         if (res.status === true) {
           this.apiCalled = true
           if (res.accounts.length > 0) {
@@ -688,7 +711,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   private selectedGroupHandling(data: any, addToSelection: boolean) {
-    
+
     const node = data.node.data
     if (addToSelection) {
       this.selectedGroupIds.push(node.groupId);
@@ -734,7 +757,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     }
   }
   toggleGroupSelection(event: any, data: any): void {
-    
+
     const node = data.node.data
     if (this.selectedGroupIds.length === 0 && this.selectedGroupName.length === 0 && this.selectedAccountCode.length === 0) {
       this.matchingAccountCodes = [];
@@ -756,7 +779,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
     if (!isNaN(accountCodeAsNumber) && accountCodeAsNumber != null) {
       if (checkbox.checked && !this.apiCalled && selectedActData.length === 0) {
         this.reqService.checkAccountCode(accountCodeToCheck, this.orderTypeId).subscribe(res => {
-          
+
           if (res.status === true) {
             this.apiCalled = true
             if (res.accounts.length > 0) {
@@ -865,7 +888,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
 
   saveComponent() {
-    
+
     this.displayValue = '';
     this.saveValue = '';
     this.savedIds = '';
@@ -946,7 +969,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
 
           this.reqService.getComIdBySpareIds(spareItemSaveValue).subscribe(res => {
             this.loaderService.setLoadingStatus(false);
-            
+
             this.saveValue = res.data
             const selectedSavedIds = this.savedComponentIds.map(item => item).join(',');
             this.savedIds = selectedSavedIds ? `${selectedSavedIds},${this.saveValue}` : this.saveValue;
@@ -989,7 +1012,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
           this.saveValue = this.selectedStoreItems.map(item => (item.group.pmsGroupId).toString()).join(',')
           this.reqService.getDisplayGroupsItems(this.saveValue).subscribe(res => {
             if (res.status === true) {
-              
+
               this.displayValue = res.data;
               const selectedSavedIds = this.savedGroupIds.map(item => item).join(',');
               const selectedIds = selectedSavedIds ? selectedSavedIds.split(',') : [];
@@ -1006,6 +1029,22 @@ export class OrderRefDirectPopUpComponent implements OnInit {
                 dataToSend: dataToSend
               })
             }
+          })
+        }
+        break;
+      case 'Template':
+        if (this.selectedTemplate.length > 0) {
+          this.loaderService.setLoadingStatus(true);
+          this.saveValue = this.templateId
+          this.displayValue = this.template !== null ? this.template.templateName : '';
+          const dataToSend = {
+            displayValue: this.displayValue, saveValue: this.saveValue, orderReferenceType: this.ComponentType,
+            defaultOrderType: this.orderType, savedIds: this.templateId, cartItems: this.selectedTemplate,
+          }
+          this.loaderService.setLoadingStatus(false);
+          this.ref.close({
+            result: 'success',
+            dataToSend: dataToSend
           })
         }
         break;
@@ -1116,7 +1155,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
 
   //#region Spare Cart Items Checkbox Handling
   onCheckboxChange(event: any, data: any): void {
-    
+
     if (this.selectedSpareItems.length === 0 && this.matchingAccountCodes.length === 0) {
       this.matchingAccountCodes = [];
       this.apiCalled = false;
@@ -1188,7 +1227,7 @@ export class OrderRefDirectPopUpComponent implements OnInit {
 
   //#region Store Cart Items Checkbox Handling
   onStoreCheckboxChange(event: any, data: any): void {
-    
+
     if (this.selectedStoreItems.length === 0 && this.matchingAccountCodes.length === 0) {
       this.matchingAccountCodes = [];
       this.apiCalled = false;
@@ -1257,6 +1296,57 @@ export class OrderRefDirectPopUpComponent implements OnInit {
   }
   //#endregion
 
-  onSparePageChange(event): void {
+  //#region Template Items
+  loadTemplateItem(id) {
+    this.Tsfm.pageNumber.setValue(0);
+    this.Tsfm.pageSize.setValue(100000);
+    this.Tsfm.status.setValue(0);
+    this.Tsfm.reqId.setValue(id);
+    this.reqService.GetPurchaseTemplateItemPaginator(this.TemplateItemSearchForm.value).subscribe({
+      next: (res) => {
+        debugger
+        if (res.status === true) {
+          this.fullData = res.data
+          this.updatePagination(res.data);
+        }
+      }
+    })
   }
+  saveAll() {
+    debugger
+    if (this.fullData.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: 'you want to add all data.',
+        icon: 'warning',
+        customClass: {
+          container: 'custom-swal'
+        },
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        didOpen: () => {
+          const swalContainer = document.querySelector('.swal2-container') as HTMLElement;
+          if (swalContainer) swalContainer.style.zIndex = '13000';
+        }
+      }).then((result) => {
+        if (result.value) {
+          debugger
+          this.loaderService.setLoadingStatus(true);
+          this.saveValue = this.templateId
+          this.displayValue = this.template !== null ? this.template.templateName : '';
+          const dataToSend = {
+            displayValue: this.displayValue, saveValue: this.saveValue, orderReferenceType: this.ComponentType,
+            defaultOrderType: this.orderType, savedIds: this.templateId, cartItems: this.fullData,
+          }
+          this.loaderService.setLoadingStatus(false);
+          this.ref.close({
+            result: 'success',
+            dataToSend: dataToSend
+          })
+        }
+      })
+    }
+  }
+  //#endregion 
 }
