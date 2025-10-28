@@ -718,9 +718,9 @@ else{
     this.ssfm.partNo.setValue('');  
     this.ssfm.priorityId.setValue('');
     this.ssfm.categoryId.setValue('');
-    this.ssfm.critical.setValue('');   
-    this.ssfm.hazardous.setValue('');   
-    this.ssfm.isOwnerEssential.setValue('');  
+    this.ssfm.critical.setValue(false);   
+    this.ssfm.hazardous.setValue(false);   
+    this.ssfm.isOwnerEssential.setValue(false);  
     this.isSearch=false;
   this.loaddata(0);
   }

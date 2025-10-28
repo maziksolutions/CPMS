@@ -28,7 +28,7 @@ export class ShipPmsListComponent implements OnInit {
   dataSource: any[]; GroupName: string = ""; GroupCode: string = ""; ParentGroup: string = ""; InventoryType: string = ""; Consumables: string = ""; AccountCode: string = "";
   selection: any[]; page: number = 1; ShiPmsId: any; flag; PageTotal: number = 0;
   Id: any;
-  VesselId: any;
+  VesselId: any;pageTotalSearch:number=0;
   VesselName: any;
   vessels: any; searchForm: FormGroup;
   targetLoc: string;
@@ -704,8 +704,8 @@ export class ShipPmsListComponent implements OnInit {
     this.scfm.departmentId.setValue('');
     this.scfm.priorityId.setValue('');
     this.scfm.categoryId.setValue('');
-    this.scfm.critical.setValue('');
-    this.scfm.isOwnerEssential.setValue('');
+    this.scfm.critical.setValue(false);
+    this.scfm.isOwnerEssential.setValue(false);
     this.scfm.filterType.setValue('');
     this.scfm.filterType.setValue(8);
     this.OwnerEssential = false;
@@ -740,7 +740,7 @@ export class ShipPmsListComponent implements OnInit {
         .subscribe((response) => {
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
-          this.pageTotal = response.total;
+          this.pageTotalSearch = response.total;
 
 
         })
