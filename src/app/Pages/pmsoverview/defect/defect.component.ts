@@ -43,7 +43,7 @@ import { PaginatorState } from 'primeng/paginator';
    
     totalDefectCount:number=0;totalCriticalDefectCount:number=0;
     viewDate: Date = new Date();files: any;   totalsignificantDefectCount:number=0;
-    postponePageTotalSearch: number;
+    postponePageTotalSearch: number;significantOverdueCount:number=0;
     viewDate1: Date = new Date();   
     colorChange: string; colorChangeYellow: string;
     modalData: {
@@ -749,8 +749,7 @@ this.significantOpenDefect = response.total.significantOpenDefect;
         this.significantCloseDefectCount = response.total.significantCloseDefectCount;
         this.significantCompletedDefectCount = response.total.significantCompletedDefectCount;
         this.totalsignificantDefectCount = response.total.totalSignificantDefectCount;
-
-
+this.significantOverdueCount= response.total.significantOverdueCount;
          this.ngxUiLoaderService.stop();
         });
         this.ngxUiLoaderService.stop();

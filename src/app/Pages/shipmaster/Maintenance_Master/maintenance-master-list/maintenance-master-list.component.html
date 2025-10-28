@@ -134,12 +134,12 @@
                 </p-table>
                 <div class="flex justify-content-center">
                     <!-- <p-paginator *ngIf="SearchPagination!='Yes'" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
-                      <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first" [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                      <p-paginator *ngIf="SearchPagination!='Yes'"(onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first" [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
                 </div>
                 <div *ngIf="SearchPagination=='Yes'" class="flex justify-content-center">
                   <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalS}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rows"  [totalRecords]="this.PageTotalS" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
-                   <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first" [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                   <p-paginator (onPageChange)="onPageChangeSearch($event); onChangePage($event)" [showCurrentPageReport]="true" currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first" [rows]="pageSizeSearch" [totalRecords]="this.PageTotalS" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
               </div>
     </div>
   </div>
@@ -164,7 +164,7 @@
           <label class="form-group mb-0">Match Any</label>
         </div>
   </div>
-  <div class="row g-3 mb-2">
+  <div class="row  mb-2">
     <div class="col-sm">
       <fieldset class="form-group mb-0">
         <label for="" class="m-b-5">Category</label>
