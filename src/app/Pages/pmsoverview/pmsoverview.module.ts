@@ -64,6 +64,8 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templates.component';
+import { DocViewerComponent } from './new-requisition/Common/doc-viewer/doc-viewer.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -95,7 +97,8 @@ import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templa
     PMSDashboardComponent,
     // DefectPieChartComponent,
     DefectChartflowComponent,
-    PurchaseTemplatesComponent
+    PurchaseTemplatesComponent,
+    DocViewerComponent
   ],
   imports: [
     CommonModule,
@@ -131,6 +134,7 @@ import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templa
     NgbPopoverModule,
     ChartModule,
     ScrollingModule,
+    NgxDocViewerModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,
