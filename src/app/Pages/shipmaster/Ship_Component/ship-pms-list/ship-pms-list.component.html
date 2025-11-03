@@ -156,7 +156,7 @@
                 <div *ngIf="SearchPagination=='Yes'"class="flex justify-content-center">
                   <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries" (onPageChange)="onPageChangeSearch($event)" [rows]="rows"  [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
-                    <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"  currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first" [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                    <p-paginator (onPageChange)="onPageChangeSearch($event); onChangePage($event)" [showCurrentPageReport]="true"  currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first" [rows]="pageSizeSearch" [totalRecords]="this.pageTotalSearch" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
               </div>
     </div>
   </div>

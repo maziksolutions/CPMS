@@ -971,7 +971,7 @@ this.sdpfm.type.setValue('Direct')
     this.DirectOwnerEssential = false;
     this.sdpfm.componentCritical.setValue(false);
     this.sdpfm.maintenanceCritical.setValue(false);
-    this.sdpfm.ownerEssential.setValue('');
+    this.sdpfm.ownerEssential.setValue(false);
     this.sdpfm.priorityId.setValue('');
     this.DirectDueinMonth = null;
 
@@ -1178,7 +1178,7 @@ this.sdpfm.type.setValue('Direct')
     this.ssfm.componentMTIds.setValue([]);
     this.ssfm.fromDate.setValue('');
     this.ssfm.toDate.setValue('');
-    this.ssfm.ownerEssential.setValue('');
+    this.ssfm.ownerEssential.setValue(false);
     this.CompCritical = false;
     this.MainCritical = false;
     this.MainOwnerEssential = false;
@@ -1423,7 +1423,7 @@ this.ngxUiLoaderService.stop();
     this.swofm.responsibilityIds.setValue([]);
     this.swofm.componentWs.setValue([]);
     this.swofm.priorityId.setValue('');
-    this.swofm.ownerEssential.setValue('');
+    this.swofm.ownerEssential.setValue(false);
     this.WorkOrderComponentCritical = false;
     this.WorkOrderMaintenanceCritical = false;
     this.swofm.componentCritical.setValue(false);
@@ -1556,7 +1556,7 @@ this.ngxUiLoaderService.stop();
     this.spofm.jobTypeId.setValue('');
     this.spofm.jobGroupId.setValue('');
     this.spofm.jobStatus.setValue('');
-    this.spofm.ownerEssential.setValue('');
+    this.spofm.ownerEssential.setValue(false);
     this.spofm.frequencyType.setValue('');
     this.spofm.priorityId.setValue('');
     this.spofm.responsibilityIds.setValue([]);

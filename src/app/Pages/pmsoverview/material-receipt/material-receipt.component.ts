@@ -21,6 +21,8 @@ import { environment } from 'src/environments/environment';
 import { PmsgroupService } from 'src/app/services/pmsgroup.service';
 import { Keys } from '../../Shared/localKeys';
 import { error } from 'console';
+import { DocViewerComponent } from '../new-requisition/Common/doc-viewer/doc-viewer.component';
+import { DialogService } from 'primeng/dynamicdialog';
 
 declare var $: any; declare let Swal, PerfectScrollbar: any;
 
@@ -33,7 +35,8 @@ export interface Port {
 @Component({
   selector: 'app-material-receipt',
   templateUrl: './material-receipt.component.html',
-  styleUrls: ['./material-receipt.component.css']
+  styleUrls: ['./material-receipt.component.css'],
+  providers: [DialogService]
 })
 export class MaterialReceiptComponent {
 
@@ -160,7 +163,8 @@ export class MaterialReceiptComponent {
     private ngxUiLoaderService: NgxUiLoaderService, private rfqService: RfqMasterService, private typemasterService: TypemasterService,
     private purchaseService: PurchaseMasterService, private swal: SwalToastService, private poService: PoMasterService,
     private exportExcelService: ExportExcelService, private materialReceiptService: MaterialReceiptService, private userService: UserManagementService,
-    private shipmasterService: ShipmasterService, private unitmasterservice: UnitmasterService, private pmsService: PmsgroupService,) {
+    private shipmasterService: ShipmasterService, private unitmasterservice: UnitmasterService, private pmsService: PmsgroupService,
+    public dialog: DialogService, ) {
     this.today = new Date().toISOString().split('T')[0];
   }
 
@@ -1247,27 +1251,41 @@ export class MaterialReceiptComponent {
         });
   }
 
-  showRFQItemAttachment(filePath) {
-    let parts: string[] = filePath.split('\\');
-    let filename: string | undefined = parts.pop();
+  // showRFQItemAttachment(filePath) {
+  //   let parts: string[] = filePath.split('\\');
+  //   let filename: string | undefined = parts.pop();
 
-    if (filePath.indexOf(".") !== -1) {
+  //   if (filePath.indexOf(".") !== -1) {
 
-      this.reqService.DownloadReqAttach(filename)
-        .subscribe((response) => {
-          var bolb = new Blob([response], { type: response.type });
-          var a = document.createElement("a");
-          a.href = URL.createObjectURL(bolb);
-          a.download = filename || 'defaultFilename.txt';;
-          a.click();
+  //     this.reqService.DownloadReqAttach(filename)
+  //       .subscribe((response) => {
+  //         var bolb = new Blob([response], { type: response.type });
+  //         var a = document.createElement("a");
+  //         a.href = URL.createObjectURL(bolb);
+  //         a.download = filename || 'defaultFilename.txt';;
+  //         a.click();
 
-        })
-    }
-    else {
-      this.swal.info('No attachment found');
-    }
-    $('.tooltip').remove();
-  }
+  //       })
+  //   }
+  //   else {
+  //     this.swal.info('No attachment found');
+  //   }
+  //   $('.tooltip').remove();
+  // }
+
+showRFQItemAttachment(filePath: string) {
+  const baseUrl = environment.url.endsWith('/') ? environment.url : environment.url + '/';
+  this.dialog.open(DocViewerComponent, {
+    width: '80%',
+    contentStyle: { 'max-height': '90vh', overflow: 'auto', padding: '0' },
+    styleClass: 'custom-dialog-container',  // ✅ this replaces panelClass
+    data: { filepath: baseUrl+filePath, filename: null },
+    closable: true,
+    showHeader: false 
+  });
+}
+
+
   //#endregion
 
   formatQuantity(value: string) {

@@ -805,6 +805,9 @@ loadSearchData(){
   this.loadJobGroups();
   this.loadResponsibility();
 }
+
+
+
 SearchSubmit() {
   this.isSearch = true;
   if (this.isSearch = true) {
@@ -915,14 +918,14 @@ loadResponsibility() {
 }
 
 ResetSearch(){
-  this.ShipMaintenanceSearchForm.reset();
+  // this.ShipMaintenanceSearchForm.reset();
   this.smfm.filterType.setValue(8);
   this.smfm.categoryId.setValue('');
   this.smfm.jobTypeId.setValue('');
   this.smfm.jobGroupId.setValue('');
   this.smfm.responsibilityId.setValue('');
-  this.smfm.critical.setValue('');
-  this.smfm.inactive.setValue('');
+  this.smfm.critical.setValue(false);
+  this.smfm.inactive.setValue(false);
   this.Critical=false;
   this.Inactive=false;
   this.FilterToggle='8';

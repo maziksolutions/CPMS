@@ -190,7 +190,7 @@ export class SEPComponent {
   completedDefectCount: any;
   criticalOpenDefect: number = 0;
   criticalCloseDefectCount: number = 0; criticalOverdueDefectCount: number = 0; criticalCompletedDefectCount: number = 0; totalCriticalDefectCount: number = 0; totalDefectCount: number = 0;
-
+significantOverdueDefectCount: number = 0;
 
 significantOpenDefect: number = 0;
   significantCloseDefectCount: number = 0; significantCompletedDefectCount: number = 0; totalsignificantDefectCount: number = 0;
@@ -751,7 +751,7 @@ significantOpenDefect: number = 0;
         this.significantCloseDefectCount = response.total.significantCloseDefectCount;
         this.significantCompletedDefectCount = response.total.significantCompletedDefectCount;
         this.totalsignificantDefectCount = response.total.totalSignificantDefectCount;
-
+this.significantOverdueDefectCount = response.total.significantOverdueDefectCount;
         this.ngxUiLoaderService.stop();
       });
   }

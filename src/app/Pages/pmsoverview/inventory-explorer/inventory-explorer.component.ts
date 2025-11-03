@@ -728,11 +728,9 @@ export class InventoryExplorerComponent {
 
           // Remove duplicates based on inventoryName        
           const allData = response.data;
-
-          this.dataSource = allData.filter(
-            (item, index, self) =>
-              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
-          );
+// console.log(allData)
+          this.dataSource = allData.filter((item, index, self) =>index === self.findIndex((t) =>
+        t.inventoryName === item.inventoryName && t.partNo === item.partNo));
 
           //  this.dataSource = response.data;        
 

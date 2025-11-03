@@ -113,7 +113,7 @@
 
           <div class="tab-pane fade active show" id="tab5" role="tabpanel">
 
-            <div class="card px-3 py-2 mb-1 bg-500">
+            <div class="card px-3 py-2 mb-1 bg-400">
               <div class="position-relative">
                 <div class="row">
                   <div *ngIf="this.activeTab!='tab6'" class="col-lg-12">
@@ -196,7 +196,6 @@
                           data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true"
                           aria-controls="collapseTile" pTooltip="Defect Statistics" tooltipPosition="bottom"><i
                             class="fas fa-chart-line"></i></button>
-                       
                         <!-- <a *ngIf="rights?.hideDefect" class="btn bg-light  m-r-5" style="border: 1px solid #ccc;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Hide Defect" tooltipPosition="bottom"  (click)="HideDefects()"
                               aria-label=""><i
                                  class="fas fa-eye-slash"></i></a>
@@ -238,150 +237,121 @@
             </div>
 
 
-            <div *ngIf="this.activeTab!='tab6'" class="accordion-collapse collapse mb-3" id="collapseTile"
-              aria-labelledby="heading1" data-bs-parent="#accordionExample">
+            <div class="accordion-collapse collapse mb-3 mt-4" id="collapseTile" aria-labelledby="heading1"
+              data-bs-parent="#accordionExample">
               <div class="accordion-body p-0">
-                <div class="card">
-                  <div class="bg-holder bg-card"
-                    style="background-image:url(assets/img/icons/spot-illustrations/corner-2.png);">
-                  </div>
-                  <div class="card-body p-0" style="padding: 0 !important;">
-                    <ul class="mb-0 list-unstyled">
-                      <li class="alert mb-0 rounded-0 py-2 px-3 border-top border-x-0 border-top-0">
-                        <div class="form-inline">
-                          <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Defect Details ></h6>
-                          <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.overdueDefectCount}}</span>&nbsp; -->
-                          <span class="badge rounded-pill badge-soft-success fw-normal"
-                            style="font-size: 11px !important;">Open -
-                            {{this.openDefectCount}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-info fw-normal"
-                            style="font-size: 11px !important;">Closed -
-                            {{this.closeDefectCount}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-success fw-normal"
-                            style="font-size: 11px !important;">Completed - {{this.completedDefectCount}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-info fw-normal"
-                            style="font-size: 11px !important;">Total -
-                            {{this.totalDefectCount}}</span>
+                <div class="row g-3 mb-1">
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Defect Details
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalDefectCount}}</span>
+                            </h6>
+                          </div>
                         </div>
-                      </li>
-                      <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
-                        <div class="form-inline">
-                          <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Critical Defect Details ></h6>
-                          <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp; -->
-                          <span class="badge rounded-pill badge-soft-success fw-normal"
-                            style="font-size: 11px !important;">Open -
-                            {{this.criticalOpenDefect}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-info fw-normal"
-                            style="font-size: 11px !important;">Closed -
-                            {{this.criticalCloseDefectCount}}</span>&nbsp;
-                          <br>
-                          <span class="badge rounded-pill badge-soft-success fw-normal"
-                            style="font-size: 11px !important;">Completed -
-                            {{this.criticalCompletedDefectCount}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-info fw-normal"
-                            style="font-size: 11px !important;">Total -
-                            {{this.totalCriticalDefectCount}}</span>
-
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                              style="font-size: 10px !important;"> Open: {{openDefectCount}}</span> &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 10px !important;">Closed: {{closeDefectCount}}</span>
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 10px !important; ">Completed: {{completedDefectCount}}</span>
+                          </div>
                         </div>
-                      </li>
-
-                      <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
-                        <div class="form-inline">
-                          <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">Significant Defect Details ></h6>
-                          <!-- <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 11px !important;">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp; -->
-                          <span class="badge rounded-pill badge-soft-success fw-normal"
-                            style="font-size: 11px !important;">Open -
-                            {{this.significantOpenDefect}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-info fw-normal"
-                            style="font-size: 11px !important;">Closed -
-                            {{this.significantCloseDefectCount}}</span>&nbsp;
-                          <br>
-                          <span class="badge rounded-pill badge-soft-success fw-normal"
-                            style="font-size: 11px !important;">Completed -
-                            {{this.significantCompletedDefectCount}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-info fw-normal"
-                            style="font-size: 11px !important;">Total -
-                            {{this.totalsignificantDefectCount}}</span>
-
-                        </div>
-                      </li>
-
-                      <li class="alert mb-0 rounded-0 py-2 px-3 border-top  border-0">
-                        <div class="form-inline">
-                          <h6 class="mb-0 btn-sm ps-0 text-primary fw-bold">OverDue Defect Details ></h6>
-                          <span class="badge rounded-pill badge-soft-danger fw-normal"
-                            style="font-size: 11px !important;">Overdue -
-                            {{this.overdueDefectCount}}</span>&nbsp;
-                          <span class="badge rounded-pill badge-soft-danger fw-normal"
-                            style="font-size: 11px !important;">Critical
-                            Overdue - {{this.criticalOverdueDefectCount}}</span>
-
-                        </div>
-                      </li>
-
-                    </ul>
-                  </div>
-                </div>
-                <!-- <div class="row g-3 mb-1">
-        <div class="col-sm-6 col-md-6">
-          <div class="card" >
-            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);"> </div>
-            <div class="card-body">
-              <div class="row flex-between-center mt-2">
-                <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2"> Defect Details</h6>                 
-                </div>
-              </div> 
-                <div class="col-auto form-inline mt-2">
-                  <h6 class="mb-md-0 mb-lg-2"> Defect Details</h6>  
-                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.overdueDefectCount}}</span>&nbsp;
-                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.openDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.closeDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.completedDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-md-6">
-          <div class="card" >
-            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
-            <div class="card-body">
-              <div class="row flex-between-center mt-2">
-                <div class="col d-md-flex d-lg-block flex-between-center">
-                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Critical Defect Details</h6>                 
-                </div>
-              </div>
-                <div class="col-auto form-inline mt-2">   
-                  <h6 class="mb-md-0 mb-lg-2">&nbsp; Critical Defect Details</h6>                
-                  <span class="badge rounded-pill text-danger mb-lg-2">Overdue - {{this.criticalOverdueDefectCount}}</span>&nbsp;
-                  <span  class="badge rounded-pill badge-soft-success mb-lg-2">Open - {{this.criticalOpenDefect}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Closed - {{this.criticalCloseDefectCount}}</span>&nbsp;
-                  <br>
-                  <span class="badge rounded-pill badge-soft-success mb-lg-2">Completed - {{this.criticalCompletedDefectCount}}</span>&nbsp;
-                  <span class="badge rounded-pill badge-soft-info mb-lg-2">Total - {{this.PageTotalDefectList}}</span>
-                  
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> -->
-              </div>
-            </div>
-
-
-
-            <!-- <div class="row">
-                  <div class="col-xl-6 col-lg-12">
-                        <h4 class="card-title proper-case">Defect Management</h4>
+                      </div>
                     </div>
-                    </div> -->
-            <!-- <hr class="mb-0"> -->
-            <!-- <p-table #tblDefect [value]="dataSourceDefect"  [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 261px)" dataKey="defectId" [resizableColumns]="true" [rows]="20"
-                        responsiveLayout="stack"
-                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
-                         [(selection)]="selectionDefect" 
-                        > -->
+                  </div>
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Critical Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalCriticalDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                              style="font-size: 10px !important;"> Open: {{criticalOpenDefect}}</span>
+                            &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 10px !important;">Closed: {{criticalCloseDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 10px !important; ">Completed: {{criticalCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Significant Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalsignificantDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                              style="font-size: 10px !important;"> Open: {{significantOpenDefect}}</span>
+                            &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 10px !important;">Closed: {{significantCloseDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 10px !important; ">Completed: {{significantCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Overdue Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{overdueDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 10px !important; "> Critical:
+                              {{criticalOverdueDefectCount}}</span> &nbsp;
+
+                            <span class="badge rounded-pill badge-soft-danger fw-normal float-end"
+                              style="font-size: 10px !important; ">Significant:
+                              {{significantOverdueCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+
 
             <p-table #tblDefect [value]="dataSourceDefect" [rowHover]="true" [scrollable]="true"
               scrollHeight="calc(100vh - 200px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"

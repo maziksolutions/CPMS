@@ -1,0 +1,54 @@
+<div class="p-dialog-header custom-header flex justify-content-between align-items-center px-3 py-2 border-bottom-1 surface-border" style="height: 40px !important;">
+  <div class="flex align-items-center gap-2">
+    <i class="fas fa-file-alt text-primary me-2"></i>
+    <span class="font-semibold text-lg">Document Viewer</span>
+  </div>
+
+  <div class="flex align-items-center gap-3">
+  <a *ngIf="extension != 'pdf'" type="button" class="p-button-rounded p-button-text" 
+  (click)="downloadFile(config.data.filepath)" title="Download File">
+    <i class="fas fa-download"></i>
+  </a>
+
+  <!-- Open in New Tab -->
+  <a
+    *ngIf="extension === 'pdf'"
+    [href]="config.data.filepath"
+    target="_blank"
+    class="p-button-rounded p-button-text"
+    title="Open in new tab"
+  >
+    <i class="fas fa-external-link-alt"></i>
+  </a>
+
+  <!-- Close Button -->
+    <a type="button"
+      (click)="close()"
+      title="Close Viewer" class="p-button-rounded p-button-text ps-3">
+      <i class="fas fa-times"></i>
+</a>
+  </div>
+</div>
+<!-- Progress bar (PrimeNG) -->
+<!-- <div id="progressBar" class="w-full mb-2">
+  <p-progressBar mode="indeterminate" styleClass="w-full"></p-progressBar>
+</div> -->
+
+<!-- File Viewer -->
+ <!--Please Install this (npm install ngx-doc-viewer) -->
+<ngx-doc-viewer
+  *ngIf="extension === 'pdf'; else docView"
+  [url]="pdfurl"
+  [viewer]="viewer"
+  style="height:80vh;">
+</ngx-doc-viewer>
+
+<ng-template #docView>
+  <iframe
+    id="doc-iframe"
+    class="doc"
+    (load)="onfileLoad()"
+    [src]="docurl"
+    style="width: 100%; height:80vh; border: none;"
+  ></iframe>
+</ng-template>
