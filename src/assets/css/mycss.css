@@ -420,6 +420,16 @@ td {
   color: var(--pms-headings-color) !important;
 }
 
+.td-wrap {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  text-overflow: unset !important;
+  max-width: none !important;
+  background-color: var(--pms-table-bg) !important;
+  color: var(--pms-headings-color) !important;
+}
+
 select.ng-invalid {
   border: 1px rgb(255 185 185) solid !important;
 }
@@ -613,16 +623,17 @@ th {
   opacity: 1 !important;
 }
 
- .virtualScrollId .p-datatable-table>.p-datatable-thead  {
+.virtualScrollId .p-datatable-table>.p-datatable-thead {
   position: sticky;
   border-spacing: 0 !important;
   top: 0;
   z-index: 100;
   background: white;
 }
-.virtualScrollId table  {
+
+.virtualScrollId table {
   border-collapse: separate !important;
-} 
+}
 
 /* .form-control
 {

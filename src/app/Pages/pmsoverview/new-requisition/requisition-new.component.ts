@@ -192,7 +192,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   ExistTempItem: boolean = false; TempFilterData: any; selectedExistItem: any[]; TempExist: boolean = false; ExistItemValue: any[] = [];
   MaxDetaildisplay: any = false; TempAddRight: any; CategoryType: any; fullTransitionRole: any; Actionshow: boolean = false;
   ReqActionData: any[] = []; selectedReqLog: any; selectedAction: string = "Create"; purchaseTemplates: any[] = [];
-  templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any;
+  templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any; defects: any[] = [];
+  hoveredPanel: 'left' | 'right' | '' = ''; defectDialog: boolean = false; selectedDefect: any[] = []; defectIds: string = '';
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -1216,6 +1217,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.saveValue = requisitionData.orderReference
         this.savedIds = requisitionData.savedIds
         this.selectedAccountCode = requisitionData.accountCodeList
+        this.defectIds = requisitionData.defectIds
 
         this.UserByRole()
         this.checkAttachment()
@@ -1236,7 +1238,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           this.headsite = 'V'
         }
 
-        if (['Component', 'Spare'].includes(requisitionData.orderReferenceType)) {
+        if (['Component', 'Spare', 'Service'].includes(requisitionData.orderReferenceType)) {
           apiCalls.push(
             this.requisitionService.getDisplayComponent(this.saveValue, this.vesselId),
             this.requisitionService.getComponentDisplayIds(this.saveValue)
@@ -1252,7 +1254,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
           forkJoin(apiCalls).subscribe({
             next: result => {
               debugger
-              if (['Component', 'Spare'].includes(requisitionData.orderReferenceType)) {
+              if (['Component', 'Spare', 'Service'].includes(requisitionData.orderReferenceType)) {
                 const [displayComponentRes, componentDisplayIdsRes] = result;
                 this.handleComponentData(displayComponentRes, componentDisplayIdsRes, requisitionData);
               } else if (requisitionData.orderReferenceType === 'Group' || requisitionData.orderReferenceType === 'Store') {
@@ -1506,6 +1508,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     } else if (['Store', 'Group', 'Template'].includes(itemType)) {
       this.requisitionService.getGroupsInfo(this.ItemsearchForm.value, excludedItemIds).subscribe({
         next: res => {
+          this.loaderService.setLoadingStatus(false);
           this.totalItems = res.total;
           this.pageTotal = Math.ceil(res.total / this.pageSize);
           this.fullData = res.items;
@@ -1527,21 +1530,13 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   ItemclearSearchInput() {
     this.Isfm.keyword.setValue('');
-    if (this.orderReferenceType !== 'Template') {
-      this.ItemApplyFilter()
-    } else {
-      this.leftTableDataSource = this.selectedLeftTableItems = []
-      this.totalItems = this.pageTotal = 0
-    }
+    this.ItemApplyFilter()
   }
 
   ItemApplyFilter() {
+    debugger
     if (this.reqId) {
       this.Itemspage = 1; this.ItemspageNumber = 0;
-      if (this.orderReferenceType === 'Template') {
-        this.Isfm.templateId.setValue('0')
-        this.currentIds = '0'
-      }
       this.getSpareItems(this.orderReferenceType, this.currentIds, this.reqId);
     }
   }
@@ -1790,6 +1785,16 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   //#endregion
 
   //#region Items Pop Up view 
+  ResetTemplate() {
+    debugger
+    this.Isfm.templateId.setValue('0')
+    this.currentIds = ''
+    this.currentPage = 1;
+    this.pageSize = this.pageSizeOptions[0];
+    this.totalItems = this.pageTotal = 0;
+    this.leftTableDataSource = this.fullData = this.selectedLeftTableItems = []
+    this.paginateData()
+  }
   onTemplateChange(event: any) {
     debugger
     const id = event.target.value;
@@ -1894,10 +1899,10 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.checkAddItems()
     this.addItemsPopUp = true
   }
-  checkAddItems() {   
-      const hasSavedIds = this.savedIds !== undefined && this.savedIds !== null && this.savedIds !== '';
-      const referenceValue = hasSavedIds ? this.savedIds : this.saveValue;
-      this.getComponentDropdown(this.orderReferenceType, referenceValue);  
+  checkAddItems() {
+    const hasSavedIds = this.savedIds !== undefined && this.savedIds !== null && this.savedIds !== '';
+    const referenceValue = hasSavedIds ? this.savedIds : this.saveValue;
+    this.getComponentDropdown(this.orderReferenceType, referenceValue);
   }
 
   moveItemToRight(): void {
@@ -2375,7 +2380,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         remarks: formPart?.value.remarks,
         accountCodeList: [this.formatAccountCodeList(this.AccountCodeList) || ''],
         orderReferenceType: [this.orderReferenceType, Validators.required],
-        isTemplateSelected: this.isTemplateSelected
+        isTemplateSelected: this.isTemplateSelected,
+        defectIds: this.defectIds,
       })
       if (this.reqId === 0 || this.reqId === undefined) {
         this.reqData.patchValue({ documentHeader: headerValue })
@@ -5466,5 +5472,37 @@ ENDSEC;`;
   MaxDeleteItems(value) {
     this.requisitionService.MaxDeleteItem(value);
   }
+
+  //#region Defect Modal Pop up Start here---
+  openDefectModal() {
+    if (this.vesselId) {
+      this.loadDefects(this.vesselId)
+      this.defectDialog = true
+    }
+  }
+  loadDefects(vesselId) {
+    this.requisitionService.GetDefects(vesselId).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          debugger
+          const ids = this.defectIds.split(',').map(x => Number(x));
+          const data = res.data.filter(i => !ids.includes(i.defectId))
+          this.defects = data
+        } else {
+          this.defects = []
+        }
+      }
+    })
+  }
+  submitDefectLink() {
+    debugger
+    const ids = this.selectedDefect.map(i => i.componentId).join(',');
+    const defIds = this.selectedDefect.map(i => i.defectId).join(',');
+    this.saveValue = this.savedIds = [this.saveValue, ids].filter(Boolean).join(',')
+    this.defectIds = [this.defectIds, defIds].filter(Boolean).join(',')
+    this.autoSave('header')
+    this.defectDialog = false
+  }
+  //#endregion
 
 }
