@@ -7,10 +7,9 @@
                         class="fas fa-chevron-right ms-1 fs--2"></span></span>
                 <span class="btn-sm p-0">Purchasing / Purchase Tracking</span>
             </div>
-            
+
             <div class="col-auto ms-auto">
                 <div class="form-inline float-end ">
-
                     <select class="form-control form-small form-select" #docStatus
                         (change)="loadData($any($event.target).value)">
                         <option selected="" value="0">Active Data</option>
@@ -167,11 +166,11 @@
     </div>
 </div>
 
-<div class="card mb-3">
-    <div class="card-body">
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
+    <div class="card-body p-0">
         <div class="row">
             <div class="col-auto">
-                <div class="mb-2">
+                <div class="pt-2" style="padding-left: 4px;">
                     <div class="nav-btn d-inline-block">
                         <button class="btn btn-primary active me-2" id="menu-ctn" (click)="toggleMenu()"><i
                                 class="fas fa-bars"></i>

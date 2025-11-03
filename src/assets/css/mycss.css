@@ -482,7 +482,8 @@ th {
   border: 1px solid var(--pms-input-border-color) !important;
   border-bottom: none !important;
   border-right: none !important;
-  background-color: var(--pms-table-bg) !important;
+  background-color: var(--pms-soft-info) !important;
+  height: 30px !important;  
   color: var(--pms-headings-color) !important;
 }
 

@@ -22,10 +22,10 @@
   </div>
 </div>
 <!--Header Form Start Here -->
-<div class="card mb-3">
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
   <form [formGroup]="RequisitionForm">
     <div formGroupName="header">
-      <div class="card-header bg-light">
+      <div class="card-header bg-soft-info shadow">
         <div class="row flex-between-end">
           <div class="col-md-9 align-self-center" type="button" data-bs-toggle="collapse"
             data-bs-target="#document-header" aria-expanded="true" aria-controls="document-header">
@@ -249,11 +249,12 @@
                   <tr>
                     <td class="px-3 py-2">
                       <div class="d-flex align-items-center gap-2">
-                        <a *ngIf="item.actionEventShow"  role="button" (click)="openAction(item)" pTooltip="Action Event Log" tooltipPosition="left">
+                        <a *ngIf="item.actionEventShow" role="button" (click)="openAction(item)"
+                          pTooltip="Action Event Log" tooltipPosition="left">
                           <i class="fas fa-user-cog text-primary"></i>
                         </a>
-                        
-                         <a *ngIf="item.actionEventShow == false" style="padding-left: 1rem;"></a>
+
+                        <a *ngIf="item.actionEventShow == false" style="padding-left: 1rem;"></a>
 
                         <span class="badge rounded-pill bg-200 text-primary">
                           {{ item.daysToComplete }} days
@@ -657,7 +658,7 @@
 <!--Header Form End Here -->
 
 <!--Delivery Form Start Here -->
-<div class="card mb-3" *ngIf="reqId !== undefined">
+<div class="card mb-3" *ngIf="reqId !== undefined" style="border-left: 3px solid var(--pms-info);">
   <form [formGroup]="RequisitionForm">
     <div class="card-header bg-light">
       <div class="row flex-between-end">
@@ -743,7 +744,8 @@
 <!--Delivery Form End Here -->
 
 <!--Items Form Start Here -->
-<div class="card mb-3" *ngIf="reqId !== undefined && (['Spare','Store'].includes(defaultOrderType[0]))">
+<div class="card mb-3" *ngIf="reqId !== undefined && (['Spare','Store'].includes(defaultOrderType[0]))"
+  style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light">
     <div class="row">
       <div class="col-auto">
@@ -1350,7 +1352,8 @@
 <!--Items Form End Here -->
 
 <!--Service Request Start Here-->
-<div class="card mb-3" *ngIf="reqId !== undefined && defaultOrderType[0]==='Service'">
+<div class="card mb-3" *ngIf="reqId !== undefined && defaultOrderType[0]==='Service'"
+  style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light">
     <div class="row flex-between-end">
       <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#services"

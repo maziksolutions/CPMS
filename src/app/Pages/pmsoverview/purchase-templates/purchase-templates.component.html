@@ -16,7 +16,8 @@
         <ng-template pTemplate>
           <div class="col flex align-items-center justify-content-center overflow-auto border">
             <div class="mb-3" id="div1">
-              <div class="card" style="height: 75vh !important; overflow-y: auto;">
+              <div class="card"
+                style="height: 75vh !important; overflow-y: auto; border-left: 3px solid var(--pms-info);">
                 <div class="card-body py-2">
                   <div class="row flex-between-end mb-2">
                     <div class="col-3 align-self-center">
@@ -42,10 +43,7 @@
 
                           <a data-bs-toggle="modal" (click)="addTemplate()" class="accordion-btn collapsed m-r-5 ms-2"
                             type="button" pTooltip="Manage Certificate Groups" tooltipPosition="bottom"
-                            aria-expanded="false"> <i class="fas fa-regular fa-layer-group"></i></a>
-
-                          <!-- <a class="px-1 m-r-5" type="button" pTooltip="Add Templates" tooltipPosition="top"
-                            aria-label="" (click)="addTemplate()"><i class="fas fa-plus text-primary"></i></a> -->
+                            aria-expanded="false"> <i class="fas fa-regular fa-layer-group"></i></a>                         
                         </form>
                       </div>
                     </div>
@@ -113,7 +111,7 @@
         <ng-template pTemplate>
           <div class="col flex align-items-center justify-content-center overflow-auto border">
             <div class="ps-lg-1 mb-0" id="div2">
-              <div class="card mb-3">
+              <div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
                 <div class="card-header bg-light py-2">
                   <div class="row flex-between-end">
                     <div class="col-3 align-self-center">
@@ -121,15 +119,7 @@
                     </div>
                     <div class="col-auto ms-auto">
                       <div class="form-inline float-end mb-2">
-                        <form [formGroup]="TemplateItemSearchForm">
-                          <!-- <select class="form-control form-small form-select" #docStatus formControlName="status"
-                            style="width: 140px;" (change)="loadItems($any($event.target).value)">
-                            <option value="0">Active Data</option>
-                            <option value="1">Archive Data</option>
-                            <option value="2">All Data</option>
-                          </select>
-                          <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
-
+                        <form [formGroup]="TemplateItemSearchForm">  
                           <input type="text" class="form-control form-small" (keydown.enter)="applyItemFilter()"
                             formControlName="keyword" placeholder="Search"
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
@@ -137,7 +127,6 @@
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             tooltipPosition="top" pTooltip="Search" aria-label=""><i class="fa fa-search"
                               aria-hidden="true"></i></button>
-
                           <button class="btn btn-primary form-small m-r-5"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             tooltipPosition="top" pTooltip="Clear Search Input" (click)="clearItemSearchInput()"
