@@ -81,8 +81,7 @@
                           <p-tableCheckbox [value]="data"></p-tableCheckbox>
                         </td> -->
                         <td pTooltip="{{data.templateName}}" tooltipPosition="bottom">
-                          <a class="show px-2 m-r-5" type="button" (click)="onSelectTemp(data.templateId)"
-                            *ngIf="!data.isDeleted"
+                          <a class="show px-2 m-r-5" type="button" (click)="onSelectTemp(data)" *ngIf="!data.isDeleted"
                             [ngClass]="{'selected-text': selectedTemplateId === data.templateId}">
                             <span>{{data.templateName==''||data.templateName==null?'-':data.templateName}}</span></a>
                           <span [ngClass]="{'red': data.isDeleted}" *ngIf="data.isDeleted">
@@ -399,7 +398,7 @@
             <!-- Category -->
             <div class="col-lg-3 col-md-4 col-sm-6">
               <h6 class="text-900 mb-1">Category</h6>
-              <fieldset class="form-group mb-0">
+              <fieldset class="form-group mb-0" [disabled]="isEditDisabled">
                 <select class="form-control form-small form-select" formControlName="categoryId" required>
                   <option value="" selected disabled>Select Category</option>
                   <option *ngFor="let item of Categories" [value]="item.orderTypeId">
@@ -454,7 +453,7 @@
             <!-- Category -->
             <div class="col-lg-3 col-md-4 col-sm-6">
               <h6 class="text-900 mb-1">Category</h6>
-              <fieldset class="form-group mb-0">
+              <fieldset class="form-group mb-0" [disabled]="isEditDisabled">
                 <select class="form-control form-small form-select" formControlName="categoryId" required>
                   <option value="" selected disabled>Select Category</option>
                   <option *ngFor="let item of Categories" [value]="item.orderTypeId">
@@ -480,65 +479,6 @@
             </div>
           </div>
         </div>
-        <!-- <div class="row mb-3">
-          <div class="col-lg-3">
-            <h6 class="text-900 mb-1">Tempalte Name</h6>
-            <fieldset class="form-group mb-0">
-              <input type="text" class="form-control form-small" formControlName="templateName"
-                placeholder="Tempalte Name" noWhiteSpace required maxlength="100" />
-            </fieldset>
-          </div>
-
-          <div class="col-lg-3">
-            <h6 class="text-900 mb-1">Vessels</h6>
-            <fieldset class="form-group mb-0">
-              <p-multiSelect [options]="vesselList" [disabled]="isMultiSelectDisabled" class="multiDropdown"
-                placeholder="Select Vessel" optionLabel="vesselName" formControlName="vesselIds"
-                styleClass="dropdownwithset" appendTo="body">
-                <ng-template let-value pTemplate="selectedItems">
-                  <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
-                    <div>{{ option.vesselName }},</div>
-                  </div>
-                  <div *ngIf="!value || value.length === 0">Select Vessel</div>
-                </ng-template>
-                <ng-template let-data pTemplate="item">
-                  <div class="flex align-items-center gap-2">
-                    <div>{{ data.vesselName }}</div>
-                  </div>
-                </ng-template>
-              </p-multiSelect>
-            </fieldset>
-          </div>
-
-          <div class="col-lg mb-3">
-            <h6 class="text-900 mb-1">Category</h6>
-            <fieldset class="form-group mb-0">
-              <select class="form-control form-small form-select" [(ngModel)]="categoryId"
-                [class.ng-invalid]="categoryId === '0'" required>
-                <option value="0" selected disabled>Select Category</option>
-                <option *ngFor="let item of  Categories" value="{{item.categoryId}}">
-                  {{item.defaultOrderType | titlecase}}
-                </option>
-              </select>
-            </fieldset>
-          </div>
-
-          <div class="col-lg-3" *ngIf="targetLoc !== 'Vessel'">
-            <h6 class="text-900 mb-1">Sync to Vessel</h6>
-            <fieldset class="form-group mb-0 mt-1">
-              <input type="checkbox" class="form-check-input" formControlName="isVesselSideSync" />
-            </fieldset>
-          </div>
-          <div class="col-lg-2 mt-3">
-            <div class="form-group mb-0 mt-1">
-              <button type="submit" class="btn btn-primary m-r-5 p-r-10"
-                [disabled]="TemplateForm.invalid || !TemplateForm.dirty" pTooltip="Save" tooltipPosition="bottom"
-                aria-label=""><i class="fas fa-save"></i></button>
-              <button type="button" class="btn btn-danger m-r-5 p-r-10" pTooltip="Cancel" tooltipPosition="bottom"
-                aria-label="" (click)="close()"><i class="fas fa-ban"></i></button>
-            </div>
-          </div>
-        </div> -->
       </form>
     </div>
 

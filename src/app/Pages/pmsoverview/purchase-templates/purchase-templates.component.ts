@@ -34,7 +34,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   tableName: string; selectedTemplate: any[] = []; TemplateDialogSearchForm: FormGroup; templateDialogDatasource: any[] = [];
   idKeyword: string = ''; groupId: number = 0; selectedGroup: any | undefined; selected: any; storeFilterDialog: boolean = false;
   myPlaceholder: string = 'Search By Group'; filterStores: any[] = []; selectedStore: any[] = []; filteredStoreList: any[] = [];
-  keyword: string = ''; Categories: any[] = [];
+  keyword: string = ''; Categories: any[] = []; selectedCategory: number = 0; isEditDisabled: boolean = false;
 
   ItemsHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Item Name', tooltip: 'Item Name', index: 1 },
@@ -86,6 +86,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       pageSize: [this.rows],
       status: ['0'],
       keyword: [''],
+      categoryId: [0],
       reqId: []
     });
     this.searchFormViewItem = this.fb.group({
@@ -343,6 +344,7 @@ export class PurchaseTemplatesComponent implements OnInit {
         isVesselSideSync: data.isVesselSideSync,
         vesselIds: selectedVessels
       })
+      this.isEditDisabled = true;
       const collapseElement = document.getElementById('collapse3');
       if (collapseElement) {
         const collapseInstance = bootstrap.Collapse.getInstance(collapseElement);
@@ -356,9 +358,9 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.swal.error('Editing is allowed only for active data entries.')
     }
   }
-  onSelectTemp(id) {
+  onSelectTemp(data) {
     debugger
-    if (this.selectedTemplateId && this.selectedTemplateId !== id) {
+    if (this.selectedTemplateId && this.selectedTemplateId !== data.templateId) {
       if (this.filteredStoreList.length > 0) {
         Swal.fire({
           title: 'Unsaved Store Items',
@@ -380,7 +382,8 @@ export class PurchaseTemplatesComponent implements OnInit {
           if (result.isConfirmed) {
             this.saveStoresAndClose()
             localStorage.removeItem('tempStoreItems');
-            this.selectedTemplateId = id;
+            this.selectedTemplateId = data.templateId;
+            this.selectedCategory = data.categoryid;
             this.loadItems(0)
           } else if (result.isDenied) {
             this.allStoreList = this.filteredStoreList = []
@@ -389,21 +392,27 @@ export class PurchaseTemplatesComponent implements OnInit {
             this.currentPage = 0;
             this.PageTotal = this.allStoreList.length;
             this.updatePagedData();
-            this.selectedTemplateId = id;
+            this.selectedTemplateId = data.templateId;
+            this.selectedCategory = data.categoryid;
             localStorage.setItem('templateId', JSON.stringify(this.selectedTemplateId));
+            localStorage.setItem('categoryId', JSON.stringify(this.selectedCategory));
             this.loadItems(0)
           } else {
             this.loadItems(0)
           }
         })
       } else {
-        this.selectedTemplateId = id;
+        this.selectedTemplateId = data.templateId;
+        this.selectedCategory = data.categoryid;
         localStorage.setItem('templateId', JSON.stringify(this.selectedTemplateId));
+        localStorage.setItem('categoryId', JSON.stringify(this.selectedCategory));
         this.loadItems(0)
       }
     } else {
-      this.selectedTemplateId = id;
+      this.selectedTemplateId = data.templateId;
+      this.selectedCategory = data.categoryid;
       localStorage.setItem('templateId', JSON.stringify(this.selectedTemplateId));
+      localStorage.setItem('categoryId', JSON.stringify(this.selectedCategory));
       this.loadItems(0)
     }
   }
@@ -495,7 +504,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.purchaseService.getOrderTypes(0).subscribe({
       next: (res) => {
         if (res.status === true) {
-          this.Categories = res.data.filter(i => i.defaultOrderType !== 'Dispatch');
+          this.Categories = res.data.filter(i => i.defaultOrderType === 'Store');
         } else {
           this.Categories = []
         }
@@ -666,6 +675,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.Tisfm.pageNumber.setValue(this.pageNumber);
       this.Tisfm.pageSize.setValue(this.pageSize);
       this.Tisfm.status.setValue(status);
+      this.Tisfm.categoryId.setValue(this.selectedCategory);
       this.Tisfm.reqId.setValue(this.selectedTemplateId);
       this.reqService.GetPurchaseTemplateItemPaginator(this.TemplateItemSearchForm.value).subscribe({
         next: (res) => {

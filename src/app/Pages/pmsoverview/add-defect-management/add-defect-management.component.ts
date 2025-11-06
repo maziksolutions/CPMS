@@ -60,7 +60,7 @@ export class AddDefectManagementComponent implements OnInit {
   isPostponeDefect: any;
   reasons: any[];
   sepValid: boolean = false;
-  isCritical: any;
+  isCritical: any; requisitionList: any[] = [];
   isSignificant: boolean; shipCompId: number = 0; roleId: number = 0; workflow: number; defectData: any;
   maxTargetDate: any; addRequisitionModal: boolean = false; projectNameCodeId: string | null = null; projectNameAndcode: any[] = [];
   buttonList: { id: number, name: string }[] = [
@@ -200,6 +200,7 @@ export class AddDefectManagementComponent implements OnInit {
       this.defectForm.controls.otherTypes.disable();
       this.defectForm.controls.otherSeverities.disable();
       this.UpdateDefectData(this.DefectId);
+      this.loadRequisitions(this.DefectId);
     }
     else {
       this.defectForm.controls.others.disable();
@@ -298,11 +299,8 @@ export class AddDefectManagementComponent implements OnInit {
 
   fillTargetDate() {
     if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
-
       this.targetDate = new Date(this.dfm.identifiedDate.value);
-
       if (this.isCritical == true || this.isSignificant == true) {
-
         if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30))) > new Date(this.dfm.targetDate.value)) {
           this.maxTargetDate = this.targetDate;
         }
@@ -316,7 +314,6 @@ export class AddDefectManagementComponent implements OnInit {
         this.maxTargetDate = this.targetDate;
         this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
       }
-
     }
   }
   loadRights() {
@@ -1832,6 +1829,27 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   //#region Add Requisition
+  loadRequisitions(id) {
+    this.reqService.getRequisitionByDefectId(id).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          this.requisitionList = res.data
+        } else {
+          this.requisitionList = []
+        }
+      }
+    })
+  }
+  editRequisition(id) {
+    if (this.targetLoc === 'Office') {
+      const requisitionId = btoa(id);
+      const baseUrl = environment.purl;
+      const url = `${baseUrl}Requisition/RequisitionsNew/` + requisitionId;
+      window.open(url, '_blank');
+    } else {
+      this.router.navigate(['/pmsOverview/RequisitionsNew', id]);
+    }
+  }
   loadUserRoleMap() {
     this.shipmasterService.getUserRoleMap().subscribe({
       next: (res) => {
@@ -1857,6 +1875,8 @@ export class AddDefectManagementComponent implements OnInit {
       } else {
         this.swal.error('Ship Component not available here.')
       }
+    } else {
+      this.swal.error('Please select only Service type requisition. Other requisition types are not available at this time.')
     }
   }
   closeDialog() {
@@ -1900,4 +1920,5 @@ export class AddDefectManagementComponent implements OnInit {
       this.swal.error('Defect item not found...')
     }
   }
+  //#endregion  
 }

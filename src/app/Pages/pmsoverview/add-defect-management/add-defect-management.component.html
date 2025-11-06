@@ -12,7 +12,7 @@
 </div>
 
 <form (ngSubmit)="onSubmit()" [formGroup]="defectForm">
-  <div class="card mb-3" id="tab1">
+  <div class="card mb-3" id="tab1" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center">
@@ -90,14 +90,14 @@
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()">
             <i class="fas fa-plus-square text-white"></i></a> -->
 
-            <div class="dropdown">
+            <div class="dropdown" *ngIf="rights.ammendRight && this.DefectId > 0">
               <a class="btn btn-primary" type="button" id="dropdownMenuButton" pTooltip="Add Requisition"
                 tooltipPosition="top" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-plus-square text-white"></i>
               </a>
               <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                <li *ngFor="let item of buttonList"><a class="btn btn-primary dropdown-item"
-                    type="button" (click)="AddRequisition(item.name)">{{item.name}}</a>
+                <li *ngFor="let item of buttonList"><a class="btn btn-primary dropdown-item" type="button"
+                    (click)="AddRequisition(item.name)">{{item.name}}</a>
                 </li>
               </ul>
             </div>
@@ -405,10 +405,9 @@
         </div>
       </div>
     </div>
-
   </div>
 
-  <div class="card mb-3" id="tab2">
+  <div class="card mb-3" id="tab2" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#corrective"
@@ -439,12 +438,167 @@
           </fieldset>
         </div>
       </div>
+      <h6 class="text-900 mb-2">Linked Requisition Details </h6>
+      <div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
+        <div class="card-body p-0">
+          <p-table [value]="requisitionList" [rowHover]="true" responsiveLayout="stack" [resizableColumns]="true"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="documentHeader" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Requisition Number
+                    <p-columnFilter #colFilter type="text" field="documentHeader" display="menu"></p-columnFilter>
+                    <p-sortIcon field="documentHeader"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="status" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Status
+                    <p-columnFilter #colFilter type="text" field="status" display="menu"></p-columnFilter>
+                    <p-sortIcon field="status"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="recDate" pResizableColumn pTooltip="Requisition Create Date" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Req Create Date
+                    <p-columnFilter #colFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="recDate"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="preference" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Priority
+                    <p-columnFilter #colFilter type="text" field="preference" display="menu"></p-columnFilter>
+                    <p-sortIcon field="preference"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="originSite" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Origin
+                    <p-columnFilter #colFilter type="text" field="originSite" display="menu"></p-columnFilter>
+                    <p-sortIcon field="originSite"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="departmentName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Department
+                    <p-columnFilter #colFilter type="text" field="departmentName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="departmentName"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="projectNameCode" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Type
+                    <p-columnFilter #colFilter type="text" field="projectNameCode" display="menu"></p-columnFilter>
+                    <p-sortIcon field="projectNameCode"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="orderType" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Category
+                    <p-columnFilter #colFilter type="text" field="orderType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="orderType"></p-sortIcon>
+                  </div>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-i="rowIndex">
+              <tr [pReorderableRow]="i">
+                <td style="min-width: 200px; max-width: 400px;">
+                  <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}"
+                    (click)="editRequisition(data.requisitionId)" type="button" pTooltip="{{data.documentHeader}}"
+                    tooltipPosition="left">
+                    <span [innerHTML]="data.documentHeader"></span>
+                  </a>
+                </td>
+                <td pTooltip="{{data.status|titlecase}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.status">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="data.status | titlecase "></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.recDate">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="((data.recDate | date:'dd-MM-yyyy') || '') ">
+                      </span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.preference |titlecase}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.preference">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.preference |titlecase "></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.originSite">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.originSite"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.departmentName}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.departmentName">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.departmentName"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.projectNameCode}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.projectNameCode">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.projectNameCode"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.orderType}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.orderType">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.orderType"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
     </div>
   </div>
 </form>
 
 
-<div *ngIf="DefectId>0" class="card mb-3">
+<div *ngIf="DefectId>0" class="card mb-3" style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light" (click)="CommentTabClick()">
     <div class="row flex-between-end">
       <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#comments"
