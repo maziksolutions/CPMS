@@ -169,6 +169,10 @@ export class SparePartsMasterListComponent implements OnInit{
   
   
     loaddata(status: number) {
+      if(this.VesselId==0 || this.VesselId==null){
+        this.swal.info('Please select Vessel.');
+        return;
+      }
       this.isSearch=false;
       this.selection=[];
       if (this.Id !='0' && localStorage.getItem("searchCompany") != null) {

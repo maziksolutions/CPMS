@@ -723,25 +723,40 @@ export class InventoryExplorerComponent {
     this.ngxUiLoaderService.start();
     this.shipmasterService.GetInventoryexploreHierarchy(this.SpareSearchForm.value).subscribe({
       next: response => {
-        this.ngxUiLoaderService.stop();
         if (response.status) {
 
           // Remove duplicates based on inventoryName        
-          const allData = response.data;
-// console.log(allData)
-          this.dataSource = allData.filter((item, index, self) =>index === self.findIndex((t) =>
-        t.inventoryName === item.inventoryName && t.partNo === item.partNo));
+          this.dataSource = response.data;
+//  console.log(response.total)
+
+// const uniqueData: any[] = [];
+// (allData as any[]).forEach((item: any) => {
+//   const exists = uniqueData.some((x: any) =>
+//     x.inventoryName === item.inventoryName && x.partNo === item.partNo
+//   );
+
+//   if (!exists) {
+//     uniqueData.push(item);
+//   }
+// });
+// this.dataSource = uniqueData;
+
+
+        //   this.dataSource = allData.filter((item, index, self) =>index === self.findIndex((t) =>
+        // t.inventoryName === item.inventoryName && t.partNo === item.partNo));
 
           //  this.dataSource = response.data;        
 
-          this.pageTotal = this.dataSource.length;
+          this.pageTotal = response.total;
           // this.dataSource.paginator = this.mainDirect;
         }
         else {
           this.dataSource = [];
           this.pageTotal = 0
         }
+        this.ngxUiLoaderService.stop();
       },
+      
       error: (error) => {
         console.log(error);
         this.ngxUiLoaderService.stop();
@@ -1753,18 +1768,20 @@ export class InventoryExplorerComponent {
       this.shipmasterService.InventorySpareSearch(this.SpareSideSearchForm.value).subscribe({
         next: (response) => {
 
-          const allData = this.dataSource;
-          response.data = allData.filter(
-            (item, index, self) =>
-              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
-          );
+          response.data = this.dataSource;
+          // response.data = allData.filter(
+          //   (item, index, self) =>
+          //     index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+          // );
 
 
           this.ngxUiLoaderService.stop();
           if (response.data.length == 0)
             this.swal.info('No data to Export');
-          else
+          else{
             this.exportAsXLSXGeneric(response.data, 'component', 'Inventory Explorer Component Hierarchy');
+            this.ngxUiLoaderService.stop();
+            }
         },
         error: (err) => {
           this.swal.error(err)

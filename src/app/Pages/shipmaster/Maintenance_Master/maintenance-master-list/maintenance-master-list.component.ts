@@ -161,6 +161,10 @@ console.log(error);
 
   loaddata(status: number) {
     this.selection=[];
+    if(this.VesselId==0 || this.VesselId==null){
+      this.swal.info('Please select Vessel.');
+      return;
+    }
     if(this.Id!='0' && localStorage.getItem("searchCompany") != null)
     {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
