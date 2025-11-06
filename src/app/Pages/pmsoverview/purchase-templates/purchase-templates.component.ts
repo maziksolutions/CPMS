@@ -28,12 +28,13 @@ export class PurchaseTemplatesComponent implements OnInit {
   rowsPerPageOptions: number[] = [20, 50, 100];
   flag; tFlag; tdFlag; page: number = 1; filter: any = { PageNumber: 0, PageSize: 20 };
 
-  selectedTemplateId: number | null = null; TemplateItemSearchForm: FormGroup; allStoreList: any[] = [];
+  selectedTemplateId: number | null = null; TemplateItemSearchForm: FormGroup; allStoreList: any[] = []; storeKeyword: string = '';
   selectedStoreItem: any[] = []; addItemDialog: boolean = false; searchFormViewItem: FormGroup; storeDataSource: any[] = [];
   unitMasterList: any[] = []; userId: any; modifiyItemColumnList: any; displayDialog: boolean = false; columnList: any[] = [];
   tableName: string; selectedTemplate: any[] = []; TemplateDialogSearchForm: FormGroup; templateDialogDatasource: any[] = [];
   idKeyword: string = ''; groupId: number = 0; selectedGroup: any | undefined; selected: any; storeFilterDialog: boolean = false;
-  myPlaceholder: string = 'Select Group'; filterStores: any[] = []; selectedStore: any[] = [];
+  myPlaceholder: string = 'Search By Group'; filterStores: any[] = []; selectedStore: any[] = []; filteredStoreList: any[] = [];
+  keyword: string = ''; Categories: any[] = []; selectedCategory: number = 0; isEditDisabled: boolean = false;
 
   ItemsHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Item Name', tooltip: 'Item Name', index: 1 },
@@ -57,12 +58,15 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.route.navigateByUrl('/login');
     }
-
     this.targetLoc = environment.location;
+    const templateId = localStorage.getItem('templateId');
+    const savedItems = localStorage.getItem('tempStoreItems');
+
     this.TemplateForm = this.fb.group({
       templateId: [0],
       templateName: ['', Validators.required],
       vesselIds: ['', Validators.required],
+      categoryId: ['', Validators.required],
       isVesselSideSync: [false]
     })
     this.TemplateSearchForm = this.fb.group({
@@ -82,6 +86,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       pageSize: [this.rows],
       status: ['0'],
       keyword: [''],
+      categoryId: [0],
       reqId: []
     });
     this.searchFormViewItem = this.fb.group({
@@ -93,10 +98,36 @@ export class PurchaseTemplatesComponent implements OnInit {
       groupId: [''],
       templateId: ['']
     });
+
     this.loadVessel()
     this.loadTemplates(0)
     this.GetunitList()
     this.loadItemModifyColumn()
+    this.loadCategory()
+
+    if (templateId) {
+      this.selectedTemplateId = parseInt(templateId)
+      this.loadItems(0)
+    }
+    if (savedItems) {
+      Swal.fire({
+        title: 'Unsaved items found',
+        text: 'You have unsaved store items from your previous session. Would you like to restore them?',
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, restore',
+        cancelButtonText: 'Discard'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.allStoreList = this.filteredStoreList = JSON.parse(savedItems);
+          this.PageTotal = this.allStoreList.length;
+          this.currentPage = 0;
+          this.updatePagedData();
+        } else {
+          localStorage.removeItem('tempStoreItems');
+        }
+      })
+    }
   }
 
   get Tfm() { return this.TemplateForm.controls };
@@ -229,16 +260,17 @@ export class PurchaseTemplatesComponent implements OnInit {
   AddTemplate() {
     this.Tfm.templateId.setValue(0);
     this.Tfm.templateName.setValue('');
+    this.Tfm.categoryId.setValue('');
     this.Tfm.isVesselSideSync.setValue(false);
     if (this.targetLoc !== 'Vessel') {
       this.Tfm.vesselIds.setValue('');
     }
     (document.getElementById('abc') as HTMLElement).focus();
-    console.log(this.TemplateForm.value)
   }
   close() {
     this.Tfm.templateId.setValue(0);
     this.Tfm.templateName.setValue('');
+    this.Tfm.categoryId.setValue('');
     this.Tfm.vesselIds.setValue([...[]]);
     this.Tfm.isVesselSideSync.setValue(false);
     if (this.targetLoc !== 'Vessel') {
@@ -279,14 +311,18 @@ export class PurchaseTemplatesComponent implements OnInit {
     const temp = {
       templateId: formValue.templateId ?? 0,
       templateName: formValue.templateName,
+      categoryId: formValue.categoryId,
       vesselIds: vessels,
       isVesselSideSync: formValue.isVesselSideSync ?? false
     }
     this.reqService.addPurchaseTemplate(temp).subscribe({
       next: (res) => {
         if (res.message === 'data added') {
-          this.close()
+          this.swal.success('Data added successfully')
+        } else if (res.message === 'updated') {
+          this.swal.success('Data updated successfully')
         }
+        this.close()
         this.applyTempDialogFilter('')
         this.applyTempFilter('')
       }
@@ -304,9 +340,11 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.TemplateForm.patchValue({
         templateId: data.templateId,
         templateName: data.templateName,
+        categoryId: data.categoryId,
         isVesselSideSync: data.isVesselSideSync,
         vesselIds: selectedVessels
       })
+      this.isEditDisabled = true;
       const collapseElement = document.getElementById('collapse3');
       if (collapseElement) {
         const collapseInstance = bootstrap.Collapse.getInstance(collapseElement);
@@ -320,17 +358,109 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.swal.error('Editing is allowed only for active data entries.')
     }
   }
-  onSelectTemp(id) {
+  onSelectTemp(data) {
     debugger
-    if (this.selectedTemplateId && this.selectedTemplateId !== id) {
-      this.allStoreList = []
-      this.selectedStoreItem = []
-      this.currentPage = 0;
-      this.PageTotal = this.allStoreList.length;
-      this.updatePagedData();
+    if (this.selectedTemplateId && this.selectedTemplateId !== data.templateId) {
+      if (this.filteredStoreList.length > 0) {
+        Swal.fire({
+          title: 'Unsaved Store Items',
+          text: 'You have temporary store items that are not yet saved. What would you like to do?',
+          icon: 'warning',
+          showCancelButton: true,
+          showDenyButton: true,
+          confirmButtonText: '💾 Save & Proceed',
+          denyButtonText: '❌ Reset & Proceed',
+          cancelButtonText: '↩️ Cancel',
+          reverseButtons: true,
+          customClass: {
+            confirmButton: 'btn btn-success mx-2',
+            denyButton: 'btn btn-danger mx-2',
+            cancelButton: 'btn btn-secondary mx-2'
+          },
+          buttonsStyling: false
+        }).then((result) => {
+          if (result.isConfirmed) {
+            this.saveStoresAndClose()
+            localStorage.removeItem('tempStoreItems');
+            this.selectedTemplateId = data.templateId;
+            this.selectedCategory = data.categoryid;
+            this.loadItems(0)
+          } else if (result.isDenied) {
+            this.allStoreList = this.filteredStoreList = []
+            localStorage.removeItem('tempStoreItems');
+            this.selectedStoreItem = []
+            this.currentPage = 0;
+            this.PageTotal = this.allStoreList.length;
+            this.updatePagedData();
+            this.selectedTemplateId = data.templateId;
+            this.selectedCategory = data.categoryid;
+            localStorage.setItem('templateId', JSON.stringify(this.selectedTemplateId));
+            localStorage.setItem('categoryId', JSON.stringify(this.selectedCategory));
+            this.loadItems(0)
+          } else {
+            this.loadItems(0)
+          }
+        })
+      } else {
+        this.selectedTemplateId = data.templateId;
+        this.selectedCategory = data.categoryid;
+        localStorage.setItem('templateId', JSON.stringify(this.selectedTemplateId));
+        localStorage.setItem('categoryId', JSON.stringify(this.selectedCategory));
+        this.loadItems(0)
+      }
+    } else {
+      this.selectedTemplateId = data.templateId;
+      this.selectedCategory = data.categoryid;
+      localStorage.setItem('templateId', JSON.stringify(this.selectedTemplateId));
+      localStorage.setItem('categoryId', JSON.stringify(this.selectedCategory));
+      this.loadItems(0)
     }
-    this.selectedTemplateId = id;
-    this.loadItems(0)
+  }
+  saveStoresAndClose() {
+    if (this.selectedTemplateId) {
+      if (this.filteredStoreList.length > 0) {
+        let items: any[] = [];
+        this.filteredStoreList.map(item => {
+          debugger
+          const newItem = {
+            templateItemId: 0,
+            storeId: item.storeId,
+            groupId: item.groupId,
+            itemCode: item.itemCode || '',
+            itemName: item.itemName || '',
+            partNo: item.partNo || '',
+            reqQty: item.reqQty || 0.00,
+            unit: item.unit || '',
+            groupName: item.groupName || '',
+            groupCode: item.groupCode || '',
+            templateId: this.selectedTemplateId,
+          };
+          items.push(newItem);
+        });
+        this.selectedStoreItem = []
+        this.filteredStoreList = this.allStoreList = []
+        this.currentPage = this.PageTotal = 0;
+        this.updatePagedData()
+        this.loaderService.setLoadingStatus(true)
+        this.reqService.AddPurchaseTemplateItem(items).subscribe({
+          next: (res) => {
+            this.loaderService.setLoadingStatus(false)
+            if (res && res.message) {
+              this.swal.showMessage(res.message, res.status ? 'success' : 'error')
+              this.clearSearchInputVC()
+            }
+          },
+          error: (err) => {
+            this.loaderService.setLoadingStatus(false)
+            console.log(err)
+          }
+        })
+      } else {
+        this.swal.error('Please add at least one store item using the search or group filter before proceeding.')
+      }
+    } else {
+      this.swal.error('Please select a template before adding store items.')
+    }
   }
   clearTemplateForm() {
     this.TemplateForm.controls.templateId.setValue(0)
@@ -370,8 +500,47 @@ export class PurchaseTemplatesComponent implements OnInit {
       }
     })
   }
+  loadCategory() {
+    this.purchaseService.getOrderTypes(0).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          this.Categories = res.data.filter(i => i.defaultOrderType === 'Store');
+        } else {
+          this.Categories = []
+        }
+      }
+    })
+  }
 
   //#region  Template Items Start Here
+  clearSearchInput() {
+    debugger
+    this.keyword = '';
+    this.PageSize = 20;
+    this.filteredStoreList = [...this.allStoreList];
+    this.PageTotal = this.filteredStoreList.length;
+    this.currentPage = 0;
+    this.updatePagedData();
+  }
+  applyIDFilter(query: string) {
+    debugger
+    this.idKeyword = query.trim().toLowerCase();
+    if (this.idKeyword) {
+      this.filteredStoreList = this.allStoreList.filter(item =>
+        item.groupName.toLowerCase().includes(this.idKeyword) ||
+        item.groupCode.toLowerCase().includes(this.idKeyword) ||
+        item.partNo.toLowerCase().includes(this.idKeyword) ||
+        item.reqQty?.toString().toLowerCase().includes(this.idKeyword) ||
+        item.unit.toLowerCase().includes(this.idKeyword) ||
+        item.itemName?.toLowerCase().includes(this.idKeyword));
+    }
+    else {
+      this.filteredStoreList = [...this.allStoreList];
+    }
+    this.currentPage = 0;
+    this.PageTotal = this.filteredStoreList.length;
+    this.updatePagedData()
+  }
   PageChange(event: any) {
     this.currentPage = event.page;
     this.PageSize = event.rows;
@@ -382,10 +551,15 @@ export class PurchaseTemplatesComponent implements OnInit {
   onSubmitStore() {
     if (this.selectedStore.length > 0) {
       this.allStoreList.push(...this.selectedStore);
-      this.PageTotal = this.allStoreList.length;
+      this.selectedStore = []
+      localStorage.setItem('tempStoreItems', JSON.stringify(this.allStoreList));
+      this.filteredStoreList = [...this.allStoreList];
+      this.PageTotal = this.filteredStoreList.length;
       this.currentPage = 0;
       this.updatePagedData();
-      this.selectedStore = []
+
+      this.sfm.keyword.setValue('');
+      this.storeKeyword = ''
       this.addItemDialog = true
       this.storeFilterDialog = false
     } else {
@@ -395,13 +569,16 @@ export class PurchaseTemplatesComponent implements OnInit {
   updatePagedData() {
     const start = this.currentPage * this.PageSize;
     const end = start + this.PageSize;
-    this.storeDataSource = this.allStoreList.slice(start, end);
+    const sourceList = this.filteredStoreList ?? this.allStoreList;
+    this.storeDataSource = sourceList.slice(start, end);
   }
   removeItem() {
     if (this.selectedStoreItem.length > 0) {
       this.allStoreList = this.allStoreList.filter(
         item => !this.selectedStoreItem.includes(item)
       );
+      this.filteredStoreList = this.allStoreList
+      localStorage.setItem('tempStoreItems', JSON.stringify(this.allStoreList));
       this.PageTotal = this.allStoreList.length;
       this.selectedStoreItem = [];
       this.updatePagedData()
@@ -439,15 +616,18 @@ export class PurchaseTemplatesComponent implements OnInit {
           };
           items.push(newItem);
         });
-        this.allStoreList = this.allStoreList.filter(
+        this.filteredStoreList = this.allStoreList = this.allStoreList.filter(
           item => !this.storeDataSource.includes(item)
         );
-        this.PageTotal = this.allStoreList.length;
+        this.PageTotal = this.filteredStoreList.length;
         this.currentPage = 0;
         this.updatePagedData();
         this.selectedStoreItem = []
         if (this.allStoreList.length === 0) {
+          localStorage.removeItem('tempStoreItems');
           this.addItemDialog = false
+        } else {
+          localStorage.setItem('tempStoreItems', JSON.stringify(this.allStoreList));
         }
         this.loaderService.setLoadingStatus(true)
         this.reqService.AddPurchaseTemplateItem(items).subscribe({
@@ -495,6 +675,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.Tisfm.pageNumber.setValue(this.pageNumber);
       this.Tisfm.pageSize.setValue(this.pageSize);
       this.Tisfm.status.setValue(status);
+      this.Tisfm.categoryId.setValue(this.selectedCategory);
       this.Tisfm.reqId.setValue(this.selectedTemplateId);
       this.reqService.GetPurchaseTemplateItemPaginator(this.TemplateItemSearchForm.value).subscribe({
         next: (res) => {
@@ -516,41 +697,19 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   ArchiveItems(data) {
-    var message = "";
-    var title = "";
-    if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
-    }
-    else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
-    }
+    var message = "Delete successfully.";
     let items: any[] = [];
     if (this.selectedItems.length > 0) {
-      if (data === 0) {
-        items = this.selectedItems.filter(i => i.isDeleted === false)
-        if (items.length === 0) {
-          this.swal.info('Only active items can be archived please select active data here.')
-          return
-        }
-      } else {
-        items = this.selectedItems.filter(i => i.isDeleted === true)
-        if (items.length === 0) {
-          this.swal.info('Only archive items can be unarchived please select archived data here.')
-          return
-        }
-      }
       Swal.fire({
         title: 'Are you sure?',
-        text: title,
+        text: "you want to delete data.",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Yes',
         cancelButtonText: 'No'
       }).then((result) => {
         if (result.value) {
-          this.reqService.ArchiveTemplateItems(items).subscribe(result => {
+          this.reqService.ArchiveTemplateItems(this.selectedItems).subscribe(result => {
             debugger
             if (result.status === true) {
               this.selectedItems = []
@@ -565,6 +724,9 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   hideStore() {
+    this.storeKeyword = ''
+    this.idPageNumber = 0
+    this.idPageSize = 20
     this.addItemDialog = true
   }
   //#endregion 
@@ -572,10 +734,10 @@ export class PurchaseTemplatesComponent implements OnInit {
 
   onGroupSelect(item: any) {
     this.groupId = item.value.pmsGroupId
-    this.idKeyword = '';
+    this.storeKeyword = '';
     setTimeout(() => {
-      this.selectedGroup = null; // reset ngModel
-      this.selected = [];        // clear suggestions
+      this.selectedGroup = null;
+      this.selected = [];
     }, 0);
     if (this.allStoreList.length > 0) {
       const ids = this.allStoreList.map(i => i.storeId).join(',');
@@ -586,12 +748,91 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.applyFilterVC()
   }
   CloseViewItemModal() {
-    this.clearSearchInputVC()
-    this.addItemDialog = false;
+    if (this.filteredStoreList && this.filteredStoreList.length > 0) {
+      Swal.fire({
+        title: 'Unsaved Store Items',
+        text: 'You have temporary store items that are not yet saved. What would you like to do?',
+        icon: 'warning',
+        showCancelButton: true,
+        showDenyButton: true,
+        confirmButtonText: '💾 Save & Close',
+        denyButtonText: '❌ Close Without Saving',
+        cancelButtonText: '↩️ Keep Open',
+        reverseButtons: true,
+        customClass: {
+          confirmButton: 'btn btn-success mx-2',
+          denyButton: 'btn btn-danger mx-2',
+          cancelButton: 'btn btn-secondary mx-2'
+        },
+        buttonsStyling: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          this.saveAllStores()
+          localStorage.removeItem('tempStoreItems');
+          this.addItemDialog = false;
+        } else if (result.isDenied) {
+          this.clearSearchInputVC()
+          this.addItemDialog = false;
+        } else {
+          this.addItemDialog = true;
+        }
+      })
+    } else {
+      this.clearSearchInputVC()
+      this.addItemDialog = false;
+    }
   }
-  applyIDFilter(query: string) {
+  saveAllStores() {
+    if (this.selectedTemplateId) {
+      if (this.filteredStoreList.length > 0) {
+        let items: any[] = [];
+        this.filteredStoreList.map(item => {
+          debugger
+          const newItem = {
+            templateItemId: 0,
+            storeId: item.storeId,
+            groupId: item.groupId,
+            itemCode: item.itemCode || '',
+            itemName: item.itemName || '',
+            partNo: item.partNo || '',
+            reqQty: item.reqQty || 0.00,
+            unit: item.unit || '',
+            groupName: item.groupName || '',
+            groupCode: item.groupCode || '',
+            templateId: this.selectedTemplateId,
+          };
+          items.push(newItem);
+        });
+        this.selectedStoreItem = []
+        this.filteredStoreList = this.allStoreList = []
+        this.currentPage = this.PageTotal = 0;
+        this.updatePagedData()
+        this.loaderService.setLoadingStatus(true)
+        this.reqService.AddPurchaseTemplateItem(items).subscribe({
+          next: (res) => {
+            this.loaderService.setLoadingStatus(false)
+            if (res && res.message) {
+              this.swal.showMessage(res.message, res.status ? 'success' : 'error')
+              this.loadItems(this.flag)
+              // this.onSelectTemp(this.selectedTemplateId)
+              this.clearSearchInputVC()
+            }
+          },
+          error: (err) => {
+            this.loaderService.setLoadingStatus(false)
+            console.log(err)
+          }
+        })
+      } else {
+        this.swal.error('Please add at least one store item using the search or group filter before proceeding.')
+      }
+    } else {
+      this.swal.error('Please select a template before adding store items.')
+    }
+  }
+  applyStoreFilter(query: string) {
     debugger
-    this.idKeyword = query;
+    this.storeKeyword = query;
     if (this.allStoreList.length > 0) {
       const ids = this.allStoreList.map(i => i.storeId).join(',');
       this.sfm.existIds.setValue(ids);
@@ -608,7 +849,8 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.applyFilterVC()
   }
   clearSearchInputVC() {
-    this.idKeyword = '';
+    debugger
+    this.keyword = '';
     this.groupId = 0;
     this.idPageNumber = 0;
     this.idPageTotal = 0;
@@ -622,8 +864,8 @@ export class PurchaseTemplatesComponent implements OnInit {
     debugger
     this.sfm.pageNumber.setValue(this.idPageNumber);
     this.sfm.pageSize.setValue(this.idPageSize);
-    this.sfm.keyword.setValue(this.idKeyword);
     this.sfm.groupId.setValue(this.groupId);
+    this.sfm.keyword.setValue(this.storeKeyword);
     this.sfm.templateId.setValue(this.selectedTemplateId);
     this.sfm.excel.setValue('False');
     this.reqService.getStoresByKeyword(this.searchFormViewItem.value).subscribe({
@@ -632,11 +874,10 @@ export class PurchaseTemplatesComponent implements OnInit {
         if (response.status) {
           this.filterStores = response.data;
           this.idPageTotal = response.total
-          this.sfm.keyword.setValue('');
           this.addItemDialog = false;
           this.storeFilterDialog = true
         }
-        else {          
+        else {
           this.swal.error('No store items found. Please try a different group or keyword.')
         }
       },

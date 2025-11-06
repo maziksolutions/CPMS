@@ -426,3 +426,55 @@
 ::ng-deep .pagenationRAD .p-dropdown{
 width: 5rem !important;
 }
+
+ .dual-table-container {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    overflow: hidden;
+    gap: 0.5rem;
+  }
+
+  .table-panel {
+    flex: 1;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+  }
+
+  .transfer-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+    width: 70px;
+  }
+
+  .left-panel {
+    flex: 8;
+  }
+
+  .right-panel {
+    flex: 3;
+  }
+
+  .left-panel.expanded {
+    flex: 9;
+  }
+
+  .left-panel.collapsed {
+    flex: 3;
+  }
+
+  .right-panel.expanded {
+    flex: 9;
+  }
+
+  .right-panel.collapsed {
+    flex: 3;
+  }
+
+  .table-panel.expanded {
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+  }

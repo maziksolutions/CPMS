@@ -22,10 +22,10 @@
   </div>
 </div>
 <!--Header Form Start Here -->
-<div class="card mb-3">
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
   <form [formGroup]="RequisitionForm">
     <div formGroupName="header">
-      <div class="card-header bg-light">
+      <div class="card-header bg-soft-info shadow">
         <div class="row flex-between-end">
           <div class="col-md-9 align-self-center" type="button" data-bs-toggle="collapse"
             data-bs-target="#document-header" aria-expanded="true" aria-controls="document-header">
@@ -249,11 +249,12 @@
                   <tr>
                     <td class="px-3 py-2">
                       <div class="d-flex align-items-center gap-2">
-                        <a *ngIf="item.actionEventShow"  role="button" (click)="openAction(item)" pTooltip="Action Event Log" tooltipPosition="left">
+                        <a *ngIf="item.actionEventShow" role="button" (click)="openAction(item)"
+                          pTooltip="Action Event Log" tooltipPosition="left">
                           <i class="fas fa-user-cog text-primary"></i>
                         </a>
-                        
-                         <a *ngIf="item.actionEventShow == false" style="padding-left: 1rem;"></a>
+
+                        <a *ngIf="item.actionEventShow == false" style="padding-left: 1rem;"></a>
 
                         <span class="badge rounded-pill bg-200 text-primary">
                           {{ item.daysToComplete }} days
@@ -539,7 +540,7 @@
               <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll"
                 class="accordion-btn collapsed px-2 m-r-1 addDesc" type="button" pTooltip="Add Description"
                 (click)="openModal()" tooltipPosition="bottom" data-bs-target="" aria-expanded="true"
-                aria-controls=""><i class="fas fa-plus text-primary addDesc"></i></a>
+                aria-controls=""><i class="fas fa-plus-square text-primary addDesc font-medium-1"></i></a>
             </div>
             <fieldset class="form-group mb-0" [disabled]="!rights?.ammendRight">
               <span><input type="text" class="form-control form-small" placeholder="Select Component Items"
@@ -553,7 +554,12 @@
               <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll"
                 class="accordion-btn collapsed px-2 m-r-1 addDesc" type="button" pTooltip="Add Description"
                 (click)="openModal()" tooltipPosition="bottom" data-bs-target="" aria-expanded="true"
-                aria-controls=""><i class="fas fa-plus text-primary addDesc"></i></a>
+                aria-controls=""><i class="fas fa-plus-square text-primary addDesc font-medium-1"></i></a>
+
+              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll && CategoryType === 'Service'"
+                class="accordion-btn collapsed" type="button" pTooltip="Linked Defect" (click)="openDefectModal()"
+                tooltipPosition="bottom" data-bs-target="" aria-expanded="true" aria-controls=""><i
+                  class="far fa-plus-square text-primary font-medium-1"></i></a>
             </div>
             <p-table [value]="descriptionData" [rowHover]="true" [scrollable]="true" scrollHeight="600px"
               responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
@@ -652,7 +658,7 @@
 <!--Header Form End Here -->
 
 <!--Delivery Form Start Here -->
-<div class="card mb-3" *ngIf="reqId !== undefined">
+<div class="card mb-3" *ngIf="reqId !== undefined" style="border-left: 3px solid var(--pms-info);">
   <form [formGroup]="RequisitionForm">
     <div class="card-header bg-light">
       <div class="row flex-between-end">
@@ -738,7 +744,8 @@
 <!--Delivery Form End Here -->
 
 <!--Items Form Start Here -->
-<div class="card mb-3" *ngIf="reqId !== undefined && (['Spare','Store'].includes(defaultOrderType[0]))">
+<div class="card mb-3" *ngIf="reqId !== undefined && (['Spare','Store'].includes(defaultOrderType[0]))"
+  style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light">
     <div class="row">
       <div class="col-auto">
@@ -1345,7 +1352,8 @@
 <!--Items Form End Here -->
 
 <!--Service Request Start Here-->
-<div class="card mb-3" *ngIf="reqId !== undefined && defaultOrderType[0]==='Service'">
+<div class="card mb-3" *ngIf="reqId !== undefined && defaultOrderType[0]==='Service'"
+  style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light">
     <div class="row flex-between-end">
       <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#services"
@@ -1815,7 +1823,6 @@
   </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
-
 
 <!--Modify Columns Pop Up View Start Here-->
 <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"
@@ -3823,20 +3830,33 @@
         </div>
         <!-- Template Dropdown Label -->
         <div class="col-sm-3" *ngIf="orderReferenceType === 'Template'">
-          <fieldset class="form-group mb-0 flex-grow-1">
-            <select class="form-control form-small form-select" formControlName="templateId"
-              (change)="onTemplateChange($event)">
-              <option value="0" selected disabled>Select Template</option>
-              <option *ngFor="let item of  templateList" value="{{item.componentId}}">
-                {{item.componentName | titlecase}}
-              </option>
-            </select>
-          </fieldset>
+          <div class="row">
+            <div class="col-sm-9 me-0 pe-0">
+              <fieldset class="form-group mb-0 flex-grow-1">
+                <select class="form-control form-small form-select" formControlName="templateId"
+                  (change)="onTemplateChange($event)">
+                  <option value="0" selected disabled>Select Template</option>
+                  <option *ngFor="let item of  templateList" value="{{item.componentId}}">
+                    {{item.componentName | titlecase}}
+                  </option>
+                </select>
+              </fieldset>
+            </div>
+            <div class="col-sm-3 ms-0 ps-1">
+              <button class="btn btn-primary form-small" type="button" (click)="ResetTemplate()"
+                pTooltip="Reset Template" tooltipPosition="top">
+                <i class="fas fa-sync-alt"></i></button>
+            </div>
+          </div>
         </div>
       </div>
     </form>
-    <div class="row">
-      <div class="col-md-8">
+    <div class="row dual-table-container">
+      <div class="table-panel left-panel" (mouseenter)="hoveredPanel = 'left'" (mouseleave)="hoveredPanel = ''"
+        [ngClass]="{
+         'expanded': hoveredPanel === 'left',
+         'collapsed': hoveredPanel === 'right'
+       }">
         <div>
           <table class="table table-hover table-striped table-sm small mb-0">
             <thead>
@@ -4074,7 +4094,7 @@
         </div>
       </div>
 
-      <div class="col-md-1">
+      <div class="transfer-panel">
         <button type="button" (click)="moveItemToRight()" [disabled]="!leftTableDataSource.length"
           id="multiselect_rightSelected" class="btn w-100 btn-primary mb-1"><i class="fas fa-angle-right"></i></button>
         <button type="button" (click)="moveItemToLeft()" id="multiselect_leftSelected"
@@ -4087,7 +4107,11 @@
           (click)="moveAllItemToLeft()" class="btn w-100 btn-primary"><i class="fas fa-angle-double-left"></i></button>
       </div>
 
-      <div class="col-md-3">
+      <div class="table-panel right-panel" (mouseenter)="hoveredPanel = 'right'" (mouseleave)="hoveredPanel = ''"
+        [ngClass]="{
+         'expanded': hoveredPanel === 'right',
+         'collapsed': hoveredPanel === 'left'
+       }">
         <div>
           <table class="table table-hover table-striped table-sm small mb-0">
             <thead>
@@ -4560,3 +4584,57 @@
   </app-max-details-line-req>
 </p-dialog>
 <!--End MAX Detail Line-->
+
+<!--Defect Item Pop Up Start Here-->
+<p-dialog header="Defect Items" [(visible)]="defectDialog" [modal]="true" [style]="{ width: '50%' }"
+  [draggable]="false">
+  <div class="dialog-content">
+    <div class="column-grid">
+      <p-table [value]="defects" [rowHover]="true" [scrollable]="false" [resizableColumns]="false"
+        responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+        [paginator]="false" dataKey="defectId" [(selection)]="selectedDefect">
+        <ng-template pTemplate="header">
+          <tr style="background-color: #1C3451; color: #fff;">
+            <th style="width:50px !important;height: 28px !important;">
+              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th>
+            <th>Defect No</th>
+            <th>Component Name</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data>
+          <tr>
+            <td>
+              <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.defectNo">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.defectNo}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+            <td>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.componentName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  {{data.componentName}}
+                </ng-template>
+              </p-cellEditor>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+  <p-footer>
+    <p-button styleClass="btn btn-primary form-small m-r-5 mt-2 dialog-btn"
+      (click)="submitDefectLink()">Submit</p-button>
+  </p-footer>
+</p-dialog>
+<!--End -->

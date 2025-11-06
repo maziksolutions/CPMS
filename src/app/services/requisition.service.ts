@@ -42,6 +42,10 @@ export class RequisitionService {
   constructor(private httpClient: HttpClient) { }
 
   //Get Maintenance Type data
+  GetDefects(vesselId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getDefects/${vesselId}`, httpOptions);
+  }
+
   getRequisitionMaster(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterRequisitionMaster/${status}`, httpOptions);
   }
@@ -90,6 +94,17 @@ export class RequisitionService {
   }
 
   // Add New unit
+  getRequisitionByDefectId(id): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.get<any>(this.linkurl + 'getRequisitionByDefectId/' + id, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
+  addRequisitionByDefect(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.post<any>(this.linkurl + 'AddRequisitionByDefect', formData, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
+
   addRequisitionByCartItems(formData): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     return this.httpClient.post<any>(this.linkurl + 'AddRequisitionByCartItems', formData, { headers: updatedHeaders })

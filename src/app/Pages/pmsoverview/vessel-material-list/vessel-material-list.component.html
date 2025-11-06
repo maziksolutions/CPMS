@@ -45,12 +45,12 @@
 <div class="card mb-1">
   <div class="card-header bg-light">
     <div class="row flex-between-center">
-      <div class="col-lg-6">
-        <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
+      <div class="col-auto">
+        <div class="collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
           aria-expanded="false" aria-controls="search-filter">
           <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>
             Main Filter
-            <p class="mb-0" style="font-size: 11px;padding-left: 16px;">
+            <p class="mb-0" style="font-size: 0.888rem;padding-left: 1rem;">
               ({{AssigneeDisplay}} ,
               {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
               <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
@@ -59,6 +59,12 @@
             </p>
           </h5>
         </div>
+      </div>
+      <div class="col-auto ms-auto">
+        <button class="btn btn-info form-small" (click)="ColumnFilter()">
+          <i class="pi pi-filter-slash"></i>
+          Clear Column Filter
+        </button>
       </div>
     </div>
   </div>
@@ -142,22 +148,14 @@
     </div>
   </div>
 </div>
-<div class="card mb-3">
-  <div class="card-body m-0 ps-3 pe-3 pb-1 pt-0">
-   <div class="row mb-2 mt-2">
-      <div class="col-auto">
-        <button class="btn btn-primary form-small" (click)="ColumnFilter()">
-          <i class="pi pi-filter-slash"></i>
-          Clear
-        </button>
-      </div>
-    </div>
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
+  <div class="card-body p-0">
     <p-table #dt1 [value]="dataSource" [reorderableColumns]="true" [rowHover]="true" [scrollable]="true"
       scrollHeight="370px" [(selection)]="selectedRfq" dataKey="materialRecId" [resizableColumns]="true" [rows]="20"
       [showCurrentPageReport]="true" [rowsPerPageOptions]="[20,50,100]" responsiveLayout="stack"
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [filters]="filters" (onFilter)="onFilter($event)"
-      (sortFunction)="customSort($event)" [customSort]="true" [globalFilterFields]="['vessel','reqNo','poNo','lastDelNoteNo',
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [filters]="filters"
+      (onFilter)="onFilter($event)" (sortFunction)="customSort($event)" [customSort]="true" [globalFilterFields]="['vessel','reqNo','poNo','lastDelNoteNo',
       'expectedPort','expectedDate','lastDeliveryAddress','status','deliveryAt', 'termsOfDelivery','vesselId' ]">
 
       <ng-template pTemplate="header" let-columns>
