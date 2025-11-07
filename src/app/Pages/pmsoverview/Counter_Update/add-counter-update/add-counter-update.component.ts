@@ -6,7 +6,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
-
+import * as Highcharts from 'highcharts';
 declare let $: any, Swal;
 import * as moment from 'moment';
 @Component({
@@ -15,6 +15,59 @@ import * as moment from 'moment';
   styleUrls: ['./add-counter-update.component.css']
 })
 export class AddCounterUpdateComponent {
+  Highcharts: typeof Highcharts = Highcharts;
+  chartOptions: Highcharts.Options = {
+chart: {
+      type: 'line',
+      backgroundColor: 'transparent',
+    },
+    title: {
+      text: 'Cumulative vs Running Average',
+      style: { color: 'var(--text-color)' }
+    },
+    xAxis: {
+      labels: {
+        style: { color: 'var(--text-color-secondary)' }
+      },
+      gridLineColor: 'var(--surface-border)',
+    },
+      yAxis: {title: undefined,
+  min: 0,
+  labels: {
+    style: { color: 'var(--text-color-secondary)' }
+  },
+  gridLineColor: 'var(--surface-border)'
+},
+    legend: {
+      itemStyle: { color: 'var(--text-color)' }
+    },
+    series: [
+      {
+        name: 'Cumulative avg',
+        type: 'line',
+        color: getComputedStyle(document.documentElement).getPropertyValue('--blue-500'),
+      },
+      {
+        name: 'Running avg',
+        type: 'line',
+        color: getComputedStyle(document.documentElement).getPropertyValue('--pink-500'),
+      }
+    ] as Highcharts.SeriesOptionsType[],
+    credits: { enabled: false },
+    tooltip: {
+      // shared: true,
+      crosshairs: [true, true]
+    } as Highcharts.TooltipOptions,
+    plotOptions: {
+      line: {
+        marker: { enabled: false },
+        lineWidth: 2
+      }
+    }
+
+
+
+  };
   CounterId: any; VesselId: any; counterMasterForm: FormGroup; counterName: any; RunningHours: any;
   dataSourceComp: any[]; display = "none"; CounterUpdateId: any; VesselGroupId: any;
   dataSource: any[]; counterUpdateForm: FormGroup; vesselName: any; dataJobSource: any[];
@@ -326,6 +379,7 @@ export class AddCounterUpdateComponent {
   }
 
   compareDesc( a, b ) {
+  return  new Date(b.counterUpdateDate).getTime() - new Date(a.counterUpdateDate).getTime()
     return b.counterUpdateDate - a.counterUpdateDate
   }
 
@@ -333,70 +387,169 @@ export class AddCounterUpdateComponent {
 compare( a, b ) {
   return a.counterUpdateDate - b.counterUpdateDate
 }
-  LoadCounterChart(x: any) {       
-    this.newdata= x.sort(this.compare);
-    const documentStyle = getComputedStyle(document.documentElement);
-    const textColor = documentStyle.getPropertyValue('--text-color');
-    const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
-    const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
+//   LoadCounterChart(x: any) {     
+//      this.newdata = x.sort((a, b) =>
+//     new Date(a.counterUpdateDate).getTime() - new Date(b.counterUpdateDate).getTime()
+//   );
+//     // this.newdata= x.sort(this.compare);
+//     const documentStyle = getComputedStyle(document.documentElement);
+//     const textColor = documentStyle.getPropertyValue('--text-color');
+//     const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary');
+//     const surfaceBorder = documentStyle.getPropertyValue('--surface-border');
 
-    this.data = {
-        labels: this.newdata.map(x=>moment(new Date(x.counterUpdateDate)).format('DD-MMM-YYYY')),
-        datasets: [         
+//     this.data = {
+//         labels: this.newdata.map(x=>moment(new Date(x.counterUpdateDate)).format('DD-MMM-YYYY')),
+//         datasets: [         
          
-            {
-                label: 'Cumulative avg',
-                data: this.newdata.map(x=>x.cumulativeAverage),
-                fill: false,
-                borderColor: documentStyle.getPropertyValue('--blue-500'),                   
-                tension: 0.4,
+//             {
+//                 label: 'Cumulative avg',
+//                 data: this.newdata.map(x=>x.cumulativeAverage),
+//                 fill: false,
+//                 borderColor: documentStyle.getPropertyValue('--blue-500'),                   
+//                 tension: 0.4,
                 
-            },
-            {
-                label: 'Running avg',
-                data: this.newdata.map(x=>x.runningAverage),
-                fill: false,
-                borderColor: documentStyle.getPropertyValue('--pink-500'),
-                tension: 0.4
-            }         
+//             },
+//             {
+//                 label: 'Running avg',
+//                 data: this.newdata.map(x=>x.runningAverage),
+//                 fill: false,
+//                 borderColor: documentStyle.getPropertyValue('--pink-500'),
+//                 tension: 0.4
+//             }         
         
-        ]
-    }; 
-    this.options = {
-        maintainAspectRatio: false,
-        aspectRatio: 0.6,
-        plugins: {
-            legend: {
-                labels: {
-                 color: textColor
-                }
-            }
-        },
-        scales: {
-            x: {
-                ticks: {
-                    color: textColorSecondary
-                },
-                grid: {
-                    color: surfaceBorder,
-                    drawBorder: false
-                }
-            },
-            y: {             
-             beginAtZero: true,
-                ticks: {
-                    color: textColorSecondary,
-                     stepSize: 0.7,
-                    callback: function(value, index, values) {
-                    return value;
-         }  
-                },
-                grid: {
-                    color: surfaceBorder,
-                    drawBorder: false
-                }
-            }
-        }
-    }; 
+//         ]
+//     }; 
+//     this.options = {
+//         maintainAspectRatio: false,
+//         aspectRatio: 0.6,
+//         plugins: {
+//             legend: {
+//                 labels: {
+//                  color: textColor
+//                 }
+//             }
+//         },
+//         scales: {
+//             x: {
+//               reverse: false, 
+//                 ticks: {
+//                     color: textColorSecondary
+//                 },
+//                 grid: {
+//                     color: surfaceBorder,
+//                     drawBorder: false
+//                 }
+//             },
+//             y: {             
+//              beginAtZero: true,
+//                 ticks: {
+//                     color: textColorSecondary,
+//                      stepSize: 0.7,
+//                     callback: function(value, index, values) {
+//                     return value;
+//          }  
+//                 },
+//                 grid: {
+//                     color: surfaceBorder,
+//                     drawBorder: false
+//                 }
+//             }
+//         }
+//     }; 
+// }
+
+LoadCounterChart(x: any) {
+  this.newdata = x.sort((a, b) =>
+    new Date(a.counterUpdateDate).getTime() - new Date(b.counterUpdateDate).getTime()
+  );
+
+  const documentStyle = getComputedStyle(document.documentElement);
+  const textColor = documentStyle.getPropertyValue('--text-color').trim();
+  const textColorSecondary = documentStyle.getPropertyValue('--text-color-secondary').trim();
+  const surfaceBorder = documentStyle.getPropertyValue('--surface-border').trim();
+  const blue500 = documentStyle.getPropertyValue('--blue-500').trim();
+  const pink500 = documentStyle.getPropertyValue('--pink-500').trim();
+
+  // Calculate max for yAxis max option
+  const maxYValue = Math.max(
+    ...this.newdata.map(d => Math.max(d.cumulativeAverage, d.runningAverage))
+  );
+  this.Highcharts = Highcharts;
+
+
+  const yAxisOptions: Highcharts.YAxisOptions = {
+    title: undefined,
+    min: 0,
+    max: maxYValue + 2, // thoda extra space
+    labels: {
+      style: { color: 'var(--text-color-secondary)' }
+    },
+    gridLineColor: 'var(--surface-border)'
+  };
+
+this.chartOptions = {
+    chart: {
+      type: 'line',
+      backgroundColor: 'transparent',
+    },
+    title: {
+      text: 'Cumulative vs Running Average',
+      style: { color: textColor }
+    },
+    xAxis: {
+      categories: this.newdata.map(d => moment(new Date(d.counterUpdateDate)).format('DD-MMM-YYYY')),
+      labels: {
+        style: { color: textColorSecondary }
+      },
+      gridLineColor: surfaceBorder,
+    },
+    yAxis: {
+      min: 0,
+      max: maxYValue + 2,  // optional padding
+      labels: {
+        style: { color: textColorSecondary }
+      },
+      gridLineColor: surfaceBorder,
+      title: undefined,
+    },
+    legend: {
+      itemStyle: {
+        color: textColor
+      }
+    },
+    series: [
+      {
+        name: 'Cumulative avg',
+        type: 'line',
+        data: this.newdata.map(d => d.cumulativeAverage),
+        color: blue500,
+        // smooth line equivalent in Highcharts is 'spline' type or use plotOptions.line.smoothing (limited)
+        // To approximate tension: change type to 'spline' or keep 'line'
+      },
+      {
+        name: 'Running avg',
+        type: 'line',
+        data: this.newdata.map(d => d.runningAverage),
+        color: pink500,
+      }
+    ],
+    credits: {
+      enabled: false
+    },
+    tooltip: {
+      crosshairs: [true, true],
+      shared: true
+    } as Highcharts.TooltipOptions,
+    plotOptions: {
+      line: {
+        marker: { enabled: false },
+        lineWidth: 2,
+        // Highcharts does not have direct tension option, use spline type if you want smoothing
+      }
+    }
+  };
+
+
 }
+
 }
