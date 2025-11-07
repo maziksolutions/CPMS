@@ -1,18 +1,18 @@
-.red
-{
-  color:#f54141 !important;
+.red {
+  color: #f54141 !important;
 }
 
 .chat-content-body {
   height: calc(100% - 0rem) !important;
 }
 
-.attached{
+.attached {
   color: #154876 !important;
 }
-::ng-deep  .chat-editor-area {
+
+::ng-deep .chat-editor-area {
   border-top: 1px solid var(--pms-border-color);
-  border-bottom:1px solid var(--pms-border-color);
+  border-bottom: 1px solid var(--pms-border-color);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -21,14 +21,34 @@
   align-items: center;
   width: 100%;
 }
-.bold{
+
+.bold {
   font-weight: bold !important;
   color: #ffab2c !important;
 }
+
 ::ng-deep .p-icon {
-  width: 0.8rem  !important;
-  height: 0.8rem  !important;
+  width: 0.8rem !important;
+  height: 0.8rem !important;
 }
+
 ::ng-deep .p-dropdown-clear-icon {
-margin-top: -.45rem !important;
+  margin-top: -.45rem !important;
+}
+
+::ng-deep .autoCompleteDropdown .p-button {
+  color: #ffffff;
+  background: #1c4978;
+  border: 1px solid #1c4978;
+}
+
+::ng-deep .autoCompleteDropdown .p-inputtext {
+  height: calc(1.5rem + 0.125rem) !important;
+  font-size: .75rem !important;
+}
+
+::ng-deep .autoCompleteDropdown .p-button {
+  height: calc(1.5rem + 0.125rem) !important;
+  border-top-right-radius: 0.25rem;
+  border-bottom-right-radius: 0.25rem;
 }

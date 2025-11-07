@@ -90,7 +90,7 @@
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()">
             <i class="fas fa-plus-square text-white"></i></a> -->
 
-            <div class="dropdown" *ngIf="rights.ammendRight && this.DefectId > 0">
+            <div class="dropdown" *ngIf="rights.ammendRight && this.DefectId > 0 && isAddReqButton">
               <a class="btn btn-primary" type="button" id="dropdownMenuButton" pTooltip="Add Requisition"
                 tooltipPosition="top" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-plus-square text-white"></i>
@@ -380,18 +380,16 @@
               <option>Not Required</option>
             </select>
           </div>
-          <div class="col-lg-3 mb-2">
+          <!-- <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Order Number</h6>
             <input type="text" class="form-control form-small" placeholder="" formControlName="orderNumber" readonly>
-          </div>
+          </div> -->
 
-
-
-          <div class="col-lg-3 mb-2">
+          <!-- <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Order Created Date</h6>
             <input type="text" class="form-control form-small" placeholder="" formControlName="orderCreatedDate"
               readonly>
-          </div>
+          </div> -->
 
         </div>
         <div class="row g-3">
@@ -438,7 +436,16 @@
           </fieldset>
         </div>
       </div>
-      <h6 class="text-900 mb-2">Linked Requisition Details </h6>
+      <div class="row mb-2">
+        <div class="d-flex justify-content-left align-items-center">
+          <h6 class="text-900 mb-0 me-2">Linked Requisition Details </h6>
+          <a *ngIf="rights.ammendRight && isAddReqButton && DefectId > 0" class="btn btn-primary" type="button"
+            pTooltip="Linked Requisition" tooltipPosition="top" style="padding: 0.0rem 0.099rem !important;"
+            (click)="showRequisitions()">
+            <i class="fas fa-plus-square text-white"></i>
+          </a>
+        </div>
+      </div>
       <div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
         <div class="card-body p-0">
           <p-table [value]="requisitionList" [rowHover]="true" responsiveLayout="stack" [resizableColumns]="true"
@@ -448,6 +455,13 @@
                 <th pSortableColumn="documentHeader" pResizableColumn>
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Requisition Number
+                    <p-columnFilter #colFilter type="text" field="documentHeader" display="menu"></p-columnFilter>
+                    <p-sortIcon field="documentHeader"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="documentHeader" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    PO Number
                     <p-columnFilter #colFilter type="text" field="documentHeader" display="menu"></p-columnFilter>
                     <p-sortIcon field="documentHeader"></p-sortIcon>
                   </div>
@@ -466,6 +480,13 @@
                     <p-sortIcon field="recDate"></p-sortIcon>
                   </div>
                 </th>
+                <th pSortableColumn="recDate" pResizableColumn pTooltip="PO Create Date" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    PO Create Date
+                    <p-columnFilter #colFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="recDate"></p-sortIcon>
+                  </div>
+                </th>
                 <th pSortableColumn="preference" pResizableColumn>
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Priority
@@ -478,20 +499,6 @@
                     Origin
                     <p-columnFilter #colFilter type="text" field="originSite" display="menu"></p-columnFilter>
                     <p-sortIcon field="originSite"></p-sortIcon>
-                  </div>
-                </th>
-                <th pSortableColumn="departmentName" pResizableColumn>
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    Department
-                    <p-columnFilter #colFilter type="text" field="departmentName" display="menu"></p-columnFilter>
-                    <p-sortIcon field="departmentName"></p-sortIcon>
-                  </div>
-                </th>
-                <th pSortableColumn="projectNameCode" pResizableColumn>
-                  <div class="p-d-flex p-jc-between p-ai-center">
-                    Type
-                    <p-columnFilter #colFilter type="text" field="projectNameCode" display="menu"></p-columnFilter>
-                    <p-sortIcon field="projectNameCode"></p-sortIcon>
                   </div>
                 </th>
                 <th pSortableColumn="orderType" pResizableColumn>
@@ -512,13 +519,23 @@
                     <span [innerHTML]="data.documentHeader"></span>
                   </a>
                 </td>
-                <td pTooltip="{{data.status|titlecase}}" tooltipPosition="left">
+                <td pTooltip="{{data.poHeader}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.poHeader">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="data.poHeader"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.status}}" tooltipPosition="left">
                   <p-cellEditor>
                     <ng-template pTemplate="input">
                       <input pInputText type="text" [(ngModel)]="data.status">
                     </ng-template>
                     <ng-template pTemplate="output">
-                      <span [innerHTML]="data.status | titlecase "></span>
+                      <span [innerHTML]="data.status"></span>
                     </ng-template>
                   </p-cellEditor>
                 </td>
@@ -529,6 +546,17 @@
                     </ng-template>
                     <ng-template pTemplate="output">
                       <span [innerHTML]="((data.recDate | date:'dd-MM-yyyy') || '') ">
+                      </span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.reqApproveDate">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="((data.reqApproveDate | date:'dd-MM-yyyy') || '') ">
                       </span>
                     </ng-template>
                   </p-cellEditor>
@@ -550,26 +578,6 @@
                     </ng-template>
                     <ng-template pTemplate="output">
                       <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.originSite"></span>
-                    </ng-template>
-                  </p-cellEditor>
-                </td>
-                <td pTooltip="{{data.departmentName}}" tooltipPosition="left">
-                  <p-cellEditor>
-                    <ng-template pTemplate="input">
-                      <input pInputText type="text" [(ngModel)]="data.departmentName">
-                    </ng-template>
-                    <ng-template pTemplate="output">
-                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.departmentName"></span>
-                    </ng-template>
-                  </p-cellEditor>
-                </td>
-                <td pTooltip="{{data.projectNameCode}}" tooltipPosition="left">
-                  <p-cellEditor>
-                    <ng-template pTemplate="input">
-                      <input pInputText type="text" [(ngModel)]="data.projectNameCode">
-                    </ng-template>
-                    <ng-template pTemplate="output">
-                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.projectNameCode"></span>
                     </ng-template>
                   </p-cellEditor>
                 </td>
@@ -598,7 +606,7 @@
 </form>
 
 
-<div *ngIf="DefectId>0" class="card mb-3" style="border-left: 3px solid var(--pms-info);">
+<div *ngIf="DefectId > 0" class="card mb-3" style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light" (click)="CommentTabClick()">
     <div class="row flex-between-end">
       <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#comments"
@@ -1672,3 +1680,42 @@
   </div>
 </p-dialog>
 <!-- End here-->
+
+<p-dialog header="Add Requisition" [(visible)]="linkReqDialog" [draggable]="false" [modal]="true"
+  [style]="{ width: '40%' }" (onHide)="closeLinkDialog()">
+  <div class="modal-body" style="font-weight: 400;">
+    <div class="row">
+      <div class="col-lg mb-3">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h6 class="text-900 mb-0" style="white-space: nowrap;">Category</h6>
+          <fieldset class="form-group mb-0" [disabled]="!rights.ammendRight">
+            <select class="form-control form-small form-select" [(ngModel)]="orderTypeId" (change)="LoadheadorderType()"
+              required>
+              <option value="0" selected disabled>Select Order</option>
+              <option *ngFor="let item of filteredOrderTypes" value="{{item.orderTypeId}}">
+                {{item.orderTypes | titlecase}}
+              </option>
+            </select>
+          </fieldset>
+          <h6 class="text-900 mb-0" style="white-space: nowrap;">Requisition</h6>
+          <p-autoComplete [(ngModel)]="requisitionNo" styleClass="autoCompleteDropdown" placeholder="Select Requisition"
+            [dropdown]="true" [suggestions]="reqListData" (completeMethod)="filterRequisitionDetails($event)"
+            appendTo="body" [disabled]="orderTypeId === '0' || !orderTypeId" optionLabel="documentHeader"
+            [panelStyle]="{'max-height':'250px', 'width':'250px'}">
+            <ng-template let-data pTemplate="item">
+              <div class="align-items-center gap-2 wrapit" style="font-size: 0.75rem;">
+                <div>
+                  {{data.documentHeader}}
+                </div>
+              </div>
+            </ng-template>
+          </p-autoComplete>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p-footer>
+    <p-button styleClass="btn btn-primary text-white form-small m-r-5 mt-2 dialog-btn"
+      (click)="addLinkDef()">Submit</p-button>
+  </p-footer>
+</p-dialog>

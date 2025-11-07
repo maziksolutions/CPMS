@@ -94,6 +94,16 @@ export class RequisitionService {
   }
 
   // Add New unit
+  AddDefectLinkRequisition(id, reqId): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.get<any[]>(`${this.linkurl}addDefectLinkRequisition?DefectId=${id}&ReqId=${reqId}`,
+      { headers: updatedHeaders });
+  }
+  getRequisitionByDefId(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.post<any>(`${this.linkurl}getRequisitionByDefId`, formData, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
   getRequisitionByDefectId(id): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     return this.httpClient.get<any>(this.linkurl + 'getRequisitionByDefectId/' + id, { headers: updatedHeaders })
