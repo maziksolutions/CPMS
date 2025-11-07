@@ -166,9 +166,20 @@
         </div>
       </div>
 
-<div class="row">
+<!-- <div class="row">
   <p-chart type="line" [data]="data" [options]="options" />
+</div> -->
+
+
+<div class="row">
+  <highcharts-chart
+    [Highcharts]="Highcharts"
+    [options]="chartOptions"
+    style="width: 100%; height: 400px; display: block;"
+  >
+  </highcharts-chart>
 </div>
+
 
       <div class="row mt-3">
         <div class="col-xl-6 col-lg-12">
