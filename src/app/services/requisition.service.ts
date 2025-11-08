@@ -41,6 +41,12 @@ export class RequisitionService {
   private hierarchyurl = this.baseUrl + 'PMSHierarchy/';
   constructor(private httpClient: HttpClient) { }
 
+  //#region  Defect Items
+  GetDefectByIds(ids): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getDefectByIds/${ids}`, httpOptions);
+  }
+  //#endregion
+
   //Get Maintenance Type data
   GetDefects(vesselId): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}getDefects/${vesselId}`, httpOptions);

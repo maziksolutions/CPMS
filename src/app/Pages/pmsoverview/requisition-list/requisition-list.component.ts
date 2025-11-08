@@ -48,7 +48,7 @@ export class RequisitionListComponent implements OnInit {
   deletetooltip: any; targetLoc: string; currentRoute: string; VesselId: any; myFleet: any; pageSize: number = 200;
   accountcode: any; itemdata: any; serviceTypeDataSource: any[]; ReqData: any[]; rowsPerPageOptions: number[] = [200, 400, 600, 1000];
 
-  displayDialog: boolean = false; userId: any;  columnConfiguration: ColumnConfiguration[] = []
+  displayDialog: boolean = false; userId: any; columnConfiguration: ColumnConfiguration[] = []
   sortableColumns: string[] = ['vessel.vesselName', 'documentHeader', 'approvedReq', 'departments.departmentName', 'recDate', 'description',
     'orderReferenceNames', 'originSite', 'pmProjectNameCode.projectName', 'deliverySiteNames', 'pmOrderType.orderTypes'];
   rights: RightsModel; fileDes: string; fleetVessel: any; fullVesselList: any; page: number; currentPage: number; PageTotal: any;
@@ -56,7 +56,7 @@ export class RequisitionListComponent implements OnInit {
   filterPageTotal: number = 0; columnList: any;
   filters: { [key: string]: any } = {};
 
-   HeaderName: { name: string, tooltip: string, index: number }[] = [
+  HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Vessel Name', tooltip: 'Vessel Name', index: 1 },
     { name: 'Requisition Number', tooltip: 'Requisition Number', index: 2 },
     { name: 'Status', tooltip: 'Status', index: 3 },
@@ -155,7 +155,7 @@ export class RequisitionListComponent implements OnInit {
     }
 
 
-     
+
 
     // Now route change detection logic
     this.route.events
@@ -346,7 +346,7 @@ export class RequisitionListComponent implements OnInit {
       });
   }
 
- LoadDepartment() {
+  LoadDepartment() {
     this.userManagementService.getDepartment(0)
       .subscribe(response => {
         this.Departments = response.data;
@@ -368,7 +368,7 @@ export class RequisitionListComponent implements OnInit {
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().split('T')[0];
   }
- 
+
   onPageChange(event: any) {
     this.pageNumber = event.page;
     this.rows = event.rows;
@@ -741,7 +741,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   FilterSearch(form) {
-    
+
     this.sfm.toDate.setValue(form.value.toDate);
     this.sfm.fromDate.setValue(form.value.fromDate);
     this.sfm.category.setValue(form.value.category);
@@ -818,14 +818,14 @@ export class RequisitionListComponent implements OnInit {
     }
   }
 
-   ColumnFilter() {
+  ColumnFilter() {
     localStorage.removeItem('ReqHeaderFilterData');
     this.dt1.clear();
     this.loadData(0);
   }
 
   loadData(status: number) {
-    
+
     if (this.sfm.keyword.value == "") {
       this.ngxUiLoaderService.start();
     }
@@ -905,17 +905,22 @@ export class RequisitionListComponent implements OnInit {
 
     if (localStorage.getItem('fromDate')) {
       this.fromDateDisplay = localStorage.getItem('fromDate')
+    } else {
+      this.fromDateDisplay = null
     }
 
     if (localStorage.getItem('toDate')) {
       this.ToDateDisplay = localStorage.getItem('toDate')
+    } else {
+      this.ToDateDisplay = null
     }
+
     if (localStorage.getItem('hazCri')) {
       this.sfm.hazCri.setValue(localStorage.getItem('hazCri'));
       this.HazCriDisplay = localStorage.getItem('hazCri')
     }
 
-     if (localStorage.getItem('CategoryBasedSearch')) {
+    if (localStorage.getItem('CategoryBasedSearch')) {
       this.sfm.categorySearch.setValue(localStorage.getItem('CategoryBasedSearch'));
     }
     else if (this.sfm.categorySearch.value != "") {
@@ -923,10 +928,10 @@ export class RequisitionListComponent implements OnInit {
     }
 
     if (this.sfm.assignee.value == "-1") {
-      this.AssigneeDisplay = "Assignee To All"
+      this.AssigneeDisplay = "Assigned to All"
     }
     else {
-      this.AssigneeDisplay = "Assignee To Me"
+      this.AssigneeDisplay = "Assigned to Me"
     }
 
     if (this.sfm.isOpen.value == "0") {
@@ -950,7 +955,7 @@ export class RequisitionListComponent implements OnInit {
 
     this.requisitionService.GetRequisitionMasterList(this.searchForm.getRawValue()).subscribe({
       next: (response) => {
-        
+
         this.ngxUiLoaderService.stop();
         this.flag = status;
         if (this.targetLoc == "Vessel") {
@@ -1047,7 +1052,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   filteredData() {
-    
+
     this.VesselId = this.sfm.vesselId.value;
     localStorage.setItem('searchVessels', this.VesselId);
     this.page = 1; this.currentPage = 0;
@@ -1055,7 +1060,7 @@ export class RequisitionListComponent implements OnInit {
   }
 
   filteredVessels(id) {
-    
+
     this.FleetId = id;
     //this.sfm.fleetId.setValue(id);
     this.VesselId = localStorage.getItem('searchVessel');
@@ -1072,7 +1077,7 @@ export class RequisitionListComponent implements OnInit {
 
 
   AssigneeFiltervalueWith(Val) {
-    
+
     this.AssigneeValue = parseInt(Val);
     if (this.AssigneeValue != -1) {
       this.requisitionService.getRoleList(this.AssigneeValue)
@@ -1307,7 +1312,7 @@ ENDSEC;`;
   }
 
   onSearchColumnName(event: any) {
-    
+
     const selectedColumn = event.target.value;
     this.searchForm.get('columnName')?.setValue(selectedColumn);
     this.keyword = this.searchForm.get('keyword')?.value;
@@ -1318,7 +1323,7 @@ ENDSEC;`;
   }
 
   ClearSearch(searchInput: HTMLInputElement, openStatus: HTMLSelectElement) {
-    
+
     this.searchKeyword = '';
     searchInput.value = '';
     this.columnName = '';
@@ -1338,7 +1343,7 @@ ENDSEC;`;
   }
 
   clearFilter(openStatus: HTMLSelectElement) {
-    
+
     const today = new Date();
     const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
     this.maxDate = this.formatDate(today);
@@ -1567,7 +1572,7 @@ ENDSEC;`;
   }
 
   onSearch(query: string) {
-    
+
     this.searchKeyword = query.toLowerCase();
     this.sfm.keyword.setValue(query);
     if (this.columnName)
@@ -1876,7 +1881,7 @@ ENDSEC;`;
       if (storeData.length > 0) {
         this.requisitionService.approveTempItems(storeData)
           .subscribe(response => {
-            
+
             this.swal.success('Data has been successfully Update.')
             this.addModalOfficeStoreItem = false;
 
