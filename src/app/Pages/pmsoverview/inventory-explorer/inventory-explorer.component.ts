@@ -2558,6 +2558,7 @@ export class InventoryExplorerComponent {
   }
   selectProjectCode() {
     this.addRequisitionModal = false;
+    this.cartItemModal = false;
     if (this.selectedCartItem.length > 0) {
       const data = {
         originSite: this.targetLoc === 'Office' ? 'Office' : 'Vessel',
@@ -2573,10 +2574,29 @@ export class InventoryExplorerComponent {
       this.reqService.addRequisitionByCartItems(data).subscribe({
         next: (res) => {
           if (res.status === true) {
-            this.router.navigate(['/pmsOverview/RequisitionsNew', res.data]);
+            if (this.targetLoc === 'Office') {
+              const requisitionId = btoa(res.data);
+              const baseUrl = environment.purl;
+              const url = `${baseUrl}Requisition/RequisitionsNew/` + requisitionId;
+              window.open(url, '_blank');
+            } else {
+              this.router.navigate(['/pmsOverview/RequisitionsNew', res.data]);
+            }
+            this.selectedCartItem = []
           }
         }
       })
+    }
+  }
+
+  redirectAddReqPage() {
+    debugger
+    if (this.targetLoc === 'Office') {
+      const baseUrl = environment.purl;
+      const url = `${baseUrl}Requisition/RequisitionsNew/`;
+      window.open(url, '_blank');
+    } else {
+      this.router.navigate(['/pmsOverview/RequisitionsNew']);
     }
   }
 }

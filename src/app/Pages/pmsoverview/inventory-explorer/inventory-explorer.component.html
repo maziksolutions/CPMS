@@ -335,8 +335,8 @@
                             aria-expanded="false"><i class="fa fa-list-alt text-secondary" aria-hidden="true"></i></a> -->
 
                           <a *ngIf="rights.ammendRight && isAddReqButton" class="m-r-5" aria-hidden="true"
-                            routerLink="/pmsOverview/RequisitionsNew" pTooltip="Create Requisition"
-                            tooltipPosition="bottom"><i class="fas fa-money-check-alt text-secondary"></i></a>
+                            (click)="redirectAddReqPage()" pTooltip="Create Requisition" tooltipPosition="bottom">
+                            <i class="fas fa-money-check-alt text-secondary"></i></a>
                           <span class="m-r-5"
                             *ngIf="['Store'].includes(type.value) && rights.ammendRight && isAddReqButton">|</span>
                           <!-- <a class="px-1 m-r-5" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title=""
