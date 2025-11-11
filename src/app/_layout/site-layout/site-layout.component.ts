@@ -85,12 +85,12 @@ export class SiteLayoutComponent implements OnInit {
         const url = event.urlAfterRedirects;
         this.isConfigSection = url.includes('/master/logs') ||
           url.includes('/master/pages') ||
+          url.includes('/master/pagecategory') ||
           url.includes('/master/roleBasedAccessRights') ||
           url.includes('/master/userBasedAccessRights') ||
           url.includes('/master/FileExplorer') ||
           url.includes('/master/configureemail') ||
-          url.includes('/master/certificateScheduler')
-          ||
+          url.includes('/master/certificateScheduler') ||
           url.includes('/master/defectChartConfiguration');
 
         this.isRegisterSection = url.includes('/master/jobType') ||
