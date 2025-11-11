@@ -21,85 +21,88 @@ declare let Swal, $: any;
   providers: [DialogService]
 })
 export class VesselCertificateComponent implements OnInit {
-  certificateForm: FormGroup; flag; pkey: number = 0; 
-  dataSource:any[];rights: RightsModel; searchForm: FormGroup;
+  certificateForm: FormGroup; flag; pkey: number = 0;
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   rows: number = 200; pageNumber: number = 0;
-  selection:any[];page: number = 1;
+  selection: any[]; page: number = 1;
   selectedIndex: any;
   PageTotal: number;
   first: number = 0;
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
-    ngOnDestroy() {
-      $('#flagState').removeClass('active');
-    }
-    ngOnInit(): void {
+  constructor(private fb: FormBuilder, private swal: SwalToastService, public dialog: DialogService,
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
+  ngOnDestroy() {
+    $('#flagState').removeClass('active');
+  }
+  ngAfterViewInit() {
+    setTimeout(() => {
       $('#flagState').addClass('active');
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
+    }, 500)
+  }
+  ngOnInit(): void { 
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    }
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+    this.certificateForm = this.fb.group({
+      certificateId: [0],
+      certificateName: ['', [Validators.required]],
+    });
+    this.loadRights();
+    this.loadData(0);
+  }
+  get fm() { return this.certificateForm.controls };
+  get sfm() { return this.searchForm.controls };
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, registerNavEnum.vesselCertificate).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
       }
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: ['']
-      });
-      this.certificateForm = this.fb.group({
-        certificateId: [0],
-        certificateName: ['', [Validators.required]],
-      });
-      this.loadRights();
-      this.loadData(0);
-    }
-    get fm() { return this.certificateForm.controls };
-    get sfm() { return this.searchForm.controls };
-    loadRights() {
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.vesselCertificate).subscribe((response) => {
-        if (response.status) {
-          this.rights = response.data;
-        } else {
-          this.rights = new RightsModel();
-          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
-        }
-        if (!this.rights.viewRight) {
-          alert('you have no view right')
-          this.router.navigate(['welcome']);
-        }
-      }, (error) => {
-        console.log(error);
-      })
-    }
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.shipmasterService.getCertificatePagination(this.searchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-          this.clear();
-          
-          if (response.total == 0) {
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.shipmasterService.getCertificatePagination(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+
+        if (response.total == 0) {
           this.first = -1;
         }
-          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
     }
-    onPageChange(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
       this.loadData(this.flag);
-      }
+    }
   }
   onSubmit(form: any) {
     this.loader.start();
@@ -108,33 +111,33 @@ export class VesselCertificateComponent implements OnInit {
 
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
-           this.loader.stop();
+          this.loader.stop();
           this.clear();
           this.loadData(0);
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
-           this.loader.stop();
+          this.loader.stop();
           this.clear();
           this.loadData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
-           this.loader.stop();
+          this.loader.stop();
           this.loadData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
-           this.loader.stop();
+          this.loader.stop();
           this.loadData(0);
         }
         else {
-            (error) => {
-        //  this.loader.stop();
-        }
+          (error) => {
+            //  this.loader.stop();
+          }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
   clear() {
     this.certificateForm.reset();
@@ -147,10 +150,10 @@ export class VesselCertificateComponent implements OnInit {
       data: { modalTitle: "Import Certificate", tablename: "tblCertificate", columname: "CertificateName" },
     });
     dialogRef.onClose.subscribe(result => {
-          if (result === 'success') {
-            this.loadData(this.flag);
-          }
-        });
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
   }
   close() {
     this.certificateForm.reset();
@@ -165,7 +168,7 @@ export class VesselCertificateComponent implements OnInit {
     this.shipmasterService.getCertificateById(id)
       .subscribe((response) => {
         if (response.status) {
-          $("html, body").animate({ scrollTop: 0  }, "fast");
+          $("html, body").animate({ scrollTop: 0 }, "fast");
           this.certificateForm.patchValue(response.data);
           this.pkey = response.data.certificateId;
 
@@ -175,12 +178,12 @@ export class VesselCertificateComponent implements OnInit {
 
         });
   }
-  UnArchiveData(){
+  UnArchiveData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -201,7 +204,7 @@ export class VesselCertificateComponent implements OnInit {
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.UnarchiveCertificate(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loadData(this.flag);
           })
@@ -224,8 +227,8 @@ export class VesselCertificateComponent implements OnInit {
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
@@ -241,7 +244,7 @@ export class VesselCertificateComponent implements OnInit {
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.archiveCertificate(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loadData(this.flag);
           })
@@ -270,13 +273,13 @@ export class VesselCertificateComponent implements OnInit {
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
     this.shipmasterService.getCertificatePagination(this.searchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
@@ -302,14 +305,14 @@ export class VesselCertificateComponent implements OnInit {
 
   //#region Pagination 22.07.2025
 
-    onChangePage(event: PaginatorState) {
+  onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  
+
 
   loadDataVesselCerficateToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(value);
   }
 }

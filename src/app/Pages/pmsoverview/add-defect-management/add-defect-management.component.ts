@@ -75,9 +75,15 @@ export class AddDefectManagementComponent implements OnInit {
     private unitservice: UnitmasterService, private purService: PurchaseMasterService,
     private vesselManagementService: VesselManagementService, private reqService: RequisitionService) { }
 
-  ngOnInit(): void {
-
-    $('#defect').addClass('active');
+  ngOnDestroy() {
+    $('#defect').removeClass('active');
+  }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#defect').addClass('active');
+    }, 500)
+  }
+  ngOnInit(): void {  
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
     this.workflow = environment.workflow;
@@ -1935,8 +1941,8 @@ export class AddDefectManagementComponent implements OnInit {
   loadUserRoleMap() {
     const site = this.targetLoc === 'Office' ? 'Shore' : 'Ship'
     this.shipmasterService.getUserRoleMap(site).subscribe({
-      next: (res) => {  
-        debugger      
+      next: (res) => {
+        debugger
         const userIdNum = parseInt(this.userId);
         const user = res.find(i => i.userId === userIdNum);
         if (user) {

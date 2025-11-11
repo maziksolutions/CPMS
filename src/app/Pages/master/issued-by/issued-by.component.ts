@@ -21,84 +21,91 @@ declare let Swal, $: any;
   styleUrls: ['./issued-by.component.css'],
   providers: [DialogService]
 })
-export class IssuedByComponent implements OnInit{
-  issuedByForm: FormGroup; flag; pkey: number = 0; 
-  dataSource:any[];rights: RightsModel; searchForm: FormGroup;
+export class IssuedByComponent implements OnInit {
+  issuedByForm: FormGroup; flag; pkey: number = 0;
+  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   rows: number = 200; pageNumber: number = 0;
-  selection:any[];page: number = 1;
+  selection: any[]; page: number = 1;
   selectedIndex: any;
   PageTotal: number;
   first: number = 0;
-  constructor(private fb: FormBuilder, private swal: SwalToastService,public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService) { }  
+  constructor(private fb: FormBuilder, private swal: SwalToastService, public dialog: DialogService,
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,
+    private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService) { }
 
-    ngOnInit(): void {
+  ngOnDestroy() {
+    $('#flagState').removeClass('active');
+  }
+  ngAfterViewInit() {
+    setTimeout(() => {
       $('#flagState').addClass('active');
-      const userSession = localStorage.getItem(Keys.token);
-      if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
+    }, 500)
+  }
+  ngOnInit(): void {
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    }
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+    this.issuedByForm = this.fb.group({
+      issuedById: [0],
+      issuedByName: ['', [Validators.required]],
+    });
+    this.loadRights();
+    this.loadData(0);
+  }
+  get fm() { return this.issuedByForm.controls };
+  get sfm() { return this.searchForm.controls };
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, registerNavEnum.issuedBy).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
       }
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: ['']
-      });
-      this.issuedByForm = this.fb.group({
-        issuedById: [0],
-        issuedByName: ['', [Validators.required]],
-      });
-      this.loadRights();
-      this.loadData(0);
-    }
-    get fm() { return this.issuedByForm.controls };
-    get sfm() { return this.searchForm.controls };
-    loadRights() {
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.issuedBy).subscribe((response) => {
-        if (response.status) {
-          this.rights = response.data;
-        } else {
-          this.rights = new RightsModel();
-          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
-        }
-        if (!this.rights.viewRight) {
-          alert('you have no view right')
-          this.router.navigate(['welcome']);
-        }
-      }, (error) => {
-        console.log(error);
-      })
-    }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
 
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.shipmasterService.getIssuedByPagination(this.searchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-          this.clear();
-          if (response.total == 0) {
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.shipmasterService.getIssuedByPagination(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+        if (response.total == 0) {
           this.first = -1;
         }
-          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
     }
-    onPageChange(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
       this.loadData(this.flag);
-      }
+    }
   }
   onSubmit(form: any) {
     this.loader.start();
@@ -128,12 +135,12 @@ export class IssuedByComponent implements OnInit{
           this.loadData(0);
         }
         else {
-            (error) => {
-        //  this.loader.stop();
-        }
+          (error) => {
+            //  this.loader.stop();
+          }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
   clear() {
     this.issuedByForm.reset();
@@ -146,10 +153,10 @@ export class IssuedByComponent implements OnInit{
       data: { modalTitle: "Import IssuedBy", tablename: "tblIssuedBy", columname: "IssuedByName" },
     });
     dialogRef.onClose.subscribe(result => {
-          if (result === 'success') {
-            this.loadData(this.flag);
-          }
-        });
+      if (result === 'success') {
+        this.loadData(this.flag);
+      }
+    });
   }
   close() {
     this.issuedByForm.reset();
@@ -164,7 +171,7 @@ export class IssuedByComponent implements OnInit{
     this.shipmasterService.getIssuedById(id)
       .subscribe((response) => {
         if (response.status) {
-          $("html, body").animate({ scrollTop: 0  }, "fast");
+          $("html, body").animate({ scrollTop: 0 }, "fast");
           this.issuedByForm.patchValue(response.data);
           this.pkey = response.data.issuedById;
 
@@ -174,12 +181,12 @@ export class IssuedByComponent implements OnInit{
 
         });
   }
-  UnArchiveData(){
+  UnArchiveData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -200,7 +207,7 @@ export class IssuedByComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.UnarchiveIssuedBy(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loadData(this.flag);
           })
@@ -223,8 +230,8 @@ export class IssuedByComponent implements OnInit{
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
@@ -240,7 +247,7 @@ export class IssuedByComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.shipmasterService.archiveIssuedBy(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loadData(this.flag);
           })
@@ -269,13 +276,13 @@ export class IssuedByComponent implements OnInit{
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
     this.shipmasterService.getIssuedByPagination(this.searchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
@@ -301,14 +308,14 @@ export class IssuedByComponent implements OnInit{
 
   //#region Pagination 22.07.2025
 
-    onChangePage(event: PaginatorState) {
+  onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  
+
 
   loadDataIssuedByToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(value);
   }
 }
