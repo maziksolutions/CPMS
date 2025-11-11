@@ -41,9 +41,10 @@
                             (click)="clearTempSearchInput()" aria-label=""><i
                               class="fa fa-solid fa-eraser"></i></button>
 
-                          <a data-bs-toggle="modal" (click)="addTemplate()" class="accordion-btn collapsed m-r-5 ms-2"
-                            type="button" pTooltip="Manage Certificate Groups" tooltipPosition="bottom"
-                            aria-expanded="false"> <i class="fas fa-regular fa-layer-group"></i></a>
+                          <a data-bs-toggle="modal" (click)="addTemplate()"
+                            class="accordion-btn collapsed btn btn-primary m-r-5" type="button"
+                            pTooltip="Manage Certificate Groups" tooltipPosition="bottom" aria-expanded="false"> <i
+                              class="fas fa-regular fa-layer-group"></i></a>
                         </form>
                       </div>
                     </div>
@@ -132,11 +133,12 @@
                             aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                         </form>
 
-                        <a class="px-1 m-r-5" type="button" pTooltip="Add Items" tooltipPosition="top" aria-label=""
-                          (click)="addItems()"><i class="fas fa-plus text-primary"></i></a>
+                        <a class="btn btn-primary form-small m-r-3" type="button" pTooltip="Add Items"
+                          tooltipPosition="top" href="javascript:void(0)" (click)="addItems()"><i
+                            class="fas fa-plus"></i></a>
 
-                        <a class="m-r-5 p-r-10" type="button" (click)="ArchiveItems(0)" pTooltip="Delete"
-                          tooltipPosition="bottom"><i class="fas fa-trash text-danger"></i></a>
+                        <a class="btn btn-danger form-small m-r-3" type="button" (click)="ArchiveItems(0)"
+                          pTooltip="Delete" tooltipPosition="bottom"><i class="fas fa-trash text-white"></i></a>
 
                         <!-- <a *ngIf=" docStatus.value=='1'" class="form-small m-r-5 p-r-10" type="button"
                           data-bs-toggle="tooltip" (click)="ArchiveItems(1)" data-bs-placement="top"
@@ -148,7 +150,13 @@
                           pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash-restore text-primary"></i></a> -->
 
-                        <a class="text-primary m-r-5 p-r-10" type="button" tooltipPosition="top"
+                        <!-- <a class="m-r-5 p-r-10" type="button" pTooltip="Export Excel" tooltipPosition="bottom">
+                          <i class="fas fa-file-excel text-success"></i></a> -->
+
+                        <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                          pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()"><i class="fas fa-file-excel"></i></a>
+
+                        <a class="btn btn-primary form-small m-r-3" type="button" tooltipPosition="top"
                           (click)="showItemDialog()" pTooltip="Modify Column" aria-label="">
                           <i class="fas fa-columns"></i></a>
                       </div>
@@ -188,7 +196,7 @@
                             <p-sortIcon field="groupCode"></p-sortIcon>
                           </div>
                         </th>
-                        <th pSortableColumn="partNo" pResizableColumn pTooltip="Group Code" tooltipPosition="top"
+                        <th pSortableColumn="partNo" pResizableColumn pTooltip="Part Number" tooltipPosition="top"
                           *ngIf="isColumnVisible('Part Number')">
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Part<br>Number
@@ -223,17 +231,22 @@
                           <a [ngClass]="{'red': data.isDeleted}" class="show px-2 m-r-5" type="button"
                             data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
                             aria-controls="collapse1" pTooltip="{{data.itemName}}" tooltipPosition="bottom">
-                            <span>{{data.itemName==''||data.itemName==null?'-':data.itemName}}</span></a>
+                            <span
+                              [innerHTML]="(data.itemName && data.itemName.trim() !== '' ? data.itemName : '-') | highlight:mainItemKeyword">
+                            </span></a>
                         </td>
                         <td *ngIf="isColumnVisible('Group Name')">
-                          <span [ngClass]="{'red': data.isDeleted}">{{data.groupName}}</span>
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="data.groupName | highlight:mainItemKeyword"></span>
                         </td>
                         <td *ngIf="isColumnVisible('Group Code')">
-                          <span [ngClass]="{'red': data.isDeleted}">{{data.groupCode}}</span>
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="data.groupCode | highlight:mainItemKeyword"></span>
                         </td>
                         <td *ngIf="isColumnVisible('Part Number')">
-                          <span [ngClass]="{'red': data.isDeleted}">
-                            {{data.partNo==''||data.partNo==null?'-':data.partNo}}</span>
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="(data.partNo && data.partNo.trim() !== '' ? data.partNo : '-')  | highlight:mainItemKeyword">
+                          </span>
                         </td>
                         <td pTooltip="{{data.reqQty}}" tooltipPosition="left" pEditableColumn
                           *ngIf="isColumnVisible('Req Qty')">
@@ -334,18 +347,15 @@
             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
             data-bs-placement="top" matTooltip="Clear Search Input" (click)="clearTempDialogSearchInput()"
             aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-          <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom"
-            data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" (click)="AddTemplate()"
-            aria-controls="collapse3"><i class="fas fa-plus text-primary"></i></a>
-          <a *ngIf="tempDocStatus.value=='0' || tempDocStatus.value=='2'" class="px-2 m-r-1" type="button"
-            data-bs-toggle="tooltip" (click)="ArchiveTemplate(0)" data-bs-placement="top" pTooltip="Archive"
-            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
-          <a *ngIf="tempDocStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-            (click)="ArchiveTemplate(1)" data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"
-            aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
-          <a *ngIf="tempDocStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-            (click)="ArchiveTemplate(1)" data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"
-            aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+          <a class="accordion-btn collapsed btn btn-primary form-small m-r-3" type="button" pTooltip="Add"
+            tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
+            (click)="AddTemplate()" aria-controls="collapse3"><i class="fas fa-plus text-white"></i></a>
+          <a *ngIf="tempDocStatus.value=='0' || tempDocStatus.value=='2'" class="btn btn-danger form-small m-r-3"
+            type="button" data-bs-toggle="tooltip" (click)="ArchiveTemplate(0)" data-bs-placement="top"
+            pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-white"></i></a>
+          <a *ngIf="tempDocStatus.value=='1' || tempDocStatus.value=='2'" class="btn btn-primary m-r-5" type="button"
+            data-bs-toggle="tooltip" (click)="ArchiveTemplate(1)" data-bs-placement="top" pTooltip="UnArchive"
+            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>
 
           <button style="padding: 0rem 0rem;" (click)="closeTemplate()"
             class="btn-close btn btn-sm btn-circle transition-base ms-2"></button>
@@ -562,8 +572,8 @@
             tooltipPosition="bottom" (click)="clearSearchInput()"><i class="fa fa-solid fa-eraser"></i></button>
         </form>
 
-        <button type="submit" class="btn form-small m-r-5" pTooltip="Remove" tooltipPosition="bottom"
-          (click)="removeItem()"><i class="fas fa-trash text-danger"></i></button>
+        <button type="submit" class="btn btn-danger form-small m-r-3" pTooltip="Remove"
+          tooltipPosition="bottom" (click)="removeItem()"><i class="fas fa-trash text-white"></i></button>
 
         <button style="padding: 0rem 0rem;" (click)="CloseViewItemModal()"
           class="btn-close btn-sm btn-circle d-flex flex-center transition-base"></button>

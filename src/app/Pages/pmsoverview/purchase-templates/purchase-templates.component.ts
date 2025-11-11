@@ -10,6 +10,7 @@ import { environment } from 'src/environments/environment';
 import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
 import { LoaderService } from 'src/app/services/Loader.service';
+import { ExportExcelService } from 'src/app/services/export-excel.service';
 
 declare let Swal; declare var bootstrap: any;
 @Component({
@@ -35,6 +36,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   idKeyword: string = ''; groupId: number = 0; selectedGroup: any | undefined; selected: any; storeFilterDialog: boolean = false;
   myPlaceholder: string = 'Search By Group'; filterStores: any[] = []; selectedStore: any[] = []; filteredStoreList: any[] = [];
   keyword: string = ''; Categories: any[] = []; selectedCategory: number = 0; isEditDisabled: boolean = false;
+  mainItemKeyword: string = '';
 
   ItemsHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Item Name', tooltip: 'Item Name', index: 1 },
@@ -47,7 +49,8 @@ export class PurchaseTemplatesComponent implements OnInit {
 
   constructor(private fb: FormBuilder, private vesselService: VesselManagementService, private reqService: RequisitionService,
     private unitService: UnitmasterService, private swal: SwalToastService, private purchaseService: PurchaseMasterService,
-    private authService: AuthStatusService, private route: Router, private loaderService: LoaderService
+    private authService: AuthStatusService, private route: Router, private loaderService: LoaderService,
+    private exportExcelService: ExportExcelService
   ) { }
 
   ngOnInit() {
@@ -103,7 +106,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.loadTemplates(0)
     this.GetunitList()
     this.loadItemModifyColumn()
-    this.loadCategory()
+    // this.loadCategory()
 
     if (templateId) {
       this.selectedTemplateId = parseInt(templateId)
@@ -201,6 +204,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   }
   addTemplate() {
     debugger
+    this.loadCategory()
     this.loadTemplatesDialog(0)
     this.addTemplateDialog = true;
   }
@@ -654,12 +658,14 @@ export class PurchaseTemplatesComponent implements OnInit {
   }
   applyItemFilter() {
     debugger
+    this.mainItemKeyword = this.Tisfm.keyword.value
     this.pageSize = 200; this.pageNumber = 0;
     this.loadItems(parseInt(this.flag))
   }
   clearItemSearchInput() {
     debugger
     this.flag = '0'
+    this.mainItemKeyword = ''
     this.Tisfm.keyword.setValue('');
     this.Tisfm.status.setValue('0');
     this.applyItemFilter()
@@ -902,7 +908,6 @@ export class PurchaseTemplatesComponent implements OnInit {
     return value;
   }
 
-
   autoSave(partName: string, updatedData?: any) {
     if (partName == 'items' && updatedData) {
       this.reqService.UpdatePurchaseTemplateItem(updatedData).subscribe({
@@ -916,6 +921,52 @@ export class PurchaseTemplatesComponent implements OnInit {
           }
         }
       })
+    }
+  }
+
+  //#region Generate Excel file
+  generateExcel() {
+    if (this.itemsDatasource.length == 0)
+      this.swal.info('No data to Export');
+    else {
+      this.exportAsXLSX(JSON.parse(JSON.stringify(this.itemsDatasource)));
+    }
+  }
+  exportAsXLSX(data: any[]): void {
+    debugger
+    function formatDate(dateString: string): string {
+      const date = new Date(dateString);
+      const day = date.getDate().toString().padStart(2, '0');
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      const year = date.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+    if (this.selectedTemplateId) {
+      const tempName = this.templateDatasource.find(i => i.templateId === this.selectedTemplateId).templateName
+      const visibleColumnNames = this.modifiyItemColumnList.filter(x => x.visible == true).map(x => x.columnName);
+
+      let Showdata = data.map(item => ({
+        'Item Name': item.itemName,
+        'Group Name': item.groupName,
+        'Group Code': item.groupCode,
+        'Part Number': item.partNo,
+        'Req Qty': item.reqQty,
+        'Unit': item.unit
+      }))
+
+      const filteredShowdata = Showdata.map(item => {
+        debugger
+        let newItem = {};
+        Object.keys(item).forEach(key => {
+          if (visibleColumnNames.includes(key)) {
+            newItem[key] = item[key];
+          }
+        });
+        return newItem;
+      });
+      this.exportExcelService.exportAsExcelFile(filteredShowdata, 'Purchase Template', 'Purchase Template', null, tempName);
+    } else {
+      this.swal.error('Please select a template before proceeding.')
     }
   }
 }

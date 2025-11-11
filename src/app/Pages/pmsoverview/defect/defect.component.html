@@ -168,7 +168,7 @@
                           type="button" data-bs-toggle="modal" aria-expanded="false"><i
                             class="fa fa-calendar-times"></i></a>
 
-                        <button type="button" class="btn btn-primary form-small m-r-3 " data-bs-toggle="tooltip"
+                        <button type="button" class="btn btn-primary form-small m-r-3" data-bs-toggle="tooltip"
                           data-bs-placement="top" href="javascript:void(0)" title="" (click)="AddDefect()"
                           data-bs-original-title="Add" aria-label=""><i class="fas fa-plus"></i></button>
 
@@ -177,7 +177,7 @@
                           (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom"
                           aria-label=""><i class="fas fa-trash text-white"></i></a>
 
-                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5 "
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5"
                           type="button" data-bs-toggle="tooltip" (click)="UnArchiveDefectData()" data-bs-placement="top"
                           pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash-restore text-white"></i></a>
