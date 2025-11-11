@@ -51,13 +51,17 @@ export class AddStoreComponent implements OnInit {
   ngOnDestroy() {
     $('#stores').removeClass('active');
   }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#stores').addClass('active');
+    }, 500)
+  }
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }
-    $('#stores').addClass('active');
     this.StoreId = atob(this.route.snapshot.paramMap.get('id')!);
     this.storeForm = this.fb.group({
       storeId: [0],

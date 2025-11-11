@@ -81,7 +81,6 @@ export class SiteLayoutComponent implements OnInit {
     }
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-        debugger
         const url = event.urlAfterRedirects;
         this.isConfigSection = url.includes('/master/logs') ||
           url.includes('/master/pages') ||
@@ -99,6 +98,7 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/componentType') ||
           url.includes('/master/componentCondition') ||
           url.includes('/master/category') ||
+          url.includes('/master/defectType') ||
           url.includes('/master/jobGroup') ||
           url.includes('/master/cause') ||
           url.includes('/master/unitmaster') ||
@@ -117,12 +117,15 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/overdueActivityRatio')
 
         this.isPmsMasterSection = url.includes('/PMSmaster/spareAssembly/') ||
+          url.includes('/PMSmaster/addSpareAssembly/') ||
           url.includes('/PMSmaster/classificationSurvey') ||
           url.includes('/PMSmaster/groupMaster') ||
           url.includes('/PMSmaster/listmaintenance') ||
+          url.includes('/PMSmaster/addmaintenance') ||
           url.includes('/PMSmaster/component') ||
           url.includes('/PMSmaster/addComponent') ||
           url.includes('/PMSmaster/spareparts') ||
+          url.includes('/PMSmaster/addspare') ||
           url.includes('/PMSmaster/stores') ||
           url.includes('/PMSmaster/addstore')
       }

@@ -18,27 +18,35 @@ declare let Swal, $: any;
   selector: 'app-defect-type',
   templateUrl: './defect-type.component.html',
   styleUrls: ['./defect-type.component.css'],
-  
+
   providers: [DialogService]
 })
-export class DefectTypeComponent implements OnInit{
+export class DefectTypeComponent implements OnInit {
   @ViewChild('searchInput') searchInput: ElementRef;
   defectForm: FormGroup; flag; pkey: number = 0;
 
   otherToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
   deletetooltip: any; pageNumber: number = 0;
-  rows: number = 200; page: number = 1;categories: any[];
+  rows: number = 200; page: number = 1; categories: any[];
   selection: any[]; PageTotal: any;
   selectedIndex: number;
   first: number = 0;
 
   constructor(private fb: FormBuilder,
-    private exportExcelService: ExportExcelService,private typemasterService: TypemasterService,
+    private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService
     , private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
+
+  ngOnDestroy() {
+    $('#category').removeClass('active');
+  }
+  ngAfterViewInit() {    
+    setTimeout(() => {
+      $('#category').addClass('active');
+    }, 500)
+  }
   ngOnInit(): void {
-    $('#category').addClass('active'); 
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -50,7 +58,7 @@ export class DefectTypeComponent implements OnInit{
       defectType: ['', [Validators.required]],
       otherRequired: [''],
       categoryId: ['', [Validators.required]],
-      description:['']
+      description: ['']
     });
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -81,19 +89,19 @@ export class DefectTypeComponent implements OnInit{
       console.log(error);
     })
   }
-loadCategories(){
-  this.typemasterService.getCategories(0)
-  .subscribe((response) => {
-    if (response.status) {
-      this.categories = response.data.filter(x=>x.categoryType=='Defect');
-    } else {
-      this.categories = [];
-    }
-  },
-    (error) => {
-      console.log(error);
-    })
-}
+  loadCategories() {
+    this.typemasterService.getCategories(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.categories = response.data.filter(x => x.categoryType == 'Defect');
+        } else {
+          this.categories = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
 
   loadData(status: number) {
     this.selection = [];
@@ -140,12 +148,12 @@ loadCategories(){
           this.loadData(0);
         }
         else {
-              (error) => {
-        //  this.loader.stop();
-        }
+          (error) => {
+            //  this.loader.stop();
+          }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
   Updatedata(id) {
     this.selectedIndex = id;
@@ -239,7 +247,7 @@ loadCategories(){
 
   }
   applyFilter() {
-  //  this.page = 1; 
+    //  this.page = 1; 
     this.pageNumber = 0;
     this.first = 0;
     this.loadData(this.flag);
@@ -269,11 +277,11 @@ loadCategories(){
   }
   exportAsXLSX(data: any[]): void {
 
-data = data.map(item => ({
-DefectSubCategory:item.defectType,DefectCategory:item.categoryMaster?.categoryName,Description:item.description,
-OtherSpecificationRequired:item.otherRequired==true?'Yes':'No'
+    data = data.map(item => ({
+      DefectSubCategory: item.defectType, DefectCategory: item.categoryMaster?.categoryName, Description: item.description,
+      OtherSpecificationRequired: item.otherRequired == true ? 'Yes' : 'No'
 
-}));
+    }));
 
     // data.forEach((item) => {
     //   delete item.defectTypeId,
@@ -327,15 +335,15 @@ OtherSpecificationRequired:item.otherRequired==true?'Yes':'No'
 
   //#region Pagination 22.07.2025
 
-    onChangePage(event: PaginatorState) {
+  onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  
+
 
   loadDataDefectTypeToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(value);
   }
 }
 
