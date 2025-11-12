@@ -13,46 +13,46 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { environment } from 'src/environments/environment';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
-declare let $,Swal: any;
+declare let $, Swal: any;
 @Component({
   selector: 'app-add-component',
   templateUrl: './add-component.component.html',
   styleUrls: ['./add-component.component.css']
 })
-export class AddComponentComponent implements OnInit{
-  selectionAss:any[];flag; pkey: number = 0; jobFlag; componentFlag;
-  status: number = 0;componentForm: FormGroup;
+export class AddComponentComponent implements OnInit {
+  selectionAss: any[]; flag; pkey: number = 0; jobFlag; componentFlag;
+  status: number = 0; componentForm: FormGroup;
   spareLinkForm: FormGroup;
-  CompLinkForm: FormGroup;JobLinkForm: FormGroup;
-  total: number;isMultiSelectDisable: boolean;
+  CompLinkForm: FormGroup; JobLinkForm: FormGroup;
+  total: number; isMultiSelectDisable: boolean;
   totalcomp: number;
-  totallink: number;componentName: any;
+  totallink: number; componentName: any;
   totallinkmantc: number; private selectedAccessModules: any[] = [];
   ComponentId: any;
-  dataSource:any[];
-  dataSpareSource:any[];
-  dataJobSource:any[];
-  dataSourceAss:any[];
-  dataSourceLinkedJob:any[];
-  dataSourceComp:any[];userData:any[];
-  selection:any[];
-  selectionJob:any[];
-  selectionSpare:any[];
-  selectionLinkJob:any[];
-  selectionComp:any[];
+  dataSource: any[];
+  dataSpareSource: any[];
+  dataJobSource: any[];
+  dataSourceAss: any[];
+  dataSourceLinkedJob: any[];
+  dataSourceComp: any[]; userData: any[];
+  selection: any[];
+  selectionJob: any[];
+  selectionSpare: any[];
+  selectionLinkJob: any[];
+  selectionComp: any[];
   componentTypes: any;
   SparesList: any;
   priorities: any;
   makers: any;
   categories: any;
-  searchForm: FormGroup; spareSearchForm: FormGroup; componentSearchForm: FormGroup; MaintenanceSearchForm: FormGroup; AddMaintenancesearchForm: FormGroup;page: number = 1;
+  searchForm: FormGroup; spareSearchForm: FormGroup; componentSearchForm: FormGroup; MaintenanceSearchForm: FormGroup; AddMaintenancesearchForm: FormGroup; page: number = 1;
   components: any;
   jobs: any;
   spareAssemblies: any;
   spares: any; attachmentfrm: FormGroup;
-  attachmentdataSource:any[];attachmenttypelist: any;
+  attachmentdataSource: any[]; attachmenttypelist: any;
   fileList: File[] = []; myFiles: string[] = []; FileName: string = "Choose file";
-  selectionattachment:any[];
+  selectionattachment: any[];
   listOfFiles: any[] = []; fileToUpload: File; fileUrl;
   departments: any;
   rights: RightsModel;
@@ -120,6 +120,12 @@ export class AddComponentComponent implements OnInit{
   ngOnDestroy() {
     $('#component').removeClass('active');
   }
+  ngAfterViewInit() {
+    debugger
+    setTimeout(() => {
+      $('#component').addClass('active');
+    }, 500)
+  }
 
   ngOnInit(): void {
     const userSession = localStorage.getItem(Keys.token);
@@ -127,8 +133,7 @@ export class AddComponentComponent implements OnInit{
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     };
-
-    $('#component').addClass('active');
+   
     this.ComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.componentForm = this.fb.group({
       componentId: [0],
@@ -191,7 +196,7 @@ export class AddComponentComponent implements OnInit{
       status: ['0'],
       keyword: [''],
       excel: [''],
-      componentId:[this.ComponentId]
+      componentId: [this.ComponentId]
     });
     this.componentSearchForm = this.fb.group({
       pageNumber: [''],
@@ -199,7 +204,7 @@ export class AddComponentComponent implements OnInit{
       status: ['0'],
       keyword: [''],
       excel: [''],
-      componentId:[this.ComponentId]
+      componentId: [this.ComponentId]
     });
 
     this.MaintenanceSearchForm = this.fb.group({
@@ -208,7 +213,7 @@ export class AddComponentComponent implements OnInit{
       status: ['0'],
       keyword: [''],
       excel: [''],
-      componentId:[this.ComponentId]
+      componentId: [this.ComponentId]
     });
     this.spareLinkForm = this.fb.group({
       componentSpareId: [0],
@@ -258,8 +263,8 @@ export class AddComponentComponent implements OnInit{
     this.loadCategory();
     this.loadComponentLists();
     if (parseInt(this.ComponentId) > 0) {
-      
-      
+
+
       this.UpdateComponentData(this.ComponentId);
       this.loadComponentSpare(0);
       this.loadComponentList();
@@ -300,7 +305,7 @@ export class AddComponentComponent implements OnInit{
         })
   }
   loadRights() {
-    this.userManagementService.checkAccessRight(moduleEnum.PMS,pmsMasterNavEnum.component).subscribe((response) => {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsMasterNavEnum.component).subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
       } else {
@@ -396,7 +401,7 @@ export class AddComponentComponent implements OnInit{
     this.typeService.getPriorityList(0)
       .subscribe((response) => {
         if (response.status) {
-          this.priorities = response.data.filter(x=>x.priorityType.toLowerCase()=='component');
+          this.priorities = response.data.filter(x => x.priorityType.toLowerCase() == 'component');
         } else {
           this.priorities = [];
         }
@@ -407,12 +412,12 @@ export class AddComponentComponent implements OnInit{
   }
 
   filteredData() {
-    this.selectionComp=[];
+    this.selectionComp = [];
     this.page = 1; this.pageNumber = 0;
     this.loadComponentList();
   }
   applyFilter() {
-  //  this.page = 1; 
+    //  this.page = 1; 
     this.pageNumber = 0;
     this.firstSpareLinked = 0;
     this.loadComponentSpare(this.flag);
@@ -420,12 +425,12 @@ export class AddComponentComponent implements OnInit{
   clearSearchInput() {
     this.ssfm.keyword.setValue('');
     this.applyFilter();
-    
+
   }
   AMclearSearchInput() {
     this.amsfm.keyword.setValue('');
     this.applyFilterM();
-    
+
   }
   clearSearchInputComp() {
     this.sfm.keyword.setValue('');
@@ -440,7 +445,7 @@ export class AddComponentComponent implements OnInit{
     this.amsfm.keyword.setValue('');
     this.applyFilterM()
   }
-  
+
   getModuleAccessChecked(item: string) {
     let index = this.selectedAccessModules.findIndex(x => x == item);
     if (index != -1) {
@@ -452,7 +457,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSubmit() {
-    
+
     if (this.fm.quantity.value <= 0) {
       this.swal.info('Quantity value could not be in negative .Please check..');
       return;
@@ -489,12 +494,12 @@ export class AddComponentComponent implements OnInit{
           this.loader.stop();
         }
         else {
-              (error) => {
-        //  this.loader.stop();
-        }
+          (error) => {
+            //  this.loader.stop();
+          }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
 
   UpdateComponentData(id) {
@@ -504,7 +509,7 @@ export class AddComponentComponent implements OnInit{
           this.componentForm.patchValue(response.data);
           this.cancelEditComponent();
           this.componentName = this.componentForm.controls.componentName.value;
-          
+
         }
       },
         (error) => {
@@ -512,9 +517,9 @@ export class AddComponentComponent implements OnInit{
         });
   }
 
-   //#region Component-spare Linking 
-   loadComponentSpare(status) {
-    this.selectionSpare=[];
+  //#region Component-spare Linking 
+  loadComponentSpare(status) {
+    this.selectionSpare = [];
     this.ssfm.pageNumber.setValue(this.pageNumber);
     this.ssfm.pageSize.setValue(this.rows);
     this.ssfm.excel.setValue('False');
@@ -544,8 +549,8 @@ export class AddComponentComponent implements OnInit{
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.dataSpareSource.filter((val) => this.selectionSpare?.includes(val));
@@ -560,7 +565,7 @@ export class AddComponentComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.pmsService.ArchiveComponentSpare(numSelected).subscribe(result => {
-            this.selectionSpare=[];
+            this.selectionSpare = [];
             this.swal.success(message);
             this.loadComponentSpare(this.flag);
           })
@@ -570,12 +575,12 @@ export class AddComponentComponent implements OnInit{
       this.swal.info('Select at least one row');
     }
   }
-  UnArchiveData(){
+  UnArchiveData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -595,7 +600,7 @@ export class AddComponentComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.pmsService.UnArchiveComponentSpare(numSelected).subscribe(result => {
-            this.selectionSpare=[];
+            this.selectionSpare = [];
             this.swal.success(message);
             this.loadComponentSpare(this.flag);
           })
@@ -634,7 +639,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   onSpareLinkSubmit() {
-    
+
     if (this.spares.length <= 0) {
       this.swal.error('There is no spare under this spare assembly');
       return;
@@ -670,13 +675,13 @@ export class AddComponentComponent implements OnInit{
             this.loadComponentSpare(0);
           }
           else {
-          (error) => {
-        //  this.loader.stop();
-        }
+            (error) => {
+              //  this.loader.stop();
+            }
           }
 
         });
-        this.loader.stop();
+      this.loader.stop();
     }
   }
   clear() {
@@ -692,13 +697,13 @@ export class AddComponentComponent implements OnInit{
     this.ssfm.pageSize.setValue(this.rows);
     this.ssfm.excel.setValue('True');
     this.pmsService.GetComponentSparess(this.spareSearchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
@@ -707,9 +712,9 @@ export class AddComponentComponent implements OnInit{
     this.exportExcelService.exportAsExcelFile(data, 'Component-Spare Parts', 'Component-Spare Parts');
   }
 
-    onChangePage(event: PaginatorState) {
+  onChangePage(event: PaginatorState) {
     this.firstSpareLinked = event.first ?? 0;
-  }  
+  }
 
   loadDataComponentSpareToStatus(value: number) {
     this.pageNumber = 0;
@@ -718,32 +723,32 @@ export class AddComponentComponent implements OnInit{
   }
 
   //#endregion
- //#region Component Linking 
+  //#region Component Linking 
 
- loadComponentLists(){
-  this.pmsService.GetComponentList()
-  .subscribe((response) => {
-    if (response.status) {
-      this.components = response.data.filter(x => x.componentId != this.ComponentId);
-    }
-    else{
-      this.components = [];
-    }
-  });
-}
+  loadComponentLists() {
+    this.pmsService.GetComponentList()
+      .subscribe((response) => {
+        if (response.status) {
+          this.components = response.data.filter(x => x.componentId != this.ComponentId);
+        }
+        else {
+          this.components = [];
+        }
+      });
+  }
 
   loadComponentList() {
     this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows)
+    this.sfm.pageSize.setValue(this.rows)
     this.pmsService.GetComponentLists(this.searchForm.getRawValue())
       .subscribe((response) => {
         if (response.status) {
           this.dataSourceComp = response.data.filter(x => x.componentId != this.ComponentId);
-          this.totalcomp = response.data.length; 
-          
+          this.totalcomp = response.data.length;
+
         }
         else {
-          
+
           this.dataSourceComp = [];
         }
       },
@@ -753,7 +758,7 @@ export class AddComponentComponent implements OnInit{
   }
 
   loadComponentLink(status) {
-    this.selection=[];
+    this.selection = [];
     this.csfm.pageNumber.setValue(this.pageNumber);
     this.csfm.pageSize.setValue(this.rows);
     this.csfm.excel.setValue('False');
@@ -763,7 +768,7 @@ export class AddComponentComponent implements OnInit{
         this.dataSource = response.data;
         this.PageTotal2 = response.total;
 
-         if (response.total == 0) {
+        if (response.total == 0) {
           this.firstComponentLinked = -1;
         }
 
@@ -783,8 +788,8 @@ export class AddComponentComponent implements OnInit{
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
     // }
     const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
     if (numSelected.length > 0) {
@@ -798,7 +803,7 @@ export class AddComponentComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.pmsService.ArchiveComponentLink(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loadComponentLink(this.componentFlag);
           })
@@ -809,12 +814,12 @@ export class AddComponentComponent implements OnInit{
     }
   }
 
-  UnArchiveComponentLinkData(){
+  UnArchiveComponentLinkData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -834,7 +839,7 @@ export class AddComponentComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.pmsService.UnArchiveComponentLink(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loadComponentLink(this.flag);
           })
@@ -871,13 +876,13 @@ export class AddComponentComponent implements OnInit{
   }
 
   onComponentLinkSubmit() {
-   
+
     const numSelected = this.dataSourceComp.filter((val) => this.selectionComp?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no child component selected');
       return;
     }
-     this.loader.stop();
+    this.loader.stop();
     const formData = new FormData();
     if (this.ComponentId > 0) {
       this.CompLinkForm.controls.componentId.setValue(this.ComponentId);
@@ -915,12 +920,12 @@ export class AddComponentComponent implements OnInit{
             this.loadComponentLink(this.componentFlag);
           }
           else {
-          (error) => {
-        //  this.loader.stop();
-        }
+            (error) => {
+              //  this.loader.stop();
+            }
           }
         });
-         this.loader.stop();
+      this.loader.stop();
     }
   }
   clearLink() {
@@ -934,17 +939,17 @@ export class AddComponentComponent implements OnInit{
     this.csfm.pageSize.setValue(this.rows);
     this.csfm.excel.setValue('True');
     this.pmsService.GetComponentLinks(this.componentSearchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
   exportAsXLSXLink(data: any[]): void {
     data = data.map(item => ({
-      componentName: item.childComponents?.componentName, componentCode: item.childComponents?.componentCode, Type:item.childComponents?.componentType?.componentType, Category: item.childComponents?.category?.categoryName, critical: item.childComponents?.critical==true?'Yes':'No',
+      componentName: item.childComponents?.componentName, componentCode: item.childComponents?.componentCode, Type: item.childComponents?.componentType?.componentType, Category: item.childComponents?.category?.categoryName, critical: item.childComponents?.critical == true ? 'Yes' : 'No',
     }));
     this.exportExcelService.exportAsExcelFile(data, 'ComponentLinking', 'Linked Component:' + this.componentName);
   }
@@ -960,24 +965,24 @@ export class AddComponentComponent implements OnInit{
 
   //#region Pagination 22.07.2025
 
-    onChangePageComponentLink(event: PaginatorState) {
+  onChangePageComponentLink(event: PaginatorState) {
     this.firstComponentLinked = event.first ?? 0;
   }
-  
+
 
   loadDataComponentLinkToStatus(value: number) {
     this.pageNumber = 0;
     this.firstComponentLinked = 0;
-    this.loadComponentLink(value); 
+    this.loadComponentLink(value);
   }
 
 
 
   //#endregion
-  
+
   //#region Attachment
   loadattachment(status: number) {
-    this.selectionattachment=[];
+    this.selectionattachment = [];
     this.pmsService.getattachmentLinging(status, 'Component Master', this.ComponentId)
       .subscribe(response => {
         this.flag = status;
@@ -986,18 +991,18 @@ export class AddComponentComponent implements OnInit{
         this.CloseAttachmentFrm();
         (document.getElementById('collapse4') as HTMLElement).classList.remove("show");
       });
-      this.loadUser();
+    this.loadUser();
   }
 
-  loadUser(){
+  loadUser() {
     this.userManagementService.getLineManagers(0)
-    .subscribe(response => {
-      this.userData = response.data;
-    });
+      .subscribe(response => {
+        this.userData = response.data;
+      });
   }
-  getUserName(userId){
-  var UserName =  this.userData.filter(x=>x.userId==userId);
-  return UserName[0]?.firstName+' '+UserName[0]?.lastName;
+  getUserName(userId) {
+    var UserName = this.userData.filter(x => x.userId == userId);
+    return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
   }
 
   CloseAttachmentFrm() {
@@ -1029,7 +1034,7 @@ export class AddComponentComponent implements OnInit{
     this.atfm.attachmentLinkingId.setValue(0);
     let formValues = form.value;
     formValues.componentId = this.ComponentId;
- this.loader.stop();
+    this.loader.stop();
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     //   if (this.fileToUpload != null) {
@@ -1038,13 +1043,13 @@ export class AddComponentComponent implements OnInit{
     this.pmsService.addattachmentLinking(fmdata)
       .subscribe(res => {
         if (res.message == "data added") {
-          this.swal.success('Added successfully.'); 
+          this.swal.success('Added successfully.');
           this.loader.stop();
           this.clearattachmentfrm(); this.loadattachment(0);
           this.myFiles.length === 0;
         }
         else if (res.message == "updated") {
-          this.swal.success('Data has been updated successfully.'); 
+          this.swal.success('Data has been updated successfully.');
           this.loader.stop();
           this.clearattachmentfrm(); this.loadattachment(0);
           this.myFiles.length === 0;
@@ -1059,11 +1064,11 @@ export class AddComponentComponent implements OnInit{
         }
         else {
           (error) => {
-        //  this.loader.stop();
-        }
+            //  this.loader.stop();
+          }
         }
       });
-       this.loader.stop();
+    this.loader.stop();
   }
   clearattachmentfrm() {
     this.myFiles = []; this.listOfFiles = [];
@@ -1096,8 +1101,8 @@ export class AddComponentComponent implements OnInit{
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val));
@@ -1113,7 +1118,7 @@ export class AddComponentComponent implements OnInit{
         if (result.value) {
           var attachmentLinkings = numSelected.map(x => x.attachmentLinkingId).join(',');
           this.pmsService.archiveattachmentLinking(attachmentLinkings).subscribe(result => {
-            this.selectionattachment=[];
+            this.selectionattachment = [];
             this.swal.success(message);
             this.loadattachment(this.flag);
           })
@@ -1123,12 +1128,12 @@ export class AddComponentComponent implements OnInit{
       this.swal.info('Select at least one row');
     }
   }
-  UnArchiveattachmentData(){
+  UnArchiveattachmentData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -1149,7 +1154,7 @@ export class AddComponentComponent implements OnInit{
         if (result.value) {
           var attachmentLinkings = numSelected.map(x => x.attachmentLinkingId).join(',');
           this.pmsService.UnArchiveattachmentLinking(attachmentLinkings).subscribe(result => {
-            this.selectionattachment=[];
+            this.selectionattachment = [];
             this.swal.success(message);
             this.loadattachment(this.flag);
           })
@@ -1191,7 +1196,7 @@ export class AddComponentComponent implements OnInit{
     this.slfm.componentId.setValue('');
     this.slfm.spareAssemblyId.setValue('');
     this.slfm.spareId.setValue(0);
-    this.selectionAss=[];
+    this.selectionAss = [];
     this.clear();
     // this.spareParts=[];   
     $("#addModal").modal('hide');
@@ -1205,8 +1210,8 @@ export class AddComponentComponent implements OnInit{
     this.slfm.modelNo.setValue('');
     this.slfm.drawingNo.setValue('');
     this.slfm.spareId.setValue(0);
-    this.selectionAss=[];
-    this.dataSourceAss=[];
+    this.selectionAss = [];
+    this.dataSourceAss = [];
     this.clear();
     // this.spareParts=[];   
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
@@ -1261,7 +1266,7 @@ export class AddComponentComponent implements OnInit{
     this.jlfm.componentId.setValue('');
     this.jlfm.maintenanceId.setValue(0);
     this.jlfm.componentJobLinkId.setValue(0);
-    this.selectionLinkJob=[];
+    this.selectionLinkJob = [];
     this.clear();
     ///this.spareParts=[];   
     $("#addJobModal").modal('hide');
@@ -1269,316 +1274,316 @@ export class AddComponentComponent implements OnInit{
   OpenJobModal() {
     (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
   }
-    //#region Component-Maintenance Linking 
-    loadjobList() {
-      this.amsfm.pageNumber.setValue(this.pageNumber);
-      this.amsfm.pageSize.setValue(this.rows)
-      this.amsfm.status.setValue(0)
-      this.pmsService.GetJobLists(this.AddMaintenancesearchForm.value)
-        .subscribe((response) => {
-          if (response.status) {
-            this.jobs = response.data;
-            this.dataSourceLinkedJob = response.data;
-            this.totallinkmantc = response.data.length; 
-          }
-          else {
-            this.jobs = [];
-          }
-        },
-          (error) => {
-  
-          });
-    }
-  
-  
-    loadComponentJobLink(status: number) {
-      this.selectionJob=[];
-      this.msfm.pageNumber.setValue(this.pageNumber);
-      this.msfm.pageSize.setValue(this.rows);
-      this.msfm.excel.setValue('False');
-      this.pmsService.GetComponentJobLinksByDTO(this.MaintenanceSearchForm.value)
-        .subscribe((response) => {
-          this.jobFlag = status;
-          this.dataJobSource = response.data;
-          this.totallink = response.data.length;
-                    
-          (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
-        },
-          (error) => {
-            console.log(error);
-          })
-    }
-  
-    DeleteJobLink() {
-      var message = ""
-      var title = "";
-  
-      // if (this.jobFlag == 1) {
-      //   message = "Un-archived successfully.";
-      //   title = "you want to un-archive data."
-      // }
-      // else {
-        message = "Archived successfully.";
-        title = "you want to archive data."
-  
-      // }
-      const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
-      if (numSelected.length > 0) {
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.pmsService.ArchiveComponentJobLink(numSelected).subscribe(result => {
-              this.selectionJob=[];
-              this.swal.success(message);
-              this.loadComponentJobLink(this.jobFlag);
-            })
-          }
-        })
-      } else {
-        this.swal.info('Select at least one row');
-      }
-    }
-  
-    UnArchiveJobLinkData(){
-      var message = ""
-      var title = "";
-      // if (this.flag == 1) {
-        message = "Un-archived successfully.";
-        title = "you want to un-archive data."
-      // }
-      // else {
-      //   message = "Archived successfully.";
-      //   title = "you want to archive data."
-  
-      // }
-      const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
-      if (numSelected.length > 0) {
-  
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.pmsService.UnArchiveComponentJobLink(numSelected).subscribe(result => {
-              this.selectionJob=[];
-              this.swal.success(message);
-              this.loadComponentJobLink(this.flag);
-            })
-  
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
-  
-  
-    }
-    closeJob() {
-      this.JobLinkForm.reset();
-      this.JobLinkForm.controls.componentJobLinkId.setValue(0);
-      (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
-      (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
-    }
-  
-    UpdateJobLink(id) {
-      (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
-      (document.getElementById('collapse3') as HTMLElement).classList.add("show");
-      this.pmsService.GetComponentJobLinkById(id)
-        .subscribe((response) => {
-          if (response.status) {
-            this.JobLinkForm.patchValue(response.data);
-            this.pkey = response.data.componentJobLinkId;
-          }
-        },
-          (error) => {
-  
-          });
-    }
-  
-    onComponentJobLinkSubmit() {
-     
-      const numSelected = this.dataSourceLinkedJob.filter((val) => this.selectionLinkJob?.includes(val));
-      if (numSelected.length <= 0) {
-        this.swal.error('There is no maintenance job selected');
-        return;
-      }
-       this.loader.start();
-      const formData = new FormData();
-      if (this.ComponentId > 0) {
-        this.JobLinkForm.controls.componentId.setValue(this.ComponentId);
-        this.JobLinkForm.controls.jobIds.setValue(numSelected.map(x => x.maintenanceId).join(','));
-        formData.append('data', JSON.stringify(this.JobLinkForm.value));
-  
-        this.pmsService.AddComponentJobLink(formData)
-          .subscribe(data => {
-            if (data.message == "data added") {
-              this.swal.success('Added successfully.');
-              this.loader.stop();
-              this.clearJobLink();
-              this.closeJobModal();
-              this.loadComponentJobLink(0);
-  
-            }
-            else if (data.message == "updated") {
-              this.swal.success('Data has been updated successfully.');
-               this.loader.stop();
-              this.clearJobLink();
-              this.closeJobModal();
-              this.loadComponentJobLink(0);
-            }
-            else if (data.message == "duplicate") {
-              this.swal.info('Data already exist. Please enter new data');
-               this.loader.stop();
-              this.loadComponentJobLink(0);
-            }
-            else if (data.message == "not found") {
-              this.swal.info('Data exist not exist');
-               this.loader.stop();
-              this.loadComponentJobLink(0);
-            }
-            else {
-                (error) => {
-              //  this.loader.stop();
-              }
-            }  
-          });
-           this.loader.stop();
-      }
-    }
-    clearJobLink() {
-      this.JobLinkForm.reset();
-      this.JobLinkForm.controls.componentJobLinkId.setValue(0);
-    }
-  
-    // export excel
-    generateJobLinkExcel() {
-      this.msfm.pageNumber.setValue(this.pageNumber);
-      this.msfm.pageSize.setValue(this.rows);
-      this.msfm.excel.setValue('True');
-      this.pmsService.GetComponentJobLinks(this.MaintenanceSearchForm.value)
+  //#region Component-Maintenance Linking 
+  loadjobList() {
+    this.amsfm.pageNumber.setValue(this.pageNumber);
+    this.amsfm.pageSize.setValue(this.rows)
+    this.amsfm.status.setValue(0)
+    this.pmsService.GetJobLists(this.AddMaintenancesearchForm.value)
       .subscribe((response) => {
-        if (response.data.length == 0)
-        this.swal.info('No data to Export');
-      else
-      this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-  
-      });
+        if (response.status) {
+          this.jobs = response.data;
+          this.dataSourceLinkedJob = response.data;
+          this.totallinkmantc = response.data.length;
+        }
+        else {
+          this.jobs = [];
+        }
+      },
+        (error) => {
+
+        });
+  }
+
+
+  loadComponentJobLink(status: number) {
+    this.selectionJob = [];
+    this.msfm.pageNumber.setValue(this.pageNumber);
+    this.msfm.pageSize.setValue(this.rows);
+    this.msfm.excel.setValue('False');
+    this.pmsService.GetComponentJobLinksByDTO(this.MaintenanceSearchForm.value)
+      .subscribe((response) => {
+        this.jobFlag = status;
+        this.dataJobSource = response.data;
+        this.totallink = response.data.length;
+
+        (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  DeleteJobLink() {
+    var message = ""
+    var title = "";
+
+    // if (this.jobFlag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.pmsService.ArchiveComponentJobLink(numSelected).subscribe(result => {
+            this.selectionJob = [];
+            this.swal.success(message);
+            this.loadComponentJobLink(this.jobFlag);
+          })
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
     }
-    exportAsXLSXJobLink(data: any[]): void {
-      data = data.map(item => ({
-        jobName: item.maintenance?.jobName, frequencyType: item.maintenance?.frequencyType, frequency: item.maintenance?.frequency
-      }));
-      this.exportExcelService.exportAsExcelFile(data, 'ComponentJobLinking', 'LinkedJobs :' + this.componentName);
-    }
-    applyJobLinksFilter() {
-        this.page = 1; this.pageNumber = 0;
-      this.loadComponentJobLink(this.jobFlag);
-    }
-    clearMaintenanceSearchInput(){
-      this.msfm.keyword.setValue('');
-      this.applyJobLinksFilter();
-    }
-  
-    //#endregion
-    editComponent() {
-      this.isMultiSelectDisable=false;
-      $("#tab1 :input").attr("disabled", false);
-      $("#btnSubmit").attr("disabled", false);
-      $("#btnEdit").attr("disabled", false);
-  
-      $("#btnSubmit").show();
-      $("#btnEdit").hide();
-    }
-    cancelEditComponent() {
-      this.isMultiSelectDisable=true;
-      $("#tab1 :input").attr("disabled", true);
-      $("#btnSubmit").attr("disabled", false);
-      $("#btnEdit").attr("disabled", false);
-  
-      $("#btnEdit").show();
-      $("#btnSubmit").hide();
-    }
-    closeCompModal() {
-      this.clear();
-      this.selectionComp=[];
-      $("#addCompModal").modal('hide');
+  }
+
+  UnArchiveJobLinkData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.pmsService.UnArchiveComponentJobLink(numSelected).subscribe(result => {
+            this.selectionJob = [];
+            this.swal.success(message);
+            this.loadComponentJobLink(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
     }
 
-    showAttachment(filePath) {
-      if (filePath.indexOf(".") !== -1) {
-        window.open(environment.url + filePath);
-      }
-      else {
-        this.swal.info('No attachment found');
-      }
-      $('.tooltip').remove();
+
+  }
+  closeJob() {
+    this.JobLinkForm.reset();
+    this.JobLinkForm.controls.componentJobLinkId.setValue(0);
+    (document.getElementById('collapse3') as HTMLElement).classList.add("collapse");
+    (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
+  }
+
+  UpdateJobLink(id) {
+    (document.getElementById('collapse3') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse3') as HTMLElement).classList.add("show");
+    this.pmsService.GetComponentJobLinkById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.JobLinkForm.patchValue(response.data);
+          this.pkey = response.data.componentJobLinkId;
+        }
+      },
+        (error) => {
+
+        });
+  }
+
+  onComponentJobLinkSubmit() {
+
+    const numSelected = this.dataSourceLinkedJob.filter((val) => this.selectionLinkJob?.includes(val));
+    if (numSelected.length <= 0) {
+      this.swal.error('There is no maintenance job selected');
+      return;
     }
-  
-    loadDepartment() {
-      this.userManagementService.getDepartment(0)
-        .subscribe((response) => {
-          if (response.status) {
-            this.departments = response.data.filter(x => x.siteDepartment == 'Vessel');
-          } else {
-            this.departments = [];
+    this.loader.start();
+    const formData = new FormData();
+    if (this.ComponentId > 0) {
+      this.JobLinkForm.controls.componentId.setValue(this.ComponentId);
+      this.JobLinkForm.controls.jobIds.setValue(numSelected.map(x => x.maintenanceId).join(','));
+      formData.append('data', JSON.stringify(this.JobLinkForm.value));
+
+      this.pmsService.AddComponentJobLink(formData)
+        .subscribe(data => {
+          if (data.message == "data added") {
+            this.swal.success('Added successfully.');
+            this.loader.stop();
+            this.clearJobLink();
+            this.closeJobModal();
+            this.loadComponentJobLink(0);
+
           }
-        },
-          (error) => {
-            console.log(error);
-          })
+          else if (data.message == "updated") {
+            this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
+            this.clearJobLink();
+            this.closeJobModal();
+            this.loadComponentJobLink(0);
+          }
+          else if (data.message == "duplicate") {
+            this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
+            this.loadComponentJobLink(0);
+          }
+          else if (data.message == "not found") {
+            this.swal.info('Data exist not exist');
+            this.loader.stop();
+            this.loadComponentJobLink(0);
+          }
+          else {
+            (error) => {
+              //  this.loader.stop();
+            }
+          }
+        });
+      this.loader.stop();
     }
-    onPageChange(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
+  }
+  clearJobLink() {
+    this.JobLinkForm.reset();
+    this.JobLinkForm.controls.componentJobLinkId.setValue(0);
+  }
+
+  // export excel
+  generateJobLinkExcel() {
+    this.msfm.pageNumber.setValue(this.pageNumber);
+    this.msfm.pageSize.setValue(this.rows);
+    this.msfm.excel.setValue('True');
+    this.pmsService.GetComponentJobLinks(this.MaintenanceSearchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSXJobLink(data: any[]): void {
+    data = data.map(item => ({
+      jobName: item.maintenance?.jobName, frequencyType: item.maintenance?.frequencyType, frequency: item.maintenance?.frequency
+    }));
+    this.exportExcelService.exportAsExcelFile(data, 'ComponentJobLinking', 'LinkedJobs :' + this.componentName);
+  }
+  applyJobLinksFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadComponentJobLink(this.jobFlag);
+  }
+  clearMaintenanceSearchInput() {
+    this.msfm.keyword.setValue('');
+    this.applyJobLinksFilter();
+  }
+
+  //#endregion
+  editComponent() {
+    this.isMultiSelectDisable = false;
+    $("#tab1 :input").attr("disabled", false);
+    $("#btnSubmit").attr("disabled", false);
+    $("#btnEdit").attr("disabled", false);
+
+    $("#btnSubmit").show();
+    $("#btnEdit").hide();
+  }
+  cancelEditComponent() {
+    this.isMultiSelectDisable = true;
+    $("#tab1 :input").attr("disabled", true);
+    $("#btnSubmit").attr("disabled", false);
+    $("#btnEdit").attr("disabled", false);
+
+    $("#btnEdit").show();
+    $("#btnSubmit").hide();
+  }
+  closeCompModal() {
+    this.clear();
+    this.selectionComp = [];
+    $("#addCompModal").modal('hide');
+  }
+
+  showAttachment(filePath) {
+    if (filePath.indexOf(".") !== -1) {
+      window.open(environment.url + filePath);
+    }
+    else {
+      this.swal.info('No attachment found');
+    }
+    $('.tooltip').remove();
+  }
+
+  loadDepartment() {
+    this.userManagementService.getDepartment(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.departments = response.data.filter(x => x.siteDepartment == 'Vessel');
+        } else {
+          this.departments = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+  onPageChange(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
       this.loadComponentSpare(this.flag);
-      }
+    }
   }
   onPageChangeComp(event: any) {
     if (event == undefined) {
 
     }
     else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadComponentLink(this.componentFlag);
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadComponentLink(this.componentFlag);
     }
-}
-onPageChangeJob(event: any) {
-  if (event == undefined) {
+  }
+  onPageChangeJob(event: any) {
+    if (event == undefined) {
 
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadComponentJobLink(this.jobFlag);
+    }
   }
-  else {
-  this.rows =  event.rows;
-  this.pageNumber =  event.page;
-  this.loadComponentJobLink(this.jobFlag);
-  }
-}
-onPageChangeAchment(event: any) {
-  if (event == undefined) {
+  onPageChangeAchment(event: any) {
+    if (event == undefined) {
 
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadattachment(this.jobFlag);
+    }
   }
-  else {
-  this.rows =  event.rows;
-  this.pageNumber =  event.page;
-  this.loadattachment(this.jobFlag);
+  getLink(Id) {
+    return `${btoa(Id)}`;
   }
-}
-getLink(Id) {
-  return `${btoa(Id)}`;
-}
 }

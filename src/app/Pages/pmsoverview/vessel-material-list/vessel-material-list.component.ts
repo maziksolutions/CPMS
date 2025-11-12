@@ -412,15 +412,19 @@ export class VesselMaterialListComponent {
     }
     if (localStorage.getItem('fromDate')) {
       this.fromDateDisplay = localStorage.getItem('fromDate')
+    } else {
+      this.fromDateDisplay = null
     }
     if (localStorage.getItem('toDate')) {
       this.ToDateDisplay = localStorage.getItem('toDate')
+    }else {
+      this.ToDateDisplay = null
     }
     if (this.sfm.assignee.value == "-1") {
-      this.AssigneeDisplay = "Assignee To All"
+      this.AssigneeDisplay = "Assigned to All"
     }
     else {
-      this.AssigneeDisplay = "Assignee To Me"
+      this.AssigneeDisplay = "Assigned to Me"
     }
 
     if (this.sfm.isOpen.value == "0") {

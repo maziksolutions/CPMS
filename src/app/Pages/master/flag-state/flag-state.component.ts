@@ -29,12 +29,17 @@ export class FlagStateComponent implements OnInit {
   PageTotal: number;
   first: number = 0;
   constructor(private fb: FormBuilder, private swal: SwalToastService, public dialog: DialogService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,
+    private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,) { }
   ngOnDestroy() {
     $('#flagState').removeClass('active');
   }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#flagState').addClass('active');
+    }, 500)
+  }
   ngOnInit(): void {
-    $('#flagState').addClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
@@ -135,7 +140,7 @@ export class FlagStateComponent implements OnInit {
           }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
 
   clear() {

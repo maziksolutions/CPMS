@@ -1,4 +1,4 @@
-<div class="card px-3 py-2 mb-3">
+<div class="card px-3 py-2 mb-3" style="border-left: 3px solid var(--pms-info);">
     <div class="position-relative">
         <div class="row align-items-center">
             <div class="col-auto">
@@ -70,21 +70,27 @@
     </div>
 </div>
 
-<div class="card mb-1">
+<div class="card mb-1" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
         <div class="row flex-between-center">
             <div class="col-md-12 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#search-filter"
                 aria-expanded="false" aria-controls="search-filter">
                 <h5><span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Main
                     Filter
-                    <p class="mb-0" style="font-size: 0.888rem;padding-left: 1rem;">
-                        ({{AssigneeDisplay}} ,
-                        {{categoryDisplay == "null" || categoryDisplay == undefined?'':categoryDisplay +' , '}}
-                        <b>From Date </b> {{fromDateDisplay | date:'dd-MM-yyyy'}} ,
-                        <b>To Date </b> {{ToDateDisplay| date:'dd-MM-yyyy'}}
-                        {{HazCriDisplay == "0" || HazCriDisplay == undefined?'':' , '+HazCriDisplay}})
-                    </p>
                 </h5>
+                <p class="mb-0 d-flex flex-wrap gap-2 align-items-center" style="padding-left: 1rem;">
+                    <span *ngIf="AssigneeDisplay" class="badge bg-primary">Assignee: {{AssigneeDisplay}}</span>
+                    <span *ngIf="categoryDisplay !== 'null' && categoryDisplay !== undefined"
+                        class="badge bg-secondary">Category: {{categoryDisplay}}</span>
+                    <span *ngIf="fromDateDisplay" class="badge bg-success">
+                        From: {{fromDateDisplay | date:'dd-MM-yyyy'}}</span>
+                    <span *ngIf="ToDateDisplay" class="badge bg-success">
+                        To: {{ToDateDisplay | date:'dd-MM-yyyy'}}</span>
+                    <span *ngIf="TypeDataDisplay" class="badge bg-warning text-dark">
+                        Type: {{TypeDataDisplay}}</span>
+                    <span *ngIf="HazCriDisplay && HazCriDisplay !== '0'" class="badge bg-warning text-dark">
+                        {{HazCriDisplay}}</span>
+                </p>
             </div>
         </div>
     </div>
@@ -98,8 +104,8 @@
                         <select class="form-control form-small form-select" [(ngModel)]="assignee"
                             formControlName="roleId" *ngIf="workflow == 1">
                             <option value="0" disabled>Select Assignee</option>
-                            <option [value]="userId" selected>Assignee To Me</option>
-                            <option [value]="-1" selected>Assignee To All</option>
+                            <option [value]="userId" selected>Assigned to Me</option>
+                            <option [value]="-1" selected>Assigned to All</option>
                         </select>
                     </div>
                     <label class="col-sm-2 col-form-label py-0 font-small-3" for="inputPassword">Category</label>

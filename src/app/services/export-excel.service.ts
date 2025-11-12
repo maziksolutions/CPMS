@@ -11,7 +11,8 @@ const EXCEL_EXTENSION = '.xlsx';
 })
 export class ExportExcelService {
   constructor(public datepipe: DatePipe) { }
-  public exportAsExcelFile(json: any[], excelFileName: string, filetile: string, vendorName: string | null = null): void {
+  public exportAsExcelFile(json: any[], excelFileName: string, filetile: string, vendorName: string | null = null,
+    templateName: string | null = null): void {
     var fileTitle = "";
     var range1 = "";
     var range2 = "";
@@ -405,6 +406,29 @@ export class ExportExcelService {
     // let reportRow = worksheet.addRow(['', 'Date: ' + this.datepipe.transform(new Date(), 'dd-MMM-yy')]);
     // reportRow.font = { name: 'Calibri Light', family: 2, size: 10, bold: false };
     // worksheet.getCell("C4").alignment = { vertical: 'middle', horizontal: 'left' };
+    
+    if (fileTitle === 'Purchase Template') {
+      worksheet.addRow([]);
+      let templateRow = worksheet.addRow([]);
+      templateRow.getCell("B").value = "Template Name : " + templateName
+      templateRow.height = 22;
+      worksheet.mergeCells(templateRow.number, 2, templateRow.number, 4);
+
+      templateRow.font = {
+        name: 'Calibri Light',
+        size: 11,
+        bold: true
+      };
+      templateRow.alignment = { vertical: 'middle', horizontal: 'left' };
+      ["B", "C", "D"].forEach(col => {
+        worksheet.getCell(col + templateRow.number).border = {
+          top: { style: 'medium' },
+          bottom: { style: 'medium' },
+          left: { style: 'medium' },
+          right: { style: 'medium' }
+        };
+      });
+    }
 
     worksheet.addRow([]);
     if (['Requisition', 'Requisition Track'].includes(filetile)) {
@@ -613,25 +637,25 @@ export class ExportExcelService {
       }
 
       worksheet.columns.forEach(column => {
-  if (!column) return; // skip if undefined
+        if (!column) return; // skip if undefined
 
-  let maxLength = 10;
+        let maxLength = 10;
 
-  column.eachCell?.({ includeEmpty: true }, cell => {
-    let value = cell.value;
+        column.eachCell?.({ includeEmpty: true }, cell => {
+          let value = cell.value;
 
-    if (value && typeof value === 'object' && 'richText' in value) {
-      value = value.richText.map((r: any) => r.text).join('');
-    }
+          if (value && typeof value === 'object' && 'richText' in value) {
+            value = value.richText.map((r: any) => r.text).join('');
+          }
 
-    const columnLength = value ? value.toString().length : 0;
-    if (columnLength > maxLength) {
-      maxLength = columnLength;
-    }
-  });
+          const columnLength = value ? value.toString().length : 0;
+          if (columnLength > maxLength) {
+            maxLength = columnLength;
+          }
+        });
 
-  column.width = Math.max(10, Math.min(maxLength + 2, 50));
-});
+        column.width = Math.max(10, Math.min(maxLength + 2, 50));
+      });
     }
 
     workbook.xlsx.writeBuffer().then((data) => {

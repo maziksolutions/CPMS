@@ -59,9 +59,9 @@ export class AddDefectManagementComponent implements OnInit {
   OpenStatus: string; shipComponentName: any;
   isPostponeDefect: any;
   reasons: any[];
-  sepValid: boolean = false;
-  isCritical: any; requisitionList: any[] = [];
-  isSignificant: boolean; shipCompId: number = 0; roleId: number = 0; workflow: number; defectData: any;
+  sepValid: boolean = false; orderTypeId: any = '0'; requisitionNo: any; isAddReqButton: boolean = false;
+  isCritical: any; requisitionList: any[] = []; reqListData: any[] = []; filteredOrderTypes: any[] = [];
+  isSignificant: boolean; shipCompId: number = 0; roleId: number = 0; workflow: number; defectData: any; linkReqDialog: boolean = false;
   maxTargetDate: any; addRequisitionModal: boolean = false; projectNameCodeId: string | null = null; projectNameAndcode: any[] = [];
   buttonList: { id: number, name: string }[] = [
     { id: 1, name: 'Spare Requisition' },
@@ -75,9 +75,15 @@ export class AddDefectManagementComponent implements OnInit {
     private unitservice: UnitmasterService, private purService: PurchaseMasterService,
     private vesselManagementService: VesselManagementService, private reqService: RequisitionService) { }
 
-  ngOnInit(): void {
-
-    $('#defect').addClass('active');
+  ngOnDestroy() {
+    $('#defect').removeClass('active');
+  }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#defect').addClass('active');
+    }, 500)
+  }
+  ngOnInit(): void {  
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
     this.workflow = environment.workflow;
@@ -1829,10 +1835,92 @@ export class AddDefectManagementComponent implements OnInit {
   }
 
   //#region Add Requisition
+  addLinkDef() {
+    debugger
+    if (this.DefectId > 0) {
+      const reqId = this.requisitionNo.requisitionId
+      const reqNo = this.requisitionNo.documentHeader
+      if (reqId > 0) {
+        this.reqService.AddDefectLinkRequisition(this.DefectId, reqId).subscribe({
+          next: (res) => {
+            if (res.status === true) {
+              this.swal.info(`Defect linked successfully with Requisition No ${reqNo}`)
+            }
+            this.loadRequisitions(this.DefectId)
+            this.linkReqDialog = false;
+          }
+        })
+      }
+    }
+  }
+  closeLinkDialog() {
+    this.orderTypeId = '0'
+    this.requisitionNo = null;
+    this.reqListData = [];
+  }
+  loadOrderTypes() {
+    this.purService.getOrderTypes(0).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          this.filteredOrderTypes = res.data.filter(i => i.defaultOrderType !== 'Dispatch');
+        } else {
+          this.filteredOrderTypes = []
+        }
+      }
+    })
+  }
+  LoadheadorderType() {
+    if (this.orderTypeId) {
+      this.requisitionNo = null;
+      this.reqListData = [];
+      this.loadReqForLinking('', this.orderTypeId)
+    } else {
+      this.requisitionNo = null;
+      this.reqListData = [];
+    }
+  }
+  filterRequisitionDetails(event) {
+    let query = event.query;
+    if (this.orderTypeId && this.orderTypeId !== '0') {
+      this.loadReqForLinking(query, this.orderTypeId)
+    }
+  }
+  showRequisitions() {
+    this.loadOrderTypes()
+    this.linkReqDialog = true
+  }
+  loadReqForLinking(query, typeId) {
+    if (this.DefectId > 0 && this.VesselId > 0) {
+      const data = {
+        defectId: this.DefectId,
+        vesselId: this.VesselId,
+        keyword: query,
+        orderTypeId: typeId
+      }
+      this.reqService.getRequisitionByDefId(data).subscribe({
+        next: (res) => {
+          if (res.status === true) {
+            this.reqListData = res.data
+          } else {
+            this.reqListData = []
+          }
+        }
+      })
+    }
+  }
   loadRequisitions(id) {
     this.reqService.getRequisitionByDefectId(id).subscribe({
       next: (res) => {
         if (res.status === true) {
+          debugger
+          res.data.forEach(i => {
+            debugger
+            if (i.recDate)
+              i.recDate = new Date(i.recDate)
+            if (i.reqApproveDate)
+              i.reqApproveDate = new Date(i.reqApproveDate)
+          })
+
           this.requisitionList = res.data
         } else {
           this.requisitionList = []
@@ -1851,9 +1939,18 @@ export class AddDefectManagementComponent implements OnInit {
     }
   }
   loadUserRoleMap() {
-    this.shipmasterService.getUserRoleMap().subscribe({
+    const site = this.targetLoc === 'Office' ? 'Shore' : 'Ship'
+    this.shipmasterService.getUserRoleMap(site).subscribe({
       next: (res) => {
-        this.roleId = res.roleId;
+        debugger
+        const userIdNum = parseInt(this.userId);
+        const user = res.find(i => i.userId === userIdNum);
+        if (user) {
+          this.roleId = user.roleId;
+          this.isAddReqButton = true;
+        } else {
+          this.isAddReqButton = false;
+        }
       },
       error: err => {
         this.swal.error(err)

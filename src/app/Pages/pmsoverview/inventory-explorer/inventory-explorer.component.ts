@@ -41,8 +41,8 @@ export class InventoryExplorerComponent {
   dataSourceStore: any[]; vessels: any; checkvessels: boolean = false;
   ShipSpareAssemblyId: any; Id: any; VesselId: any;
   storeGroups: any; positions: any;
-  SpareCritical: boolean = false; IsOwnerEssential: boolean = false; SpareHazardous: boolean = false; FilterToggle: string = '9'; FilterToggleStore: string = '9';
-  selection: any[]; total: any; StoreCritical: boolean = false; RobFilter: boolean = false;
+  SpareCritical: boolean = false; IsOwnerEssential: boolean = false; SpareHazardous: boolean = false; FilterToggle: string = '9';
+  FilterToggleStore: string = '9'; selection: any[] = []; total: any; StoreCritical: boolean = false; RobFilter: boolean = false;
   prevROB: any; shipComponents: any;
   selectedIndex: any; priorities: any;
   // testing datasocurce
@@ -102,10 +102,7 @@ export class InventoryExplorerComponent {
   cartItemSelected: any; pageSizeOptions: number[] = [20, 50, 100]; cartCurrentPage: number = 1; cartPageSize: number = 20;
   totalCartRecords: number = 0; cartPageTotal: number = 0; fullData: any[] = []; filteredCartData: any[] = [];
 
-
-  selectionComponent: any[];
-
-  loading: boolean;
+  selectionComponent: any[]; loading: boolean; isAddReqButton: boolean = false;
 
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService, private reqService: RequisitionService,
     private swal: SwalToastService, private route: ActivatedRoute, private router: Router, private cd: ChangeDetectorRef,
@@ -300,12 +297,19 @@ export class InventoryExplorerComponent {
 
   loadUserRoleMap() {
     this.roleId = ''
-    this.shipmasterService.getUserRoleMap().subscribe({
+    const site = this.targetLoc === 'Office' ? 'Shore' : 'Ship'
+    this.shipmasterService.getUserRoleMap(site).subscribe({
       next: (res) => {
-        this.roleId = res.roleId;
+        const userIdNum = parseInt(this.userId);
+        const user = res.find(i => i.userId === userIdNum);
+        if (user) {
+          this.roleId = user.roleId;
+          this.isAddReqButton = true;
+        } else {
+          this.isAddReqButton = false;
+        }
       },
       error: err => {
-
         this.swal.error(err)
       }
     })
@@ -727,23 +731,23 @@ export class InventoryExplorerComponent {
 
           // Remove duplicates based on inventoryName        
           this.dataSource = response.data;
-//  console.log(response.total)
+          //  console.log(response.total)
 
-// const uniqueData: any[] = [];
-// (allData as any[]).forEach((item: any) => {
-//   const exists = uniqueData.some((x: any) =>
-//     x.inventoryName === item.inventoryName && x.partNo === item.partNo
-//   );
+          // const uniqueData: any[] = [];
+          // (allData as any[]).forEach((item: any) => {
+          //   const exists = uniqueData.some((x: any) =>
+          //     x.inventoryName === item.inventoryName && x.partNo === item.partNo
+          //   );
 
-//   if (!exists) {
-//     uniqueData.push(item);
-//   }
-// });
-// this.dataSource = uniqueData;
+          //   if (!exists) {
+          //     uniqueData.push(item);
+          //   }
+          // });
+          // this.dataSource = uniqueData;
 
 
-        //   this.dataSource = allData.filter((item, index, self) =>index === self.findIndex((t) =>
-        // t.inventoryName === item.inventoryName && t.partNo === item.partNo));
+          //   this.dataSource = allData.filter((item, index, self) =>index === self.findIndex((t) =>
+          // t.inventoryName === item.inventoryName && t.partNo === item.partNo));
 
           //  this.dataSource = response.data;        
 
@@ -756,7 +760,7 @@ export class InventoryExplorerComponent {
         }
         this.ngxUiLoaderService.stop();
       },
-      
+
       error: (error) => {
         console.log(error);
         this.ngxUiLoaderService.stop();
@@ -1337,6 +1341,7 @@ export class InventoryExplorerComponent {
   }
 
   ClickOnAddToCart() {
+    debugger
     $(".test1").val('');
     if (this.isStore == false) {
       this.selectedShipIds = this.selectionComponent.filter(x => x.shipSpareId).map(x => x.shipSpareId);
@@ -1571,7 +1576,6 @@ export class InventoryExplorerComponent {
   }
   // loadlistAssemblies
   loadCartData(shipId) {
-
     this.ShipId = shipId;
     this.sfvc.shipId.setValue(shipId);
     this.sfvc.pageNumber.setValue(this.currentPageVC);
@@ -1627,7 +1631,7 @@ export class InventoryExplorerComponent {
         break;
     }
   }
-  exportAsXLSXGeneric(data: any[], type: 'spare' | 'store' | 'component' | 'location', fileTitle: string): void {    
+  exportAsXLSXGeneric(data: any[], type: 'spare' | 'store' | 'component' | 'location', fileTitle: string): void {
     const mappedData = data.map(item => {
 
       const formattedDate = item.lastDeliveredDate == null || item.lastDeliveredDate === ''
@@ -1643,7 +1647,7 @@ export class InventoryExplorerComponent {
           ComponentName: item.componentName ?? '',
           ComponentCode: item.componentCode ?? ''
         }
-        : {};      
+        : {};
       const commonFields = {
         componentName: item.componentName ?? '',
         ComponentCode: item.componentCode ?? '',
@@ -1778,10 +1782,10 @@ export class InventoryExplorerComponent {
           this.ngxUiLoaderService.stop();
           if (response.data.length == 0)
             this.swal.info('No data to Export');
-          else{
+          else {
             this.exportAsXLSXGeneric(response.data, 'component', 'Inventory Explorer Component Hierarchy');
             this.ngxUiLoaderService.stop();
-            }
+          }
         },
         error: (err) => {
           this.swal.error(err)
@@ -2444,7 +2448,7 @@ export class InventoryExplorerComponent {
       value += '.' + (parts[1] ? parts[1].substring(0, 2) : '');
     }
     const integerPart = value.split('.')[0];
-    if (integerPart.length > 6) {  
+    if (integerPart.length > 6) {
       return;
     }
     return value;
@@ -2458,8 +2462,11 @@ export class InventoryExplorerComponent {
       if (data.message) {
         this.swal.success('Required Quantity Added Successfully.');
         $("#requiredQuantity").prop("disabled", true);
-
-        this.loadCartData(this.VesselId);
+        const index = this.cartDataSource.findIndex(item => item.requisitionCartId === updatedData.requisitionCartId);
+        if (index !== -1) {
+          Object.assign(this.cartDataSource[index], updatedData);
+        }
+        // this.loadCartData(this.VesselId);
       }
     })
   }
@@ -2551,6 +2558,7 @@ export class InventoryExplorerComponent {
   }
   selectProjectCode() {
     this.addRequisitionModal = false;
+    this.cartItemModal = false;
     if (this.selectedCartItem.length > 0) {
       const data = {
         originSite: this.targetLoc === 'Office' ? 'Office' : 'Vessel',
@@ -2566,10 +2574,29 @@ export class InventoryExplorerComponent {
       this.reqService.addRequisitionByCartItems(data).subscribe({
         next: (res) => {
           if (res.status === true) {
-            this.router.navigate(['/pmsOverview/RequisitionsNew', res.data]);
+            if (this.targetLoc === 'Office') {
+              const requisitionId = btoa(res.data);
+              const baseUrl = environment.purl;
+              const url = `${baseUrl}Requisition/RequisitionsNew/` + requisitionId;
+              window.open(url, '_blank');
+            } else {
+              this.router.navigate(['/pmsOverview/RequisitionsNew', res.data]);
+            }
+            this.selectedCartItem = []
           }
         }
       })
+    }
+  }
+
+  redirectAddReqPage() {
+    debugger
+    if (this.targetLoc === 'Office') {
+      const baseUrl = environment.purl;
+      const url = `${baseUrl}Requisition/RequisitionsNew/`;
+      window.open(url, '_blank');
+    } else {
+      this.router.navigate(['/pmsOverview/RequisitionsNew']);
     }
   }
 }

@@ -195,6 +195,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   ReqActionData: any[] = []; selectedReqLog: any; selectedAction: string = "Create"; purchaseTemplates: any[] = [];
   templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any; defects: any[] = [];
   hoveredPanel: 'left' | 'right' | '' = ''; defectDialog: boolean = false; selectedDefect: any[] = []; defectIds: string = '';
+  linkedDefects: any[] = []; linkedDefectDialog: boolean = false;
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -1524,6 +1525,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
   //#endregion
 
+  normalizeUnit(item: any) {
+    if (item.unit === "" || item.unit === "0" || item.unit === null || item.unit === undefined) {
+      item.unit = "";
+    }
+  }
   ItemPageChange(event: any) {
     this.ItemspageNumber = event.page;
     this.Itemsrows = event.rows;
@@ -1531,7 +1537,13 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
   ItemclearSearchInput() {
     this.Isfm.keyword.setValue('');
-    this.ItemApplyFilter()
+    const temId = this.Isfm.templateId.value
+    if (this.orderReferenceType === 'Template' && temId === '0') {
+      this.leftTableDataSource = this.fullData = []
+      this.totalItems = this.pageTotal = 0;
+    } else {
+      this.ItemApplyFilter()
+    }
   }
 
   ItemApplyFilter() {
@@ -1789,7 +1801,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   ResetTemplate() {
     debugger
     this.Isfm.templateId.setValue('0')
-    this.currentIds = ''
+    this.currentIds = '0'
     this.currentPage = 1;
     this.pageSize = this.pageSizeOptions[0];
     this.totalItems = this.pageTotal = 0;
@@ -3187,17 +3199,17 @@ ENDSEC;`;
 
   // }
 
-showItemAttachment(filePath: string) {
-  const baseUrl = environment.url.endsWith('/') ? environment.url : environment.url + '/';
-  this.dialog.open(DocViewerComponent, {
-    width: '80%',
-    contentStyle: { 'max-height': '90vh', overflow: 'auto', padding: '0' },
-    styleClass: 'custom-dialog-container',  // ✅ this replaces panelClass
-    data: { filepath: baseUrl+filePath, filename: null },
-    closable: true,
-    showHeader: false 
-  });
-}
+  showItemAttachment(filePath: string) {
+    const baseUrl = environment.url.endsWith('/') ? environment.url : environment.url + '/';
+    this.dialog.open(DocViewerComponent, {
+      width: '80%',
+      contentStyle: { 'max-height': '90vh', overflow: 'auto', padding: '0' },
+      styleClass: 'custom-dialog-container',  // ✅ this replaces panelClass
+      data: { filepath: baseUrl + filePath, filename: null },
+      closable: true,
+      showHeader: false
+    });
+  }
 
   //#endregion
 
@@ -5468,6 +5480,23 @@ showItemAttachment(filePath: string) {
   }
 
   //#region Defect Modal Pop up Start here---
+  ViewDefects() {
+    this.loadLinkedDefects()
+    this.linkedDefectDialog = true
+  }
+  loadLinkedDefects() {
+    if (this.requisitionFullData.defectIds) {
+      this.requisitionService.GetDefectByIds(this.requisitionFullData.defectIds).subscribe({
+        next: (res) => {
+          if (res.status === true) {
+            this.linkedDefects = res.data
+          } else {
+            this.linkedDefects = []
+          }
+        }
+      })
+    }
+  }
   openDefectModal() {
     if (this.vesselId) {
       this.loadDefects(this.vesselId)

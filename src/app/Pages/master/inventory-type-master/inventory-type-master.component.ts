@@ -20,13 +20,13 @@ declare let Swal, $, PerfectScrollbar: any;
   styleUrls: ['./inventory-type-master.component.css'],
   providers: [DialogService]
 })
-export class InventoryTypeMasterComponent implements OnInit{
+export class InventoryTypeMasterComponent implements OnInit {
   InventoryTypefrm: FormGroup; flag; pkey: number = 0;
-  dataSource:any[];  selectedIndex: any;
-  selection:any[]; pageNumber: number = 0;
+  dataSource: any[]; selectedIndex: any;
+  selection: any[]; pageNumber: number = 0;
   rows: number = 200; PageTotal: any;
   rights: RightsModel; searchForm: FormGroup; currentPage = 0; page: number = 1;
-  deletetooltip: any;   hierarchyComp: boolean = false;
+  deletetooltip: any; hierarchyComp: boolean = false;
   @ViewChild('searchInput') searchInput: ElementRef;
   first: number = 0;
 
@@ -36,23 +36,24 @@ export class InventoryTypeMasterComponent implements OnInit{
   ngOnDestroy() {
     $('#jobType').removeClass('active');
   }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#jobType').addClass('active');
+    }, 500)
+  }
   ngOnInit(): void {
-
     const userSession = localStorage.getItem(Keys.token);
-    if (userSession == null || userSession == '' || userSession == undefined)
-    {
-     this.swal.infoPopUp("Your session has expired. please log in again to continue")
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }
-
-    $('#jobType').addClass('active');
     this.InventoryTypefrm = this.fb.group({
       inventoryTypeId: [0],
       inventoryTypeCode: ['', [Validators.required]],
       inventoryType: ['', [Validators.required]],
       description: [''],
       consumables: ['', [Validators.required]],
-      isHierarchyComponent:['']
+      isHierarchyComponent: ['']
     });
     this.searchForm = this.fb.group({
       pageNumber: [''],
@@ -67,7 +68,7 @@ export class InventoryTypeMasterComponent implements OnInit{
   get fm() { return this.InventoryTypefrm.controls };
   get sfm() { return this.searchForm.controls };
   loadRights() {
-    this.userManagementService.checkAccessRight(moduleEnum.PMS,registerNavEnum.inventorytype).subscribe((response) => {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, registerNavEnum.inventorytype).subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
       } else {
@@ -87,13 +88,13 @@ export class InventoryTypeMasterComponent implements OnInit{
 
     }
     else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loaddata(this.flag);
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loaddata(this.flag);
     }
-}
+  }
   loaddata(status: number) {
-    this.selection=[];
+    this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
@@ -103,10 +104,10 @@ export class InventoryTypeMasterComponent implements OnInit{
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
-         if (response.total == 0) {
+        if (response.total == 0) {
           this.first = -1;
         }
-          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
   onSubmit(form: any) {
@@ -136,12 +137,12 @@ export class InventoryTypeMasterComponent implements OnInit{
           this.loaddata(0);
         }
         else {
-    (error) => {
-        //  this.loader.stop();
-        }
+          (error) => {
+            //  this.loader.stop();
+          }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
   resetform() {
     this.InventoryTypefrm.reset();
@@ -159,13 +160,13 @@ export class InventoryTypeMasterComponent implements OnInit{
     });
   }
   Updatedata(id) {
-    this.selectedIndex=id;
+    this.selectedIndex = id;
     (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.unitmasterService.getinventoryid(id)
       .subscribe((response) => {
         if (response.status) {
-          $("html, body").animate({ scrollTop: 0  }, "fast");
+          $("html, body").animate({ scrollTop: 0 }, "fast");
           this.InventoryTypefrm.patchValue(response.data);
           this.pkey = response.data.inventoryTypeId;
         }
@@ -174,12 +175,12 @@ export class InventoryTypeMasterComponent implements OnInit{
 
         });
   }
-  UnArchiveData(){
+  UnArchiveData() {
     var message = ""
     var title = "";
     // if (this.flag == 1) {
-      message = "Un-archived successfully.";
-      title = "you want to un-archive data."
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
     // }
     // else {
     //   message = "Archived successfully.";
@@ -199,7 +200,7 @@ export class InventoryTypeMasterComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.unitmasterService.Unarchiveinventortype(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loaddata(this.flag);
           })
@@ -222,8 +223,8 @@ export class InventoryTypeMasterComponent implements OnInit{
     //   title = "you want to un-archive data."
     // }
     // else {
-      message = "Archived successfully.";
-      title = "you want to archive data."
+    message = "Archived successfully.";
+    title = "you want to archive data."
 
     // }
     const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
@@ -238,7 +239,7 @@ export class InventoryTypeMasterComponent implements OnInit{
       }).then((result) => {
         if (result.value) {
           this.unitmasterService.deleteinventortype(numSelected).subscribe(result => {
-            this.selection=[];
+            this.selection = [];
             this.swal.success(message);
             this.loaddata(this.flag);
           })
@@ -287,13 +288,13 @@ export class InventoryTypeMasterComponent implements OnInit{
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
     this.unitmasterService.getinventorydatas(this.searchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
   exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
@@ -314,21 +315,21 @@ export class InventoryTypeMasterComponent implements OnInit{
       })
     }
     else
-      data = [{ InventoryTypeCode: '', InventoryType: '', Consumables: '',hierarchyComponent:'',Description: '' }];
+      data = [{ InventoryTypeCode: '', InventoryType: '', Consumables: '', hierarchyComponent: '', Description: '' }];
     this.exportExcelService.LoadSheet(data, 'InventoryLoadSheet', 'Inventory Load Sheet', 3);
   }
 
 
   //#region Pagination
-    onChangePage(event: PaginatorState) {
+  onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  
+
 
   loadDataInventoryTypeToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loaddata(value); 
+    this.loaddata(value);
   }
 
 }
