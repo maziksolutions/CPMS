@@ -12,7 +12,7 @@
 </div>
 
 <form (ngSubmit)="onSubmit()" [formGroup]="defectForm">
-  <div class="card mb-3" id="tab1">
+  <div class="card mb-3" id="tab1" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center">
@@ -42,54 +42,71 @@
 
         </div>
         <div class="col-auto ms-auto">
-          <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
+          <div class="form-inline float-end mb-2">
+            <!-- <h6 class="m-r-5" style="font-size: medium;">Closed</h6> -->
 
-          <button
-            *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
-            type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-            aria-label="" pTooltip="Move to SEP" tooltipPosition="bottom" (click)="ChangeToSEP()"><i class="fas fa-sign-out-alt"></i></button>
-
-
-          <button
-            *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed' && this.targetLoc=='Office'"
-            type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-            aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
-
-          <button
-            *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus=='Open' && this.targetLoc=='Vessel'"
-            type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
-            aria-label="" (click)="OpenCloseDefectModal()">Complete Defect</button>
+            <button
+              *ngIf="this.DefectId>0 && this.IsDeleted==false  && this.targetLoc=='Office' && this.sepValid === true"
+              type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+              aria-label="" pTooltip="Move to SEP" tooltipPosition="bottom" (click)="ChangeToSEP()"><i
+                class="fas fa-sign-out-alt"></i></button>
 
 
-          <button type="button" *ngIf="this.DefectId>0 && this.DefectStatus!='Closed'  && this.IsDeleted==false"
-            class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit" (click)="editComponent()"
-            data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" aria-label=""><i
-              class="fas fa-edit"></i></button>
+            <button
+              *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus!='Closed' && this.targetLoc=='Office'"
+              type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+              aria-label="" (click)="OpenCloseDefectModal()">Close Defect</button>
 
-          <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnSubmit"
-            data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
-            [disabled]="defectForm.invalid || !defectForm.dirty"><i class="fas fa-save"></i></button>
+            <button
+              *ngIf="this.DefectId>0 && this.IsDeleted==false && this.DefectStatus=='Open' && this.targetLoc=='Vessel'"
+              type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+              aria-label="" (click)="OpenCloseDefectModal()">Complete Defect</button>
 
-          <a *ngIf="(this.DefectId>0 && this.IsDeleted==false) && (this.isPostponeDefect==null || this.isPostponeDefect==0) &&(this.DefectStatus=='Open')"
-            class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"
-            pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
-            aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
 
-          <!-- <a  class="btn btn-primary m-r-5"
+            <button type="button" *ngIf="this.DefectId>0 && this.DefectStatus!='Closed'  && this.IsDeleted==false"
+              class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit" (click)="editComponent()"
+              data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" aria-label=""><i
+                class="fas fa-edit"></i></button>
+
+            <button type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnSubmit"
+              data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""
+              [disabled]="defectForm.invalid || !defectForm.dirty"><i class="fas fa-save"></i></button>
+
+            <a *ngIf="(this.DefectId>0 && this.IsDeleted==false) && (this.isPostponeDefect==null || this.isPostponeDefect==0) &&(this.DefectStatus=='Open')"
+              class="btn btn-primary postpone m-r-5" href="javascript:void(0)" (click)="openModalPostponeDefect()"
+              pTooltip="Postpone Defect" tooltipPosition="bottom" type="button" data-bs-toggle="modal"
+              aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
+            <!-- <a  class="btn btn-primary m-r-5"
             *ngIf="(this.isPostponeDefect==1 || this.isPostponeDefect==4) && (this.isPostponeDefect!=null || this.isPostponeDefect!=0)"
             href="javascript:void(0)" pTooltip="Approve or Reject Postpone" tooltipPosition="bottom"
             (click)="openPostPoneDefectsApprove()" type="button"><i class="fas fa-check-square"></i></a> -->
 
             <a *ngIf="this.defectStatus!='Open' && DefectId>0 && this.targetLoc=='Office'" class="btn btn-primary m-r-5"
-            href="javascript:void(0)" pTooltip="Reverse Defect Status" tooltipPosition="bottom"
-            (click)="ReverseDefectStatus()" type="button"><i class="fas fa-undo"></i></a>
+              href="javascript:void(0)" pTooltip="Reverse Defect Status" tooltipPosition="bottom"
+              (click)="ReverseDefectStatus()" type="button"><i class="fas fa-undo"></i></a>
 
-          <button type="button" id="btnBack" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-            [routerLink]="['/pmsOverview/defect/'+getLink(DefectId)]" data-bs-placement="top" pTooltip="Go to defect list"
-            tooltipPosition="bottom" aria-label="" style="line-height: 0.65rem; font-size: 0.65rem"
-            ><i
-              class="fas fa-arrow-left"></i></button>
+            <!-- <a *ngIf="rights?.addRight && this.defectStatus !== 'Closed'" class="btn btn-primary" type="button"
+            pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()">
+            <i class="fas fa-plus-square text-white"></i></a> -->
 
+            <div class="dropdown" *ngIf="rights.ammendRight && this.DefectId > 0 && isAddReqButton">
+              <a class="btn btn-primary" type="button" id="dropdownMenuButton" pTooltip="Add Requisition"
+                tooltipPosition="top" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-plus-square text-white"></i>
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <li *ngFor="let item of buttonList"><a class="btn btn-primary dropdown-item" type="button"
+                    (click)="AddRequisition(item.name)">{{item.name}}</a>
+                </li>
+              </ul>
+            </div>
+            <button type="button" id="btnBack" class="btn btn-secondary ms-1" data-bs-toggle="tooltip"
+              [routerLink]="['/pmsOverview/defect/'+getLink(DefectId)]" data-bs-placement="top"
+              pTooltip="Go to defect list" tooltipPosition="bottom" aria-label=""
+              style="line-height: 1rem; font-size: 1rem"><i class="fas fa-arrow-left"></i></button>
+
+          </div>
         </div>
       </div>
     </div>
@@ -134,9 +151,9 @@
             <h6 class="text-900 mb-2">Defect Classfication</h6>
             <div class="dropdownwithset">
               <p-dropdown [options]="severities" optionLabel="defectClassification" dataKey="defectClassificationId"
-                 optionValue="defectClassificationId"
-                [disabled]="isMultiSelectDisable" formControlName="defectClassificationId" [filter]="true"
-                filterBy="defectClassification" [showClear]="true" placeholder="Select defect Classfication">
+                optionValue="defectClassificationId" [disabled]="isMultiSelectDisable"
+                formControlName="defectClassificationId" [filter]="true" filterBy="defectClassification"
+                [showClear]="true" placeholder="Select defect Classfication">
                 <ng-template pTemplate="severities" let-selectedOption>
                   <div class="flex align-items-center gap-2">
                     <div>{{ selectedOption.defectClassification }}</div>
@@ -154,10 +171,9 @@
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-2">Reason</h6>
             <div class="dropdownwithset">
-              <p-dropdown [options]="reasons" optionLabel="reasonName" dataKey="reasonId"
-                 optionValue="reasonId"
-                [disabled]="isMultiSelectDisable" formControlName="reasonId" [filter]="true"
-                filterBy="reasonName" [showClear]="true" placeholder="Select defect Reason">
+              <p-dropdown [options]="reasons" optionLabel="reasonName" dataKey="reasonId" optionValue="reasonId"
+                [disabled]="isMultiSelectDisable" formControlName="reasonId" [filter]="true" filterBy="reasonName"
+                [showClear]="true" placeholder="Select defect Reason">
                 <ng-template pTemplate="reasons" let-selectedOption>
                   <div class="flex align-items-center gap-2">
                     <div>{{ selectedOption.reasonName }}</div>
@@ -197,8 +213,9 @@
                 [disabled]="isMultiSelectDisable" [filter]="true" filterBy="categoryName" [showClear]="true"
                 placeholder="Select Category">
                 <ng-template pTemplate="categories" let-selectedOption>
-                  <div class="flex align-items-center gap-2" >
-                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{ selectedOption.categoryName }}</div>
+                  <div class="flex align-items-center gap-2">
+                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{
+                      selectedOption.categoryName }}</div>
                   </div>
                 </ng-template>
                 <ng-template let-country pTemplate="item">
@@ -209,13 +226,13 @@
               </p-dropdown>
             </div>
           </div>
-           <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">If other, please specify</h6>
             <fieldset class="form-group mb-0">
               <input type="text" class="form-control form-small" placeholder="" formControlName="others">
             </fieldset>
           </div>
-           <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">Defect Sub Category</h6>
             <!-- <select class="form-control form-small form-select" (change)="CheckDefectType()" formControlName="defectTypeId" required>
         <option value="" disabled>Select defect Sub Category</option>
@@ -230,7 +247,8 @@
                 placeholder="Select defect Sub Category">
                 <ng-template pTemplate="filterddefects" let-selectedOption>
                   <div class="flex align-items-center gap-2">
-                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{ selectedOption.defectType }}</div>
+                    <div pTooltip="{{selectedOption.description}}" tooltipPosition="right">{{ selectedOption.defectType
+                      }}</div>
                   </div>
                 </ng-template>
                 <ng-template let-country pTemplate="item">
@@ -241,7 +259,7 @@
               </p-dropdown>
             </div>
           </div>
-            <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-2">If other, please specify</h6>
             <fieldset class="form-group mb-0">
               <input type="text" class="form-control form-small" id="Ifotherpleasespecify2" placeholder=""
@@ -251,17 +269,18 @@
 
         </div>
         <div class="row g-3 mb-3">
-            <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <br>
             <div class="form-group mb-0">
               <div class="form-check form-switch">
-                <input class="form-check-input" formControlName="isSignificant" id="significant" type="checkbox" (change)="onSignificantChange($event)">
+                <input class="form-check-input" formControlName="isSignificant" id="significant" type="checkbox"
+                  (change)="onSignificantChange($event)">
                 <label class="form-check-label text-bold-600" for="">Is Significant?</label>
-                 </div>
-                </div>
-                </div>
-            
-           <div class="col-lg-3 mb-2">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Ship Component</h6>
             <fieldset class="form-group mb-0">
               <p-autoComplete field="shipComponentDetails" [minLength]="3" formControlName="shipComponentName"
@@ -279,7 +298,7 @@
           </div>
 
 
-  <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Identified Date</h6>
             <fieldset class="form-group mb-0">
               <input type="date" class="form-control form-small" (change)="fillTargetDate()" placeholder=""
@@ -289,8 +308,8 @@
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-1">Target Date</h6>
             <fieldset class="form-group mb-0">
-              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate" [max]="maxTargetDate | date:'yyyy-MM-dd'"  onkeydown="return false;"
-            >
+              <input type="date" class="form-control form-small" placeholder="" formControlName="targetDate"
+                [max]="maxTargetDate | date:'yyyy-MM-dd'" onkeydown="return false;">
             </fieldset>
           </div>
           <!-- <div class="col-lg mb-2">
@@ -299,8 +318,8 @@
 <input type="date" class="form-control form-small" placeholder="" formControlName="rectifiedDate" >
 </fieldset>
       </div>			 -->
-     
-          
+
+
 
           <!-- <div class="col-lg mb-2">
       <h6 class="text-900 mb-1">&nbsp;</h6>    
@@ -315,18 +334,18 @@
         </div>
         <div class="row g-3  mb-3">
 
-  <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Job Assigned On</h6>
 
             <select class="form-control form-small form-select" (change)="checkValue()"
-              formControlName="jobAssignedType" required >
+              formControlName="jobAssignedType" required>
               <option value="" disabled>Select</option>
               <option value="Vessel">Vessel</option>
               <option value="Office">Office</option>
             </select>
           </div>
 
-  <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Job Assigned to</h6>
 
             <!-- <select class="form-control form-small form-select" formControlName="userRoleId" required>
@@ -352,7 +371,7 @@
               </p-dropdown>
             </div>
           </div>
-  <div class="col-lg-3 mb-2">
+          <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Shore Assistance Required</h6>
             <select class="form-control form-small form-select w-100" id="" formControlName="shoreAssistenceRequired">
               <option value="" disabled>Select</option>
@@ -361,18 +380,16 @@
               <option>Not Required</option>
             </select>
           </div>
-  <div class="col-lg-3 mb-2">
+          <!-- <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Order Number</h6>
             <input type="text" class="form-control form-small" placeholder="" formControlName="orderNumber" readonly>
-          </div>
+          </div> -->
 
-
-
-  <div class="col-lg-3 mb-2">
+          <!-- <div class="col-lg-3 mb-2">
             <h6 class="text-900 mb-1">Order Created Date</h6>
             <input type="text" class="form-control form-small" placeholder="" formControlName="orderCreatedDate"
               readonly>
-          </div>
+          </div> -->
 
         </div>
         <div class="row g-3">
@@ -386,10 +403,9 @@
         </div>
       </div>
     </div>
-
   </div>
 
-  <div class="card mb-3" id="tab2">
+  <div class="card mb-3" id="tab2" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
       <div class="row flex-between-end">
         <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#corrective"
@@ -407,15 +423,182 @@
           <h6 class="text-900 mb-1">Action Taken to Rectify Defect
           </h6>
           <fieldset class="form-group mb-0">
-            <textarea class="form-control" rows="5" placeholder="" (change)="onSubmit()" formControlName="actionToRectify"></textarea>
+            <textarea class="form-control" rows="5" placeholder="" (change)="onSubmit()"
+              formControlName="actionToRectify"></textarea>
           </fieldset>
         </div>
         <div class="col-lg-6 mb-3">
           <h6 class="text-900 mb-1">Actions Taken to Prevent Recurrence
           </h6>
           <fieldset class="form-group mb-0">
-            <textarea class="form-control" rows="5" placeholder="" (change)="onSubmit()" formControlName="actionToPrevent"></textarea>
+            <textarea class="form-control" rows="5" placeholder="" (change)="onSubmit()"
+              formControlName="actionToPrevent"></textarea>
           </fieldset>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="d-flex justify-content-left align-items-center">
+          <h6 class="text-900 mb-0 me-2">Linked Requisition Details </h6>
+          <a *ngIf="rights.ammendRight && isAddReqButton && DefectId > 0" class="btn btn-primary" type="button"
+            pTooltip="Linked Requisition" tooltipPosition="top" style="padding: 0.0rem 0.099rem !important;"
+            (click)="showRequisitions()">
+            <i class="fas fa-plus-square text-white"></i>
+          </a>
+        </div>
+      </div>
+      <div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
+        <div class="card-body p-0">
+          <p-table [value]="requisitionList" [rowHover]="true" responsiveLayout="stack" [resizableColumns]="true"
+            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="documentHeader" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Requisition Number
+                    <p-columnFilter #colFilter type="text" field="documentHeader" display="menu"></p-columnFilter>
+                    <p-sortIcon field="documentHeader"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="documentHeader" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    PO Number
+                    <p-columnFilter #colFilter type="text" field="documentHeader" display="menu"></p-columnFilter>
+                    <p-sortIcon field="documentHeader"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="status" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Status
+                    <p-columnFilter #colFilter type="text" field="status" display="menu"></p-columnFilter>
+                    <p-sortIcon field="status"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="recDate" pResizableColumn pTooltip="Requisition Create Date" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Req Create Date
+                    <p-columnFilter #colFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="recDate"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="recDate" pResizableColumn pTooltip="PO Create Date" tooltipPosition="top">
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    PO Create Date
+                    <p-columnFilter #colFilter type="date" field="recDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="recDate"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="preference" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Priority
+                    <p-columnFilter #colFilter type="text" field="preference" display="menu"></p-columnFilter>
+                    <p-sortIcon field="preference"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="originSite" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Origin
+                    <p-columnFilter #colFilter type="text" field="originSite" display="menu"></p-columnFilter>
+                    <p-sortIcon field="originSite"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="orderType" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Category
+                    <p-columnFilter #colFilter type="text" field="orderType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="orderType"></p-sortIcon>
+                  </div>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-i="rowIndex">
+              <tr [pReorderableRow]="i">
+                <td style="min-width: 200px; max-width: 400px;">
+                  <a *ngIf="rights.ammendRight" [ngClass]="{'red': data.isDeleted}"
+                    (click)="editRequisition(data.requisitionId)" type="button" pTooltip="{{data.documentHeader}}"
+                    tooltipPosition="left">
+                    <span [innerHTML]="data.documentHeader"></span>
+                  </a>
+                </td>
+                <td pTooltip="{{data.poHeader}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.poHeader">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="data.poHeader"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.status}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.status">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="data.status"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.recDate">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="((data.recDate | date:'dd-MM-yyyy') || '') ">
+                      </span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.reqApproveDate">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [innerHTML]="((data.reqApproveDate | date:'dd-MM-yyyy') || '') ">
+                      </span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.preference |titlecase}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.preference">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.preference |titlecase "></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td>
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.originSite">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.originSite"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+                <td pTooltip="{{data.orderType}}" tooltipPosition="left">
+                  <p-cellEditor>
+                    <ng-template pTemplate="input">
+                      <input pInputText type="text" [(ngModel)]="data.orderType">
+                    </ng-template>
+                    <ng-template pTemplate="output">
+                      <span [ngClass]="{'red': data.isDeleted}" [innerHTML]="data.orderType"></span>
+                    </ng-template>
+                  </p-cellEditor>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
         </div>
       </div>
     </div>
@@ -423,7 +606,7 @@
 </form>
 
 
-<div *ngIf="DefectId>0" class="card mb-3">
+<div *ngIf="DefectId > 0" class="card mb-3" style="border-left: 3px solid var(--pms-info);">
   <div class="card-header bg-light" (click)="CommentTabClick()">
     <div class="row flex-between-end">
       <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#comments"
@@ -469,7 +652,8 @@
                                       pTooltip="Attachment" href="javascript:void(0)"
                                       (click)="openAttachmentPopup(item.defectRemarkId,item.vesselId,item.userId)"
                                       tooltipPosition="bottom"><span [ngClass]="{attached:item.isFileAttached>0}"
-                                        class="fas fa-paperclip"></span></a></li>
+                                        class="fas fa-paperclip"></span></a>
+                                  </li>
 
                                   <li
                                     *ngIf="this.CommentEditButton==true && (item.userId==userId ||  rights.editDefectComment == true)"
@@ -1273,7 +1457,7 @@
                     <td>{{this.targetDate |date:'dd-MMM-yyyy'}} </td>
                     <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+this.DefectId}}'
-                        class="form-control form-small abcd" onkeydown="return false;"/>
+                        class="form-control form-small abcd" onkeydown="return false;" />
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>
 
@@ -1472,3 +1656,66 @@
     </div>
   </div>
 </div>
+
+<!-- Add Requisition Pop up Start here-->
+<p-dialog header="Add Requisition" [(visible)]="addRequisitionModal" [draggable]="false" [modal]="true"
+  [style]="{ width: '30%' }" (onHide)="closeDialog()">
+  <div class="modal-body" style="font-weight: 400;">
+    <div class="row">
+      <div class="col-lg mb-3">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h6 class="text-900 mb-0" style="white-space: nowrap;">Type</h6>
+          <fieldset class="form-group mb-0 flex-grow-1" [disabled]="!rights.ammendRight">
+            <select class="form-control form-small form-select" [(ngModel)]="projectNameCodeId"
+              (change)="selectProjectCode()" required>
+              <option [value]="null" disabled>Select Type</option>
+              <option *ngFor="let item of projectNameAndcode" value="{{item.projectNameId}}">
+                {{item.projectName|titlecase }}-{{item.projectCode}}
+              </option>
+            </select>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+<!-- End here-->
+
+<p-dialog header="Add Requisition" [(visible)]="linkReqDialog" [draggable]="false" [modal]="true"
+  [style]="{ width: '40%' }" (onHide)="closeLinkDialog()">
+  <div class="modal-body" style="font-weight: 400;">
+    <div class="row">
+      <div class="col-lg mb-3">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h6 class="text-900 mb-0" style="white-space: nowrap;">Category</h6>
+          <fieldset class="form-group mb-0" [disabled]="!rights.ammendRight">
+            <select class="form-control form-small form-select" [(ngModel)]="orderTypeId" (change)="LoadheadorderType()"
+              required>
+              <option value="0" selected disabled>Select Order</option>
+              <option *ngFor="let item of filteredOrderTypes" value="{{item.orderTypeId}}">
+                {{item.orderTypes | titlecase}}
+              </option>
+            </select>
+          </fieldset>
+          <h6 class="text-900 mb-0" style="white-space: nowrap;">Requisition</h6>
+          <p-autoComplete [(ngModel)]="requisitionNo" styleClass="autoCompleteDropdown" placeholder="Select Requisition"
+            [dropdown]="true" [suggestions]="reqListData" (completeMethod)="filterRequisitionDetails($event)"
+            appendTo="body" [disabled]="orderTypeId === '0' || !orderTypeId" optionLabel="documentHeader"
+            [panelStyle]="{'max-height':'250px', 'width':'250px'}">
+            <ng-template let-data pTemplate="item">
+              <div class="align-items-center gap-2 wrapit" style="font-size: 0.75rem;">
+                <div>
+                  {{data.documentHeader}}
+                </div>
+              </div>
+            </ng-template>
+          </p-autoComplete>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p-footer>
+    <p-button styleClass="btn btn-primary text-white form-small m-r-5 mt-2 dialog-btn"
+      (click)="addLinkDef()">Submit</p-button>
+  </p-footer>
+</p-dialog>

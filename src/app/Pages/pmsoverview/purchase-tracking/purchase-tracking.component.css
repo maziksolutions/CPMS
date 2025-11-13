@@ -181,3 +181,7 @@
 ::ng-deep .dialog-btn {
     color: #fff !important;
 }
+
+.badge {
+    font-weight: 500;
+}

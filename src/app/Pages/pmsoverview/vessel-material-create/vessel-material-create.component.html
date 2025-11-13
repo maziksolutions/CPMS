@@ -1,4 +1,4 @@
-<div class="card px-3 py-2 mb-3">
+<div class="card px-3 py-2 mb-3" style="border-left: 3px solid var(--pms-info);">
     <div class="position-relative">
         <div class="row flex-between-center">
             <div class="col-auto align-self-center">
@@ -35,8 +35,8 @@
 </div>
 
 <!--Header Section-->
-<div class="card mb-3">
-    <div class="card-header bg-light">
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
+    <div class="card-header bg-soft-info shadow">
         <div class="row flex-between-end">
             <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse"
                 data-bs-target="#document-header" aria-expanded="true" aria-controls="document-header">
@@ -211,7 +211,7 @@
 <!-- End Here -->
 
 <!-- Delivery Info Section-->
-<div class="card mb-3">
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
         <div class="row flex-between-end">
             <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#delivery"
@@ -428,7 +428,7 @@
 <!-- End Section-->
 
 <!-- MaterialItem -->
-<div class="card mb-3">
+<div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
     <div class="card-header bg-light">
         <div class="row flex-between-end">
             <div class="col-md-8 align-self-center" type="button" data-bs-toggle="collapse" data-bs-target="#items"
@@ -804,7 +804,6 @@
 </div>
 <!-- END -->
 
-
 <!-- Add Delivery Info Pop Up View Start Here-->
 <p-dialog header="{{delInfoHeader}}" [(visible)]="DeliveryInfoDialog" [draggable]="false" [modal]="true"
     [style]="{ width: '60%' }" (onHide)="clearDelFormData()">
@@ -1159,9 +1158,9 @@
                             <ng-template pTemplate="input">
                                 <input pInputText type="text"
                                     [ngModel]="data.quantityReceived === 0 ? '' : data.quantityReceived"
-                                    (ngModelChange)="onQuantityChange($event, data)"
-                                    class="form-control" [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9"
-                                    DecimalNumber pattern="^\d{1,6}(\.\d{0,2})?$" required
+                                    (ngModelChange)="onQuantityChange($event, data)" class="form-control"
+                                    [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9" DecimalNumber
+                                    pattern="^\d{1,6}(\.\d{0,2})?$" required
                                     [disabled]="data.remainingQty === 0 && data.quantityReceived===null">
                             </ng-template>
                             <ng-template pTemplate="output">
@@ -1240,7 +1239,6 @@
 </p-dialog>
 <!--End Section-->
 
-
 <!--Modify Columns Pop Up View Start Here-->
 <p-dialog header="Modify Columns" [(visible)]="delInfoDisplayDialog" [draggable]="false" [modal]="true"
     [style]="{ width: '50%' }">
@@ -1285,7 +1283,6 @@
     </p-footer>
 </p-dialog>
 <!--Modify Columns Pop Up View End Here-->
-
 
 <!--Modify Columns Pop Up View Start Here-->
 <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"

@@ -48,7 +48,7 @@ export class CompletedMaintenancesComponent implements OnInit {
   dropdownResponsibiltySetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   selectResponsibilityDirect: string[] = [];
   jobGroups: any[]; jobTypes: any[]; ComponentCritical: boolean = false; MaintenanceCritical: boolean = false;
-  SearchPagination: string; SimplePagination: string; pageSizeSearch = 200; currentPageSearch = 0; PageTotalSearch: number = 0;
+  SearchPagination: string; SimplePagination: string; pageSizeSearch = 200; currentPageSearch = 0; PageTotalSearch: number = 0;ClosedAsOverdue: boolean = false;
   //#endregion
   MaintenanceForecast: any; JobCritical: any; CriticalToggle: any; DocumentReferenceData: any;
   SafetyProcedureData: any;
@@ -134,6 +134,7 @@ export class CompletedMaintenancesComponent implements OnInit {
       toDate: [formattedToDate],
       componentCritical: [''],
       maintenanceCritical: [''],
+      closedAsOverdue: [''],
       pageNumber: [''],
       pageSize: [this.pageSizeSearch],
       vesselId: [''],
@@ -585,6 +586,7 @@ export class CompletedMaintenancesComponent implements OnInit {
     this.msfm.toDate.setValue(this.FormattedToDate);
     this.ComponentCritical = false;
     this.MaintenanceCritical = false;
+    this.ClosedAsOverdue = false;
     this.msfm.filterType.setValue('9');
     this.loadData(0);
   }

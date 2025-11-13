@@ -1,6 +1,6 @@
 <main class="main" id="top">
   <div class="content">
-    <div class="card px-3 py-2 mb-3">
+    <div class="card px-3 py-2 mb-3" style="border-left: 3px solid var(--pms-info);">
       <div class="position-relative">
         <div class="row">
           <div class="col-lg-4">
@@ -16,7 +16,8 @@
         <ng-template pTemplate>
           <div class="col flex align-items-center justify-content-center overflow-auto border">
             <div class="mb-3" id="div1">
-              <div class="card" style="height: 75vh !important; overflow-y: auto;">
+              <div class="card"
+                style="height: 75vh !important; overflow-y: auto; border-left: 3px solid var(--pms-info);">
                 <div class="card-body py-2">
                   <div class="row flex-between-end mb-2">
                     <div class="col-3 align-self-center">
@@ -40,12 +41,10 @@
                             (click)="clearTempSearchInput()" aria-label=""><i
                               class="fa fa-solid fa-eraser"></i></button>
 
-                          <a data-bs-toggle="modal" (click)="addTemplate()" class="accordion-btn collapsed m-r-5 ms-2"
-                            type="button" pTooltip="Manage Certificate Groups" tooltipPosition="bottom"
-                            aria-expanded="false"> <i class="fas fa-regular fa-layer-group"></i></a>
-
-                          <!-- <a class="px-1 m-r-5" type="button" pTooltip="Add Templates" tooltipPosition="top"
-                            aria-label="" (click)="addTemplate()"><i class="fas fa-plus text-primary"></i></a> -->
+                          <a data-bs-toggle="modal" (click)="addTemplate()"
+                            class="accordion-btn collapsed btn btn-primary m-r-5" type="button"
+                            pTooltip="Manage Certificate Groups" tooltipPosition="bottom" aria-expanded="false"> <i
+                              class="fas fa-regular fa-layer-group"></i></a>
                         </form>
                       </div>
                     </div>
@@ -83,8 +82,7 @@
                           <p-tableCheckbox [value]="data"></p-tableCheckbox>
                         </td> -->
                         <td pTooltip="{{data.templateName}}" tooltipPosition="bottom">
-                          <a class="show px-2 m-r-5" type="button" (click)="onSelectTemp(data.templateId)"
-                            *ngIf="!data.isDeleted"
+                          <a class="show px-2 m-r-5" type="button" (click)="onSelectTemp(data)" *ngIf="!data.isDeleted"
                             [ngClass]="{'selected-text': selectedTemplateId === data.templateId}">
                             <span>{{data.templateName==''||data.templateName==null?'-':data.templateName}}</span></a>
                           <span [ngClass]="{'red': data.isDeleted}" *ngIf="data.isDeleted">
@@ -113,7 +111,7 @@
         <ng-template pTemplate>
           <div class="col flex align-items-center justify-content-center overflow-auto border">
             <div class="ps-lg-1 mb-0" id="div2">
-              <div class="card mb-3">
+              <div class="card mb-3" style="border-left: 3px solid var(--pms-info);">
                 <div class="card-header bg-light py-2">
                   <div class="row flex-between-end">
                     <div class="col-3 align-self-center">
@@ -122,14 +120,6 @@
                     <div class="col-auto ms-auto">
                       <div class="form-inline float-end mb-2">
                         <form [formGroup]="TemplateItemSearchForm">
-                          <select class="form-control form-small form-select" #docStatus formControlName="status"
-                            style="width: 140px;" (change)="loadItems($any($event.target).value)">
-                            <option value="0">Active Data</option>
-                            <option value="1">Archive Data</option>
-                            <option value="2">All Data</option>
-                          </select>
-                          <span class="p-l-10 p-r-10 mm-t-3">|</span>
-
                           <input type="text" class="form-control form-small" (keydown.enter)="applyItemFilter()"
                             formControlName="keyword" placeholder="Search"
                             style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
@@ -137,22 +127,20 @@
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             tooltipPosition="top" pTooltip="Search" aria-label=""><i class="fa fa-search"
                               aria-hidden="true"></i></button>
-
                           <button class="btn btn-primary form-small m-r-5"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             tooltipPosition="top" pTooltip="Clear Search Input" (click)="clearItemSearchInput()"
                             aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
                         </form>
 
-                        <a class="px-1 m-r-5" type="button" pTooltip="Add Items" tooltipPosition="top" aria-label=""
-                          (click)="addItems()"><i class="fas fa-plus text-primary"></i></a>
+                        <a class="btn btn-primary form-small m-r-3" type="button" pTooltip="Add Items"
+                          tooltipPosition="top" href="javascript:void(0)" (click)="addItems()"><i
+                            class="fas fa-plus"></i></a>
 
-                        <a *ngIf=" docStatus.value=='0'  || docStatus.value=='2' " class="form-small  m-r-5 p-r-10"
-                          type="button" data-bs-toggle="tooltip" (click)="ArchiveItems(0)" data-bs-placement="top"
-                          pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
-                            class="fas fa-trash text-danger"></i></a>
+                        <a class="btn btn-danger form-small m-r-3" type="button" (click)="ArchiveItems(0)"
+                          pTooltip="Delete" tooltipPosition="bottom"><i class="fas fa-trash text-white"></i></a>
 
-                        <a *ngIf=" docStatus.value=='1'" class="form-small m-r-5 p-r-10" type="button"
+                        <!-- <a *ngIf=" docStatus.value=='1'" class="form-small m-r-5 p-r-10" type="button"
                           data-bs-toggle="tooltip" (click)="ArchiveItems(1)" data-bs-placement="top"
                           pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
                             class="fas fa-trash-restore text-primary"></i></a>
@@ -160,9 +148,15 @@
                         <a *ngIf=" docStatus.value=='2'" class="form-small m-r-5 p-r-10" type="button"
                           data-bs-toggle="tooltip" (click)="ArchiveItems(1)" data-bs-placement="top"
                           pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
-                            class="fas fa-trash-restore text-primary"></i></a>
+                            class="fas fa-trash-restore text-primary"></i></a> -->
 
-                        <a class="form-small text-primary m-r-5 p-r-10" type="button" tooltipPosition="top"
+                        <!-- <a class="m-r-5 p-r-10" type="button" pTooltip="Export Excel" tooltipPosition="bottom">
+                          <i class="fas fa-file-excel text-success"></i></a> -->
+
+                        <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                          pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()"><i class="fas fa-file-excel"></i></a>
+
+                        <a class="btn btn-primary form-small m-r-3" type="button" tooltipPosition="top"
                           (click)="showItemDialog()" pTooltip="Modify Column" aria-label="">
                           <i class="fas fa-columns"></i></a>
                       </div>
@@ -202,7 +196,7 @@
                             <p-sortIcon field="groupCode"></p-sortIcon>
                           </div>
                         </th>
-                        <th pSortableColumn="partNo" pResizableColumn pTooltip="Group Code" tooltipPosition="top"
+                        <th pSortableColumn="partNo" pResizableColumn pTooltip="Part Number" tooltipPosition="top"
                           *ngIf="isColumnVisible('Part Number')">
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Part<br>Number
@@ -237,17 +231,22 @@
                           <a [ngClass]="{'red': data.isDeleted}" class="show px-2 m-r-5" type="button"
                             data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true"
                             aria-controls="collapse1" pTooltip="{{data.itemName}}" tooltipPosition="bottom">
-                            <span>{{data.itemName==''||data.itemName==null?'-':data.itemName}}</span></a>
+                            <span
+                              [innerHTML]="(data.itemName && data.itemName.trim() !== '' ? data.itemName : '-') | highlight:mainItemKeyword">
+                            </span></a>
                         </td>
                         <td *ngIf="isColumnVisible('Group Name')">
-                          <span [ngClass]="{'red': data.isDeleted}">{{data.groupName}}</span>
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="data.groupName | highlight:mainItemKeyword"></span>
                         </td>
                         <td *ngIf="isColumnVisible('Group Code')">
-                          <span [ngClass]="{'red': data.isDeleted}">{{data.groupCode}}</span>
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="data.groupCode | highlight:mainItemKeyword"></span>
                         </td>
                         <td *ngIf="isColumnVisible('Part Number')">
-                          <span [ngClass]="{'red': data.isDeleted}">
-                            {{data.partNo==''||data.partNo==null?'-':data.partNo}}</span>
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="(data.partNo && data.partNo.trim() !== '' ? data.partNo : '-')  | highlight:mainItemKeyword">
+                          </span>
                         </td>
                         <td pTooltip="{{data.reqQty}}" tooltipPosition="left" pEditableColumn
                           *ngIf="isColumnVisible('Req Qty')">
@@ -348,18 +347,15 @@
             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" data-bs-toggle="tooltip"
             data-bs-placement="top" matTooltip="Clear Search Input" (click)="clearTempDialogSearchInput()"
             aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-          <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom"
-            data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true" (click)="AddTemplate()"
-            aria-controls="collapse3"><i class="fas fa-plus text-primary"></i></a>
-          <a *ngIf="tempDocStatus.value=='0' || tempDocStatus.value=='2'" class="px-2 m-r-1" type="button"
-            data-bs-toggle="tooltip" (click)="ArchiveTemplate(0)" data-bs-placement="top" pTooltip="Archive"
-            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
-          <a *ngIf="tempDocStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-            (click)="ArchiveTemplate(1)" data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"
-            aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
-          <a *ngIf="tempDocStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip"
-            (click)="ArchiveTemplate(1)" data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"
-            aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+          <a class="accordion-btn collapsed btn btn-primary form-small m-r-3" type="button" pTooltip="Add"
+            tooltipPosition="bottom" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="true"
+            (click)="AddTemplate()" aria-controls="collapse3"><i class="fas fa-plus text-white"></i></a>
+          <a *ngIf="tempDocStatus.value=='0' || tempDocStatus.value=='2'" class="btn btn-danger form-small m-r-3"
+            type="button" data-bs-toggle="tooltip" (click)="ArchiveTemplate(0)" data-bs-placement="top"
+            pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-white"></i></a>
+          <a *ngIf="tempDocStatus.value=='1' || tempDocStatus.value=='2'" class="btn btn-primary m-r-5" type="button"
+            data-bs-toggle="tooltip" (click)="ArchiveTemplate(1)" data-bs-placement="top" pTooltip="UnArchive"
+            tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-white"></i></a>
 
           <button style="padding: 0rem 0rem;" (click)="closeTemplate()"
             class="btn-close btn btn-sm btn-circle transition-base ms-2"></button>
@@ -371,47 +367,126 @@
     <div class="accordion-collapse collapse mb-3" id="collapse3" aria-labelledby="heading1"
       data-bs-parent="#accordionExample">
       <form (ngSubmit)="onSubmit(TemplateForm)" [formGroup]="TemplateForm">
-        <div class="row mb-3">
-          <div class="col-lg-3">
-            <h6 class="text-900 mb-1">Tempalte Name</h6>
-            <fieldset class="form-group mb-0">
-              <input type="text" class="form-control form-small" formControlName="templateName"
-                placeholder="Tempalte Name" noWhiteSpace required maxlength="100" />
-            </fieldset>
+        <div class="card p-3 shadow-sm rounded-3">
+          <!-- Header -->
+          <div class="mb-3">
+            <h5 class="text-primary mb-0">
+              {{ 'Template Setup' }}
+            </h5>
+          </div>
+          <!-- LAYOUT FOR VESSEL -->
+          <div class="row align-items-end g-2" *ngIf="targetLoc === 'Vessel'">
+            <!-- Template Name -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Template Name</h6>
+              <fieldset class="form-group mb-0">
+                <input type="text" class="form-control form-small" formControlName="templateName"
+                  placeholder="Template Name" noWhiteSpace required maxlength="100" />
+              </fieldset>
+            </div>
+            <!-- Vessels -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Vessels</h6>
+              <fieldset class="form-group mb-0">
+                <p-multiSelect [options]="vesselList" [disabled]="isMultiSelectDisabled" class="multiDropdown"
+                  placeholder="Select Vessel" optionLabel="vesselName" formControlName="vesselIds"
+                  styleClass="dropdownwithset" appendTo="body">
+                  <ng-template let-value pTemplate="selectedItems">
+                    <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
+                      <div>{{ option.vesselName }},</div>
+                    </div>
+                    <div *ngIf="!value || value.length === 0">Select Vessel</div>
+                  </ng-template>
+                  <ng-template let-data pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                      <div>{{ data.vesselName }}</div>
+                    </div>
+                  </ng-template>
+                </p-multiSelect>
+              </fieldset>
+            </div>
+            <!-- Category -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Category</h6>
+              <fieldset class="form-group mb-0" [disabled]="isEditDisabled">
+                <select class="form-control form-small form-select" formControlName="categoryId" required>
+                  <option value="" selected disabled>Select Category</option>
+                  <option *ngFor="let item of Categories" [value]="item.orderTypeId">
+                    {{ item.orderTypes | titlecase }}
+                  </option>
+                </select>
+              </fieldset>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-6 text-end">
+              <button type="submit" class="btn btn-primary me-2"
+                [disabled]="TemplateForm.invalid || !TemplateForm.dirty" pTooltip="Save" tooltipPosition="bottom">
+                <i class="fas fa-save"></i> Save
+              </button>
+              <button type="button" class="btn btn-danger" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()">
+                <i class="fas fa-ban"></i> Cancel
+              </button>
+            </div>
           </div>
 
-          <div class="col-lg-3">
-            <h6 class="text-900 mb-1">Vessels</h6>
-            <fieldset class="form-group mb-0">
-              <p-multiSelect [options]="vesselList" [disabled]="isMultiSelectDisabled" class="multiDropdown"
-                placeholder="Select Vessel" optionLabel="vesselName" formControlName="vesselIds"
-                styleClass="dropdownwithset" appendTo="body">
-                <ng-template let-value pTemplate="selectedItems">
-                  <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
-                    <div>{{ option.vesselName }},</div>
-                  </div>
-                  <div *ngIf="!value || value.length === 0">Select Vessel</div>
-                </ng-template>
-                <ng-template let-data pTemplate="item">
-                  <div class="flex align-items-center gap-2">
-                    <div>{{ data.vesselName }}</div>
-                  </div>
-                </ng-template>
-              </p-multiSelect>
-            </fieldset>
-          </div>
-          <div class="col-lg-3" *ngIf="targetLoc !== 'Vessel'">
-            <h6 class="text-900 mb-1">Sync to Vessel</h6>
-            <fieldset class="form-group mb-0">
-              <input type="checkbox" class="form-check-input" formControlName="isVesselSideSync" />
-            </fieldset>
-          </div>
-          <div class="col-lg-2 mt-2">
-            <button type="submit" class="btn btn-primary form-small m-r-5"
-              [disabled]="TemplateForm.invalid || !TemplateForm.dirty" pTooltip="Save" tooltipPosition="bottom"
-              aria-label=""><i class="fas fa-save"></i></button>
-            <button type="button" class="btn btn-danger form-small m-r-5" pTooltip="Cancel" tooltipPosition="bottom"
-              aria-label="" (click)="close()"><i class="fas fa-ban"></i></button>
+          <!-- LAYOUT FOR OFFICE -->
+          <div class="row align-items-end g-2" *ngIf="targetLoc === 'Office'">
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Template Name</h6>
+              <fieldset class="form-group mb-0">
+                <input type="text" class="form-control form-small" formControlName="templateName"
+                  placeholder="Template Name" noWhiteSpace required maxlength="100" />
+              </fieldset>
+            </div>
+
+            <!-- Vessels -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Vessels</h6>
+              <fieldset class="form-group mb-0">
+                <p-multiSelect [options]="vesselList" [disabled]="isMultiSelectDisabled" class="multiDropdown"
+                  placeholder="Select Vessel" optionLabel="vesselName" formControlName="vesselIds"
+                  styleClass="dropdownwithset" appendTo="body">
+                  <ng-template let-value pTemplate="selectedItems">
+                    <div class="inline-flex align-items-center gap-2 px-1" *ngFor="let option of value">
+                      <div>{{ option.vesselName }},</div>
+                    </div>
+                    <div *ngIf="!value || value.length === 0">Select Vessel</div>
+                  </ng-template>
+                  <ng-template let-data pTemplate="item">
+                    <div class="flex align-items-center gap-2">
+                      <div>{{ data.vesselName }}</div>
+                    </div>
+                  </ng-template>
+                </p-multiSelect>
+              </fieldset>
+            </div>
+
+            <!-- Category -->
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Category</h6>
+              <fieldset class="form-group mb-0" [disabled]="isEditDisabled">
+                <select class="form-control form-small form-select" formControlName="categoryId" required>
+                  <option value="" selected disabled>Select Category</option>
+                  <option *ngFor="let item of Categories" [value]="item.orderTypeId">
+                    {{ item.orderTypes | titlecase }}
+                  </option>
+                </select>
+              </fieldset>
+            </div>
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <h6 class="text-900 mb-1">Sync to Vessel</h6>
+              <input type="checkbox" class="form-check-input mt-1" formControlName="isVesselSideSync" />
+            </div>
+
+            <div class="col-lg-12 col-md-4 col-sm-6 text-end">
+              <button type="submit" class="btn btn-primary me-2"
+                [disabled]="TemplateForm.invalid || !TemplateForm.dirty" pTooltip="Save" tooltipPosition="bottom">
+                <i class="fas fa-save"></i> Save
+              </button>
+              <button type="button" class="btn btn-danger" pTooltip="Cancel" tooltipPosition="bottom" (click)="close()">
+                <i class="fas fa-ban"></i> Cancel
+              </button>
+            </div>
           </div>
         </div>
       </form>
@@ -461,18 +536,18 @@
 <!--End Here-->
 
 <!--Add Items Dialog Pop Up View Start Here-->
-<p-dialog [(visible)]="addItemDialog" [modal]="true" [closable]="true" [style]="{ width: '60rem'}" [maximizable]="false"
+<p-dialog [(visible)]="addItemDialog" [modal]="true" [closable]="true" [style]="{ width: '80vw'}" [maximizable]="false"
   [draggable]="false" [showHeader]="false" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
   styleClass="custom-cart-inventory">
   <div class="modal-header px-0">
-    <div class="col-xl-3 col-lg-12">
-      <h5 class="modal-title"><b>Add Store Items</b>
+    <div class="col-xl-3 col-lg-12 mt-2">
+      <h5 class="modal-title"><b>Add Stores</b>
       </h5>
     </div>
     <div class="col-xl-9 col-lg-12">
-      <div class="form-inline float-end mt-2">
+      <div class="form-inline2 mt-2">
         <p-autoComplete [(ngModel)]="selectedGroup" [dropdown]="false" [suggestions]="selected" [minLength]="3"
-          (completeMethod)="search($event)" styleClass="form-small dropdownwithset me-2" [placeholder]="myPlaceholder"
+          (completeMethod)="search($event)" styleClass="form-small dropdownwithset m-e-0" [placeholder]="myPlaceholder"
           optionLabel="groupName" (onSelect)="onGroupSelect($event)" appendTo="body">
           <ng-template let-selected pTemplate="item">
             <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
@@ -483,23 +558,25 @@
           </ng-template>
         </p-autoComplete>
 
-        <form [formGroup]="searchFormViewItem">
-          <input type="text" class="form-control form-small" formControlName="keyword"
-            (keydown.enter)="applyIDFilter($any($event.target).value)" placeholder="Search Store Items..."
+        <input type="text" class="form-control form-small" [(ngModel)]="storeKeyword"
+          (keydown.enter)="applyStoreFilter($any($event.target).value)" placeholder="Search By Store Items...">
+
+        <form>
+          <input type="text" class="form-control form-small m-e-0" [(ngModel)]="keyword"
+            (keydown.enter)="applyIDFilter($any($event.target).value)" placeholder="Search Items..."
             style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
-          <button class="btn btn-primary form-small m-r-5" (click)="applyIDFilter(searchInput.value)"
+          <button class="btn btn-primary form-small m-r-5 ms-0" (click)="applyIDFilter(searchInput.value)"
             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button" pTooltip="Search"
-            tooltipPosition="bottom" aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-          <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
-            data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
-            (click)="clearSearchInputVC()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            tooltipPosition="bottom"><i class="fa fa-search" aria-hidden="true"></i></button>
+          <button class="btn btn-primary form-small m-r-5" type="button" pTooltip="Clear Search Input"
+            tooltipPosition="bottom" (click)="clearSearchInput()"><i class="fa fa-solid fa-eraser"></i></button>
         </form>
 
-        <button type="submit" class="btn form-small m-r-5" pTooltip="Remove" tooltipPosition="bottom"
-          (click)="removeItem()"><i class="fas fa-trash text-danger"></i></button>
+        <button type="submit" class="btn btn-danger form-small m-r-3" pTooltip="Remove"
+          tooltipPosition="bottom" (click)="removeItem()"><i class="fas fa-trash text-white"></i></button>
 
         <button style="padding: 0rem 0rem;" (click)="CloseViewItemModal()"
-          class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"></button>
+          class="btn-close btn-sm btn-circle d-flex flex-center transition-base"></button>
       </div>
     </div>
   </div>
@@ -513,6 +590,13 @@
             <th style="width:50px !important;">
               <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
             </th>
+            <th pSortableColumn="itemName" pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Item Name
+                <p-columnFilter type="text" field="itemName" display="menu"></p-columnFilter>
+                <p-sortIcon field="itemName"></p-sortIcon>
+              </div>
+            </th>
             <th pSortableColumn="groupName" pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">
                 Group Name
@@ -525,13 +609,6 @@
                 Group Code
                 <p-columnFilter type="text" field="groupCode" display="menu"></p-columnFilter>
                 <p-sortIcon field="groupCode"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="itemName" pResizableColumn>
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Item Name
-                <p-columnFilter type="text" field="itemName" display="menu"></p-columnFilter>
-                <p-sortIcon field="itemName"></p-sortIcon>
               </div>
             </th>
             <th pSortableColumn="partNo" pResizableColumn>
@@ -562,6 +639,16 @@
             <td>
               <p-tableCheckbox [value]="data"></p-tableCheckbox>
             </td>
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.itemName}}" tooltipPosition="left" class="td-wrap">
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [(ngModel)]="data.itemName">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <span [innerHTML]="data.itemName"></span>
+                </ng-template>
+              </p-cellEditor>
+            </td>
             <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.groupName}}" tooltipPosition="left">
               <p-cellEditor>
                 <ng-template pTemplate="input">
@@ -579,16 +666,6 @@
                 </ng-template>
                 <ng-template pTemplate="output">
                   <span [innerHTML]="data.groupCode"></span>
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.itemName}}" tooltipPosition="left">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" [(ngModel)]="data.itemName">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  <span [innerHTML]="data.itemName"></span>
                 </ng-template>
               </p-cellEditor>
             </td>
@@ -659,8 +736,7 @@
         currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [rows]="PageSize"
         [totalRecords]="PageTotal" [rowsPerPageOptions]="[ 20,50,100 ]" (onPageChange)="PageChange($event)" />
     </div>
-    <p-button styleClass="btn btn-primary form-small text-white m-r-5 mt-2"
-      (onClick)="addStore()">submit</p-button>
+    <p-button styleClass="btn btn-primary form-small text-white m-r-5 mt-2" (onClick)="addStore()">submit</p-button>
   </p-footer>
 </p-dialog>
 <!--End Here-->
@@ -709,7 +785,7 @@
 
 <!--Add Items Dialog 2 Pop Up View Start Here-->
 <p-dialog header="Store Items" [(visible)]="storeFilterDialog" [draggable]="false" [modal]="true" (onHide)="hideStore()"
-  [style]="{ width: '60rem'}" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" styleClass="custom-cart-inventory">
+  [style]="{ width: '80vw'}" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" styleClass="custom-cart-inventory">
   <div class="dialog-content">
     <div class="column-grid">
       <p-table [value]="filterStores" [rowHover]="true" [scrollable]="true" scrollHeight="350px" dataKey="storeId"
@@ -748,20 +824,6 @@
                 <p-sortIcon field="partNo"></p-sortIcon>
               </div>
             </th>
-            <th pSortableColumn="reqQty" pResizableColumn pTooltip="Required Quantity" tooltipPosition="top">
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Req Qty
-                <p-columnFilter type="text" field="reqQty" display="menu"></p-columnFilter>
-                <p-sortIcon field="reqQty"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="unit" pResizableColumn>
-              <div class="p-d-flex p-jc-between p-ai-center">
-                Unit
-                <p-columnFilter type="text" field="unit" display="menu"></p-columnFilter>
-                <p-sortIcon field="unit"></p-sortIcon>
-              </div>
-            </th>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data>
@@ -789,7 +851,7 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.itemName}}" tooltipPosition="left">
+            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.itemName}}" tooltipPosition="left" class="td-wrap">
               <p-cellEditor>
                 <ng-template pTemplate="input">
                   <input pInputText type="text" [(ngModel)]="data.itemName">
@@ -809,47 +871,6 @@
                 </ng-template>
               </p-cellEditor>
             </td>
-            <td pTooltip="{{data.reqQty}}" tooltipPosition="left" pEditableColumn>
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" [ngModel]="data.reqQty === 0 ? '' : data.reqQty"
-                    (ngModelChange)="data.reqQty = $event === '' ? 0 : formatQuantity($event)" class="form-control"
-                    [placeholder]="'0.00'" style="height: 26px;" [maxLength]="9" DecimalNumber
-                    pattern="^\d{1,6}(\.\d{0,2})?$"
-                    [ngClass]="{'highlight-required': (data.reqQty === 0 || data.reqQty === null)}">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  <input pInputText type="text" [value]="data.reqQty === 0 ? '0.00' : data.reqQty" class="form-control"
-                    style="height: 26px;" [maxLength]="9" DecimalNumber
-                    [ngClass]="{'highlight-required': (data.reqQty === 0 || data.reqQty === null)}">
-                </ng-template>
-              </p-cellEditor>
-            </td>
-            <td class="nowrap-off" pTooltip="{{ data.unit == '0'?'Select Unit': data.unit}}" tooltipPosition="left"
-              style="width: 15%;">
-              <div class="p-editable-column">
-                <p-cellEditor>
-                  <ng-template pTemplate="input">
-                    <select class="form-control  form-small  border-1 border-400"
-                      [ngClass]="{'highlight-required': data.unit === '0' || !data.unit}" [(ngModel)]="data.unit"
-                      [required]="data.unit === '0'">
-                      <option value="0" disabled>Select Unit</option>
-                      <option *ngFor="let item of unitMasterList" [value]="item.shortCode">{{ item.shortCode }}
-                      </option>
-                    </select>
-                  </ng-template>
-                  <ng-template pTemplate="output">
-                    <select class="form-control  form-small  border-1 border-400"
-                      [ngClass]="{'highlight-required': data.unit === '0' || !data.unit}" [(ngModel)]="data.unit"
-                      [required]="data.unit === '0'">
-                      <option value="0" disabled>Select Unit</option>
-                      <option *ngFor="let item of unitMasterList" [value]="item.shortCode">{{ item.shortCode }}
-                      </option>
-                    </select>
-                  </ng-template>
-                </p-cellEditor>
-              </div>
-            </td>
           </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
@@ -864,8 +885,7 @@
     <p-paginator [showCurrentPageReport]="true" [first]="idPageNumber * idPageSize"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [rows]="idPageSize"
       [totalRecords]="idPageTotal" [rowsPerPageOptions]="rowsPerPageOptions" (onPageChange)="pageChange($event)" />
-    <p-button styleClass="btn btn-primary form-small text-white m-r-5 mt-2"
-      (onClick)="onSubmitStore()">submit</p-button>
+    <p-button styleClass="btn btn-primary form-small text-white m-r-5 mt-2" (onClick)="onSubmitStore()">Add</p-button>
   </p-footer>
 </p-dialog>
 <!--End Here-->

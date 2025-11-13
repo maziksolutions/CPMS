@@ -16,6 +16,8 @@ import * as moment from 'moment';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { files, RightsModel } from '../../Models/page-rights';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PurchaseMasterService } from 'src/app/services/purchase-master.service';
+import { RequisitionService } from 'src/app/services/requisition.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-defect-management',
@@ -32,9 +34,10 @@ export class AddDefectManagementComponent implements OnInit {
   defectForm: FormGroup; commentsForm: FormGroup; categories: any;
   defects: any; IsCommentAttachments: boolean = false; users: any; defectNumber: any;
   filterddefects: any; closeDefectForm: FormGroup;
-  desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[]; attachmentCommentdataSource: any[]; fileToUpload: File; commentFileToUpload: File; fileUrl;
-  VesselId: any; DefectId: any; VesselSelect: boolean = false; targetLoc: string; selected: any[];
-  selectedCompoCode: string; defect: boolean = false; fileList: File[] = []; commentFileList: File[] = []; vessels: any[]; rows: number = 20; rowsRemarks: number = 20;
+  desiginationRoles: any; DefectNumber: any; defectNumberData: any[]; attachmentdataSource: any[]; attachmentCommentdataSource: any[];
+  fileToUpload: File; commentFileToUpload: File; fileUrl; VesselId: any; DefectId: any; VesselSelect: boolean = false;
+  targetLoc: string; selected: any[]; selectedCompoCode: string; defect: boolean = false; fileList: File[] = [];
+  commentFileList: File[] = []; vessels: any[]; rows: number = 20; rowsRemarks: number = 20;
   defectTT: boolean; dataSourceComments: any[]; dataSourceMyComments: any[];
   UserRoleId: any; selectionattachment: any[]; selectionCommentattachment: any[]; attachmentfrm: FormGroup;
   userId: any; flagAttach: number; flagCommentAttach: number; userData: any[]; myFiles: string[] = [];
@@ -56,18 +59,34 @@ export class AddDefectManagementComponent implements OnInit {
   OpenStatus: string; shipComponentName: any;
   isPostponeDefect: any;
   reasons: any[];
-  sepValid: boolean = false; 
-  isCritical: any;
-  isSignificant: boolean;
-  maxTargetDate: any;
+  sepValid: boolean = false; orderTypeId: any = '0'; requisitionNo: any; isAddReqButton: boolean = false;
+  isCritical: any; requisitionList: any[] = []; reqListData: any[] = []; filteredOrderTypes: any[] = [];
+  isSignificant: boolean; shipCompId: number = 0; roleId: number = 0; workflow: number; defectData: any; linkReqDialog: boolean = false;
+  maxTargetDate: any; addRequisitionModal: boolean = false; projectNameCodeId: string | null = null; projectNameAndcode: any[] = [];
+  buttonList: { id: number, name: string }[] = [
+    { id: 1, name: 'Spare Requisition' },
+    { id: 2, name: 'Store Requisition' },
+    { id: 3, name: 'Service Requisition' },
+  ]
 
-  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private shipmasterService: ShipmasterService, private swal: SwalToastService, private vesselManagementService: VesselManagementService, private unitservice: UnitmasterService, private loader: NgxUiLoaderService,) { }
+  constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService,
+    private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService,
+    private shipmasterService: ShipmasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,
+    private unitservice: UnitmasterService, private purService: PurchaseMasterService,
+    private vesselManagementService: VesselManagementService, private reqService: RequisitionService) { }
 
-  ngOnInit(): void {
-
-    $('#defect').addClass('active');
+  ngOnDestroy() {
+    $('#defect').removeClass('active');
+  }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#defect').addClass('active');
+    }, 500)
+  }
+  ngOnInit(): void {  
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
+    this.workflow = environment.workflow;
     this.targetVesselId = environment.vesselId;
     this.DefectId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
@@ -176,6 +195,7 @@ export class AddDefectManagementComponent implements OnInit {
     this.loadReasonMasterofDefect();
     this.loadSepValidation();
     this.loadReason();
+    this.loadUserRoleMap()
 
     if (this.targetLoc == 'Vessel') {
       this.defectForm.controls.vesselId.setValue(this.targetVesselId);
@@ -186,6 +206,7 @@ export class AddDefectManagementComponent implements OnInit {
       this.defectForm.controls.otherTypes.disable();
       this.defectForm.controls.otherSeverities.disable();
       this.UpdateDefectData(this.DefectId);
+      this.loadRequisitions(this.DefectId);
     }
     else {
       this.defectForm.controls.others.disable();
@@ -284,11 +305,8 @@ export class AddDefectManagementComponent implements OnInit {
 
   fillTargetDate() {
     if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
-
       this.targetDate = new Date(this.dfm.identifiedDate.value);
-
       if (this.isCritical == true || this.isSignificant == true) {
-
         if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30))) > new Date(this.dfm.targetDate.value)) {
           this.maxTargetDate = this.targetDate;
         }
@@ -302,7 +320,6 @@ export class AddDefectManagementComponent implements OnInit {
         this.maxTargetDate = this.targetDate;
         this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
       }
-
     }
   }
   loadRights() {
@@ -348,7 +365,8 @@ export class AddDefectManagementComponent implements OnInit {
     this.shipmasterService.GetDefectDataId(id)
       .subscribe((response) => {
         if (response.status) {
-
+          this.defectData = response.data;
+          this.shipCompId = response.data.shipComponentId;
           this.defectForm.patchValue(response.data);
           this.isPostponeDefect = response.data.isPostpone;
           this.defectNumber = response.data.defectNumber;
@@ -391,7 +409,7 @@ export class AddDefectManagementComponent implements OnInit {
           else {
             this.isCritical = false;
           }
-this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
+          this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
           this.IsDeleted = response.data.isDeleted;
           this.DefectStatus = response.data.defectStatus;
           this.UserRoleId = response.data.userRoleId;
@@ -541,7 +559,7 @@ this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
     this.submitIdentifiedDate = moment(new Date(this.submitIdentifiedDate)).format("YYYY-MM-DD");
 
     //alert(this.dfm.identifiedDate.value.setDate(new Date(this.dfm.identifiedDate.value.getDate()+90)))
-    if (this.dfm.targetDate.value > this.submitIdentifiedDate && this.isPostponeDefect==null) {
+    if (this.dfm.targetDate.value > this.submitIdentifiedDate && this.isPostponeDefect == null) {
       this.swal.error('Target date cannot be greater than 90 days from defect identification date.')
       return;
     }
@@ -1815,4 +1833,189 @@ this.dfm.defectCategoryId.setValue(response.data.defectCategoryId);
   getLink(Id) {
     return `${btoa(Id)}`;
   }
+
+  //#region Add Requisition
+  addLinkDef() {
+    debugger
+    if (this.DefectId > 0) {
+      const reqId = this.requisitionNo.requisitionId
+      const reqNo = this.requisitionNo.documentHeader
+      if (reqId > 0) {
+        this.reqService.AddDefectLinkRequisition(this.DefectId, reqId).subscribe({
+          next: (res) => {
+            if (res.status === true) {
+              this.swal.info(`Defect linked successfully with Requisition No ${reqNo}`)
+            }
+            this.loadRequisitions(this.DefectId)
+            this.linkReqDialog = false;
+          }
+        })
+      }
+    }
+  }
+  closeLinkDialog() {
+    this.orderTypeId = '0'
+    this.requisitionNo = null;
+    this.reqListData = [];
+  }
+  loadOrderTypes() {
+    this.purService.getOrderTypes(0).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          this.filteredOrderTypes = res.data.filter(i => i.defaultOrderType !== 'Dispatch');
+        } else {
+          this.filteredOrderTypes = []
+        }
+      }
+    })
+  }
+  LoadheadorderType() {
+    if (this.orderTypeId) {
+      this.requisitionNo = null;
+      this.reqListData = [];
+      this.loadReqForLinking('', this.orderTypeId)
+    } else {
+      this.requisitionNo = null;
+      this.reqListData = [];
+    }
+  }
+  filterRequisitionDetails(event) {
+    let query = event.query;
+    if (this.orderTypeId && this.orderTypeId !== '0') {
+      this.loadReqForLinking(query, this.orderTypeId)
+    }
+  }
+  showRequisitions() {
+    this.loadOrderTypes()
+    this.linkReqDialog = true
+  }
+  loadReqForLinking(query, typeId) {
+    if (this.DefectId > 0 && this.VesselId > 0) {
+      const data = {
+        defectId: this.DefectId,
+        vesselId: this.VesselId,
+        keyword: query,
+        orderTypeId: typeId
+      }
+      this.reqService.getRequisitionByDefId(data).subscribe({
+        next: (res) => {
+          if (res.status === true) {
+            this.reqListData = res.data
+          } else {
+            this.reqListData = []
+          }
+        }
+      })
+    }
+  }
+  loadRequisitions(id) {
+    this.reqService.getRequisitionByDefectId(id).subscribe({
+      next: (res) => {
+        if (res.status === true) {
+          debugger
+          res.data.forEach(i => {
+            debugger
+            if (i.recDate)
+              i.recDate = new Date(i.recDate)
+            if (i.reqApproveDate)
+              i.reqApproveDate = new Date(i.reqApproveDate)
+          })
+
+          this.requisitionList = res.data
+        } else {
+          this.requisitionList = []
+        }
+      }
+    })
+  }
+  editRequisition(id) {
+    if (this.targetLoc === 'Office') {
+      const requisitionId = btoa(id);
+      const baseUrl = environment.purl;
+      const url = `${baseUrl}Requisition/RequisitionsNew/` + requisitionId;
+      window.open(url, '_blank');
+    } else {
+      this.router.navigate(['/pmsOverview/RequisitionsNew', id]);
+    }
+  }
+  loadUserRoleMap() {
+    const site = this.targetLoc === 'Office' ? 'Shore' : 'Ship'
+    this.shipmasterService.getUserRoleMap(site).subscribe({
+      next: (res) => {
+        debugger
+        const userIdNum = parseInt(this.userId);
+        const user = res.find(i => i.userId === userIdNum);
+        if (user) {
+          this.roleId = user.roleId;
+          this.isAddReqButton = true;
+        } else {
+          this.isAddReqButton = false;
+        }
+      },
+      error: err => {
+        this.swal.error(err)
+      }
+    })
+  }
+  LoadProjectnameAndcode() {
+    this.purService.getProjectNCForReq(0).subscribe({
+      next: (res) => {
+        this.projectNameAndcode = res.data.filter(i => i.projectName !== 'Dispatch');
+      }
+    })
+  }
+  AddRequisition(item) {
+    if (item === 'Service Requisition') {
+      if (this.shipCompId > 0) {
+        this.LoadProjectnameAndcode()
+        this.addRequisitionModal = true
+      } else {
+        this.swal.error('Ship Component not available here.')
+      }
+    } else {
+      this.swal.error('Please select only Service type requisition. Other requisition types are not available at this time.')
+    }
+  }
+  closeDialog() {
+    this.projectNameCodeId = null;
+  }
+  selectProjectCode() {
+    if (this.DefectId) {
+      const data = {
+        originSite: this.targetLoc === 'Office' ? 'Office' : 'Vessel',
+        vesselId: this.VesselId,
+        projectNameCodeId: this.projectNameCodeId,
+        type: 'Service',
+        accountCodeList: this.defect !== null ? this.defectData.shipComponentMaster.accountCode : '',
+        savedIds: this.defect !== null ? this.defectData.shipComponentMaster.componentId : '',
+        roleId: this.roleId,
+        userId: this.userId,
+        workFlow: this.workflow,
+        defectId: this.DefectId,
+        orderReference: this.defect !== null ? this.defectData.shipComponentMaster.componentId : '',
+      }
+      this.reqService.addRequisitionByDefect(data).subscribe({
+        next: (res) => {
+          if (res.status === true) {
+            debugger
+            if (this.targetLoc === 'Office') {
+              const requisitionId = btoa(res.data);
+              const baseUrl = environment.purl;
+              const url = `${baseUrl}Requisition/RequisitionsNew/` + requisitionId;
+
+              window.open(url, '_blank');
+            } else {
+              this.router.navigate(['/pmsOverview/RequisitionsNew', res.data]);
+            }
+
+            this.projectNameCodeId = null;
+            this.addRequisitionModal = false;
+          }
+        }
+      })
+    } else {
+      this.swal.error('Defect item not found...')
+    }
+  }
+  //#endregion  
 }

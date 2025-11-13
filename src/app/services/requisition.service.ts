@@ -41,7 +41,17 @@ export class RequisitionService {
   private hierarchyurl = this.baseUrl + 'PMSHierarchy/';
   constructor(private httpClient: HttpClient) { }
 
+  //#region  Defect Items
+  GetDefectByIds(ids): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getDefectByIds/${ids}`, httpOptions);
+  }
+  //#endregion
+
   //Get Maintenance Type data
+  GetDefects(vesselId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getDefects/${vesselId}`, httpOptions);
+  }
+
   getRequisitionMaster(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterRequisitionMaster/${status}`, httpOptions);
   }
@@ -90,6 +100,27 @@ export class RequisitionService {
   }
 
   // Add New unit
+  AddDefectLinkRequisition(id, reqId): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.get<any[]>(`${this.linkurl}addDefectLinkRequisition?DefectId=${id}&ReqId=${reqId}`,
+      { headers: updatedHeaders });
+  }
+  getRequisitionByDefId(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.post<any>(`${this.linkurl}getRequisitionByDefId`, formData, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
+  getRequisitionByDefectId(id): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.get<any>(this.linkurl + 'getRequisitionByDefectId/' + id, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
+  addRequisitionByDefect(formData): Observable<any> {
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
+    return this.httpClient.post<any>(this.linkurl + 'AddRequisitionByDefect', formData, { headers: updatedHeaders })
+      .pipe(catchError(this.handleError));
+  }
+
   addRequisitionByCartItems(formData): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
     return this.httpClient.post<any>(this.linkurl + 'AddRequisitionByCartItems', formData, { headers: updatedHeaders })

@@ -24,6 +24,14 @@ export class PageCategoryComponent implements OnInit {
     private exportExcelService: ExportExcelService, public dialog: DialogService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, private loader: NgxUiLoaderService,) { }
 
+  ngOnDestroy() {
+    $('#pages').removeClass('active');
+  }
+  ngAfterViewInit() {
+    setTimeout(() => {
+      $('#pages').addClass('active');
+    }, 500)
+  }
   ngOnInit(): void {
     this.pageCategoryForm = this.fb.group({
       pageCategoryId: [0],
@@ -58,7 +66,7 @@ export class PageCategoryComponent implements OnInit {
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
-  onSubmit(form: any) {    
+  onSubmit(form: any) {
     this.fm.module.setValue('PMS')
     this.loader.start();
     this.unitmasterService.addPageCategory(form.value)
@@ -88,11 +96,11 @@ export class PageCategoryComponent implements OnInit {
         }
         else {
           (error) => {
-          //  this.loader.stop();
+            //  this.loader.stop();
           }
         }
       });
-      this.loader.stop();
+    this.loader.stop();
   }
 
   Updatedata(id) {
@@ -271,15 +279,15 @@ export class PageCategoryComponent implements OnInit {
   }
 
   //#region Pagination 22.07.2025
-  
+
   onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  
+
 
   loadDataPageCategoryToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(value);
   }
 }

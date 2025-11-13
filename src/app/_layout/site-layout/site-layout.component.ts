@@ -67,8 +67,15 @@ export class SiteLayoutComponent implements OnInit {
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     private ActivatedRoute: ActivatedRoute, private vendorService: VendorService, private activeRoute: RouteService,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
-    var url = window.location.href;
-    this.routeUrl = url.split('//')[1].split('/')[1].toString();
+    const path = this.router.url;
+    const parts = path.split('/').filter(x => x);
+    const keywords = ['dashboard', 'defectchart', 'pmsdashboardcomponent'];
+    if (keywords.some(k => path.toLowerCase().includes(k))) {
+      this.routeUrl = 'dashboard';
+    } else {
+      this.routeUrl = parts[0] || '';
+    }
+
     if (this.sepValid) {
       this.startIdleTimer();
     }
@@ -77,12 +84,12 @@ export class SiteLayoutComponent implements OnInit {
         const url = event.urlAfterRedirects;
         this.isConfigSection = url.includes('/master/logs') ||
           url.includes('/master/pages') ||
+          url.includes('/master/pagecategory') ||
           url.includes('/master/roleBasedAccessRights') ||
           url.includes('/master/userBasedAccessRights') ||
           url.includes('/master/FileExplorer') ||
           url.includes('/master/configureemail') ||
-          url.includes('/master/certificateScheduler')
-          || 
+          url.includes('/master/certificateScheduler') ||
           url.includes('/master/defectChartConfiguration');
 
         this.isRegisterSection = url.includes('/master/jobType') ||
@@ -91,6 +98,7 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/componentType') ||
           url.includes('/master/componentCondition') ||
           url.includes('/master/category') ||
+          url.includes('/master/defectType') ||
           url.includes('/master/jobGroup') ||
           url.includes('/master/cause') ||
           url.includes('/master/unitmaster') ||
@@ -98,19 +106,28 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/master/priority') ||
           url.includes('/master/classificationsociety') ||
           url.includes('/master/maintenanceReference') ||
+          url.includes('/master/addmaintenanceReference') ||
           url.includes('/master/maintenanceProcedure') ||
+          url.includes('/master/addmaintenanceProcedure') ||
           url.includes('/master/makerMaster') ||
           url.includes('/master/defectClassification') ||
           url.includes('/master/flagState') ||
-          url.includes('/master/overdueActivityRatio') 
+          url.includes('/master/vesselCertificate') ||
+          url.includes('/master/issuedBy') ||
+          url.includes('/master/overdueActivityRatio')
 
         this.isPmsMasterSection = url.includes('/PMSmaster/spareAssembly/') ||
+          url.includes('/PMSmaster/addSpareAssembly/') ||
           url.includes('/PMSmaster/classificationSurvey') ||
           url.includes('/PMSmaster/groupMaster') ||
           url.includes('/PMSmaster/listmaintenance') ||
+          url.includes('/PMSmaster/addmaintenance') ||
           url.includes('/PMSmaster/component') ||
+          url.includes('/PMSmaster/addComponent') ||
           url.includes('/PMSmaster/spareparts') ||
-          url.includes('/PMSmaster/stores')
+          url.includes('/PMSmaster/addspare') ||
+          url.includes('/PMSmaster/stores') ||
+          url.includes('/PMSmaster/addstore')
       }
     })
   }
@@ -151,7 +168,6 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   startIdleTimer() {
-
     if (!this.sepValid) return; // Ensure timer doesn't start if sepValid is false
 
     this.timeoutId = setTimeout(() => {
@@ -165,7 +181,7 @@ export class SiteLayoutComponent implements OnInit {
       this.countdownValue--;
       console.log('You will logout in:', this.countdownValue, 'seconds');
       if (this.countdownValue <= 0) {
-        clearInterval(this.countdownId);       
+        clearInterval(this.countdownId);
         this.userInactive.next(true);
         localStorage.clear();
         location.reload();
@@ -176,7 +192,7 @@ export class SiteLayoutComponent implements OnInit {
 
   ngOnInit(): void {
     this.userManagementService.startHeartbeat();
-    this.showAlerts=false
+    this.showAlerts = false
     $(".disable-class").attr("disabled", false);
     this.targetLoc = environment.location;
     this.purchaseUrl = environment.purl;
@@ -212,7 +228,7 @@ export class SiteLayoutComponent implements OnInit {
       userId: [this.userId],
       sepPassword: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/), Validators.minLength(8), Validators.maxLength(20)]],
 
-    })   
+    })
 
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -230,7 +246,7 @@ export class SiteLayoutComponent implements OnInit {
     this.loadDesignation();
     this.loadNotifications();
     this.loadRightsPmsOverView();
-     this.loadRightsShipPms();
+    this.loadRightsShipPms();
     this.loadRightsConfig();
     this.loadRightsPms();
     this.loadRightsSetUp();
@@ -270,7 +286,6 @@ export class SiteLayoutComponent implements OnInit {
       localStorage.setItem('searchVessel', environment.vesselId.toString());
     }
     else {
-
       this.loadUserFleetDatas();
       if (localStorage.getItem('searchVessel')) {
         this.xyzForm.controls.vesselId.setValue(localStorage.getItem('searchVessel'));
@@ -331,7 +346,7 @@ export class SiteLayoutComponent implements OnInit {
             }
           }
         }
-        else {       
+        else {
 
           if (response.data.filter(x => x.fleetName == 'Default Vessels').length > 0) {
             this.defaultFleetId = response.data.filter(x => x.fleetName == 'Default Vessels')[0]['userFleetId'];
@@ -419,12 +434,12 @@ export class SiteLayoutComponent implements OnInit {
     })
   }
 
-loadRightsShipPms() {
+  loadRightsShipPms() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.shipMasterMenus.join(',')).subscribe({
       next: (response) => {
         if (response.status) {
           this.shipPMS = response.data;
-         // this.masterView = true;
+          // this.masterView = true;
           // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
           //    this.masterView = false;
           // } else {
@@ -440,7 +455,7 @@ loadRightsShipPms() {
 
 
 
-    loadRightsPmsOverView() {
+  loadRightsPmsOverView() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsOverviewEnum.join(',')).subscribe({
       next: (response) => {
         if (response.status) {
@@ -459,8 +474,8 @@ loadRightsShipPms() {
     })
   }
 
-  
-  
+
+
   loadRightsSetUp() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsSetupMenus.join(',')).subscribe((response) => {
       if (response.status) {
@@ -476,9 +491,9 @@ loadRightsShipPms() {
     })
   }
 
-loadRightsConfig() {
+  loadRightsConfig() {
     this.userManagementService.checkAccessRightByUrlList(moduleEnum.PMS, this.pmsConfigEnums.join(',')).subscribe((response) => {
-      if (response.status) {      
+      if (response.status) {
         this.pmsConfig = response.data;
         if (this.pmsSetupRights.find(x => x.viewRight) === undefined) {
           // this.masterView = false;
@@ -631,7 +646,7 @@ loadRightsConfig() {
     this.userManagementService.UpdateUserActiveRecord(formData)
       .subscribe(
         response => {
-        
+
         },
         error => {
           console.error('Error:', error);
