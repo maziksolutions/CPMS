@@ -108,6 +108,13 @@
               <p-sortIcon field="shipComponentName"></p-sortIcon>
             </div>
           </th>
+          <th pSortableColumn="parentComponentName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Parent Component
+              <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
+              <p-sortIcon field="parentComponentName"></p-sortIcon>
+            </div>
+          </th>
           <th pSortableColumn="plannedDate" pResizableColumn>
             <div class="p-d-flex p-jc-between p-ai-center">
               Planned Date
@@ -170,7 +177,9 @@
             {{data.shipComponentName}}
             - {{getCode(data.shipComponentCode)}}
           </td>
-
+<td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+            <span>{{data.parentComponentName}}</span>
+          </td>
 
           <!-- <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}</span>
