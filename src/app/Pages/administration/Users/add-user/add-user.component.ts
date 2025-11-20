@@ -82,6 +82,7 @@ export class AddUserComponent implements OnInit{
       token: ['0'],
       batchName: [''],
       isAuditor:[''],
+      isAppover:[''],
       refreshTokenExpiryTime: [''],
     });
 
@@ -294,10 +295,9 @@ console.log(error);
   }
 
 
-  onSubmit(form: any) {
+  onSubmit(form: any) { 
+    
     this.submitted = true;
-  
-
     if (this.fm.dob.value != "" && !this.checkDateOfBirth()) {
       this.swal.error('Date of birth can not be less then 18');
       return;
@@ -338,6 +338,8 @@ if(from>=to || from == to)
         if (response.value) {
           this.fm.accessRights.setValue('Role Based')
           formData.append('data', JSON.stringify(this.userForm.value));
+
+        
           this.userManagementService.addUser(formData)
             .subscribe(data => {
               if (data.message == "data added") {
