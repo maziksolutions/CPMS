@@ -64,9 +64,9 @@ export class AddDefectManagementComponent implements OnInit {
   isSignificant: boolean; shipCompId: number = 0; roleId: number = 0; workflow: number; defectData: any; linkReqDialog: boolean = false;
   maxTargetDate: any; addRequisitionModal: boolean = false; projectNameCodeId: string | null = null; projectNameAndcode: any[] = [];
   buttonList: { id: number, name: string }[] = [
-    { id: 1, name: 'Spare Requisition' },
-    { id: 2, name: 'Store Requisition' },
-    { id: 3, name: 'Service Requisition' },
+    // { id: 1, name: 'Spare Requisition' },
+    // { id: 2, name: 'Store Requisition' },
+    { id: 1, name: 'Service Requisition' },
   ]
 
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService,
