@@ -46,7 +46,7 @@ export class AddUserComponent implements OnInit{
   hasChild = (_: number, node: ExampleFlatNode) => node.expandable;
   oldAccessRight: any;
   pageNumber: number = 0;
-  rows: number = 20; audToggle: boolean = false;
+  rows: number = 20; audToggle: boolean = false;  appToggle: boolean = false;
   selectedAccess: string[];
   constructor(private fb: FormBuilder,public dialog: DialogService,
     private exportExcelService: ExportExcelService, private compressImage: CompressImageService,
