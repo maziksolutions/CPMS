@@ -632,6 +632,13 @@
                 <p-sortIcon field="unit"></p-sortIcon>
               </div>
             </th>
+             <th pSortableColumn="remark" pResizableColumn>
+              <div class="p-d-flex p-jc-between p-ai-center">
+                Remark
+                <p-columnFilter type="text" field="remark" display="menu"></p-columnFilter>
+                <p-sortIcon field="remark"></p-sortIcon>
+              </div>
+            </th>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data>
@@ -719,6 +726,17 @@
                   </ng-template>
                 </p-cellEditor>
               </div>
+            </td>
+            <td pTooltip="{{data.remark}}" tooltipPosition="left" pEditableColumn>
+              <p-cellEditor>
+                <ng-template pTemplate="input">
+                  <input pInputText type="text" [ngModel]="data.remark" class="form-control">
+                </ng-template>
+                <ng-template pTemplate="output">
+                  <input pInputText type="text" [value]="data.remark" class="form-control"
+                    style="height: 26px;">
+                </ng-template>
+              </p-cellEditor>
             </td>
           </tr>
         </ng-template>
