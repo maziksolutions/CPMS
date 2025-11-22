@@ -170,5 +170,5 @@ font-weight: 600;
     border-right: 0px solid var(--pms-input-border-color) !important;
   }
 :host ::ng-deep .form-check-input {
-  border: 2px solid #f6f6f6 !important;
+    border: 2px solid #2876cd !important;
 }
