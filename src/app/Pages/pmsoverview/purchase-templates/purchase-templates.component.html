@@ -154,7 +154,8 @@
                           <i class="fas fa-file-excel text-success"></i></a> -->
 
                         <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
-                          pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()"><i class="fas fa-file-excel"></i></a>
+                          pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()"><i
+                            class="fas fa-file-excel"></i></a>
 
                         <a class="btn btn-primary form-small m-r-3" type="button" tooltipPosition="top"
                           (click)="showItemDialog()" pTooltip="Modify Column" aria-label="">
@@ -218,6 +219,14 @@
                             Unit
                             <p-columnFilter type="text" field="unit" display="menu"></p-columnFilter>
                             <p-sortIcon field="unit"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="remark" pResizableColumn pTooltip="Remark" tooltipPosition="top"
+                          *ngIf="isColumnVisible('Remark')">
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Remark
+                            <p-columnFilter type="text" field="remark" display="menu"></p-columnFilter>
+                            <p-sortIcon field="remark"></p-sortIcon>
                           </div>
                         </th>
                       </tr>
@@ -293,6 +302,11 @@
                               </ng-template>
                             </p-cellEditor>
                           </div>
+                        </td>
+                        <td *ngIf="isColumnVisible('Remark')">
+                          <span [ngClass]="{'red': data.isDeleted}"
+                            [innerHTML]="(data.remark && data.remark.trim() !== '' ? data.remark : '-')  | highlight:mainItemKeyword">
+                          </span>
                         </td>
                       </tr>
                     </ng-template>
@@ -572,8 +586,8 @@
             tooltipPosition="bottom" (click)="clearSearchInput()"><i class="fa fa-solid fa-eraser"></i></button>
         </form>
 
-        <button type="submit" class="btn btn-danger form-small m-r-3" pTooltip="Remove"
-          tooltipPosition="bottom" (click)="removeItem()"><i class="fas fa-trash text-white"></i></button>
+        <button type="submit" class="btn btn-danger form-small m-r-3" pTooltip="Remove" tooltipPosition="bottom"
+          (click)="removeItem()"><i class="fas fa-trash text-white"></i></button>
 
         <button style="padding: 0rem 0rem;" (click)="CloseViewItemModal()"
           class="btn-close btn-sm btn-circle d-flex flex-center transition-base"></button>
@@ -632,7 +646,7 @@
                 <p-sortIcon field="unit"></p-sortIcon>
               </div>
             </th>
-             <th pSortableColumn="remark" pResizableColumn>
+            <th pSortableColumn="remark" pResizableColumn>
               <div class="p-d-flex p-jc-between p-ai-center">
                 Remark
                 <p-columnFilter type="text" field="remark" display="menu"></p-columnFilter>
@@ -730,11 +744,10 @@
             <td pTooltip="{{data.remark}}" tooltipPosition="left" pEditableColumn>
               <p-cellEditor>
                 <ng-template pTemplate="input">
-                  <input pInputText type="text" [ngModel]="data.remark" class="form-control">
+                  <input pInputText type="text" [(ngModel)]="data.remark" class="form-control">
                 </ng-template>
                 <ng-template pTemplate="output">
-                  <input pInputText type="text" [value]="data.remark" class="form-control"
-                    style="height: 26px;">
+                  <input pInputText type="text" [value]="data.remark" class="form-control" style="height: 26px;">
                 </ng-template>
               </p-cellEditor>
             </td>

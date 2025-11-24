@@ -44,7 +44,8 @@ export class PurchaseTemplatesComponent implements OnInit {
     { name: 'Group Code', tooltip: 'Group Code', index: 3 },
     { name: 'Part Number', tooltip: 'Part Number', index: 4 },
     { name: 'Req Qty', tooltip: 'Required Quantity', index: 5 },
-    { name: 'Unit', tooltip: 'Unit', index: 6 }
+    { name: 'Unit', tooltip: 'Unit', index: 6 },
+    { name: 'Remark', tooltip: 'Remark', index: 7 }
   ];
 
   constructor(private fb: FormBuilder, private vesselService: VesselManagementService, private reqService: RequisitionService,
