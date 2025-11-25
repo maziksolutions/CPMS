@@ -310,7 +310,7 @@ export class UserManagementService {
   getByAccessUser(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}UsersByAccess/${status}`, httpOptions);
   }
-  addUser(formData): Observable<any> {
+  addUser(formData): Observable<any> {   
     return this.httpClient.post<any>(this.linkurl + 'addUser', formData)
       .pipe(catchError(this.handleError));
   }
