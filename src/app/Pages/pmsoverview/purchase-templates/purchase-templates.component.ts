@@ -44,7 +44,8 @@ export class PurchaseTemplatesComponent implements OnInit {
     { name: 'Group Code', tooltip: 'Group Code', index: 3 },
     { name: 'Part Number', tooltip: 'Part Number', index: 4 },
     { name: 'Req Qty', tooltip: 'Required Quantity', index: 5 },
-    { name: 'Unit', tooltip: 'Unit', index: 6 }
+    { name: 'Unit', tooltip: 'Unit', index: 6 },
+    { name: 'Remark', tooltip: 'Remark', index: 7 }
   ];
 
   constructor(private fb: FormBuilder, private vesselService: VesselManagementService, private reqService: RequisitionService,
@@ -438,6 +439,7 @@ export class PurchaseTemplatesComponent implements OnInit {
             groupName: item.groupName || '',
             groupCode: item.groupCode || '',
             templateId: this.selectedTemplateId,
+            remark: item.remark || null,
           };
           items.push(newItem);
         });
@@ -536,7 +538,8 @@ export class PurchaseTemplatesComponent implements OnInit {
         item.partNo.toLowerCase().includes(this.idKeyword) ||
         item.reqQty?.toString().toLowerCase().includes(this.idKeyword) ||
         item.unit.toLowerCase().includes(this.idKeyword) ||
-        item.itemName?.toLowerCase().includes(this.idKeyword));
+        item.itemName?.toLowerCase().includes(this.idKeyword) ||
+        item.remark?.toString().toLowerCase().includes(this.idKeyword));
     }
     else {
       this.filteredStoreList = [...this.allStoreList];
@@ -553,6 +556,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.updatePagedData();
   }
   onSubmitStore() {
+    debugger
     if (this.selectedStore.length > 0) {
       this.allStoreList.push(...this.selectedStore);
       this.selectedStore = []
@@ -571,6 +575,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   updatePagedData() {
+    debugger
     const start = this.currentPage * this.PageSize;
     const end = start + this.PageSize;
     const sourceList = this.filteredStoreList ?? this.allStoreList;
@@ -602,6 +607,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   addStore() {
     if (this.selectedTemplateId) {
       if (this.storeDataSource.length > 0) {
+        debugger
         let items: any[] = [];
         this.storeDataSource.map(item => {
           debugger
@@ -617,6 +623,7 @@ export class PurchaseTemplatesComponent implements OnInit {
             groupName: item.groupName || '',
             groupCode: item.groupCode || '',
             templateId: this.selectedTemplateId,
+            remark: item.remark || null,
           };
           items.push(newItem);
         });
@@ -806,6 +813,7 @@ export class PurchaseTemplatesComponent implements OnInit {
             groupName: item.groupName || '',
             groupCode: item.groupCode || '',
             templateId: this.selectedTemplateId,
+            remark: item.remark || null,
           };
           items.push(newItem);
         });
