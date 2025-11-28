@@ -221,7 +221,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.workflow = environment.workflow;
     this.DocHeader = environment.DocHeader;
     this.ReqItems = environment.ReqItems;
-    $('#requisitionList').addClass('active');
     this.targetLoc = environment.location;
     this.sideNavService.setActiveComponent(false);
     this.sideNavService.initSidenav();
@@ -413,12 +412,13 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       if (this.vesselId && this.vesselId != '') {
         this.selectedVesselId = this.vesselId
         const formPart = this.RequisitionForm.get('header');
-        formPart?.setValue({ vesselId: this.vesselId })
+        formPart?.patchValue({ vesselId: this.vesselId })
         this.loadTemplates(this.vesselId)
       } else {
         this.selectedVesselId = '0'
       }
     }
+    $('#requisitionList').addClass('active');
   }
   filteredVessels(arg0: string | null) {
     throw new Error('Method not implemented.');

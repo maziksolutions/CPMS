@@ -164,10 +164,9 @@ export class PmsgroupService {
   GetGroupId(ids: string): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}groupsIdsget/${ids}`, httpOptions);
   }
-  GetComponentId(ids: string): Observable<any> {  
-  
-    return this.httpClient.get<any[]>(`${this.linkurl}componentIdsget/${ids}`, httpOptions);
-  }
+  GetComponentId(ids: string): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}componentIdsget?Ids=${ids}`, httpOptions);
+  } 
 
   ExcelPMSGrouplist(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}excelpmsList?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
