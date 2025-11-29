@@ -394,18 +394,17 @@ export class RequisitionService {
   }
 
   getDisplayComponent(data: string, vesselId: number): Observable<any> {
-    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
-    return this.httpClient.get<any[]>(`${this.linkurl}getDisplayCartItems/${data}/${vesselId}`, { headers: updatedHeaders });
-  }
+    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');  
+    return this.httpClient.get<any[]>(`${this.linkurl}getDisplayCartItems?Ids=${data}&VesselId=${vesselId}`, { headers: updatedHeaders });
+  } 
 
   getComponentItems(data: string, vesselId: number): Observable<any> {
-
-    return this.httpClient.get<any[]>(`${this.linkurl}getComponentItems/${data}/${vesselId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getComponentItems?Ids=${data}&VesselId=${vesselId}`, httpOptions);
   }
-
+  
   getComponentDisplayIds(data: string): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
-    return this.httpClient.get<any[]>(`${this.linkurl}getDisplayComponentItems/${data}`, { headers: updatedHeaders });
+    return this.httpClient.get<any[]>(`${this.linkurl}getDisplayComponentItems?Ids=${data}`, { headers: updatedHeaders });
   }
 
   getGroupsIds(data: string): Observable<any> {
