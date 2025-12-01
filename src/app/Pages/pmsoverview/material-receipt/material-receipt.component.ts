@@ -93,7 +93,6 @@ export class MaterialReceiptComponent {
     { name: 'Storage Location', tooltip: 'Storage Location', index: 21 },
   ];
 
-
   unitmasterlist: any;
   targetLoc: any;
   selectedLocation: any;

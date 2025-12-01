@@ -22,7 +22,7 @@ const httpOptions = {
 })
 export class UserManagementService {
 
- private intervalId: any;
+  private intervalId: any;
   private readonly intervalTime = 900000; // 60,000 ms = 1 minute
 
 
@@ -53,6 +53,15 @@ export class UserManagementService {
     }
     return this.httpClient.get<response>(this.linkurl + 'accessrightbyurllist/' + userId + '/' + urls + '/' + module, httpOptions)
       .pipe(catchError(this.handleError));
+  }
+
+  checkAccessRightByUrlListNew(module, urls) {
+    const token = localStorage.getItem(Keys.token);
+    let userId = 0;
+    if (!!token) {
+      userId = parseInt(this.jwtHelper.decodeToken(token).userId);
+    }
+    return this.httpClient.get<response>(`${this.linkurl}getAccessRightsByUrlListNew?UserId=${userId}&Module=${module}&Urls=${urls}`, httpOptions);
   }
 
   registerAccess() {
@@ -115,7 +124,9 @@ export class UserManagementService {
   }
 
   getActiveRecord2(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}getActiveRecord2?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&UserId=${formData.userId}&KeyWord=${formData.keyword}&Excel=${formData.excel}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}getActiveRecord2?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&UserId=${formData.userId}&KeyWord=${formData.keyword}&Excel=${formData.excel}&FromDate=${formData.fromDate}
+      &ToDate=${formData.toDate}`, httpOptions);
   }
   //#endregion
 
@@ -310,7 +321,7 @@ export class UserManagementService {
   getByAccessUser(status): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}UsersByAccess/${status}`, httpOptions);
   }
-  addUser(formData): Observable<any> {   
+  addUser(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addUser', formData)
       .pipe(catchError(this.handleError));
   }
@@ -456,7 +467,7 @@ export class UserManagementService {
 
 
   addPageAlert(formData): Observable<any> {
-  
+
     return this.httpClient.post<any>(this.linkurl + 'addPageAlert', formData, httpOptions)
       .pipe(catchError(this.handleError));
   }
@@ -547,9 +558,9 @@ export class UserManagementService {
 
 
   //#region Hartbeat
-  startHeartbeat() {   
+  startHeartbeat() {
     this.intervalId = setInterval(() => {
-      this.httpClient.post(this.linkurl+'heartbeat', {}).subscribe({
+      this.httpClient.post(this.linkurl + 'heartbeat', {}).subscribe({
         next: () => console.log('Heartbeat sent'),
         error: err => console.error('Heartbeat failed', err)
       });
@@ -562,11 +573,11 @@ export class UserManagementService {
     }
   }
 
- logoutRecord() {  
-      this.httpClient.post(this.linkurl+'heartbeat', {}).subscribe({
-        next: () => console.log('Heartbeat sent'),
-        error: err => console.error('Heartbeat failed', err)
-      });   
+  logoutRecord() {
+    this.httpClient.post(this.linkurl + 'heartbeat', {}).subscribe({
+      next: () => console.log('Heartbeat sent'),
+      error: err => console.error('Heartbeat failed', err)
+    });
   }
 
 

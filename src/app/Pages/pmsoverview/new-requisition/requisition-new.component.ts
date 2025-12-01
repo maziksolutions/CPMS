@@ -25,7 +25,7 @@ import { ReqItemsModel, TemplateItemsModel } from '../../Models/reqItems-model';
 import { saveAs } from 'file-saver';
 import { DropdownFilterOptions } from 'primeng/dropdown';
 import { RightsModel } from '../../Models/page-rights';
-import { PurchaseLinkNavEnum, moduleEnum } from '../../Shared/rights-enum';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { WorkflowService } from 'src/app/services/workflow.service';
 import { Keys } from '../../Shared/localKeys';
@@ -554,6 +554,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   loadRights() {
+    debugger
     if (this.targetLoc == 'Vessel') {
       this.vesselName = environment.vesselname;
       this.rights = new RightsModel();
@@ -561,8 +562,9 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
     }
     else {
-      this.userService.checkAccessRight(moduleEnum.PURCHASE, PurchaseLinkNavEnum.RequisitionsNew).subscribe({
+      this.userService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.RequisitionsNew).subscribe({
         next: (response) => {
+          debugger
           if (response.status) {
             this.rights = response.data;
 

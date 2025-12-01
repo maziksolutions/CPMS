@@ -79,7 +79,7 @@ export class PMSHierarchyService {
   getTreeNoCode(): Observable<TemplateTree[]> {
     return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateNoCode');
   }
-   getTreeData(): Observable<TemplateTree[]> {
+  getTreeData(): Observable<TemplateTree[]> {
     return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateTree');
   }
   getTemplateTreeBySP(vesselId): Observable<TemplateTree[]> {
@@ -157,11 +157,15 @@ export class PMSHierarchyService {
 
   GetShipPmslist(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&VesselId=${vesselId}&ComponentId=${formData.componentId}&FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&VesselId=${vesselId}&ComponentId=${formData.componentId}
+      &FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
   GetShipPmslistByMaker(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMastersByMakerId?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&VesselId=${vesselId}&FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}&Type=${formData.type}&Excel=${formData.excel}&MakerId=${formData.makerId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMastersByMakerId?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${formData.status}&VesselId=${vesselId}&FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}
+      &Type=${formData.type}&Excel=${formData.excel}&MakerId=${formData.makerId}`, httpOptions);
   }
   GetShipPmsComponentyId(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getShipPmsComponentId/' + id, httpOptions)

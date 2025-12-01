@@ -20,8 +20,7 @@ import { PurchaseMasterService } from 'src/app/services/purchase-master.service'
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { Keys } from '../../Shared/localKeys';
 import { WorkflowService } from 'src/app/services/workflow.service';
-import { moduleEnum } from '../../Shared/rights-enum';
-import { PurchaseLinkNavEnum } from '../../Models/rights-enum';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { SideNavService } from 'src/app/services/sidenavi-service';
 import { filter } from 'rxjs/operators';
 import { map, Subject } from 'rxjs';
@@ -153,9 +152,6 @@ export class RequisitionListComponent implements OnInit {
     if (saved) {
       this.selectedRequisitionIds = JSON.parse(saved);
     }
-
-
-
 
     // Now route change detection logic
     this.route.events
@@ -494,13 +490,15 @@ export class RequisitionListComponent implements OnInit {
   }
 
   loadRights() {
+    debugger
     if (this.targetLoc == 'Vessel') {
       this.rights = new RightsModel();
       this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
     }
     else {
-      this.userManagementService.checkAccessRight(moduleEnum.PURCHASE, PurchaseLinkNavEnum.Requisitionslist).subscribe({
+      this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.Requisitionslist).subscribe({
         next: (response) => {
+          debugger
           if (response.status) {
             this.rights = response.data;
 

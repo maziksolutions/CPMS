@@ -10,7 +10,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
-import { moduleEnum, PurchaseLinkNavEnum } from '../../Shared/rights-enum';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { RightsModel } from '../../Models/page-rights';
 import { SortEvent } from 'primeng/api';
 import { MaterialReceiptService } from 'src/app/services/material-receipt.service';
@@ -113,22 +113,23 @@ export class MaterialListComponent {
     this.loadData(0);
   }
 
-
   loadRights() {
-    this.userManagementService.checkAccessRight(moduleEnum.PURCHASE, PurchaseLinkNavEnum.materiallist).subscribe((response) => {
-      if (response.status) {
-        this.rights = response.data;
-
-      } else {
-        this.rights = new RightsModel();
-        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+    this.userManagementService.checkAccessRight(moduleEnum.PURCHASE, pmsOverviewEnum.Materiallist).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.rights = response.data;
+        } else {
+          this.rights = new RightsModel();
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+        }
+        if (!this.rights.viewRight) {
+          alert('you have no view right')
+          this.route.navigate(['welcome']);
+        }
+      },
+      error: (error) => {
+        console.log(error);
       }
-      if (!this.rights.viewRight) {
-        alert('you have no view right')
-        this.route.navigate(['welcome']);
-      }
-    }, (error) => {
-      console.log(error);
     })
   }
 

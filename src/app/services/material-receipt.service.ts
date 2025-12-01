@@ -16,6 +16,7 @@ export class MaterialReceiptService {
 
   baseUrl = environment.apiurl;
   private linkurl = this.baseUrl + 'MaterialReceipt/';
+  private invLinkUrl = this.baseUrl + 'InvoiceMaster/';
   constructor(private httpClient: HttpClient) { }
 
   //#region  materialReceiptList
@@ -187,7 +188,12 @@ export class MaterialReceiptService {
   deleteVesselDelInfo(delInfos: any[]): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}archiveVesselDeliveryInfo/`, delInfos, httpOptions);
   }
-  //#endregion  
+  //#endregion 
+
+  DownloadInquiryAttachment(fileName: any, folderName: string): Observable<any> {
+    return this.httpClient.get<any>(`${this.invLinkUrl}downloadInquiryAttach?fileName=${encodeURIComponent(fileName)}
+    &folderName=${encodeURIComponent(folderName)}`, { responseType: 'blob' as 'json' }).pipe(catchError(this.handleError));
+  }
 
   private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

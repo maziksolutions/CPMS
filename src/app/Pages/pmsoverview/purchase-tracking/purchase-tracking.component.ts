@@ -15,6 +15,8 @@ import { SideNavService } from 'src/app/services/sidenavi-service';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { RightsModel } from '../../Models/page-rights';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 
 @Component({
   selector: 'app-purchase-tracking',
@@ -92,7 +94,7 @@ export class PurchaseTrackingComponent implements OnInit {
   OrderType: any; AssigneeValue: number; workflow: number; isAnyIcon: boolean = false; selectedRequisitionIds: number[] = [];
   emailForm: FormGroup; emailDialog: boolean = false; showCcBccFields = false; maxDate: string = '';
   fromDateDisplay: string | null; ToDateDisplay: string | null; categoryDisplay: string; AssigneeDisplay: string;
-  HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = [];
+  HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = []; rights: any;
   searchKeyword: string; columnName: string = ''; keyword: any; Departments: any; TypeDataDisplay: string;
 
   constructor(private workflowservice: WorkflowService, private elRef: ElementRef, private authStatusService: AuthStatusService,
@@ -167,7 +169,7 @@ export class PurchaseTrackingComponent implements OnInit {
     this.LoadDepartment();
     this.loadFleetVessels();
     this.LoadOrdertype();
-
+    this.loadRights();
 
     this.searchForm.valueChanges.subscribe(values => {
       localStorage.setItem('fromDate', values.fromDate);
@@ -241,6 +243,35 @@ export class PurchaseTrackingComponent implements OnInit {
       .subscribe(response => {
         this.Departments = response.data;
       })
+  }
+  loadRights() {
+    debugger
+    if (this.targetLoc == 'Vessel') {
+      this.vesselName = environment.vesselname;
+      this.rights = new RightsModel();
+      this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
+
+    }
+    else {
+      this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.RequisitionTracking).subscribe({
+        next: (response) => {
+          debugger
+          if (response.status) {
+            this.rights = response.data;
+          } else {
+            this.rights = new RightsModel();
+            this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+          }
+          if (!this.rights.viewRight) {
+            alert('you have no view right')
+            this.route.navigate(['welcome']);
+          }
+        },
+        error: (error) => {
+          console.log(error);
+        }
+      })
+    }
   }
 
   onFilter(event: any) {
