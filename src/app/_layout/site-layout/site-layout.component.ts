@@ -321,8 +321,7 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   loadUserFleetDatas() {
-    const userId = parseInt(this.authStatusService.userId())
-    this.userManagementService.loadUserFleet(0, userId).subscribe({
+    this.userManagementService.loadUserFleet(0, parseInt(this.userId)).subscribe({
       next: response => {
         this.myFleet = response.data;
         if (localStorage.getItem('searchFleet')) {
@@ -797,8 +796,8 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   loadUserFleetData(status: number) {
-    this.userManagementService.loadUserFleet(status, this.userId)
-      .subscribe(response => {
+    this.userManagementService.loadUserFleet(status, parseInt(this.userId)).subscribe({
+      next: response => {
         // var objProcR = [];
         this.userFleetdataSource = response.data;
         // var objProcR = [];
@@ -811,7 +810,11 @@ export class SiteLayoutComponent implements OnInit {
         // this.vesselNames = 
         this.clear();
         (document.getElementById('collapseFleet') as HTMLElement).classList.remove("show");
-      });
+      },
+      error: (err) => {
+        console.log(err)
+      }
+    });
   }
 
   getvessels(ids) {
