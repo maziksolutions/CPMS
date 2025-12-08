@@ -11,6 +11,9 @@ import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
 import { LoaderService } from 'src/app/services/Loader.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { RightsModel } from '../../Models/page-rights';
+import { UserManagementService } from 'src/app/services/user-management.service';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 
 declare let Swal; declare var bootstrap: any;
 @Component({
@@ -36,7 +39,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   idKeyword: string = ''; groupId: number = 0; selectedGroup: any | undefined; selected: any; storeFilterDialog: boolean = false;
   myPlaceholder: string = 'Search By Group'; filterStores: any[] = []; selectedStore: any[] = []; filteredStoreList: any[] = [];
   keyword: string = ''; Categories: any[] = []; selectedCategory: number = 0; isEditDisabled: boolean = false;
-  mainItemKeyword: string = '';
+  mainItemKeyword: string = ''; vesselName: string; rights: any;
 
   ItemsHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Item Name', tooltip: 'Item Name', index: 1 },
@@ -51,7 +54,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   constructor(private fb: FormBuilder, private vesselService: VesselManagementService, private reqService: RequisitionService,
     private unitService: UnitmasterService, private swal: SwalToastService, private purchaseService: PurchaseMasterService,
     private authService: AuthStatusService, private route: Router, private loaderService: LoaderService,
-    private exportExcelService: ExportExcelService
+    private exportExcelService: ExportExcelService, private userService: UserManagementService
   ) { }
 
   ngOnInit() {
@@ -107,7 +110,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.loadTemplates(0)
     this.GetunitList()
     this.loadItemModifyColumn()
-    // this.loadCategory()
+    this.loadRights()
 
     if (templateId) {
       this.selectedTemplateId = parseInt(templateId)
@@ -140,6 +143,35 @@ export class PurchaseTemplatesComponent implements OnInit {
   get Tisfm() { return this.TemplateItemSearchForm.controls };
   get sfm() { return this.searchFormViewItem.controls };
 
+  loadRights() {
+    debugger
+    if (this.targetLoc == 'Vessel') {
+      this.vesselName = environment.vesselname;
+      this.rights = new RightsModel();
+      this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
+
+    }
+    else {
+      this.userService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.PurchaseTemplate).subscribe({
+        next: (response) => {
+          debugger
+          if (response.status) {
+            this.rights = response.data;
+          } else {
+            this.rights = new RightsModel();
+            this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+          }
+          if (!this.rights.viewRight) {
+            alert('you have no view right')
+            this.route.navigate(['welcome']);
+          }
+        },
+        error: (error) => {
+          console.log(error);
+        }
+      })
+    }
+  }
 
   //#region  Modify Columns
   loadItemModifyColumn() {

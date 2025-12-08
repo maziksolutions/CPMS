@@ -44,10 +44,10 @@
                             <a *ngIf="userName=='superit' && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
                             data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
                                 class="fas fa-trash text-danger"></i></a>
-                                <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                <a *ngIf="rights.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
                                 data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                     class="fas fa-trash-restore text-primary"></i></a>
-                                <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                <a *ngIf="rights.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
                                 data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
                                     class="fas fa-trash-restore text-primary"></i></a>
                     <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip"

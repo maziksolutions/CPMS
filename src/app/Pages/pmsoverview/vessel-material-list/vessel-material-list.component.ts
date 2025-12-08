@@ -11,7 +11,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
-import { moduleEnum, PurchaseLinkNavEnum } from '../../Shared/rights-enum';
+import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { RightsModel } from '../../Models/page-rights';
 import { SortEvent } from 'primeng/api';
 import { Subject } from 'rxjs';
@@ -217,7 +217,7 @@ export class VesselMaterialListComponent {
         this.rights = new RightsModel();
         this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
       } else {
-        this.userManagementService.checkAccessRight(moduleEnum.PURCHASE, PurchaseLinkNavEnum.materiallistVessel).subscribe({
+        this.userManagementService.checkAccessRight(moduleEnum.PURCHASE, pmsOverviewEnum.VesselMaterialList).subscribe({
           next: (response) => {
             if (response.status) {
               this.rights = response.data;
@@ -314,7 +314,7 @@ export class VesselMaterialListComponent {
     this.loadData(0);
   }
 
-    onFilter(event: any) {
+  onFilter(event: any) {
     this.filters = event.filters;
 
     this.filterData = this.sideNavService.filterData(this.fullDatasource, this.filters);
@@ -358,7 +358,7 @@ export class VesselMaterialListComponent {
     }
   }
 
-  loadData(status: number) {    
+  loadData(status: number) {
     this.selectedRfq = [];
 
     const storedKeyword = localStorage.getItem('searchKeyword');
@@ -417,7 +417,7 @@ export class VesselMaterialListComponent {
     }
     if (localStorage.getItem('toDate')) {
       this.ToDateDisplay = localStorage.getItem('toDate')
-    }else {
+    } else {
       this.ToDateDisplay = null
     }
     if (this.sfm.assignee.value == "-1") {
@@ -449,7 +449,7 @@ export class VesselMaterialListComponent {
             i.expectedDate = new Date(i.expectedDate)
         })
 
-      const storedFilters = localStorage.getItem('MRVHeaderFilterData');
+        const storedFilters = localStorage.getItem('MRVHeaderFilterData');
         if (storedFilters) {
           const parsedFilters = JSON.parse(storedFilters);
 
@@ -476,7 +476,7 @@ export class VesselMaterialListComponent {
             this.dt1._filter();
           }
         }
-       
+
       });
   }
 
@@ -686,9 +686,8 @@ export class VesselMaterialListComponent {
   }
 
   EditMaterialReceipt(MaterialData) {
-
-        const HeaderFilterData: Record<string, any> = {};
-
+    debugger
+    const HeaderFilterData: Record<string, any> = {};
     for (let key in this.filters) {
       const filterArr = this.filters[key];
 
@@ -718,7 +717,7 @@ export class VesselMaterialListComponent {
     } catch (e) {
       console.error("Failed to store MRVHeaderFilterData", e);
     }
-
+    debugger
     this.selectedMatId = [MaterialData.materialRecId]; // Replace existing with new one
     localStorage.setItem('selectedMatId', JSON.stringify(this.selectedMatId));
     this.route.navigate(['/pmsOverview/vesselMaterial', MaterialData.materialRecId]);
