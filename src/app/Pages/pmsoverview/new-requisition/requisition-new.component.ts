@@ -3821,8 +3821,9 @@ ENDSEC;`;
 
 
   UserByRole() {
-    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start')
-      .subscribe(response => {
+    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
+      next: response => {
+        console.log('userData :-', response.data);
         const users = response.data
         this.currentUser = users.filter(i => i.userId == this.userId)
         if (this.reqId) {
@@ -3853,76 +3854,86 @@ ENDSEC;`;
           this.FullNameUser = `${this.currentUser[0]?.designationRoles?.roleName} 
             (${this.currentUser[0]?.user.firstName} ${this.currentUser[0]?.user.lastName})`;
         }
-      })
+      },
+      error: (err) => {
+        console.log('UsersByRole Method error :-', err)
+      }
+    })
   }
 
   RightModal() {
+    console.log('ReqId :-', this.reqId)
+    this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition').subscribe({
+      next: response => {
+        console.log('WQ transition data :-', response.data)
+        this.wf.workQueueTransitionId.setValue('');
+        this.wf.assignee.setValue('');
+        this.wf.assigneeTransitionDate.setValue('');
+        this.wf.comment.setValue('');
+        this.WorkQueueTransition = []
+        this.WorkQueueTransApprove = []
+        this.WorkQueueTransCancel = []
+        this.WorkQueueTransCreate = []
+        this.WorkQueueTransReject = []
+        if (response.data.length == 0) {
+          this.lockAll = true;
+        } else {
+          response.data.forEach(item => {
 
-    this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition').subscribe(response => {
-      this.wf.workQueueTransitionId.setValue('');
-      this.wf.assignee.setValue('');
-      this.wf.assigneeTransitionDate.setValue('');
-      this.wf.comment.setValue('');
-      this.WorkQueueTransition = []
-      this.WorkQueueTransApprove = []
-      this.WorkQueueTransCancel = []
-      this.WorkQueueTransCreate = []
-      this.WorkQueueTransReject = []
-      if (response.data.length == 0) {
-        this.lockAll = true;
-      } else {
-        response.data.forEach(item => {
-
-          if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
-            this.ShowIcon = true;
-            this.ApproveRight = true;
-            this.WorkQueueTransApprove.push(item)
-          }
-          if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null
-            && item.userId == parseInt(this.userId)) {
-            this.WorkQueueTransCancel.push(item)
-            this.CancelRight = true;
-          }
-          if (item.action == "Manual" && item.isEditAllowed == true) {
-            this.WorkQueueTransition.push(item);
-            this.transationRight = true
-            if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
-              this.isAssigneeUser = true;
-          }
-          if (item.action == "Create" && item.isEditAllowed == true && item.rfqId != null
-            && item.userId == parseInt(this.userId) && item.reviewButton) {
-            this.ShowIcon = true;
-            if (item.rfqId) {
-              this.rfqId = item.rfqId
-            }
-            this.freezReq = item.currentPageUrl !== item.nextPageUrl
-          }
-          if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null
-            && item.userId == parseInt(this.userId) && item.reviewButton) {
-            this.WorkQueueTransCreate.push(item)
-            if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
+            if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
               this.ShowIcon = true;
-            if (this.ReqItems !== 1) {
-              this.TempItemIcon = true;
+              this.ApproveRight = true;
+              this.WorkQueueTransApprove.push(item)
             }
-            else if (this.requisitionFullData != null) {
-              if (this.requisitionFullData.pmOrderType.defaultOrderType.toLowerCase() == "service") {
+            if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null
+              && item.userId == parseInt(this.userId)) {
+              this.WorkQueueTransCancel.push(item)
+              this.CancelRight = true;
+            }
+            if (item.action == "Manual" && item.isEditAllowed == true) {
+              this.WorkQueueTransition.push(item);
+              this.transationRight = true
+              if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
+                this.isAssigneeUser = true;
+            }
+            if (item.action == "Create" && item.isEditAllowed == true && item.rfqId != null
+              && item.userId == parseInt(this.userId) && item.reviewButton) {
+              this.ShowIcon = true;
+              if (item.rfqId) {
+                this.rfqId = item.rfqId
+              }
+              this.freezReq = item.currentPageUrl !== item.nextPageUrl
+            }
+            if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null
+              && item.userId == parseInt(this.userId) && item.reviewButton) {
+              this.WorkQueueTransCreate.push(item)
+              if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
+                this.ShowIcon = true;
+              if (this.ReqItems !== 1) {
                 this.TempItemIcon = true;
               }
+              else if (this.requisitionFullData != null) {
+                if (this.requisitionFullData.pmOrderType.defaultOrderType.toLowerCase() == "service") {
+                  this.TempItemIcon = true;
+                }
+              }
+              this.ViewRFQButton = item.reviewButton
+              this.freezReq = item.currentPageUrl !== item.nextPageUrl
             }
-            this.ViewRFQButton = item.reviewButton
-            this.freezReq = item.currentPageUrl !== item.nextPageUrl
-          }
 
-          if (item.action == "Reject" && item.isEditAllowed == true && item.poMasterId == null
-            && item.userId == parseInt(this.userId) && item.rfqId == null && item.rejectFile == false) {
-            this.WorkQueueTransReject.push(item);
-            this.RejectRight = true
-          }
-          if (item.rejectFile == true) {
-            this.lockAll = true
-          }
-        })
+            if (item.action == "Reject" && item.isEditAllowed == true && item.poMasterId == null
+              && item.userId == parseInt(this.userId) && item.rfqId == null && item.rejectFile == false) {
+              this.WorkQueueTransReject.push(item);
+              this.RejectRight = true
+            }
+            if (item.rejectFile == true) {
+              this.lockAll = true
+            }
+          })
+        }
+      },
+      error: (err) => {
+        console.log('GetWorkFlowTranisitions Method error :-', err)
       }
     })
   }
