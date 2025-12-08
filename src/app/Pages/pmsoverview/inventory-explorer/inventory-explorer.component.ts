@@ -1353,15 +1353,15 @@ export class InventoryExplorerComponent {
       }
 
       else {
-        Swal.fire({
-          title: 'Are you sure?',
-          text: 'you want to items add to cart',
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
+        // Swal.fire({
+        //   title: 'Are you sure?',
+        //   text: 'you want to items add to cart',
+        //   icon: 'warning',
+        //   showCancelButton: true,
+        //   confirmButtonText: 'Yes',
+        //   cancelButtonText: 'No'
+        // }).then((result) => {
+        //   if (result.value) {
             let cartJson: any[] = [];
             this.selectionComponent?.forEach((item) => {
               cartJson.push({
@@ -1385,9 +1385,8 @@ export class InventoryExplorerComponent {
             });
 
           }
-        })
-
-      }
+       // })
+      //}
     }
     else {
       if (this.selection.length == null || this.selection.length == 0) {
@@ -1396,15 +1395,15 @@ export class InventoryExplorerComponent {
         return;
       }
       else {
-        Swal.fire({
-          title: 'Are you sure?',
-          text: 'you want to items add to cart',
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
+        // Swal.fire({
+        //   title: 'Are you sure?',
+        //   text: 'you want to items add to cart',
+        //   icon: 'warning',
+        //   showCancelButton: true,
+        //   confirmButtonText: 'Yes',
+        //   cancelButtonText: 'No'
+        // }).then((result) => {
+        //   if (result.value) {
             let cartJson: any[] = [];
 
             this.selection?.forEach((item) => {
@@ -1428,8 +1427,8 @@ export class InventoryExplorerComponent {
               }
             });
           }
-        })
-      }
+      //   })
+      // }
     }
   }
 
