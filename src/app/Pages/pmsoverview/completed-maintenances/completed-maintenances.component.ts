@@ -313,7 +313,9 @@ export class CompletedMaintenancesComponent implements OnInit {
   openModal(id) {
     $("#openModal").modal('show');
     this.getWorkOrder(id);
+    this.loadattachment(id,this.selectedStatus);
     this.getJsaDataByJoin(id);
+    // this.geta
     $("#openModalJSA").modal('hide');
   }
   openJSA(workOrderId) {
@@ -839,9 +841,10 @@ export class CompletedMaintenancesComponent implements OnInit {
       else {
         // this.workOrderDetails = [];
       }
-    });
-    this.loadattachment(id, this.selectedStatus);
+         this.loadattachment(id, this.selectedStatus);
     this.fillattachmenttype();
+    });
+ 
     // this.LoadWorkOrderSpares(id);
     // this.loadattachment(id);
 
