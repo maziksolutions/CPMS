@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -236,12 +236,15 @@ export class WorkflowService {
 
 
   //#region WorkQueueTransitionRole
-
   GetWorkFlowTranisitions(id: number, url: string, state: string, page: string): Observable<any> {
-    const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
-    return this.httpClient.get<any[]>(`${this.linkurl}GetWorkFlowTranisitions?Id=${id}&Url=${encodeURIComponent(url)}
-    &State=${encodeURIComponent(state)}&Page=${encodeURIComponent(page)}`, { headers: updatedHeaders });
-  }
+    const params = new HttpParams()
+      .set('Id', id)
+      .set('Url', url)
+      .set('State', state)
+      .set('Page', page);
+
+    return this.httpClient.get<any[]>(`${this.linkurl}GetWorkFlowTranisitions`, { params, headers: httpOptions.headers });
+  }  
 
   getWorkQueueTransitionRole(id, reqId): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
@@ -319,7 +322,10 @@ export class WorkflowService {
 
   //#region  User Roles
   UsersByRole(url, state): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}usersByRole?url=${url}&state=${state}`, httpOptions);
+    let params = new HttpParams()
+      .set('url', url)
+      .set('state', state);
+    return this.httpClient.get<any[]>(`${this.linkurl}usersByRole`, { headers: httpOptions.headers, params: params });
   }
   //#endregion
 
