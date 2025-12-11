@@ -366,7 +366,7 @@
                   <a class="dropdown-item" href="#">Auto New Requisition</a> -->
                       </div>
 <a type="button" class="accordion-btn collapsed px-2 m-r-1 dropdown-item"
-                          data-bs-toggle="tooltip" *ngIf="data.isEditable!=true" data-bs-placement="top" aria-label=""
+                          data-bs-toggle="tooltip" *ngIf="data.isEditable!=true && targetLoc=='Office'" data-bs-placement="top" aria-label=""
                           (click)="getEditModalHistory(data.vesselCertificateHistoryId)"><i
                             class="fas fa-edit text-primary"></i></a>
 
