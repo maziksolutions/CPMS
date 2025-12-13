@@ -177,10 +177,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     { name: 'CN', tooltip: 'Component Name', index: 2 },
     { name: 'SD', tooltip: 'Service Description', index: 3 },
     { name: 'Remarks', tooltip: 'Remarks', index: 4 },
-    { name: 'JD', tooltip: 'Job Description', index: 5 },
-    { name: 'Qty', tooltip: 'Quantity', index: 6 },
-    { name: 'Unit', tooltip: 'Unit', index: 7 },
-    { name: 'Job Remarks', tooltip: 'Job Remarks', index: 8 },
+    { name: 'LN', tooltip: 'Line Number', index: 5 },
+    { name: 'JD', tooltip: 'Job Description', index: 6 },
+    { name: 'Qty', tooltip: 'Quantity', index: 7 },
+    { name: 'Unit', tooltip: 'Unit', index: 8 },
+    { name: 'Job Remarks', tooltip: 'Job Remarks', index: 9 },
   ];
 
   displayServiceDialog: boolean = false; selectedJobs: any[]; Action: any; tempItems: number = 0; HitInput: string = "";
@@ -195,7 +196,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   ReqActionData: any[] = []; selectedReqLog: any; selectedAction: string = "Create"; purchaseTemplates: any[] = [];
   templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any; defects: any[] = [];
   hoveredPanel: 'left' | 'right' | '' = ''; defectDialog: boolean = false; selectedDefect: any[] = []; defectIds: string = '';
-  linkedDefects: any[] = []; linkedDefectDialog: boolean = false;
+  linkedDefects: any[] = []; linkedDefectDialog: boolean = false; attchmentTableName: string = '';
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -2150,7 +2151,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             if (this.reqId) {
               this.clearServiceForm();
               this.loadServiceType(0);
-
             }
           } else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
@@ -2172,7 +2172,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     }
   }
   clearServiceForm() {
-
     this.serviceTypeForm.controls.componentId.setValue('')
     this.serviceTypeForm.controls.serviceName.setValue('')
     this.serviceTypeForm.controls.serviceDesc.setValue('')
@@ -2194,7 +2193,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.isDeletedvalue = true
     }
     else {
-
       this.deletetooltip = 'Archive';
       if ((document.querySelector('.ServiceDeleteIcon') as HTMLElement) != null) {
         (document.querySelector('.ServiceDeleteIcon') as HTMLElement).classList.add("fa-trash", "text-danger");
@@ -2205,7 +2203,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
     this.requisitionService.getServiceType(status, this.reqId).subscribe(res => {
       if (res.status === true) {
-
         const dataWithExpansion = res.data.map((item) => {
           // Ensure each item in jobList has the isExpanded property
           item.jobList = item.jobList.map(job => ({ ...job, isExpanded: false }));
@@ -2229,10 +2226,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   isCheckboxSelected(id) {
-
     let index = this.selectedservice.indexOf(id);
     if (index === -1) {
-
       this.selectedservice.push(id);
     } else {
       this.selectedservice.splice(index, 1);
@@ -2353,7 +2348,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       }
     });
   }
-
 
   formatAccountCodeList(value: string | string[]): string {
     if (Array.isArray(value)) {
@@ -2874,42 +2868,47 @@ ENDSEC;`;
 
   //#region AttachmentItem 
   fillattachmenttype() {
-    this.typemasterService.getAttachmentTypes(0)
-      .subscribe(response => {
+    this.typemasterService.getAttachmentTypes(0).subscribe({
+      next: response => {
         if (response.status) {
           this.attachmenttypelist = response.data.filter(x => x.module == 'Purchase');
         } else {
           this.attachmenttypelist = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
-  openAttachmentItem(id, pageName, tableName) {
+  openAttachmentItem(id, pageName, tableName, isDeleted = false) {
+    debugger
+    if (isDeleted) return;
     this.GetItemId = id;
+    this.attchmentTableName = tableName;
     if (this.GetItemId !== 0 || this.GetItemId !== undefined) {
       this.loadItemAttachment(0, id, pageName, tableName);
-      $("#openAttachmentItem").modal('show');
       this.attachmentModalVisible = true;
       this.clearItemAttachmentfrm();
     }
   }
-
 
   CloseAttachmentItem() {
     this.myItemFiles = [];
     this.listItemOfFiles = [];
     this.atfm.attachmentTypeId.setValue('');
     this.atfm.description.setValue('');
-    this.atfm.attachment.setValue('');
-    $("#openAttachmentItem").modal('hide');
-
+    this.atfm.attachment.setValue('');   
+    if (this.attchmentTableName === 'tblPMRequisitions')
+      this.loadData(0)
+    else if (this.attchmentTableName === 'tblPmReqItems')
+      this.loadItemsData(0)
+    else if (this.attchmentTableName === 'tblPMReqServiceJobList')
+      this.loadServiceType(0)
   }
 
   loadAttachment(status: number) {
-
     const pageName = this.atfm.pageName.value
     const id = this.atfm.tablePkeyId.value
     const tableName = this.atfm.tableName.value
@@ -2917,7 +2916,6 @@ ENDSEC;`;
   }
 
   loadItemAttachment(status: number, id: number, pageName: string, tableName: string) {
-
     this.selectionattachment = []
     if (status == 1) {
       this.deletetooltip = 'UnArchive';
@@ -2927,7 +2925,6 @@ ENDSEC;`;
       }
     }
     else {
-
       this.deletetooltip = 'Archive';
       if ((document.querySelector('.fa-trash-restore') as HTMLElement) != null) {
         (document.querySelector('.fa-trash-restore') as HTMLElement).classList.add("fa-trash", "text-danger");
@@ -3821,8 +3818,9 @@ ENDSEC;`;
 
 
   UserByRole() {
-    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start')
-      .subscribe(response => {
+    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
+      next: response => {
+        console.log(response.data)
         const users = response.data
         this.currentUser = users.filter(i => i.userId == this.userId)
         if (this.reqId) {
@@ -3853,76 +3851,84 @@ ENDSEC;`;
           this.FullNameUser = `${this.currentUser[0]?.designationRoles?.roleName} 
             (${this.currentUser[0]?.user.firstName} ${this.currentUser[0]?.user.lastName})`;
         }
-      })
+      },
+      error: (err) => {
+        console.log(err)
+      }
+    })
   }
 
   RightModal() {
-
-    this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition').subscribe(response => {
-      this.wf.workQueueTransitionId.setValue('');
-      this.wf.assignee.setValue('');
-      this.wf.assigneeTransitionDate.setValue('');
-      this.wf.comment.setValue('');
-      this.WorkQueueTransition = []
-      this.WorkQueueTransApprove = []
-      this.WorkQueueTransCancel = []
-      this.WorkQueueTransCreate = []
-      this.WorkQueueTransReject = []
-      if (response.data.length == 0) {
-        this.lockAll = true;
-      } else {
-        response.data.forEach(item => {
-
-          if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
-            this.ShowIcon = true;
-            this.ApproveRight = true;
-            this.WorkQueueTransApprove.push(item)
-          }
-          if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null
-            && item.userId == parseInt(this.userId)) {
-            this.WorkQueueTransCancel.push(item)
-            this.CancelRight = true;
-          }
-          if (item.action == "Manual" && item.isEditAllowed == true) {
-            this.WorkQueueTransition.push(item);
-            this.transationRight = true
-            if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
-              this.isAssigneeUser = true;
-          }
-          if (item.action == "Create" && item.isEditAllowed == true && item.rfqId != null
-            && item.userId == parseInt(this.userId) && item.reviewButton) {
-            this.ShowIcon = true;
-            if (item.rfqId) {
-              this.rfqId = item.rfqId
-            }
-            this.freezReq = item.currentPageUrl !== item.nextPageUrl
-          }
-          if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null
-            && item.userId == parseInt(this.userId) && item.reviewButton) {
-            this.WorkQueueTransCreate.push(item)
-            if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
+    this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition').subscribe({
+      next: response => {
+        console.log(response.data)
+        this.wf.workQueueTransitionId.setValue('');
+        this.wf.assignee.setValue('');
+        this.wf.assigneeTransitionDate.setValue('');
+        this.wf.comment.setValue('');
+        this.WorkQueueTransition = []
+        this.WorkQueueTransApprove = []
+        this.WorkQueueTransCancel = []
+        this.WorkQueueTransCreate = []
+        this.WorkQueueTransReject = []
+        if (response.data.length == 0) {
+          this.lockAll = true;
+        } else {
+          response.data.forEach(item => {
+            if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
               this.ShowIcon = true;
-            if (this.ReqItems !== 1) {
-              this.TempItemIcon = true;
+              this.ApproveRight = true;
+              this.WorkQueueTransApprove.push(item)
             }
-            else if (this.requisitionFullData != null) {
-              if (this.requisitionFullData.pmOrderType.defaultOrderType.toLowerCase() == "service") {
+            if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null
+              && item.userId == parseInt(this.userId)) {
+              this.WorkQueueTransCancel.push(item)
+              this.CancelRight = true;
+            }
+            if (item.action == "Manual" && item.isEditAllowed == true) {
+              this.WorkQueueTransition.push(item);
+              this.transationRight = true
+              if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
+                this.isAssigneeUser = true;
+            }
+            if (item.action == "Create" && item.isEditAllowed == true && item.rfqId != null
+              && item.userId == parseInt(this.userId) && item.reviewButton) {
+              this.ShowIcon = true;
+              if (item.rfqId) {
+                this.rfqId = item.rfqId
+              }
+              this.freezReq = item.currentPageUrl !== item.nextPageUrl
+            }
+            if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null
+              && item.userId == parseInt(this.userId) && item.reviewButton) {
+              this.WorkQueueTransCreate.push(item)
+              if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
+                this.ShowIcon = true;
+              if (this.ReqItems !== 1) {
                 this.TempItemIcon = true;
               }
+              else if (this.requisitionFullData != null) {
+                if (this.requisitionFullData.pmOrderType.defaultOrderType.toLowerCase() == "service") {
+                  this.TempItemIcon = true;
+                }
+              }
+              this.ViewRFQButton = item.reviewButton
+              this.freezReq = item.currentPageUrl !== item.nextPageUrl
             }
-            this.ViewRFQButton = item.reviewButton
-            this.freezReq = item.currentPageUrl !== item.nextPageUrl
-          }
 
-          if (item.action == "Reject" && item.isEditAllowed == true && item.poMasterId == null
-            && item.userId == parseInt(this.userId) && item.rfqId == null && item.rejectFile == false) {
-            this.WorkQueueTransReject.push(item);
-            this.RejectRight = true
-          }
-          if (item.rejectFile == true) {
-            this.lockAll = true
-          }
-        })
+            if (item.action == "Reject" && item.isEditAllowed == true && item.poMasterId == null
+              && item.userId == parseInt(this.userId) && item.rfqId == null && item.rejectFile == false) {
+              this.WorkQueueTransReject.push(item);
+              this.RejectRight = true
+            }
+            if (item.rejectFile == true) {
+              this.lockAll = true
+            }
+          })
+        }
+      },
+      error: (err) => {
+        console.log(err)
       }
     })
   }
