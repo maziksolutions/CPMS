@@ -177,10 +177,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     { name: 'CN', tooltip: 'Component Name', index: 2 },
     { name: 'SD', tooltip: 'Service Description', index: 3 },
     { name: 'Remarks', tooltip: 'Remarks', index: 4 },
-    { name: 'JD', tooltip: 'Job Description', index: 5 },
-    { name: 'Qty', tooltip: 'Quantity', index: 6 },
-    { name: 'Unit', tooltip: 'Unit', index: 7 },
-    { name: 'Job Remarks', tooltip: 'Job Remarks', index: 8 },
+    { name: 'LN', tooltip: 'Line Number', index: 5 },
+    { name: 'JD', tooltip: 'Job Description', index: 6 },
+    { name: 'Qty', tooltip: 'Quantity', index: 7 },
+    { name: 'Unit', tooltip: 'Unit', index: 8 },
+    { name: 'Job Remarks', tooltip: 'Job Remarks', index: 9 },
   ];
 
   displayServiceDialog: boolean = false; selectedJobs: any[]; Action: any; tempItems: number = 0; HitInput: string = "";
@@ -195,7 +196,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   ReqActionData: any[] = []; selectedReqLog: any; selectedAction: string = "Create"; purchaseTemplates: any[] = [];
   templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any; defects: any[] = [];
   hoveredPanel: 'left' | 'right' | '' = ''; defectDialog: boolean = false; selectedDefect: any[] = []; defectIds: string = '';
-  linkedDefects: any[] = []; linkedDefectDialog: boolean = false;
+  linkedDefects: any[] = []; linkedDefectDialog: boolean = false; attchmentTableName: string = '';
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -2150,7 +2151,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
             if (this.reqId) {
               this.clearServiceForm();
               this.loadServiceType(0);
-
             }
           } else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
@@ -2172,7 +2172,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     }
   }
   clearServiceForm() {
-
     this.serviceTypeForm.controls.componentId.setValue('')
     this.serviceTypeForm.controls.serviceName.setValue('')
     this.serviceTypeForm.controls.serviceDesc.setValue('')
@@ -2194,7 +2193,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.isDeletedvalue = true
     }
     else {
-
       this.deletetooltip = 'Archive';
       if ((document.querySelector('.ServiceDeleteIcon') as HTMLElement) != null) {
         (document.querySelector('.ServiceDeleteIcon') as HTMLElement).classList.add("fa-trash", "text-danger");
@@ -2205,7 +2203,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
 
     this.requisitionService.getServiceType(status, this.reqId).subscribe(res => {
       if (res.status === true) {
-
         const dataWithExpansion = res.data.map((item) => {
           // Ensure each item in jobList has the isExpanded property
           item.jobList = item.jobList.map(job => ({ ...job, isExpanded: false }));
@@ -2229,10 +2226,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   isCheckboxSelected(id) {
-
     let index = this.selectedservice.indexOf(id);
     if (index === -1) {
-
       this.selectedservice.push(id);
     } else {
       this.selectedservice.splice(index, 1);
@@ -2353,7 +2348,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       }
     });
   }
-
 
   formatAccountCodeList(value: string | string[]): string {
     if (Array.isArray(value)) {
@@ -2874,42 +2868,47 @@ ENDSEC;`;
 
   //#region AttachmentItem 
   fillattachmenttype() {
-    this.typemasterService.getAttachmentTypes(0)
-      .subscribe(response => {
+    this.typemasterService.getAttachmentTypes(0).subscribe({
+      next: response => {
         if (response.status) {
           this.attachmenttypelist = response.data.filter(x => x.module == 'Purchase');
         } else {
           this.attachmenttypelist = [];
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: (error) => {
+        console.log(error);
+      }
+    })
   }
 
-  openAttachmentItem(id, pageName, tableName) {
+  openAttachmentItem(id, pageName, tableName, isDeleted = false) {
+    debugger
+    if (isDeleted) return;
     this.GetItemId = id;
+    this.attchmentTableName = tableName;
     if (this.GetItemId !== 0 || this.GetItemId !== undefined) {
       this.loadItemAttachment(0, id, pageName, tableName);
-      $("#openAttachmentItem").modal('show');
       this.attachmentModalVisible = true;
       this.clearItemAttachmentfrm();
     }
   }
-
 
   CloseAttachmentItem() {
     this.myItemFiles = [];
     this.listItemOfFiles = [];
     this.atfm.attachmentTypeId.setValue('');
     this.atfm.description.setValue('');
-    this.atfm.attachment.setValue('');
-    $("#openAttachmentItem").modal('hide');
-
+    this.atfm.attachment.setValue('');   
+    if (this.attchmentTableName === 'tblPMRequisitions')
+      this.loadData(0)
+    else if (this.attchmentTableName === 'tblPmReqItems')
+      this.loadItemsData(0)
+    else if (this.attchmentTableName === 'tblPMReqServiceJobList')
+      this.loadServiceType(0)
   }
 
   loadAttachment(status: number) {
-
     const pageName = this.atfm.pageName.value
     const id = this.atfm.tablePkeyId.value
     const tableName = this.atfm.tableName.value
@@ -2917,7 +2916,6 @@ ENDSEC;`;
   }
 
   loadItemAttachment(status: number, id: number, pageName: string, tableName: string) {
-
     this.selectionattachment = []
     if (status == 1) {
       this.deletetooltip = 'UnArchive';
@@ -2927,7 +2925,6 @@ ENDSEC;`;
       }
     }
     else {
-
       this.deletetooltip = 'Archive';
       if ((document.querySelector('.fa-trash-restore') as HTMLElement) != null) {
         (document.querySelector('.fa-trash-restore') as HTMLElement).classList.add("fa-trash", "text-danger");
@@ -3823,7 +3820,6 @@ ENDSEC;`;
   UserByRole() {
     this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
       next: response => {
-        console.log('userData :-', response.data);
         const users = response.data
         this.currentUser = users.filter(i => i.userId == this.userId)
         if (this.reqId) {
