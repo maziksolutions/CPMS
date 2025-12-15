@@ -244,7 +244,7 @@ export class WorkflowService {
       .set('Page', page);
 
     return this.httpClient.get<any[]>(`${this.linkurl}GetWorkFlowTranisitions`, { params, headers: httpOptions.headers });
-  }
+  }  
 
   getWorkQueueTransitionRole(id, reqId): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');

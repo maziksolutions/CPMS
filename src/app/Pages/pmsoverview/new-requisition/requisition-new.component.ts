@@ -3820,7 +3820,6 @@ ENDSEC;`;
   UserByRole() {
     this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
       next: response => {
-        console.log(response.data)
         const users = response.data
         this.currentUser = users.filter(i => i.userId == this.userId)
         if (this.reqId) {
@@ -3853,15 +3852,16 @@ ENDSEC;`;
         }
       },
       error: (err) => {
-        console.log(err)
+        console.log('UsersByRole Method error :-', err)
       }
     })
   }
 
   RightModal() {
+    console.log('ReqId :-', this.reqId)
     this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition').subscribe({
       next: response => {
-        console.log(response.data)
+        console.log('WQ transition data :-', response.data)
         this.wf.workQueueTransitionId.setValue('');
         this.wf.assignee.setValue('');
         this.wf.assigneeTransitionDate.setValue('');
@@ -3875,6 +3875,7 @@ ENDSEC;`;
           this.lockAll = true;
         } else {
           response.data.forEach(item => {
+
             if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
               this.ShowIcon = true;
               this.ApproveRight = true;
@@ -3928,7 +3929,7 @@ ENDSEC;`;
         }
       },
       error: (err) => {
-        console.log(err)
+        console.log('GetWorkFlowTranisitions Method error :-', err)
       }
     })
   }
