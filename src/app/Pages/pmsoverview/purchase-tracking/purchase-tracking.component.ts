@@ -94,7 +94,7 @@ export class PurchaseTrackingComponent implements OnInit {
   OrderType: any; AssigneeValue: number; workflow: number; isAnyIcon: boolean = false; selectedRequisitionIds: number[] = [];
   emailForm: FormGroup; emailDialog: boolean = false; showCcBccFields = false; maxDate: string = '';
   fromDateDisplay: string | null; ToDateDisplay: string | null; categoryDisplay: string; AssigneeDisplay: string;
-  HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = []; rights: any;
+  HazCriDisplay: string | null; fullDatasource: any[] = []; filteredData: any[] = []; rights: RightsModel;
   searchKeyword: string; columnName: string = ''; keyword: any; Departments: any; TypeDataDisplay: string;
 
   constructor(private workflowservice: WorkflowService, private elRef: ElementRef, private authStatusService: AuthStatusService,
@@ -164,12 +164,11 @@ export class PurchaseTrackingComponent implements OnInit {
       emailContent: ['', Validators.required],
     });
 
-
+    this.loadRights();
     this.loadRequisitionTrackModifyColumn();
     this.LoadDepartment();
     this.loadFleetVessels();
     this.LoadOrdertype();
-    this.loadRights();
 
     this.searchForm.valueChanges.subscribe(values => {
       localStorage.setItem('fromDate', values.fromDate);
@@ -244,13 +243,34 @@ export class PurchaseTrackingComponent implements OnInit {
         this.Departments = response.data;
       })
   }
+  UserByRole(onComplete?: () => void) {
+    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
+      next: (response) => {
+        debugger
+        const users = response.data;
+        const currentUser = users.find(i => i.userId == this.userId);
+
+        if (currentUser.user.site === 'Vessel') {
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
+        } else {
+          this.rights.addRight = this.rights.deleteRight = this.rights.importRight = false;
+          this.rights.viewRight = this.rights.ammendRight = true;
+        }
+
+        if (onComplete) {
+          onComplete();
+        }
+      },
+      error: (error) => console.error(error)
+    });
+  }
   loadRights() {
     debugger
     if (this.targetLoc == 'Vessel') {
       this.vesselName = environment.vesselname;
       this.rights = new RightsModel();
-      this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
-
+      this.UserByRole(() => {
+      });
     }
     else {
       this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.RequisitionTracking).subscribe({

@@ -488,35 +488,50 @@ export class RequisitionListComponent implements OnInit {
       }
     }
   }
-
-  loadRights() {
-    debugger
+  UserByRole(onComplete?: () => void) {
+    this.wfService.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
+      next: (response) => {
+        const users = response.data;
+        const currentUser = users.find(i => i.userId == this.userId);
+        if (currentUser.user.site === 'Vessel') {
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
+        } else {
+          this.rights.addRight = this.rights.deleteRight = this.rights.importRight = false;
+          this.rights.viewRight = this.rights.ammendRight = true;
+        }
+        if (onComplete) {
+          onComplete();
+        }
+      },
+      error: (error) => console.error(error)
+    });
+  }
+  loadRights() {    
     if (this.targetLoc == 'Vessel') {
       this.rights = new RightsModel();
-      this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
+      this.UserByRole(() => {
+      });
     }
     else {
       this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.Requisitionslist).subscribe({
-        next: (response) => {
-          debugger
+        next: (response) => {          
           if (response.status) {
-            this.rights = response.data;
-
-            //Check Work Flow Start Rights
+            this.rights = response.data;           
             if (this.workflow == 1) {
-              this.requisitionService.getWorkFlowRights().subscribe((x) => {
-                if (x.status) {
-
-                  this.rights.addRight = x.data.isCreateAllowed;
-                  this.rights.deleteRight = x.data.isDeleteAllowed;
-                } else {
-                  this.rights.addRight = false;
-                  this.rights.deleteRight = false;
+              this.requisitionService.getWorkFlowRights().subscribe({
+                next: (x) => {
+                  if (x.status) {
+                    this.rights.addRight = x.data.isCreateAllowed;
+                    this.rights.deleteRight = x.data.isDeleteAllowed;
+                  } else {
+                    this.rights.addRight = false;
+                    this.rights.deleteRight = false;
+                  }
+                },
+                error: (error) => {
+                  console.log(error);
                 }
-              }, (error) => {
-                console.log(error);
               })
-              //End Work Flow code.
             }
           } else {
             this.rights = new RightsModel();

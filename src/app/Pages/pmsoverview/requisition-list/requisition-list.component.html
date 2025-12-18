@@ -37,26 +37,26 @@
             (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search" aria-label=""><i
               class="fa fa-solid fa-eraser"></i></a>
 
-          <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
+          <a *ngIf="rights.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
             pTooltip="Add Requisition" tooltipPosition="bottom" (click)="AddRequisition()" data-bs-target=""
             aria-expanded="true" aria-controls=""><i class="fas fa-plus text-primary"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='0'   && searchForm.get('assignee')?.value == userId 
-          || rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
+          <a *ngIf="rights.deleteRight && docStatus.value=='0'   && searchForm.get('assignee')?.value == userId 
+          || rights.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
             class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top"
             pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='1' && searchForm.get('assignee')?.value == userId"
+          <a *ngIf="rights.deleteRight && docStatus.value=='1' && searchForm.get('assignee')?.value == userId"
             class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top"
             pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
               class="fas fa-trash-restore text-primary"></i></a>
 
-          <a *ngIf="rights?.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
+          <a *ngIf="rights.deleteRight && docStatus.value=='2' && searchForm.get('assignee')?.value == userId"
             class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top"
             pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
               class="fas fa-trash-restore text-primary"></i></a>
 
-          <div class="dropdown" *ngIf="rights?.importRight">
+          <div class="dropdown" *ngIf="rights.importRight">
             <a class="px-2 m-r-1" type="button" id="dropdownMenuButton" pTooltip="Export Excel" tooltipPosition="top"
               data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fas fa-file-excel text-success"></i></a>

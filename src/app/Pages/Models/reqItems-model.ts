@@ -14,7 +14,7 @@ export class ReqItemsModel {
     lpp: number;
     lpd: number;
     aq: number;
-    unit: number;
+    unit: string;
     uc: number;
     qu: number;
     dt: string;
