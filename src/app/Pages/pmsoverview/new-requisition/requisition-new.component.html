@@ -1398,7 +1398,6 @@
               </div>
               <div class="modal-header">
                 <h5 class="modal-title">{{isEditMode == false ?'Add Services':'Edit Services'}}</h5>
-
               </div>
               <form (ngSubmit)="onSubmit()" [formGroup]="serviceTypeForm">
                 <div class="modal-body mt-0 scrollbar-visible">
@@ -1416,7 +1415,6 @@
                         </select>
                       </fieldset>
                     </div>
-
                     <label class="col-sm-1 col-form-label py-0 font-small-3" for="serviceName">Service
                       Name</label>
                     <div class="col-sm-5">
@@ -1437,16 +1435,12 @@
                       <input type="text" class="form-control form-small" formControlName="remarks" placeholder="Remarks"
                         required>
                     </div>
-
                   </div>
                   <div class="row g-3 mb-3">
-
                   </div>
                   <hr>
-
                   <a class="btn btn-primary mb-3" type="button" (click)="addJob()"><i class="fas fa-plus"></i>
                     Add</a>
-
                   <div formArrayName="jobList">
                     <div class="scrollable-container ps-2 pe-2">
                       <div *ngFor="let job of jobListControls; let i = index" class="row" [formGroupName]="i">
@@ -1486,7 +1480,6 @@
                 <div class="modal-footer">
                   <button type="submit" class="btn btn-primary me-1" aria-label=""
                     [disabled]="serviceTypeForm.invalid || !serviceTypeForm.dirty">Submit</button>
-
                 </div>
               </form>
             </div>
@@ -1609,8 +1602,17 @@
           <tr>
             <th style="width: 50px;"></th>
             <th style="width: 50px;">#</th>
-            <th pSortableColumn="jobDescription" pResizableColumn pTooltip="Job Description" tooltipPosition="top">
-              <div class="p-d-flex p-jc-between p-ai-center" *ngIf="isServiceColumnVisible('JD')">
+            <th pSortableColumn="lineNo" pResizableColumn pTooltip="Line Number" tooltipPosition="top"
+              style="width: 50px;" *ngIf="isServiceColumnVisible('LN')">
+              <div class="p-d-flex p-jc-between p-ai-center">
+                LN
+                <p-columnFilter type="text" field="lineNo" display="menu"></p-columnFilter>
+                <p-sortIcon field="lineNo"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="jobDescription" pResizableColumn pTooltip="Job Description" tooltipPosition="top"
+              *ngIf="isServiceColumnVisible('JD')">
+              <div class="p-d-flex p-jc-between p-ai-center">
                 JD
                 <p-columnFilter type="text" field="jobDescription" display="menu"></p-columnFilter>
                 <p-sortIcon field="jobDescription"></p-sortIcon>
@@ -1650,54 +1652,26 @@
             <td>
               <a class="" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Attachment"
                 data-bs-original-title="Filter" aria-label=""
-                (click)="openAttachmentItem(jobs.jobId,'Purchase Requisition Job Service','tblPMReqServiceJobList')">
+                (click)="openAttachmentItem(jobs.jobId,'Purchase Requisition Job Service','tblPMReqServiceJobList',jobs.isDeleted)">
                 <i class="fas fa-paperclip"
                   [ngClass]="{'text-primary': jobs.attachmentLength > 0, 'text-secondary': jobs.attachmentLength == 0}"></i>
               </a>
             </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.jobDescription}}" tooltipPosition="left"
-              *ngIf="isServiceColumnVisible('JD')">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" [(ngModel)]="jobs.jobDescription">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{jobs.jobDescription ?? '-'}}
-                </ng-template>
-              </p-cellEditor>
+            <td pTooltip="{{jobs.lineNo}}" tooltipPosition="left" *ngIf="isServiceColumnVisible('LN')">
+              <span [ngClass]="{'red': jobs.isDeleted}" [innerHTML]="jobs.lineNo"></span>
             </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.qty}}" tooltipPosition="left"
-              *ngIf="isServiceColumnVisible('Qty')">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" [(ngModel)]="jobs.qty">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{jobs.qty ?? '-'}}
-                </ng-template>
-              </p-cellEditor>
+            <td pTooltip="{{jobs.jobDescription}}" tooltipPosition="left" *ngIf="isServiceColumnVisible('JD')">
+              <span [ngClass]="{'red': jobs.isDeleted}" [innerHTML]="jobs.jobDescription"></span>
             </td>
-            <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{jobs.unit}}" tooltipPosition="left"
-              *ngIf="isServiceColumnVisible('Unit')">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" [(ngModel)]="jobs.unit">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{jobs.unit ?? '-'}}
-                </ng-template>
-              </p-cellEditor>
+            <td pTooltip="{{jobs.qty}}" tooltipPosition="left" *ngIf="isServiceColumnVisible('Qty')">
+              <span [ngClass]="{'red': jobs.isDeleted}" [innerHTML]="jobs.qty"></span>
+            </td>
+            <td pTooltip="{{jobs.unit}}" tooltipPosition="left" *ngIf="isServiceColumnVisible('Unit')">
+              <span [ngClass]="{'red': jobs.isDeleted}" [innerHTML]="jobs.unit"></span>
             </td>
             <td [ngClass]="{'red': jobs.isDeleted}" pTooltip="{{jobs.remarks}}" tooltipPosition="left"
               *ngIf="isServiceColumnVisible('Job Remarks')">
-              <p-cellEditor>
-                <ng-template pTemplate="input">
-                  <input pInputText type="text" [(ngModel)]="jobs.remarks">
-                </ng-template>
-                <ng-template pTemplate="output">
-                  {{jobs.remarks ?? '-'}}
-                </ng-template>
-              </p-cellEditor>
+              <span [ngClass]="{'red': jobs.isDeleted}" [innerHTML]="jobs.remarks ?? '-'"></span>
             </td>
           </tr>
         </ng-template>
