@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -119,10 +119,20 @@ export class ShipmasterService {
 
 
   // New Code 03.09.2025
-  GetComponentBySpareId1(shipSpareId: number, pageNumber: number, pageSize: number, inventoryName: any, vesselId: any) {
-    return this.httpClient.get<any[]>(`${this.linkurl}componentBySpareId1/${shipSpareId}/${pageNumber}/${pageSize}/${inventoryName}/${vesselId}`, httpOptions);
-  }
+  // GetComponentBySpareId1(shipSpareId: number, pageNumber: number, pageSize: number, inventoryName: any, vesselId: any) {
+  //   return this.httpClient.get<any[]>(`${this.linkurl}componentBySpareId1/${shipSpareId}/${pageNumber}/${pageSize}/${inventoryName}/${vesselId}`, httpOptions);
+  // }
 
+   GetComponentBySpareId1(shipSpareId: number, pageNumber: number, pageSize: number, inventoryName: any, vesselId: any) {    
+    const params = new HttpParams()
+      .set('ShipSpareId', shipSpareId.toString())
+      .set('InventoryName', inventoryName)
+      .set('PageNumber', pageNumber.toString())
+      .set('VesselId', vesselId.toString())
+      .set('PageSize', pageSize.toString());
+    return this.httpClient.get<any>(this.linkurl + 'componentBySpareId1/', { params })
+      .pipe(catchError(this.handleError));
+  }
 
   // OLD Code 03.09.2025
   GetComponentBySpareId(shipSpareId): Observable<any> {
