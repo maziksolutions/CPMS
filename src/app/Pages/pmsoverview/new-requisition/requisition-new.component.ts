@@ -3891,13 +3891,28 @@ ENDSEC;`;
   MultiTempItempAdd() {
     if (this.tempItemsStore.length > 0) {
       let data = this.tempItemsStore
-      this.requisitionService.multiAddTempItems(data)
-        .subscribe(() => {
-          this.getReqData(this.reqId);
-          this.CloseTempItems();
-          this.CloseGroupTempItems();
-          this.loadItemsData(0)
-        });
+      this.loaderService.setLoadingStatus(true)
+      this.requisitionService.multiAddTempItems(data).subscribe({
+        next: (res) => {
+          this.loaderService.setLoadingStatus(false)
+          // 🟢 SUCCESS
+          if (res.success) {
+            this.swal.success(res.message || 'Temp items added successfully.');
+            this.getReqData(this.reqId);
+            this.CloseTempItems();
+            this.CloseGroupTempItems();
+            this.loadItemsData(0)
+            return;
+          }
+          // 🟡 BUSINESS / VALIDATION ERROR (200 OK)
+          this.swal.warning(res.message || 'Unable to process request.');
+        },
+        error: (err) => {
+          this.loaderService.setLoadingStatus(false)
+          console.log(err)
+          this.swal.error(err?.error?.message || 'Something went wrong. Please try again later.');
+        }
+      });
     }
     else {
       this.swal.error('No items have been added.');

@@ -494,8 +494,8 @@ export class RequisitionService {
 
   //#region TempItem
 
-  multiAddTempItems(jobType: any[]): Observable<string> {
-    return this.httpClient.post<string>(`${this.linkurl}multiAddTempItem/`, jobType, httpOptions);
+  multiAddTempItems(jobType: any[]): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}multiAddTempItem/`, jobType, httpOptions);
   }
 
   approveTempItems(items: any[]): Observable<string> {
