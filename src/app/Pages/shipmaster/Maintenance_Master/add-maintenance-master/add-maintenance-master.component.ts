@@ -1874,7 +1874,10 @@ CloseProcedureReferenceModal(){
   this.filteredDocumentReference=[];
   $("#openModalProcedureReference").modal('hide');
 }
-
+formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/\/\*-/g, '<br>');
+}
 //#endregion
 
 

@@ -1642,9 +1642,9 @@
     <td>
       {{data.procedure}}
     </td>
-    <td pTooltip="{{data.description}}"
-              tooltipPosition="bottom">
-      {{data.description}}
+    <td pTooltip="{{ formatRemarks(data.description) }}"
+              tooltipPosition="bottom" [innerHTML]="formatRemarks(data.description)">
+      
     </td>
   </tr>
 </ng-template>
@@ -1705,9 +1705,8 @@
     <td>
       {{data.procedure}}
     </td>
-    <td pTooltip="{{data.description}}"
-              tooltipPosition="bottom">
-      {{data.description}}
+     <td pTooltip="{{ formatRemarks(data.description) }}"
+              tooltipPosition="bottom" [innerHTML]="formatRemarks(data.description)">
     </td>
   </tr>
 </ng-template>
@@ -1768,9 +1767,8 @@
     <td>
       {{data.reference}}
     </td>
-    <td pTooltip="{{data.description}}"
-              tooltipPosition="bottom">
-      {{data.description}}
+     <td pTooltip="{{ formatRemarks(data.description) }}"
+              tooltipPosition="bottom" [innerHTML]="formatRemarks(data.description)">
     </td>
   </tr>
 </ng-template>
@@ -1831,9 +1829,9 @@
     <td>
       {{data.reference}}
     </td>
-    <td pTooltip="{{data.description}}"
-              tooltipPosition="bottom">
-      {{data.description}}
+    <td pTooltip="{{ formatRemarks(data.description) }}"
+              tooltipPosition="bottom" [innerHTML]="formatRemarks(data.description)">
+      
     </td>
   </tr>
 </ng-template>
