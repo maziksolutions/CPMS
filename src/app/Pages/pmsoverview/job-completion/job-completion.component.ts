@@ -674,11 +674,11 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
   submitattachmentfrm(form: any) {
  
     if (this.WorkOrderId == 0) {
-      this.swal.error('Firstly please add (select) the maintenance ');
+      this.swal.error('Please add (select) the maintenance ');
       return;
     }
     if (this.myFiles.length === 0 && this.fileUrl==undefined){
-      this.swal.error('Firstly please add attachment ');
+      this.swal.error('Please add attachment ');
       return;
     }
     let formValues = form.value;
@@ -736,31 +736,30 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
       .subscribe(response => {
         if (response.status) {
 
-          var attachmentTypeRequired;
-          if (this.RiskAssessmentToggle == true) {
-            attachmentTypeRequired = 'RISK ASSESMENT' + ',';
-          }
-          if (this.SafetyToggle == true) {
-            attachmentTypeRequired += 'SAFETY CHECKLIST' + ',';
-          }
-          if (this.CompanyApprovalToggle == true) {
-            attachmentTypeRequired += 'COMPANY APPROVAL' + ',';
-          }
-          if (this.TechFormToggle == true) {
-            attachmentTypeRequired += 'TECH FORM' + ',';
-          }
-          if (this.ManagementOfChangeAttachment == true) {
-            attachmentTypeRequired += 'MANAGEMENT OF CHANGE' + ',';
-          }
-          if (this.IsPhotoMandatoryToggle == true) {
-            attachmentTypeRequired += 'PHOTOS' + ',';
-          }
-
-          if (attachmentTypeRequired != null && attachmentTypeRequired != undefined) {
-            this.attachmenttypelist = response.data.filter(x => attachmentTypeRequired.split(',').includes(x.attachmentTypeName));
-          }
-          else
-            this.attachmenttypelist = response.data;
+          // var attachmentTypeRequired='';
+          // if (this.RiskAssessmentToggle == true) {
+          //   attachmentTypeRequired = 'RISK ASSESMENT' + ',';
+          // }
+          // if (this.SafetyToggle == true) {
+          //   attachmentTypeRequired += 'SAFETY CHECKLIST' + ',';
+          // }
+          // if (this.CompanyApprovalToggle == true) {
+          //   attachmentTypeRequired += 'COMPANY APPROVAL' + ',';
+          // }
+          // if (this.TechFormToggle == true) {
+          //   attachmentTypeRequired += 'TECH FORM' + ',';
+          // }
+          // if (this.ManagementOfChangeAttachment == true) {
+          //   attachmentTypeRequired += 'MANAGEMENT OF CHANGE' + ',';
+          // }
+          // if (this.IsPhotoMandatoryToggle == true) {
+          //   attachmentTypeRequired += 'PHOTOS' + ',';
+          // }
+          // if (attachmentTypeRequired != null && attachmentTypeRequired != undefined && attachmentTypeRequired != '') {
+          //   this.attachmenttypelist = response.data.filter(x => attachmentTypeRequired.toLowerCase().split(',').includes(x.attachmentTypeName.toLowerCase()));
+          // }
+          // else
+         this.attachmenttypelist = response.data;
 
         } else {
           this.attachmenttypelist = [];
