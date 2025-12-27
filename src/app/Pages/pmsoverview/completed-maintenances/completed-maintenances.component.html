@@ -52,6 +52,8 @@
             <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top"
               pTooltip="Excel" tooltipPosition="bottom" formControlName="excel" (click)="generateExcel()"
               aria-label=""><i class="fas fa-file-excel"></i></a>
+              <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
+           (click)="showDialog()"><i class="fas fa-columns"></i></a>
           </div>
         </form>
       </div>
@@ -74,7 +76,7 @@
                           <p-sortIcon field="action"></p-sortIcon> -->
             </div>
           </th>
-          <th pSortableColumn="vesselName" pResizableColumn>
+          <th pSortableColumn="vesselName" pResizableColumn *ngIf="isColumnVisible('VesselName')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Vessel
               <!-- <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter> -->
@@ -88,62 +90,62 @@
                           <p-sortIcon field="workOrderNo"></p-sortIcon>
                         </div>      
                       </th> -->
-          <th pSortableColumn="jobCode" pResizableColumn>
+          <th pSortableColumn="jobCode" pResizableColumn *ngIf="isColumnVisible('Job Number')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Job Number
               <p-sortIcon field="jobCode"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="jobName" pResizableColumn>
+          <th pSortableColumn="jobName" pResizableColumn *ngIf="isColumnVisible('Maintenance')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Maintenance
               <!-- <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="jobName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="shipComponentName" pResizableColumn>
+          <th pSortableColumn="shipComponentName" pResizableColumn *ngIf="isColumnVisible('Component')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Component
               <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="shipComponentName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="parentComponentName" pResizableColumn>
+          <th pSortableColumn="parentComponentName" pResizableColumn *ngIf="isColumnVisible('Parent Component')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Parent Component
               <!-- <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="parentComponentName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="plannedDate" pResizableColumn>
+          <th pSortableColumn="plannedDate" pResizableColumn *ngIf="isColumnVisible('Planned Date')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Planned Date
               <!-- <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter> -->
               <p-sortIcon field="plannedDate"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="intervalSort" pResizableColumn>
+          <th pSortableColumn="intervalSort" pResizableColumn *ngIf="isColumnVisible('Frequency & Interval')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Frequency & Interval
               <!-- <p-columnFilter type="text" field="intervalSort" display="menu"></p-columnFilter> -->
               <p-sortIcon field="intervalSort"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="positionName" pResizableColumn>
+          <th pSortableColumn="positionName" pResizableColumn *ngIf="isColumnVisible('Responsibility')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Responsibility
               <!-- <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter> -->
               <p-sortIcon field="positionName"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="completionDate" pResizableColumn>
+          <th pSortableColumn="completionDate" pResizableColumn *ngIf="isColumnVisible('Completion Date')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Completion Date
               <!-- <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter> -->
               <p-sortIcon field="completionDate"></p-sortIcon>
             </div>
           </th>
-          <th pSortableColumn="nonRoutine" pResizableColumn>
+          <th pSortableColumn="nonRoutine" pResizableColumn *ngIf="isColumnVisible('Maintenance Type')">
             <div class="p-d-flex p-jc-between p-ai-center">
               Maintenance Type
               <!-- <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter> -->
@@ -164,41 +166,41 @@
               type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal" aria-expanded="false"><i
                 class="fas fa-edit"></i></a>
           </td>
-          <td>
+          <td *ngIf="isColumnVisible('VesselName')">
             {{data.vesselName}}
           </td>
-          <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+          <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Job Number')">
             <span>{{data.jobCode}}</span>
           </td>
-          <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+          <td pTooltip="{{data.jobName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Maintenance')">
             <span>{{data.jobName}}</span>
           </td>
-          <td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom">
+          <td pTooltip="{{data.shipComponentName}} - {{getCode(data.shipComponentCode)}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Component')">
             {{data.shipComponentName}}
             - {{getCode(data.shipComponentCode)}}
           </td>
-<td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom">
+<td pTooltip="{{data.parentComponentName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Parent Component')">
             <span>{{data.parentComponentName}}</span>
           </td>
 
           <!-- <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
                         <span>{{data.shipComponentName}}</span>
                     </td> -->
-          <td>
+          <td  *ngIf="isColumnVisible('Planned Date')">
             {{data.plannedDate | date:'dd-MMM-yyyy'}}
           </td>
-          <td>
+          <td *ngIf="isColumnVisible('Frequency & Interval')">
             {{data.frequency>0?(data.frequency+' '+data.frequencyType):''}} {{(data.frequency>0 &&
             data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+'
             '+data.alternateFrequencyType):''}}
           </td>
-          <td>
+          <td *ngIf="isColumnVisible('Responsibility')">
             {{data.positionName}}
           </td>
-          <td>
+          <td *ngIf="isColumnVisible('Completion Date')">
             {{data.completionDate | date:'dd-MMM-yyyy'}}
           </td>
-          <td>
+          <td *ngIf="isColumnVisible('Maintenance Type')">
             {{data.nonRoutine!=true?'Routine':'Non-Routine'}}
           </td>
 
@@ -1746,3 +1748,45 @@
     </div>
   </div>
 </div>
+
+
+ <p-dialog header="Modify Columns" [(visible)]="displayDialog" [draggable]="false" [modal]="true"
+[style]="{ width: '50%' }">
+<!-- Dialog content goes here -->
+<div class="dialog-content">
+    <div class="column-grid">
+         <p-table *ngIf="displayDialog == true" [value]="modifiycolumnList" [rowHover]="true" [scrollable]="false" [resizableColumns]="true" responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="false">
+
+            <ng-template pTemplate="header">
+                <tr style="background-color: #1c3451; color: #fff;">
+                    <th pResizableColumn>Column Name</th>
+                    <th pResizableColumn>Show</th>
+                </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-data>
+                <tr>
+                    <td>
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input pInputText type="text" [(ngModel)]="data.columnName">
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{data.columnName}}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td>
+                        <input class="form-check-input" type="checkbox" [checked]="data.visible == true"
+                        [(ngModel)]="data.visible">
+                    </td>          
+                </tr>
+            </ng-template>
+        </p-table> 
+
+    </div>
+</div>
+<p-footer>
+    <button class="btn btn-primary text-white form-small m-r-5" (click)="updateSave()">Submit</button>
+</p-footer>
+</p-dialog>

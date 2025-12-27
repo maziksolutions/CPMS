@@ -645,6 +645,14 @@ export class ShipmasterService {
       .pipe(catchError(this.handleError));
   }
 
+DefectModifyColumn(userId, tableName, HeaderName): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetDefectModifyColumn/${userId}/${tableName}`,
+      { headers: new HttpHeaders().set('HeaderName', JSON.stringify(HeaderName)) });
+  }
+    updateDefectModifyColumn(VendorColumn: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}updateDefectModifyColumn/`, VendorColumn, httpOptions);
+  }
+  
   getOverdueDefectList(formData: any): Observable<any> {
     formData.vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any>(this.linkurl + 'overdueDefectList', { params: formData })
@@ -992,6 +1000,16 @@ export class ShipmasterService {
     return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderListBySP?PageNumber=${formData.pageNumber}
       &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SortField=${formData.sortField}&SortOrder=${formData.sortOrder}`, httpOptions);
   }
+
+MaintenanceHistoryModifyColumn(userId, tableName, HeaderName): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetMaintenanceHistoryModifyColumn/${userId}/${tableName}`,
+      { headers: new HttpHeaders().set('HeaderName', JSON.stringify(HeaderName)) });
+  }
+
+updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}updateMaintenanceHistoryModifyColumn/`, VendorColumn, httpOptions);
+  }
+
   MaintenanceHistorySearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&ClosedAsOverdue=${formData.closedAsOverdue}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ColumnName=${formData.columnName}&SearchText=${formData.searchText}`, httpOptions);

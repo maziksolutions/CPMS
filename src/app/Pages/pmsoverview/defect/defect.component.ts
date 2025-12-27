@@ -78,6 +78,7 @@ export class DefectComponent {
   date: any;
   flagDefectPostpone;
   defectAttachmentfrm: FormGroup;
+  excelName:any;
   //#region  Select Component   
 
   selectVessel: string[] = [];
@@ -188,7 +189,9 @@ export class DefectComponent {
 
   first: number = 0;
   posponeUsers: any;
-
+displayDialog: boolean = false;
+  HeaderName: string[] = ['VesselName', 'Reference', 'Status', 'Defect Category', 'Defect Classification', 'Reason/Cause', 'Ship Component', 'BDD', 'Identified Date', 'Target Date','Rectified Date','Assigned To','Shore Assistence Required'];
+  modifiycolumnList: any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
   }
@@ -301,6 +304,7 @@ export class DefectComponent {
       this.VesselId = environment.vesselId;
       this.vesselName = environment.vesselname;
       this.loadDefectData(0);
+      this.loadDefectModifyColumn();
       this.isMultiSelectDisable = true;
     }
     else {
@@ -343,6 +347,7 @@ export class DefectComponent {
       this.loadReasonMasterofDefect();
       this.loadUsers();
       this.loadDefectData(0);
+      this.loadDefectModifyColumn();
     }
     else if (tab == 'tab6') {
       this.selectionDefectPostpone = [];
@@ -667,6 +672,7 @@ export class DefectComponent {
     }
     this.page = 1; this.currentPage = 0;
     this.loadDefectData(0);
+    this.loadDefectModifyColumn();
   }
 
 
@@ -924,6 +930,52 @@ export class DefectComponent {
       });
   }
   exportAsXLSXDefect(data: any[]): void {
+    this.excelName = 'Defect Management';
+    if(this.defectForm.controls.significant.value=='Significant'){
+      this.excelName = 'Defect Management (Significants)';
+    }
+    if(this.defectForm.controls.significant.value=='Critical'){
+      this.excelName = 'Defect Management (Criticals)';
+    }
+    if(this.defectForm.controls.significant.value=='Both'){
+      this.excelName = 'Defect Management (Significants & Criticals)';
+    }
+
+    if(this.defectForm.controls.dueStatus.value=='OverDue'){
+      this.excelName = 'Defect Management (OverDue)';
+    }
+     if(this.defectForm.controls.dueStatus.value=='Not OverDue'){
+      this.excelName = 'Defect Management (Not OverDue)';
+    }
+
+if(this.defectForm.controls.significant.value=='Significant' && this.defectForm.controls.dueStatus.value=='OverDue')
+{
+  this.excelName = 'Defect Management (Significants & OverDue)';
+}
+if(this.defectForm.controls.significant.value=='Critical' && this.defectForm.controls.dueStatus.value=='OverDue')
+{
+  this.excelName = 'Defect Management (Criticals & OverDue)';
+}
+if(this.defectForm.controls.significant.value=='Both' && this.defectForm.controls.dueStatus.value=='OverDue')
+{
+  this.excelName = 'Defect Management (Significants & Criticals , OverDue)';
+}
+
+if(this.defectForm.controls.significant.value=='Significant' && this.defectForm.controls.dueStatus.value=='Not OverDue')
+{
+  this.excelName = 'Defect Management (Significants & Not OverDue)';
+}
+if(this.defectForm.controls.significant.value=='Critical' && this.defectForm.controls.dueStatus.value=='Not OverDue')
+{
+  this.excelName = 'Defect Management (Criticals & Not OverDue)';
+}
+if(this.defectForm.controls.significant.value=='Both' && this.defectForm.controls.dueStatus.value=='Not OverDue')
+{
+  this.excelName = 'Defect Management (Significants & Criticals , Not OverDue)';
+}
+
+
+
     data = data.map(item => ({
       VesselName: item.vesselName, DefectNumber: item.defectNumber, Description: item.defectDescription, Reason: item.reasonName,
       ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
@@ -936,7 +988,7 @@ export class DefectComponent {
 
       delete item.defectId, delete item.isDeleted, delete item.vesselId
     })
-    this.exportExcelService.exportAsExcelFile(data, 'Defect Management', 'Defect Management');
+    this.exportExcelService.exportAsExcelFile(data, this.excelName, this.excelName);
     this.ngxUiLoaderService.stop();
   }
 
@@ -1721,6 +1773,45 @@ export class DefectComponent {
     }
 
   }
+
+//#region Customize Column
+
+showDialog() {
+    this.displayDialog = true;
+    let tableName = 'tblDefect';
+    let HeaderName = this.HeaderName;
+    this.shipmasterService.DefectModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
+      .subscribe(response => {
+        this.modifiycolumnList = response.data;
+        this.displayDialog = true;
+      });
+  }
+
+ updateSave() {
+    this.shipmasterService.updateDefectModifyColumn(this.modifiycolumnList).subscribe(result => {
+      this.swal.success('Data has been updated successfully.');
+      this.displayDialog = false;
+      this.loadDefectModifyColumn();
+      // this.loadFleetVessels();
+    })
+  }
+
+loadDefectModifyColumn() {
+    let tableName = 'tblDefect';
+    let HeaderName = this.HeaderName;
+    this.shipmasterService.DefectModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
+      .subscribe(response => {
+        this.modifiycolumnList = response.data;
+      });
+
+  }
+
+isColumnVisible(columnName: string): boolean {
+    const column = this.modifiycolumnList?.find(column => column.columnName === columnName && column.visible == true);
+    return !!column;
+  }
+//#endregion
+
 
 }
 
