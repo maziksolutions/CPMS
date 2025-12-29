@@ -45,8 +45,8 @@
                         (click)="ClearSearch(searchInput,openStatus)" data-bs-original-title="Search" aria-label=""><i
                             class="fa fa-solid fa-eraser"></i></a>
 
-                    <a class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add Requisition"
-                        tooltipPosition="bottom" data-bs-target="" href="/pmsOverview/RequisitionsNew"
+                    <a *ngIf="rights.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
+                        pTooltip="Add Requisition" tooltipPosition="bottom" href="/pmsOverview/RequisitionsNew"
                         aria-expanded="true" aria-controls=""><i class="fas fa-plus text-primary"></i></a>
 
                     <a class="px-1 m-r-0" type="button" tooltipPosition="bottom" pTooltip="Export Excel"

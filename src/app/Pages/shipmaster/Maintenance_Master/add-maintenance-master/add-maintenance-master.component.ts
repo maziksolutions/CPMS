@@ -93,6 +93,12 @@ export class AddMaintenanceMasterComponent implements OnInit {
   sparePageTotal: any;
   atttachmentTotal: any;
   flagAttach: number;
+safetyProcedures:any;
+operationalProcedures:any;
+procedureReferences:any;documentReferences:any;
+filteredSafetyProcedure:any[];
+filteredOperationalProcedure:any[];filteredScheduleReference:any[];
+filteredDocumentReference:any[];
   constructor(private fb: FormBuilder, private router: Router, private route: ActivatedRoute, private unitmasterService: UnitmasterService,
     private pmsService: PmsgroupService, private userManagementService: UserManagementService, public typemasterservice: TypemasterService,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private shipmasterService: ShipmasterService,
@@ -356,22 +362,34 @@ export class AddMaintenanceMasterComponent implements OnInit {
         if (response.status) {
 
           if (response.data.safetyProcedure != '' && response.data.safetyProcedure != null)
+          {
             safetyProcedure = response.data.safetyProcedure;
+          this.safetyProcedures = response.data.safetyProcedure;
+          }
           else
             safetyProcedure = null;
 
           if (response.data.operationalProcedure != '' && response.data.operationalProcedure != null)
+          {
             operationalProcedure = response.data.operationalProcedure;
+          this.operationalProcedures = response.data.operationalProcedure;
+          }
           else
             operationalProcedure = null;
 
           if (response.data.procedureReference != '' && response.data.procedureReference != null)
+          {
             procedureReference = response.data.procedureReference;
+          this.documentReferences = response.data.procedureReference;
+          }
           else
             procedureReference = null;
 
           if (response.data.documentReference != '' && response.data.documentReference != null)
+          {
             documentReference = response.data.documentReference;
+          this.procedureReferences = response.data.documentReference;
+          }
           else
             documentReference = null;
 
@@ -1393,6 +1411,7 @@ export class AddMaintenanceMasterComponent implements OnInit {
     this.unitmasterService.getSafetyProcedures(0)
       .subscribe(response => {
         if (response.status) {
+          
           this.safetyProcedureData = response.data;
           var objSafety = [];
           this.selectSafetyProc = [];
@@ -1786,5 +1805,80 @@ export class AddMaintenanceMasterComponent implements OnInit {
   getLink(Id) {
     return `${btoa(Id)}`;
   }
+
+
+//#region Safety Procedure popup
+
+openModalSafetyProcedure() {
+    $("#openModalSafetyProcedure").modal('show');
+
+const procedureIds = this.safetyProcedures
+    .split(',')
+    .map(id => Number(id.trim()));
+
+  this.filteredSafetyProcedure = this.safetyProcedureData.filter(item =>
+    procedureIds.includes(item.procedureId)
+  );
+  }
+
+
+CloseSafetyProcedureModal(){
+  this.filteredSafetyProcedure=[];
+  $("#openModalSafetyProcedure").modal('hide');
+}
+
+openModalOperationalProcedure() {
+    $("#openModalOperationalProcedure").modal('show');
+const procedureIds = this.operationalProcedures
+    .split(',')
+    .map(id => Number(id.trim()));
+
+  this.filteredOperationalProcedure = this.operationalProcData.filter(item =>
+    procedureIds.includes(item.shipProcedureId)
+  );
+  }
+
+CloseOperationalProcedureModal(){
+  this.filteredOperationalProcedure=[];
+  $("#openModalOperationalProcedure").modal('hide');
+}
+
+openModalScheduleReference() {
+    $("#openModalScheduleReference").modal('show');
+const procedureIds = this.procedureReferences
+    .split(',')
+    .map(id => Number(id.trim()));
+
+  this.filteredScheduleReference = this.documentReferenceData.filter(item =>
+    procedureIds.includes(item.referenceId)
+  );
+  }
+
+CloseScheduleReferenceModal(){
+  this.filteredScheduleReference=[];
+  $("#openModalScheduleReference").modal('hide');
+}
+
+
+openModalProcedureReference() {
+    $("#openModalProcedureReference").modal('show');
+const procedureIds = this.documentReferences
+    .split(',')
+    .map(id => Number(id.trim()));
+  this.filteredDocumentReference = this.procedureReferenceData.filter(item =>
+    procedureIds.includes(item.shipReferenceId)
+  );
+  }
+
+CloseProcedureReferenceModal(){
+  this.filteredDocumentReference=[];
+  $("#openModalProcedureReference").modal('hide');
+}
+formatRemarks(remarks: string): string {
+  if (!remarks) return '';
+  return remarks.replace(/\/\*-/g, '<br>');
+}
+//#endregion
+
 
 }

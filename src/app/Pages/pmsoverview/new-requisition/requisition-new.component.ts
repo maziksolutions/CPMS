@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectorRef, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Table } from 'primeng/table';
@@ -34,6 +34,7 @@ import { OrderRefDirectPopUpComponent } from './Common/order-ref-direct-pop-up/o
 import { OrderRefPopUpComponent } from './Common/order-ref-pop-up/order-ref-pop-up.component';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { DocViewerComponent } from './Common/doc-viewer/doc-viewer.component';
+import { VendorService } from 'src/app/services/vendor.service';
 
 declare var $: any;
 declare let Swal, PerfectScrollbar: any;
@@ -78,24 +79,26 @@ export interface Port {
   providers: [DialogService]
 })
 export class RequisitionNewComponent implements OnInit, OnDestroy {
-  @ViewChild('ActionEventLogTable') ActionEventLogTable !: Table; makers: any;
-  flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
-  @ViewChild('fileInputs') fileInput: ElementRef;
+  @ViewChild('ActionEventLogTable') ActionEventLogTable !: Table;
   @ViewChild('tableWrapper', { static: false }) tableWrapper!: ElementRef;
-  RequisitionForm: FormGroup; serviceTypeForm: FormGroup; jobListForm: FormGroup; isRequisitionApproved: boolean = false;
-  temporaryNumber: any; AddTempItemSpare: FormGroup; AddTempItemStore: FormGroup; TempItemRejectForm: FormGroup;
-  TempStoreItemRejectForm: FormGroup; SpareAddRejectForm: FormGroup; StoreAddRejectForm: FormGroup; GroupAddForm: FormGroup;
-
-  serviceObject: any = {}; isEditMode = false; leftTableDataSource: any[] = []; selectedLeftTableItems: any[] = [];
-  rightTableDataSource: any[] = []; selectedRightTableItems: any[] = []; dt2: Table; itemDataSource: any[];
-  selectedItems: any[]; AttachlistwithID: any; dt3: Table; selectedItemIndex: number = -1; listViewItems: any;
-  spareItemDataSource: any[]; storeItemDataSource: any[]; attachmentdataSource: any[]; selectionattachment: any[];
-  dt4: Table; dialogDisplay: boolean = false; isUserChange: boolean = false; codeAccount: any; ReqData: any;
-  fileToUpload: File; fileUrl; myFiles: string[] = []; listOfFiles: any[] = []; FileName: string = "Choose file";
-  fileList: File[] = []; requisitionWithIDAutoSave: any; attachmenttypelist: any; myPlaceholder: string = 'Select Port/Country';
-  tempGroupItemPlaceHolder = 'Select Group Name'; PlaceholderSpare: string = 'Search Spare Item';
-  PlaceholderSpareHierarchy: string = 'Search Hierarchy'; PlaceholderComponent: string = 'Search Ship Component';
-  PlaceholderStore: string = 'Search Store Item';
+  @ViewChild('spareAutoRef') spareAutoRef: any; filteredShipSpares: any[];
+  componentsList: any[] = []; childComponentsList: any[] = [];
+  spareAssemblyList: any[] = []; shipSpareList: any[] = [];
+  MaxDetaildisplay: any = false; makers: any; tableVisible: boolean = true;
+  flag; pkey: number = 0; deletetooltip: any; reqData: FormGroup; orderReferenceType: any;
+  @ViewChild('fileInputs') fileInput: ElementRef; RequisitionForm: FormGroup; serviceTypeForm: FormGroup;
+  jobListForm: FormGroup; isRequisitionApproved: boolean = false; temporaryNumber: any; AddTempItemSpare: FormGroup;
+  AddTempItemStore: FormGroup; TempItemRejectForm: FormGroup; TempStoreItemRejectForm: FormGroup; SpareAddRejectForm: FormGroup;
+  StoreAddRejectForm: FormGroup; GroupAddForm: FormGroup; serviceObject: any = {}; isEditMode = false;
+  leftTableDataSource: any[] = []; selectedLeftTableItems: any[] = []; dt1: Table; rightTableDataSource: any[] = [];
+  selectedRightTableItems: any[] = []; dt2: Table; itemDataSource: any[]; selectedItems: any[]; AttachlistwithID: any;
+  dt3: Table; selectedItemIndex: number = -1; listViewItems: any; spareItemDataSource: any[]; storeItemDataSource: any[];
+  attachmentdataSource: any[]; selectionattachment: any[]; dt4: Table; dialogDisplay: boolean = false; isUserChange: boolean = false;
+  codeAccount: any; ReqData: any; fileToUpload: File; fileUrl; myFiles: string[] = []; listOfFiles: any[] = [];
+  FileName: string = "Choose file"; fileList: File[] = []; requisitionWithIDAutoSave: any; attachmenttypelist: any;
+  myPlaceholder: string = 'Select Port/Country'; tempGroupItemPlaceHolder = 'Select Group Name';
+  PlaceholderSpare: string = 'Search Spare Item'; PlaceholderSpareHierarchy: string = 'Search Hierarchy';
+  PlaceholderComponent: string = 'Search Ship Component'; PlaceholderStore: string = 'Search Store Item';
 
   portList: Port[] | undefined; filteredPorts: string | undefined = ''; selectedPort: any | undefined;
   targetLoc: any; displayValue: string = ''; saveValue: string = ''; deliveryForm: FormGroup; attachmentfrm: FormGroup; Priority: any;
@@ -106,17 +109,19 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   finalHeader: string; finallyHeader: any; requisitionFullData: any; documentHeader: string; filteredOrderTypes: any
   itemData: any[] = []; pageNumber = 1; cartItemId: string = ''; itemdata: any; serviceTypeDataSource: any[];
   location = environment.location; items: ReqItemsModel[] = []; headabb: string; headCode: string; GetItemId: any; userData: any;
-  myItemFiles: any[] = []; fileItemToUpload: File; fileItemUrl; listItemOfFiles: any[] = []; fileItemList: File[] = [];
-  modalTarget: string = ''; modal: string = ''; displayDialog: boolean = false; showRobPopUp: boolean = false;
-  dataStockReconciliation: any[] = []; type: any; updateAttachment: boolean = false; updateAttachmentName: any;
-  updateAttachmentDescription: any; updateAttachmentTypeId: any; selectedGroup: any | undefined; filteredGroups: string | undefined = '';
-  GroupList: Group[] | undefined; selectGroup: any; savedIds: string = ''; unitmasterlist: any; descriptionData: any[] = [];
-  isDescription: boolean = false; itemrows: number = 20; rights: any; AutoSaveEditDisabled: boolean = false; fileDes: string;
-  AccountCodeList: any; selectedIds: any; selectedGroups: any; selectedComIds: any; selectedComponentIds: any; vesselId: any;
-  Itemflag: number = 0; serviceflag: number = 0; selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any;
+  myItemFiles: any[] = []; fileItemToUpload: File; fileItemUrl; listItemOfFiles: any[] = [];
+  fileItemList: File[] = []; modalTarget: string = ''; attchmentTableName: string = '';
+  modal: string = ''; displayDialog: boolean = false; showRobPopUp: boolean = false; dataStockReconciliation: any[] = []; type: any
+  updateAttachment: boolean = false; updateAttachmentName: any; updateAttachmentDescription: any;
+  updateAttachmentTypeId: any; selectedGroup: any | undefined; filteredGroups: string | undefined = ''; GroupList: Group[] | undefined;
+  selectGroup: any; savedIds: string = ''; unitmasterlist: any; descriptionData: any[] = []; isDescription: boolean = false;
+  itemrows: number = 20; rights: any; AutoSaveEditDisabled: boolean = false; fileDes: string; AccountCodeList: any; selectedIds: any;
+  selectedGroups: any; selectedComIds: any; selectedComponentIds: any; vesselId: any; Itemflag: number = 0; serviceflag: number = 0;
+  selectedservice: any[] = []; isDeletedvalue: boolean = false; selectedAccountCode: any; MaxDetailstatus: any;
+  showSimplePopup: boolean = false; filePathData: any; viewer: string | null = 'pdf'; filePath: string; rawUrl: string;
+  imageLoading = false; showTimeline: boolean = false; pdfUrl: SafeResourceUrl | null = null;
   scrollHeight: string = ''; rowsPerPageOptions: number[] = [200, 400, 600, 1000]; itemPageNumber: number = 0; itemRow: number = 200;
-  ItemPaginationForm: FormGroup; departmentlist: any[]; FitlerDetailLineData: string = 'all'; MaxDetailstatus: any;
-  showTimeline: boolean = false;
+  ItemPaginationForm: FormGroup; departmentlist: any[]; FitlerDetailLineData: string = 'all';
 
   HeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Attachments', tooltip: 'Attachments', index: 1 },
@@ -140,19 +145,18 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     { name: 'Remarks', tooltip: 'Remarks', index: 19 },
   ];
 
-  modifiycolumnList: any; WorkQueueTransition: any; WorkQueueTransitionRole: any; WorkFlowForm: FormGroup; selected: any; userName: string;
-  userFulldata: any; RequisitionLog: any; ApproveRight: boolean = false; RejectRight: boolean = false; CancelRight: boolean = false;
-  WorkQueueTransManual: any[] = []; HideTransationAfterManual: boolean = false; transationRight: boolean = false; workflow: number;
-  ViewRFQButton: boolean = false; DraftIconView: boolean = false; ReviewIcon: boolean = false; ApproveIcon: boolean = false;
-  RejectIcon: boolean = false; DocHeader: number; TempHeaderView: boolean = false; FinalHeaderView: boolean = false;
-  WorkQueueTransApprove: any[] = []; WorkQueueTransReject: any[] = []; ShowTransationAction: boolean = false; WorkQueueTransAction: any[];
-  HideTransationBeforeManual: boolean = true; WorkQueueTransCancel: any[] = []; AssigneeDateHide: boolean = true; ActionStatus: any;
-  WQTransitiondata: any; GetTranstion: any[]; ShowUserName: boolean = false; DescriptionName: any; WorkQueueTransCreate: any[] = [];
-  RTOFileshow: boolean = false; ViewRFQPage: boolean = false; vesselName: string; TempItemsForm: FormGroup; TempStoreItemsForm: FormGroup;
-  tempItemsStore: any[] = []; officeItemApprovel: any[]; ReqItems: number; WQTTargetData: any; CreateRFQTargetDate: string;
+  modifiycolumnList: any; WorkQueueTransition: any; WorkQueueTransitionRole: any; fullTransitionRole: any; WorkFlowForm: FormGroup;
+  selected: any; userName: string; userFulldata: any; RequisitionLog: any; ApproveRight: boolean = false; RejectRight: boolean = false;
+  CancelRight: boolean = false; transationRight: boolean = false; ViewRFQButton: boolean = false; DraftIconView: boolean = false;
+  ReviewIcon: boolean = false; ApproveIcon: boolean = false; RejectIcon: boolean = false; workflow: number; DocHeader: number;
+  TempHeaderView: boolean = false; FinalHeaderView: boolean = false; ShowTransationAction: boolean = false; WorkQueueTransAction: any[];
+  AllWorkQuoueTransition: any[] = []; AssigneeDateHide: boolean = true; ActionStatus: any; WQTransitiondata: any;
+  GetTranstion: any[]; ShowUserName: boolean = false; DescriptionName: any; RTOFileshow: boolean = false; ViewRFQPage: boolean = false;
+  vesselName: string; TempItemsForm: FormGroup; TempStoreItemsForm: FormGroup; tempItemsStore: any[] = []; officeItemApprovel: any[];
+  ReqItems: number; WQTTargetData: any; CreateRFQTargetDate: string; ItemspageNumber: number = 0; Itemspage: number = 1;
+  Itemsrows: number = 20; ItemsearchForm: FormGroup; MaxAssigneedate: string; undisabled: boolean = false;
 
-  ItemspageNumber: number = 0; Itemspage: number = 1; Itemsrows: number = 20; ItemsearchForm: FormGroup; MaxAssigneedate: string;
-  undisabled: boolean = false; selectedComp: { componentId: number, componentCode: string }[] = [];
+  selectedComp: { componentId: number, componentCode: string }[] = [];
   selectedShipComp: { shipComponentId: number, shipComponentName: string }[] = [];
   selectedShipSpareAssembly: { shipSpareAssemblyId: number, spareAssembly: string }[] = [];
   selectedHierarchy: { componentId: number, componentCode: string }[] = [];
@@ -189,14 +193,14 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   currentPage: number = 1; pageTotal: number = 0; totalRecords: number = 0; filteredData: any[] = [];
   pageSizeOptions: number[] = [20, 50, 100]; fullData: any; selectedComponentItems: any[] = []; currentIds: string = '';
   pageSize: number = 20; totalItems: number = 0; purchaseUrl: string; fullItemsDatasource: any[] = []; filterItemsData: any[] = [];
-  filterPageTotal: number = 0; tableVisible: boolean = true; isTemplateSelected: boolean = false;
+  filterPageTotal: number = 0; isTemplateSelected: boolean = false; isWorkflowLoaded: boolean = false;
 
   ExistTempItem: boolean = false; TempFilterData: any; selectedExistItem: any[]; TempExist: boolean = false; ExistItemValue: any[] = [];
-  MaxDetaildisplay: any = false; TempAddRight: any; CategoryType: any; fullTransitionRole: any; Actionshow: boolean = false;
+  TempAddRight: any; CategoryType: any; Actionshow: boolean = false; linkedDefects: any[] = []; linkedDefectDialog: boolean = false;
   ReqActionData: any[] = []; selectedReqLog: any; selectedAction: string = "Create"; purchaseTemplates: any[] = [];
   templateItems: TemplateItemsModel[] = []; templateList: any[] = []; templateId: any; defects: any[] = [];
   hoveredPanel: 'left' | 'right' | '' = ''; defectDialog: boolean = false; selectedDefect: any[] = []; defectIds: string = '';
-  linkedDefects: any[] = []; linkedDefectDialog: boolean = false; attchmentTableName: string = '';
+
 
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private sideNavService: SideNavService, private cdr: ChangeDetectorRef,
     private router: Router, private purchaseService: PurchaseMasterService, private swal: SwalToastService, private zone: NgZone,
@@ -379,7 +383,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     this.WorkFlowForm.get('assignee')?.valueChanges.subscribe(selectedOption => {
       this.updateCommentValidator(selectedOption);
     });
-
   }
 
   get wf() { return this.WorkFlowForm.controls }
@@ -390,6 +393,46 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   get Isfm() { return this.ItemsearchForm.controls };
   get Ipfm() { return this.ItemPaginationForm.controls };
 
+  get canEditBase(): boolean {
+    return !this.freezReq && !this.lockAll && !this.isAssigneeUser;
+  }
+  get isArchiveMode(): boolean {
+    return this.deletetooltip === 'Archive';
+  }
+  get isUnArchiveMode(): boolean {
+    return this.deletetooltip === 'UnArchive';
+  }
+  get canAmend(): boolean {
+    return this.rights?.ammendRight && this.canEditBase;
+  }
+  get canAddItems(): boolean {
+    return this.canAmend && this.isArchiveMode && !this.requisitionFullData?.requisitionReview;
+  }
+  get canAddTempItems(): boolean {
+    if (!this.canAmend) return false;
+    if (this.targetLoc !== 'Vessel') return false;
+    if (this.ReqItems !== 1) return false;
+
+    return (
+      (this.CategoryType?.toLowerCase() === 'store' &&
+        this.TempAddRight?.includes('Create Requisition Temporary Store Allow')) ||
+      (this.CategoryType?.toLowerCase() === 'spare' &&
+        this.TempAddRight?.includes('Create Requisition Temporary Spare Allow'))
+    );
+  }
+  get canApproveTempOffice(): boolean {
+    if (!this.canEditBase && !this.isArchiveMode) return false;
+    if (this.targetLoc !== 'Office') return false;
+    if (this.ReqItems !== 1) return false;
+
+    return (!this.TempItemIcon || this.tempItems > 0);
+  }
+  get canRejectTempOffice(): boolean {
+    return this.canApproveTempOffice;
+  }
+  get canDeleteItems(): boolean {
+    return this.canAmend && !this.requisitionFullData?.requisitionReview && (this.isArchiveMode || this.isUnArchiveMode);
+  }
   loadTemplates(vesselId) {
     this.requisitionService.GetPurchaseTemplates(vesselId).subscribe({
       next: (res) => {
@@ -405,7 +448,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   ngAfterViewInit() {
     if (this.targetLoc == 'Vessel') {
       this.vesselId = environment.vesselId;
-      this.loadData(0);
       this.loadTemplates(this.vesselId)
     }
     else {
@@ -440,11 +482,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     } else {
       commentControl?.setValidators([Validators.required]);
     }
-
     commentControl?.updateValueAndValidity();
   }
-
-
 
   openAction(data) {
     this.selectedReqLog = data;
@@ -479,7 +518,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   generateActionExcel() {
-
     if (!this.ReqActionData || this.ReqActionData.length === 0) {
       this.swal.info('No data to Export');
       return;
@@ -498,7 +536,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
 
   exportActionAsXLSX(data: any[]): void {
-
     function formatDate(dateString: string): string {
       const date = new Date(dateString);
       const day = date.getDate().toString().padStart(2, '0');
@@ -516,10 +553,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       'Log Date Time (UTC)': item.addedDate !== null ? formatDate(item.addedDate) : '',
       'Added By/ Modified By': item.userName,
     }))
-
     this.exportExcelService.exportAsExcelFile(Showdata, 'Action Event Log', 'Action Event Log');
   }
-
 
   loadRemarks(id) {
     this.remarkList = []
@@ -531,12 +566,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
   }
   checkAttachment() {
     this.purchaseService.getmattachment(0, 'Purchase Requisition', this.reqId, 'tblPMRequisitions').subscribe(res => {
-
       const hasData = res.status === true && res.data.length > 0
       this.attachment = hasData;
-      // this.attachmentAvailableSubject.next(hasData);
-
-      // this.attachmentAvailable$
     })
   }
   loadMaker() {
@@ -559,8 +590,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     if (this.targetLoc == 'Vessel') {
       this.vesselName = environment.vesselname;
       this.rights = new RightsModel();
-      this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
-
     }
     else {
       this.userService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.RequisitionsNew).subscribe({
@@ -714,7 +743,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       // this.LoadDepartment();
       this.LoadDepartmentWithoutReqId();
       this.GetunitList();
-      this.UserByRole()
+      this.initializeWorkflow()
     }
   }
 
@@ -1224,7 +1253,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.selectedAccountCode = requisitionData.accountCodeList
         this.defectIds = requisitionData.defectIds
 
-        this.UserByRole()
+        this.initializeWorkflow()
         this.checkAttachment()
 
         // Set approval statuses without workflow
@@ -1977,7 +2006,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         lpp: item.lpp || 0,
         lpd: item.lpd || 0,
         aq: item.aq || 0,
-        unit: item.unit || 0,
+        unit: this.getUnitValue(item.unit),
         uc: item.uc || 0,
         qu: item.qu || 0,
         dt: item.dt || '',
@@ -2214,10 +2243,8 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
         this.displayJobListsColumn();
 
         if (this.workflow == 1 && this.serviceTypeDataSource.length > 0) {
-          // this.AssigeenRight();
           this.ShowUserName = true;
         }
-        // this.UserByRole();
       }
       else {
         this.serviceTypeDataSource = []
@@ -2355,7 +2382,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     }
     return value;
   }
-
+  getUnitValue(value: any): string {
+    return value === null || value === undefined || value === '' || value === 'null'
+      ? '0'
+      : String(value);
+  }
   autoSave(partName: string, updatedData?: any): void {
     if (partName == 'header') {
       debugger
@@ -2420,7 +2451,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
               lpp: item.lpp || 0,
               lpd: item.lpd || 0,
               aq: item.aq || 0,
-              unit: item.unit || 0,
+              unit: this.getUnitValue(item.unit),
               uc: item.uc || 0,
               qu: item.qu || 0,
               dt: item.dt || '',
@@ -2565,13 +2596,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       }
     }
     else if (partName == 'items' && updatedData) {
-
       if (this.reqId) {
         const itemToSend = {
           ...updatedData,
           vesselId: this.selectedVesselId
         };
-
         this.requisitionService.addItemsDataList([itemToSend], this.orderReferenceType).subscribe({
           next: res => {
             if (res.message == "All items added")
@@ -2586,7 +2615,6 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       }
     }
   }
-
   GetunitList() {
     this.unitmasterservice.GetunitList(0)
       .subscribe(response => {
@@ -2594,177 +2622,10 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       });
   }
 
-  //#region  Approvel Requisition Start
-  sendApprove() {
-    this.requisitionService.sendApprove(this.reqId)
-      .subscribe(response => {
-        if (response.message != undefined) {
-          this.swal.error('After saving the data, proceed with the approval.')
-        }
-        if (response.message == undefined) {
-
-          this.approvestatus = response.data.approvedReq;
-          this.swal.success('Successfully sent for approval.')
-          this.router.navigate(['/Requisition/Requisitionslist']);
-        }
-      });
-  }
-
-
-  FinalApprove(form: any, Action) {
-    if (this.workflow == 1) {
-      if (form.value.assignee == "" || form.value.assignee == null && form.value.workQueueTransitionId == "" || form.value.workQueueTransitionId == null) {
-        this.ActionStatus = Action;
-        this.wf.workQueueTransitionId.setValue('');
-        this.wf.assignee.setValue('');
-        this.wf.departmentId.setValue('0');
-        this.wf.assigneeTransitionDate.setValue(this.formatDate(new Date().toString()));
-        this.wf.comment.setValue('');
-        this.WorkQueueTransitionRole = [];
-        this.HideTransationAfterManual = false;
-        this.HideTransationBeforeManual = false;
-        this.ShowTransationAction = true;
-        this.AssigneeDateHide = false;
-        this.undisabled = false
-      }
-
-      if (Action === 'Approved') {
-        if (this.requisitionFullData != null) {
-          this.requisitionService.getItemsCheckUnitAndQty(this.reqId, this.requisitionFullData.pmOrderType.defaultOrderType)
-            .subscribe(response => {
-              if (response.data == 1) {
-                if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
-                  this.swal.error("Please Check the item's unit or required quantity.");
-                } else {
-                  this.swal.error("Please Check the service job's unit or required quantity.");
-                }
-                this.ReviewCloseModal()
-                return;
-              }
-              else if (response.data === -1) {
-                if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
-                  this.swal.error("No item lines have been added. Please add items.")
-                } else {
-                  this.swal.error("No Services have been added. Please add Services.")
-                }
-                this.ReviewCloseModal()
-                return;
-              } else {
-                const uniqueData = Array.from(new Map(this.WorkQueueTransApprove.map(item => [item.workQueueTransitionId, item])).values());
-                this.WorkQueueTransAction = uniqueData;
-                $('#transit').modal('show');
-              }
-            })
-        }
-      }
-      if (Action === 'Rejected') {
-        const uniqueData = Array.from(new Map(this.WorkQueueTransReject.map(item => [item.workQueueTransitionId, item])).values());
-        this.WorkQueueTransAction = uniqueData;
-      }
-      if (Action === 'Cancel') {
-        const uniqueData = Array.from(new Map(this.WorkQueueTransCancel.map(item => [item.workQueueTransitionId, item])).values());
-        this.WorkQueueTransAction = uniqueData;
-      }
-      if (Action !== 'Approved')
-        $('#transit').modal('show');
-
-      const commentControl = this.WorkFlowForm.get('comment');
-
-      if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && commentControl?.invalid) {
-        return this.swal.error('Please fill in the comment field.')
-      }
-
-      if (form.value.assignee != "" && form.value.workQueueTransitionId != "" && commentControl?.valid) {
-        var jsonObj = {
-          roleId: form.value.assignee.roleId,
-          userId: form.value.assignee.userId,
-          workQueueTransitionId: form.value.workQueueTransitionId,
-          comment: form.value.comment,
-          Action: Action,
-          approvestatus: this.approvestatus,
-          vesselId: this.vesselId,
-          RequisitionId: this.reqId,
-          workflow: this.workflow,
-          DocHeader: this.DocHeader,
-          TargetDate: form.value.assigneeTransitionDate,
-          NewStatus: this.WorkQueueTransAction.filter(x => x.workQueueTransitionId == form.value.workQueueTransitionId).map(x => x.workQueueStateName).toString()
-        };
-        const fmdata = new FormData();
-        fmdata.append('data', JSON.stringify(jsonObj));
-
-        this.requisitionService.NewFinalapprove(fmdata)
-          .subscribe(result => {
-            if (result.status === true) {
-              // this.loadData(0);       
-              this.swal.success('Action performed successfully.');
-              $('#transit').modal('hide');
-              window.location.reload();
-            } else {
-              if (result.message === 'Requisition number not generated.') {
-                this.swal.success('Requisition number could not be generated successfully. Please try again later.');
-              } else {
-                this.swal.error('An unexpected error occurred. Please contact support if the issue persists.');
-              }
-              $('#transit').modal('hide');
-              this.loadData(0);
-            }
-          })
-      }
-    }
-    else {
-      this.FinalApproveZero(Action)
-    }
-  }
-
-  FinalApproveZero(Action) {
-
-    var message = "";
-    if (Action == 'Approved')
-      message = 'Are you certain you want to proceed with the approval? ';
-
-    if (Action == 'Rejected')
-      message = 'Are you certain you want to proceed with the reject?'
-    if (Action == 'Cancel')
-      message = 'Are you certain you want to proceed with the cancel? ';
-
-    var title = "";
-    Swal.fire({
-      title: message,
-      text: title,
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        var jsonObj = {
-          Action: Action,
-          approvestatus: this.approvestatus,
-          vesselId: this.vesselId,
-          RequisitionId: this.reqId,
-          workflow: this.workflow,
-          DocHeader: this.DocHeader,
-        };
-        const fmdata = new FormData();
-        fmdata.append('data', JSON.stringify(jsonObj));
-        this.requisitionService.NewFinalapprove(fmdata)
-          .subscribe(result => {
-            this.swal.success('Action performed successfully.');
-            this.router.navigate(['/Requisition/Requisitionslist']);
-          })
-      }
-    })
-
-
-
-  }
-
+  //#region Download RTO file
   downloadNotepad() {
     var CompDetail = "";
     if (this.descriptionData.length > 0)
-      // CompDetail = this.descriptionData[0].componentName + '/' + this.descriptionData[0].componentCode + '/' +
-      // this.descriptionData[0].makerName + '/' + this.descriptionData[0].modelNo + '/' + this.descriptionData[0].serialNo;
-
       CompDetail = this.descriptionData[0].componentName;
 
     this.ReqData = this.requisitionFullData;
@@ -2794,18 +2655,11 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
       this.DescriptionName = CompDetail.toString();
     }
     let Dates = this.datePipe.transform(this.ReqData.recDate, 'yyyyMMdd');
-    // let year = this.datePipe.transform(this.ReqData.recDate, 'yy');
     let year = this.datePipe.transform(new Date(), 'yy');
-
-
     let documentHeader = this.ReqData.documentHeader.slice(-3).trim()
-
     let PriorityNumber = 0;
-
     if (this.ReqData.pmPreference.description != null) {
-
       let value = this.ReqData.pmPreference.description.toLowerCase()
-
       if (value == "normal")
         PriorityNumber = 1
       if (value == "critical" || value == "urgent")
@@ -2823,20 +2677,14 @@ DATA;`;
    
 #1=Requisition_ship_to_PO_step_1('${this.ReqData.vessel.vesselCode}','${year + '/' + documentHeader}','${this.DescriptionName}',${PriorityNumber},'${Dates}','','','${this.ReqData.departments.departmentName}','','${this.codeAccount == null ? '' : this.codeAccount}','','','','',${this.ReqData.remarks})`;
 
-
     this.requisitionService.RTOGetItems(this.ReqData.requisitionId, 0).subscribe(response => {
-
       const uniqueItems = response.data;
-
       uniqueItems.forEach((item, index) => {
         stepData += `
 #${index + 2}=Items_for_ordering_mr('${this.ReqData.vessel.vesselCode}','${year + '/' + documentHeader}','${index + 1}','${item.partNo}','${item.itemName}','${item.drawingNo}','','','${item.makerName}','','${item.partNo}','0','${item.unit == "0" ? '' : item.unit}','${item.reqQty}','','','${item.modelNo}','${item.shipComponentName}','','${item.componentType == null ? '' : item.componentType}','${item.serialNo == null ? '' : item.serialNo}','','','','','','','');`;
       });
 
-
       if (this.serviceTypeDataSource !== undefined) {
-
-
         const jobToAdd = this.serviceTypeDataSource.map(item => ({
           serviceName: item.serviceName,
           jobList: item.jobList
@@ -2844,7 +2692,6 @@ DATA;`;
         );
         let jobNumber = 1;
         jobToAdd.forEach((item, index) => {
-
           // Add jobList details to the stepData
           item.jobList.forEach((job, jobIndex) => {
             stepData += `,
@@ -2864,7 +2711,7 @@ ENDSEC;`;
       saveAs(blob, filesaveName);
     });
   }
-  //#endregion Approvel Requisition End
+  //#endregion
 
   //#region AttachmentItem 
   fillattachmenttype() {
@@ -2881,9 +2728,7 @@ ENDSEC;`;
       }
     })
   }
-
   openAttachmentItem(id, pageName, tableName, isDeleted = false) {
-    debugger
     if (isDeleted) return;
     this.GetItemId = id;
     this.attchmentTableName = tableName;
@@ -2893,13 +2738,12 @@ ENDSEC;`;
       this.clearItemAttachmentfrm();
     }
   }
-
   CloseAttachmentItem() {
     this.myItemFiles = [];
     this.listItemOfFiles = [];
     this.atfm.attachmentTypeId.setValue('');
     this.atfm.description.setValue('');
-    this.atfm.attachment.setValue('');   
+    this.atfm.attachment.setValue('');
     if (this.attchmentTableName === 'tblPMRequisitions')
       this.loadData(0)
     else if (this.attchmentTableName === 'tblPmReqItems')
@@ -2907,14 +2751,12 @@ ENDSEC;`;
     else if (this.attchmentTableName === 'tblPMReqServiceJobList')
       this.loadServiceType(0)
   }
-
   loadAttachment(status: number) {
     const pageName = this.atfm.pageName.value
     const id = this.atfm.tablePkeyId.value
     const tableName = this.atfm.tableName.value
     this.loadItemAttachment(status, id, pageName, tableName)
   }
-
   loadItemAttachment(status: number, id: number, pageName: string, tableName: string) {
     this.selectionattachment = []
     if (status == 1) {
@@ -2943,7 +2785,6 @@ ENDSEC;`;
         this.loadUser();
       });
   }
-
   loadUser() {
     this.userService.getLineManagers(0)
       .subscribe(response => {
@@ -2952,16 +2793,13 @@ ENDSEC;`;
   }
   getUserName(userId) {
     if (userId != null && userId != undefined) {
-
       var UserName = this.userData?.filter(x => x.userId == userId);
       return UserName[0]?.firstName + ' ' + UserName[0]?.lastName;
     }
     else
       return '';
   }
-
   DeleteItemAttachment() {
-
     var message = ""
     var title = "";
 
@@ -2972,7 +2810,6 @@ ENDSEC;`;
     else {
       message = "Archived successfully.";
       title = "you want to archive data."
-
     }
     const numSelected = this.attachmentdataSource.filter((val) => this.selectionattachment?.includes(val))
       .map(item => ({ ...item, ReqId: this.reqId, workflowStatus: this.approvestatus }));
@@ -2987,10 +2824,7 @@ ENDSEC;`;
       }).then((result) => {
         if (result.value) {
           this.requisitionService.archiveAttachments(numSelected).subscribe((res: any) => {
-
             if (res.status === true) {
-
-              // this.selectionattachment.clear();
               this.swal.success(message);
               this.loadItemAttachment(this.flag, res.tablePkId, res.pageName, res.tableName);
             }
@@ -3001,8 +2835,6 @@ ENDSEC;`;
       this.swal.info('Select at least one row');
     }
   }
-
-
   submitItemAttachmentfrm(form: any) {
     this.GetItemId
     if (this.GetItemId == 0) {
@@ -3013,15 +2845,12 @@ ENDSEC;`;
       this.swal.error('Firstly please add attachment ');
       return;
     }
-
     if (this.updateAttachment == true) {
       if (this.listItemOfFiles.length !== 1) {
         this.swal.error("Please select only one attachment while updating..");
         return;
       }
-
       if (!(this.listItemOfFiles[0] instanceof File)) {
-
         if (this.updateAttachmentName === this.listItemOfFiles[0].name &&
           this.updateAttachmentDescription === this.attachmentfrm.value.description &&
           this.updateAttachmentTypeId === this.attachmentfrm.value.attachmentTypeId) {
@@ -3030,27 +2859,18 @@ ENDSEC;`;
         }
       }
     }
-
     this.getDataReqwithId(this.reqId);
-
     this.atfm.requisitionId.setValue(this.reqId);
     this.atfm.workflowStatus.setValue(this.approvestatus);
-
     this.atfm.tablePkeyId.setValue(this.GetItemId);
-
     let formValues = form.value;
-
     const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
-
     if (this.fileItemToUpload != null) {
-
       this.myItemFiles.forEach((f) => fmdata.append('attachment', f));
     }
-
     this.purchaseService.addattachment(fmdata)
       .subscribe(res => {
-
         if (res.message == "data added") {
           this.swal.success('Added successfully.');
           this.clearItemAttachmentfrm();
@@ -3060,14 +2880,12 @@ ENDSEC;`;
           this.fileInput.nativeElement.value = '';
         }
         else if (res.message == "updated") {
-
           this.swal.success('Data has been updated successfully.');
           this.clearItemAttachmentfrm();
           (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
           this.loadItemAttachment(0, res.id, res.pageName, res.tableName);
           this.myItemFiles.length === 0;
           this.fileInput.nativeElement.value = '';
-
         }
         else if (res.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
@@ -3076,28 +2894,21 @@ ENDSEC;`;
           this.swal.info('Data exist not exist');
         }
         else {
-
         }
       });
   }
-
   getDataReqwithId(reqId) {
     this.requisitionService.getRequisitionById(reqId)
       .subscribe(response => {
         this.requisitionWithIDAutoSave = response.data;
       });
   }
-
   FileItemSelect(event) {
-
     if (event.target.files.length > 0) {
-
       const file = event.target.files[0];
       this.fileItemToUpload = file;
       this.FileName = file.name;
-
       for (var i = 0; i <= event.target.files.length - 1; i++) {
-
         this.myItemFiles.push(event.target.files[i]);
         var selectedFile = event.target.files[i];
         if (this.listItemOfFiles.indexOf(selectedFile.name) === -1) {
@@ -3109,43 +2920,20 @@ ENDSEC;`;
       this.FileName = "Choose file";
     }
   }
-
   clearItemAttachmentfrm() {
     this.myItemFiles = [];
     this.listItemOfFiles = [];
     this.attachmentfrm.controls.attachmentTypeId.setValue('');
     this.attachmentfrm.controls.description.setValue('');
-    // this.atfm.attachment.setValue('');
     (document.getElementById('collapse10') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
   }
-
-
-
-
-
-
-  // CloseAttachmentForm() {
-
-  //   this.myItemFiles = [];
-  //   this.listItemOfFiles = [];
-
-  //   this.atfm.attachmentTypeId.setValue('');
-  //   this.atfm.description.setValue('');
-  //   this.atfm.attachment.setValue('');
-  //   (document.getElementById('collapse10') as HTMLElement).classList.remove("show");
-  // }
-
   removeItemSelectedFile(index) {
-    // Delete the item from fileNames list
     this.listItemOfFiles.splice(index, 1);
-    // delete file from FileList
     this.fileItemList.splice(index, 1);
     this.myItemFiles.splice(index, 1);
   }
-
   UpdateItemAttach(id) {
-
     this.purchaseService.GetattachmentById(id)
       .subscribe((response) => {
         this.listItemOfFiles = [];
@@ -3153,7 +2941,6 @@ ENDSEC;`;
         this.updateAttachment = true;
         $("#collapse10").collapse('show')
         if (response.status) {
-
           this.attachmentfrm = this.fb.group({
             purchaseAttachmentId: [0],
             attachmentTypeId: ['', [Validators.required]],
@@ -3165,13 +2952,11 @@ ENDSEC;`;
             vesselId: [],
             requisitionId: [],
             workflowStatus: [],
-
           });
 
           this.updateAttachmentName = response.data.filename;
           this.updateAttachmentDescription = response.data.description;
           this.updateAttachmentTypeId = response.data.attachmentTypeId;
-
           this.attachmentfrm.patchValue(response.data);
           this.fileItemUrl = response.data.filePath;
           this.pkey = response.data.purchaseAttachmentId;
@@ -3181,23 +2966,10 @@ ENDSEC;`;
             size: parseInt(response.data.fileSize) * 1024
           }
           this.listItemOfFiles.push(obj);
-
           this.myItemFiles.push(obj);
         }
       });
   }
-
-  // showItemAttachment(filePath) {
-  //   if (filePath.indexOf(".") !== -1) {
-  //     window.open(environment.url + filePath);
-  //   }
-  //   else {
-  //     this.swal.info('No attachment found');
-  //   }
-  //   $('.tooltip').remove();
-
-  // }
-
   showItemAttachment(filePath: string) {
     const baseUrl = environment.url.endsWith('/') ? environment.url : environment.url + '/';
     this.dialog.open(DocViewerComponent, {
@@ -3209,7 +2981,6 @@ ENDSEC;`;
       showHeader: false
     });
   }
-
   //#endregion
 
   //#region Edit ROB Pop Up Modal
@@ -3220,12 +2991,9 @@ ENDSEC;`;
     this.dataStockReconciliation = [data]
   }
   SubmitStockReconciliation() {
-
     if (this.dataStockReconciliation[0].tempData == true) {
-
       this.autoSave('items', this.dataStockReconciliation[0])
     }
-
     this.dataStockReconciliation.forEach(data => {
       let idToSend = '';
       if (data.spareId != null) {
@@ -3233,7 +3001,6 @@ ENDSEC;`;
       } else if (data.storeId != null) {
         idToSend = data.storeId;
       }
-
       const dataToSend = {
         spareId: idToSend,
         newRob: data.rob,
@@ -3247,6 +3014,7 @@ ENDSEC;`;
       })
     });
   }
+  //#endregion
 
   //#region Items Delete Function
   deleteItems() {
@@ -3287,39 +3055,23 @@ ENDSEC;`;
     } else {
       this.swal.info('Select at least one row')
     }
-    // const selectedIds = this.displayFinalSpareItems
-    //   .filter(item => item.selected);
-    // this.requisitionService.deleteItemsInfo(selectedIds).subscribe(res => {
-    //   if (res) {
-    //     this.loadDisplayItems();
-    //   }
-    //  
-    // })
   }
-
   itempaginate(event) {
     const selectedValue = (event.target as HTMLSelectElement).value;
     this.itemrows = parseInt(selectedValue)
   }
   onPageChange(event: any) {
-
     this.itemPageNumber = event.page;
     this.itemRow = event.rows;
-
     this.loadItemsData(this.Itemflag);
   }
-
-
   getDeliveryDate(): string {
     return new Date().toISOString().split('T')[0];
   }
-
   onChangeInput(value) {
     this.HitInput = value;
   }
-
   InputDateCheck(): string {
-
     const today = new Date().toISOString().split('T')[0];
     const ExpectedDeliveryDate = document.querySelector('[name="expectedDeliveryDate"]') as HTMLInputElement;
     const ExpectedDeliveryDateValue = ExpectedDeliveryDate?.value;
@@ -3329,33 +3081,24 @@ ENDSEC;`;
     const VesselETDValue = VesselETD?.value;
     const TargetDate = document.querySelector('[name="targetDate"]') as HTMLInputElement;
     const TargetDateValue = TargetDate?.value;
-
     const formPart = this.RequisitionForm.get('delivery');
-
-
     if (this.HitInput == 'expectedDeliveryDate' && ExpectedDeliveryDateValue != ""
       && new Date(ExpectedDeliveryDateValue) < new Date(today)) {
-
       formPart?.get('expectedDeliveryDate')?.setValue("");
       return 'Expected Delivery Date cannot be in the past.';
-
     }
     else if (this.HitInput == 'vesselETA' && VesselETAValue != "" && VesselETDValue != ""
       && new Date(VesselETAValue) > new Date(VesselETDValue)) {
-
       formPart?.get('vesselETB')?.setValue("");
       this.HitInput = ""
     }
     else if (VesselETAValue == "" && VesselETDValue != "") {
       return 'Firstly, select Vessel ETA Date.';
     }
-
     else if (this.HitInput == 'vesselETB' && VesselETDValue != ""
       && new Date(VesselETDValue) < new Date(VesselETAValue)) {
-
       formPart?.get('vesselETB')?.setValue("");
       return 'Vessel ETD cannot be earlier than Vessel ETA.';
-
     }
     else if (this.HitInput == 'TargetDate' && TargetDateValue != ""
       && new Date(TargetDateValue) < new Date(today)) {
@@ -3372,9 +3115,7 @@ ENDSEC;`;
     }
     return 'NULL';
   }
-
   onDateChanged(event: Event) {
-
     const value = (event.target as HTMLInputElement).value;
     if (!value || value.length !== 10) return;
 
@@ -3386,24 +3127,9 @@ ENDSEC;`;
     }
     this.autoSave('delivery');
   }
-
-  // getMinVesselETADate(DeliveryDate) {
-
-  //   if (DeliveryDate != '') {
-
-  //     const expectedDeliveryDate = new Date(DeliveryDate);
-  //     expectedDeliveryDate.setDate(expectedDeliveryDate.getDate());
-  //     return expectedDeliveryDate.toISOString().split('T')[0];
-  //   } else {
-
-  //     return '';
-  //   }
-  // }
-
   getMinVesselETBDate(vesselETADate) {
     if (vesselETADate != '') {
       const vesselETA = new Date(vesselETADate);
-      // vesselETA.setDate(vesselETA.getDate());
       return vesselETA.toISOString().split('T')[0];
     }
     else {
@@ -3413,19 +3139,16 @@ ENDSEC;`;
 
   createRFQ() {
     if (this.reqId) {
-      this.WorkQueueTransCreate
-      if (this.WorkQueueTransCreate[0].action == "Create") {
-        let data = this.WQTTargetData.filter(x => x.nextStage == this.WorkQueueTransCreate[0].workQueueStateName)
-
+      this.WorkQueueTransition = this.AllWorkQuoueTransition.filter(i => i.action === 'Create');
+      if (this.WorkQueueTransition.length > 0) {
+        let data = this.WQTTargetData.filter(x => x.nextStage == this.WorkQueueTransition[0].workQueueStateName)
         if (data.length > 0) {
           let days = data[0].days;
           let currentDateString = this.formatDate(this.requisitionFullData.targetDate);
           if (currentDateString) {
             let currentDate = new Date(currentDateString);
             currentDate.setDate(currentDate.getDate() + days);
-            // Format the new date to 'dd/MMM/yyyy' format
             let formattedDate = this.formatDate(currentDate.toISOString());
-            // Update the value in the form control
             this.CreateRFQTargetDate = formattedDate;
           }
         }
@@ -3433,14 +3156,14 @@ ENDSEC;`;
           this.CreateRFQTargetDate = (this.formatDate(new Date().toString()));
         }
         var jsonObj = {
-          workQueueTransitionId: this.WorkQueueTransCreate[0].workQueueTransitionId,
-          Action: this.WorkQueueTransCreate[0].action,
-          roleId: this.WorkQueueTransCreate[0].roleId,
+          workQueueTransitionId: this.WorkQueueTransition[0].workQueueTransitionId,
+          Action: this.WorkQueueTransition[0].action,
+          roleId: this.WorkQueueTransition[0].roleId,
           approvestatus: this.approvestatus,
           vesselId: this.vesselId,
           RequisitionId: this.reqId,
           TargetDate: this.CreateRFQTargetDate,
-          NewStatus: this.WorkQueueTransCreate[0].workQueueStateName
+          NewStatus: this.WorkQueueTransition[0].workQueueStateName
         };
         const fmdata = new FormData();
         fmdata.append('data', JSON.stringify(jsonObj));
@@ -3463,6 +3186,7 @@ ENDSEC;`;
             this.ApproveRight = false; this.RejectRight = false; this.CancelRight = false;
             this.requisitionService.addRfqById(fmdata).subscribe({
               next: res => {
+                this.loaderService.setLoadingStatus(false)
                 if (res.status === true) {
                   if (res.message == "Add RFQ") {
                     this.swal.success('RFQ Created successfully.');
@@ -3487,9 +3211,9 @@ ENDSEC;`;
                 }
                 this.loadData(0)
                 this.cdr.detectChanges()
-                this.loaderService.setLoadingStatus(false)
               },
               error: err => {
+                console.log(err)
                 this.loaderService.setLoadingStatus(false)
               }
             })
@@ -3506,20 +3230,12 @@ ENDSEC;`;
       const userName = localStorage.getItem('userName');
       const refreshToken = localStorage.getItem('refreshToken');
       if (token && refreshToken) {
-
         const baseUrl = this.purchaseUrl + 'Requisition/RfqCreate/' + this.rfqId;
         const url = `${baseUrl}?jwtToken=${encodeURIComponent(token || '')}&userId=${userId}&userName=${encodeURIComponent(userName || '')}
             &refreshToken=${encodeURIComponent(refreshToken || '')}`;
         window.open(url, '_blank');
       }
     }
-
-
-
-
-
-    //   this.router.navigate(['/Requisition', 'RfqCreate', response.data]);
-
   }
 
   clearItemtb(table: Table) {
@@ -3534,7 +3250,6 @@ ENDSEC;`;
       .subscribe(response => {
         this.modifiycolumnList = response.data;
       });
-
   }
 
   isColumnVisible(columnName: string): boolean {
@@ -3543,7 +3258,6 @@ ENDSEC;`;
   }
 
   showDialog() {
-
     let tableName = 'ReqItem';
     let HeaderName = this.HeaderName;
     this.purchaseService.ReqItemModifyColumn(this.userId, tableName, HeaderName)
@@ -3551,7 +3265,6 @@ ENDSEC;`;
         this.modifiycolumnList = response.data;
         this.displayDialog = true
       });
-
   }
 
   updateSave() {
@@ -3564,92 +3277,221 @@ ENDSEC;`;
       if (this.MaxDetaildisplay == true) {
         this.MAXLoadItemsData(0);
       }
-
     })
   }
-
   clearFrontItemtb(table: Table) {
     this.selectedItems = []
     table.clear();
   }
 
-
   //#region Work Flow Implementation
+  ReviewModal(action: 'Manual' | 'Approved' | 'Rejected' | 'Cancel') {
+    debugger;
+    this.ActionStatus = action;
 
-  ReviewModal() {
-    this.requisitionService.ReviewTransition(this.reqId, this.approvestatus).subscribe(response => {
+    // workflow 1 → Transition required
+    if (this.workflow === 1) {
+      this.openTransitionModal(action);
+      return;
+    } else {
+      // workflow 0 → direct approve
+      this.FinalApproveZero(action);
+    }
+  }
+  handleWorkflowSubmit() {
+    if (this.AssigneeDateHide === true) {
+      // normal transition flow
+      this.onTransitionSubmit(this.WorkFlowForm);
+      return;
+    }
+    // final approve / reject / cancel flow
+    this.FinalApprove(this.WorkFlowForm, this.ActionStatus);
+  }
+  sendApprove() {
+    this.requisitionService.sendApprove(this.reqId)
+      .subscribe(response => {
+        if (response.message != undefined) {
+          this.swal.error('After saving the data, proceed with the approval.')
+        }
+        if (response.message == undefined) {
+          this.approvestatus = response.data.approvedReq;
+          this.swal.success('Successfully sent for approval.')
+          this.router.navigate(['/Requisition/Requisitionslist']);
+        }
+      });
+  }
+  private resetWorkflowForm(): void {
+    this.wf.workQueueTransitionId.setValue('');
+    this.wf.departmentId.setValue(0);
+    this.wf.assignee.setValue('');
+    this.wf.assigneeTransitionDate.setValue(this.formatDate(new Date().toString()));
+    this.wf.comment.setValue('');
+    this.WorkQueueTransitionRole = [];
+    this.ShowTransationAction = true;
+    this.AssigneeDateHide = false;
+    this.undisabled = false;
+  }
+  private openTransitionModal(action: string) {
+    let sourceList: any = [];
+    this.resetWorkflowForm();
+    switch (action) {
+      case 'Manual':
+        sourceList = this.AllWorkQuoueTransition.filter(i => i.action === 'Manual');
+        this.AssigneeDateHide = true;
+        break;
+      case 'Approved':
+        sourceList = this.AllWorkQuoueTransition.filter(i => i.action === 'Approve');
+        break;
+      case 'Rejected':
+        sourceList = this.AllWorkQuoueTransition.filter(i => i.action === 'Reject');;
+        break;
+      case 'Cancel':
+        sourceList = this.AllWorkQuoueTransition.filter(i => i.action === 'Cancel');;
+        break;
+    }
+    this.WorkQueueTransition = Array.from(new Map(sourceList.map(x => [x.workQueueTransitionId, x])).values());
+    $('#transit').modal('show');
+  }
+  FinalApprove(form: any, Action) {
+    if (this.workflow !== 1) {
+      this.FinalApproveZero(Action);
+      return;
+    }
+    const { assignee, workQueueTransitionId } = form.value;
+    const commentControl = this.WorkFlowForm.get('comment');
+    if (!assignee || !workQueueTransitionId) {
+      this.ActionStatus = Action;
+      this.resetWorkflowForm();
+      return;
+    }
 
-      // this.requisitionFullData
-      const formattedDate = this.formatDate(this.requisitionFullData.targetDate);
-      this.ActionStatus = null;
-      this.wf.workQueueTransitionId.setValue('');
-      this.wf.assignee.setValue('');
-      this.wf.assigneeTransitionDate.setValue(formattedDate);
-      this.wf.comment.setValue('');
-      this.WorkQueueTransition = response.data.filter(i => i.action === 'Manual');
-      this.undisabled = false
+    this.WorkQueueTransAction = Array.from(
+      new Map(this.WorkQueueTransition.map(i => [i.workQueueTransitionId, i])).values()
+    );
 
-      if (this.HideTransationBeforeManual == false) {
-        this.WorkQueueTransAction = []
-        this.HideTransationAfterManual = true;
-        this.ShowTransationAction = false;
-        this.WorkQueueTransManual
+    // ✅ APPROVED CASE – validation first
+    if (Action == 'Approved') {
+      this.validateItemsAndQty(() => {
+        if (commentControl?.invalid) {
+          $('#transit').modal('hide');
+          this.swal.error('Please fill in the comment field.');
+          return;
+        }
+
+        // ✅ Validation success → continue submit
+        this.submitFinalApproval(form, Action);
+      }, true)
+      return
+    }
+
+    // ❌ NON-APPROVED
+    if (commentControl?.invalid) {
+      $('#transit').modal('hide');
+      this.swal.error('Please fill in the comment field.');
+      return;
+    }
+    this.submitFinalApproval(form, Action);
+  }
+  private submitFinalApproval(form: any, Action: string) {
+    const jsonObj = {
+      roleId: form.value.assignee.roleId,
+      userId: form.value.assignee.userId,
+      workQueueTransitionId: form.value.workQueueTransitionId,
+      comment: form.value.comment,
+      Action: Action,
+      approvestatus: this.approvestatus,
+      vesselId: this.vesselId,
+      RequisitionId: this.reqId,
+      workflow: this.workflow,
+      DocHeader: this.DocHeader,
+      TargetDate: form.value.assigneeTransitionDate,
+      NewStatus: this.WorkQueueTransAction
+        .filter(x => x.workQueueTransitionId == form.value.workQueueTransitionId)
+        .map(x => x.workQueueStateName)
+        .toString()
+    };
+    const fmdata = new FormData();
+    fmdata.append('data', JSON.stringify(jsonObj));
+    this.loaderService.setLoadingStatus(true)
+    this.requisitionService.NewFinalapprove(fmdata).subscribe({
+      next: (result) => {
+        this.loaderService.setLoadingStatus(false)
+        $('#transit').modal('hide');
+        if (result.status === true) {
+          this.swal.success('Action performed successfully.');
+          window.location.reload();
+        } else {
+          this.swal.error(result.message || 'Something went wrong.');
+        }
+      },
+      error: (err) => {
+        console.log(err)
+        this.loaderService.setLoadingStatus(false)
       }
-      this.AssigneeDateHide = true;
-      this.WorkQueueTransitionRole = [];
-      $('#transit').modal('show');
+    });
+  }
+  FinalApproveZero(Action) {
+    const messageMap = {
+      Approved: 'Are you certain you want to proceed with the approval?',
+      Rejected: 'Are you certain you want to proceed with the reject?',
+      Cancel: 'Are you certain you want to proceed with the cancel?'
+    };
+    Swal.fire({
+      title: messageMap[Action] || 'Are you sure?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        var jsonObj = {
+          Action: Action,
+          approvestatus: this.approvestatus,
+          vesselId: this.vesselId,
+          RequisitionId: this.reqId,
+          workflow: this.workflow,
+          DocHeader: this.DocHeader,
+        };
+        const fmdata = new FormData();
+        fmdata.append('data', JSON.stringify(jsonObj));
+        this.requisitionService.NewFinalapprove(fmdata)
+          .subscribe(() => {
+            this.swal.success('Action performed successfully.');
+            this.router.navigate(['/Requisition/Requisitionslist']);
+          })
+      }
     })
   }
-
   loadGetWQTTargetFull() {
     this.workflowservice.GetWQTTargetFull(0).subscribe(response => {
       this.WQTTargetData = response.data;
     })
   }
-
   selectDep(event: Event) {
     this.wf.assignee.setValue('');
     const id = +(event.target as HTMLSelectElement).value;
     if (id === 0) {
       this.WorkQueueTransitionRole = this.fullTransitionRole;
     } else {
-
       this.WorkQueueTransitionRole = this.fullTransitionRole.filter(
         role => role.departmentId === id
       );
     }
   }
-
   loadWorkQTR(event) {
-
     const id = (event.target as HTMLSelectElement).value;
-
     if (id != null)
       this.undisabled = true
 
     let StageId = 0;
     let reqId = this.reqId;
-    let value: any;
-    if (this.ActionStatus == null) {
-      value = this.WorkQueueTransition.find(x => x.workQueueTransitionId == id);
-    }
-    else if (this.ActionStatus == 'Approved') {
-      value = this.WorkQueueTransApprove.find(x => x.workQueueTransitionId == id);
-    }
-    else if (this.ActionStatus == 'Rejected') {
-      value = this.WorkQueueTransReject.find(x => x.workQueueTransitionId == id);
-    }
-    else if (this.ActionStatus == 'Cancel') {
-      value = this.WorkQueueTransCancel.find(x => x.workQueueTransitionId == id);
-    }
+    const value = this.WorkQueueTransition.find(x => x.workQueueTransitionId == id);
     if (value) {
       this.wf.action.setValue(value.action);
       StageId = value.workQueueStateId
     }
-
     this.workflowservice.getWQTransitionUserRole(StageId, reqId)
       .subscribe(response => {
-
         this.WorkQueueTransitionRole = this.fullTransitionRole = response.data;
         this.departmentlist = Array.from(
           new Map(
@@ -3658,45 +3500,21 @@ ENDSEC;`;
               .map(x => [x.departmentLists.departmentId, x.departmentLists])
           ).values()
         );
-
         this.wf.departmentId.enable();
-        let value: any[] = [];
-        this.MaxAssigneedate = "";
-
-        if (this.ActionStatus == null) {
-          value = this.WorkQueueTransition.filter(x => x.workQueueTransitionId == id);
-        }
-        else if (this.ActionStatus == 'Approved') {
-          value = this.WorkQueueTransApprove.filter(x => x.workQueueTransitionId == id);
-        }
-        else if (this.ActionStatus == 'Rejected') {
-          value = this.WorkQueueTransReject.filter(x => x.workQueueTransitionId == id);
-        }
-        else if (this.ActionStatus == 'Cancel') {
-          value = this.WorkQueueTransCancel.filter(x => x.workQueueTransitionId == id);
-        }
 
         let data = this.WQTTargetData.filter(x => x.nextStage == value[0].workQueueStateName && x.currentStage == value[0].workQueueCurrentStateName)
-
         if (data.length > 0) {
-
           let days = data[0].days;
           let currentDateString = this.formatDate(this.requisitionFullData.targetDate);
-
           if (currentDateString) {
             let currentDate = new Date(currentDateString);
             currentDate.setDate(currentDate.getDate() + days);
-
-            // Format the new date to 'dd/MMM/yyyy' format
             let formattedDate = this.formatDate(currentDate.toISOString());
-
             this.MaxAssigneedate = formattedDate;
-            // Update the value in the form control
             this.wf.assigneeTransitionDate.setValue(formattedDate);
           }
         }
         else {
-          // this.wf.assigneeTransitionDate.setValue(this.formatDate(this.requisitionFullData.targetDate));
           this.wf.assigneeTransitionDate.setValue(this.formatDate(new Date().toString()));
         }
       });
@@ -3710,25 +3528,19 @@ ENDSEC;`;
 
   MinAssigneeDate() {
     if (this.requisitionFullData != null) {
-
-      // let AssigneeDate = this.formatDate(this.requisitionFullData.targetDate);
       let AssigneeDate = this.formatDate(new Date().toString());
-
       if (AssigneeDate != '') {
         const assigneeTransitionDate = new Date(AssigneeDate);
         assigneeTransitionDate.setDate(assigneeTransitionDate.getDate());
         return assigneeTransitionDate.toISOString().split('T')[0];
       }
       else {
-
         return '';
       }
     }
   }
-
   MaxAssigneeDate() {
     if (this.requisitionFullData != null) {
-
       let AssigneeDate = this.formatDate(this.MaxAssigneedate);
       if (AssigneeDate != '') {
         const assigneeTransitionDate = new Date(AssigneeDate);
@@ -3736,204 +3548,157 @@ ENDSEC;`;
         return assigneeTransitionDate.toISOString().split('T')[0];
       }
       else {
-
         return '';
       }
     }
   }
-
-  getUserId() {
-    const userId = this.WorkQueueTransitionRole.find(i => i.roleId === parseInt(this.WorkFlowForm.value.roleId))
-  }
-
-  onTransitionSubmit(form: any) {
-
-    const workQueueState = this.WorkQueueTransition.find(i => i.workQueueTransitionId === parseInt(form.value.workQueueTransitionId))
-    if (workQueueState.workQueueCurrentStateName === workQueueState.workQueueStateName) {
-      this.TransitionAction(form);
-    } else {
-      if (this.requisitionFullData != null) {
-        this.requisitionService.getItemsCheckUnitAndQty(this.reqId, this.requisitionFullData.pmOrderType.defaultOrderType)
-          .subscribe(response => {
-
-            if (response.data == 1) {
-              if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
-                this.swal.error("Please Check the item's unit or required quantity.");
-              } else {
-                this.swal.error("Please Check the service job's unit or required quantity.");
-              }
-              this.ReviewCloseModal()
-              return;
-            }
-            else if (response.data === -1) {
-              if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
-                this.swal.error("No item lines have been added. Please add items.")
-              } else {
-                this.swal.error("No Services have been added. Please add Services.")
-              }
-              this.ReviewCloseModal()
-              return;
-            } else {
-              this.TransitionAction(form);
-            }
-          })
+  private initializeWorkflow(): void {
+    this.UserByRole(() => {
+      if (this.reqId) {
+        this.loadWorkflowTransitions();
       }
-    }
+    });
   }
-  TransitionAction(form: any) {
-    form.value.requisitionId = this.reqId.toString();
-
-    // form.value.assigneeTransitionDate = moment(form.value.assigneeTransitionDate).startOf('day');
-    const fmdata = new FormData();
-    fmdata.append('data', JSON.stringify(form.value));
-
-    this.requisitionService.addTransitionRequisition(fmdata)
-      .subscribe(data => {
-
-        if (data.message == "data added") {
-          this.swal.success('Added successfully.');
-          this.ReviewCloseModal();
-          // this.router.navigate(['/Requisition/Requisitionslist']);
-          window.location.reload();
+  UserByRole(onComplete?: () => void) {
+    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
+      next: (response) => {
+        const users = response.data;
+        this.currentUser = users.filter(i => i.userId == this.userId);
+        if (this.currentUser[0].user.site === 'Vessel') {
+          this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = true;
         }
-        else if (data.message == "updated") {
-          this.swal.success('Data has been updated successfully.');
-          this.ReviewCloseModal();
-          // this.router.navigate(['/Requisition/Requisitionslist']);
-          window.location.reload();
-        }
-        else if (data.message == "duplicate") {
-          this.swal.info('Data already exist. Please enter new data');
+        this.setUserContext(users);
 
+        if (onComplete) {
+          onComplete();
         }
-        else if (data.message == "not found") {
-          this.swal.info('Data exist not exist');
+      },
+      error: (error) => console.error(error)
+    });
+  }
+  private setUserContext(users: any[]) {
+    // New requisition
+    if (!this.reqId) {
+      const u = this.currentUser[0];
+      this.FullNameUser = `${u?.designationRoles?.roleName}
+      (${u?.user?.firstName} ${u?.user?.lastName})`;
+      return;
+    }
+    // Vessel side requisition
+    if (!this.requisitionFullData.roleId && this.requisitionFullData.originSite === 'Vessel') {
+      const userId = this.requisitionFullData.modifiedBy || this.requisitionFullData.createdBy;
+      const user = users.find(i => i.userId === userId);
 
-        }
-        else {
+      this.FullNameUser = `${user?.user?.firstName} ${user?.user?.lastName}`;
+      this.lockAll = true;
+      return;
+    }
+    // Office side requisition
+    this.userFulldata = users.find(i =>
+      i.roleId == this.requisitionFullData.roleId &&
+      (!this.requisitionFullData.userId || i.userId === this.requisitionFullData.userId)
+    ) || users.find(i => i.roleId == this.requisitionFullData.roleId);
 
-        }
+    this.isOfficeUser = this.userFulldata?.user?.site === 'Office';
+
+    this.FullNameUser = `${this.userFulldata?.designationRoles?.roleName}
+    (${this.userFulldata?.user?.firstName} ${this.userFulldata?.user?.lastName})`;
+  }
+  private loadWorkflowTransitions(): void {
+    if (this.isWorkflowLoaded) {
+      return; // 🚫 prevent second call
+    }
+    this.isWorkflowLoaded = true;
+    this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition')
+      .subscribe(response => {
+        this.AllWorkQuoueTransition = []
+        this.mapTransitions(response.data);
       });
   }
+  private resetTransitionState(): void {
+    this.wf.workQueueTransitionId.setValue('');
+    this.wf.assignee.setValue('');
+    this.wf.assigneeTransitionDate.setValue('');
+    this.wf.comment.setValue('');
 
+    this.WorkQueueTransition = [];
 
-  UserByRole() {
-    this.workflowservice.UsersByRole('RequisitionsNew', 'Open & Start').subscribe({
-      next: response => {
-        const users = response.data
-        this.currentUser = users.filter(i => i.userId == this.userId)
-        if (this.reqId) {
-          if (!this.requisitionFullData.roleId && this.requisitionFullData.originSite === 'Vessel') {
-            if (this.requisitionFullData.modifiedBy) {
-              const user = users.filter(i => i.userId === this.requisitionFullData.modifiedBy)
-              this.FullNameUser = (user[0].user?.firstName + ' ' + user[0].user?.lastName);
-            } else if (this.requisitionFullData.createdBy && !this.requisitionFullData.modifiedBy) {
-              const user = users.filter(i => i.userId === this.requisitionFullData.createdBy)
-              this.FullNameUser = (user[0].user?.firstName + ' ' + user[0].user?.lastName);
-            }
-            this.lockAll = true;
-          } else {
-            if (this.requisitionFullData.userId) {
-              this.userFulldata = users.find(i => i.roleId == this.requisitionFullData.roleId && i.userId === this.requisitionFullData.userId)
-            } else {
-              this.userFulldata = users.find(i => i.roleId == this.requisitionFullData.roleId)
-            }
-            if (!this.userFulldata)
-              this.userFulldata = users.find(i => i.roleId == this.requisitionFullData.roleId)
-
-            this.isOfficeUser = this.userFulldata.user.site === 'Office';
-            this.FullNameUser = `${this.userFulldata?.designationRoles?.roleName} 
-            (${this.userFulldata?.user.firstName} ${this.userFulldata?.user.lastName})`;
-            this.RightModal()
+    this.ShowIcon = false;
+    this.ApproveRight = false;
+    this.CancelRight = false;
+    this.RejectRight = false;
+    this.transationRight = false;
+    this.isAssigneeUser = false;
+  }
+  private mapTransitions(data: any[]): void {
+    this.resetTransitionState();
+    if (!data || data.length === 0) {
+      this.lockAll = this.freezReq = true;
+      return;
+    }
+    data.forEach(item => {
+      if (item.rejectFile === true) {
+        this.lockAll = true;
+      }
+      switch (item.action) {
+        case 'Approve':
+          if (item.rfqId === null && item.userId == this.userId) {
+            this.ShowIcon = this.ApproveRight = true;
+            this.AllWorkQuoueTransition.push(item);
           }
-        } else {
-          this.FullNameUser = `${this.currentUser[0]?.designationRoles?.roleName} 
-            (${this.currentUser[0]?.user.firstName} ${this.currentUser[0]?.user.lastName})`;
-        }
-      },
-      error: (err) => {
-        console.log('UsersByRole Method error :-', err)
+          break;
+        case 'Cancel':
+          if (item.rfqId === null && item.isEditAllowed && item.userId == this.userId) {
+            this.CancelRight = true;
+            this.AllWorkQuoueTransition.push(item);
+          }
+          break;
+        case 'Reject':
+          if (item.rfqId === null && item.isEditAllowed && item.userId == this.userId && !item.rejectFile) {
+            this.RejectRight = true;
+            this.AllWorkQuoueTransition.push(item);
+          }
+          break;
+        case 'Manual':
+          if (item.rfqId === null && item.isEditAllowed) {
+            this.transationRight = true;
+            this.AllWorkQuoueTransition.push(item);
+
+            if (this.currentUser[0]?.roleId !== this.requisitionFullData?.roleId) {
+              this.isAssigneeUser = true;
+            }
+          } else {
+            this.lockAll = this.freezReq = this.ShowIcon = this.isAssigneeUser = true;
+          }
+          break;
+        case 'Create':
+          // 🔹 RFQ FLOW (rfqId != null)
+          if (item.isEditAllowed && item.rfqId != null && item.userId == this.userId && item.reviewButton) {
+            this.ShowIcon = true;
+            this.rfqId = item.rfqId;
+            this.freezReq = item.currentPageUrl !== item.nextPageUrl;
+            return;
+          }
+          // 🔹 NORMAL CREATE FLOW (rfqId == null)
+          if (item.isEditAllowed && item.rfqId == null && item.userId == this.userId && item.reviewButton) {
+            this.ShowIcon = true;
+            this.AllWorkQuoueTransition.push(item);
+            if (this.ReqItems !== 1) {
+              this.TempItemIcon = true;
+            } else if (
+              this.requisitionFullData?.pmOrderType?.defaultOrderType?.toLowerCase() === 'service'
+            ) {
+              this.TempItemIcon = true;
+            }
+            this.ViewRFQButton = item.reviewButton;
+            this.freezReq = this.requisitionFullData?.requisitionReview
+              ? item.currentPageUrl !== item.nextPageUrl
+              : false;
+          }
+          break;
       }
     })
   }
-
-  RightModal() {
-    console.log('ReqId :-', this.reqId)
-    this.workflowservice.GetWorkFlowTranisitions(this.reqId, 'RequisitionsNew', 'Open & Start', 'Requisition').subscribe({
-      next: response => {
-        console.log('WQ transition data :-', response.data)
-        this.wf.workQueueTransitionId.setValue('');
-        this.wf.assignee.setValue('');
-        this.wf.assigneeTransitionDate.setValue('');
-        this.wf.comment.setValue('');
-        this.WorkQueueTransition = []
-        this.WorkQueueTransApprove = []
-        this.WorkQueueTransCancel = []
-        this.WorkQueueTransCreate = []
-        this.WorkQueueTransReject = []
-        if (response.data.length == 0) {
-          this.lockAll = true;
-        } else {
-          response.data.forEach(item => {
-
-            if (item.action == "Approve" && item.userId == parseInt(this.userId)) {
-              this.ShowIcon = true;
-              this.ApproveRight = true;
-              this.WorkQueueTransApprove.push(item)
-            }
-            if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null
-              && item.userId == parseInt(this.userId)) {
-              this.WorkQueueTransCancel.push(item)
-              this.CancelRight = true;
-            }
-            if (item.action == "Manual" && item.isEditAllowed == true) {
-              this.WorkQueueTransition.push(item);
-              this.transationRight = true
-              if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
-                this.isAssigneeUser = true;
-            }
-            if (item.action == "Create" && item.isEditAllowed == true && item.rfqId != null
-              && item.userId == parseInt(this.userId) && item.reviewButton) {
-              this.ShowIcon = true;
-              if (item.rfqId) {
-                this.rfqId = item.rfqId
-              }
-              this.freezReq = item.currentPageUrl !== item.nextPageUrl
-            }
-            if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null
-              && item.userId == parseInt(this.userId) && item.reviewButton) {
-              this.WorkQueueTransCreate.push(item)
-              if (this.currentUser[0].roleId != this.requisitionFullData.roleId)
-                this.ShowIcon = true;
-              if (this.ReqItems !== 1) {
-                this.TempItemIcon = true;
-              }
-              else if (this.requisitionFullData != null) {
-                if (this.requisitionFullData.pmOrderType.defaultOrderType.toLowerCase() == "service") {
-                  this.TempItemIcon = true;
-                }
-              }
-              this.ViewRFQButton = item.reviewButton
-              this.freezReq = item.currentPageUrl !== item.nextPageUrl
-            }
-
-            if (item.action == "Reject" && item.isEditAllowed == true && item.poMasterId == null
-              && item.userId == parseInt(this.userId) && item.rfqId == null && item.rejectFile == false) {
-              this.WorkQueueTransReject.push(item);
-              this.RejectRight = true
-            }
-            if (item.rejectFile == true) {
-              this.lockAll = true
-            }
-          })
-        }
-      },
-      error: (err) => {
-        console.log('GetWorkFlowTranisitions Method error :-', err)
-      }
-    })
-  }
-
   GetRequisitionLog() {
     this.requisitionService.GetRequisitionLog(this.reqId)
       .subscribe(response => {
@@ -3947,215 +3712,136 @@ ENDSEC;`;
         }
       })
   }
+  TransitionAction(form: any) {
+    form.value.requisitionId = this.reqId.toString();
 
-  // hasAttachments() {
-  //   this.pmsService.getmattachment(0, 'Purchase Requisition', this.reqId).subscribe(res => {
-  //     
-  //     if (res.status === true && res.data && res.data.length > 0) {
-  //       this.attachmentAvailable = true;
-  //     } else {
-  //       this.attachmentAvailable = false;
-  //     }
-  //     this.cdr.detectChanges();
-  //     console.log(res.data);
-  //   });
-  // }
-
-  // checkDate(event: any) {
-  //   const selectedDate = new Date(event.target.value);
-  //   const currentDate = new Date();
-
-  //   if (selectedDate.toDateString() !== currentDate.toDateString()) {
-  //     if (selectedDate < currentDate) {
-  //       // Selected date is before the current date
-  //       this.swal.error('Please select a date on or after the current date.');
-  //       this.wf.assigneeTransitionDate.setValue(''); // Clear the input value
-
-  //     }
-  //   }
-  // }
-
-
-
-  AssigeenRight() {
-    if (this.workflow == 1) {
-
-      this.requisitionService.AssigeenRight(this.reqId, this.userId, this.approvestatus)
-        .subscribe(response => {
-          if (response.data.workQueueTransitions.length > 0) {
-
-            if (Array.isArray(response.data.workQueueTransitions)) {
-
-              response.data.workQueueTransitions.forEach(item => {
-
-                if (item.action == "Approve" && item.isEditAllowed == true && item.rfqId == null && item.workQueueTransitionId != null &&
-                  item.userId == parseInt(this.userId)) {
-
-                  if (!Array.isArray(this.WorkQueueTransApprove)) {
-                    this.WorkQueueTransApprove = [];
-                  }
-                  this.WorkQueueTransApprove.push(item);
-                  this.ApproveRight = true;
-                  this.TempHeaderView = true;
-                }
-
-                else if (item.action == "Reject" && item.isEditAllowed == true && item.rfqId == null && item.workQueueTransitionId != null &&
-                  item.userId == parseInt(this.userId)) {
-
-                  if (!Array.isArray(this.WorkQueueTransReject)) {
-                    this.WorkQueueTransReject = [];
-                  }
-                  this.WorkQueueTransReject.push(item);
-                  this.RejectRight = true;
-                }
-                else if (item.action == "Cancel" && item.isEditAllowed == true && item.rfqId == null && item.workQueueTransitionId != null &&
-                  item.userId == parseInt(this.userId)) {
-
-                  if (!Array.isArray(this.WorkQueueTransCancel)) {
-                    this.WorkQueueTransCancel = [];
-                  }
-                  this.WorkQueueTransCancel.push(item);
-                  this.CancelRight = true;
-                  if (item.workQueueStateName == this.approvestatus)
-                    this.TempHeaderView = true;
-                }
-
-                else if (item.action == "Create" && item.isEditAllowed == true && item.rfqId == null && item.workQueueTransitionId != null) {
-
-                  if (!Array.isArray(this.WorkQueueTransCreate)) {
-                    this.WorkQueueTransCreate = [];
-                  }
-                  this.WorkQueueTransCreate.push(item);
-                  this.ViewRFQButton = true;
-                  this.FinalHeaderView = true;
-                  this.RTOFileshow = true;
-
-                }
-
-                else if (item.action == "Manual" && item.isEditAllowed == true && item.rfqId == null && item.workQueueTransitionId != null) {
-
-                  if (!Array.isArray(this.WorkQueueTransManual)) {
-                    this.WorkQueueTransManual = [];
-                  }
-
-                  this.WorkQueueTransManual.push(item);
-                  this.HideTransationAfterManual = true;
-                  this.HideTransationBeforeManual = false;
-                  this.ShowTransationAction = false;
-                  this.transationRight = true;
-                  this.TempHeaderView = true;
-                }
-
-                else if (item.action == "Manual" && item.isEditAllowed == true && item.rfqId != null) {
-                  this.ViewRFQPage = true;
-                  this.RTOFileshow = true;
-                  this.FinalHeaderView = true;
-                  this.AutoSaveEditDisabled = true
-                  // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-                  const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-                  const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-                  // vesselDisable.disabled = true;
-                  projectNameCodeDisable.disabled = true;
-                  categoryDisable.disabled = true;
-                  this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-                }
-
-                else if ((item.action == "Open & Start" || item.action == "Open") && item.rfqId == null && item.workQueueTransitionId == null
-                  && item.isEditAllowed == true) {
-
-                  this.transationRight = true;
-                  this.TempHeaderView = true;
-                }
-
-                else if (item.action == "Approve" && item.rfqId == null && item.workQueueTransitionId == null && item.isEditAllowed == true) {
-                  this.AutoSaveEditDisabled = true
-                  // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-                  const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-                  const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-                  // vesselDisable.disabled = true;
-                  projectNameCodeDisable.disabled = true;
-                  categoryDisable.disabled = true;
-                  this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-                  this.FinalHeaderView = true;
-                  // this.ViewRFQButton = true;
-                }
-                else if (item.action == "Reject" && item.rfqId == null && item.workQueueTransitionId == null && item.isEditAllowed == true) {
-
-                  this.TempHeaderView = true;
-                }
-                else if (item.isEditAllowed == false) {
-                  this.AutoSaveEditDisabled = true
-                  // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-                  const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-                  const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-                  // vesselDisable.disabled = true;
-                  projectNameCodeDisable.disabled = true;
-                  categoryDisable.disabled = true;
-                  this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-                }
-                else if (item.action == "Approve" && item.isEditAllowed == true && item.rfqId != null) {
-                  this.AutoSaveEditDisabled = true
-                  // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-                  const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-                  const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-                  // vesselDisable.disabled = true;
-                  projectNameCodeDisable.disabled = true;
-                  categoryDisable.disabled = true;
-                  this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-                  this.FinalHeaderView = true;
-                }
-                else if (item.rfqId != null && item.poMasterId != null) {
-                  this.AutoSaveEditDisabled = true
-                  // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-                  const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-                  const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-                  // vesselDisable.disabled = true;
-                  projectNameCodeDisable.disabled = true;
-                  categoryDisable.disabled = true;
-                  this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-                  this.FinalHeaderView = true;
-                }
-              });
-            }
-
-          }
-          else {
-            if (this.requisitionFullData.originSite == "Vessel") {
-              this.AutoSaveEditDisabled = true
-              // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-              const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-              const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-              // vesselDisable.disabled = true;
-              projectNameCodeDisable.disabled = true;
-              categoryDisable.disabled = true;
-              this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-              this.FinalHeaderView = true;
-            }
-            if (this.requisitionFullData.originSite == "Office") {
-              this.AutoSaveEditDisabled = true
-              // const vesselDisable = document.getElementById("vesselDisable") as HTMLSelectElement;
-              const projectNameCodeDisable = document.getElementById("projectNameCodeDisable") as HTMLSelectElement;
-              const categoryDisable = document.getElementById("categoryDisable") as HTMLSelectElement;
-              // vesselDisable.disabled = true;
-              projectNameCodeDisable.disabled = true;
-              categoryDisable.disabled = true;
-              this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = false;
-              this.FinalHeaderView = true;
-            }
-          }
-
-        })
-    }
-
+    const fmdata = new FormData();
+    fmdata.append('data', JSON.stringify(form.value));
+    this.loaderService.setLoadingStatus(true)
+    this.requisitionService.addTransitionRequisition(fmdata).subscribe({
+      next: (data) => {
+        this.loaderService.setLoadingStatus(false)
+        switch (data.message) {
+          case 'data added':
+            this.swal.success('Added successfully.');
+            break;
+          case 'updated':
+            this.swal.success('Data has been updated successfully.');
+            break;
+          case 'duplicate':
+            this.swal.info('Data already exists. Please enter new data.');
+            return;
+          case 'not found':
+            this.swal.info('Data does not exist.');
+            return;
+          default:
+            this.swal.error('Something went wrong. Please try again.');
+            return;
+        }
+        this.ReviewCloseModal();
+        window.location.reload();
+      },
+      error: (err) => {
+        this.loaderService.setLoadingStatus(false)
+        console.error(err);
+        this.swal.error('Server error occurred.');
+      }
+    });
   }
-
-
+  onTransitionSubmit(form: any) {
+    const workQueueState = this.WorkQueueTransition.find(i => i.workQueueTransitionId === parseInt(form.value.workQueueTransitionId))
+    if (workQueueState.workQueueCurrentStateName === workQueueState.workQueueStateName) {
+      this.TransitionAction(form);
+    } else {
+      this.validateItemsAndQty(
+        () => this.TransitionAction(form),
+        true // close modal on error
+      );
+    }
+  }
+  FinalReview() {
+    this.validateItemsAndQty(
+      () => this.GetFinalReview(),
+      false // close modal on error
+    );
+  }
+  private validateItemsAndQty(onSuccess: () => void, closeModal: boolean = false): void {
+    if (!this.requisitionFullData) {
+      this.swal.error('Requisition data not found.');
+      return;
+    }
+    if (!this.requisitionFullData?.pmOrderType?.defaultOrderType) {
+      this.swal.error('Default order type not found.');
+      return;
+    }
+    const orderType = this.requisitionFullData.pmOrderType.defaultOrderType;
+    const isService = orderType === 'Service';
+    this.requisitionService.getItemsCheckUnitAndQty(this.reqId, orderType).subscribe({
+      next: (res) => {
+        // Unit / Qty missing
+        if (res.data === 1) {
+          this.swal.error(
+            isService
+              ? "Before proceeding, please ensure that Unit and Required Quantity are filled for all jobs."
+              : "Before proceeding, please ensure that Unit and Required Quantity are filled for all items."
+          );
+          if (closeModal) this.ReviewCloseModal();
+          return;
+        }
+        // No items / services
+        if (res.data === -1) {
+          this.swal.error(
+            isService
+              ? "No service lines have been added. Please add services before proceeding."
+              : "No item lines have been added. Please add items before proceeding."
+          );
+          if (closeModal) this.ReviewCloseModal();
+          return;
+        }
+        // Validation success
+        onSuccess();
+      },
+      error: (err) => {
+        console.log(err)
+        this.swal.error('Unable to validate items. Please try again.');
+      }
+    })
+  }
+  GetFinalReview() {
+    if (this.requisitionFullData != null) {
+      if (this.requisitionFullData?.pmOrderType?.defaultOrderType?.toLowerCase() != "service") {
+        debugger
+        const hasTemp = this.itemdata?.some(x => x.tempData === true);
+        const hasPending = this.itemdata?.some(x => x.tempData === true && x.tempStatus === null);
+        if (hasTemp && hasPending) {
+          this.swal.error('Please approve or reject the item before clicking the Review button.');
+          return;
+        }
+      }
+    }
+    Swal.fire({
+      text: 'On approving the review, all temporary data added to the requisition will be removed. '
+        + 'All actions will be carried out, and nothing will be pending. This process is not reversible. '
+        + 'Are you sure you want to proceed?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes',
+      cancelButtonText: 'No'
+    }).then((result) => {
+      if (result.value) {
+        this.requisitionService.FinalReview(this.reqId).subscribe((response) => {
+          if (response.status === true) {
+            this.swal.success('Review successfully completed.');
+            this.loadData(0);
+          }
+        })
+      }
+    })
+  }
   //#endregion
 
   //#region TempItem
-
   ClearGroupTempItems() {
-
     this.ExistTempItem = false;
     this.tempItemsStore = [];
     this.TempStoreItemsForm.reset();
@@ -4165,17 +3851,14 @@ ENDSEC;`;
     this.tempItemsStore = [];
     this.ExistTempItem = false;
     this.MaxDetaildisplay = false;
-
     if (this.requisitionFullData.orderReferenceType == 'Group' || this.requisitionFullData.orderReferenceType == 'Store') {
       this.TempStoreItemsForm.controls.unit.setValue('')
       $("#addModalEGLStore").modal('show');
     }
-
     if (this.requisitionFullData.orderReferenceType == 'Component' || this.requisitionFullData.orderReferenceType == 'Spare') {
       this.TempItemsForm.controls.unit.setValue('')
       $("#addModalEGL").modal('show');
     }
-
   }
   CloseTempItems() {
     this.tempItemsStore = [];
@@ -4183,60 +3866,59 @@ ENDSEC;`;
     $("#addModalEGL").modal('hide');
     this.loadItemsData(0);
   }
-
   CloseGroupTempItems() {
     this.tempItemsStore = [];
     this.TempStoreItemsForm.reset();
     $("#addModalEGLStore").modal('hide');
     this.loadItemsData(0);
   }
-
   onSubmitTempItems(form: any) {
-
     form.value.pMReqId = this.requisitionFullData.requisitionId
     form.value.vesselId = this.requisitionFullData.vesselId
     form.value.tempItemsId = 0;
     this.tempItemsStore.push(form.value);
-
     this.TempItemsForm.reset();
     this.TempItemsForm.controls.unit.setValue('')
   }
-
   onSubmitStoreTempItems(form: any) {
-
     form.value.pMReqId = this.requisitionFullData.requisitionId
     form.value.vesselId = this.requisitionFullData.vesselId
     form.value.tempItemsId = 0;
     this.tempItemsStore.push(form.value);
-
     this.TempStoreItemsForm.reset();
     this.TempStoreItemsForm.controls.unit.setValue('')
-
-
   }
-
   MultiTempItempAdd() {
     if (this.tempItemsStore.length > 0) {
-
       let data = this.tempItemsStore
-      this.requisitionService.multiAddTempItems(data)
-        .subscribe(response => {
-
-          this.getReqData(this.reqId);
-          this.CloseTempItems();
-          this.CloseGroupTempItems();
-          this.loadItemsData(0)
-          // this.loadWorkQTR(this.transitionId);
-        });
-
+      this.loaderService.setLoadingStatus(true)
+      this.requisitionService.multiAddTempItems(data).subscribe({
+        next: (res) => {
+          this.loaderService.setLoadingStatus(false)
+          // 🟢 SUCCESS
+          if (res.success) {
+            this.swal.success(res.message || 'Temp items added successfully.');
+            this.getReqData(this.reqId);
+            this.CloseTempItems();
+            this.CloseGroupTempItems();
+            this.loadItemsData(0)
+            return;
+          }
+          // 🟡 BUSINESS / VALIDATION ERROR (200 OK)
+          this.swal.warning(res.message || 'Unable to process request.');
+        },
+        error: (err) => {
+          this.loaderService.setLoadingStatus(false)
+          console.log(err)
+          this.swal.error(err?.error?.message || 'Something went wrong. Please try again later.');
+        }
+      });
     }
     else {
       this.swal.error('No items have been added.');
     }
   }
-
   TempItemsApproveOffice() {
-
     const numSelected = this.itemDataSource.filter((val) => {
       return this.selectedItems?.includes(val) && val.tempData === true && (val.tempStatus === 'NULL' || val.tempStatus === null);
     });
@@ -4244,11 +3926,8 @@ ENDSEC;`;
       this.swal.error("Please select temporary items to approve.")
       return;
     }
-
     if (this.requisitionFullData.orderReferenceType == 'Component' || this.requisitionFullData.orderReferenceType == 'Spare') {
-
       numSelected.forEach(element => {
-
         const dataItemSpare = this.fb.group({
           tempItemId: element.itemsId,
           lineNo: element.lineNo,
@@ -4271,14 +3950,10 @@ ENDSEC;`;
         });
         this.tempItemSpare.push(dataItemSpare);
       });
-
-      // $("#addModalOfficeItem").modal('show');
       this.addModalOfficeItem = true;
     }
     if (this.requisitionFullData.orderReferenceType === 'Group' || this.requisitionFullData.orderReferenceType === 'Store') {
-
       numSelected.forEach(element => {
-
         const tempItemGroup = this.fb.group({
           tempItemId: element.itemsId,
           lineNo: element.lineNo,
@@ -4295,23 +3970,16 @@ ENDSEC;`;
         });
         this.tempItemStore.push(tempItemGroup);
       });
-
-      // $("#addModalOfficeStoreItem").modal('show');
       this.addModalOfficeStoreItem = true;
-
     }
   }
-
   get tempItemStore(): FormArray {
     return this.AddTempItemStore.get("tempItemStore") as FormArray;
   }
-
   get tempItemSpare(): FormArray {
     return this.AddTempItemSpare.get("tempItemSpare") as FormArray;
   }
-
   CloseSpareTempItemsOffice() {
-
     this.tempItemSpare.clear();
     this.selectedComp = [];
     this.selectedShipComp = [];
@@ -4320,19 +3988,13 @@ ENDSEC;`;
     this.filteredComponent = [];
     this.filteredShipComponent = [];
     this.selected = [];
-    // window.location.reload();
-
   }
   CloseStoreTempItemsOffice() {
-
     this.tempItemStore.clear();
     this.selectedGroup = [];
-    // $("#addModalOfficeStoreItem").modal('hide');
     this.addModalOfficeStoreItem = false;
   }
-
   searchComponents($event: any) {
-
     if (this.requisitionFullData.vesselId == '') {
       this.swal.error('Please select vessel');
       return;
@@ -4344,11 +4006,9 @@ ENDSEC;`;
     );
   }
   searchSpareAssembly($event: any) {
-
     let value = $event.filter;
     this.filteredShipComponent = [];
     if (value.length >= 3) {
-
       if (this.requisitionFullData.vesselId == '') {
         this.swal.error('Please select vessel');
         return;
@@ -4362,35 +4022,27 @@ ENDSEC;`;
       this.selected = []
     }
   }
-
-
   onSubmitTempItemsOfficeStore() {
-
     if (this.AddTempItemStore.valid) {
       interface TempItemstore {
         itemName: string; itemRemarks: string; lineNo: number; pMReqId: number; reqQty: number;
         groupId: string; makerReference: string; partNo: string, unit: string; vesselId: string;
       }
       let storeData: TempItemstore[] = [];
-
       for (let data of this.AddTempItemStore.value.tempItemStore) {
-
         if (data.groupId == undefined) {
           this.swal.error("Please select valid group name.")
           storeData.length = 0;
           storeData = [];
           return;
         }
-
         if (data.impa.length > 25) {
           this.swal.error("Impa Code cannot be longer than 25 characters. Please enter a valid code.");
           storeData.length = 0;
           storeData = [];
           return;
         }
-
         else {
-
           let storeitem = {
             tempItemsId: data.tempItemId,
             lineNo: data.lineNo,
@@ -4407,13 +4059,11 @@ ENDSEC;`;
             componentName: data.componentName,
           };
           storeData.push(storeitem);
-
         }
       }
       if (storeData.length > 0) {
         this.requisitionService.approveTempItems(storeData)
-          .subscribe(response => {
-            // this.getReqData(this.reqId);           
+          .subscribe(() => {
             this.swal.success('Data has been successfully Update.')
             setTimeout(() => {
               window.location.reload();
@@ -4424,57 +4074,36 @@ ENDSEC;`;
     else {
       this.swal.error("Please enter all required data.")
     }
-
   }
-
-
-
   onSubmitTempItemsOfficeSpare() {
-
     if (this.AddTempItemSpare.valid) {
-
       interface TempItem {
         itemName: string; itemRemarks: string; lineNo: number; pMReqId: number; reqQty: number; shipComponentId: string;
         shipSpareAssemblyId: string; partNo: string, drawingNo: string, unit: string; vesselId: string; childComponentId: string;
       }
-
       let spareData: TempItem[] = [];
-
       for (let data of this.AddTempItemSpare.value.tempItemSpare) {
-
         if (data.shipComponentId != null && Array.isArray(data.shipComponentId)) {
           data.shipComponentId = data.shipComponentId.map(item => item.componentId).join(',')
         }
-
         if (data.childComponentId != null && Array.isArray(data.childComponentId)) {
           data.childComponentId = data.childComponentId.map(item => item.shipComponentId).join(',')
         }
-
         if (data.shipSpareAssemblyId != null && Array.isArray(data.shipSpareAssemblyId)) {
           data.shipSpareAssemblyId = data.shipSpareAssemblyId.map(item => item.shipSpareAssemblyId).join(',')
         }
-
-
         if (data.shipSpareAssemblyId == undefined && data.shipComponentId == undefined) {
           this.swal.error("Please fill in all the required data in all items for approval.")
           spareData.length = 0;
           spareData = [];
           return;
         }
-
         if (data.partNo.length > 25) {
           this.swal.error("Impa Code cannot be longer than 25 characters. Please enter a valid code.");
           spareData.length = 0;
           spareData = [];
           return;
         }
-        // else if () {
-        //   this.swal.error("Please select valid ship component for all spare part items.")
-        //   spareData.length = 0;
-        //   spareData = [];
-        //   return;
-        // }
-
         else {
           let item = {
             tempItemsId: data.tempItemId,
@@ -4500,7 +4129,6 @@ ENDSEC;`;
         }
       }
       if (spareData.length > 0) {
-
         this.requisitionService.approveTempItems(spareData)
           .subscribe(response => {
             this.selectedComp = [];
@@ -4519,35 +4147,24 @@ ENDSEC;`;
       this.swal.error("Please enter all required data.")
     }
   }
-
-
   searchGroups($event: any) {
-
     this.shipmasterService.loadGroupsautodata($event.query).subscribe(
       (response) => {
-
         this.selectGroup = response;
       }
     );
   }
-
   TempItemsRejectOffice() {
-
     const numSelected = this.itemDataSource.filter((val) => {
       return this.selectedItems?.includes(val) && val.tempData === true;
     });
-
     if (numSelected.length <= 0) {
       this.swal.error("Please select temporary items to approve.")
       return;
     }
-
     if (this.requisitionFullData.orderReferenceType == 'Component' || this.requisitionFullData.orderReferenceType == 'Spare') {
-
       if (numSelected.length > 0) {
-
         numSelected.forEach(element => {
-
           const tempItemreject = this.fb.group({
             tempItemId: element.itemsId,
             lineNo: element.lineNo,
@@ -4571,18 +4188,12 @@ ENDSEC;`;
 
           this.tempItemReject.push(tempItemreject);
         });
-        // $("#rejectModalOfficeItem").modal('show');
         this.rejectModalOfficeItem = true;
       }
-
     }
-
     if (this.requisitionFullData.orderReferenceType == 'Group' || this.requisitionFullData.orderReferenceType == 'Store') {
-
       if (numSelected.length > 0) {
-
         numSelected.forEach(element => {
-
           const tempStoreItemreject = this.fb.group({
             tempItemId: element.itemsId,
             lineNo: element.lineNo,
@@ -4598,21 +4209,15 @@ ENDSEC;`;
             comment: '',
             shipStoreId: '',
           });
-
           this.tempStoreItemReject.push(tempStoreItemreject);
         });
-        // $("#rejectModalOfficeStoreItem").modal('show');
-
         this.rejectModalOfficeStoreItem = true;
       }
-
     }
-
   }
 
   CloserejectItems() {
     this.tempItemReject.clear()
-    // $("#rejectModalOfficeItem").modal('hide');
     this.rejectModalOfficeItem = false;
     window.location.reload();
   }
@@ -4620,44 +4225,35 @@ ENDSEC;`;
   CloserejectStoreItems() {
     this.tempStoreItemReject.clear();
     this.addStoreItemReject.clear();
-    // this.selectedStoreItem[''];
     this.rejectModalOfficeStoreItem = false;
   }
-
   get tempItemReject(): FormArray {
     return this.TempItemRejectForm.get("tempItemReject") as FormArray;
   }
-
   get tempStoreItemReject(): FormArray {
     return this.TempStoreItemRejectForm.get("tempStoreItemReject") as FormArray;
   }
-
   onSubmitTempItemsReject() {
     if (this.TempItemRejectForm.valid) {
       interface TempItemReject {
         itemName: string; itemRemarks: string; lineNo: number; pMReqId: number; reqQty: number;
         comment: string; unit: string; vesselId: string; shipspareId: string
       }
-
       let RejectData: TempItemReject[] = [];
       for (let data of this.TempItemRejectForm.value.tempItemReject) {
-
         if (data.comment == undefined || data.comment == "") {
           this.swal.error("Please Fill Comment.")
           RejectData.length = 0;
           RejectData = [];
           return;
         }
-
         if (data.partNo.length > 25) {
           this.swal.error("Impa Code cannot be longer than 25 characters. Please enter a valid code.");
           RejectData.length = 0;
           RejectData = [];
           return;
         }
-
         else {
-
           let rejectitem = {
             tempItemsId: data.tempItemId,
             lineNo: data.lineNo,
@@ -4676,18 +4272,15 @@ ENDSEC;`;
             partNo: data.partNo,
           };
           RejectData.push(rejectitem);
-
         }
       }
       if (RejectData.length > 0) {
         this.requisitionService.RejectTempItems(RejectData)
           .subscribe(response => {
-            // this.getReqData(this.reqId);
             this.swal.success('Data has been successfully Update.')
             setTimeout(() => {
               window.location.reload();
             }, 700);
-
           });
       }
     }
@@ -4695,34 +4288,26 @@ ENDSEC;`;
       this.swal.error("Please enter all required data.")
     }
   }
-
-
-
   onSubmitTempStoreItemsReject() {
-
     if (this.TempStoreItemRejectForm.valid) {
       interface TempItemReject {
         itemName: string; itemRemarks: string; lineNo: number; pMReqId: number; reqQty: number;
         comment: string; unit: string; vesselId: string; shipStoreId: string
       }
-
       let RejectData: TempItemReject[] = [];
       for (let data of this.TempStoreItemRejectForm.value.tempStoreItemReject) {
-
         if (data.comment == undefined || data.comment == "") {
           this.swal.error("Please Fill Comment.")
           RejectData.length = 0;
           RejectData = [];
           return;
         }
-
         if (data.partNo.length > 25) {
           this.swal.error("Impa Code cannot be longer than 25 characters. Please enter a valid code.");
           RejectData.length = 0;
           RejectData = [];
           return;
         }
-
         else {
           let rejectitem = {
             tempItemsId: data.tempItemId,
@@ -4739,13 +4324,11 @@ ENDSEC;`;
             partNo: data.partNo,
           };
           RejectData.push(rejectitem);
-
         }
       }
       if (RejectData.length > 0) {
         this.requisitionService.RejectTempItems(RejectData)
-          .subscribe(response => {
-            // this.getReqData(this.reqId);
+          .subscribe(() => {
             this.swal.success('Data has been successfully Update.')
             setTimeout(() => {
               window.location.reload();
@@ -4757,70 +4340,44 @@ ENDSEC;`;
       this.swal.error("Please enter all required data.")
     }
   }
-
   searchComponents2($event: any) {
-
     let value = $event.filter;
     this.selected = [];
     if (value.length >= 3) {
       this.pmsService.loadComponentautodata(value).subscribe(
         (response) => {
-
           this.filteredComponent = response;
         });
     } else {
       this.filteredComponent = [];
     }
   }
-
-
-  // ShipStoreMaster() {
-
-  //   this.shipmasterService.GetShipStoreList(0).subscribe(
-  //     (response) => {
-
-  //       this.ShipStoreMasterList = response.data;
-
-  //     });
-  // }
-
   filterSpareMaster(event, i) {
-
     if (this.requisitionFullData.vesselId == '') {
       this.swal.error('Please select vessel');
       return;
     }
-
     if (this.selectedrejectShipComp[i] == undefined) {
       this.swal.error('Please select ship Component');
       this.filteredSpare = [];
       return;
     }
-
     let ShipComponentId = this.selectedrejectShipComp[i].shipComponentId;
     let ShipSpareAssemblyId = this.RejectShipSpareAssembly[i]?.shipSpareAssemblyId || 0;
-
     this.shipmasterService.loadShipSparewithIds(event.query, this.requisitionFullData.vesselId, ShipComponentId, ShipSpareAssemblyId).subscribe(
       (response) => {
         let data = response;
-
         this.filteredSpare = data
       }
     );
-
   }
-
   AddSpareIteminReject(lineNo, i) {
-
     this.pmsService.GetComponentId(this.requisitionFullData.orderReference).subscribe(
       (response) => {
-
         let data = response.data;
         this.selectedHierarchy[i] = data;
         const value = this.tempItemReject.value.filter(x => x.lineNo === lineNo);
-
         if (value.length > 0 && value[0].shipspareId == '') {
-
           const tempAddSpare = this.fb.group({
             tempItemId: value[0].tempItemId,
             lineNo: value[0].lineNo,
@@ -4838,7 +4395,6 @@ ENDSEC;`;
           this.rejectSpareAdd = true;
         } else {
           this.selectedIndexRejectSpareAdd = i;
-
           this.rejectSpareAdd = true;
         }
       },
@@ -4848,41 +4404,29 @@ ENDSEC;`;
       }
     );
   }
-
   get addSpareItemReject(): FormArray {
     return this.SpareAddRejectForm.get("addSpareItemReject") as FormArray;
   }
-
   CloseSpareIteminReject() {
-    // this.addSpareItemReject.clear();
     this.rejectSpareAdd = false
   }
-
-
-
   onAddSpareItemsReject() {
     if (this.SpareAddRejectForm.valid) {
       for (let data of this.SpareAddRejectForm.value.addSpareItemReject) {
-
         if (data.shipComponentId == null) {
           this.swal.error("Please select a valid Hierarchy for all spare part items.");
           return;
         }
-
         if (data.childComponentId == null) {
           this.swal.error("Please select a valid ship component for all spare part items.");
           return;
         }
-
         if (data.shipspareId == null) {
           this.swal.error("Please select a valid Ship spare Item for all spare part items.");
           return;
         }
-
         const existingItemIndex = this.tempItemReject.value.findIndex(x => x.lineNo === data.lineNo);
-
         if (existingItemIndex !== -1) {
-
           const updatedItem = this.tempItemReject.at(existingItemIndex) as FormGroup;
           updatedItem.patchValue({
             comment: data.comment || '',
@@ -4896,57 +4440,38 @@ ENDSEC;`;
       }
     }
   }
-
-
-
   filterHierarchyMaster(event) {
-
     this.pmsService.loadComponentautodata(event.query).subscribe(
       (response) => {
-
         this.filteredHierarchy = response;
       });
-
   }
-
   RejectSpareAssembly(event: any, i) {
-
     if (this.requisitionFullData.vesselId == '') {
       this.swal.error('Please select vessel');
       return;
     }
-
     if (this.selectedrejectShipComp[i] == undefined) {
       this.swal.error('Please select ship Component');
       this.selectedSpareAssembly = [];
       return;
     }
-
     let ShipComponentId = this.selectedrejectShipComp[i].shipComponentId;
-
     this.shipmasterService.loadShipSpareAssemblywithCompIds(event.query, this.requisitionFullData.vesselId, ShipComponentId).subscribe(
       (response) => {
-
         let data = response;
-
         this.selectedSpareAssembly = data
       }
     );
-
   }
-
   RejectedShipCompFilter(event, LineNo: number) {
-
     let value: { componentId: number; componentCode: string; }[] = [];
-
     if (Array.isArray(this.selectedHierarchy)) {
       value = this.selectedHierarchy;
     } else {
       value = [this.selectedHierarchy];
     }
-
     if (value.length > 0) {
-
       let filtered: any[] = [];
       let query = event.query ? event.query.toLowerCase() : '';
       if (Array.isArray(value) && query) {
@@ -4957,11 +4482,8 @@ ENDSEC;`;
           }
         }
       }
-
       if (filtered.length > 0) {
-
         let componentIds = filtered[0].componentId.toString();
-
         this.shipmasterService.getShipComponentwithvessel(this.vesselId, componentIds).subscribe(
           (response) => {
             this.ShipComponentData = response.data;
@@ -4976,71 +4498,48 @@ ENDSEC;`;
       this.swal.error('Please Select Hierarchy')
     }
   }
-
   ShipComponentAfterFilter(index: number) {
-
     if (this.selectedComp.length > 0) {
-
       if (index < 0 || index >= this.selectedComp.length) {
         this.swal.error('Invalid selection index');
         return;
       }
-
       const selectedComponents = this.selectedComp[index];
       let componentIds: string;
-
       if (Array.isArray(selectedComponents)) {
-
         componentIds = selectedComponents.map(item => item.componentId).join(',');
-
       } else if (typeof selectedComponents.componentId === 'number') {
-
         componentIds = selectedComponents.componentId.toString();
       } else {
-
         this.swal.error('Unexpected componentId type');
         return;
       }
-
       this.shipmasterService.getShipComponentwithvessel(this.vesselId, componentIds).subscribe(
         (response) => {
-
           this.ShipComponentData = response.data;
           this.filteredComponent = [];
           this.filteredShipComponent = response.data.map(item => ({
             shipComponentId: item.shipComponentId,
             shipComponentName: `${item.shipComponentCode} - ${item.shipComponentName}`,
           }));
-
         });
     }
     else {
       this.swal.error('Please Select Hierarchy')
     }
   }
-
-
-
   get addGroupItem(): FormArray {
     return this.GroupAddForm.get("addGroupItem") as FormArray;
   }
-
-
-
   AddStoreIteminReject(lineNo, index) {
     this.pmsService.GetGroupId(this.requisitionFullData.orderReference).subscribe(
       (response) => {
-
         let dataFull = response.data;
-
         let dataArray = {
           groupId: dataFull.groupId,
           groupName: dataFull.groupName
         };
-
-        // this.SelectedGroupData[index] = dataArray;
         const value = this.tempStoreItemReject.value.filter(x => x.lineNo === lineNo);
-
         if (value.length > 0 && value[0].shipStoreId == '') {
           const tempAddStore = this.fb.group({
             tempItemId: value[0].tempItemId,
@@ -5048,45 +4547,35 @@ ENDSEC;`;
             comment: value[0]?.comment || '',
             shipStoreId: '',
           });
-
           this.addStoreItemReject.push(tempAddStore);
           this.selectedstore = [];
           this.rejectStoreAdd = true;
-
         } else {
-
           this.getShipStoreMasterByid(value[0].shipStoreId).subscribe(res => {
             this.selectedstore = res
           })
-          //  this.ShipStoreMasterList.filter(x => x.shipStoreId == value[0].shipStoreId)
           this.rejectStoreAdd = true;
-
         }
       },
       (error) => {
         console.error('Error fetching component data:', error);
       });
   }
-
   getShipStoreMasterByid(id) {
     return this.shipmasterService.GetShipStoreById(id).pipe(map(res => {
       return res.data
     }))
   }
-
   filterStoreMaster(event: any) {
     if (this.requisitionFullData.vesselId == '') {
       this.swal.error('Please select vessel');
       return;
     }
-
     const query = event.target.value;
-
     if (query.length < 3) {
       this.selectedstore = [];
       return;
     }
-
     if (query.length > 3) {
       this.shipmasterService.loadShipStoreItemCode(query, this.requisitionFullData.vesselId).subscribe(
         (response) => {
@@ -5095,52 +4584,18 @@ ENDSEC;`;
         });
     }
   }
-
-  // SelectStoreItem(event, i) {
-
-  //   let data = event.value;
-
-  //   let maindata = {
-  //     shipStoreId: data.shipStoreId, inventoryName: data.inventoryName,
-  //   }
-  //   const updatedItem = this.addStoreItemReject.at(i) as FormGroup;
-  //   updatedItem.patchValue({
-  //     comment: data.comment || '',
-  //     shipStoreId: maindata,
-  //     accountCode: data.accountCode,
-  //     unitCode: data.unitCode,
-  //     description: data.description,
-  //     inventoryCode: data.inventoryCode,
-  //     makerReference: data.makerReference,
-  //     impaNo: data.partNo,
-  //     groupId: data.groupId,
-  //     groupName: data.group.groupName,
-  //     vesselId: data.vesselId,
-  //   });
-
-  // }
-
-
   get addStoreItemReject(): FormArray {
     return this.StoreAddRejectForm.get("addStoreItemReject") as FormArray;
   }
-
-
   onAddStoreItemsReject() {
     this.selectedStoreVal;
-
     if (this.selectedStoreVal != undefined) {
-
       for (let data of this.StoreAddRejectForm.value.addStoreItemReject) {
-
         if (data.shipStoreId == "") {
           data.shipStoreId = this.selectedStoreVal.shipStoreId
         }
-
         const existingItemIndex = this.tempStoreItemReject.value.findIndex(x => x.lineNo === data.lineNo);
-
         if (existingItemIndex !== -1) {
-
           const updatedItem = this.tempStoreItemReject.at(existingItemIndex) as FormGroup;
           updatedItem.patchValue({
             comment: data.comment || '',
@@ -5151,21 +4606,13 @@ ENDSEC;`;
       }
     }
   }
-
   CloseStoreIteminReject() {
-    //  this.addStoreItemReject.clear();
     this.rejectStoreAdd = false
   }
-
-
   RoleBackTempValue(itemsId, tempStatus) {
-    // let Category = this.requisitionFullData.orderReferenceType;
     this.requisitionService.RoleBackTempdata(itemsId, this.reqId, tempStatus).subscribe(
       (response) => {
         if (response.status == true) {
-          // this.getReqData(this.reqId)
-          // this.loadItemsData(0);
-          // window.location.reload();
           this.swal.success('Data Roleback successfully completed.');
           this.loadData(0);
           this.UserByRole();
@@ -5174,68 +4621,9 @@ ENDSEC;`;
         }
       });
   }
-
-  FinalReview() {
-    if (this.requisitionFullData != null) {
-      this.requisitionService.getItemsCheckUnitAndQty(this.reqId, this.requisitionFullData.pmOrderType.defaultOrderType)
-        .subscribe(response => {
-          if (response.data == 1) {
-            if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
-              this.swal.error("Please Check the item's unit or required quantity.");
-            } else {
-              this.swal.error("Please Check the service job's unit or required quantity.");
-            }
-            return;
-          }
-          else if (response.data === -1) {
-            if (this.requisitionFullData.pmOrderType.defaultOrderType !== 'Service') {
-              this.swal.error("No item lines have been added. Please add items.")
-            } else {
-              this.swal.error("No Services have been added. Please add Services.")
-            }
-            return;
-          } else {
-            this.GetFinalReview()
-          }
-        })
-    }
-  }
-
-  GetFinalReview() {
-    if (this.requisitionFullData != null) {
-      if (this.requisitionFullData.pmOrderType.defaultOrderType.toLowerCase() != "service") {
-        if (this.itemdata.some(x => x.tempData === true)) {
-          if (this.itemdata.some(x => x.tempData === true && x.tempStatus === null)) {
-            this.swal.error('Please approve or reject the item before clicking the Review button.');
-            return;
-          }
-        }
-      }
-    }
-
-    Swal.fire({
-      text: "On approving the review, all temporary data added to the requisition will be removed. All actions will be carried out, and nothing will be pending. This process is not reversible. Are you sure you want to proceed?",
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'Yes',
-      cancelButtonText: 'No'
-    }).then((result) => {
-      if (result.value) {
-        this.requisitionService.FinalReview(this.reqId).subscribe((response) => {
-
-          if (response.status === true) {
-            this.swal.success('Review successfully completed.');
-            this.loadData(0);
-            // this.UserByRole();
-            // window.location.reload();
-          }
-        })
-      }
-    })
-  }
+  //#endregion  
 
   collapseForAddAttachment() {
-
     const selectForToggle = document.getElementById('collapse10');
     if (selectForToggle) {
       if (selectForToggle.classList.contains('show')) {
@@ -5282,9 +4670,7 @@ ENDSEC;`;
   }
 
   formatQuantity(value: string) {
-
     if (value === '') return 0;
-
     value = value.replace(/[^0-9.]/g, '');
 
     if (value.indexOf('.') !== -1) {
@@ -5299,10 +4685,8 @@ ENDSEC;`;
       // this.swal.error("Quantity Received cannot exceed 6 digits before the decimal point.");
       return;
     }
-
     return value;
   }
-
   ChangeItemFiled(data, Field) {
     this.requisitionService.UpdateItemField(data, Field).subscribe(result => {
       if (result.status = true) {
@@ -5315,12 +4699,9 @@ ENDSEC;`;
   }
 
   //#region TEMP ITEM
-
   FilterTempItem(FormValue) {
-
     this.TempFilterData = FormValue.value
     this.requisitionService.TempItemsExisting(this.reqId, this.TempFilterData).subscribe(response => {
-
       if (response.message != "0") {
         this.ExistTempItem = true;
       }
@@ -5331,7 +4712,6 @@ ENDSEC;`;
   }
 
   Existpopup() {
-
     const Type = this.requisitionFullData?.pmOrderType?.defaultOrderType;
     let data: any = null;
 

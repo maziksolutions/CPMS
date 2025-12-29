@@ -16,14 +16,14 @@ export class ExportExcelService {
     var fileTitle = "";
     var range1 = "";
     var range2 = "";
-    if (filetile.includes('(')) {
-      fileTitle = filetile.split('(')[0].toString();
-      if (filetile.split('(')[1].split(')')[0].toString().includes('TO')) {
-        range1 = filetile.split('(')[1].split(')')[0].toString().split('TO')[0].toString();
-        range2 = filetile.split('(')[1].split(')')[0].toString().split('TO')[1].toString();
-      }
-    }
-    else
+    // if (filetile.includes('(')) {
+    //   fileTitle = filetile.split('(')[0].toString();
+    //   if (filetile.split('(')[1].split(')')[0].toString().includes('TO')) {
+    //     range1 = filetile.split('(')[1].split(')')[0].toString().split('TO')[0].toString();
+    //     range2 = filetile.split('(')[1].split(')')[0].toString().split('TO')[1].toString();
+    //   }
+    // }
+    // else
       fileTitle = filetile;
 
     let header: any = [];

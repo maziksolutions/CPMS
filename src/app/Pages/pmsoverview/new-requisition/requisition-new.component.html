@@ -77,27 +77,26 @@
               class="text-primary px-1 m-r-5" tooltipPosition="top" pTooltip="RFQ"><i class="fas fa-eye"></i></a>
 
             <a *ngIf="transationRight == true && workflow==1" class="px-1 m-r-5 " type="button" data-bs-toggle="modal"
-              (click)="ReviewModal()" data-bs-target="" aria-label="" pTooltip="Transition" tooltipPosition="top">
+              (click)="ReviewModal('Manual')" data-bs-target="" aria-label="" pTooltip="Transition"
+              tooltipPosition="top">
               <img src="assets/img/transition.png" width="25px"></a>
 
+            <!--Transition Pop Up Start Here-->
             <div class="modal fade" id="transit" tabindex="-1" aria-hidden="true">
               <div class="modal-dialog modal-lg mt-6" role="document">
                 <div class="modal-content border-0">
-                  <form (ngSubmit)="onTransitionSubmit(WorkFlowForm)" [formGroup]="WorkFlowForm">
+                  <form (ngSubmit)="handleWorkflowSubmit()" [formGroup]="WorkFlowForm">
                     <div class="modal-header">
                       <div class="col-xl-8 col-lg-12">
                         <h5 class="modal-title" id="changePassLabel" style="width: 100%;">
                           Transition
                         </h5>
                       </div>
-
                       <div class="col-xl-4 col-lg-12">
                         <div class="float-end">
-
                           <button type="button" class="btn btn-danger form-small m-r-5" (click)="ReviewCloseModal()"
                             data-mdb-dismiss="modal">
                             <i class="fas fa-ban"></i>
-
                           </button>
                         </div>
                       </div>
@@ -106,26 +105,10 @@
                       <div class="row g-3 mb-3">
                         <div class="col-lg">
                           <h6 class="text-900 mb-2">To Stage</h6>
-                          <select *ngIf="HideTransationBeforeManual == true" class="form-control  form-select"
-                            #wQTransition formControlName="workQueueTransitionId" (change)="loadWorkQTR($event)"
-                            required>
+                          <select class="form-control  form-select" #wQTransition
+                            formControlName="workQueueTransitionId" (change)="loadWorkQTR($event)" required>
                             <option value="" disabled>Select To Stage</option>
                             <option *ngFor="let item of WorkQueueTransition" value="{{item.workQueueTransitionId}}">
-                              {{item.workQueueStateName}}</option>
-                          </select>
-
-                          <select *ngIf="HideTransationAfterManual == true" class="form-control  form-select"
-                            formControlName="workQueueTransitionId" (change)="loadWorkQTR($event)" required>
-                            <option value="" disabled>Select To Stage</option>
-                            <option *ngFor=" let item of WorkQueueTransManual" value="{{item.workQueueTransitionId}}">
-                              {{item.workQueueStateName}}</option>
-                          </select>
-
-
-                          <select *ngIf="ShowTransationAction == true" class="form-control  form-select"
-                            formControlName="workQueueTransitionId" (change)="loadWorkQTR($event)" required>
-                            <option value="" disabled>Select To Stage</option>
-                            <option *ngFor=" let item of WorkQueueTransAction" value="{{item.workQueueTransitionId}}">
                               {{item.workQueueStateName}}</option>
                           </select>
                         </div>
@@ -145,31 +128,21 @@
 
                         <div class="col-lg">
                           <h6 class="text-900 mb-2">Assignee</h6>
-                          <!-- <select class="form-control  form-select" formControlName="assignee" required>
-                            <option value="" disabled>Select Assignee</option>
-                            <option *ngFor="let item of WorkQueueTransitionRole" [ngValue]="item">
-                              {{item.userRole?.roleName}}</option>
-                          </select> -->
-
                           <p-dropdown class="small-filter-dropdown" [options]="WorkQueueTransitionRole"
                             optionLabel="userRole.roleName" formControlName="assignee" placeholder="Select Assignee"
                             [filter]="true" filterBy="userRole.roleName" [showClear]="true" [autoDisplayFirst]="false"
                             appendTo="body">
-
                             <ng-template pTemplate="selectedItem" let-selectedOption>
                               <div *ngIf="selectedOption">
                                 {{ selectedOption.userRole?.roleName }}
                               </div>
                             </ng-template>
-
                             <ng-template pTemplate="item" let-item>
                               <div>
                                 {{ item.userRole?.roleName }}
                               </div>
                             </ng-template>
-
                           </p-dropdown>
-
                         </div>
                         <div class="col-lg" *ngIf="AssigneeDateHide == true">
                           <fieldset class="form-group mb-0" [disabled]="undisabled == false">
@@ -188,17 +161,14 @@
                       </div>
                     </div>
                     <div class="modal-footer">
-                      <button type="submit" class="btn btn-primary me-1" aria-label=""
-                        [disabled]="WorkFlowForm.invalid  || !WorkFlowForm.dirty"
-                        *ngIf="AssigneeDateHide == true">Submit</button>
-                      <button type="button" (click)="FinalApprove(WorkFlowForm, ActionStatus)"
-                        class="btn btn-primary me-1" aria-label="" *ngIf="AssigneeDateHide == false">Submit</button>
-
+                      <button type="submit" class="btn btn-primary me-1"
+                        [disabled]="WorkFlowForm.invalid || !WorkFlowForm.dirty">Submit</button>
                     </div>
                   </form>
                 </div>
               </div>
             </div>
+            <!--End Here-->
 
             <!-- Calendar Icon Trigger -->
             <a class="px-1 m-r-5" role="button" pTooltip="Calendar" tooltipPosition="top"
@@ -287,7 +257,6 @@
                   </tr>
                 </ng-template>
               </p-table>
-
             </p-dialog>
             <!-- END -->
 
@@ -403,16 +372,15 @@
               <i class="fas fa-share-square text-primary"></i></a>
 
             <a class="px-1 m-r-5" type="button" *ngIf="ApproveRight == true" tooltipPosition="top" pTooltip="Approved"
-              aria-label="" (click)="FinalApprove(WorkFlowForm,'Approved')">
+              aria-label="" (click)="ReviewModal('Approved')">
               <i class="fas fa-check text-primary"></i></a>
 
             <a class="px-1 m-r-5" type="button" tooltipPosition="top" pTooltip="Rejected" *ngIf="RejectRight == true"
-              aria-label="" (click)="FinalApprove(WorkFlowForm,'Rejected')">
+              aria-label="" (click)="ReviewModal('Rejected')">
               <i class="fas fa-times text-danger"></i></a>
 
             <a class="px-1 m-r-5" type="button" tooltipPosition="top" pTooltip="Cancel" aria-label=""
-              *ngIf="CancelRight == true" (click)="FinalApprove(WorkFlowForm,'Cancel')"><i
-                class="fas fa-ban text-danger"></i></a>
+              *ngIf="CancelRight == true" (click)="ReviewModal('Cancel')"><i class="fas fa-ban text-danger"></i></a>
 
             <a class="px-1 m-r-5" type="button" *ngIf="this.isAttachmentButtonVisible === true"
               pTooltip="Add Attachment" tooltipPosition="top"
@@ -537,7 +505,7 @@
           <div class="col-lg mb-3" *ngIf="descriptionData != null && descriptionData.length === 0">
             <div class="text-900 mb-1">
               <h6 class="text-900 mb-1 d-inline-block">Description</h6>
-              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll"
+              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll && !requisitionFullData?.requisitionReview"
                 class="accordion-btn collapsed px-2 m-r-1 addDesc" type="button" pTooltip="Add Description"
                 (click)="openModal()" tooltipPosition="bottom" data-bs-target="" aria-expanded="true"
                 aria-controls=""><i class="fas fa-plus-square text-primary addDesc font-medium-1"></i></a>
@@ -551,12 +519,12 @@
           <div class="col-lg mb-3" *ngIf="descriptionData != null && descriptionData.length > 0">
             <div class="text-900 mb-1">
               <h6 class="text-900 mb-1 d-inline-block">Description</h6>
-              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll"
+              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll && !requisitionFullData?.requisitionReview"
                 class="accordion-btn collapsed px-2 m-r-1 addDesc" type="button" pTooltip="Add Description"
                 (click)="openModal()" tooltipPosition="bottom" data-bs-target="" aria-expanded="true"
                 aria-controls=""><i class="fas fa-plus-square text-primary addDesc font-medium-1"></i></a>
 
-              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll && CategoryType === 'Service'"
+              <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll && !requisitionFullData?.requisitionReview && CategoryType === 'Service'"
                 class="accordion-btn collapsed" type="button" pTooltip="Linked Defect" (click)="openDefectModal()"
                 tooltipPosition="bottom" data-bs-target="" aria-expanded="true" aria-controls=""><i
                   class="far fa-plus-square text-primary font-medium-1"></i></a>
@@ -793,33 +761,22 @@
             tooltipPosition="bottom" (click)="ClearItemSearch(searchInput)" data-bs-original-title="Search"
             aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
 
-          <a *ngIf="!freezReq && deletetooltip == 'Archive' && rights?.ammendRight && !isAssigneeUser && !lockAll"
-            class="px-1 m-r-5" type="button" pTooltip="Add Items" tooltipPosition="top" (click)="addItems()"
-            aria-label=""><i class="fas fa-plus text-primary"></i></a>
+          <a *ngIf="canAddItems" class="px-1 m-r-5" type="button" pTooltip="Add Items" tooltipPosition="top"
+            (click)="addItems()" aria-label=""><i class="fas fa-plus text-primary"></i></a>
 
-          <a *ngIf="deletetooltip == 'Archive' && ReqItems == 1 && rights?.ammendRight && !isAssigneeUser && targetLoc == 'Vessel' 
-          && !freezReq && !lockAll && 
-                    (
-                        (CategoryType.toLowerCase() === 'store' && TempAddRight?.includes('Create Requisition Temporary Store Allow')) ||
-                        (CategoryType.toLowerCase() === 'spare' && TempAddRight?.includes('Create Requisition Temporary Spare Allow'))
-                      )" class="px-1 m-r-5" type="button" pTooltip="Add Temp Items" tooltipPosition="top"
+          <a *ngIf="canAddTempItems" class="px-1 m-r-5" type="button" pTooltip="Add Temp Items" tooltipPosition="top"
             (click)="TempItemsAdd()" aria-label=""><i class="fas fa-plus-circle text-primary"></i> </a>
 
-          <!-- && TempItemIcon == false && ShowIcon===false -->
-          <a *ngIf="(deletetooltip == 'Archive' && ReqItems == 1 && targetLoc == 'Office' && !TempItemIcon && !lockAll && !isAssigneeUser) ||
-         (deletetooltip == 'Archive' && ReqItems == 1 && targetLoc == 'Office' && tempItems > 0 && !isAssigneeUser)"
-            class="px-1 m-r-5" type="button" pTooltip="Approval Temp Items" tooltipPosition="top"
-            (click)="TempItemsApproveOffice()" aria-label=""><i class="fas fa-check text-primary"></i> </a>
+          <a *ngIf="canApproveTempOffice" class="px-1 m-r-5" type="button" pTooltip="Approval Temp Items"
+            tooltipPosition="top" (click)="TempItemsApproveOffice()" aria-label=""><i
+              class="fas fa-check text-primary"></i> </a>
 
-          <!-- && TempItemIcon == false && ShowIcon===false -->
-          <a *ngIf="(deletetooltip == 'Archive'  && ReqItems == 1 && targetLoc == 'Office' && !TempItemIcon && !lockAll && !isAssigneeUser) ||
-        (deletetooltip == 'Archive' && ReqItems == 1 && targetLoc == 'Office' && tempItems > 0 && !isAssigneeUser)"
-            class="px-1 m-r-5" type="button" pTooltip="Rejected Temp Items" tooltipPosition="top"
-            (click)="TempItemsRejectOffice()" aria-label=""><i class="fas fa-times text-danger"></i> </a>
+          <a *ngIf="canRejectTempOffice" class="px-1 m-r-5" type="button" pTooltip="Rejected Temp Items"
+            tooltipPosition="top" (click)="TempItemsRejectOffice()" aria-label=""><i
+              class="fas fa-times text-danger"></i> </a>
 
-          <a *ngIf="rights?.ammendRight && !isAssigneeUser && !freezReq && !lockAll" class="px-2 m-r-1" type="button"
-            pTooltip="{{deletetooltip}}" tooltipPosition="top" (click)="deleteItems()" aria-label=""><i
-              class="fas fa-trash text-danger IteamIcon"></i></a>
+          <a *ngIf="canDeleteItems" class="px-2 m-r-1" type="button" pTooltip="{{deletetooltip}}" tooltipPosition="top"
+            (click)="deleteItems()" aria-label=""><i class="fas fa-trash text-danger IteamIcon"></i></a>
 
 
           <a class="text-primary px-2 m-r-1" type="button" pTooltip="Expand to Full View" tooltipPosition="bottom"
@@ -4182,7 +4139,7 @@
                       <ng-template pTemplate="input">
                         <select class="form-small  border-1 border-400" style="field-sizing: content;"
                           [(ngModel)]="data.unit" (ngModelChange)="normalizeUnit(data)">
-                          <option value="" disabled>Select Unit</option>
+                          <option value="0" disabled>Select Unit</option>
                           <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
                           </option>
                         </select>
@@ -4190,7 +4147,7 @@
                       <ng-template pTemplate="output">
                         <select class="form-control form-small  border-1 border-400" style="field-sizing: content;"
                           [(ngModel)]="data.unit" (ngModelChange)="normalizeUnit(data)">
-                          <option value="" disabled>Select Unit</option>
+                          <option value="0" disabled>Select Unit</option>
                           <option *ngFor="let item of unitmasterlist" [value]="item.shortCode">{{ item.shortCode }}
                           </option>
                         </select>

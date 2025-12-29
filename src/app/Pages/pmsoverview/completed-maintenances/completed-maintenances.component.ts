@@ -73,8 +73,9 @@ export class CompletedMaintenancesComponent implements OnInit {
   searchFormAttachment: FormGroup;
   selectedStatus: number = 0;
 
-
-
+displayDialog: boolean = false;
+  HeaderName: string[] = ['VesselName', 'Job Number', 'Maintenance', 'Component', 'Parent Component', 'Planned Date', 'Frequency & Interval', 'Responsibility', 'Completion Date', 'Maintenance Type'];
+modifiycolumnList: any[];
 
   constructor(private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private fb: FormBuilder, private router: Router, private swal: SwalToastService, private pmsGroupService: PmsgroupService,
     private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private unitmasterService: UnitmasterService, private ngxUiLoaderService: NgxUiLoaderService, private typemasterService: TypemasterService,) { }
@@ -221,6 +222,7 @@ export class CompletedMaintenancesComponent implements OnInit {
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
     this.loadData(0);
+    this.loadDefectModifyColumn();
     //  this.loadattachment(this.WorkOrderId);
   }
   get sfm() { return this.searchForm.controls };
@@ -1355,5 +1357,44 @@ export class CompletedMaintenancesComponent implements OnInit {
     this.fileList.splice(index, 1);
   }
   //#endregion
+
+//#region Modify Columns
+
+showDialog() {
+    this.displayDialog = true;
+    let tableName = 'tblShipWorkOrder';
+    let HeaderName = this.HeaderName;
+    this.shipmasterService.MaintenanceHistoryModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
+      .subscribe(response => {
+        this.modifiycolumnList = response.data;
+        this.displayDialog = true;
+      });
+  }
+
+ updateSave() {
+    this.shipmasterService.updateMaintenanceHistoryModifyColumn(this.modifiycolumnList).subscribe(result => {
+      this.swal.success('Data has been updated successfully.');
+      this.displayDialog = false;
+      this.loadDefectModifyColumn();
+      // this.loadFleetVessels();
+    })
+  }
+
+loadDefectModifyColumn() {
+    let tableName = 'tblShipWorkOrder';
+    let HeaderName = this.HeaderName;
+    this.shipmasterService.MaintenanceHistoryModifyColumn(this.authStatusService.userId(), tableName, HeaderName)
+      .subscribe(response => {
+        this.modifiycolumnList = response.data;
+      });
+
+  }
+  
+isColumnVisible(columnName: string): boolean {
+    const column = this.modifiycolumnList?.find(column => column.columnName === columnName && column.visible == true);
+    return !!column;
+  }
+
+//#endregion
 
 }
