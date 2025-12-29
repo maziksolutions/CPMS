@@ -70,8 +70,9 @@ export class AppComponent implements OnInit {
     const currentUrl = window.location.href;
     const shouldHide = [
       'addDefectManagement', 'addCounterUpdate', 'jobCompletion', 'certificateDetail', 'addSpareAssemblys',
-      'RequisitionsNew', 'MaterialReceiptNew', 'addShipPms', 'addCounterMaster', 'addMaintenanceMaster', 'addShipMaintenanceProcedure',
-      'CreateDispatch', 'addShipSpareParts', 'addShipMaintenanceReference', 'vesselMaterial',
+      'RequisitionsNew', 'MaterialReceiptNew', 'addShipPms', 'addCounterMaster', 'addMaintenanceMaster', 
+      'addShipMaintenanceProcedure',
+      'CreateDispatch', 'addShipSpareParts', 'addShipMaintenanceReference', 'vesselMaterial','/master/','/PMSmaster/','/pmsHierarchy/'
     ].some(path => currentUrl.includes(path));
 
     const elements = [

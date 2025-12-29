@@ -1672,7 +1672,7 @@ if(this.defectForm.controls.significant.value=='Both' && this.defectForm.control
     return newString;
   }
 
-  defectpostPoneEdit() {
+ defectpostPoneEdit() {
     var flag;
     let defectPostpone: any[] = [];
     $("#tblEditDefectPostpone tr").each(function () {
@@ -1739,15 +1739,19 @@ if(this.defectForm.controls.significant.value=='Both' && this.defectForm.control
             var file = this.fileListDefectPostpone.filter(x => x.id == element.defectId)[0].file;
             formData.append('file', file, file.name);
           }
+          this.ngxUiLoaderService.start();
           this.shipmasterService.editDefectPostpone(formData).subscribe(data => {
             if (data.message) {
+              this.ngxUiLoaderService.stop();
               this.swal.success('defect postponed successfully.');
               this.selectionDefect = [];
               this.closeModalDefectpostpone();
               this.loadDefectData(0);
               this.loadDefectPostpone(0);
+              
             }
           })
+          this.ngxUiLoaderService.stop();
         });
       }
       else {
