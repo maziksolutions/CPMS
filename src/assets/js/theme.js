@@ -10,6 +10,64 @@ function _objectWithoutProperties(source, excluded) { if (source == null) return
 
 function _objectWithoutPropertiesLoose(source, excluded) { if (source == null) return {}; var target = {}; var sourceKeys = Object.keys(source); var key, i; for (i = 0; i < sourceKeys.length; i++) { key = sourceKeys[i]; if (excluded.indexOf(key) >= 0) continue; target[key] = source[key]; } return target; }
 
+window.reinitializeNavbar = function() {
+  
+  var Selector = {
+    HTML: 'html',
+    NAVBAR_VERTICAL_TOGGLE: '.navbar-vertical-toggle',
+    NAVBAR_VERTICAL_COLLAPSE: '.navbar-vertical .navbar-collapse'
+  };
+  
+  var Events = {
+    CLICK: 'click',
+    MOUSE_OVER: 'mouseover',
+    MOUSE_LEAVE: 'mouseleave',
+    NAVBAR_VERTICAL_TOGGLE: 'navbar.vertical.toggle'
+  };
+  
+  var ClassNames = {
+    NAVBAR_VERTICAL_COLLAPSED: 'navbar-vertical-collapsed',
+    NAVBAR_VERTICAL_COLLAPSED_HOVER: 'navbar-vertical-collapsed-hover'
+  };
+  
+  var navbarVerticalToggle = document.querySelector(Selector.NAVBAR_VERTICAL_TOGGLE);
+  var html = document.querySelector(Selector.HTML);
+  var navbarVerticalCollapse = document.querySelector(Selector.NAVBAR_VERTICAL_COLLAPSE);
+
+  if (navbarVerticalToggle) {
+    // Remove existing event listeners
+    var newToggle = navbarVerticalToggle.cloneNode(true);
+    navbarVerticalToggle.parentNode.replaceChild(newToggle, navbarVerticalToggle);
+    
+    newToggle.addEventListener(Events.CLICK, function (e) {
+      newToggle.blur();
+      html.classList.toggle(ClassNames.NAVBAR_VERTICAL_COLLAPSED);
+      
+      // Set collapse state on localStorage
+      var isNavbarVerticalCollapsed = utils.getItemFromStore('isNavbarVerticalCollapsed');
+      utils.setItemToStore('isNavbarVerticalCollapsed', !isNavbarVerticalCollapsed);
+      
+      var event = new CustomEvent(Events.NAVBAR_VERTICAL_TOGGLE);
+      e.currentTarget.dispatchEvent(event);
+    });
+  }
+
+  if (navbarVerticalCollapse) {
+    navbarVerticalCollapse.addEventListener(Events.MOUSE_OVER, function () {
+      if (html.classList.contains(ClassNames.NAVBAR_VERTICAL_COLLAPSED)) {
+        html.classList.add(ClassNames.NAVBAR_VERTICAL_COLLAPSED_HOVER);
+      }
+    });
+    
+    navbarVerticalCollapse.addEventListener(Events.MOUSE_LEAVE, function () {
+      if (html.classList.contains(ClassNames.NAVBAR_VERTICAL_COLLAPSED_HOVER)) {
+        html.classList.remove(ClassNames.NAVBAR_VERTICAL_COLLAPSED_HOVER);
+      }
+    });
+  }
+  
+};
+
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
