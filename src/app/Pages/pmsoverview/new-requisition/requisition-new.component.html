@@ -130,8 +130,7 @@
                           <h6 class="text-900 mb-2">Assignee</h6>
                           <p-dropdown class="small-filter-dropdown" [options]="WorkQueueTransitionRole"
                             optionLabel="userRole.roleName" formControlName="assignee" placeholder="Select Assignee"
-                            [filter]="true" filterBy="userRole.roleName" [showClear]="true" [autoDisplayFirst]="false"
-                            appendTo="body">
+                            [filter]="true" filterBy="userRole.roleName" [showClear]="true" [autoDisplayFirst]="false">
                             <ng-template pTemplate="selectedItem" let-selectedOption>
                               <div *ngIf="selectedOption">
                                 {{ selectedOption.userRole?.roleName }}
