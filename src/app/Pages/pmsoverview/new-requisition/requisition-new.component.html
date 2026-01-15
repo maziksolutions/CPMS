@@ -131,7 +131,7 @@
                           <p-dropdown class="small-filter-dropdown" [options]="WorkQueueTransitionRole"
                             optionLabel="userRole.roleName" formControlName="assignee" placeholder="Select Assignee"
                             [filter]="true" filterBy="userRole.roleName" [showClear]="true" [autoDisplayFirst]="false"
-                            appendTo="body">
+                            >
                             <ng-template pTemplate="selectedItem" let-selectedOption>
                               <div *ngIf="selectedOption">
                                 {{ selectedOption.userRole?.roleName }}

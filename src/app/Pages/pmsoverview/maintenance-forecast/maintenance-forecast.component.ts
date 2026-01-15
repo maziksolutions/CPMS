@@ -1856,7 +1856,7 @@ this.ngxUiLoaderService.stop();
 
 toggleSelectAll(event: any) {
   if (event.target.checked == true) {
- $(".abcd").removeAttr('disabled');
+      $(".abcd").removeAttr('disabled');
       $(".ggg").removeAttr('disabled');
       $("#maintenanceCause").removeAttr('disabled');
       $("#completionRemarks").removeAttr('disabled');
@@ -1865,13 +1865,13 @@ toggleSelectAll(event: any) {
        $(".checkId").prop("checked", true);
   }
 else {
-   $(".abcd").prop("disabled", true);
+     $(".abcd").prop("disabled", true);
       $(".ggg").prop("disabled", true);
       $("#maintenanceCause").prop("disabled", true);
       $("#completionRemarks").prop("disabled", true);
       //  $("#overDueRemarks").prop("disabled", true);
       //  $("#responsibilities").prop("disabled", true);
-       $(".checkId").prop("checked", false);
+      $(".checkId").prop("checked", false);
 }
 }
 
@@ -4891,7 +4891,7 @@ loadLazyData(event: any) {
              this.ngxUiLoaderService.stop();
              }
             else{
-              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+              this.exportAsXLSX(JSON.parse(JSON.stringify(this.dataDirectJobSource)));
               this.ngxUiLoaderService.stop();
               }
           });
@@ -4902,7 +4902,7 @@ loadLazyData(event: any) {
             if (response.data.length == 0)
               this.swal.info('No data to Export');
             else
-              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+              this.exportAsXLSX(JSON.parse(JSON.stringify(this.dataDirectJobSource)));
 
           });
       }
@@ -4912,7 +4912,7 @@ loadLazyData(event: any) {
             if (response.data.length == 0)
               this.swal.info('No data to Export');
             else
-              this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+              this.exportAsXLSX(JSON.parse(JSON.stringify(this.dataDirectJobSource)));
 
           });
       }
@@ -4972,7 +4972,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
             }
 
             else{
-              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(this.dataJobSource)));
                  this.ngxUiLoaderService.stop();
               }
           });
@@ -4984,7 +4984,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
             if (response.data.length == 0)
               this.swal.info('No data to Export');
             else
-              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(this.dataJobSource)));
           });
       }
       else if (this.SearchPaginationMtoP == 'Yes') {
@@ -4994,7 +4994,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
             if (response.data.length == 0)
               this.swal.info('No data to Export');
             else
-              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(response.data)));
+              this.exportAsXLSXMtoPlan(JSON.parse(JSON.stringify(this.dataJobSource)));
           });
       }
     // }
@@ -5178,7 +5178,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
-            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
+            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(this.dataWorkOrder)));
         });
     }
     if (this.SearchPaginationSearchWO == 'Yes') {
@@ -5189,7 +5189,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
-            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
+            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(this.dataWorkOrder)));
         });
     }
     if (this.CalendarPaginationWO == 'Yes') {
@@ -5199,7 +5199,7 @@ Frequency: item.frequency = (item.frequency > 0 ? (item.frequency + ' ' + item.f
           if (response.data.length == 0)
             this.swal.info('No data to Export');
           else
-            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(response.data)));
+            this.exportAsXLSXWorkOrder(JSON.parse(JSON.stringify(this.dataWorkOrder)));
         });
     }
   }
