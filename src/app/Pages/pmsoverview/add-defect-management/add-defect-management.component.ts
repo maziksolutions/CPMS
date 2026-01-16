@@ -68,6 +68,7 @@ export class AddDefectManagementComponent implements OnInit {
     // { id: 2, name: 'Store Requisition' },
     { id: 1, name: 'Service Requisition' },
   ]
+  defectClassification: any;
 
   constructor(private fb: FormBuilder, private authStatusService: AuthStatusService, private typeService: TypemasterService,
     private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService,
@@ -83,7 +84,7 @@ export class AddDefectManagementComponent implements OnInit {
       $('#defect').addClass('active');
     }, 500)
   }
-  ngOnInit(): void {  
+  ngOnInit(): void {
     this.userId = this.authStatusService.userId();
     this.targetLoc = environment.location;
     this.workflow = environment.workflow;
@@ -303,10 +304,21 @@ export class AddDefectManagementComponent implements OnInit {
       $("#significant").attr("disabled", true);
   }
 
-  fillTargetDate() {
+  fillTargetDate() {   
+         
     if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
       this.targetDate = new Date(this.dfm.identifiedDate.value);
-      if (this.isCritical == true || this.isSignificant == true) {
+      this.defectClassification = this.severities.filter(x => x.defectClassificationId == this.dfm.defectClassificationId.value);
+
+      if (this.defectClassification[0]?.defectClassification.includes('Drydock')) {
+        const identifiedDate = new Date(this.dfm.identifiedDate.value);
+        this.maxTargetDate = new Date(identifiedDate); // create a copy
+        this.maxTargetDate.setDate(this.maxTargetDate.getDate() + 1461);
+        this.targetDate.setDate(new Date(this.targetDate.getDate() + 365));
+        this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
+      }
+
+      else if (this.isCritical == true || this.isSignificant == true) {
         if (this.dfm.targetDate.value != null && this.dfm.targetDate.value != undefined && new Date(this.targetDate.setDate(new Date(this.targetDate.getDate() + 30))) > new Date(this.dfm.targetDate.value)) {
           this.maxTargetDate = this.targetDate;
         }

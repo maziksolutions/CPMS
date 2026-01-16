@@ -149,22 +149,32 @@
 
           <div class="col-lg mb-2">
             <h6 class="text-900 mb-2">Defect Classfication</h6>
-            <div class="dropdownwithset">
-              <p-dropdown [options]="severities" optionLabel="defectClassification" dataKey="defectClassificationId"
-                optionValue="defectClassificationId" [disabled]="isMultiSelectDisable"
-                formControlName="defectClassificationId" [filter]="true" filterBy="defectClassification"
-                [showClear]="true" placeholder="Select defect Classfication">
-                <ng-template pTemplate="severities" let-selectedOption>
-                  <div class="flex align-items-center gap-2">
-                    <div>{{ selectedOption.defectClassification }}</div>
-                  </div>
-                </ng-template>
-                <ng-template let-country pTemplate="item">
-                  <div class="flex align-items-center gap-2">
-                    <div>{{ country.defectClassification }}</div>
-                  </div>
-                </ng-template>
-              </p-dropdown>
+            <div class="dropdownwithset">              
+              <p-dropdown 
+    [options]="severities" 
+    optionLabel="defectClassification" 
+    dataKey="defectClassificationId"
+    optionValue="defectClassificationId" 
+    [disabled]="isMultiSelectDisable"
+    formControlName="defectClassificationId" 
+    [filter]="true" 
+    filterBy="defectClassification"
+    [showClear]="true" 
+    placeholder="Select defect Classfication" 
+    (onChange)="fillTargetDate()"> <!-- <-- use onChange -->
+    
+    <ng-template pTemplate="severities" let-selectedOption>
+      <div class="flex align-items-center gap-2">
+        <div>{{ selectedOption.defectClassification }}</div>
+      </div>
+    </ng-template>
+
+    <ng-template let-country pTemplate="item">
+      <div class="flex align-items-center gap-2">
+        <div>{{ country.defectClassification }}</div>
+      </div>
+    </ng-template>
+</p-dropdown>
             </div>
           </div>
 
