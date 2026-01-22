@@ -37,7 +37,10 @@ label{
 {
     margin-bottom: 0 !important;
 }
-
+  .modal-xl
+  {
+    max-width: 95% !important;
+  }
 /* .modal-dialog{
   overflow-y: none !important;
 } */
@@ -47,3 +50,4 @@ label{
   {
     color:#f54141 !important;
   }
+  

@@ -1907,17 +1907,22 @@
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <div class='divProc' style="min-height: 300px;">
-                      <h5>Safety Procedure</h5>
-                      <div id='divSaf'>
-                        <span *ngFor="let item of SafetyProcedureData">
-                          <div [innerHTML]="formatRemarks(item)"></div></span>
-                      </div>
-                      <h5>Operational Procedure</h5>
-                      <div id='divOp'>
-                        <span *ngFor="let item of OperationalProcedureData">
-                          <div [innerHTML]="formatRemarks(item)"></div></span>
-                      </div>
+                    <div class='divProc' style="min-height: 300px;">                                      
+<div id="divSaf" class="px-1 py-1">
+  <ng-container *ngIf="SafetyProcedureData?.length > 1">
+    <span class="fw-bold">Safety Procedure</span>     
+    <div *ngFor="let item of SafetyProcedureData" [innerHTML]="formatRemarks(item)"></div>
+  </ng-container>
+</div>
+
+
+<div id="divOp" class="px-1 py-1">
+  <ng-container *ngIf="OperationalProcedureData?.length > 1">
+    <span class="fw-bold">Operational Procedure</span>
+    <div *ngFor="let item of OperationalProcedureData" [innerHTML]="formatRemarks(item)"></div>
+  </ng-container>
+</div>
+
                     </div>
                   </fieldset>
                 </div>
@@ -1943,16 +1948,17 @@
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <div class='divProc' style="min-height: 300px;">
-                      <h5>Document Reference</h5>
-                      <div id='divSaf'>
+                    <div class='divProc' style="min-height: 300px;" class="px-1 py-1">             
+                      <div id='divSaf' *ngIf="MaintenanceForecast?.documentReference">
+                          <span class="fw-bold">Document Reference</span>
                         <span>
                           <div [innerHTML]="formatRemarks(MaintenanceForecast?.documentReference)"></div></span>
                           <!-- <label>{{MaintenanceForecast?.documentReference}}</label>
                            </span> -->
                       </div>
-                      <h5>Procedure Reference</h5>
-                      <div id='divOp'>
+                      
+                      <div id='divOp' *ngIf="MaintenanceForecast?.scheduleReference">
+                       <span class="fw-bold">Procedure Reference</span>
                         <span>
                            <div [innerHTML]="formatRemarks(MaintenanceForecast?.scheduleReference)"></div>
                           <!-- <label> {{MaintenanceForecast?.scheduleReference}}</label><br> -->
