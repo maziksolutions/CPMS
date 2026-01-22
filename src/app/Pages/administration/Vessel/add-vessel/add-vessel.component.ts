@@ -251,6 +251,7 @@ export class AddVesselComponent implements OnInit{
         isCertificateLocked: [''],
         qhseActivated:[''],
         isParallelRun:[''],
+        isPOEnabled:[''],
         isParallelEmail:[''],
         moduleAccess: [''],
       });
