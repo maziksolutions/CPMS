@@ -191,6 +191,21 @@ export class SiteLayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        setTimeout(() => {
+          this.reinitializeTheme();
+        }, 100);
+      }
+    });
+
+    setTimeout(() => {
+      this.reinitializeTheme();
+    }, 500);
+
+    this.manualNavbarInit();
+
     this.userManagementService.startHeartbeat();
     this.showAlerts = false
     $(".disable-class").attr("disabled", false);
@@ -275,6 +290,35 @@ export class SiteLayoutComponent implements OnInit {
   get sfm() { return this.xyzForm.controls };
   get uflfm() { return this.userFleetForm.controls };
   get utfm() { return this.usertimelogForm.controls };
+
+  reinitializeTheme() {
+    if (window['reinitializeNavbar']) {
+      window['reinitializeNavbar']();
+    }
+  }
+  manualNavbarInit() {
+    const toggleButton = document.querySelector('.navbar-vertical-toggle');
+    const html = document.documentElement;
+
+    if (toggleButton && toggleButton.parentNode) {
+      const newToggleButton = toggleButton.cloneNode(true) as HTMLElement;
+      toggleButton.parentNode.replaceChild(newToggleButton, toggleButton);
+
+      newToggleButton.addEventListener('click', function () {
+        html.classList.toggle('navbar-vertical-collapsed');
+
+        const isCollapsed = html.classList.contains('navbar-vertical-collapsed');
+        localStorage.setItem('isNavbarVerticalCollapsed', isCollapsed.toString());
+      });
+
+      const wasCollapsed = localStorage.getItem('isNavbarVerticalCollapsed') === 'true';
+      if (wasCollapsed) {
+        html.classList.add('navbar-vertical-collapsed');
+      }
+    } else {
+      console.warn('Toggle button or its parent not found');
+    }
+  }
 
   ngAfterViewInit() {
     // this.getLocation();

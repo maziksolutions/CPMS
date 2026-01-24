@@ -287,14 +287,21 @@ significantOpenDefect: number = 0;
       rights: [''],
       isChanged: [2],
       type: [''],
+       significant: [''],
+        defectStatus: [''],
+        dueStatus: [''],
     });
 
 
     this.isMultiSelectDisable = false;
     this.loadPriority();
+           this.defectForm.controls.defectStatus.setValue('All');
+    this.defectForm.controls.dueStatus.setValue('All');
+    this.defectForm.controls.significant.setValue('All');
     this.loadDefectData(0);
     this.searchForm.controls.fleetId.setValue('0');
     this.searchForm.controls.vesselId.setValue('0');
+ 
   }
 
   ngAfterViewInit() {
@@ -787,6 +794,8 @@ this.significantOverdueDefectCount = response.total.significantOverdueDefectCoun
     // else{
     this.router.navigate(['/pmsOverview/addSEP/' + 0 + '/' + 0]);
   }
+
+
 
   // }
   UnArchiveDefectData() {

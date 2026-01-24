@@ -18,3 +18,8 @@ font-weight: 600;
   color: #39a739 !important;
   font-weight: 600;
 }
+.postpone
+  {
+    background-color:#fa9536 !important;
+    border: 1px solid #fa9536 !important;
+  }
