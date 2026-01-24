@@ -14,3 +14,7 @@ small, .small
   overflow: auto!important;
 }
 /* <p-dataview [value]="products()" [rows]="5" [paginator]="true"> */
+.modal-dialog
+{
+    max-width: 650px !important;
+}

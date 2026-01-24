@@ -101,8 +101,6 @@ export class SparePartsMasterListComponent implements OnInit{
       isOwnerEssential: [''],    
       fleetId: ['0'], 
       filterType: [''],
-
-
      
     });
       

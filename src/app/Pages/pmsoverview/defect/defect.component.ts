@@ -416,10 +416,7 @@ displayDialog: boolean = false;
         })
   }
 
-
-
   loadVessels() {
-
     this.VesselId = localStorage.getItem('searchVessel');
     var vesselList = localStorage.getItem('vesselList');
 
