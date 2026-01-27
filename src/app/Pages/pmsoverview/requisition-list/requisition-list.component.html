@@ -393,7 +393,7 @@
 
             <a *ngIf="rights.ammendRight && data.isAnyTempItem && targetLoc=='Office'"
               (click)="OpenTempItem(data.requisitionId)" class="text-primary px-1 m-r-5 ms-2" tooltipPosition="top"
-              pTooltip="View Temp Items"><i class="fas fa-eye"></i></a>
+              pTooltip="View Temp Items"><i class="fa fa-folder-open"></i></a>
 
             <span *ngIf="!rights.ammendRight" pTooltip="{{data.documentHeader}}" tooltipPosition="left"
               [innerHTML]="data.documentHeader | highlight:searchKeyword">

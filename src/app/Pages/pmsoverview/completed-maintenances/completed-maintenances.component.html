@@ -160,7 +160,7 @@
           <td>
             <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail"
               tooltipPosition="bottom" type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
-              aria-expanded="false"><i class="fas fa-eye"></i></a>
+              aria-expanded="false"><i class="fa fa-folder-open"></i></a>
             <a *ngIf="this.targetLoc=='Office' && rights.ammendRight==true"
               class="px-2 font-medium-1 m-r-1" href="javascript:void(0)" pTooltip="Edit Detail" tooltipPosition="bottom"
               type="button" (click)="openEditModal(data.workOrderId)" data-bs-toggle="modal" aria-expanded="false"><i
@@ -274,7 +274,7 @@
                 <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Maintenance Detail"
                   tooltipPosition="bottom" type="button"
                   (click)="openModalJobDetail(workOrderDetails.shipComponentJobLinkId)" data-bs-toggle="modal"
-                  aria-expanded="false"><i class="fas fa-eye"></i></a><small>Job Detail</small>
+                  aria-expanded="false"><i class="fa fa-folder-open"></i></a><small>Job Detail</small>
               </div>
             </div>
           </div>
@@ -1169,7 +1169,7 @@
                                 
  <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Maintenance Detail" tooltipPosition="bottom" 
                         type="button" (click)="openModalJobDetail(editjobForm.get('shipComponentJobLinkId')?.value)" data-bs-toggle="modal"
-                        aria-expanded="false"><i class="fas fa-eye"></i></a><small>Job Detail</small> 
+                        aria-expanded="false"><i class="fa fa-folder-open"></i></a><small>Job Detail</small> 
       </div> -->
               </div>
             </div>

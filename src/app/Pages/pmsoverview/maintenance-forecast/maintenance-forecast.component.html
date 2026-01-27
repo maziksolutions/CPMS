@@ -1386,7 +1386,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       <td>
                         <a class="px-1  m-r-1" href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
                           type="button" (click)="openModal(data.shipComponentJobLinkId)" data-bs-toggle="modal"
-                          aria-expanded="false"><i class="fas fa-eye"></i></a>
+                          aria-expanded="false"><i class="fa fa-folder-open"></i></a>
 
                         <a href="javascript:void(0)" pTooltip="Cancel Work Order" tooltipPosition="bottom" type="button"
                           (click)="openCancelModal(data.workOrderId)" class="px-1 red  m-r-1"
@@ -1687,7 +1687,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         &nbsp;
                         <a href="javascript:void(0)" pTooltip="View Detail" tooltipPosition="bottom"
                           (click)="openModalJobPostponeDetail(data.jobPostponeId)" style="float: right;"
-                          data-bs-toggle="modal" aria-expanded="false"><i class="fas fa-eye" aria-hidden="true"></i></a>
+                          data-bs-toggle="modal" aria-expanded="false"><i class="fa fa-folder-open" aria-hidden="true"></i></a>
                       </td>
                       <td>
                         {{data.vesselName}}
@@ -2134,7 +2134,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                                 <!-- <td>
                                   <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
                                     type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
-                                    aria-expanded="false"><i class="fas fa-eye"></i></a>
+                                    aria-expanded="false"><i class="fa fa-folder-open"></i></a>
                                 </td> -->
                               </tr>
                             </ng-template>
@@ -4146,7 +4146,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
   <div class="modal fade" id="openModalJobPostponeDetail" tabindex="-1" role="dialog"
     aria-labelledby="authentication-modal-label" aria-hidden="true">
-    <div class="modal-dialog mt-6 modal-lg" role="document">
+    <div class="modal-dialog mt-6 modal-xl" role="document">
       <div class="modal-content border-0">
         <div class="modal-header">
           <div class="col-xl-6 col-lg-12">
@@ -4163,7 +4163,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
           </div>
         </div>
         <div class="modal-body" style="font-weight: 400;">
-          <div class="row g-3 mb-1">
+          <div class="row g-3 mb-3">
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Vessel Name</label>
@@ -4183,7 +4183,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </fieldset>
             </div>
           </div>
-          <div class="row g-3 mb-1">
+          <div class="row g-3 mb-3">
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Postpone Reason</label>
@@ -4205,7 +4205,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             </div>
           </div>
           <hr>
-          <div class="row g-3 mb-1">
+          <div class="row g-3 mb-3">
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">First Approver</label>
@@ -4227,7 +4227,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
               </fieldset>
             </div>
           </div>
-          <div class="row g-3 mb-1">
+          <div class="row g-3 mb-3">
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Second Approver</label>

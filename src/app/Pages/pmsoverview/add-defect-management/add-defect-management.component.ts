@@ -304,8 +304,7 @@ export class AddDefectManagementComponent implements OnInit {
       $("#significant").attr("disabled", true);
   }
 
-  fillTargetDate() {   
-         
+  fillTargetDate() { 
     if (this.dfm.identifiedDate.value != null && this.dfm.identifiedDate.value != undefined) {
       this.targetDate = new Date(this.dfm.identifiedDate.value);
       this.defectClassification = this.severities.filter(x => x.defectClassificationId == this.dfm.defectClassificationId.value);
@@ -313,7 +312,7 @@ export class AddDefectManagementComponent implements OnInit {
       if (this.defectClassification[0]?.defectClassification.includes('Drydock')) {
         const identifiedDate = new Date(this.dfm.identifiedDate.value);
         this.maxTargetDate = new Date(identifiedDate); // create a copy
-        this.maxTargetDate.setDate(this.maxTargetDate.getDate() + 1461);
+        this.maxTargetDate.setDate(this.maxTargetDate.getDate() + 1826);
         this.targetDate.setDate(new Date(this.targetDate.getDate() + 365));
         this.dfm.targetDate.setValue(moment(new Date(this.targetDate)).format("YYYY-MM-DD"));
       }

@@ -74,7 +74,7 @@
                 class="bi-journal-plus" style="-webkit-text-stroke: 0.7px; font-size: 0.95rem !important;"></span></a>
 
             <a (click)="OpenRFQ()" *ngIf="rights?.ammendRight && targetLoc == 'Office' && rfqId > 0"
-              class="text-primary px-1 m-r-5" tooltipPosition="top" pTooltip="RFQ"><i class="fas fa-eye"></i></a>
+              class="text-primary px-1 m-r-5" tooltipPosition="top" pTooltip="RFQ"><i class="fa fa-folder-open"></i></a>
 
             <a *ngIf="transationRight == true && workflow==1" class="px-1 m-r-5 " type="button" data-bs-toggle="modal"
               (click)="ReviewModal('Manual')" data-bs-target="" aria-label="" pTooltip="Transition"
