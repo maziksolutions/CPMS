@@ -562,7 +562,8 @@ export class AddVesselComponent implements OnInit{
           this.addVesselForm.patchValue(response.data);
           this.updateVesselForm.patchValue(response.data);
           this.pkey = response.data.vesselId;
-
+this.addVesselForm.controls.takeoverDate.setValue(response.data.takeoverDate != null ? response.data.takeoverDate.split('T')[0] : '');
+this.addVesselForm.controls.handoverDate.setValue(response.data.handoverDate != null ? response.data.handoverDate.split('T')[0] : '');
         }
       },
         (error) => {

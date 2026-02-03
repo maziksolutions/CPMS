@@ -1162,9 +1162,8 @@
 
 
 
-<p-dialog [(visible)]="cartItemModal" [modal]="true" [closable]="true" [style]="{ width: '60rem'}" [maximizable]="false"
-  [draggable]="false" [showHeader]="false" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
-  styleClass="custom-cart-inventory">
+<p-dialog [(visible)]="cartItemModal" [modal]="true" [closable]="true" [style]="{ width: '90vw'}" [maximizable]="false"
+  [draggable]="false" [showHeader]="false" styleClass="custom-cart-inventory">
   <div class="modal-header px-0">
     <div class="col-xl-3 col-lg-12">
       <h5 class="modal-title"><b>View Cart</b>
@@ -1275,13 +1274,13 @@
                   <p-sortIcon field="modelNo"></p-sortIcon>
                 </div>
               </th>
-              <th pSortableColumn="drawingNo" pResizableColumn *ngIf="dropType !== 'Store'">
+              <!-- <th pSortableColumn="drawingNo" pResizableColumn *ngIf="dropType !== 'Store'">
                 <div class="p-d-flex p-jc-between p-ai-center">
                   Drawing Number
                   <p-columnFilter type="text" field="drawingNo" display="menu"></p-columnFilter>
                   <p-sortIcon field="drawingNo"></p-sortIcon>
                 </div>
-              </th>
+              </th> -->
               <th pSortableColumn="accountCode" pResizableColumn>
                 <div class="p-d-flex p-jc-between p-ai-center">
                   Account Code
@@ -1289,13 +1288,13 @@
                   <p-sortIcon field="accountCode"></p-sortIcon>
                 </div>
               </th>
-              <th pSortableColumn="vesselName" pResizableColumn>
+              <!-- <th pSortableColumn="vesselName" pResizableColumn>
                 <div class="p-d-flex p-jc-between p-ai-center">
                   Vessel Name
                   <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
                   <p-sortIcon field="vesselName"></p-sortIcon>
                 </div>
-              </th>
+              </th> -->
               <th pSortableColumn="position" pResizableColumn>
                 <div class="p-d-flex p-jc-between p-ai-center">
                   Storage Position
@@ -1384,7 +1383,7 @@
                   </ng-template>
                 </p-cellEditor>
               </td>
-              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.drawingNo}}" tooltipPosition="left"
+              <!-- <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.drawingNo}}" tooltipPosition="left"
                 *ngIf="dropType !== 'Store'">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
@@ -1394,7 +1393,7 @@
                     <span [innerHTML]="data.drawingNo"></span>
                   </ng-template>
                 </p-cellEditor>
-              </td>
+              </td> -->
               <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.accountCode}}" tooltipPosition="left">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
@@ -1405,7 +1404,7 @@
                   </ng-template>
                 </p-cellEditor>
               </td>
-              <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.vesselName}}" tooltipPosition="left">
+              <!-- <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.vesselName}}" tooltipPosition="left">
                 <p-cellEditor>
                   <ng-template pTemplate="input">
                     <input pInputText type="text" [(ngModel)]="data.vesselName">
@@ -1414,7 +1413,7 @@
                     <span [innerHTML]="data.vesselName"></span>
                   </ng-template>
                 </p-cellEditor>
-              </td>
+              </td> -->
               <td [ngClass]="{'red': data.isDeleted}" pTooltip="{{data.position}}" tooltipPosition="left">
                 <p-cellEditor>
                   <ng-template pTemplate="input">

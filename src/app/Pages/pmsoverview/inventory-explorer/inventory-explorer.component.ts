@@ -2005,10 +2005,10 @@ export class InventoryExplorerComponent {
 
           const allData = response.data;
 
-          // inventoryName ke basis par unique data nikalna
+          // unique on following fields --shipSpareId
           this.dataSource = allData.filter(
             (item, index, self) =>
-              index === self.findIndex((t) => t.inventoryName === item.inventoryName)
+              index === self.findIndex((t) => t.shipSpareId === item.shipSpareId)
           );
 
           //  this.dataSource = response.data;
