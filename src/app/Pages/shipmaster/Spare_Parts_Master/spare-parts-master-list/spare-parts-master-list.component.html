@@ -105,14 +105,7 @@
                   <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
                   <p-sortIcon field="inventoryName"></p-sortIcon>
                 </div>      
-              </th>
-              <th pSortableColumn="inventoryCode" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Code
-                  <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
-                  <p-sortIcon field="inventoryCode"></p-sortIcon>
-                </div>      
-              </th>
+              </th>              
               <th pSortableColumn="shipSpareAssembly" pResizableColumn >
                 <div class="p-d-flex p-jc-between p-ai-center">
                     Spare Assembly
@@ -148,6 +141,21 @@
                   <p-sortIcon field="reOrderQty"></p-sortIcon>
                 </div>      
               </th>
+             <th pSortableColumn="isOwnerEssential" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Owner Essential
+                  <p-columnFilter type="text" field="isOwnerEssential" display="menu"></p-columnFilter>
+                  <p-sortIcon field="isOwnerEssential"></p-sortIcon>
+                </div>      
+              </th>
+ <th pSortableColumn="critical" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Critical
+                  <p-columnFilter type="text" field="critical" display="menu"></p-columnFilter>
+                  <p-sortIcon field="critical"></p-sortIcon>
+                </div>      
+              </th>
+
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-data>
@@ -161,11 +169,7 @@
             </td>
             <td pTooltip="{{data.inventoryName | titlecase}}" tooltipPosition="bottom">
                 <a [routerLink]="['/shipmaster/addShipSpareParts/'+getLink(data.shipSpareId)+'/'+getLink(data.vesselId)]" [ngClass]="{'red':data.isDeleted==true}"> {{data.inventoryName | titlecase}}</a>   
-            </td>
-            <td pTooltip="{{data.inventoryCode | titlecase}}" tooltipPosition="bottom">
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.inventoryCode | titlecase}}</span>
-  
-            </td>
+            </td>            
             <td pTooltip="{{data.shipSpareAssembly | titlecase}}" tooltipPosition="bottom">
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.shipSpareAssembly | titlecase}}</span>
             </td>
@@ -181,6 +185,10 @@
             <td>
                 <span [ngClass]="{'red':data.isDeleted==true}">  {{data.reOrderQty }}  </span> 
             </td>
+            <td>
+              <span [ngClass]="{'red':data.isDeleted==true}">  {{data.isOwnerEssential ? 'Yes' : 'No' }}  </span></td>
+              <td>
+                <span [ngClass]="{'red':data.isDeleted==true}">  {{data.critical ? 'Yes' : 'No' }}  </span></td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
