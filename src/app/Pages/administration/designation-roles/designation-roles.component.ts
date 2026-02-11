@@ -81,7 +81,9 @@ export class DesignationRolesComponent implements OnInit {
   }
 
   onSubmit(form: any) {
-    debugger
+if(this.fm.isDuplicateApprover.value==null){
+  this.fm.isDuplicateApprover.setValue(false);
+}
     this.userManagementService.addDesignationRoles(form.value)
       .subscribe(data => {
         if (data.message == "data added") {
