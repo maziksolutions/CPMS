@@ -6,3 +6,8 @@ export class UserModel {
     token:string;
     refreshToken:string;
 }
+
+export interface CopyComponentsResponse {
+  status: boolean;
+  message: string;
+}
