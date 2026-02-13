@@ -17,6 +17,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-ship-pms-list',
@@ -41,7 +42,7 @@ export class ShipPmsListComponent implements OnInit {
   first: number = 0; selectedComponents: any[];
 
   constructor(private router: Router, public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService, private unitService: UnitmasterService,
-    private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,
+    private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,private ngxUiLoaderService: NgxUiLoaderService,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private typeService: TypemasterService,) { }
 
   ngOnDestroy() {
@@ -833,12 +834,15 @@ export class ShipPmsListComponent implements OnInit {
   }
 
 copyComponents() {
+  this.ngxUiLoaderService.start();
+
   const fromVessel = this.VesselId;
   const toVessel = this.copyComponentForm.controls.vesselId.value;
   const copyOption = this.copyComponentForm.controls.copyOption.value;
 
   // ✅ Check if ToVessel has a valid value
   if (!toVessel || toVessel <= 0) {
+    this.ngxUiLoaderService.stop();
     this.swal.error("Please select a valid target vessel.");
     return;
   }
@@ -848,6 +852,7 @@ copyComponents() {
     .copyComponents(fromVessel, this.selectedComponents, toVessel, copyOption)
     .subscribe({
       next: (result) => {
+        this.ngxUiLoaderService.stop(); // stop loader here
         if (result.status) {
           this.swal.success("Data copied successfully");
           this.selection = [];
@@ -859,11 +864,13 @@ copyComponents() {
         }
       },
       error: (err) => {
+        this.ngxUiLoaderService.stop(); // stop loader here as well
         console.error("CopyComponents error:", err);
         this.swal.error("An error occurred while copying components.");
       }
     });
 }
+
 
 
 }
