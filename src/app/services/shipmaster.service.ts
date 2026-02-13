@@ -1735,6 +1735,13 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
     return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FleetId=${formData.fleetId}&VesselId=${vesselId}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DataType=${formData.dataType}`, httpOptions);
   }
 
+ getActiveVessels(status): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}activeVessels/${status}`, httpOptions);
+  }
+
+copyComponents(selectedComponents: any[],vesselId,copyOption): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}copyComponents/${vesselId}/${copyOption}`, selectedComponents, httpOptions);
+  }
 
   //#endregion
 }
