@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { LocationTree } from '../Pages/Models/response-model';
+import { CopyComponentsResponse } from '../Pages/Models/user-model';
 const httpOptions = {
   headers: new HttpHeaders({
     'Content-Type': 'application/json',
@@ -1739,9 +1740,14 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
     return this.httpClient.get<any[]>(`${this.linkurl}activeVessels/${status}`, httpOptions);
   }
 
-copyComponents(selectedComponents: any[],vesselId,copyOption): Observable<string> {
-    return this.httpClient.post<string>(`${this.linkurl}copyComponents/${vesselId}/${copyOption}`, selectedComponents, httpOptions);
-  }
+copyComponents(fromVessel: number, selectedComponents: any[], vesselId: number, copyOption: string): Observable<CopyComponentsResponse> {
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyComponents/${fromVessel}/${vesselId}/${copyOption}`, 
+    selectedComponents, 
+    httpOptions
+  );
+}
+
 
   //#endregion
 }

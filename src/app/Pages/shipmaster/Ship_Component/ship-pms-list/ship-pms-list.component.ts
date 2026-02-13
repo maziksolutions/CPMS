@@ -28,17 +28,17 @@ export class ShipPmsListComponent implements OnInit {
   dataSource: any[]; GroupName: string = ""; GroupCode: string = ""; ParentGroup: string = ""; InventoryType: string = ""; Consumables: string = ""; AccountCode: string = "";
   selection: any[]; page: number = 1; ShiPmsId: any; flag; PageTotal: number = 0;
   Id: any;
-  VesselId: any;pageTotalSearch:number=0;
+  VesselId: any; pageTotalSearch: number = 0;
   VesselName: any;
   vessels: any; searchForm: FormGroup;
-  targetLoc: string;copyComponentForm: FormGroup;
+  targetLoc: string; copyComponentForm: FormGroup;
   rights: RightsModel;
   pageNumber: number = 0;
   rows: number = 200; ShipComponentSearchForm: FormGroup; pageSizeSearch = 200; FilterToggle: string = '8';
   componentTypes: any[]; departments: any[]; priorities: any[]; categories: any[]; Critical: boolean = false; OwnerEssential: boolean = false;
   currentPageS = 0; isSearch: boolean = false; FleetId: any; SearchPagination: string; pageTotal: number = 0;
 
-  first: number = 0;selectedComponents:any[];
+  first: number = 0; selectedComponents: any[];
 
   constructor(private router: Router, public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService, private unitService: UnitmasterService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,
@@ -80,10 +80,10 @@ export class ShipPmsListComponent implements OnInit {
       fleetId: ['0'],
     });
 
-this.copyComponentForm= this.fb.group({
-vesselId: [0],
-copyOption:['All']
- });
+    this.copyComponentForm = this.fb.group({
+      vesselId: [0],
+      copyOption: ['All']
+    });
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -95,7 +95,7 @@ copyOption:['All']
   }
   get sfm() { return this.searchForm.controls };
   get scfm() { return this.ShipComponentSearchForm.controls };
-  
+
   ngAfterViewInit() {
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
@@ -163,7 +163,7 @@ copyOption:['All']
 
 
   loaddata(status: number) {
-      if(this.VesselId==0 || this.VesselId==null){
+    if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
       return;
     }
@@ -181,7 +181,7 @@ copyOption:['All']
     }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()));
-    
+
     this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
       .subscribe(response => {
         this.SearchPagination = 'No';
@@ -380,7 +380,7 @@ copyOption:['All']
       { header: 'Instrument', key: 'Instrument', width: 15 },
       // { header: 'CalibrationEquipment', key: 'CalibrationEquipment', width: 20 },
       { header: 'Inactive', key: 'Inactive', width: 15 },
-       { header: 'IsOwnerEssential', key: 'IsOwnerEssential', width: 15 },
+      { header: 'IsOwnerEssential', key: 'IsOwnerEssential', width: 15 },
       { header: 'Power', key: 'Power', width: 15 },
       { header: 'Poles', key: 'Poles', width: 15 },
       { header: 'RPM', key: 'RPM', width: 15 },
@@ -783,24 +783,46 @@ copyOption:['All']
     this.loaddata(value);
   }
 
-copyDataPopup(){
-  const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-this.selectedComponents = numSelected;
-$("#copyDataModal").modal('show');
-this.loadActiveVessels();
-}
-closeCopyDataModal(){
-  $("#copyDataModal").modal('hide');
-  this.selection=[];
-  this.selectedComponents=[];
-}
+  copyDataPopup() {
+    var message = ""
+    var title = "";
+    message = "Data copied successfully.";
+    title = "you want to copy data."
+
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      this.selectedComponents = numSelected;
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          $("#copyDataModal").modal('show');
+          this.loadActiveVessels();
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+  }
+  closeCopyDataModal() {
+    $("#copyDataModal").modal('hide');
+    this.selection = [];
+    this.selectedComponents = [];
+
+  }
 
 
-loadActiveVessels(){
-  this.shipmasterService.getActiveVessels(0)
+  loadActiveVessels() {
+    this.shipmasterService.getActiveVessels(0)
       .subscribe((response) => {
         if (response.status) {
-          this.vessels = response.data;
+          this.vessels = response.data.filter(v => v.vesselId !== this.VesselId);
         } else {
           this.vessels = [];
         }
@@ -808,16 +830,40 @@ loadActiveVessels(){
         (error) => {
           console.log(error);
         })
+  }
+
+copyComponents() {
+  const fromVessel = this.VesselId;
+  const toVessel = this.copyComponentForm.controls.vesselId.value;
+  const copyOption = this.copyComponentForm.controls.copyOption.value;
+
+  // ✅ Check if ToVessel has a valid value
+  if (!toVessel || toVessel <= 0) {
+    this.swal.error("Please select a valid target vessel.");
+    return;
+  }
+
+  // Proceed with API call
+  this.shipmasterService
+    .copyComponents(fromVessel, this.selectedComponents, toVessel, copyOption)
+    .subscribe({
+      next: (result) => {
+        if (result.status) {
+          this.swal.success("Data copied successfully");
+          this.selection = [];
+          this.selectedComponents = [];
+          $("#copyDataModal").modal('hide');
+          this.loaddata(0);
+        } else {
+          this.swal.error(result.message || "Copy failed");
+        }
+      },
+      error: (err) => {
+        console.error("CopyComponents error:", err);
+        this.swal.error("An error occurred while copying components.");
+      }
+    });
 }
 
-copyComponents(){
-  this.shipmasterService.copyComponents(this.selectedComponents,this.copyComponentForm.controls.vesselId.value,this.copyComponentForm.controls.copyOption.value).subscribe(result => {
-            this.selection = [];
-            // this.swal.success(message);
-             $("#copyDataModal").modal('hide');
-            this.selection=[];
-  this.selectedComponents=[];
-  this.loaddata(0);
-          })
-}
+
 }
