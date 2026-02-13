@@ -14,6 +14,8 @@ import { environment } from 'src/environments/environment';
 import { RightsModel } from '../../Models/page-rights';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { moduleEnum, pmsOverviewEnum, registerNavEnum } from '../../Shared/rights-enum';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 declare let Swal, $: any;
 
 @Component({
@@ -1366,5 +1368,136 @@ else{
   this.sfmdpc.dataType.setValue('Defect');
 }
 this.SearchData();
+}
+
+generateCategoryChartPdf() {
+  const pdf = new jsPDF('l', 'mm', 'a4');
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  const margin = 10;
+
+  const page1 = document.getElementById('tab1');
+  const page2 = document.getElementById('page2'); 
+  if (!page1 || !page2) return;
+
+  const scrollBody = page1.querySelector('.p-datatable-scrollable-body') as HTMLElement;
+  const trendChart = page1.querySelector('.card.h-lg-100.mt-2') as HTMLElement;
+
+  let originalHeight = '';
+  let originalOverflow = '';
+  if (scrollBody) {
+    originalHeight = scrollBody.style.height;
+    originalOverflow = scrollBody.style.overflow;
+    scrollBody.style.height = 'auto';
+    scrollBody.style.overflow = 'visible';
+  }
+
+  const originalTrendDisplay = trendChart ? trendChart.style.display : '';
+  const originalPage2Display = page2.style.display;
+
+  if (trendChart) trendChart.style.display = 'none';
+  page2.style.display = 'none';
+
+  html2canvas(page1, { scale: 2, useCORS: true }).then(canvas1 => {
+    
+    const imgWidth = pageWidth - (2 * margin);
+    const imgHeight = (canvas1.height * imgWidth) / canvas1.width;
+    pdf.setFontSize(16);
+    pdf.setFont("helvetica", "bold");
+    pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
+    pdf.addImage(canvas1.toDataURL('image/png'), 'PNG', margin, 20, imgWidth, imgHeight);
+
+    if (trendChart) trendChart.style.display = originalTrendDisplay;
+
+    html2canvas(trendChart, { scale: 2, useCORS: true }).then(trendCanvas => {
+      const tImgWidth = pageWidth - (2 * margin);
+      const tImgHeight = (trendCanvas.height * tImgWidth) / trendCanvas.width;
+      
+      pdf.addPage();
+      // pdf.text("Defect Trend", pageWidth / 2, 15, { align: "center" });
+      pdf.addImage(trendCanvas.toDataURL('image/png'), 'PNG', margin, 25, tImgWidth, tImgHeight);
+
+      page2.style.display = originalPage2Display;
+
+      html2canvas(page2, { scale: 2, useCORS: true }).then(canvas2 => {
+        const p2ImgWidth = pageWidth - (2 * margin);
+        const p2ImgHeight = (canvas2.height * p2ImgWidth) / canvas2.width;
+
+        pdf.addPage();
+        // pdf.text("Defect By Category", pageWidth / 2, 15, { align: "center" });
+        pdf.addImage(canvas2.toDataURL('image/png'), 'PNG', margin, 25, p2ImgWidth, p2ImgHeight);
+
+        if (scrollBody) {
+          scrollBody.style.height = originalHeight;
+          scrollBody.style.overflow = originalOverflow;
+        }
+        pdf.save('Defect_Category_Report.pdf');
+      });
+    });
+  });
+}
+
+
+public generateReasonChartPdf() {
+  const data = document.getElementById('tab2'); 
+  if (data) {
+    const scrollContainers = data.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
+    scrollContainers.forEach(c => c.style.height = 'auto');
+    html2canvas(data, { 
+      scale: 2,
+      useCORS: true,
+      backgroundColor: '#ffffff'
+    }).then(canvas => {
+      const pdf = new jsPDF('l', 'mm', 'a4');
+       const padding = 10; 
+      const pageWidth = 297; 
+      const pageHeight = 210; 
+      const imgWidth = pageWidth - (padding * 2);
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      const contentDataURL = canvas.toDataURL('image/png');
+      pdf.setFontSize(16);
+      pdf.setFont("helvetica", "bold");
+      pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
+      pdf.addImage(contentDataURL, 'PNG', padding, 25, imgWidth, imgHeight);
+      pdf.save('Defect_Reason_Report.pdf');
+       scrollContainers.forEach(c => c.style.height = '19.5rem');
+    });
+  }
+}
+
+
+public generateTrendChartPdf() {
+  const data = document.getElementById('tab3'); 
+  if (data) {
+    const scrollContainers = data.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
+    scrollContainers.forEach(c => c.style.height = 'auto');
+
+    html2canvas(data, { 
+      scale: 2,         
+      useCORS: true,      
+      backgroundColor: '#ffffff'
+    }).then(canvas => {
+      const pdf = new jsPDF('l', 'mm', 'a4');
+      
+      const padding = 10; 
+      const pageWidth = 297; 
+      const pageHeight = 210; 
+      const imgWidth = pageWidth - (padding * 2); 
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      const contentDataURL = canvas.toDataURL('image/png');
+      pdf.setFontSize(16);
+      pdf.setFont("helvetica", "bold");
+      pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
+      pdf.addImage(contentDataURL, 'PNG', padding, 25, imgWidth, imgHeight);
+      pdf.save('Defect_Trend_Report.pdf');
+      scrollContainers.forEach(c => c.style.height = '19.5rem');
+    });
+  }
+}
+
+splitTextHalf(text: string): string {
+  if (!text) return '';
+  const mid = Math.ceil(text.length / 2);
+  return text.slice(0, mid) + '<br>' + text.slice(mid);
 }
 }
