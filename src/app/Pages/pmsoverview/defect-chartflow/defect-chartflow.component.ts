@@ -19,6 +19,7 @@ import html2canvas from 'html2canvas';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import autoTable from 'jspdf-autotable';
 declare let Swal, $: any;
+import autoTable from 'jspdf-autotable';
 
 @Component({
   selector: 'app-defect-chartflow',
@@ -1412,7 +1413,6 @@ this.SearchData();
 
           showHead: 'firstPage',
           showFoot: 'lastPage',
-
           headStyles: {
             fillColor: [230, 242, 255],
             textColor: [0, 102, 204],
