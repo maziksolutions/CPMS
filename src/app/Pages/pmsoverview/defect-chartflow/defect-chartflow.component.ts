@@ -19,7 +19,6 @@ import html2canvas from 'html2canvas';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import autoTable from 'jspdf-autotable';
 declare let Swal, $: any;
-import autoTable from 'jspdf-autotable';
 
 @Component({
   selector: 'app-defect-chartflow',
