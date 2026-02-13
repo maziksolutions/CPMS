@@ -17,6 +17,7 @@ import { moduleEnum, pmsOverviewEnum, registerNavEnum } from '../../Shared/right
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import autoTable from 'jspdf-autotable';
 declare let Swal, $: any;
 
 @Component({
@@ -1371,104 +1372,118 @@ else{
 this.SearchData();
 }
 
-async generateCategoryChartPdf() {
-  this.loader.start();
 
-  setTimeout(async () => {
-    try {
-      const pdf = new jsPDF('l', 'mm', 'a4');
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 10;
-      const imgWidth = pageWidth - (2 * margin);
-      const maxContentHeightPerPage = pageHeight - 30;
+  async generateCategoryChartPdf() {
+    this.loader.start();
+    setTimeout(async () => {
+      try {
+        const pdf = new jsPDF('l', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const margin = 10;
+        const imgWidth = pageWidth - (2 * margin);
+        let currentY = 15;
+        pdf.setFontSize(18);
+        pdf.setFont("helvetica", "bold");
+        pdf.setTextColor(0, 102, 204);
+        pdf.text("Defect Chart", pageWidth / 2, currentY, { align: "center" });
+        currentY += 10;
 
-      const page1Element = document.getElementById('tab1');
-      const page2Element = document.getElementById('page2');
-
-      if (!page1Element || !page2Element) return;
-
-      const page1Clone = page1Element.cloneNode(true) as HTMLElement;
-      
-      const innerPage2 = page1Clone.querySelector('#page2');
-      if (innerPage2) {
-        innerPage2.remove(); 
-      }
-
-      page1Clone.style.position = 'fixed';
-      page1Clone.style.left = '-9999px';
-      page1Clone.style.width = page1Element.offsetWidth + 'px';
-      document.body.appendChild(page1Clone);
-
-      const scrollBody = page1Clone.querySelector('.p-datatable-scrollable-body') as HTMLElement;
-      const trendChart = page1Clone.querySelector('.card.h-lg-100.mt-2') as HTMLElement;
-      
-      if (scrollBody) {
-        scrollBody.style.height = 'auto';
-        scrollBody.style.overflow = 'visible';
-      }
-      
-      if (trendChart) trendChart.style.display = 'none';
-
-      const fullCanvas = await html2canvas(page1Clone, { scale: 2, useCORS: true });
-      let heightLeft = (fullCanvas.height * imgWidth) / fullCanvas.width;
-      let sY = 0;
-      const pxPerPage = (maxContentHeightPerPage * fullCanvas.width) / imgWidth;
-      let firstPage = true;
-
-      while (heightLeft > 0) {
-        if (!firstPage) pdf.addPage();
-        if (firstPage) {
-          pdf.setFontSize(16); pdf.setFont("helvetica", "bold");
-          pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
+        const headerSection = document.querySelector('#tab1 .d-flex.mb-3') as HTMLElement;
+        if (headerSection) {
+          const canvasH = await html2canvas(headerSection, { scale: 1.5, useCORS: true });
+          const hHeight = (canvasH.height * imgWidth) / canvasH.width;
+          pdf.addImage(canvasH.toDataURL('image/jpeg', 0.8), 'JPEG', margin, currentY, imgWidth, hHeight);
+          currentY += hHeight + 5;
         }
-        const tempCanvas = document.createElement('canvas');
-        tempCanvas.width = fullCanvas.width;
-        tempCanvas.height = Math.min(pxPerPage, fullCanvas.height - sY);
-        const ctx = tempCanvas.getContext('2d');
-        ctx?.drawImage(fullCanvas, 0, sY, fullCanvas.width, tempCanvas.height, 0, 0, fullCanvas.width, tempCanvas.height);
-        pdf.addImage(tempCanvas.toDataURL('image/png'), 'PNG', margin, firstPage ? 20 : 15, imgWidth, (tempCanvas.height * imgWidth) / fullCanvas.width);
-        sY += pxPerPage;
-        heightLeft -= maxContentHeightPerPage;
-        firstPage = false;
+
+        const filterSection = document.querySelector('#tab1 .p-3.mb-3.border') as HTMLElement;
+        if (filterSection) {
+          const canvasF = await html2canvas(filterSection, { scale: 1.5, useCORS: true });
+          const fHeight = (canvasF.height * imgWidth) / canvasF.width;
+          pdf.addImage(canvasF.toDataURL('image/jpeg', 0.8), 'JPEG', margin, currentY, imgWidth, fHeight);
+          currentY += fHeight + 10;
+        }
+
+        autoTable(pdf, {
+          html: '#tab1 p-table table',
+          startY: currentY,
+          margin: { horizontal: margin },
+          styles: { fontSize: 8, cellPadding: 2 },
+
+          showHead: 'firstPage',
+          showFoot: 'lastPage',
+
+          headStyles: {
+            fillColor: [230, 242, 255],
+            textColor: [0, 102, 204],
+            fontStyle: 'bold'
+          },
+          footStyles: {
+            fillColor: [240, 240, 240],
+            textColor: [0, 0, 0],
+            fontStyle: 'bold'
+          },
+          theme: 'grid',
+          didDrawPage: (data) => {
+            currentY = data.cursor?.y ?? currentY;
+          }
+        });
+        currentY = (pdf as any).lastAutoTable.finalY + 10;
+
+        const trendChart = document.querySelector('.card.h-lg-100.mt-2') as HTMLElement;
+        if (trendChart) {
+          const canvasTrend = await html2canvas(trendChart, { scale: 1.5 });
+          const tHeight = (canvasTrend.height * imgWidth) / canvasTrend.width;
+
+          if (currentY + tHeight > 195) {
+            pdf.addPage();
+            currentY = 20;
+          }
+          pdf.addImage(canvasTrend.toDataURL('image/jpeg', 0.8), 'JPEG', margin, currentY, imgWidth, tHeight);
+        }
+
+        const page2Element = document.getElementById('page2');
+        if (page2Element) {
+          pdf.addPage();
+
+          const pieChartElement = page2Element.querySelector('highcharts-chart') as HTMLElement;
+          let chartImgData = '';
+          let chartWidth = 160;
+          let chartHeight = 0;
+
+          if (pieChartElement) {
+            const canvasPie = await html2canvas(pieChartElement, { scale: 1.5, useCORS: true });
+            chartImgData = canvasPie.toDataURL('image/jpeg', 0.8);
+            chartHeight = (canvasPie.height * chartWidth) / canvasPie.width;
+          }
+        
+          let chartAddedForThisSection = false; 
+          autoTable(pdf, {
+            html: '#summaryTable',
+            startY: 20,
+            margin: { left: 10 },
+            tableWidth: 90,
+            showHead: 'firstPage',
+            styles: { fontSize: 7, cellPadding: 1.5 },
+            headStyles: { fillColor: [230, 242, 255], textColor: [0, 102, 204] },
+            theme: 'grid',
+
+            didDrawPage: (data) => {
+              if (chartImgData && !chartAddedForThisSection) {
+                pdf.addImage(chartImgData, 'JPEG', 100, 20, chartWidth, chartHeight);
+                chartAddedForThisSection = true; 
+              }
+            }
+          });
+        }
+        pdf.save('Defect_Report.pdf');
+      } catch (error) {
+        console.error("PDF Export Error:", error);
+      } finally {
+        this.loader.stop();
       }
-
-      if (trendChart) {
-        trendChart.style.display = 'block'; 
-        const trendCanvas = await html2canvas(trendChart, { scale: 2 });
-        pdf.addPage();
-        pdf.addImage(trendCanvas.toDataURL('image/png'), 'PNG', margin, 20, imgWidth, (trendCanvas.height * imgWidth) / trendCanvas.width);
-      }
-
-      const page2Clone = page2Element.cloneNode(true) as HTMLElement;
-      
-      const p2TableContainer = page2Clone.querySelector('.table-responsive') as HTMLElement;
-      if (p2TableContainer) {
-        p2TableContainer.style.height = 'auto';
-        p2TableContainer.style.overflow = 'visible';
-      }
-
-      page2Clone.style.position = 'fixed';
-      page2Clone.style.left = '-9999px';
-      page2Clone.style.width = page2Element.offsetWidth + 'px';
-      page2Clone.style.display = 'block';
-      document.body.appendChild(page2Clone);
-      
-      const canvas2 = await html2canvas(page2Clone, { scale: 2, useCORS: true });
-      pdf.addPage();
-      pdf.addImage(canvas2.toDataURL('image/png'), 'PNG', margin, 20, imgWidth, (canvas2.height * imgWidth) / canvas2.width);
-
-      document.body.removeChild(page1Clone);
-      document.body.removeChild(page2Clone);
-      
-      pdf.save('Defect_Report.pdf');
-    } catch (error) {
-      console.error(error);
-    } finally {
-      this.loader.stop();
-    }
-  }, 100);
-}
+    }, 100)
+  }
 
 async generateReasonChartPdf() {
   this.loader.start(); 
@@ -1561,9 +1576,4 @@ async generateTrendChartPdf() {
   }, 100);
 }
 
-splitTextHalf(text: string): string {
-  if (!text) return '';
-  const mid = Math.ceil(text.length / 2);
-  return text.slice(0, mid) + '<br>' + text.slice(mid);
-}
 }
