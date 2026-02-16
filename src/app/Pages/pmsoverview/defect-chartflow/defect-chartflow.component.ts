@@ -1481,6 +1481,11 @@ async generateReasonChartPdf() {
       clone.style.left = '-9999px';
       clone.style.width = dataElement.offsetWidth + 'px';
       document.body.appendChild(clone);
+      const headerToRemove = clone.querySelector('.d-flex.mb-3');
+      if (headerToRemove) headerToRemove.remove();
+
+      const filterToRemove = clone.querySelector('.p-3.mb-1.border');
+      if (filterToRemove) filterToRemove.remove();
 
       const scrollContainers = clone.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
       scrollContainers.forEach(c => c.style.height = 'auto');
@@ -1527,6 +1532,11 @@ async generateTrendChartPdf() {
       clone.style.left = '-9999px';
       clone.style.width = dataElement.offsetWidth + 'px';
       document.body.appendChild(clone);
+      const headerToRemove = clone.querySelector('.d-flex.mb-3');
+      if (headerToRemove) headerToRemove.remove();
+
+      const filterToRemove = clone.querySelector('.p-3.mb-1.border');
+      if (filterToRemove) filterToRemove.remove();
 
       const scrollContainers = clone.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
       scrollContainers.forEach(c => c.style.height = 'auto');
