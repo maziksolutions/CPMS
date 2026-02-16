@@ -1388,22 +1388,6 @@ this.SearchData();
         pdf.text("Defect Chart", pageWidth / 2, currentY, { align: "center" });
         currentY += 10;
 
-        const headerSection = document.querySelector('#tab1 .d-flex.mb-3') as HTMLElement;
-        if (headerSection) {
-          const canvasH = await html2canvas(headerSection, { scale: 1.5, useCORS: true });
-          const hHeight = (canvasH.height * imgWidth) / canvasH.width;
-          pdf.addImage(canvasH.toDataURL('image/jpeg', 0.8), 'JPEG', margin, currentY, imgWidth, hHeight);
-          currentY += hHeight + 5;
-        }
-
-        const filterSection = document.querySelector('#tab1 .p-3.mb-3.border') as HTMLElement;
-        if (filterSection) {
-          const canvasF = await html2canvas(filterSection, { scale: 1.5, useCORS: true });
-          const fHeight = (canvasF.height * imgWidth) / canvasF.width;
-          pdf.addImage(canvasF.toDataURL('image/jpeg', 0.8), 'JPEG', margin, currentY, imgWidth, fHeight);
-          currentY += fHeight + 10;
-        }
-
         autoTable(pdf, {
           html: '#tab1 p-table table',
           startY: currentY,
