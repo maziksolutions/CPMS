@@ -16,6 +16,8 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { moduleEnum, pmsOverviewEnum, registerNavEnum } from '../../Shared/rights-enum';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import autoTable from 'jspdf-autotable';
 declare let Swal, $: any;
 
 @Component({
@@ -50,9 +52,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
-      credits: {
-    enabled: false
-  },
+    credits: {
+      enabled: false
+    },
     tooltip: {
       shared: true,
       // formatter: function () {
@@ -112,10 +114,10 @@ export class DefectChartflowComponent implements OnInit {
   datasourceBar: any;
   updateFlag: boolean = false;
 
-   categoryrights: RightsModel = new RightsModel();
+  categoryrights: RightsModel = new RightsModel();
 
-   reasonrights: RightsModel = new RightsModel();
-   trendrights: RightsModel = new RightsModel();;
+  reasonrights: RightsModel = new RightsModel();
+  trendrights: RightsModel = new RightsModel();;
 
   //#region  Pie Chart
 
@@ -136,9 +138,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
-      credits: {
-    enabled: false
-  },
+    credits: {
+      enabled: false
+    },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -174,9 +176,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
-  credits: {
-    enabled: false
-  },
+    credits: {
+      enabled: false
+    },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -220,9 +222,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
-  credits: {
-    enabled: false
-  },
+    credits: {
+      enabled: false
+    },
     series: [
       {
         name: 'Data',
@@ -252,9 +254,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
-      credits: {
-    enabled: false
-  },
+    credits: {
+      enabled: false
+    },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -290,9 +292,9 @@ export class DefectChartflowComponent implements OnInit {
         }
       }
     },
-      credits: {
-    enabled: false
-  },
+    credits: {
+      enabled: false
+    },
     exporting: {
       enabled: true, // <-- this enables the context menu
       buttons: {
@@ -331,8 +333,8 @@ export class DefectChartflowComponent implements OnInit {
   formattedToday: any;
 
   activeTab: string = ''; // default tab
-sepValid:boolean=false;
-  constructor(private router: Router, private shipmasterService: ShipmasterService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
+  sepValid: boolean = false;
+  constructor(private router: Router, private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService, private fb: FormBuilder, private exportExcelService: ExportExcelService, private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService) { }
 
   ngOnInit(): void {
     this.today = new Date();
@@ -346,7 +348,7 @@ sepValid:boolean=false;
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }
-this.sepValid=Boolean(localStorage.getItem('sepValid'));
+    this.sepValid = Boolean(localStorage.getItem('sepValid'));
     this.targetLoc = environment.location;
     this.searchForm = this.fb.group({
       vesselIds: [''],
@@ -374,7 +376,7 @@ this.sepValid=Boolean(localStorage.getItem('sepValid'));
       toDate: [this.formattedToday],
       fleetId: [''],
       vesselId: [''],
-      dataType:['Defect']
+      dataType: ['Defect']
     });
 
     this.pieChartSearchForm = this.fb.group({
@@ -384,7 +386,7 @@ this.sepValid=Boolean(localStorage.getItem('sepValid'));
       toDate: [this.formattedToday],
       fleetId: [''],
       vesselId: [''],
-      dataType:['Defect']
+      dataType: ['Defect']
     });
 
     this.pieChartSearchForm1 = this.fb.group({
@@ -394,7 +396,7 @@ this.sepValid=Boolean(localStorage.getItem('sepValid'));
       toDate: [this.formattedToday],
       fleetId: [''],
       vesselId: [''],
-      dataType:['Defect']
+      dataType: ['Defect']
     });
 
     this.barChartSearchForm = this.fb.group({
@@ -404,7 +406,7 @@ this.sepValid=Boolean(localStorage.getItem('sepValid'));
       toDate: [this.formattedToday],
       fleetId: [''],
       vesselId: [''],
-      dataType:['Defect']
+      dataType: ['Defect']
     });
 
 
@@ -466,55 +468,55 @@ this.sepValid=Boolean(localStorage.getItem('sepValid'));
 
 
 
-loadRights() {
-  // Category Chart Rights
-  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.categoryDefectChart)
-    .subscribe((response) => {
-      this.categoryrights = response.status ? response.data : new RightsModel();
-      if (!response.status) this.categoryrights.viewRight = false;
+  loadRights() {
+    // Category Chart Rights
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.categoryDefectChart)
+      .subscribe((response) => {
+        this.categoryrights = response.status ? response.data : new RightsModel();
+        if (!response.status) this.categoryrights.viewRight = false;
 
-      if (this.categoryrights.viewRight) {
-        this.datasource1 = response.data;
-         this.setDefaultActiveTab('tab1');
-      }
+        if (this.categoryrights.viewRight) {
+          this.datasource1 = response.data;
+          this.setDefaultActiveTab('tab1');
+        }
 
-    });
+      });
 
-  // Reason Chart Rights
-  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.reasonDefectChart)
-    .subscribe((response) => {
-      this.reasonrights = response.status ? response.data : new RightsModel();
-      if (!response.status) this.reasonrights.viewRight = false;
+    // Reason Chart Rights
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.reasonDefectChart)
+      .subscribe((response) => {
+        this.reasonrights = response.status ? response.data : new RightsModel();
+        if (!response.status) this.reasonrights.viewRight = false;
 
-       if (this.reasonrights.viewRight) {
-        this.dataSourceReason = response.data;
-         this.setDefaultActiveTab('tab2');
-      }
+        if (this.reasonrights.viewRight) {
+          this.dataSourceReason = response.data;
+          this.setDefaultActiveTab('tab2');
+        }
 
-    });
+      });
 
-  // Trend Chart Rights
-  this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.trendDefectChart)
-    .subscribe((response) => {
-      this.trendrights = response.status ? response.data : new RightsModel();
-      if (!response.status) this.trendrights.viewRight = false;
+    // Trend Chart Rights
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.trendDefectChart)
+      .subscribe((response) => {
+        this.trendrights = response.status ? response.data : new RightsModel();
+        if (!response.status) this.trendrights.viewRight = false;
 
-      if (this.trendrights.viewRight) {
-        this.dataSourceSeverity = response.data;
-        this.dataSourceSignificant = response.data;
-        this.dataSourceCritical = response.data;
+        if (this.trendrights.viewRight) {
+          this.dataSourceSeverity = response.data;
+          this.dataSourceSignificant = response.data;
+          this.dataSourceCritical = response.data;
 
           this.setDefaultActiveTab('tab3');
-      }
+        }
 
-    });
-}
+      });
+  }
 
-    setDefaultActiveTab(tabId: string) {           
-      if (!this.activeTab) {
-        this.activeTab = tabId;
-      }
+  setDefaultActiveTab(tabId: string) {
+    if (!this.activeTab) {
+      this.activeTab = tabId;
     }
+  }
 
   //#region  Bar Chart
 
@@ -620,17 +622,22 @@ loadRights() {
       return;
     }
 
-if(this.sepValid==true){
-  this.bfm.dataType.setValue('SEP');
-  this.sfmdpc.dataType.setValue('SEP');
-}
-else{
-  this.bfm.dataType.setValue('Defect');
-  this.sfmdpc.dataType.setValue('Defect');
-}
+    if (this.sepValid == true) {
+      this.bfm.dataType.setValue('SEP');
+      this.sfmdpc.dataType.setValue('SEP');
+    }
+    else {
+      this.bfm.dataType.setValue('Defect');
+      this.sfmdpc.dataType.setValue('Defect');
+    }
 
 
     this.sfmdpc.type.setValue(this.bfm.sourceType.value);
+    this.sfmdpc.fromDate.setValue(this.bfm.fromDate.value);
+    this.sfmdpc.toDate.setValue(this.bfm.toDate.value);
+
+
+
     this.VesselId = localStorage.getItem('searchVessel');
     this.bfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.bfm.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
@@ -679,58 +686,58 @@ else{
     );
     const documentStyle = getComputedStyle(document.documentElement);
 
-const balancedColors = [
-  '#7cb5ec', // Soft Blue
-  '#90ed7d', // Light Green
-  '#f7a35c', // Soft Orange
-  '#8085e9', // Light Purple
-  '#f15c80', // Coral Pink
-  '#e4d354', // Mustard Yellow
-  '#2b908f', // Teal Blue
-  '#657B79', // Slate Green‑Gray
-  '#91e8e1', // Aqua Blue
-  '#8d4654', // Rose Brown
-  '#7798BF', // Steel Blue
-  '#55BF3B', // Apple Green
-  '#DF5353', // Soft Red
-  '#24CBE5', // Cyan
-  '#637B5B', // Forest Moss
-  '#FF9655', // Light Peach
-  '#BC8F8F', // Rosy Brown
-  '#6F8C7B', // Oak Moss Green
-  '#A9A9A9', // Dark Gray
-  '#66CDAA', // Medium Aqua
-  '#D2B48C', // Tan
-  '#FFA07A', // Light Salmon
-  '#B0E0E6', // Powder Blue
-  '#BA55D3', // Medium Orchid
-  '#98FB98', // Pale Green
-  '#20B2AA', // Light Sea Green
-  '#87CEFA', // Light Sky Blue
-  '#807248', // Khaki Earth
-  '#FFDEAD', // Navajo White
-  '#40E0D0', // Turquoise
-  '#DB7093', // Pale Violet Red
-  '#5F9EA0', // Cadet Blue
-  '#FFD700', // Gold
-  '#C71585', // Medium Violet Red
-  '#66B2FF', // Sky Blue
-  '#228B22', // Forest Green
-  '#FF7F50', // Coral
-  '#4682B4', // Steel Blue (Darker)
-  '#9ACD32', // Yellow Green
-  '#DA70D6', // Orchid
-  '#E9967A', // Dark Salmon
-  '#6A5ACD', // Slate Blue
-  '#00CED1', // Dark Turquoise
-  '#BDB76B', // Dark Khaki
-  '#FF8C00', // Dark Orange
-  '#3CB371', // Medium Sea Green
-  '#1E90FF', // Dodger Blue
-  '#F08080', // Light Coral
-  '#8FBC8F', // Dark Sea Green
-  '#D18F5D', // Warm Tan
-];
+    const balancedColors = [
+      '#7cb5ec', // Soft Blue
+      '#90ed7d', // Light Green
+      '#f7a35c', // Soft Orange
+      '#8085e9', // Light Purple
+      '#f15c80', // Coral Pink
+      '#e4d354', // Mustard Yellow
+      '#2b908f', // Teal Blue
+      '#657B79', // Slate Green‑Gray
+      '#91e8e1', // Aqua Blue
+      '#8d4654', // Rose Brown
+      '#7798BF', // Steel Blue
+      '#55BF3B', // Apple Green
+      '#DF5353', // Soft Red
+      '#24CBE5', // Cyan
+      '#637B5B', // Forest Moss
+      '#FF9655', // Light Peach
+      '#BC8F8F', // Rosy Brown
+      '#6F8C7B', // Oak Moss Green
+      '#A9A9A9', // Dark Gray
+      '#66CDAA', // Medium Aqua
+      '#D2B48C', // Tan
+      '#FFA07A', // Light Salmon
+      '#B0E0E6', // Powder Blue
+      '#BA55D3', // Medium Orchid
+      '#98FB98', // Pale Green
+      '#20B2AA', // Light Sea Green
+      '#87CEFA', // Light Sky Blue
+      '#807248', // Khaki Earth
+      '#FFDEAD', // Navajo White
+      '#40E0D0', // Turquoise
+      '#DB7093', // Pale Violet Red
+      '#5F9EA0', // Cadet Blue
+      '#FFD700', // Gold
+      '#C71585', // Medium Violet Red
+      '#66B2FF', // Sky Blue
+      '#228B22', // Forest Green
+      '#FF7F50', // Coral
+      '#4682B4', // Steel Blue (Darker)
+      '#9ACD32', // Yellow Green
+      '#DA70D6', // Orchid
+      '#E9967A', // Dark Salmon
+      '#6A5ACD', // Slate Blue
+      '#00CED1', // Dark Turquoise
+      '#BDB76B', // Dark Khaki
+      '#FF8C00', // Dark Orange
+      '#3CB371', // Medium Sea Green
+      '#1E90FF', // Dodger Blue
+      '#F08080', // Light Coral
+      '#8FBC8F', // Dark Sea Green
+      '#D18F5D', // Warm Tan
+    ];
 
 
 
@@ -738,7 +745,7 @@ const balancedColors = [
     const seriesData: Highcharts.SeriesOptionsType[] = allKeys.map((key, idx) => ({
       type: 'column',
       name: key,
-      color: balancedColors[idx % balancedColors.length], 
+      color: balancedColors[idx % balancedColors.length],
       data: parsedData.map((x: any) => typeof x[key] === 'number' ? x[key] : 0),
 
       stack: 'defects'
@@ -790,14 +797,14 @@ const balancedColors = [
       this.sfmdpc.type.setValue('Reason');
     }
 
-if(this.sepValid==true){
-  // this.bfm.dataType.setValue('SEP');
-  this.sfmdpc.dataType.setValue('SEP');
-}
-else{
-  // this.bfm.dataType.setValue('Defect');
-  this.sfmdpc.dataType.setValue('Defect');
-}
+    if (this.sepValid == true) {
+      // this.bfm.dataType.setValue('SEP');
+      this.sfmdpc.dataType.setValue('SEP');
+    }
+    else {
+      // this.bfm.dataType.setValue('Defect');
+      this.sfmdpc.dataType.setValue('Defect');
+    }
 
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmdpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
@@ -812,58 +819,58 @@ else{
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-const balancedColors = [
-  '#7cb5ec', // Soft Blue
-  '#90ed7d', // Light Green
-  '#f7a35c', // Soft Orange
-  '#8085e9', // Light Purple
-  '#f15c80', // Coral Pink
-  '#e4d354', // Mustard Yellow
-  '#2b908f', // Teal Blue
-  '#657B79', // Slate Green‑Gray
-  '#91e8e1', // Aqua Blue
-  '#8d4654', // Rose Brown
-  '#7798BF', // Steel Blue
-  '#55BF3B', // Apple Green
-  '#DF5353', // Soft Red
-  '#24CBE5', // Cyan
-  '#637B5B', // Forest Moss
-  '#FF9655', // Light Peach
-  '#BC8F8F', // Rosy Brown
-  '#6F8C7B', // Oak Moss Green
-  '#A9A9A9', // Dark Gray
-  '#66CDAA', // Medium Aqua
-  '#D2B48C', // Tan
-  '#FFA07A', // Light Salmon
-  '#B0E0E6', // Powder Blue
-  '#BA55D3', // Medium Orchid
-  '#98FB98', // Pale Green
-  '#20B2AA', // Light Sea Green
-  '#87CEFA', // Light Sky Blue
-  '#807248', // Khaki Earth
-  '#FFDEAD', // Navajo White
-  '#40E0D0', // Turquoise
-  '#DB7093', // Pale Violet Red
-  '#5F9EA0', // Cadet Blue
-  '#FFD700', // Gold
-  '#C71585', // Medium Violet Red
-  '#66B2FF', // Sky Blue
-  '#228B22', // Forest Green
-  '#FF7F50', // Coral
-  '#4682B4', // Steel Blue (Darker)
-  '#9ACD32', // Yellow Green
-  '#DA70D6', // Orchid
-  '#E9967A', // Dark Salmon
-  '#6A5ACD', // Slate Blue
-  '#00CED1', // Dark Turquoise
-  '#BDB76B', // Dark Khaki
-  '#FF8C00', // Dark Orange
-  '#3CB371', // Medium Sea Green
-  '#1E90FF', // Dodger Blue
-  '#F08080', // Light Coral
-  '#8FBC8F', // Dark Sea Green
-  '#D18F5D', // Warm Tan
-];
+      const balancedColors = [
+        '#7cb5ec', // Soft Blue
+        '#90ed7d', // Light Green
+        '#f7a35c', // Soft Orange
+        '#8085e9', // Light Purple
+        '#f15c80', // Coral Pink
+        '#e4d354', // Mustard Yellow
+        '#2b908f', // Teal Blue
+        '#657B79', // Slate Green‑Gray
+        '#91e8e1', // Aqua Blue
+        '#8d4654', // Rose Brown
+        '#7798BF', // Steel Blue
+        '#55BF3B', // Apple Green
+        '#DF5353', // Soft Red
+        '#24CBE5', // Cyan
+        '#637B5B', // Forest Moss
+        '#FF9655', // Light Peach
+        '#BC8F8F', // Rosy Brown
+        '#6F8C7B', // Oak Moss Green
+        '#A9A9A9', // Dark Gray
+        '#66CDAA', // Medium Aqua
+        '#D2B48C', // Tan
+        '#FFA07A', // Light Salmon
+        '#B0E0E6', // Powder Blue
+        '#BA55D3', // Medium Orchid
+        '#98FB98', // Pale Green
+        '#20B2AA', // Light Sea Green
+        '#87CEFA', // Light Sky Blue
+        '#807248', // Khaki Earth
+        '#FFDEAD', // Navajo White
+        '#40E0D0', // Turquoise
+        '#DB7093', // Pale Violet Red
+        '#5F9EA0', // Cadet Blue
+        '#FFD700', // Gold
+        '#C71585', // Medium Violet Red
+        '#66B2FF', // Sky Blue
+        '#228B22', // Forest Green
+        '#FF7F50', // Coral
+        '#4682B4', // Steel Blue (Darker)
+        '#9ACD32', // Yellow Green
+        '#DA70D6', // Orchid
+        '#E9967A', // Dark Salmon
+        '#6A5ACD', // Slate Blue
+        '#00CED1', // Dark Turquoise
+        '#BDB76B', // Dark Khaki
+        '#FF8C00', // Dark Orange
+        '#3CB371', // Medium Sea Green
+        '#1E90FF', // Dodger Blue
+        '#F08080', // Light Coral
+        '#8FBC8F', // Dark Sea Green
+        '#D18F5D', // Warm Tan
+      ];
       this.chartOptions = {
         chart: {
           type: 'pie'
@@ -899,14 +906,14 @@ const balancedColors = [
   loadPieChartDataByTrend() {
     this.pieChartSearchForm.controls.type.setValue('Reason');
     this.VesselId = localStorage.getItem('searchVessel');
-    if(this.sepValid==true){
-  // this.bfm.dataType.setValue('SEP');
-  this.sfmpc.dataType.setValue('SEP');
-}
-else{
-  // this.bfm.dataType.setValue('Defect');
-  this.sfmpc.dataType.setValue('Defect');
-}
+    if (this.sepValid == true) {
+      // this.bfm.dataType.setValue('SEP');
+      this.sfmpc.dataType.setValue('SEP');
+    }
+    else {
+      // this.bfm.dataType.setValue('Defect');
+      this.sfmpc.dataType.setValue('Defect');
+    }
     this.sfmpc.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmpc.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm.value).subscribe(response => {
@@ -919,58 +926,58 @@ else{
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-const balancedColors = [
-  '#7cb5ec', // Soft Blue
-  '#90ed7d', // Light Green
-  '#f7a35c', // Soft Orange
-  '#8085e9', // Light Purple
-  '#f15c80', // Coral Pink
-  '#e4d354', // Mustard Yellow
-  '#2b908f', // Teal Blue
-  '#657B79', // Slate Green‑Gray
-  '#91e8e1', // Aqua Blue
-  '#8d4654', // Rose Brown
-  '#7798BF', // Steel Blue
-  '#55BF3B', // Apple Green
-  '#DF5353', // Soft Red
-  '#24CBE5', // Cyan
-  '#637B5B', // Forest Moss
-  '#FF9655', // Light Peach
-  '#BC8F8F', // Rosy Brown
-  '#6F8C7B', // Oak Moss Green
-  '#A9A9A9', // Dark Gray
-  '#66CDAA', // Medium Aqua
-  '#D2B48C', // Tan
-  '#FFA07A', // Light Salmon
-  '#B0E0E6', // Powder Blue
-  '#BA55D3', // Medium Orchid
-  '#98FB98', // Pale Green
-  '#20B2AA', // Light Sea Green
-  '#87CEFA', // Light Sky Blue
-  '#807248', // Khaki Earth
-  '#FFDEAD', // Navajo White
-  '#40E0D0', // Turquoise
-  '#DB7093', // Pale Violet Red
-  '#5F9EA0', // Cadet Blue
-  '#FFD700', // Gold
-  '#C71585', // Medium Violet Red
-  '#66B2FF', // Sky Blue
-  '#228B22', // Forest Green
-  '#FF7F50', // Coral
-  '#4682B4', // Steel Blue (Darker)
-  '#9ACD32', // Yellow Green
-  '#DA70D6', // Orchid
-  '#E9967A', // Dark Salmon
-  '#6A5ACD', // Slate Blue
-  '#00CED1', // Dark Turquoise
-  '#BDB76B', // Dark Khaki
-  '#FF8C00', // Dark Orange
-  '#3CB371', // Medium Sea Green
-  '#1E90FF', // Dodger Blue
-  '#F08080', // Light Coral
-  '#8FBC8F', // Dark Sea Green
-  '#D18F5D', // Warm Tan
-];
+      const balancedColors = [
+        '#7cb5ec', // Soft Blue
+        '#90ed7d', // Light Green
+        '#f7a35c', // Soft Orange
+        '#8085e9', // Light Purple
+        '#f15c80', // Coral Pink
+        '#e4d354', // Mustard Yellow
+        '#2b908f', // Teal Blue
+        '#657B79', // Slate Green‑Gray
+        '#91e8e1', // Aqua Blue
+        '#8d4654', // Rose Brown
+        '#7798BF', // Steel Blue
+        '#55BF3B', // Apple Green
+        '#DF5353', // Soft Red
+        '#24CBE5', // Cyan
+        '#637B5B', // Forest Moss
+        '#FF9655', // Light Peach
+        '#BC8F8F', // Rosy Brown
+        '#6F8C7B', // Oak Moss Green
+        '#A9A9A9', // Dark Gray
+        '#66CDAA', // Medium Aqua
+        '#D2B48C', // Tan
+        '#FFA07A', // Light Salmon
+        '#B0E0E6', // Powder Blue
+        '#BA55D3', // Medium Orchid
+        '#98FB98', // Pale Green
+        '#20B2AA', // Light Sea Green
+        '#87CEFA', // Light Sky Blue
+        '#807248', // Khaki Earth
+        '#FFDEAD', // Navajo White
+        '#40E0D0', // Turquoise
+        '#DB7093', // Pale Violet Red
+        '#5F9EA0', // Cadet Blue
+        '#FFD700', // Gold
+        '#C71585', // Medium Violet Red
+        '#66B2FF', // Sky Blue
+        '#228B22', // Forest Green
+        '#FF7F50', // Coral
+        '#4682B4', // Steel Blue (Darker)
+        '#9ACD32', // Yellow Green
+        '#DA70D6', // Orchid
+        '#E9967A', // Dark Salmon
+        '#6A5ACD', // Slate Blue
+        '#00CED1', // Dark Turquoise
+        '#BDB76B', // Dark Khaki
+        '#FF8C00', // Dark Orange
+        '#3CB371', // Medium Sea Green
+        '#1E90FF', // Dodger Blue
+        '#F08080', // Light Coral
+        '#8FBC8F', // Dark Sea Green
+        '#D18F5D', // Warm Tan
+      ];
       this.reasonChartOptions = {
         chart: {
           type: 'pie'
@@ -1003,14 +1010,14 @@ const balancedColors = [
 
 
   loadPieChartDataBySeverity() {
-     if(this.sepValid==true){
-  // this.bfm.dataType.setValue('SEP');
-  this.sfmpc1.dataType.setValue('SEP');
-}
-else{
-  // this.bfm.dataType.setValue('Defect');
-  this.sfmpc1.dataType.setValue('Defect');
-}
+    if (this.sepValid == true) {
+      // this.bfm.dataType.setValue('SEP');
+      this.sfmpc1.dataType.setValue('SEP');
+    }
+    else {
+      // this.bfm.dataType.setValue('Defect');
+      this.sfmpc1.dataType.setValue('Defect');
+    }
     this.pieChartSearchForm1.controls.type.setValue('Severity');
     this.VesselId = localStorage.getItem('searchVessel');
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
@@ -1025,58 +1032,58 @@ else{
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-const balancedColors = [
-  '#7cb5ec', // Soft Blue
-  '#90ed7d', // Light Green
-  '#f7a35c', // Soft Orange
-  '#8085e9', // Light Purple
-  '#f15c80', // Coral Pink
-  '#e4d354', // Mustard Yellow
-  '#2b908f', // Teal Blue
-  '#657B79', // Slate Green‑Gray
-  '#91e8e1', // Aqua Blue
-  '#8d4654', // Rose Brown
-  '#7798BF', // Steel Blue
-  '#55BF3B', // Apple Green
-  '#DF5353', // Soft Red
-  '#24CBE5', // Cyan
-  '#637B5B', // Forest Moss
-  '#FF9655', // Light Peach
-  '#BC8F8F', // Rosy Brown
-  '#6F8C7B', // Oak Moss Green
-  '#A9A9A9', // Dark Gray
-  '#66CDAA', // Medium Aqua
-  '#D2B48C', // Tan
-  '#FFA07A', // Light Salmon
-  '#B0E0E6', // Powder Blue
-  '#BA55D3', // Medium Orchid
-  '#98FB98', // Pale Green
-  '#20B2AA', // Light Sea Green
-  '#87CEFA', // Light Sky Blue
-  '#807248', // Khaki Earth
-  '#FFDEAD', // Navajo White
-  '#40E0D0', // Turquoise
-  '#DB7093', // Pale Violet Red
-  '#5F9EA0', // Cadet Blue
-  '#FFD700', // Gold
-  '#C71585', // Medium Violet Red
-  '#66B2FF', // Sky Blue
-  '#228B22', // Forest Green
-  '#FF7F50', // Coral
-  '#4682B4', // Steel Blue (Darker)
-  '#9ACD32', // Yellow Green
-  '#DA70D6', // Orchid
-  '#E9967A', // Dark Salmon
-  '#6A5ACD', // Slate Blue
-  '#00CED1', // Dark Turquoise
-  '#BDB76B', // Dark Khaki
-  '#FF8C00', // Dark Orange
-  '#3CB371', // Medium Sea Green
-  '#1E90FF', // Dodger Blue
-  '#F08080', // Light Coral
-  '#8FBC8F', // Dark Sea Green
-  '#D18F5D', // Warm Tan
-];
+      const balancedColors = [
+        '#7cb5ec', // Soft Blue
+        '#90ed7d', // Light Green
+        '#f7a35c', // Soft Orange
+        '#8085e9', // Light Purple
+        '#f15c80', // Coral Pink
+        '#e4d354', // Mustard Yellow
+        '#2b908f', // Teal Blue
+        '#657B79', // Slate Green‑Gray
+        '#91e8e1', // Aqua Blue
+        '#8d4654', // Rose Brown
+        '#7798BF', // Steel Blue
+        '#55BF3B', // Apple Green
+        '#DF5353', // Soft Red
+        '#24CBE5', // Cyan
+        '#637B5B', // Forest Moss
+        '#FF9655', // Light Peach
+        '#BC8F8F', // Rosy Brown
+        '#6F8C7B', // Oak Moss Green
+        '#A9A9A9', // Dark Gray
+        '#66CDAA', // Medium Aqua
+        '#D2B48C', // Tan
+        '#FFA07A', // Light Salmon
+        '#B0E0E6', // Powder Blue
+        '#BA55D3', // Medium Orchid
+        '#98FB98', // Pale Green
+        '#20B2AA', // Light Sea Green
+        '#87CEFA', // Light Sky Blue
+        '#807248', // Khaki Earth
+        '#FFDEAD', // Navajo White
+        '#40E0D0', // Turquoise
+        '#DB7093', // Pale Violet Red
+        '#5F9EA0', // Cadet Blue
+        '#FFD700', // Gold
+        '#C71585', // Medium Violet Red
+        '#66B2FF', // Sky Blue
+        '#228B22', // Forest Green
+        '#FF7F50', // Coral
+        '#4682B4', // Steel Blue (Darker)
+        '#9ACD32', // Yellow Green
+        '#DA70D6', // Orchid
+        '#E9967A', // Dark Salmon
+        '#6A5ACD', // Slate Blue
+        '#00CED1', // Dark Turquoise
+        '#BDB76B', // Dark Khaki
+        '#FF8C00', // Dark Orange
+        '#3CB371', // Medium Sea Green
+        '#1E90FF', // Dodger Blue
+        '#F08080', // Light Coral
+        '#8FBC8F', // Dark Sea Green
+        '#D18F5D', // Warm Tan
+      ];
       this.severityChartOptions = {
         chart: {
           type: 'pie'
@@ -1110,14 +1117,14 @@ const balancedColors = [
   loadPieChartDataBySignificant() {
     this.pieChartSearchForm1.controls.type.setValue('Significant');
     this.VesselId = localStorage.getItem('searchVessel');
-     if(this.sepValid==true){
-  // this.bfm.dataType.setValue('SEP');
-  this.sfmpc1.dataType.setValue('SEP');
-}
-else{
-  // this.bfm.dataType.setValue('Defect');
-  this.sfmpc1.dataType.setValue('Defect');
-}
+    if (this.sepValid == true) {
+      // this.bfm.dataType.setValue('SEP');
+      this.sfmpc1.dataType.setValue('SEP');
+    }
+    else {
+      // this.bfm.dataType.setValue('Defect');
+      this.sfmpc1.dataType.setValue('Defect');
+    }
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmpc1.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm1.value).subscribe(response => {
@@ -1131,58 +1138,58 @@ else{
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-const balancedColors = [
-  '#7cb5ec', // Soft Blue
-  '#90ed7d', // Light Green
-  '#f7a35c', // Soft Orange
-  '#8085e9', // Light Purple
-  '#f15c80', // Coral Pink
-  '#e4d354', // Mustard Yellow
-  '#2b908f', // Teal Blue
-  '#657B79', // Slate Green‑Gray
-  '#91e8e1', // Aqua Blue
-  '#8d4654', // Rose Brown
-  '#7798BF', // Steel Blue
-  '#55BF3B', // Apple Green
-  '#DF5353', // Soft Red
-  '#24CBE5', // Cyan
-  '#637B5B', // Forest Moss
-  '#FF9655', // Light Peach
-  '#BC8F8F', // Rosy Brown
-  '#6F8C7B', // Oak Moss Green
-  '#A9A9A9', // Dark Gray
-  '#66CDAA', // Medium Aqua
-  '#D2B48C', // Tan
-  '#FFA07A', // Light Salmon
-  '#B0E0E6', // Powder Blue
-  '#BA55D3', // Medium Orchid
-  '#98FB98', // Pale Green
-  '#20B2AA', // Light Sea Green
-  '#87CEFA', // Light Sky Blue
-  '#807248', // Khaki Earth
-  '#FFDEAD', // Navajo White
-  '#40E0D0', // Turquoise
-  '#DB7093', // Pale Violet Red
-  '#5F9EA0', // Cadet Blue
-  '#FFD700', // Gold
-  '#C71585', // Medium Violet Red
-  '#66B2FF', // Sky Blue
-  '#228B22', // Forest Green
-  '#FF7F50', // Coral
-  '#4682B4', // Steel Blue (Darker)
-  '#9ACD32', // Yellow Green
-  '#DA70D6', // Orchid
-  '#E9967A', // Dark Salmon
-  '#6A5ACD', // Slate Blue
-  '#00CED1', // Dark Turquoise
-  '#BDB76B', // Dark Khaki
-  '#FF8C00', // Dark Orange
-  '#3CB371', // Medium Sea Green
-  '#1E90FF', // Dodger Blue
-  '#F08080', // Light Coral
-  '#8FBC8F', // Dark Sea Green
-  '#D18F5D', // Warm Tan
-];
+      const balancedColors = [
+        '#7cb5ec', // Soft Blue
+        '#90ed7d', // Light Green
+        '#f7a35c', // Soft Orange
+        '#8085e9', // Light Purple
+        '#f15c80', // Coral Pink
+        '#e4d354', // Mustard Yellow
+        '#2b908f', // Teal Blue
+        '#657B79', // Slate Green‑Gray
+        '#91e8e1', // Aqua Blue
+        '#8d4654', // Rose Brown
+        '#7798BF', // Steel Blue
+        '#55BF3B', // Apple Green
+        '#DF5353', // Soft Red
+        '#24CBE5', // Cyan
+        '#637B5B', // Forest Moss
+        '#FF9655', // Light Peach
+        '#BC8F8F', // Rosy Brown
+        '#6F8C7B', // Oak Moss Green
+        '#A9A9A9', // Dark Gray
+        '#66CDAA', // Medium Aqua
+        '#D2B48C', // Tan
+        '#FFA07A', // Light Salmon
+        '#B0E0E6', // Powder Blue
+        '#BA55D3', // Medium Orchid
+        '#98FB98', // Pale Green
+        '#20B2AA', // Light Sea Green
+        '#87CEFA', // Light Sky Blue
+        '#807248', // Khaki Earth
+        '#FFDEAD', // Navajo White
+        '#40E0D0', // Turquoise
+        '#DB7093', // Pale Violet Red
+        '#5F9EA0', // Cadet Blue
+        '#FFD700', // Gold
+        '#C71585', // Medium Violet Red
+        '#66B2FF', // Sky Blue
+        '#228B22', // Forest Green
+        '#FF7F50', // Coral
+        '#4682B4', // Steel Blue (Darker)
+        '#9ACD32', // Yellow Green
+        '#DA70D6', // Orchid
+        '#E9967A', // Dark Salmon
+        '#6A5ACD', // Slate Blue
+        '#00CED1', // Dark Turquoise
+        '#BDB76B', // Dark Khaki
+        '#FF8C00', // Dark Orange
+        '#3CB371', // Medium Sea Green
+        '#1E90FF', // Dodger Blue
+        '#F08080', // Light Coral
+        '#8FBC8F', // Dark Sea Green
+        '#D18F5D', // Warm Tan
+      ];
       this.significantChartOptions = {
         chart: {
           type: 'pie'
@@ -1216,14 +1223,14 @@ const balancedColors = [
   loadPieChartDataByCritical() {
     this.pieChartSearchForm1.controls.type.setValue('Critical');
     this.VesselId = localStorage.getItem('searchVessel');
-     if(this.sepValid==true){
-  // this.bfm.dataType.setValue('SEP');
-  this.sfmpc1.dataType.setValue('SEP');
-}
-else{
-  // this.bfm.dataType.setValue('Defect');
-  this.sfmpc1.dataType.setValue('Defect');
-}
+    if (this.sepValid == true) {
+      // this.bfm.dataType.setValue('SEP');
+      this.sfmpc1.dataType.setValue('SEP');
+    }
+    else {
+      // this.bfm.dataType.setValue('Defect');
+      this.sfmpc1.dataType.setValue('Defect');
+    }
     this.sfmpc1.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfmpc1.fleetId.setValue((this.FleetId == null || this.FleetId == '') ? 0 : this.FleetId);
     this.shipmasterService.GetDefectPieChartByCategory(this.pieChartSearchForm1.value).subscribe(response => {
@@ -1237,58 +1244,58 @@ else{
           name: item.categoryName || 'Unknown',
           y: item.percentage
         }));
-const balancedColors = [
-  '#7cb5ec', // Soft Blue
-  '#90ed7d', // Light Green
-  '#f7a35c', // Soft Orange
-  '#8085e9', // Light Purple
-  '#f15c80', // Coral Pink
-  '#e4d354', // Mustard Yellow
-  '#2b908f', // Teal Blue
-  '#657B79', // Slate Green‑Gray
-  '#91e8e1', // Aqua Blue
-  '#8d4654', // Rose Brown
-  '#7798BF', // Steel Blue
-  '#55BF3B', // Apple Green
-  '#DF5353', // Soft Red
-  '#24CBE5', // Cyan
-  '#637B5B', // Forest Moss
-  '#FF9655', // Light Peach
-  '#BC8F8F', // Rosy Brown
-  '#6F8C7B', // Oak Moss Green
-  '#A9A9A9', // Dark Gray
-  '#66CDAA', // Medium Aqua
-  '#D2B48C', // Tan
-  '#FFA07A', // Light Salmon
-  '#B0E0E6', // Powder Blue
-  '#BA55D3', // Medium Orchid
-  '#98FB98', // Pale Green
-  '#20B2AA', // Light Sea Green
-  '#87CEFA', // Light Sky Blue
-  '#807248', // Khaki Earth
-  '#FFDEAD', // Navajo White
-  '#40E0D0', // Turquoise
-  '#DB7093', // Pale Violet Red
-  '#5F9EA0', // Cadet Blue
-  '#FFD700', // Gold
-  '#C71585', // Medium Violet Red
-  '#66B2FF', // Sky Blue
-  '#228B22', // Forest Green
-  '#FF7F50', // Coral
-  '#4682B4', // Steel Blue (Darker)
-  '#9ACD32', // Yellow Green
-  '#DA70D6', // Orchid
-  '#E9967A', // Dark Salmon
-  '#6A5ACD', // Slate Blue
-  '#00CED1', // Dark Turquoise
-  '#BDB76B', // Dark Khaki
-  '#FF8C00', // Dark Orange
-  '#3CB371', // Medium Sea Green
-  '#1E90FF', // Dodger Blue
-  '#F08080', // Light Coral
-  '#8FBC8F', // Dark Sea Green
-  '#D18F5D', // Warm Tan
-];
+      const balancedColors = [
+        '#7cb5ec', // Soft Blue
+        '#90ed7d', // Light Green
+        '#f7a35c', // Soft Orange
+        '#8085e9', // Light Purple
+        '#f15c80', // Coral Pink
+        '#e4d354', // Mustard Yellow
+        '#2b908f', // Teal Blue
+        '#657B79', // Slate Green‑Gray
+        '#91e8e1', // Aqua Blue
+        '#8d4654', // Rose Brown
+        '#7798BF', // Steel Blue
+        '#55BF3B', // Apple Green
+        '#DF5353', // Soft Red
+        '#24CBE5', // Cyan
+        '#637B5B', // Forest Moss
+        '#FF9655', // Light Peach
+        '#BC8F8F', // Rosy Brown
+        '#6F8C7B', // Oak Moss Green
+        '#A9A9A9', // Dark Gray
+        '#66CDAA', // Medium Aqua
+        '#D2B48C', // Tan
+        '#FFA07A', // Light Salmon
+        '#B0E0E6', // Powder Blue
+        '#BA55D3', // Medium Orchid
+        '#98FB98', // Pale Green
+        '#20B2AA', // Light Sea Green
+        '#87CEFA', // Light Sky Blue
+        '#807248', // Khaki Earth
+        '#FFDEAD', // Navajo White
+        '#40E0D0', // Turquoise
+        '#DB7093', // Pale Violet Red
+        '#5F9EA0', // Cadet Blue
+        '#FFD700', // Gold
+        '#C71585', // Medium Violet Red
+        '#66B2FF', // Sky Blue
+        '#228B22', // Forest Green
+        '#FF7F50', // Coral
+        '#4682B4', // Steel Blue (Darker)
+        '#9ACD32', // Yellow Green
+        '#DA70D6', // Orchid
+        '#E9967A', // Dark Salmon
+        '#6A5ACD', // Slate Blue
+        '#00CED1', // Dark Turquoise
+        '#BDB76B', // Dark Khaki
+        '#FF8C00', // Dark Orange
+        '#3CB371', // Medium Sea Green
+        '#1E90FF', // Dodger Blue
+        '#F08080', // Light Coral
+        '#8FBC8F', // Dark Sea Green
+        '#D18F5D', // Warm Tan
+      ];
       this.criticalChartOptions = {
         chart: {
           type: 'pie'
@@ -1358,146 +1365,213 @@ const balancedColors = [
   //#endregion
 
 
-loadBySep(type){
-if(type=='SEP' && this.sepValid==true){
-  this.bfm.dataType.setValue('SEP');
-  this.sfmdpc.dataType.setValue('SEP');
-}
-else{
-  this.bfm.dataType.setValue('Defect');
-  this.sfmdpc.dataType.setValue('Defect');
-}
-this.SearchData();
-}
-
-generateCategoryChartPdf() {
-  const pdf = new jsPDF('l', 'mm', 'a4');
-  const pageWidth = pdf.internal.pageSize.getWidth();
-  const pageHeight = pdf.internal.pageSize.getHeight();
-  const margin = 10;
-
-  const page1 = document.getElementById('tab1');
-  const page2 = document.getElementById('page2'); 
-  if (!page1 || !page2) return;
-
-  const scrollBody = page1.querySelector('.p-datatable-scrollable-body') as HTMLElement;
-  const trendChart = page1.querySelector('.card.h-lg-100.mt-2') as HTMLElement;
-
-  let originalHeight = '';
-  let originalOverflow = '';
-  if (scrollBody) {
-    originalHeight = scrollBody.style.height;
-    originalOverflow = scrollBody.style.overflow;
-    scrollBody.style.height = 'auto';
-    scrollBody.style.overflow = 'visible';
+  loadBySep(type) {
+    if (type == 'SEP' && this.sepValid == true) {
+      this.bfm.dataType.setValue('SEP');
+      this.sfmdpc.dataType.setValue('SEP');
+    }
+    else {
+      this.bfm.dataType.setValue('Defect');
+      this.sfmdpc.dataType.setValue('Defect');
+    }
+    this.SearchData();
   }
 
-  const originalTrendDisplay = trendChart ? trendChart.style.display : '';
-  const originalPage2Display = page2.style.display;
 
-  if (trendChart) trendChart.style.display = 'none';
-  page2.style.display = 'none';
+  async generateCategoryChartPdf() {
+    this.loader.start();
+    setTimeout(async () => {
+      try {
+        const pdf = new jsPDF('l', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const margin = 10;
+        const imgWidth = pageWidth - (2 * margin);
+        let currentY = 15;
+        pdf.setFontSize(18);
+        pdf.setFont("helvetica", "bold");
+        pdf.setTextColor(0, 102, 204);
+        pdf.text("Defect Chart", pageWidth / 2, currentY, { align: "center" });
+        currentY += 10;
 
-  html2canvas(page1, { scale: 2, useCORS: true }).then(canvas1 => {
-    
-    const imgWidth = pageWidth - (2 * margin);
-    const imgHeight = (canvas1.height * imgWidth) / canvas1.width;
-    pdf.setFontSize(16);
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
-    pdf.addImage(canvas1.toDataURL('image/png'), 'PNG', margin, 20, imgWidth, imgHeight);
+        autoTable(pdf, {
+          html: '#tab1 p-table table',
+          startY: currentY,
+          margin: { horizontal: margin },
+          styles: { fontSize: 8, cellPadding: 2 },
 
-    if (trendChart) trendChart.style.display = originalTrendDisplay;
+          showHead: 'firstPage',
+          showFoot: 'lastPage',
+          headStyles: {
+            fillColor: [230, 242, 255],
+            textColor: [0, 102, 204],
+            fontStyle: 'bold'
+          },
+          footStyles: {
+            fillColor: [240, 240, 240],
+            textColor: [0, 0, 0],
+            fontStyle: 'bold'
+          },
+          theme: 'grid',
+          didDrawPage: (data) => {
+            currentY = data.cursor?.y ?? currentY;
+          }
+        });
+        currentY = (pdf as any).lastAutoTable.finalY + 10;
 
-    html2canvas(trendChart, { scale: 2, useCORS: true }).then(trendCanvas => {
-      const tImgWidth = pageWidth - (2 * margin);
-      const tImgHeight = (trendCanvas.height * tImgWidth) / trendCanvas.width;
-      
-      pdf.addPage();
-      // pdf.text("Defect Trend", pageWidth / 2, 15, { align: "center" });
-      pdf.addImage(trendCanvas.toDataURL('image/png'), 'PNG', margin, 25, tImgWidth, tImgHeight);
+        const trendChart = document.querySelector('.card.h-lg-100.mt-2') as HTMLElement;
+        if (trendChart) {
+          const canvasTrend = await html2canvas(trendChart, { scale: 1.5 });
+          const tHeight = (canvasTrend.height * imgWidth) / canvasTrend.width;
 
-      page2.style.display = originalPage2Display;
-
-      html2canvas(page2, { scale: 2, useCORS: true }).then(canvas2 => {
-        const p2ImgWidth = pageWidth - (2 * margin);
-        const p2ImgHeight = (canvas2.height * p2ImgWidth) / canvas2.width;
-
-        pdf.addPage();
-        // pdf.text("Defect By Category", pageWidth / 2, 15, { align: "center" });
-        pdf.addImage(canvas2.toDataURL('image/png'), 'PNG', margin, 25, p2ImgWidth, p2ImgHeight);
-
-        if (scrollBody) {
-          scrollBody.style.height = originalHeight;
-          scrollBody.style.overflow = originalOverflow;
+          if (currentY + tHeight > 195) {
+            pdf.addPage();
+            currentY = 20;
+          }
+          pdf.addImage(canvasTrend.toDataURL('image/jpeg', 0.8), 'JPEG', margin, currentY, imgWidth, tHeight);
         }
-        pdf.save('Defect_Category_Report.pdf');
-      });
-    });
-  });
-}
 
+        const page2Element = document.getElementById('page2');
+        if (page2Element) {
+          pdf.addPage();
 
-public generateReasonChartPdf() {
-  const data = document.getElementById('tab2'); 
-  if (data) {
-    const scrollContainers = data.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
-    scrollContainers.forEach(c => c.style.height = 'auto');
-    html2canvas(data, { 
-      scale: 2,
-      useCORS: true,
-      backgroundColor: '#ffffff'
-    }).then(canvas => {
-      const pdf = new jsPDF('l', 'mm', 'a4');
-       const padding = 10; 
-      const pageWidth = 297; 
-      const pageHeight = 210; 
-      const imgWidth = pageWidth - (padding * 2);
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      const contentDataURL = canvas.toDataURL('image/png');
-      pdf.setFontSize(16);
-      pdf.setFont("helvetica", "bold");
-      pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
-      pdf.addImage(contentDataURL, 'PNG', padding, 25, imgWidth, imgHeight);
-      pdf.save('Defect_Reason_Report.pdf');
-       scrollContainers.forEach(c => c.style.height = '19.5rem');
-    });
+          const pieChartElement = page2Element.querySelector('highcharts-chart') as HTMLElement;
+          let chartImgData = '';
+          let chartWidth = 160;
+          let chartHeight = 0;
+
+          if (pieChartElement) {
+            const canvasPie = await html2canvas(pieChartElement, { scale: 1.5, useCORS: true });
+            chartImgData = canvasPie.toDataURL('image/jpeg', 0.8);
+            chartHeight = (canvasPie.height * chartWidth) / canvasPie.width;
+          }
+
+          let chartAddedForThisSection = false;
+          autoTable(pdf, {
+            html: '#summaryTable',
+            startY: 20,
+            margin: { left: 10 },
+            tableWidth: 90,
+            showHead: 'firstPage',
+            styles: { fontSize: 7, cellPadding: 1.5 },
+            headStyles: { fillColor: [230, 242, 255], textColor: [0, 102, 204] },
+            theme: 'grid',
+
+            didDrawPage: (data) => {
+              if (chartImgData && !chartAddedForThisSection) {
+                pdf.addImage(chartImgData, 'JPEG', 100, 20, chartWidth, chartHeight);
+                chartAddedForThisSection = true;
+              }
+            }
+          });
+        }
+        pdf.save('Defect_Report.pdf');
+      } catch (error) {
+        console.error("PDF Export Error:", error);
+      } finally {
+        this.loader.stop();
+      }
+    }, 100)
   }
-}
 
+  async generateReasonChartPdf() {
+    this.loader.start();
 
-public generateTrendChartPdf() {
-  const data = document.getElementById('tab3'); 
-  if (data) {
-    const scrollContainers = data.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
-    scrollContainers.forEach(c => c.style.height = 'auto');
+    setTimeout(async () => {
+      try {
+        const dataElement = document.getElementById('tab2');
+        if (!dataElement) return;
 
-    html2canvas(data, { 
-      scale: 2,         
-      useCORS: true,      
-      backgroundColor: '#ffffff'
-    }).then(canvas => {
-      const pdf = new jsPDF('l', 'mm', 'a4');
-      
-      const padding = 10; 
-      const pageWidth = 297; 
-      const pageHeight = 210; 
-      const imgWidth = pageWidth - (padding * 2); 
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      const contentDataURL = canvas.toDataURL('image/png');
-      pdf.setFontSize(16);
-      pdf.setFont("helvetica", "bold");
-      pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
-      pdf.addImage(contentDataURL, 'PNG', padding, 25, imgWidth, imgHeight);
-      pdf.save('Defect_Trend_Report.pdf');
-      scrollContainers.forEach(c => c.style.height = '19.5rem');
-    });
+      const clone = dataElement.cloneNode(true) as HTMLElement;
+      clone.style.position = 'fixed';
+      clone.style.left = '-9999px';
+      clone.style.width = dataElement.offsetWidth + 'px';
+      document.body.appendChild(clone);
+      const headerToRemove = clone.querySelector('.d-flex.mb-3');
+      if (headerToRemove) headerToRemove.remove();
+
+      const filterToRemove = clone.querySelector('.p-3.mb-1.border');
+      if (filterToRemove) filterToRemove.remove();
+
+        const scrollContainers = clone.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
+        scrollContainers.forEach(c => c.style.height = 'auto');
+
+        const canvas = await html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+
+        const pdf = new jsPDF('l', 'mm', 'a4');
+        const padding = 10;
+        const pageWidth = 297;
+        const imgWidth = pageWidth - (padding * 2);
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+        pdf.setFontSize(16);
+        pdf.setFont("helvetica", "bold");
+        pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', padding, 25, imgWidth, imgHeight);
+
+        pdf.save('Defect_Reason_Report.pdf');
+
+        document.body.removeChild(clone);
+      } catch (error) {
+        console.error("Reason PDF Error:", error);
+      } finally {
+        this.loader.stop();
+      }
+    }, 100);
   }
-}
 
-splitTextHalf(text: string): string {
-  if (!text) return '';
-  const mid = Math.ceil(text.length / 2);
-  return text.slice(0, mid) + '<br>' + text.slice(mid);
-}
+
+  async generateTrendChartPdf() {
+    this.loader.start();
+
+    setTimeout(async () => {
+      try {
+        const dataElement = document.getElementById('tab3');
+        if (!dataElement) return;
+
+      const clone = dataElement.cloneNode(true) as HTMLElement;
+      clone.style.position = 'fixed';
+      clone.style.left = '-9999px';
+      clone.style.width = dataElement.offsetWidth + 'px';
+      document.body.appendChild(clone);
+      const headerToRemove = clone.querySelector('.d-flex.mb-3');
+      if (headerToRemove) headerToRemove.remove();
+
+      const filterToRemove = clone.querySelector('.p-3.mb-1.border');
+      if (filterToRemove) filterToRemove.remove();
+
+        const scrollContainers = clone.querySelectorAll('.table-responsive.scrollbar') as NodeListOf<HTMLElement>;
+        scrollContainers.forEach(c => c.style.height = 'auto');
+
+        const canvas = await html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+
+        const pdf = new jsPDF('l', 'mm', 'a4');
+        const padding = 10;
+        const pageWidth = 297;
+        const imgWidth = pageWidth - (padding * 2);
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+        pdf.setFontSize(16);
+        pdf.setFont("helvetica", "bold");
+        pdf.text("Defect Chart", pageWidth / 2, 15, { align: "center" });
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', padding, 25, imgWidth, imgHeight);
+
+        pdf.save('Defect_Trend_Report.pdf');
+
+        document.body.removeChild(clone);
+      } catch (error) {
+        console.error("Trend PDF Error:", error);
+      } finally {
+        this.loader.stop();
+      }
+    }, 100);
+  }
+
 }

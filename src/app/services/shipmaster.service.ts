@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { LocationTree } from '../Pages/Models/response-model';
+import { CopyComponentsResponse } from '../Pages/Models/user-model';
 const httpOptions = {
   headers: new HttpHeaders({
     'Content-Type': 'application/json',
@@ -1734,6 +1735,18 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}defectChartData?SourceType=${formData.sourceType}&ColumnType=${formData.columnType}&FleetId=${formData.fleetId}&VesselId=${vesselId}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DataType=${formData.dataType}`, httpOptions);
   }
+
+ getActiveVessels(status): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}activeVessels/${status}`, httpOptions);
+  }
+
+copyComponents(fromVessel: number, selectedComponents: any[], vesselId: number, copyOption: string): Observable<CopyComponentsResponse> {
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyComponents/${fromVessel}/${vesselId}/${copyOption}`, 
+    selectedComponents, 
+    httpOptions
+  );
+}
 
 
   //#endregion

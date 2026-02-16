@@ -32,3 +32,9 @@ background-color: var(--pms-soft-info) !important;
   /* fill: unset !important; */
   stroke: unset !important;
 }
+
+/* :host ::ng-deep p-table {
+  font-size: 0.80rem !important;
+  word-break: break-word;
+  white-space: normal;
+} */

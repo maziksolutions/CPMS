@@ -141,9 +141,7 @@
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Reset"
                             tooltipPosition="bottom" aria-label=""><i class="fa fa-eraser" aria-hidden="true"></i>
                             Reset</button>
-                             <button class="btn btn-success" (click)="generateCategoryChartPdf()">
-                              Download PDF
-                            </button>
+                             <button class="btn btn-primary" (click)="generateCategoryChartPdf()"><i class="fas fa-file-pdf "></i></button>
                         </div>
                       </div>
                       <!-- </div> -->
@@ -155,23 +153,23 @@
 
 
 
-            <p-table #dt1 [value]="datasource1" [rowHover]="true" 
+            <p-table #dt1 [value]="datasource1" [rowHover]="true"  [scrollable]="true" scrollHeight="calc(100vh - 295px)"
               dataKey="defectType" [resizableColumns]="true" responsiveLayout="stack"
               styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
               <ng-template pTemplate="header">
                 <tr>
                   <th pResizableColumn>Number</th>
-                  <!-- <th *ngFor="let col of columns" pSortableColumn="{{col}}" pResizableColumn>
+                  <th *ngFor="let col of columns" pSortableColumn="{{col}}" pResizableColumn>
                     {{ col }}
                     <p-sortIcon [field]="col"></p-sortIcon>
                     <p-columnFilter [field]="col" type="text" display="menu"></p-columnFilter>
-                  </th> -->
-                  <th *ngFor="let col of columns" pSortableColumn="{{col}}" pResizableColumn>
+                  </th>
+                  <!-- <th *ngFor="let col of columns" pSortableColumn="{{col}}" pResizableColumn>
                     <span [innerHTML]="
                       col === 'Category Name' || col === 'Human Error' || col === 'Wear & Tear' || col === 'Defect Type'? splitTextHalf(col): col"></span>
                     <p-sortIcon [field]="col"></p-sortIcon>
                     <p-columnFilter [field]="col" type="text" display="menu"></p-columnFilter>
-                  </th>
+                  </th> -->
                   <th pResizableColumn>Total</th>
                 </tr>
               </ng-template>
@@ -227,7 +225,7 @@
                 <div class="col-lg-4">
                   <div class="card h-lg-100">
                     <div class="table-responsive scrollbar" style="height: 30rem;">
-                      <table #myTable class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
+                      <table id="summaryTable" class="table fs--1 mb-0 overflow-hidden table-sm table-bordered border-400">
                         <thead>
                           <tr>
                             <th class="sort pe-1 align-middle bg-soft-info" data-sort="path">Number</th>
@@ -319,9 +317,7 @@
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                             (click)="clearSearchInputPieChart()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
                             Reset</button>
-                            <button class="btn btn-success" (click)="generateReasonChartPdf()">
-                              Download PDF
-                            </button>
+                            <button class="btn btn-primary" (click)="generateReasonChartPdf()"><i class="fas fa-file-pdf "></i></button>
                         </div>
                       </div>
                     </form>
@@ -471,9 +467,7 @@
                             data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
                             (click)="clearSearchInputPieChart1()" aria-label=""><i class="fa fa-solid fa-eraser"></i>
                             Reset</button>
-                            <button class="btn btn-success" (click)="generateTrendChartPdf()">
-                              Download PDF
-                            </button>
+                            <button class="btn btn-primary" (click)="generateTrendChartPdf()"><i class="fas fa-file-pdf "></i> </button>
                         </div>
                       </div>
                     </form>
