@@ -1748,6 +1748,20 @@ copyComponents(fromVessel: number, selectedComponents: any[], vesselId: number, 
   );
 }
 
+copySpares(fromVessel: number, selectedSpares: any[], vesselId: number): Observable<CopyComponentsResponse> {
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copySpares/${fromVessel}/${vesselId}`, 
+    selectedSpares, 
+    httpOptions
+  );
+}
 
+copyJobs(fromVessel: number, selectedSpares: any[], vesselId: number): Observable<CopyComponentsResponse> {
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyJobs/${fromVessel}/${vesselId}`, 
+    selectedSpares, 
+    httpOptions
+  );
+}
   //#endregion
 }
