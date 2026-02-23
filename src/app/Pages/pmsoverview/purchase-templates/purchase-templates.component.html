@@ -817,10 +817,18 @@
 <!--Add Items Dialog 2 Pop Up View Start Here-->
 <p-dialog header="Store Items" [(visible)]="storeFilterDialog" [draggable]="false" [modal]="true" (onHide)="hideStore()"
   [style]="{ width: '80vw'}" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" styleClass="custom-cart-inventory">
+  
+<div class="mb-2 d-flex justify-content-end">
+  <span class="p-input-icon-left">
+    <input class="form-control" #searchInput pInputText type="text" placeholder="Search here..." (input)="onSearch($event)" />
+  </span>
+</div>
+  
   <div class="dialog-content">
     <div class="column-grid">
-      <p-table [value]="filterStores" [rowHover]="true" [scrollable]="true" scrollHeight="350px" dataKey="storeId"
+      <p-table #St [value]="filterStores" [rowHover]="true" [scrollable]="true" scrollHeight="350px" dataKey="storeId"
         [resizableColumns]="true" responsiveLayout="stack" [(selection)]="selectedStore"
+        [globalFilterFields]="['groupName','groupCode','itemName','partNo']"
         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
         <ng-template pTemplate="header">
           <tr>
