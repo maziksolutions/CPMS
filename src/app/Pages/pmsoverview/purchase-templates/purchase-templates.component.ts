@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { PurchaseMasterService } from 'src/app/services/purchase-master.service';
@@ -14,7 +14,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { RightsModel } from '../../Models/page-rights';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
-
+import { Table } from 'primeng/table';
 declare let Swal; declare var bootstrap: any;
 @Component({
   selector: 'app-purchase-templates',
@@ -22,6 +22,7 @@ declare let Swal; declare var bootstrap: any;
   styleUrls: ['./purchase-templates.component.css']
 })
 export class PurchaseTemplatesComponent implements OnInit {
+   @ViewChild('St') St!: Table;
   addTemplateDialog: boolean = false; TemplateForm: FormGroup; isMultiSelectDisabled: boolean = false; vesselList!: any[];
   targetLoc: any; dialogWidth = '40vw'; templateDatasource: any[] = []; itemsDatasource: any[] = []; selectedItems: any[] = [];
   selectedIndex: any; TemplateSearchForm: FormGroup;
@@ -40,6 +41,8 @@ export class PurchaseTemplatesComponent implements OnInit {
   myPlaceholder: string = 'Search By Group'; filterStores: any[] = []; selectedStore: any[] = []; filteredStoreList: any[] = [];
   keyword: string = ''; Categories: any[] = []; selectedCategory: number = 0; isEditDisabled: boolean = false;
   mainItemKeyword: string = ''; vesselName: string; rights: any;
+ searchTimeout: any;
+
 
   ItemsHeaderName: { name: string, tooltip: string, index: number }[] = [
     { name: 'Item Name', tooltip: 'Item Name', index: 1 },
@@ -1009,4 +1012,14 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.swal.error('Please select a template before proceeding.')
     }
   }
+
+  // component.ts
+
+
+onSearch(event: any) {
+  const Value = event.target.value;
+  this.storeKeyword = Value;
+  this.applyFilterVC(); 
+}
+
 }
