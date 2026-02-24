@@ -407,20 +407,24 @@ export class RequisitionService {
     return this.httpClient.get<any[]>(`${this.linkurl}getDisplayComponentItems?Ids=${data}`, { headers: updatedHeaders });
   }
 
-  getGroupsIds(data: string): Observable<any> {
-    const params = new HttpParams().set('ids', data);
-    return this.httpClient.get<any[]>(`${this.linkurl}getGroupItemsIds`, { params, ...httpOptions });
-  }
+    getGroupsIds(data: string): Observable<any> {
+  // Convert string to array of numbers
+  const idsArray = data.split(',').map(id => parseInt(id, 10));
+  const body = { ids: idsArray };
+  return this.httpClient.post<any>(`${this.linkurl}getGroupItemsIds`, body, httpOptions);
+}
 
   getGroupIdsByCartItems(data: string): Observable<any> {
 
     return this.httpClient.get<any[]>(`${this.linkurl}getGroupIdByCartItems/${data}`, httpOptions);
   }
 
-  getDisplayGroupsItems(data: string): Observable<any> {
-    const params = new HttpParams().set('ids', data);
-    return this.httpClient.get<any>(`${this.linkurl}getDisplayGroupItems`, { params, ...httpOptions });
-  }
+     getDisplayGroupsItems(data: string): Observable<any> {
+  // Convert string to array of numbers
+  const idsArray = data.split(',').map(id => parseInt(id, 10));
+  const body = { ids: idsArray };
+  return this.httpClient.post<any>(`${this.linkurl}getDisplayGroupItems`, body, httpOptions);
+}
 
   getComIdBySpareIds(data: string): Observable<any> {
 
