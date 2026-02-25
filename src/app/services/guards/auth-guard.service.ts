@@ -15,21 +15,47 @@ export class AuthGuardService implements CanActivate{
   constructor(private jwtHelper: JwtHelperService,private swal: SwalToastService,
     private router: Router,private httpClient: HttpClient) { }
 
-    async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {      
-      const token = localStorage.getItem(Keys.token);
-      if (!token || token === 'null' || token === 'undefined' || token === '') {
-        return this.router.navigate(['login']);
-      }
-     if (this.jwtHelper && !this.jwtHelper.isTokenExpired(token)) {
-        return true;
-      }
-      const isRefreshSuccess = await this.tryRefreshingTokens(token);
-      if (!isRefreshSuccess) {
-        this.swal.infoPopUp('Your session has expired. Please log in again to continue');
-        this.router.navigate(['login'], { queryParams: { returnUrl: state.url } });
-      }
-      return isRefreshSuccess;
+    // async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {      
+    //   const token = localStorage.getItem(Keys.token);
+    //   if (!token || token === 'null' || token === 'undefined' || token === '') {
+    //     return this.router.navigate(['login']);
+    //   }
+    //  if (this.jwtHelper && !this.jwtHelper.isTokenExpired(token)) {
+    //     return true;
+    //   }
+    //   const isRefreshSuccess = await this.tryRefreshingTokens(token);
+    //   if (!isRefreshSuccess) {
+    //     this.swal.infoPopUp('Your session has expired. Please log in again to continue');
+    //     this.router.navigate(['login'], { queryParams: { returnUrl: state.url } });
+    //   }
+    //   return isRefreshSuccess;
+    // }
+
+async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {
+  const token = localStorage.getItem(Keys.token);
+
+  // Invalid or malformed token
+  if (!token || token === 'null' || token.split('.').length !== 3) {
+    localStorage.clear();
+    this.router.navigate(['/login']);
+    return false;
+  }
+
+  // Token expired
+  if (this.jwtHelper.isTokenExpired(token)) {
+    const refreshed = await this.tryRefreshingTokens(token);
+    if (!refreshed) {
+      this.swal.infoPopUp('Your session has expired. Please log in again.');
+      localStorage.clear();
+      this.router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+      return false;
     }
+  }
+
+  return true;
+}
+
+
 
     private async tryRefreshingTokens(token: string): Promise<boolean> {
       // Try refreshing tokens using refresh token

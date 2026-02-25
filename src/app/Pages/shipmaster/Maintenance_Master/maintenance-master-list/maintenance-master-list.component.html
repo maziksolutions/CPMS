@@ -50,7 +50,9 @@
               <a  *ngIf="rights?.importRight" class="px-1" type="button" (click)="generateExcel()" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"  aria-label=""><i class="fas fa-file-excel text-success"></i></a>
               <a *ngIf="rights?.importRight"class="px-1" type="button" (click)="exportLoadSheet()" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet" tooltipPosition="bottom"
               aria-label=""><i  class="fas fa-file-export text-primary"></i></a>  
-              <a *ngIf="rights?.addRight" class="" type="button" data-bs-toggle="tooltip" (click)="openModal()" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-download text-primary"></i></a>              
+              <a *ngIf="rights?.addRight" class="" type="button" data-bs-toggle="tooltip" (click)="openModal()" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i class="fas fa-file-download text-primary"></i></a> 
+               <a *ngIf="this.targetLoc=='Office'" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Copy data" tooltipPosition="bottom" aria-label="" (click)="copyDataPopup()"><i
+                class="fas fa-solid fa-copy text-primary"></i></a>             
 </div>
 </form>
         </div>
@@ -310,3 +312,124 @@
       </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end" (click)="loadSearchData()" >Search</small>
     </div>
   </a>
+
+
+  <div class="modal fade" id="copyDataModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-xl mt-6" role="document">
+    <div class="modal-content border-0">
+
+      <form [formGroup]="copyJobForm" (ngSubmit)="copyJobs()">
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12">
+            <h5 class="modal-title font-medium-1" id="changePassLabel">Copy Spares
+              
+            </h5>
+
+          </div>
+
+
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                pTooltip="Save" tooltipPosition="bottom" aria-label="" type="submit"><i
+                  class="fas fa-save"></i></button>
+
+              <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" title=""
+                type="button" pTooltip="Cancel" tooltipPosition="bottom" aria-label="" (click)="closeCopyDataModal()"><i
+                  class="fas fa-ban"></i></button>
+            </div>
+          </div>
+
+
+        </div>
+<div class="row m-t-10">
+  <div class="col-4 m-l-10">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="vessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="vesselId" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="Select Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+</div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            
+            <h6>Selected Jobs</h6>
+            <hr>
+            <div class="row">
+              <div class="col">
+                <p-table #dt2 [value]="selectedJobs" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                  dataKey="shipMaintenanceId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="shipJobName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Name
+                          <p-columnFilter type="text" field="shipJobName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="shipJobName"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="jobGroup" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Group
+                          <p-columnFilter type="text" field="jobGroup" display="menu"></p-columnFilter>
+                          <p-sortIcon field="jobGroup"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="responsibilityName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Responsibility
+                          <p-columnFilter type="text" field="responsibilityName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="responsibilityName"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="frequency" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Frequency & Interval
+                          <p-columnFilter type="text" field="frequency" display="menu"></p-columnFilter>
+                          <p-sortIcon field="frequency"></p-sortIcon>
+                        </div>
+                      </th>
+                      
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        {{data.shipJobName}}
+                      </td>
+                      <td>
+                        {{data.jobGroup}}
+                      </td>
+                      <td>
+                        {{data.responsibilityName}}
+                      </td>
+                      <td>
+                        {{data.frequency}}
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
