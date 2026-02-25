@@ -32,37 +32,27 @@ export class AuthGuardService implements CanActivate{
     // }
 
 async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {
-
   const token = localStorage.getItem(Keys.token);
 
-  // ✅ STEP 1: Check if token exists and is valid JWT format
-  if (!token || token === 'null' || token === 'undefined' || token.split('.').length !== 3) {
+  // Invalid or malformed token
+  if (!token || token === 'null' || token.split('.').length !== 3) {
     localStorage.clear();
-    this.router.navigate(['login']);
+    this.router.navigate(['/login']);
     return false;
   }
 
-  // ✅ STEP 2: Safe expiry check
-  try {
-    if (!this.jwtHelper.isTokenExpired(token)) {
-      return true;
+  // Token expired
+  if (this.jwtHelper.isTokenExpired(token)) {
+    const refreshed = await this.tryRefreshingTokens(token);
+    if (!refreshed) {
+      this.swal.infoPopUp('Your session has expired. Please log in again.');
+      localStorage.clear();
+      this.router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+      return false;
     }
-  } catch (error) {
-    // If jwtHelper crashes, treat token as invalid
-    localStorage.clear();
-    this.router.navigate(['login']);
-    return false;
   }
 
-  // ✅ STEP 3: Try refresh
-  const isRefreshSuccess = await this.tryRefreshingTokens(token);
-
-  if (!isRefreshSuccess) {
-    this.swal.infoPopUp('Your session has expired. Please log in again to continue');
-    this.router.navigate(['login'], { queryParams: { returnUrl: state.url } });
-  }
-
-  return isRefreshSuccess;
+  return true;
 }
 
 
