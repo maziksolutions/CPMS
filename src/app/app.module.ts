@@ -1,53 +1,64 @@
- import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { CommonModule, DatePipe } from '@angular/common';
 import { LoginComponent } from './Pages/login/login/login.component';
-
-import { NgxUiLoaderConfig, NgxUiLoaderModule, NgxUiLoaderRouterModule, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { JwtModule } from '@auth0/angular-jwt';
-import { Keys } from './Pages/Shared/localKeys';
 import { WelcomeComponent } from './Pages/welcome/welcome.component';
+import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.component';
+import { SiteLayoutComponent } from './_layout/site-layout/site-layout.component';
+import { HeaderComponent } from './_layout/header/header.component';
+import { ImportDataComponent } from './Pages/common/import-data/import-data.component';
+import { AdministrationLayoutComponent } from './_layout/administration-layout/administration-layout.component';
+
+import { NgxUiLoaderModule, NgxUiLoaderRouterModule, NgxUiLoaderConfig, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
+import { JwtModule } from '@auth0/angular-jwt';
+import { environment } from 'src/environments/environment';
+import { Keys } from './Pages/Shared/localKeys';
+import { AuthInterceptorService } from './services/guards/auth-interceptor.service';
+import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
+import { ConfigServiceService } from './services/config-service.service';
+import { TokenMonitorService } from './services/guards/token-monitor.service';
+
+// PrimeNG modules
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 import { PaginatorModule } from 'primeng/paginator';
 import { TableModule } from 'primeng/table';
 import { AutoCompleteModule } from 'primeng/autocomplete';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
-import { AuthInterceptorService } from './services/guards/auth-interceptor.service';
-import { SiteLayoutComponent } from './_layout/site-layout/site-layout.component';
-import { HeaderComponent } from './_layout/header/header.component';
-import { ImportDataComponent } from './Pages/common/import-data/import-data.component';
 import { DialogModule } from 'primeng/dialog';
-import { AdministrationLayoutComponent } from './_layout/administration-layout/administration-layout.component';
-import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.component';
+import { ChartModule } from 'primeng/chart';
+import { HighchartsChartModule } from 'highcharts-angular';
+
+// Calendar
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
-import { ChartModule } from 'primeng/chart';
-import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
-import { ConfigServiceService } from './services/config-service.service';
-import { HighchartsChartModule } from 'highcharts-angular';
-import { environment } from 'src/environments/environment';
+
+// Multi-select
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+
+// App initializer
 const appInitializerFn = (configService: ConfigServiceService) => {
   return () => configService.setConfig();
 };
 
+// ✅ Token getter for JwtModule
 export function tokenGetter() {
-  return localStorage.getItem(Keys.token);
+  return localStorage.getItem(Keys.token); // must match your localStorage key
 }
 
+// ✅ NgxUiLoader configuration
 const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   fgsColor: 'Info',
   fgsPosition: POSITION.centerCenter,
   fgsSize: 50,
-  fgsType: SPINNER.rectangleBounce, // foreground spinner type
-  pbDirection: PB_DIRECTION.leftToRight, // progress bar direction
-  pbThickness: 5 // progress bar thickness
+  fgsType: SPINNER.rectangleBounce,
+  pbDirection: PB_DIRECTION.leftToRight,
+  pbThickness: 5
 };
 
 @NgModule({
@@ -58,45 +69,41 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     SiteLayoutComponent,
     HeaderComponent,
     ImportDataComponent,
-    AdministrationLayoutComponent,
-    PageNotFoundComponent,
+    AdministrationLayoutComponent, // Keep it here
+    PageNotFoundComponent
   ],
   imports: [
-    AutoCompleteModule,
-      HighchartsChartModule,
-    ButtonModule,
-    TooltipModule,
-    PaginatorModule,
-    TableModule,
+    BrowserModule,
+    CommonModule,
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
     BrowserAnimationsModule,
-    BrowserModule,
     AppRoutingModule,
-    CommonModule, 
+    AutoCompleteModule,
+    ButtonModule,
+    TooltipModule,
+    PaginatorModule,
+    TableModule,
     DialogModule,
-    ChartModule,   
-
+    ChartModule,
+    HighchartsChartModule,
+    NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
+    NgxUiLoaderRouterModule,
+    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
     NgMultiSelectDropDownModule.forRoot(),
-
-    // ✅ FIXED JWT MODULE
     JwtModule.forRoot({
       config: {
         tokenGetter: tokenGetter,
-        skipWhenExpired: true, //      IGNORE client PC time/date mismatch
-        allowedDomains:[environment.allowedDom], // replace with PMS server IP:Port
+        skipWhenExpired: true,
+        allowedDomains: [environment.allowedDom],
         disallowedRoutes: []
       }
-    }), 
-
-
- NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
-    NgxUiLoaderRouterModule,
-    CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
+    })
   ],
   providers: [
     ConfigServiceService,
+    TokenMonitorService,
     {
       provide: APP_INITIALIZER,
       useFactory: appInitializerFn,

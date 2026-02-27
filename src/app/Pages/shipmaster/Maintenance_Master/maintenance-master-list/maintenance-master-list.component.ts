@@ -17,6 +17,7 @@ import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-dat
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { PaginatorState } from 'primeng/paginator';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$;
 @Component({
   selector: 'app-maintenance-master-list',
@@ -35,9 +36,9 @@ export class MaintenanceMasterListComponent implements OnInit {
   rows: number = 200;ShipMaintenanceSearchForm:FormGroup;
   jobcategorylist:any[];jobTypes:any[];jobGroups:any[];responsibilities:any[];Critical:boolean=false;Inactive:boolean=false;pageSizeSearch = 200;isSearch: boolean = false;FleetId:any; SearchPagination: string;
   PageTotalS: number=0;
-   first: number = 0;
-
-  constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService,private userManagementService: UserManagementService,
+   first: number = 0;selectedJobs:any[];vessels:any[];
+copyJobForm: FormGroup;
+  constructor(private router: Router, private fb: FormBuilder,public dialog: DialogService,private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,
     private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,public typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,) { }
 
@@ -82,6 +83,9 @@ this.ShipMaintenanceSearchForm = this.fb.group({
     vesselId: ['0'],
     fleetId: ['0'],
 });
+this.copyJobForm = this.fb.group({
+      vesselId: [0]
+    });
     if(this.targetLoc=='Vessel')
     {
     this.VesselId=environment.vesselId; 
@@ -939,5 +943,98 @@ ResetSearch(){
 
 //#endregion
 
+//#region  Copy Data
+
+ copyDataPopup() {
+    var message = ""
+    var title = "";
+    message = "Data copied successfully.";
+    title = "you want to copy data."
+if(this.dataSource && this.dataSource.length > 0){
+const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      this.selectedJobs = numSelected;
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          $("#copyDataModal").modal('show');
+          this.loadActiveVessels();
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+}else{
+  this.swal.info('Select at least one row')
+}
+    
+  }
+
+loadActiveVessels() {
+    this.shipmasterService.getActiveVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data.filter(v => v.vesselId !== this.VesselId);
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  closeCopyDataModal() {
+    $("#copyDataModal").modal('hide');
+    this.selection = [];
+    this.selectedJobs = [];
+
+  }
+
+copyJobs() {
+  this.ngxUiLoaderService.start();
+
+  const fromVessel = this.VesselId;
+  const toVessel = this.copyJobForm.controls.vesselId.value;
+
+  // ✅ Check if ToVessel has a valid value
+  if (!toVessel || toVessel <= 0) {
+    this.ngxUiLoaderService.stop();
+    this.swal.error("Please select a valid target vessel.");
+    return;
+  }
+
+  // Proceed with API call
+  this.shipmasterService
+    .copyJobs(fromVessel, this.selectedJobs, toVessel)
+    .subscribe({
+      next: (result) => {
+        this.ngxUiLoaderService.stop(); // stop loader here
+        if (result.status) {
+          this.swal.success("Data copied successfully");
+          this.selection = [];
+          this.selectedJobs = [];
+          $("#copyDataModal").modal('hide');
+          this.loaddata(0);
+        } else {
+          this.swal.error(result.message || "Copy failed");
+        }
+      },
+      error: (err) => {
+        this.ngxUiLoaderService.stop(); // stop loader here as well
+        console.error("CopyJobs error:", err);
+        this.swal.error("An error occurred while copying jobs.");
+      }
+    });
+}
+
+//#endregion
 
 }

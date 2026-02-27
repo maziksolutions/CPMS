@@ -49,7 +49,7 @@ export class SparePartsMasterListComponent implements OnInit{
   FleetId: string | null;
   SearchPagination: string;
   isSearch: boolean = false;
-
+selectedSpares:any[];copySpareForm: FormGroup;
   first: number = 0;
 
 
@@ -81,6 +81,9 @@ export class SparePartsMasterListComponent implements OnInit{
         vesselId: ['0'],
         criticalStatus:['']
       });
+      this.copySpareForm = this.fb.group({
+      vesselId: [0]
+    });
       if (this.targetLoc == 'Vessel') {
         this.VesselId = environment.vesselId;
         this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -727,15 +730,97 @@ else{
   this.loaddata(0);
   }
 
-
-
-
-
-
-
-
-
   //#endregion
 
+//#region  Copy Spares
 
+  copyDataPopup() {
+    var message = ""
+    var title = "";
+    message = "Data copied successfully.";
+    title = "you want to copy data."
+if(this.dataSource && this.dataSource.length > 0){
+const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      this.selectedSpares = numSelected;
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          $("#copyDataModal").modal('show');
+          this.loadActiveVessels();
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+}else{
+  this.swal.info('Select at least one row')
+}
+    
+  }
+
+ closeCopyDataModal() {
+    $("#copyDataModal").modal('hide');
+    this.selection = [];
+    this.selectedSpares = [];
+
+  }
+
+loadActiveVessels() {
+    this.shipmasterService.getActiveVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data.filter(v => v.vesselId !== this.VesselId);
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+copySpares() {
+  this.ngxUiLoaderService.start();
+
+  const fromVessel = this.VesselId;
+  const toVessel = this.copySpareForm.controls.vesselId.value;
+
+  // ✅ Check if ToVessel has a valid value
+  if (!toVessel || toVessel <= 0) {
+    this.ngxUiLoaderService.stop();
+    this.swal.error("Please select a valid target vessel.");
+    return;
+  }
+
+  // Proceed with API call
+  this.shipmasterService
+    .copySpares(fromVessel, this.selectedSpares, toVessel)
+    .subscribe({
+      next: (result) => {
+        this.ngxUiLoaderService.stop(); // stop loader here
+        if (result.status) {
+          this.swal.success("Data copied successfully");
+          this.selection = [];
+          this.selectedSpares = [];
+          $("#copyDataModal").modal('hide');
+          this.loaddata(0);
+        } else {
+          this.swal.error(result.message || "Copy failed");
+        }
+      },
+      error: (err) => {
+        this.ngxUiLoaderService.stop(); // stop loader here as well
+        console.error("CopySpares error:", err);
+        this.swal.error("An error occurred while copying spares.");
+      }
+    });
+}
+//#endregion
 }

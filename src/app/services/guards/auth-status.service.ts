@@ -9,107 +9,50 @@ export class AuthStatusService {
 
   constructor(private jwtHelper: JwtHelperService) { }
 
-  isAutenticated():boolean{
+  // ✅ Helper: get valid token or null
+  private getValidToken(): string | null {
     const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      return true;
+    if (!token || token.split('.').length !== 3) {
+      return null;
     }
+    return token;
+  }
+
+  // ✅ Check authentication
+  isAuthenticated(): boolean {
+    const token = this.getValidToken();
+    if (!token) return false;
+    try {
+      return !this.jwtHelper.isTokenExpired(token);
+    } catch {
       return false;
-  }
-  userName():string{
-    let userName:string="userName";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      userName=this.jwtHelper.decodeToken(token).userName;
     }
-    return userName;
   }
-  Designation():string{
-    let designation:string="designation";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      designation=this.jwtHelper.decodeToken(token).designation;
+
+  // ✅ Generic decode function
+  private decodeTokenField(field: string, defaultValue: string = ''): string {
+    const token = this.getValidToken();
+    if (!token) return defaultValue;
+    try {
+      const decoded = this.jwtHelper.decodeToken(token);
+      return decoded[field] ?? defaultValue;
+    } catch {
+      return defaultValue;
     }
-    return designation;
   }
-  userCode():string{
-    let userCode:string="userCode";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      userCode=this.jwtHelper.decodeToken(token).userCode;
-    }
-    return userCode;
-  }
-  JoiningDate():string{
-    let JoiningDate:string="JoiningDate";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      JoiningDate=this.jwtHelper.decodeToken(token).JoiningDate;
-    }
-    return JoiningDate;
-  }
-  DOB():string{
-    let DOB:string="DOB";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      DOB=this.jwtHelper.decodeToken(token).DOB;
-    }
-    return DOB;
-  }
-  MobileNumber():string{
-    let MobileNumber:string="MobileNumber";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      MobileNumber=this.jwtHelper.decodeToken(token).MobileNumber;
-    }
-    return MobileNumber;
-  }
-  location():string{
-    let location:string="location";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      location=this.jwtHelper.decodeToken(token).location;
-    }
-    return location;
-  }
-  FullName():string{
-    let fullName:string="fullName";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      fullName=this.jwtHelper.decodeToken(token).fullName;
-    }
-    return fullName;
-  }
-  Email():string{
-    let Email:string="Email";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      Email=this.jwtHelper.decodeToken(token).Email;
-    }
-    return Email;
-  }
-  companyName():string{
-    let companyName:string="companyName";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      companyName=this.jwtHelper.decodeToken(token).companyName;
-    }
-    return companyName;
-  }
-  userId():string{
-    let userId:string="userId";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-     return this.jwtHelper.decodeToken(token).userId;
-    }
-    return userId;
-  }
-  ModuleAccess():string{
-    let ModuleAccess:string="ModuleAccess";
-    const token = localStorage.getItem(Keys.token);
-    if (token && !this.jwtHelper.isTokenExpired(token)){
-      ModuleAccess=this.jwtHelper.decodeToken(token).ModuleAccess;
-    }
-    return ModuleAccess;
-  }
+
+  // ✅ All your existing getters using safe decode
+  userName(): string { return this.decodeTokenField('userName', 'userName'); }
+  Designation(): string { return this.decodeTokenField('designation'); }
+  userCode(): string { return this.decodeTokenField('userCode'); }
+  JoiningDate(): string { return this.decodeTokenField('JoiningDate'); }
+  DOB(): string { return this.decodeTokenField('DOB'); }
+  MobileNumber(): string { return this.decodeTokenField('MobileNumber'); }
+  location(): string { return this.decodeTokenField('location'); }
+  FullName(): string { return this.decodeTokenField('fullName'); }
+  Email(): string { return this.decodeTokenField('Email'); }
+  companyName(): string { return this.decodeTokenField('companyName'); }
+  userId(): string { return this.decodeTokenField('userId', 'userId'); }
+  ModuleAccess(): string { return this.decodeTokenField('ModuleAccess'); }
+
 }
