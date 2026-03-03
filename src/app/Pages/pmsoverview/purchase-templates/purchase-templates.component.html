@@ -19,17 +19,17 @@
               <div class="card"
                 style="height: 75vh !important; overflow-y: auto; border-left: 3px solid var(--pms-info);">
                 <div class="card-body py-2">
-                  <div class="row flex-between-end mb-2">
-                    <div class="col-3 align-self-center">
+                  <div class="row  mb-2">
+                    <!-- <div class="col-3 align-self-center">
                       <label class="text-bold-600 mb-0">Templates</label>
-                    </div>
+                    </div> -->
                     <div class="col-auto ms-auto">
                       <div class="form-inline float-end">
                         <form [formGroup]="TemplateSearchForm">
                           <input type="text" class="form-control form-small"
                             (keydown.enter)="applyTempFilter($any($event.target).value)" formControlName="keyword"
                             placeholder="Search"
-                            style="border-top-right-radius: 0; border-bottom-right-radius: 0px; width: 60%;">
+                            style="width: 457px;">
                           <button class="btn btn-primary form-small m-r-5" (click)="applyTempFilter(searchInput.value)"
                             style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
                             data-bs-toggle="tooltip" data-bs-placement="top" title="" matTooltip="Search"
@@ -160,6 +160,8 @@
                         <a class="btn btn-primary form-small m-r-3" type="button" tooltipPosition="top"
                           (click)="showItemDialog()" pTooltip="Modify Column" aria-label="">
                           <i class="fas fa-columns"></i></a>
+                           <a class="btn btn-primary form-small m-r-3" (click)="openModal()"   pTooltip="Import data"
+                            tooltipPosition="bottom"><i class="fas fa-file-download "></i></a>
                       </div>
                     </div>
                   </div>
