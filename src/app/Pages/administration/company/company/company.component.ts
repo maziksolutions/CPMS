@@ -212,6 +212,7 @@ export class CompanyComponent  implements OnInit {
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
+      header: 'Import Company Master',
       data: { modalTitle: "Import Company Master", columncheck: "Type1", tablename: "tblCompany", columname: "companyName" },
     });
     dialogRef.onClose.subscribe(result => {

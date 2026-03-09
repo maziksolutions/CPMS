@@ -116,7 +116,7 @@ export class FunctionClassifiersComponent implements OnInit {
     openModal() {   
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import FunctionClassifier Data",tablename:"tblFunctionClassifiers",columname:"FunctionDescription",columname1:"FunctionCode"},
+        header: "Import FunctionClassifier Data",data:{modalTitle:"",tablename:"tblFunctionClassifiers",columname:"FunctionDescription",columname1:"FunctionCode"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

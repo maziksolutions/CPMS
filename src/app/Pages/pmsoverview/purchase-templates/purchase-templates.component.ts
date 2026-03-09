@@ -15,11 +15,14 @@ import { RightsModel } from '../../Models/page-rights';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { Table } from 'primeng/table';
+import { ImportDataComponent } from '../../common/import-data/import-data.component';
+import { DialogService } from 'primeng/dynamicdialog';
 declare let Swal; declare var bootstrap: any;
 @Component({
   selector: 'app-purchase-templates',
   templateUrl: './purchase-templates.component.html',
-  styleUrls: ['./purchase-templates.component.css']
+  styleUrls: ['./purchase-templates.component.css'],
+  providers: [DialogService]
 })
 export class PurchaseTemplatesComponent implements OnInit {
    @ViewChild('St') St!: Table;
@@ -54,10 +57,10 @@ export class PurchaseTemplatesComponent implements OnInit {
     { name: 'Remark', tooltip: 'Remark', index: 7 }
   ];
 
-  constructor(private fb: FormBuilder, private vesselService: VesselManagementService, private reqService: RequisitionService,
+   constructor(private fb: FormBuilder, private vesselService: VesselManagementService, private reqService: RequisitionService,
     private unitService: UnitmasterService, private swal: SwalToastService, private purchaseService: PurchaseMasterService,
     private authService: AuthStatusService, private route: Router, private loaderService: LoaderService,
-    private exportExcelService: ExportExcelService, private userService: UserManagementService
+    private exportExcelService: ExportExcelService, private userService: UserManagementService,public dialog: DialogService,
   ) { }
 
   ngOnInit() {
@@ -147,7 +150,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   get sfm() { return this.searchFormViewItem.controls };
 
   loadRights() {
-    debugger
+    
     if (this.targetLoc == 'Vessel') {
       this.vesselName = environment.vesselname;
       this.rights = new RightsModel();
@@ -157,7 +160,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     else {
       this.userService.checkAccessRight(moduleEnum.PMS, pmsOverviewEnum.PurchaseTemplate).subscribe({
         next: (response) => {
-          debugger
+          
           if (response.status) {
             this.rights = response.data;
           } else {
@@ -213,13 +216,13 @@ export class PurchaseTemplatesComponent implements OnInit {
 
   //#region  Purchase Templates
   applyTempFilter(search) {
-    debugger
+    
     this.page = 1; this.currentPage = 0;
     this.Tsfm.keyword.setValue(search);
     this.loadTemplates(parseInt(this.tFlag))
   }
   clearTempSearchInput() {
-    debugger
+    
     this.tFlag = '0'
     this.Tsfm.keyword.setValue('');
     this.Tsfm.status.setValue('0');
@@ -239,7 +242,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     })
   }
   addTemplate() {
-    debugger
+    
     this.loadCategory()
     this.loadTemplatesDialog(0)
     this.addTemplateDialog = true;
@@ -283,7 +286,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       }).then((result) => {
         if (result.value) {
           this.reqService.ArchivePurchaseTemplate(items).subscribe(result => {
-            debugger
+            
             if (result.status === true) {
               this.selectedTemplate = []
               this.swal.success(message);
@@ -320,7 +323,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     (document.getElementById('collapse3') as HTMLElement).classList.remove("show");
   }
   applyTempDialogFilter(search) {
-    debugger
+    
     this.page = 1; this.tdCurrentPage = 0;
     this.Tdsfm.keyword.setValue(search);
     this.loadTemplatesDialog(parseInt(this.tdFlag))
@@ -345,7 +348,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.applyTempDialogFilter('')
   }
   onSubmit(form) {
-    debugger
+    
     const formValue = form.value
     const vessels = formValue.vesselIds.map(i => i.vesselId).join(',')
     const temp = {
@@ -373,7 +376,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.addTemplateDialog = false;
   }
   editTemplate(data) {
-    debugger
+    
     if (!data.isDeleted) {
       const vesselIds = (data.vesselIds ? data.vesselIds.split(',').map(id => id.trim()) : []);
       const selectedVessels = this.vesselList.filter(v => vesselIds.includes(v.vesselId.toString()));
@@ -399,7 +402,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   onSelectTemp(data) {
-    debugger
+    
     if (this.selectedTemplateId && this.selectedTemplateId !== data.templateId) {
       if (this.filteredStoreList.length > 0) {
         Swal.fire({
@@ -461,7 +464,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       if (this.filteredStoreList.length > 0) {
         let items: any[] = [];
         this.filteredStoreList.map(item => {
-          debugger
+          
           const newItem = {
             templateItemId: 0,
             storeId: item.storeId,
@@ -520,7 +523,7 @@ export class PurchaseTemplatesComponent implements OnInit {
   loadVessel() {
     this.vesselService.vesselShort().subscribe({
       next: response => {
-        debugger
+        
         if (this.targetLoc == 'Vessel') {
           const filteredVessels = response.data.filter(x => x.vesselId == environment.vesselId);
           if (filteredVessels.length > 0) {
@@ -555,7 +558,7 @@ export class PurchaseTemplatesComponent implements OnInit {
 
   //#region  Template Items Start Here
   clearSearchInput() {
-    debugger
+    
     this.keyword = '';
     this.PageSize = 20;
     this.filteredStoreList = [...this.allStoreList];
@@ -564,7 +567,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.updatePagedData();
   }
   applyIDFilter(query: string) {
-    debugger
+    
     this.idKeyword = query.trim().toLowerCase();
     if (this.idKeyword) {
       this.filteredStoreList = this.allStoreList.filter(item =>
@@ -591,7 +594,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.updatePagedData();
   }
   onSubmitStore() {
-    debugger
+    
     if (this.selectedStore.length > 0) {
       this.allStoreList.push(...this.selectedStore);
       this.selectedStore = []
@@ -610,7 +613,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   updatePagedData() {
-    debugger
+    
     const start = this.currentPage * this.PageSize;
     const end = start + this.PageSize;
     const sourceList = this.filteredStoreList ?? this.allStoreList;
@@ -642,10 +645,10 @@ export class PurchaseTemplatesComponent implements OnInit {
   addStore() {
     if (this.selectedTemplateId) {
       if (this.storeDataSource.length > 0) {
-        debugger
+        
         let items: any[] = [];
         this.storeDataSource.map(item => {
-          debugger
+          
           const newItem = {
             templateItemId: 0,
             storeId: item.storeId,
@@ -699,13 +702,13 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   applyItemFilter() {
-    debugger
+    
     this.mainItemKeyword = this.Tisfm.keyword.value
     this.pageSize = 200; this.pageNumber = 0;
     this.loadItems(parseInt(this.flag))
   }
   clearItemSearchInput() {
-    debugger
+    
     this.flag = '0'
     this.mainItemKeyword = ''
     this.Tisfm.keyword.setValue('');
@@ -718,7 +721,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.loadItems(this.flag);
   }
   loadItems(status: number) {
-    debugger
+    
     if (this.selectedTemplateId) {
       this.Tisfm.pageNumber.setValue(this.pageNumber);
       this.Tisfm.pageSize.setValue(this.pageSize);
@@ -737,7 +740,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   addItems() {
-    debugger
+    
     if (this.selectedTemplateId) {
       this.addItemDialog = true;
     } else {
@@ -758,7 +761,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       }).then((result) => {
         if (result.value) {
           this.reqService.ArchiveTemplateItems(this.selectedItems).subscribe(result => {
-            debugger
+            
             if (result.status === true) {
               this.selectedItems = []
               this.swal.success(message);
@@ -835,7 +838,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       if (this.filteredStoreList.length > 0) {
         let items: any[] = [];
         this.filteredStoreList.map(item => {
-          debugger
+          
           const newItem = {
             templateItemId: 0,
             storeId: item.storeId,
@@ -880,7 +883,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   applyStoreFilter(query: string) {
-    debugger
+    
     this.storeKeyword = query;
     if (this.allStoreList.length > 0) {
       const ids = this.allStoreList.map(i => i.storeId).join(',');
@@ -891,14 +894,14 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.applyFilterVC()
   }
   pageChange(event: any) {
-    debugger
+    
     const isRowsPerPageChanged = this.idPageSize !== event.rows;
     this.idPageNumber = isRowsPerPageChanged ? 0 : event.page;
     this.idPageSize = event.rows;
     this.applyFilterVC()
   }
   clearSearchInputVC() {
-    debugger
+    
     this.keyword = '';
     this.groupId = 0;
     this.idPageNumber = 0;
@@ -910,7 +913,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.sfm.groupId.setValue('');
   }
   applyFilterVC() {
-    debugger
+    
     this.sfm.pageNumber.setValue(this.idPageNumber);
     this.sfm.pageSize.setValue(this.idPageSize);
     this.sfm.groupId.setValue(this.groupId);
@@ -919,7 +922,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     this.sfm.excel.setValue('False');
     this.reqService.getStoresByKeyword(this.searchFormViewItem.value).subscribe({
       next: (response) => {
-        debugger
+        
         if (response.status) {
           this.filterStores = response.data;
           this.idPageTotal = response.total
@@ -976,7 +979,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     }
   }
   exportAsXLSX(data: any[]): void {
-    debugger
+    
     function formatDate(dateString: string): string {
       const date = new Date(dateString);
       const day = date.getDate().toString().padStart(2, '0');
@@ -998,7 +1001,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       }))
 
       const filteredShowdata = Showdata.map(item => {
-        debugger
+        
         let newItem = {};
         Object.keys(item).forEach(key => {
           if (visibleColumnNames.includes(key)) {
@@ -1021,5 +1024,26 @@ onSearch(event: any) {
   this.storeKeyword = Value;
   this.applyFilterVC(); 
 }
+ openModal() {   
+  
+    const templateId =1;// localStorage.getItem('templateId');
+if(templateId){
 
+
+    const dialogRef = this.dialog.open(ImportDataComponent, {
+      width: '550px',
+      header: 'Import Purchase Templates',data:{modalTitle:"",tablename:"tblPurchaseTemplateItems",columname:"GroupCode",columname1:"Group Name",templateId: templateId},
+    });
+    dialogRef.onClose.subscribe(result => {
+      if (result === 'success') {
+        this.loadItems(this.flag);
+      }
+    });
+  } 
+  else
+    {
+      this.swal.error('Please select a template before proceeding.')
+    } 
+  
+}
 }

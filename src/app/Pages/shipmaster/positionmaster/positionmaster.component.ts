@@ -205,6 +205,7 @@ export class PositionmasterComponent implements OnInit{
       openModal() {
         const dialogRef = this.dialog.open(ImportDataComponent, {
           width: '500px',
+          header: 'Import Position Master Data',
           data: { modalTitle: "Import Position Master Data", tablename: "tblPosition", columname: "Type", columname1: "Position" },
         });
         dialogRef.onClose.subscribe(result => {

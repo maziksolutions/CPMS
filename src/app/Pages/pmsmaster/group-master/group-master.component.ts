@@ -467,6 +467,7 @@ if(this.pkey>0){
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
+      header: 'Import Group Master',
       data: { modalTitle: "Import Group Master", tablename: "tblPMSGroup", columname: "GroupName", columname1: "GroupCode" },
     });
     dialogRef.onClose.subscribe(result => {

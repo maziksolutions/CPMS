@@ -308,7 +308,7 @@ export class JSAComponent implements OnInit{
     // openModal() {
     //   const dialogRef = this.dialog.open(ImportDataComponent, {
     //     width: '500px',
-    //     data:{modalTitle: "Import JSA Master",tablename:"tblJSAMaster",columname:"question"},
+    //     header: "Import JSA Master",data:{modalTitle:"",tablename:"tblJSAMaster",columname:"question"},
     //   });
     //   dialogRef.afterClosed().subscribe(result => {
     //     if (result === 'success') {

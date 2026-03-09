@@ -346,6 +346,7 @@ exportAsXLSX(data: any[]): void {
 openModal() {
   const dialogRef = this.dialog.open(ImportDataComponent, {
     width: '500px',
+    header: 'Import Ship Maintenance Master',
     data: { modalTitle: "Ship Maintenance Master", tablename: "tblShipMaintenanceMaster", columname: "jobName", columname1: "jobcode" },
   });
   dialogRef.onClose.subscribe(result => {

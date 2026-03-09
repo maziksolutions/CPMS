@@ -23,7 +23,7 @@ export class ImportDataComponent implements OnInit{
     ) { }
 
    ngOnInit(): void {
-    
+
     this.tablename = this.config.data.tablename; this.column = this.config.data.columname;
     this.column2 = this.config.data.columname1;
     this.importfrm = this.fb.group({
@@ -52,8 +52,15 @@ export class ImportDataComponent implements OnInit{
       this.swal.info('Please select the data load file.');
       return true;
  }
+    // const formData = new FormData();
+    // formData.append('data', JSON.stringify(this.importfrm.value));
     const formData = new FormData();
-    formData.append('data', JSON.stringify(this.importfrm.value));
+    const payload = {
+      ...this.importfrm.value,
+      templateId: this.config.data.templateId
+    };
+
+    formData.append('data', JSON.stringify(payload));
     if (this.fileToUpload != null) {
        formData.append('attachment', this.fileToUpload, this.fileToUpload.name);
     }
@@ -380,6 +387,32 @@ if(response.data.length >0)
               this.swal.success('Data has been imported successfully.');
               this.dialogRef.close('success');
             })
+    }
+    
+    else if (this.config.data.tablename == "tblPurchaseTemplateItems") {
+      this.unitmasterService.ImportPurchaseTemplates(formData).subscribe(response => {
+        const contentType = response.headers.get('content-type');
+        if (contentType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') {
+
+          const blob = new Blob([response.body], { type: contentType });
+          const url = window.URL.createObjectURL(blob);
+
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.download = 'Invalid_Items_Report.xlsx';
+          anchor.click();
+
+          window.URL.revokeObjectURL(url);
+          this.swal.info('Data Processed.An Excel file with missing codes has been downloaded.');
+          this.dialogRef.close('success');
+
+        } else {
+          this.swal.success('The data has been imported successfully.');
+          this.dialogRef.close('success');
+        }
+      }, error => {
+        this.swal.error('Import Failed: ' + error.message);
+      });
     }
     // else if(this.config.data.tablename == "tblComponentCondition")
     // {

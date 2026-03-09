@@ -186,7 +186,7 @@ export class ShipPMSSetUpComponent implements OnInit{
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import Ship PMS Set Up",tablename:"tblPMSSetUp",columname:"ShipPmsSetUp",columname1:"Type"},
+        header: "Import Ship PMS Set Up",data:{modalTitle:"",tablename:"tblPMSSetUp",columname:"ShipPmsSetUp",columname1:"Type"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

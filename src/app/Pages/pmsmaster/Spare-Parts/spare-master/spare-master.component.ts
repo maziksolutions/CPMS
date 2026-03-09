@@ -225,7 +225,7 @@ export class SpareMasterComponent implements OnInit {
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import Spare Parts Master",columncheck:"InventoryCode",tablename:"tblSpareMaster"},
+        header: "Import Spare Parts Master",data:{modalTitle:"",tablename:"tblSpareMaster",columncheck:"Type1"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

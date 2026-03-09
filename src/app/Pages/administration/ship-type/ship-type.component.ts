@@ -260,7 +260,7 @@ export class ShipTypeComponent implements OnInit{
   openModal() {   
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Ship Type",columncheck:"Type1",tablename:"tblShipType",columname:"type"},
+      header: "Import Ship Type",data:{modalTitle:"",tablename:"tblShipType",columncheck:"Type1",columname:"type"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

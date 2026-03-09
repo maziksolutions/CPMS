@@ -252,7 +252,7 @@ export class PmsTemplateComponent implements OnInit{
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import PMSTemplate",tablename:"tblPMSTemplate",columname:"templateCode"},
+      header: "Import PMSTemplate",data:{modalTitle:"",tablename:"tblPMSTemplate",columname:"templateCode"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

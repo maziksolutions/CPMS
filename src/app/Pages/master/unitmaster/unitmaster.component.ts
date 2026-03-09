@@ -157,7 +157,7 @@ private loader: NgxUiLoaderService,) { }
         openModal() {
           const dialogRef = this.dialog.open(ImportDataComponent, {
             width: '500px',
-            data:{modalTitle: "Import Unit Master Data",tablename:"tblUnitMaster",columname:"UnitName",columname1:"ShortCode"},
+            header: "Import Unit Master Data",data:{modalTitle:"",tablename:"tblUnitMaster",columname:"UnitName",columname1:"ShortCode"},
           });
           dialogRef.onClose.subscribe(result => {
             if (result === 'success') {

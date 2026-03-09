@@ -350,7 +350,7 @@ export class PostponeConfigComponent implements OnInit{
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import Postpone Config Master",tablename:"tblPostponeConfig",columname:"PostponeFirstInterval"},
+        header: "Import Postpone Config Master",data:{modalTitle:"",tablename:"tblPostponeConfig",columname:"PostponeFirstInterval"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

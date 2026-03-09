@@ -116,7 +116,7 @@ export class CountryMasterComponent implements OnInit{
     openModal() {   
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import Country Master Data",tablename:"tblCountryMaster",columname:"CountryName",columname1:"CountryCode"},
+        header: "Import Country Master Data",data:{modalTitle:"",tablename:"tblCountryMaster",columname:"CountryName",columname1:"CountryCode"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

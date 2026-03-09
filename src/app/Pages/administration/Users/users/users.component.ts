@@ -213,7 +213,7 @@ export class UsersComponent implements OnInit {
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import User",tablename:"tblUser",columname:"firstName"},
+      header: "Import User",data:{modalTitle:"",tablename:"tblUser",columname:"firstName"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

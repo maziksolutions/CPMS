@@ -232,7 +232,7 @@ export class ClassificationSocietyComponent implements OnInit{
    openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Classification Society",tablename:"tblClassification",columname:"ClassificationName",columname1:"ClassificationCode"},
+      header: "Import Classification Society",data:{modalTitle:"",tablename:"tblClassification",columname:"ClassificationName",columname1:"ClassificationCode"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {
