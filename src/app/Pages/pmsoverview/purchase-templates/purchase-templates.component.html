@@ -336,7 +336,7 @@
 
 <!--Template Dialog Pop Up View Start Here-->
 <p-dialog [(visible)]="addTemplateDialog" [modal]="true" [closable]="false" [maximizable]="false" [draggable]="false"
-  [showHeader]="false" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" [style]="{ width: '60rem'}">
+  [showHeader]="false" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" [style]="{ width: '80vw'}">
   <div class="modal-header px-0">
     <div class="col-xl-3 col-lg-12">
       <h5 class="modal-title"><b>Templates</b>
@@ -383,17 +383,11 @@
     <div class="accordion-collapse collapse mb-3" id="collapse3" aria-labelledby="heading1"
       data-bs-parent="#accordionExample">
       <form (ngSubmit)="onSubmit(TemplateForm)" [formGroup]="TemplateForm">
-        <div class="card p-3 shadow-sm rounded-3">
-          <!-- Header -->
-          <div class="mb-3">
-            <h5 class="text-primary mb-0">
-              {{ 'Template Setup' }}
-            </h5>
-          </div>
+        <div class="card p-3 shadow-sm rounded-3">          
           <!-- LAYOUT FOR VESSEL -->
           <div class="row align-items-end g-2" *ngIf="targetLoc === 'Vessel'">
             <!-- Template Name -->
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="col-3">
               <h6 class="text-900 mb-1">Template Name</h6>
               <fieldset class="form-group mb-0">
                 <input type="text" class="form-control form-small" formControlName="templateName"
@@ -401,7 +395,7 @@
               </fieldset>
             </div>
             <!-- Vessels -->
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="col-3">
               <h6 class="text-900 mb-1">Vessels</h6>
               <fieldset class="form-group mb-0">
                 <p-multiSelect [options]="vesselList" [disabled]="isMultiSelectDisabled" class="multiDropdown"
@@ -422,7 +416,7 @@
               </fieldset>
             </div>
             <!-- Category -->
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="col-2">
               <h6 class="text-900 mb-1">Category</h6>
               <fieldset class="form-group mb-0" [disabled]="isEditDisabled">
                 <select class="form-control form-small form-select" formControlName="categoryId" required>
@@ -433,7 +427,7 @@
                 </select>
               </fieldset>
             </div>
-            <div class="col-lg-3 col-md-4 col-sm-6 text-end">
+            <div class="col-2 text-end">
               <button type="submit" class="btn btn-primary me-2"
                 [disabled]="TemplateForm.invalid || !TemplateForm.dirty" pTooltip="Save" tooltipPosition="bottom">
                 <i class="fas fa-save"></i> Save
@@ -446,8 +440,8 @@
 
           <!-- LAYOUT FOR OFFICE -->
           <div class="row align-items-end g-2" *ngIf="targetLoc === 'Office'">
-            <div class="col-lg-3 col-md-4 col-sm-6">
-              <h6 class="text-900 mb-1">Template Name</h6>
+            <div class="col-3">
+              <label class="text-900 mb-1">Template Name</label>
               <fieldset class="form-group mb-0">
                 <input type="text" class="form-control form-small" formControlName="templateName"
                   placeholder="Template Name" noWhiteSpace required maxlength="100" />
@@ -455,8 +449,8 @@
             </div>
 
             <!-- Vessels -->
-            <div class="col-lg-3 col-md-4 col-sm-6">
-              <h6 class="text-900 mb-1">Vessels</h6>
+            <div class="col-3">
+              <label class="text-900 mb-1">Vessels</label>
               <fieldset class="form-group mb-0">
                 <p-multiSelect [options]="vesselList" [disabled]="isMultiSelectDisabled" class="multiDropdown"
                   placeholder="Select Vessel" optionLabel="vesselName" formControlName="vesselIds"
@@ -477,8 +471,8 @@
             </div>
 
             <!-- Category -->
-            <div class="col-lg-3 col-md-4 col-sm-6">
-              <h6 class="text-900 mb-1">Category</h6>
+            <div class="col-2">
+              <label class="text-900 mb-1">Category</label>
               <fieldset class="form-group mb-0" [disabled]="isEditDisabled">
                 <select class="form-control form-small form-select" formControlName="categoryId" required>
                   <option value="" selected disabled>Select Category</option>
@@ -489,12 +483,11 @@
               </fieldset>
             </div>
 
-            <div class="col-lg-3 col-md-4 col-sm-6">
-              <h6 class="text-900 mb-1">Sync to Vessel</h6>
-              <input type="checkbox" class="form-check-input mt-1" formControlName="isVesselSideSync" />
+            <div class="col-2">            
+              <input type="checkbox" class="form-check-input` mt-1" formControlName="isVesselSideSync" /> Sync to Vessel
             </div>
 
-            <div class="col-lg-12 col-md-4 col-sm-6 text-end">
+            <div class="col-2 text-end">
               <button type="submit" class="btn btn-primary me-2"
                 [disabled]="TemplateForm.invalid || !TemplateForm.dirty" pTooltip="Save" tooltipPosition="bottom">
                 <i class="fas fa-save"></i> Save

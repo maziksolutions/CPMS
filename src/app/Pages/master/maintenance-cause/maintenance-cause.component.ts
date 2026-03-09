@@ -301,7 +301,7 @@ export class MaintenanceCauseComponent implements OnInit{
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import Maintenance Cause Data",tablename:"tblMaintenanceCause",columname:"maintenanceCause"},
+        header: "Import Maintenance Cause Data",data:{modalTitle:"",tablename:"tblMaintenanceCause",columname:"maintenanceCause"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

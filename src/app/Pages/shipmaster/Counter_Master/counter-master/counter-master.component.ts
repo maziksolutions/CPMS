@@ -304,6 +304,7 @@ exportLoadSheet() {
 openModal() {
   const dialogRef = this.dialog.open(ImportDataComponent, {
     width: '500px',
+    header: 'Import Counter Master',
     data: { modalTitle: "Counter Master", tablename: "tblCounterMaster", columname: "CounterName", columname1: "StartupAverage" },
   });
   dialogRef.onClose.subscribe(result => {

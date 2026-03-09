@@ -261,7 +261,7 @@ export class ClassificationSurveyComponent implements OnInit {
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
-        data:{modalTitle: "Import Classification Survey Data",tablename:"tblClassificationSurvey",columname:"slassificationId"},
+        header: "Import Classification Survey Data",data:{modalTitle:"",tablename:"tblClassificationSurvey",columname:"slassificationId"},
       });
       dialogRef.onClose.subscribe(result => {
         if (result === 'success') {

@@ -250,7 +250,7 @@ export class SpareAssemblyComponent implements OnInit{
   openModal() {   
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Spare Assembly Master",tablename:"tblSpareAssemblys",columname:"spareAssembly",columname1:"description"},
+      header: "Import Spare Assembly Master",data:{modalTitle:"",tablename:"tblSpareAssemblys",columname:"spareAssembly",columname1:"description"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

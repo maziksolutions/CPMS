@@ -277,7 +277,7 @@ export class JobGroupComponent implements OnInit{
   openModal() {   
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Maintenance Group Master",tablename:"tblJobGroup",columname:"JobGroup"},
+      header: "Import Maintenance Group Master",data:{modalTitle:"",tablename:"tblJobGroup",columname:"JobGroup"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

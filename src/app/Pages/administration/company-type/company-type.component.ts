@@ -254,7 +254,7 @@ exportLoadSheet() {
 openModal() {
   const dialogRef = this.dialog.open(ImportDataComponent, {
     width: '500px',
-    data:{modalTitle: "Import Company Type Master",columncheck:"Type1",tablename:"tblCompanyType",columname:"companyTypeName"},
+    header: "Import Company Type Master",data:{modalTitle:"",tablename:"tblCompanyType",columncheck:"Type1",columname:"companyTypeName"},
   });
   dialogRef.onClose.subscribe(result => {
     if (result === 'success') {

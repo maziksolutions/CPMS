@@ -233,7 +233,7 @@ export class PageCategoryComponent implements OnInit{
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Page Category",tablename:"tblPageCategory",columname:"PageCategory"},
+      header: "Import Page Category",data:{modalTitle:"",tablename:"tblPageCategory",columname:"PageCategory"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

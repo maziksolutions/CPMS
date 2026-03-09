@@ -295,7 +295,7 @@ exportLoadSheet() {
 openModal() {   
   const dialogRef = this.dialog.open(ImportDataComponent, {
     width: '500px', 
-    data:{modalTitle: "Import Ship Spare Assembly Master",tablename:"tblShipSpareAssemblys",columname:"spareAssembly"},
+    header: "Import Ship Spare Assembly Master",data:{modalTitle:"",tablename:"tblShipSpareAssemblys",columname:"spareAssembly"},
   });
   dialogRef.onClose.subscribe(result => {
     if (result === 'success') {

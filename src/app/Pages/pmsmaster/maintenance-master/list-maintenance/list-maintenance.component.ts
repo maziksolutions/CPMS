@@ -255,6 +255,7 @@ export class ListMaintenanceComponent implements OnInit {
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
+      header: 'Import Maintenance Master',
       data: { modalTitle: "Maintenance Master", tablename: "tblMaintenanceMaster", columname: "jobName", columname1: "jobType" },
     });
     dialogRef.onClose.subscribe(result => {

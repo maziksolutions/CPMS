@@ -279,7 +279,7 @@ export class DepartmentComponent implements OnInit{
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Department Master",tablename:"tblDepartment",columname:"departmentName",columname1:"SiteDepartment"},
+      header: "Import Department Master",data:{modalTitle:"",tablename:"tblDepartment",columname:"departmentName",columname1:"SiteDepartment"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

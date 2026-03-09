@@ -1025,15 +1025,25 @@ onSearch(event: any) {
   this.applyFilterVC(); 
 }
  openModal() {   
-    const templateId = localStorage.getItem('templateId');
+  
+    const templateId =1;// localStorage.getItem('templateId');
+if(templateId){
+
+
     const dialogRef = this.dialog.open(ImportDataComponent, {
-      width: '500px',
-      data:{modalTitle: "Import Purchase Templates",tablename:"tblPurchaseTemplateItems",columname:"GroupCode",columname1:"Group Name",templateId: templateId},
+      width: '550px',
+      header: 'Import Purchase Templates',data:{modalTitle:"",tablename:"tblPurchaseTemplateItems",columname:"GroupCode",columname1:"Group Name",templateId: templateId},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {
         this.loadItems(this.flag);
       }
     });
-  }  
+  } 
+  else
+    {
+      this.swal.error('Please select a template before proceeding.')
+    } 
+  
+}
 }
