@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, debounce } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { ComponentTemplateTree, GroupTemplateTree, } from '../Pages/Models/response-model';
 import { ColumnConfiguration, defaultColumnConfiguration } from '../Pages/Models/req-column-configuration';
@@ -190,9 +190,13 @@ export class RequisitionService {
   // }
 
   GetComponentDropdown(ids, type): Observable<any> {
+    debugger
+    const idsArray = ids.split(',').map(id => parseInt(id, 10));
+    const body = { ids: idsArray, type: type };
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
-    return this.httpClient.get<any[]>(`${this.linkurl}GetComponentDropdown?Ids=${ids}&Type=${type}`, { headers: updatedHeaders });
+    return this.httpClient.post<any[]>(`${this.linkurl}GetComponentDropdown`, body, { headers: updatedHeaders });
   }
+
 
   getReqItemsInfo(formData, excludedItemIds: string = ''): Observable<any> {
     const updatedHeaders = httpOptions.headers.set('X-Skip-Loader', 'false');
