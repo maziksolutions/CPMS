@@ -184,7 +184,7 @@ export class ShipPmsListComponent implements OnInit {
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()));
 
     this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
-      .subscribe(response => {
+      .subscribe(response => {       
         this.SearchPagination = 'No';
         this.flag = status;
         this.dataSource = response.data;

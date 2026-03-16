@@ -117,6 +117,14 @@
               <p-sortIcon field="shipComponentCode"></p-sortIcon>
             </div>
           </th>
+
+           <th pSortableColumn="parentComponentName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Parent Component
+              <p-columnFilter type="text" field="parentComponentName" display="menu"></p-columnFilter>
+              <p-sortIcon field="parentComponentName"></p-sortIcon>
+            </div>
+          </th>
           <th pSortableColumn="priorityName" pResizableColumn>
             <div class="p-d-flex p-jc-between p-ai-center">
               Priority
@@ -152,6 +160,9 @@
           </td>
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}"> {{data.shipComponentCode | titlecase}} </span>
+          </td>
+           <td>
+            <span [ngClass]="{'red':data.isDeleted==true}"> {{data.parentComponentName | titlecase}} </span>
           </td>
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.priorityName | titlecase}} </span>
