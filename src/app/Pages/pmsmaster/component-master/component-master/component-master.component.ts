@@ -222,6 +222,7 @@ export class ComponentMasterComponent implements OnInit {
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
+      header: 'Import Component Master',
       data: { modalTitle: "Import Component Master", columname: "ComponentName", tablename: "tblComponentMaster" },
     });
     dialogRef.onClose.subscribe(result => {

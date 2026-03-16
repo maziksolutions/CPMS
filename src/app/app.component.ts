@@ -53,4 +53,45 @@ export class AppComponent implements OnInit {
     this.userActivityService.processUrlParams();
     this.userActivityService.startMonitoring();
   }
+
+  ngAfterViewInit(): void {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        setTimeout(() => {
+          this.toggleHeaderVisibility();
+        }, 0);
+      }
+    });
+
+    setTimeout(() => {
+      this.toggleHeaderVisibility();
+    }, 0);
+  }
+
+  toggleHeaderVisibility(): void {
+    const currentUrl = window.location.href;
+    const shouldHide = [
+      'addDefectManagement', 'addCounterUpdate', 'jobCompletion', 'certificateDetail', 'addSpareAssemblys',
+      'RequisitionsNew', 'MaterialReceiptNew', 'addShipPms', 'addCounterMaster', 'addMaintenanceMaster', 
+      'addShipMaintenanceProcedure',
+      'CreateDispatch', 'addShipSpareParts', 'addShipMaintenanceReference', 'vesselMaterial','/master/','/PMSmaster/','/pmsHierarchy/'
+    ].some(path => currentUrl.includes(path));
+
+    const elements = [
+      document.getElementById('headerFleet'),
+      document.getElementById('headerVessel'),
+      document.getElementById('btnRefresh'),
+      document.getElementById('headerLineId')
+    ];
+
+    elements.forEach(el => {
+      if (el) {
+        el.style.display = shouldHide ? 'none' : 'block';
+      }
+    });
+  }
 }
+
+
+
+

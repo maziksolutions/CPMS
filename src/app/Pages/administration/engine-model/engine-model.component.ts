@@ -301,7 +301,7 @@ export class EngineModelComponent implements OnInit{
   openModal() {   
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Engine Model",columncheck:"Type1", tablename:"tblEngineModel",columname:"Model"},
+      header: "Import Engine Model",data:{modalTitle: "Import Engine Model",columncheck:"Type1", tablename:"tblEngineModel",columname:"Model"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

@@ -8,9 +8,9 @@
   z-index: 106221 !important;
 }
 
-::ng-deep .p-dialog .p-dialog-content {
+/* ::ng-deep .p-dialog .p-dialog-content {
   padding: 0 1.5rem 0rem 1.5rem !important;
-}
+} */
 
 ::ng-deep .p-multiselect {
   padding: 0.25rem 1rem;

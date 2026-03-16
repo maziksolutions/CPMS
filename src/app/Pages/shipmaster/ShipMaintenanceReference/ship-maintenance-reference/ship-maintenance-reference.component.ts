@@ -278,7 +278,7 @@ exportLoadSheet() {
 openModal() {
   const dialogRef = this.dialog.open(ImportDataComponent, {
     width: '500px',
-    data: { modalTitle: "Import Ship Maintenance Reference Data",tablename:"tblShipMaintenanceReference",columname:"reference"},
+    header: "Import Ship Maintenance Reference Data",data:{modalTitle:"",tablename:"tblShipMaintenanceReference",columname:"reference"},
   });
   dialogRef.onClose.subscribe(result => {
     if (result === 'success') {

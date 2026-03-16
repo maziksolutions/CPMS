@@ -184,7 +184,7 @@ export class ShipPmsListComponent implements OnInit {
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()));
 
     this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
-      .subscribe(response => {
+      .subscribe(response => {       
         this.SearchPagination = 'No';
         this.flag = status;
         this.dataSource = response.data;
@@ -334,6 +334,7 @@ export class ShipPmsListComponent implements OnInit {
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
+      header: 'Import Ship Component Master',
       data: { modalTitle: "Ship Component Master", tablename: "tblShipComponentMaster", columname: "ShipComponentName", columname1: "ShipComponentCode" },
     });
     dialogRef.onClose.subscribe(result => {

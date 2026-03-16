@@ -273,7 +273,8 @@ if(this.fm.isDuplicateApprover.value==null){
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data: { modalTitle: "Import Company Type Master", columncheck: "Type1", tablename: "tblCompanyType", columname: "companyTypeName" },
+      header: 'Import Designation Roles',
+      data: { modalTitle: "Import Designation Roles", columncheck: "DesignationRole", tablename: "tblDesignationRoles", columname: "roleName" },
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

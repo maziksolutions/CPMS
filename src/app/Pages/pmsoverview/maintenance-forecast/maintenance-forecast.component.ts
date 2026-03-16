@@ -2076,6 +2076,7 @@ closeModalDirectCalender() {
     this.shipmasterService.GetmaintenanceForecastById(ShipComponentJobLinkId)
       .subscribe((response) => {
         if (response.status) {
+          console.log(response.data)
           this.MaintenanceForecast = response.data;
           this.JobCritical = response.data?.isCritical;
           this.CriticalToggle = response.data?.isCritical;
@@ -2098,7 +2099,7 @@ closeModalDirectCalender() {
           // if (response.data.documentReference != null && response.data.documentReference != '') {
           //   var DocReference = response.data.documentReference.split(',');
           //   this.ProcedureReferenceData = this.ReferenceData.filter(x => DocReference.includes(x.referenceId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
-          this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');
+          this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');          
           // }
           // if (response.data.procedureReference != null && response.data.procedureReference != '') {
             // var ProReference = response.data.procedureReference.split(',');

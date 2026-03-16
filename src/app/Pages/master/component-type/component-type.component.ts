@@ -291,7 +291,7 @@ export class ComponentTypeComponent implements OnInit {
   // openModal() {   
   //   const dialogRef = this.dialog.open(ImportDataComponent, {
   //     width: '500px',
-  //     data:{modalTitle: "Import Maintenance Type Master",tablename:"tblComponentType",columname:"ComponentType"},
+  //     header: "Import Maintenance Type Master",data:{modalTitle:"",tablename:"tblComponentType",columname:"ComponentType"},
   //   });
   //   dialogRef.afterClosed().subscribe(result => {
   //     if (result === 'success') {

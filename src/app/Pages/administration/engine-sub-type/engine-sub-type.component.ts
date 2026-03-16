@@ -295,7 +295,7 @@ export class EngineSubTypeComponent implements OnInit{
   openModal() {   
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import Engine Sub Type",columncheck:"Type1",tablename:"tblEngineSubType",columname:"subType"},
+      header: "Import Engine Sub Type",data:{modalTitle:"",tablename:"tblEngineSubType",columncheck:"Type1",columname:"subType"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

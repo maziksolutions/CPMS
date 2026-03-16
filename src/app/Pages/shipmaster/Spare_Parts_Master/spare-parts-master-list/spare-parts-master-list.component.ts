@@ -365,6 +365,7 @@ else{
     openModal() {
       const dialogRef = this.dialog.open(ImportDataComponent, {
         width: '500px',
+        header: 'Import Ship SpareParts Master',
         data: { modalTitle: "Ship SpareParts Master", tablename: "tblShipSpareMaster", columname: "partNo", columname1: "inventoryName" },
       });
       dialogRef.onClose.subscribe(result => {

@@ -261,6 +261,7 @@ export class StoreMasterComponent implements OnInit {
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
+      header: 'Import Store Master',
       data: { modalTitle: "Import Store Master", columncheck: "inventoryCode", tablename: "tblStoreMaster" },
     });
     dialogRef.onClose.subscribe(result => {

@@ -256,7 +256,7 @@ export class PositionComponent implements OnInit{
   openModal() {
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import User Position",columncheck:"Type1",tablename:"tblUserPosition",columname:"positionName"},
+      header: "Import User Position",data:{modalTitle:"",tablename:"tblUserPosition",columncheck:"Type1",columname:"positionName"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {

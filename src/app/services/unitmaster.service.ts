@@ -72,6 +72,11 @@ ImportMaker(formData): Observable<any> {
   return this.httpClient.post<any>(this.linkurl + 'ImportMaker', formData)
   .pipe(catchError(this.handleError));
 }
+ImportPurchaseTemplates(formData: any): Observable<any> {
+  return this.httpClient.post(this.linkurl + 'ImportPurchaseTemplates', formData, {
+    responseType: 'blob' as 'json', observe: 'response' })
+   .pipe(catchError(this.handleError));
+}
 //#region "Ship Classification Society"
 //Get unit data
 getClassificationList(status): Observable<any> {  

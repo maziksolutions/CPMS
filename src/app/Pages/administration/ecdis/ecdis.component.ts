@@ -260,7 +260,7 @@ export class ECDISComponent implements OnInit{
   openModal() {   
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      data:{modalTitle: "Import ECDIS",columncheck:"Type1",tablename:"tblECDIS",columname:"model"},
+      header: "Import ECDIS",data:{modalTitle:"",tablename:"tblECDIS",columncheck:"Type1",columname:"model"},
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {
