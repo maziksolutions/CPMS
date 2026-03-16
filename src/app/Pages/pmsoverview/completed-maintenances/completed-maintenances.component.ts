@@ -143,7 +143,8 @@ modifiycolumnList: any[];
       componentIds: [''],
       responsibilitySearch: [''],
       columnName: [''],
-      searchText: ['']
+      searchText: [''],
+      excel: [''],
     });
 
     this.dropdownComponentSetting = {
@@ -468,17 +469,58 @@ modifiycolumnList: any[];
   }
   //#region Excel
   generateExcel() {
+    if (this.SearchPagination != 'Yes') {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
     this.sfm.excel.setValue('True');
+    this.ngxUiLoaderService.start();
     this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())
       .subscribe(response => {
-        if (response.data.length == 0)
+        if (response.data.length == 0){
           this.swal.info('No data to Export');
-        else
+        this.ngxUiLoaderService.stop();
+        }
+        else{
           this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+        this.ngxUiLoaderService.stop();
+        }
       });
+    }
+    else{
+      
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.msfm.vesselId.setValue(environment.vesselId);
+    }
+    if (localStorage.getItem('searchVessel')) {
+      this.msfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+      this.msfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    this.msfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.msfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.msfm.pageNumber.setValue(this.currentPageSearch);
+    this.msfm.pageSize.setValue(this.rowsSearch);
+    this.msfm.componentIds.setValue(this.selectDirectComponent.join(','));
+    this.msfm.responsibilitySearch.setValue(this.selectResponsibilityDirect.join(','));
+    this.msfm.excel.setValue('True');
+    this.ngxUiLoaderService.start();
+    this.shipmasterService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0){
+          this.swal.info('No data to Export');
+        this.ngxUiLoaderService.stop();
+        } 
+        else{
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+        this.ngxUiLoaderService.stop();
+        }
+      });
+    }
   }
 
   exportAsXLSX(data: any[]): void {
@@ -547,6 +589,7 @@ modifiycolumnList: any[];
     this.msfm.pageSize.setValue(this.rowsSearch);
     this.msfm.componentIds.setValue(this.selectDirectComponent.join(','));
     this.msfm.responsibilitySearch.setValue(this.selectResponsibilityDirect.join(','));
+    this.msfm.excel.setValue('False');
     this.ngxUiLoaderService.start();
     this.shipmasterService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
       .subscribe((response) => {
@@ -592,6 +635,7 @@ modifiycolumnList: any[];
     this.MaintenanceCritical = false;
     this.ClosedAsOverdue = false;
     this.msfm.filterType.setValue('9');
+    this.msfm.excel.setValue('False');
     this.loadData(0);
   }
 
