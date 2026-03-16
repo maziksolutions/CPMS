@@ -3465,16 +3465,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
             <input class="form-check-input float-none m-l-0 m-r-5" id="InNext" type="checkbox" [(ngModel)]="InNext"
               (click)="ShowInput()">
             <label class="form-check-label text-bold-600 " for="">In Next</label>
-          </div>
-          <!-- <div class="col-sm">
-        <mat-radio-group aria-label="Select an option" [(ngModel)]="DirectDueinMonth" formControlName="dateType">
-          <mat-radio-button [value]="2" class=" m-r-10" (click)="RemoveDateInput()">Over Due</mat-radio-button>
-          <mat-radio-button [value]="1" class=" m-r-10" (click)="RemoveDateInput()">Due in 1 Month </mat-radio-button>
-          <mat-radio-button [value]="3" class=" m-r-10" (click)="RemoveDateInput()">Due in 3 Months </mat-radio-button>
-          <mat-radio-button [value]="6" class=" m-r-10"  (click)="RemoveDateInput()">Due in 6 Months </mat-radio-button>
-          <mat-radio-button value="7" (click)="ShowDateInput()">Date Range </mat-radio-button>
-        </mat-radio-group>
-      </div> -->
+          </div>         
         </div>
 
         <div *ngIf="this.InNext==true" class="row g-3 mb-1">

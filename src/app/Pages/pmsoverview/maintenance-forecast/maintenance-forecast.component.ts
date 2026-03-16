@@ -853,18 +853,14 @@ checkedJobPlanSourceCalender: any[] = [];
   //#region  Search Direct Maintenance
 
   OnSubmitDirectPlanSearch(form: any) {
-
     this.isDirectSearch = true;
     if (this.sdpfm.dateType.value == undefined || this.sdpfm.dateType.value == false) {
       this.sdpfm.dateType.setValue(0);
     }
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.sdpfm.dateType.setValue('OverDue');
-    }
-    if (this.Due == true && this.OverDue == true) {
-      this.sdpfm.dateType.setValue('OverDue');
-    }
-    if (this.Due == true && this.OverDue == false) {
+    }    
+   else if (this.Due == true && this.OverDue == false  && this.InNext == false && this.ShowDate == false) {
       this.sdpfm.dateType.setValue('DueJobs');
     }
     else if (this.OverDue == true && this.InNext == true) {
@@ -909,7 +905,7 @@ checkedJobPlanSourceCalender: any[] = [];
     this.sdpfm.responsibilityDirect.setValue(this.selectResponsibilityDirect.join(','));
     this.sdpfm.groupDirect.setValue(this.selectGroupDirect.join(','));
     if(this.activeTab=='tab1'){
-this.sdpfm.type.setValue('Direct')
+       this.sdpfm.type.setValue('Direct')
     }
     this.ngxUiLoaderService.start();
     this.shipmasterService.MFCompleteSearchBySP(this.MaintenanceDirectSearchForm.value)
@@ -1121,7 +1117,6 @@ this.sdpfm.type.setValue('Direct')
       this.ShowDate = false;
     }
     this.InNext = false;
-    this.InNext = false;
     // this.OverDue = false;
     $("#InNext").attr("checked", false);
     // $("#OverDues").attr("checked", false);
@@ -1220,7 +1215,7 @@ this.sdpfm.type.setValue('Direct')
   }
 
 
-  OnSubmitSearch(form: any) {
+  OnSubmitSearch(form: any) {     
     this.isDirectSearch = true;
     let formValues = form.value;
     if (this.ssfm.dateType.value == undefined || this.ssfm.dateType.value == false) {
@@ -1229,7 +1224,7 @@ this.sdpfm.type.setValue('Direct')
     if (this.OverDue == true && this.InNext == false && this.ShowDate == false) {
       this.ssfm.dateType.setValue('OverDue');
     }
-    if (this.Due == true && this.OverDue == false) {
+    else if (this.Due == true && this.OverDue == false  && this.InNext == false && this.ShowDate == false) {
       this.ssfm.dateType.setValue('DueJobs');
     }
     else if (this.OverDue == true && this.InNext == true) {

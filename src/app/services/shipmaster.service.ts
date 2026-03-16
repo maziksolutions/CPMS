@@ -599,23 +599,31 @@ export class ShipmasterService {
       &DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}`, httpOptions);
   }
 
-  MFCompleteSearchBySP(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselDirect;
-    // console.log(formData)
-    return this.httpClient.get<any[]>(`${this.linkurl}DirectCompleteSearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilityDirect=${formData.responsibilityDirect}&GroupDirect=${formData.groupDirect}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&OwnerAssential=${formData.ownerEssential}&MaintenanceCritical=${formData.maintenanceCritical}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}&Type=${formData.type}`, httpOptions);
-  }
+MFCompleteSearchBySP(formData): Observable<any> {
+  var vesselId = environment.location == 'Vessel'
+      ? environment.vesselId
+      : formData.vesselDirect;
+  formData.vesselIds = vesselId;
+  return this.httpClient.post<any>(
+    `${this.linkurl}DirectCompleteSearchBySP`,
+    formData,
+    httpOptions
+  );
+}
 
 
-  sideNavSearchMtoP(formData): Observable<any> {
-    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselPlan;
-    return this.httpClient.get<any[]>(`${this.linkurl}DirectCompleteSearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentMTIds}&ResponsibilityDirect=${formData.responsibilityPlan}&GroupDirect=${formData.groupPlan}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerAssential=${formData.ownerEssential}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}&Type=${formData.type}`, httpOptions);
-  }
-
-
-
-
-
-
+sideNavSearchMtoP(formData): Observable<any> {
+  console.log(formData);
+  var vesselId = environment.location == 'Vessel'
+      ? environment.vesselId
+      : formData.vesselPlan;
+  formData.vesselIds = vesselId;
+  return this.httpClient.post<any>(
+    `${this.linkurl}DirectCompleteSearchBySP`,
+    formData,
+    httpOptions
+  );
+}
 
   WorkOrderCompleteSearch(formData): Observable<any> {
     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselWO;
