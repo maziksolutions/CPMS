@@ -1044,9 +1044,9 @@ onSearch(event: any) {
 }
  openModal() {   
   
-    const templateId =1;// localStorage.getItem('templateId');
-if(templateId){
-
+    const templateId = localStorage.getItem('templateId');
+    if(templateId)
+      {
 
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '550px',
