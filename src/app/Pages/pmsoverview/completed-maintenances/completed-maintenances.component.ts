@@ -528,7 +528,7 @@ modifiycolumnList: any[];
     data = data.map(item => ({
 
       VesselName: item.vesselName, WorkOrderNo: item.workOrderNo, Maintenance: item.jobName, Component: item.shipComponentName,
-      PlannedDate: item.plannedDate = moment(new Date(item.plannedDate)).format("DD-MMM-YYYY"), Responisbility: item.positionName, CompletionDate: item.completionDate = moment(new Date(item.completionDate)).format("DD-MMM-YYYY"), MaintenanceType: item.nonRoutine != true ? 'Routine' : 'Non-Routine',
+      PlannedDate: item.plannedDate ? moment(new Date(item.plannedDate)).format("DD-MMM-YYYY") : null, Responisbility: item.positionName, CompletionDate: item.completionDate ? moment(new Date(item.completionDate)).format("DD-MMM-YYYY") : null, MaintenanceType: item.nonRoutine != true ? 'Routine' : 'Non-Routine',
     }))
 
 

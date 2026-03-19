@@ -100,7 +100,8 @@ export class PurchaseTemplatesComponent implements OnInit {
       status: ['0'],
       keyword: [''],
       categoryId: [0],
-      reqId: []
+      reqId: [],
+      excel:['']
     });
     this.searchFormViewItem = this.fb.group({
       excel: [''],
@@ -728,6 +729,7 @@ export class PurchaseTemplatesComponent implements OnInit {
       this.Tisfm.status.setValue(status);
       this.Tisfm.categoryId.setValue(this.selectedCategory);
       this.Tisfm.reqId.setValue(this.selectedTemplateId);
+      this.Tisfm.excel.setValue('False');
       this.reqService.GetPurchaseTemplateItemPaginator(this.TemplateItemSearchForm.value).subscribe({
         next: (res) => {
           if (res.status === true) {
@@ -972,11 +974,27 @@ export class PurchaseTemplatesComponent implements OnInit {
 
   //#region Generate Excel file
   generateExcel() {
-    if (this.itemsDatasource.length == 0)
-      this.swal.info('No data to Export');
-    else {
-      this.exportAsXLSX(JSON.parse(JSON.stringify(this.itemsDatasource)));
-    }
+      this.Tisfm.pageNumber.setValue(this.pageNumber);
+      this.Tisfm.pageSize.setValue(this.pageSize);
+      this.Tisfm.status.setValue(0);
+      this.Tisfm.categoryId.setValue(this.selectedCategory);
+      this.Tisfm.reqId.setValue(this.selectedTemplateId);
+      this.Tisfm.excel.setValue('True');
+      this.reqService.GetPurchaseTemplateItemPaginator(this.TemplateItemSearchForm.value).subscribe({
+        next: (res) => {
+          if (res.status === true) {
+            this.exportAsXLSX(JSON.parse(JSON.stringify(res.data)));
+          }
+          else{
+            this.swal.info('No data to Export');
+          }
+        }
+      });
+    // if (this.itemsDatasource.length == 0)
+    //   this.swal.info('No data to Export');
+    // else {
+    //   this.exportAsXLSX(JSON.parse(JSON.stringify(this.itemsDatasource)));
+    // }
   }
   exportAsXLSX(data: any[]): void {
     
