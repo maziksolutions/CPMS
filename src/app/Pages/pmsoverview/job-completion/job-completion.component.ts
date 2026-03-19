@@ -759,7 +759,7 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
           //   this.attachmenttypelist = response.data.filter(x => attachmentTypeRequired.toLowerCase().split(',').includes(x.attachmentTypeName.toLowerCase()));
           // }
           // else
-         this.attachmenttypelist = response.data;
+         this.attachmenttypelist = response.data.filter(x=>x.module.toLowerCase()=='pms');
 
         } else {
           this.attachmenttypelist = [];
