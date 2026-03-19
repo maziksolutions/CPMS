@@ -600,6 +600,7 @@ export class ShipmasterService {
   }
 
 MFCompleteSearchBySP(formData): Observable<any> {
+  console.log(formData);
   var vesselId = environment.location == 'Vessel'
       ? environment.vesselId
       : formData.vesselDirect;

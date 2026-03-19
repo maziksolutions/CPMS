@@ -724,7 +724,7 @@ export class PurchaseTemplatesComponent implements OnInit {
     
     if (this.selectedTemplateId) {
       this.Tisfm.pageNumber.setValue(this.pageNumber);
-      this.Tisfm.pageSize.setValue(this.pageSize);
+      this.Tisfm.pageSize.setValue(this.rows);
       this.Tisfm.status.setValue(status);
       this.Tisfm.categoryId.setValue(this.selectedCategory);
       this.Tisfm.reqId.setValue(this.selectedTemplateId);
