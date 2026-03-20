@@ -32,7 +32,7 @@ export class JobCompletionComponent implements OnInit{
   SafetyProcedureData: any;
   OperationalProcedureData: any;
   ProcedureReferenceData: any;
-  VesselId: any;
+  VesselId: any;alternateFrequencyType:any;
   shipCompId: any;workSparesdataSource:any[]; RiskAssesmentAttachment: any;
   SafetyChecklistAttachment: any;
   CompanyApprovalAttachment: any;
@@ -64,7 +64,7 @@ export class JobCompletionComponent implements OnInit{
   CompanyApprovalToggle: boolean = false;
   IsPhotoMandatoryToggle: boolean = false;
   RARequiredToggle: boolean = false;
-
+frequencyType:any;
   NewFilePath: any;
   workOrderStatus: any;
   currentDate: any;
@@ -245,6 +245,8 @@ get spfm() { return this.searchFormSpareParts.controls }
           if (counterDetails > 0) this.isCounterBased = true;
           else this.isCounterBased = false;
           this.workOrderDetails = response.data;
+          this.alternateFrequencyType =  this.workOrderDetails.shipComponentJobLink.alternateFrequencyType;
+          this.frequencyType = this.workOrderDetails.shipComponentJobLink.frequencyType;
           this.workOrderStatus = this.workOrderDetails.workOrderStatus;
           this.RiskAssessmentToggle = response.data.shipMaintenanceMaster?.riskAssesment;
           this.SafetyToggle = response.data.shipMaintenanceMaster?.riskAssesment;
@@ -474,6 +476,12 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
   this.swal.error(message.replace("\n", "<br>"));
    return;
  }
+
+ if((this.alternateFrequencyType=='Hourly' || this.frequencyType=='Hourly') && (this.alternateFrequencyType!='Monthly' || this.frequencyType!='Monthly') && (this.fm.lastCounterValue.value>this.fm.currentCounterValue.value)){
+this.swal.error('Please enter a value for “Current Counter Reading” that is greater than the “Last Counter Reading.');
+return;
+ }
+ 
      if (this.checkAttachments() == true) {     
        if (this.isCounterBased > 0 && this.workOrderForm.controls.currentCounterValue.value <= 0) {
          this.swal.error('Maintenance is counter based, so please add current counter value.')
