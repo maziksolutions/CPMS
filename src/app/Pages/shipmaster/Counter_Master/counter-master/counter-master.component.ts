@@ -14,6 +14,8 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+import { finalize } from 'rxjs/operators';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal,$: any;
 @Component({
   selector: 'app-counter-master',
@@ -36,7 +38,7 @@ export class CounterMasterComponent implements OnInit{
 
   constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,
-    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService,private vesselManagementService:VesselManagementService) { }
+    private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService,private vesselManagementService:VesselManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
 
 
     ngOnDestroy()
@@ -143,42 +145,51 @@ this.router.navigate(['welcome']);
 console.log(error);
   })
 } 
+
+
 loaddata(status: number) {
-  this.selection=[];
-  if(this.Id>0 && localStorage.getItem("searchCompany") != null)
-  {
+
+  this.selection = [];
+
+  if (this.Id > 0 && localStorage.getItem("searchCompany") != null) {
     this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
-    this.pageNumber=this.sfm.pageNumber.value;
-    this.rows=this.sfm.pageSize.value;  
+    this.pageNumber = this.sfm.pageNumber.value;
+    this.rows = this.sfm.pageSize.value;
     this.sfm.excel.setValue('False');
-    this.shipmasterService.GetCounterMasterlist(this.searchForm.getRawValue())
-    .subscribe(response => {
-      this.router.navigateByUrl(this.router.url.replace(this.Id, '0'))
-      this.flag = status;
-      this.dataSource = response.data;
-      this.PageTotal = response.total;
-
-      if (response.total == 0) {
-          this.first = -1;
-        }
-    });
+  } else {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()));
   }
-  else{
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rows);
-  this.sfm.excel.setValue('False');
-  localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
+
+  // ✅ Start loader once
+  this.ngxUiLoaderService.start();
+
+  // ✅ Single API call (removed duplication)
   this.shipmasterService.GetCounterMasterlist(this.searchForm.getRawValue())
-    .subscribe(response => {
-      this.flag = status;
-      this.dataSource = response.data;
-      this.PageTotal = response.total;
+    .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+    .subscribe({
+      next: (response) => {
 
-      if (response.total == 0) {
+        // ✅ Only run navigation in this condition
+        if (this.Id > 0 && localStorage.getItem("searchCompany") != null) {
+          this.router.navigateByUrl(this.router.url.replace(this.Id, '0'));
+        }
+
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+
+        if (response.total == 0) {
           this.first = -1;
         }
+      },
+      error: (err) => {
+        console.error(err);
+        this.swal.error('Something went wrong');
+      }
     });
-  }
 }
 filteredData() {
   this.VesselId = this.sfm.vesselId.value;

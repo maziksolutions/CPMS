@@ -13,6 +13,11 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import { environment } from 'src/environments/environment';
+import { finalize } from 'rxjs/operators';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+
+
+
 declare let Swal,$;
 @Component({
   selector: 'app-ship-maintenance-reference',
@@ -30,7 +35,7 @@ export class ShipMaintenanceReferenceComponent implements OnInit{
 
   first: number = 0;
 
-  constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService,private route: ActivatedRoute,private router:Router,private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,) { }
+  constructor(private fb: FormBuilder,public dialog: DialogService, private swal: SwalToastService,private route: ActivatedRoute,private router:Router,private shipmasterService: ShipmasterService,private vesselManagementService:VesselManagementService,private exportExcelService: ExportExcelService, private userManagementService: UserManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
   ngOnDestroy() {
     $('#shipMaintenanceReference').removeClass('active');
   }
@@ -123,33 +128,45 @@ routerLinkAdd(){
     this.router.navigateByUrl('/shipmaster/addShipMaintenanceReference'+'/'+btoa('0')+'/'+btoa(this.sfm.vesselId.value))
 }
 
-loaddata(status: number) {
-  this.selection=[];
-  if(this.Id !='0' && localStorage.getItem("searchCompany") != null)
-  {
-    this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
-    this.pageNumber=this.sfm.pageNumber.value;
-    this.rows=this.sfm.pageSize.value;  
-    this.Id='0';
-  }
-  else{
-  this.sfm.pageNumber.setValue(this.pageNumber);
-  this.sfm.pageSize.setValue(this.rows);
-  }
-  this.sfm.excel.setValue('False');
-  localStorage.setItem('searchCompany',JSON.stringify(this.searchForm.getRawValue()))
-  this.shipmasterService.getMaintenanceReferencess(this.searchForm.getRawValue())
-    .subscribe(response => {
-      this.flag = status;
-      this.dataSource = response.data;
-      // this.dataSource.paginator = this.paginator;
-      this.PageTotal = response.total;
 
-         if (response.total == 0) {
+
+loaddata(status: number) {
+
+  this.selection = [];
+
+  if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
+    this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
+    this.pageNumber = this.sfm.pageNumber.value;
+    this.rows = this.sfm.pageSize.value;
+    this.Id = '0';
+  } else {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+  }
+
+  this.sfm.excel.setValue('False');
+  localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()));
+
+  // ✅ Start loader
+  this.ngxUiLoaderService.start();
+
+  this.shipmasterService.getMaintenanceReferencess(this.searchForm.getRawValue())
+    .pipe(finalize(() => this.ngxUiLoaderService.stop())) // ✅ always stop
+    .subscribe({
+      next: (response) => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+
+        if (response.total == 0) {
           this.first = -1;
         }
+      },
+      error: (err) => {
+        console.error(err);
+        this.swal.error('Something went wrong');
+      }
     });
-  
 }
 // loadVessels() {
 //   this.vesselManagementService.getVessels(0)
