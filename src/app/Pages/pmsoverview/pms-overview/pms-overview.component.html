@@ -1948,21 +1948,19 @@
               <div class="row g-3 mb-1">
                 <div class="col-sm">
                   <fieldset class="form-group mb-0">
-                    <div class='divProc' style="min-height: 300px;" class="px-1 py-1">             
-                      <div id='divSaf' *ngIf="MaintenanceForecast?.documentReference">
-                          <span class="fw-bold">Document Reference</span>
-                        <span>
-                          <div [innerHTML]="formatRemarks(MaintenanceForecast?.documentReference)"></div></span>
-                          <!-- <label>{{MaintenanceForecast?.documentReference}}</label>
-                           </span> -->
+                    <div class='divProc' class="px-1 py-1" style="min-height: 300px;">
+                      <div id="divOp" class="px-1 py-1">
+                        <ng-container *ngIf="ProcedureReferenceData?.length > 0">
+                          <span class="fw-bold">Procedure Reference</span>
+                          {{ProcedureReferenceData}}
+                          <div *ngFor="let item of ProcedureReferenceData" [innerHTML]="formatRemarks(item)"></div>
+                        </ng-container>
                       </div>
-                      
-                      <div id='divOp' *ngIf="MaintenanceForecast?.scheduleReference">
-                       <span class="fw-bold">Procedure Reference</span>
-                        <span>
-                           <div [innerHTML]="formatRemarks(MaintenanceForecast?.scheduleReference)"></div>
-                          <!-- <label> {{MaintenanceForecast?.scheduleReference}}</label><br> -->
-                           </span>
+                      <div id="divSaf">
+                        <ng-container *ngIf="DocumentReferenceData?.length > 0">
+                          <span class="fw-bold">Document Reference</span>
+                          <div *ngFor="let item of DocumentReferenceData" [innerHTML]="formatRemarks(item)"></div>
+                        </ng-container>
                       </div>
                     </div>
                   </fieldset>
