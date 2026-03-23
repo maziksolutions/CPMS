@@ -116,7 +116,7 @@
                         </mat-option>
                       </ng-container>
                     </mat-autocomplete> -->
-                    <p-autoComplete field="locationName" formControlName="searchvalue" [minLength]="3"
+                    <p-autoComplete field="locationName" formControlName="searchvalue" [minLength]="3" placeholder="Search Location"
                     styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="search($event)"
                     (onSelect)="getEngPosts($event.value)">
                     <ng-template let-selected pTemplate="item">

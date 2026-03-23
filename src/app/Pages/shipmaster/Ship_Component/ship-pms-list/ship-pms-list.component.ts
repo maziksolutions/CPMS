@@ -164,6 +164,7 @@ export class ShipPmsListComponent implements OnInit {
 
 
   loaddata(status: number) {
+    this.ngxUiLoaderService.start();
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
       return;
@@ -193,6 +194,7 @@ export class ShipPmsListComponent implements OnInit {
         if (response.total == 0) {
           this.first = -1;
         }
+        this.ngxUiLoaderService.stop();
       });
   }
 
