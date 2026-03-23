@@ -18,7 +18,9 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
 declare let Swal, $: any;
+
 @Component({
   selector: 'app-ship-pms-list',
   templateUrl: './ship-pms-list.component.html',
@@ -732,38 +734,47 @@ export class ShipPmsListComponent implements OnInit {
 
   }
 
-  SearchSubmit() {
-    this.isSearch = true;
+SearchSubmit() {
+  this.isSearch = true;
 
-    if (this.isSearch = true) {
-      this.scfm.pageNumber.setValue(this.currentPageS);
-      this.scfm.pageSize.setValue(this.pageSizeSearch);
+  this.scfm.pageNumber.setValue(this.currentPageS);
+  this.scfm.pageSize.setValue(this.pageSizeSearch);
 
-      if (localStorage.getItem('searchVessel')) {
-        this.scfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-        this.VesselId = localStorage.getItem('searchVessel');
-      }
-      if (environment.location == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.scfm.vesselId.setValue(environment.vesselId)
-      }
-
-      if (localStorage.getItem('searchFleet')) {
-        this.scfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-        this.FleetId = localStorage.getItem('searchFleet');
-      }
-      this.scfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.scfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.shipmasterService.ShipPmslistSearch(this.ShipComponentSearchForm.value)
-        .subscribe((response) => {
-          this.SearchPagination = 'Yes';
-          this.dataSource = response.data;
-          this.pageTotalSearch = response.total;
-
-
-        })
-    }
+  if (localStorage.getItem('searchVessel')) {
+    this.scfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+    this.VesselId = localStorage.getItem('searchVessel');
   }
+
+  if (environment.location == 'Vessel') {
+    this.VesselId = environment.vesselId;
+    this.scfm.vesselId.setValue(environment.vesselId);
+  }
+
+  if (localStorage.getItem('searchFleet')) {
+    this.scfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+    this.FleetId = localStorage.getItem('searchFleet');
+  }
+
+  this.scfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+  this.scfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+
+  // ✅ Start loader
+  this.ngxUiLoaderService.start();
+
+  this.shipmasterService.ShipPmslistSearch(this.ShipComponentSearchForm.value)
+    .pipe(finalize(() => this.ngxUiLoaderService.stop())) // ✅ always stop
+    .subscribe({
+      next: (response) => {
+        this.SearchPagination = 'Yes';
+        this.dataSource = response.data;
+        this.pageTotalSearch = response.total;
+      },
+      error: (err) => {
+        console.error(err);
+        this.swal.error('Something went wrong');
+      }
+    });
+}
 
   onPageChangeSearch(event: any) {
     if (event == undefined) {
