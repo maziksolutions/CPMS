@@ -38,7 +38,7 @@ export class ShipPmsListComponent implements OnInit {
   rows: number = 200; ShipComponentSearchForm: FormGroup; pageSizeSearch = 200; FilterToggle: string = '8';
   componentTypes: any[]; departments: any[]; priorities: any[]; categories: any[]; Critical: boolean = false; OwnerEssential: boolean = false;
   currentPageS = 0; isSearch: boolean = false; FleetId: any; SearchPagination: string; pageTotal: number = 0;
-
+  makers:any[];
   first: number = 0; selectedComponents: any[];
 
   constructor(private router: Router, public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService, private unitService: UnitmasterService,
@@ -72,6 +72,8 @@ export class ShipPmsListComponent implements OnInit {
       departmentId: [''],
       priorityId: [''],
       categoryId: [''],
+      makerId: [''],
+      modelNo: [''],
       critical: [''],
       isOwnerEssential: [''],
       filterType: [''],
@@ -302,7 +304,7 @@ export class ShipPmsListComponent implements OnInit {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      Name: item.shipComponentName, Code: item.shipComponentCode, Priority: item.priorityName, Type: item.componentType,
+      Name: item.shipComponentName,MakerName:item.makerName,ModelNo:item.modelNo, Code: item.shipComponentCode, Priority: item.priorityName, Type: item.componentType,
       Critical: item.critical == true ? 'Yes' : 'No'
     }));
     // data.forEach((item) => {
@@ -710,6 +712,7 @@ export class ShipPmsListComponent implements OnInit {
     this.loadDepartment();
     this.loadPriority();
     this.loadCategory();
+    this.loadMaker();
   }
   ResetSearch() {
     this.ShipComponentSearchForm.reset();
@@ -717,6 +720,8 @@ export class ShipPmsListComponent implements OnInit {
     this.scfm.departmentId.setValue('');
     this.scfm.priorityId.setValue('');
     this.scfm.categoryId.setValue('');
+    this.scfm.makerId.setValue('');
+    this.scfm.modelNo.setValue('');
     this.scfm.critical.setValue(false);
     this.scfm.isOwnerEssential.setValue(false);
     this.scfm.filterType.setValue('');
@@ -874,6 +879,19 @@ copyComponents() {
     });
 }
 
-
+ loadMaker() {
+    this.typeService.getMakers(0).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.makers = response.data;
+        } else {
+          this.makers = [];
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
 
 }
