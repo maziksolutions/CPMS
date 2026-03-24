@@ -18,7 +18,9 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
 declare let Swal, $: any;
+
 @Component({
   selector: 'app-ship-pms-list',
   templateUrl: './ship-pms-list.component.html',
@@ -38,11 +40,11 @@ export class ShipPmsListComponent implements OnInit {
   rows: number = 200; ShipComponentSearchForm: FormGroup; pageSizeSearch = 200; FilterToggle: string = '8';
   componentTypes: any[]; departments: any[]; priorities: any[]; categories: any[]; Critical: boolean = false; OwnerEssential: boolean = false;
   currentPageS = 0; isSearch: boolean = false; FleetId: any; SearchPagination: string; pageTotal: number = 0;
-  makers:any[];
+  makers: any[];
   first: number = 0; selectedComponents: any[];
 
   constructor(private router: Router, public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService, private unitService: UnitmasterService,
-    private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,private ngxUiLoaderService: NgxUiLoaderService,
+    private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private ngxUiLoaderService: NgxUiLoaderService,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private typeService: TypemasterService,) { }
 
   ngOnDestroy() {
@@ -81,6 +83,7 @@ export class ShipPmsListComponent implements OnInit {
       pageSize: [this.pageSizeSearch],
       vesselId: ['0'],
       fleetId: ['0'],
+      excel: [''],
     });
 
     this.copyComponentForm = this.fb.group({
@@ -167,6 +170,7 @@ export class ShipPmsListComponent implements OnInit {
 
   loaddata(status: number) {
     this.ngxUiLoaderService.start();
+    this.isSearch=false;
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
       return;
@@ -187,7 +191,7 @@ export class ShipPmsListComponent implements OnInit {
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.getRawValue()));
 
     this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
-      .subscribe(response => {       
+      .subscribe(response => {
         this.SearchPagination = 'No';
         this.flag = status;
         this.dataSource = response.data;
@@ -202,6 +206,7 @@ export class ShipPmsListComponent implements OnInit {
 
 
   filteredData() {
+    
     this.VesselId = this.sfm.vesselId.value;
     // localStorage.setItem('searchVessel',this.VesselId)
     //this.page = 1; 
@@ -290,21 +295,41 @@ export class ShipPmsListComponent implements OnInit {
 
 
   generateExcel() {
-    this.sfm.pageNumber.setValue(this.pageNumber);
-    this.sfm.pageSize.setValue(this.rows);
-    this.sfm.excel.setValue('True');
-    this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
-      .subscribe((response) => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-
-      });
+    if (this.isSearch == false) {
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.sfm.excel.setValue('True');
+      this.shipmasterService.GetShipPmslist(this.searchForm.getRawValue())
+        .subscribe((response) => {
+          if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+        });
+    }
+    else {
+      this.ngxUiLoaderService.start();
+      this.scfm.excel.setValue('True');
+      this.shipmasterService.ShipPmslistSearch(this.ShipComponentSearchForm.value)
+        .pipe(finalize(() => this.ngxUiLoaderService.stop())) // ✅ always stop
+        .subscribe({
+          next: (response) => {
+           if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+          },
+          error: (err) => {
+            console.error(err);
+            this.swal.error('Something went wrong');
+          }
+        });
+    }
   }
+
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      Name: item.shipComponentName,MakerName:item.makerName,ModelNo:item.modelNo, Code: item.shipComponentCode, Priority: item.priorityName, Type: item.componentType,
+      Name: item.shipComponentName, MakerName: item.makerName, ModelNo: item.modelNo, Code: item.shipComponentCode, Priority: item.priorityName, Type: item.componentType,
       Critical: item.critical == true ? 'Yes' : 'No'
     }));
     // data.forEach((item) => {
@@ -715,6 +740,7 @@ export class ShipPmsListComponent implements OnInit {
     this.loadMaker();
   }
   ResetSearch() {
+    this.isSearch=false;
     this.ShipComponentSearchForm.reset();
     this.scfm.componentTypeId.setValue('');
     this.scfm.departmentId.setValue('');
@@ -735,34 +761,44 @@ export class ShipPmsListComponent implements OnInit {
   SearchSubmit() {
     this.isSearch = true;
 
-    if (this.isSearch = true) {
-      this.scfm.pageNumber.setValue(this.currentPageS);
-      this.scfm.pageSize.setValue(this.pageSizeSearch);
+    this.scfm.pageNumber.setValue(this.currentPageS);
+    this.scfm.pageSize.setValue(this.pageSizeSearch);
 
-      if (localStorage.getItem('searchVessel')) {
-        this.scfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
-        this.VesselId = localStorage.getItem('searchVessel');
-      }
-      if (environment.location == 'Vessel') {
-        this.VesselId = environment.vesselId;
-        this.scfm.vesselId.setValue(environment.vesselId)
-      }
+    if (localStorage.getItem('searchVessel')) {
+      this.scfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
 
-      if (localStorage.getItem('searchFleet')) {
-        this.scfm.fleetId.setValue(localStorage.getItem('searchFleet'));
-        this.FleetId = localStorage.getItem('searchFleet');
-      }
-      this.scfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
-      this.scfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-      this.shipmasterService.ShipPmslistSearch(this.ShipComponentSearchForm.value)
-        .subscribe((response) => {
+    if (environment.location == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.scfm.vesselId.setValue(environment.vesselId);
+    }
+
+    if (localStorage.getItem('searchFleet')) {
+      this.scfm.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+
+    this.scfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    this.scfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.scfm.excel.setValue("False");
+
+    // ✅ Start loader
+    this.ngxUiLoaderService.start();
+
+    this.shipmasterService.ShipPmslistSearch(this.ShipComponentSearchForm.value)
+      .pipe(finalize(() => this.ngxUiLoaderService.stop())) // ✅ always stop
+      .subscribe({
+        next: (response) => {
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
           this.pageTotalSearch = response.total;
-
-
-        })
-    }
+        },
+        error: (err) => {
+          console.error(err);
+          this.swal.error('Something went wrong');
+        }
+      });
   }
 
   onPageChangeSearch(event: any) {
@@ -841,45 +877,45 @@ export class ShipPmsListComponent implements OnInit {
         })
   }
 
-copyComponents() {
-  this.ngxUiLoaderService.start();
+  copyComponents() {
+    this.ngxUiLoaderService.start();
 
-  const fromVessel = this.VesselId;
-  const toVessel = this.copyComponentForm.controls.vesselId.value;
-  const copyOption = this.copyComponentForm.controls.copyOption.value;
+    const fromVessel = this.VesselId;
+    const toVessel = this.copyComponentForm.controls.vesselId.value;
+    const copyOption = this.copyComponentForm.controls.copyOption.value;
 
-  // ✅ Check if ToVessel has a valid value
-  if (!toVessel || toVessel <= 0) {
-    this.ngxUiLoaderService.stop();
-    this.swal.error("Please select a valid target vessel.");
-    return;
+    // ✅ Check if ToVessel has a valid value
+    if (!toVessel || toVessel <= 0) {
+      this.ngxUiLoaderService.stop();
+      this.swal.error("Please select a valid target vessel.");
+      return;
+    }
+
+    // Proceed with API call
+    this.shipmasterService
+      .copyComponents(fromVessel, this.selectedComponents, toVessel, copyOption)
+      .subscribe({
+        next: (result) => {
+          this.ngxUiLoaderService.stop(); // stop loader here
+          if (result.status) {
+            this.swal.success("Data copied successfully");
+            this.selection = [];
+            this.selectedComponents = [];
+            $("#copyDataModal").modal('hide');
+            this.loaddata(0);
+          } else {
+            this.swal.error(result.message || "Copy failed");
+          }
+        },
+        error: (err) => {
+          this.ngxUiLoaderService.stop(); // stop loader here as well
+          console.error("CopyComponents error:", err);
+          this.swal.error("An error occurred while copying components.");
+        }
+      });
   }
 
-  // Proceed with API call
-  this.shipmasterService
-    .copyComponents(fromVessel, this.selectedComponents, toVessel, copyOption)
-    .subscribe({
-      next: (result) => {
-        this.ngxUiLoaderService.stop(); // stop loader here
-        if (result.status) {
-          this.swal.success("Data copied successfully");
-          this.selection = [];
-          this.selectedComponents = [];
-          $("#copyDataModal").modal('hide');
-          this.loaddata(0);
-        } else {
-          this.swal.error(result.message || "Copy failed");
-        }
-      },
-      error: (err) => {
-        this.ngxUiLoaderService.stop(); // stop loader here as well
-        console.error("CopyComponents error:", err);
-        this.swal.error("An error occurred while copying components.");
-      }
-    });
-}
-
- loadMaker() {
+  loadMaker() {
     this.typeService.getMakers(0).subscribe({
       next: (response) => {
         if (response.status) {

@@ -132,26 +132,41 @@ export class PositionmasterComponent implements OnInit{
       //       })
       // }
 
-      loaddata(status: number) {
-        this.selection=[];
-        this.sfm.pageNumber.setValue(this.pageNumber);
-        this.sfm.pageSize.setValue(this.rows);
-        this.sfm.excel.setValue('False');
-        this.positionService.getPositionss(this.searchForm.getRawValue())
-          .subscribe(response => {
-            this.flag = status;
-            this.dataSource = response.data;
-            this.PageTotal = response.total;
-            this.parentSource = response.data;
-            this.clear();
+loaddata(status: number) {
+  this.loader.start(); // 🔹 start loader
+
+  this.selection = [];
+
+  this.sfm.pageNumber.setValue(this.pageNumber);
+  this.sfm.pageSize.setValue(this.rows);
+  this.sfm.excel.setValue('False');
+
+  this.positionService.getPositionss(this.searchForm.getRawValue())
+    .subscribe({
+      next: (response) => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.parentSource = response.data;
+        this.clear();
 
         if (response.total == 0) {
           this.first = -1;
         }
 
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-          });
+        (document.getElementById('collapse1') as HTMLElement)
+          .classList.remove("show");
+
+        this.loader.stop(); // 🔹 stop loader
+      },
+      error: (err) => {
+        console.error(err);
+        this.loader.stop(); // 🔹 stop loader on error
       }
+    });
+}
+
+
       onSubmit(form: any) {
        
         if (this.sfm.vesselId.value == null || this.sfm.vesselId.value == 0) {
