@@ -34,7 +34,7 @@ export class StoreMasterComponent implements OnInit {
   Id: any; pageNumber: number = 0;
   rows: number = 200; StoreSearchForm: FormGroup; FilterToggle: string = '8'; selected: any[]; inventories: any[];
   priorities: any[]; categories: any[]; Hazardous: boolean = false; pageSizeSearch = 200; isSearch: boolean = false;
-  currentPageS = 0; SearchPagination: string; pageTotal: number = 0;
+  currentPageS = 0; SearchPagination: string; pageTotal1: number = 0;
   first: number = 0;
 
   constructor(private fb: FormBuilder, private typeService: TypemasterService,
@@ -43,7 +43,7 @@ export class StoreMasterComponent implements OnInit {
     private swal: SwalToastService, private userManagementService: UserManagementService) { }
 
   ngAfterViewInit() {
-    debugger
+    
     setTimeout(() => {
       $('#stores').addClass('active');
     }, 500)
@@ -79,6 +79,7 @@ export class StoreMasterComponent implements OnInit {
       hazardous: [''],
       pageNumber: [''],
       pageSize: [this.pageSizeSearch],
+      excel:['']
 
     });
     this.loadData(0);
@@ -108,6 +109,7 @@ export class StoreMasterComponent implements OnInit {
   loadData(status: number) {
 
     this.selection = [];
+    this.isSearch=false;
     if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
       this.pageNumber = this.sfm.pageNumber.value;
@@ -221,6 +223,7 @@ export class StoreMasterComponent implements OnInit {
     this.applyFilter()
   }
   generateExcel() {
+     if (this.isSearch == false){
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
@@ -232,6 +235,25 @@ export class StoreMasterComponent implements OnInit {
           this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
       });
+    }
+    else{
+      // this.ngxUiLoaderService.start();
+            this.ssfm.excel.setValue('True');
+            this.pmsService.StorelistSearch(this.StoreSearchForm.value)
+              // .pipe(finalize(() => this.ngxUiLoaderService.stop())) 
+              .subscribe({
+                next: (response) => {
+                 if (response.data.length == 0)
+                  this.swal.info('No data to Export');
+                else
+                  this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+                },
+                error: (err) => {
+                  console.error(err);
+                  this.swal.error('Something went wrong');
+                }
+              });
+    }
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
@@ -415,7 +437,7 @@ export class StoreMasterComponent implements OnInit {
     else {
       this.rows = event.rows;
       this.pageNumber = event.page;
-      this.loadData(this.flag);
+      this.SearchSubmit();
     }
   }
   getLink(Id) {
@@ -435,11 +457,12 @@ export class StoreMasterComponent implements OnInit {
     if (this.isSearch = true) {
       this.ssfm.pageNumber.setValue(this.currentPageS);
       this.ssfm.pageSize.setValue(this.pageSizeSearch);
+      this.ssfm.excel.setValue("False");
       this.pmsService.StorelistSearch(this.StoreSearchForm.value)
         .subscribe((response) => {
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
-          this.pageTotal = response.total;
+          this.pageTotal1 = response.total;
 
 
         })
