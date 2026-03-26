@@ -82,6 +82,7 @@ export class MaintenanceMasterListComponent implements OnInit {
       pageSize: [this.pageSizeSearch],
       vesselId: ['0'],
       fleetId: ['0'],
+      excel: [''],
     });
     this.copyJobForm = this.fb.group({
       vesselId: [0]
@@ -165,7 +166,7 @@ export class MaintenanceMasterListComponent implements OnInit {
   loaddata(status: number) {
 
     this.selection = [];
-
+    this.isSearch=false;
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
       return; // ✅ no loader needed here
@@ -311,6 +312,7 @@ export class MaintenanceMasterListComponent implements OnInit {
   }
 
   generateExcel() {
+     if (this.isSearch == false){
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
@@ -322,6 +324,25 @@ export class MaintenanceMasterListComponent implements OnInit {
           this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
       });
+    }
+    else{
+      this.ngxUiLoaderService.start();
+      this.smfm.excel.setValue('True');
+      this.shipmasterService.ShipMaintenancelistSearch(this.ShipMaintenanceSearchForm.value)
+        .pipe(finalize(() => this.ngxUiLoaderService.stop())) 
+        .subscribe({
+          next: (response) => {
+           if (response.data.length == 0)
+            this.swal.info('No data to Export');
+          else
+            this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+          },
+          error: (err) => {
+            console.error(err);
+            this.swal.error('Something went wrong');
+          }
+        });
+    }
   }
 
 
@@ -850,7 +871,7 @@ SearchSubmit() {
 
   this.smfm.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
   this.smfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
-
+  this.smfm.excel.setValue("False");
   // ✅ START loader
   this.ngxUiLoaderService.start();
 

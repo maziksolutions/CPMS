@@ -305,7 +305,7 @@ export class ShipmasterService {
   }
   ShipMaintenancelistSearch(formData): Observable<any> {
     var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
-    return this.httpClient.get<any[]>(`${this.linkurl}ShipMaintenancelistSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&CategoryId=${formData.categoryId}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&ResponsibilityId=${formData.responsibilityId}&Critical=${formData.critical}&Inactive=${formData.inactive}&FilterType=${formData.filterType}&FleetId=${formData.fleetId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}ShipMaintenancelistSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselIds}&CategoryId=${formData.categoryId}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&ResponsibilityId=${formData.responsibilityId}&Critical=${formData.critical}&Inactive=${formData.inactive}&FilterType=${formData.filterType}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
   }
   ExcelShipMaintenancelist(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}excelShipMaintenanceMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}`, httpOptions);
