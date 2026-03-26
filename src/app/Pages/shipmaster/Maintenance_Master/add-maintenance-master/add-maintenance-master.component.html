@@ -215,7 +215,7 @@
                       </fieldset>
                     </div>
                   </div>
-                  <div class="row g-3 mb-5">
+                  <div class="row g-3 mb-2">
                     
                     <div class="col-sm">
                       <fieldset class="form-group mb-0">
@@ -299,7 +299,19 @@
                     </fieldset>
                   </div> -->
                 </div>
-    
+    <div class="row g-3 mb-5">
+      <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">CMS Id</label>
+                        <input formControlName="cmsId" type="text" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                    <div class="col-sm"></div>
+                    <div class="col-sm"></div>
+                    <div class="col-sm"></div>
+    </div>
+
+
                 <div class="row">
                   <div class="col-xl-6 col-lg-12">
                     <h5 class="card-title proper-case">Maintenance Schedule</h5>
@@ -389,7 +401,7 @@
                           </fieldset>
                         </div>
                     </div>
-                    <div class="row g-3 mb-3">
+                    <div class="row g-3">
                       <!-- <div class="col-sm">
                         <fieldset class="form-group mb-0">
                           <label for="" class="m-b-5">Last Done Date</label> -->
@@ -457,14 +469,7 @@
                           <label class="form-check-label text-bold-600" for="">Condition Based Maintenance</label>
                         </div>
                       </div>
-                      <div class="col-sm">
-                        <div class="form-check form-switch"> <br>
-                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="UnitBased"
-                            formControlName="isUnitBased">
-                          <label class="form-check-label text-bold-600" for="">Unit Based Maintenance</label>
-    
-                        </div>
-                      </div>
+                      
                       <!-- <div class="col-sm">
                         <div class="form-group mb-0">
     
@@ -475,6 +480,33 @@
     
                         </div>
                       </div> -->
+                    </div>
+                    <div class="row g-3 mb-3">
+<div class="col-sm">
+                        <div class="form-check form-switch"> <br>
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="UnitBased"
+                            formControlName="isUnitBased">
+                          <label class="form-check-label text-bold-600" for="">Unit Based Maintenance</label>
+    
+                        </div>
+                      </div>
+                      <div class="col-sm">
+                        <div class="form-check form-switch"> <br>
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="InitialFrequency"
+                            formControlName="initialFrequency">
+                          <label class="form-check-label text-bold-600" for="">Initial Frequency</label>
+    
+                        </div>
+                      </div>
+                      <div class="col-sm">
+                        <div class="form-check form-switch"> <br>
+                          <input class="form-check-input" id="" type="checkbox" [(ngModel)]="PermitToWork"
+                            formControlName="permitToWork">
+                          <label class="form-check-label text-bold-600" for="">Permit To Work</label>
+    
+                        </div>
+                      </div>
+                      <div class="col-sm"></div>
                     </div>
                   </div>
                 </div>
