@@ -47,7 +47,7 @@ export class AddMaintenanceMasterComponent implements OnInit {
   classificationfrm: FormGroup; sparefrm: FormGroup; attachmentfrm: FormGroup;
   jobName: any; deletetooltip: any; spareAssemblies: any;
   selection: any[];
-  rights: RightsModel;
+  rights: RightsModel;InitialFrequency: boolean = false;PermitToWork: boolean = false;
   selectionattachment: any[];
   attachmentdataSource: any[];
   fileToUpload: File; fileUrl;
@@ -152,7 +152,10 @@ filteredDocumentReference:any[];
       operationalProcedure: [''],
       documentReference: [''],
       procedureReference: [''],
-      manualWindow: ['']
+      manualWindow: [''],
+      cmsId: [''],
+      initialFrequency: [''],
+      permitToWork: [''],
     });
     this.checksfrm = this.fb.group({
       shipMaintenanceId: [0],
