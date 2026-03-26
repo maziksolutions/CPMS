@@ -158,7 +158,8 @@ export class AddShipPmsComponent implements OnInit {
       accountCode: [''],
       departmentId: [''],
       componentCode: ['', [Validators.required]],
-      lastCounterValue: ['']
+      lastCounterValue: [''],
+      cmsId: [''],
     });
     this.attachmentfrm = this.fb.group({
       shipAttachmentId: [0],
