@@ -568,7 +568,13 @@ return;
           this.swal.error('Please attach company approval.');
           return false;
         }
-        if (this.IsPhotoMandatoryToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('photos')).length <= 0) {
+      if (
+  this.IsPhotoMandatoryToggle === true &&
+  !this.attachmentdataSource.some(x => {
+    const type = x.attachmentTypeName?.toString().toLowerCase() || '';
+    return type.includes('photo');
+  })
+) {
           this.swal.error('Please attach photos.');
           return false;
         }
