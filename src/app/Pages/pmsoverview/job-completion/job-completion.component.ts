@@ -44,7 +44,7 @@ export class JobCompletionComponent implements OnInit{
   dataSpareSource: any[];
   isResaonCheck: any = false;
   isprocedureChecked: any = false;
-
+permitToWork:boolean=false;
   responsibilities: any;
   reasons: any;  selectionattachment:any[];
   attachmentdataSource:any[];
@@ -245,6 +245,8 @@ get spfm() { return this.searchFormSpareParts.controls }
           if (counterDetails > 0) this.isCounterBased = true;
           else this.isCounterBased = false;
           this.workOrderDetails = response.data;
+          console.log(this.workOrderDetails)
+          this.permitToWork = this.workOrderDetails.shipMaintenanceMaster.permitToWork;
           this.alternateFrequencyType =  this.workOrderDetails.shipComponentJobLink.alternateFrequencyType;
           this.frequencyType = this.workOrderDetails.shipComponentJobLink.frequencyType;
           this.workOrderStatus = this.workOrderDetails.workOrderStatus;
@@ -476,7 +478,6 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
   this.swal.error(message.replace("\n", "<br>"));
    return;
  }
-
  if((this.alternateFrequencyType=='Hourly' || this.frequencyType=='Hourly') && (this.alternateFrequencyType!='Monthly' || this.frequencyType!='Monthly') && (this.fm.lastCounterValue.value>this.fm.currentCounterValue.value)){
 this.swal.error('Please enter a value for “Current Counter Reading” that is greater than the “Last Counter Reading.');
 return;
@@ -545,7 +546,7 @@ return;
       return false;
     }
 
-    if (this.RiskAssessmentToggle == true || this.RARequiredToggle == true || this.SafetyToggle == true || this.TechFormToggle == true || this.CompanyApprovalToggle == true || this.IsPhotoMandatoryToggle == true || this.ManagementOfChangeAttachment == true) {
+    if (this.RiskAssessmentToggle == true || this.RARequiredToggle == true || this.SafetyToggle == true || this.TechFormToggle == true || this.CompanyApprovalToggle == true || this.IsPhotoMandatoryToggle == true || this.ManagementOfChangeAttachment == true || this.permitToWork==true) {
       if (this.attachmentdataSource.length > 0) {
         if ((this.RiskAssessmentToggle == true || this.RARequiredToggle == true) && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('risk asses')).length <= 0) {
           this.swal.error('Please attach risk assessment form.');
@@ -569,6 +570,10 @@ return;
         }
         if (this.IsPhotoMandatoryToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('photos')).length <= 0) {
           this.swal.error('Please attach photos.');
+          return false;
+        }
+        if (this.permitToWork == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('permit to work')).length <= 0) {
+          this.swal.error('Please attach Work permit.');
           return false;
         }
         if (this.ManagementOfChangeAttachment == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('management of change')).length <= 0) {
