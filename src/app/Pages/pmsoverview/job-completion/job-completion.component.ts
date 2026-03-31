@@ -536,66 +536,63 @@ return;
       });
   }
 
-  checkAttachments() {
-    if (this.isprocedureChecked == false) {
-      this.swal.error('Please select maintenance prodecure');
-      return false;
-    }
-    if (this.isResaonCheck == false && this.status == 'OverDue') {
-      this.swal.error('Please select overdue reason.');
-      return false;
-    }
+checkAttachments() {
 
-    if (this.RiskAssessmentToggle == true || this.RARequiredToggle == true || this.SafetyToggle == true || this.TechFormToggle == true || this.CompanyApprovalToggle == true || this.IsPhotoMandatoryToggle == true || this.ManagementOfChangeAttachment == true || this.permitToWork==true) {
-      if (this.attachmentdataSource.length > 0) {
-        if ((this.RiskAssessmentToggle == true || this.RARequiredToggle == true) && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('risk asses')).length <= 0) {
-          this.swal.error('Please attach risk assessment form.');
-          return false;
-        }
-        // if (this.RARequiredToggle == true && this.attachmentdataSource.data.filter(x => x.attachmentTypeName.toString().toLowerCase() == 'risk assesment').length <= 0) {
-        //   this.swal.error('Please attach risk assesment form.');
-        //   return false;
-        // }
-        if (this.SafetyToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('safety checklist')).length <= 0) {
-          this.swal.error('Please attach safety checklist form.');
-          return false;
-        }
-        if (this.TechFormToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('tech form')).length <= 0) {
-          this.swal.error('Please attach tech form.');
-          return false;
-        }
-        if (this.CompanyApprovalToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('company approval')).length <= 0) {
-          this.swal.error('Please attach company approval.');
-          return false;
-        }
-      if (
-  this.IsPhotoMandatoryToggle === true &&
-  !this.attachmentdataSource.some(x => {
-    const type = x.attachmentTypeName?.toString().toLowerCase() || '';
-    return type.includes('photo');
-  })
-) {
-          this.swal.error('Please attach photos.');
-          return false;
-        }
-        if (this.permitToWork == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('permit to work')).length <= 0) {
-          this.swal.error('Please attach Work permit.');
-          return false;
-        }
-        if (this.ManagementOfChangeAttachment == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('management of change')).length <= 0) {
-          this.swal.error('Please attach management of change attachment');
-          return false;
-        }
-      }
-      else {
-        this.swal.error('Attachments not added.');
-        return false;
-      }
-    }
-    return true;
+  if (!this.isprocedureChecked) {
+    this.swal.error('Please select maintenance procedure');
+    return false;
   }
 
+  if (!this.isResaonCheck && this.status === 'OverDue') {
+    this.swal.error('Please select overdue reason.');
+    return false;
+  }
 
+  const missingItems: string[] = [];
+
+  const hasAttachment = (keyword: string) => {
+    return this.attachmentdataSource?.some(x =>
+      x.attachmentTypeName?.toLowerCase().includes(keyword)
+    );
+  };
+
+  // Check required attachments
+  if ((this.RiskAssessmentToggle || this.RARequiredToggle) && !hasAttachment('risk asses')) {
+    missingItems.push('Risk Assessment');
+  }
+
+  if (this.SafetyToggle && !hasAttachment('safety checklist')) {
+    missingItems.push('Safety Checklist');
+  }
+
+  if (this.TechFormToggle && !hasAttachment('tech form')) {
+    missingItems.push('Tech Form');
+  }
+
+  if (this.CompanyApprovalToggle && !hasAttachment('company approval')) {
+    missingItems.push('Company Approval');
+  }
+
+  if (this.IsPhotoMandatoryToggle && !hasAttachment('photo')) {
+    missingItems.push('Photograph');
+  }
+
+  if (this.permitToWork && !hasAttachment('permit to work')) {
+    missingItems.push('Work Permit');
+  }
+
+  if (this.ManagementOfChangeAttachment && !hasAttachment('management of change')) {
+    missingItems.push('Management of Change');
+  }
+
+  // Final validation
+  if (missingItems.length > 0) {
+    this.swal.error(`Please attach ${missingItems.join(', ')}.`);
+    return false;
+  }
+
+  return true;
+}
 
   Deleteattachment() {
     var message = ""
