@@ -89,6 +89,14 @@
                     <span> &nbsp;Consolidated Overdue Report</span>
                   </p>
                 </a>
+                <a class="dropdown-item" type="button" (click)="openCopyModal()">
+                
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                    <span> &nbsp;Data Copy Ship Components</span>
+                  </p>
+                
+                </a>
               </div>
             </div>
 
@@ -2095,6 +2103,133 @@
 
 
         </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="copyDataModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg mt-6" role="document">
+    <div class="modal-content border-0">
+
+  <form (ngSubmit)="copyComponents()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            Copy Ship Components
+          </h5>
+
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  (click)="resetSelection()">
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row mb-3 align-items-center">
+            <div class="col-md-2">
+              <label class="form-label fw-bold mb-0">Vessel</label>
+            </div>
+            <div class="col-md-8">
+              <div class="dropdownwithset">
+                <p-dropdown [options]="vesselss" optionLabel="vesselName" optionValue="vesselId" dataKey="vesselId"
+                  [(ngModel)]="selectedVessel" [ngModelOptions]="{standalone: true}" [filter]="true" filterBy="vesselName"
+                  [showClear]="true" placeholder="Select Vessel">
+        
+                  <ng-template let-item pTemplate="item">
+                    <div>{{ item.vesselName | titlecase }}</div>
+                  </ng-template>
+        
+                </p-dropdown>
+              </div>
+            </div>
+          </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt1" [checked]="selectedOption === 'all'"
+                  (change)="onChange('all')">
+
+                <label class="form-check-label" for="opt1">
+                  All(ShipComponent/Job/Spares)
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt2" [checked]="selectedOption === 'ship'"
+                  (change)="onChange('ship')">
+
+                <label class="form-check-label" for="opt2">
+                  Only ShipComponents
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt3" [checked]="selectedOption === 'shipJob'"
+                  (change)="onChange('shipJob')">
+
+                <label class="form-check-label" for="opt3">
+                  ShipComponents And Jobs
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt4" [checked]="selectedOption === 'shipSpares'"
+                  (change)="onChange('shipSpares')">
+
+                <label class="form-check-label" for="opt4">
+                  ShipComponents And Spares
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt5" [checked]="selectedOption === 'job'"
+                  (change)="onChange('job')">
+
+                <label class="form-check-label" for="opt5">
+                  Only Job
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt6" [checked]="selectedOption === 'spares'"
+                  (change)="onChange('spares')">
+
+                <label class="form-check-label" for="opt6">
+                  Only Spares
+                </label>
+              </div>
+            </div>
+          </div>
+           
+         <div class="modal-footer">
+
+          <button type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                  (click)="resetSelection()">
+            Close
+          </button>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-file-excel"></i> Export
+          </button>
+
+        </div>
+
       </form>
     </div>
   </div>

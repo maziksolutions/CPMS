@@ -65,13 +65,66 @@
               data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" aria-label=""><i
                 class="fas fa-file-excel text-success"></i></a>
 
-            <a *ngIf="rights?.importRight" class="px-1" (click)="exportLoadSheet()" type="button"
+            <!-- <a *ngIf="rights?.importRight" class="px-1" (click)="exportLoadSheet()" type="button"
               data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Export load data sheet"
-              tooltipPosition="bottom" aria-label=""><i class="fas fa-file-export text-primary"></i></a>
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-file-export text-primary"></i></a> -->
 
-            <a *ngIf="rights?.addRight" class="px-1" type="button" data-bs-toggle="tooltip" (click)="openModal()"
+              <div class="dropdown font-sans-serif btn-reveal-trigger">
+
+              <button pTooltip="Export" tooltipPosition="bottom"
+                class="dropdown-toggle dropdown-caret-none btn-reveal btn" type="button" id="" data-bs-toggle="dropdown"
+                data-boundary="viewport" aria-haspopup="true" 
+                aria-expanded="false"><i class="fas fa-file-export text-primary" aria-hidden="true"></i></button>
+
+
+              <div class="dropdown-menu">
+
+                <a *ngIf="rights?.importRight" class="dropdown-item"  type="button" data-bs-toggle="modal" aria-label="" (click)="exportLoadSheet()"pTooltip="Export load data sheet">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" aria-hidden="true" style="color: #2c7be5;"></i>
+                    <span>&nbsp;Export load data sheet</span>
+                  </p>
+                </a>
+
+                <a *ngIf="rights?.importRight" class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" 
+                  (click)="ExportLastDoneDate()" pTooltip="Export Last Done Date">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" style="color: #2c7be5;"></i>
+                    <span>&nbsp;Export Last Done Date Data </span>
+                  </p>
+                </a>
+              </div>
+            </div>
+
+            <div class="dropdown font-sans-serif btn-reveal-trigger">
+              <button pTooltip="Export" tooltipPosition="bottom"
+                class="dropdown-toggle dropdown-caret-none btn-reveal btn" type="button" id="" data-bs-toggle="dropdown"
+                data-boundary="viewport" aria-haspopup="true" 
+                aria-expanded="false"><i class="fas fa-file-download text-primary" aria-hidden="true"></i></button>
+
+              <div class="dropdown-menu">
+
+                <a *ngIf="rights?.importRight" class="dropdown-item"  type="button" data-bs-toggle="modal" aria-label="" (click)="openModal('component')"pTooltip="Import Ship Component Master">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-download text-primary" aria-hidden="true" style="color: #2c7be5;"></i>
+                    <span>&nbsp;Import Ship Component Master</span>
+                  </p>
+                </a>
+
+                <a *ngIf="rights?.importRight" class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" 
+                  (click)="openModal('lastdone')" pTooltip="Export Last Done Date">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-download text-primary" style="color: #2c7be5;"></i>
+                    <span>&nbsp;Import Last Done Date Data </span>
+                  </p>
+                </a>
+              </div>
+              
+            </div>
+
+            <!-- <a *ngIf="rights?.addRight" class="px-1" type="button" data-bs-toggle="tooltip" (click)="openModal()"
               data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom" aria-label=""><i
-                class="fas fa-file-download text-primary"></i></a>
+                class="fas fa-file-download text-primary"></i></a> -->
 
             <a *ngIf="this.targetLoc=='Office'" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Copy data" tooltipPosition="bottom" aria-label="" (click)="copyDataPopup()"><i
                 class="fas fa-solid fa-copy text-primary"></i></a>

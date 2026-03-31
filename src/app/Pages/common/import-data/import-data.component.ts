@@ -16,7 +16,7 @@ export class ImportDataComponent implements OnInit{
   fileToUpload: File;fileUrl;shownote:string;
   importfrm: FormGroup;errormessage: string;
   FileName: string = "Choose file";
-  tablename : string; column :string;column2 :string;
+  tablename : string; column :string;column1 :string;column2 :string;
   constructor(public dialogRef: DynamicDialogRef, public config: DynamicDialogConfig,
     private swal: SwalToastService,private sanitizer: DomSanitizer,private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private importexcelservice :ImportExcelService,private exportExcelService: ExportExcelService,
@@ -25,11 +25,13 @@ export class ImportDataComponent implements OnInit{
    ngOnInit(): void {
 
     this.tablename = this.config.data.tablename; this.column = this.config.data.columname;
-    this.column2 = this.config.data.columname1;
+    this.column2 = this.config.data.columname1;this.column1 = this.config.data.columname2;
     this.importfrm = this.fb.group({
       attachment:[],
+      importType: [this.config.data.importType],
       tablename : [this.tablename],
       columnname : [this.column],
+      columnname1 : [this.column1],
       columnname2 : [this.column2]
     });
     if(this.tablename =='tblComponentMaster' ||this.tablename =='tblMaintenanceMaster' ||this.tablename =='tblStoreMaster'||this.tablename =='tblSpareMaster')
@@ -414,6 +416,40 @@ if(response.data.length >0)
         this.swal.error('Import Failed: ' + error.message);
       });
     }
+
+   else if (this.config.data.importType === "LastDoneDate") {
+
+  this.unitmasterService.ImportLastDoneDate(formData)
+    .subscribe(response => {
+
+      const contentType = response.headers.get('content-type');
+
+      if (contentType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' && response.body) {
+
+        const blob = new Blob([response.body as BlobPart], { type: contentType });
+        const url = window.URL.createObjectURL(blob);
+
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = 'Invalid_LastDoneDate_Report.xlsx';
+        anchor.click();
+
+        window.URL.revokeObjectURL(url);
+
+        this.swal.info('Data Processed. An Excel file with invalid rows has been downloaded.');
+        this.dialogRef.close('success');
+
+      } else {
+
+        this.swal.success('Last Done Date data imported successfully.');
+        this.dialogRef.close('success');
+      }
+
+    }, error => {
+      this.swal.error('Import Failed: ' + error.message);
+    });
+}
+
     // else if(this.config.data.tablename == "tblComponentCondition")
     // {
     //   this.unitmasterService.ImportSinglecolumn(formData).subscribe(response =>{

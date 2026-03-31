@@ -103,11 +103,12 @@ export class PmsOverviewComponent implements OnInit {
   fullVesselList: any;
   CompletedId: number;
   defaultFleetId: any;
-  vesselName: string; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
+  vesselName: string; isMultiSelectDisable: boolean; selectedVessel: any[] = [];
   SearchPagination: string;
   inventoryTypes: any;
   FleetId: string | null;
   checkFlag: boolean = false; sepTotal: number = 0;
+  selectedOption: string | null = null; vesselsName: any;vesselss: any;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService,
     private pmsHierarchyService: PMSHierarchyService,
@@ -778,21 +779,35 @@ loadShipComponentList(id, type) {
   this.FetchComponentData(null);
 }
 
-  loadVessels() {
+  // loadVessels() {
+  //   this.vesselManagementService.getVessels(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         if (this.VesselId > 0) {
+  //           this.vessels = response.data.filter(x => x.vesselId == this.VesselId);
+  //           this.fullVesselList = response.data;
+  //         }
+  //         else {
+  //           this.vessels = response.data;
+
+  //         }
+  //         // else {
+  //         //   this.vessels = [];
+  //         //   this.fullVesselList=[];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
+   loadVessels() {
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
-          if (this.VesselId > 0) {
-            this.vessels = response.data.filter(x => x.vesselId == this.VesselId);
-            this.fullVesselList = response.data;
-          }
-          else {
-            this.vessels = response.data;
-
-          }
-          // else {
-          //   this.vessels = [];
-          //   this.fullVesselList=[];
+          this.vesselss = response.data;
+          this.vesselsName = response.data.vesselName;
+        } else {
+          this.vesselss = [];
         }
       },
         (error) => {
@@ -1661,5 +1676,66 @@ else{
       });
 }
 
+  onChange(value: string) {
+    if (this.selectedOption === value) {
+      this.selectedOption = null;
+    } else {
+      this.selectedOption = value;
+    }
+  }
+
+  copyComponents() {
+    if (!this.selectedVessel || this.selectedVessel.length === 0) {
+      this.swal.error('Please select vessel');
+      return;
+    }
+
+    if (!this.selectedOption) {
+      this.swal.error('Please select Type');
+      return;
+    }
+
+    const vesselIds = this.selectedVessel.toString();
+    this.ngxUiLoaderService.start();
+
+    this.shipmasterService.copyShipComponents(vesselIds, this.selectedOption)
+      .subscribe((data: Blob) => {
+
+        const blob = new Blob([data], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "ShipData.xlsx";
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+
+        const modal = document.getElementById('copyDataModal');
+        this.resetSelection();
+        const modalInstance = (window as any).bootstrap.Modal.getInstance(modal);
+        modalInstance.hide();
+
+        this.ngxUiLoaderService.stop();
+      },
+        (error) => {
+          this.ngxUiLoaderService.stop();
+          this.swal.error('Something went wrong');
+        }
+      );
+  }
+
+  resetSelection() {
+    this.selectedVessel = [];
+    this.selectedOption = null;
+  }
+
+  openCopyModal() {
+    const modal = new (window as any).bootstrap.Modal(
+      document.getElementById('copyDataModal'));
+    modal.show();
+  }
 
 }

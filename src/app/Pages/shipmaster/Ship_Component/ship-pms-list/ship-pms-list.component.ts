@@ -19,6 +19,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { finalize } from 'rxjs/operators';
+import { DatePipe } from '@angular/common';
 declare let Swal, $: any;
 
 @Component({
@@ -44,7 +45,7 @@ export class ShipPmsListComponent implements OnInit {
   first: number = 0; selectedComponents: any[];
 
   constructor(private router: Router, public dialog: DialogService, private fb: FormBuilder, private userManagementService: UserManagementService, private unitService: UnitmasterService,
-    private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private ngxUiLoaderService: NgxUiLoaderService,
+    private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute, private ngxUiLoaderService: NgxUiLoaderService,private datePipe: DatePipe,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService, private vesselManagementService: VesselManagementService, private typeService: TypemasterService,) { }
 
   ngOnDestroy() {
@@ -360,18 +361,139 @@ export class ShipPmsListComponent implements OnInit {
       });
   }
 
-  openModal() {
+  // openModal() {
+  //   const dialogRef = this.dialog.open(ImportDataComponent, {
+  //     width: '500px',
+  //     header: 'Import Ship Component Master',
+  //     data: { modalTitle: "Ship Component Master", tablename: "tblShipComponentMaster", columname: "ShipComponentName", columname1: "ShipComponentCode" },
+  //   });
+  //   dialogRef.onClose.subscribe(result => {
+  //     if (result === 'success') {
+  //       this.loaddata(this.flag);
+  //     }
+  //   });
+  // }
+
+  openModal(type: string) {debugger
+    let modalData: any;
+    if (type === 'component') {
+      modalData = {modalTitle: "Ship Component Master",tablename: "tblShipComponentMaster",columname: "ShipComponentName",columname1: "ShipComponentCode"
+      };
+    }
+
+    if (type === 'lastdone') {
+      modalData = {modalTitle: "Last Done Date Data",importType: "LastDoneDate",columname: "LastDoneDate",columname1: "LastCounterValue",columname2: "Responsibility"
+      };
+    }
+
     const dialogRef = this.dialog.open(ImportDataComponent, {
       width: '500px',
-      header: 'Import Ship Component Master',
-      data: { modalTitle: "Ship Component Master", tablename: "tblShipComponentMaster", columname: "ShipComponentName", columname1: "ShipComponentCode" },
+      header: `Import ${modalData.modalTitle}`,
+      data: modalData
     });
+
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {
         this.loaddata(this.flag);
       }
     });
   }
+
+  ExportLastDoneDate() {
+  const vesselId = this.searchForm.controls.vesselId.value;
+   if (vesselId=='0') {
+    this.swal.error('Please select vessel');
+    return;
+  }
+  
+  this.shipmasterService.ExportLastDoneDate(vesselId)
+    .subscribe((data: any[]) => {
+
+      let workbook = new Workbook();
+      let worksheet = workbook.addWorksheet('Last Done Date Data');
+
+      worksheet.columns = [
+        { header: 'ShipComponentJobLinkId', key: 'ShipComponentJobLinkId', width: 25 },
+        { header: 'VesselName', key: 'VesselName', width: 20 },
+        { header: 'ShipComponentName', key: 'ShipComponentName', width: 25 },
+        { header: 'ShipComponentCode', key: 'ShipComponentCode', width: 22 },
+        { header: 'JobCode', key: 'JobCode', width: 20 },
+        { header: 'JobName', key: 'JobName', width: 20 },
+        { header: 'FrequencyType', key: 'FrequencyType', width: 15 },
+        { header: 'Frequency', key: 'Frequency', width: 15 },
+        { header: 'AlternateFrequencyType', key: 'AlternateFrequencyType', width: 15 },
+        { header: 'AlternateFrequency', key: 'AlternateFrequency', width: 15 },
+        { header: 'LastDoneDate', key: 'LastDoneDate', width: 20 },
+        { header: 'LastCounterValue', key: 'LastCounterValue', width: 20 },
+        { header: 'Responsibility', key: 'Responsibility', width: 20 },
+      ];
+
+    worksheet.eachRow({ includeEmpty: true }, function (row, rowNumber) {
+      row.eachCell(function (cell, colNumber) {
+        cell.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: { argb: '253b5b' }
+        }
+        cell.font = {
+          name: 'Calibri Light',
+          family: 2,
+          bold: false,
+          size: 12,
+          color: { argb: 'FFFFFF' }
+        }
+        cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } }
+        cell.alignment = {
+          vertical: 'middle', horizontal: 'centerContinuous'
+        }
+      });
+    });
+      data.forEach(x => {
+        worksheet.addRow({
+          ShipComponentJobLinkId: x.shipComponentJobLinkId,
+          VesselName: x.vesselName,
+          ShipComponentName: x.shipComponentName,
+          ShipComponentCode: x.shipComponentCode,
+          JobCode: x.jobCode,
+          JobName: x.jobName,
+          FrequencyType: x.frequencyType,
+          AlternateFrequencyType:x.alternateFrequencyType,
+          AlternateFrequency:x.alternateFrequency,
+          Frequency: x.frequency,
+          LastDoneDate: x.lastDoneDate? this.datePipe.transform(x.lastDoneDate, 'dd-MM-yyyy') : '',
+          LastCounterValue: x.lastCounterValue,
+          Responsibility:x.responsibility
+        });
+      });
+
+      this.autoAdjustColumnWidth(worksheet);
+      workbook.xlsx.writeBuffer().then((data) => {
+        let blob = new Blob([data], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        });
+        fs.saveAs(blob, 'Last_Done_Date_LoadSheet.xlsx');
+      });
+
+    });
+}
+
+
+autoAdjustColumnWidth(worksheet) {
+  worksheet.columns.forEach(column => {
+    let maxLength = 10;
+
+    column.eachCell({ includeEmpty: true }, cell => {
+      const columnLength = cell.value ? cell.value.toString().length : 0;
+      if (columnLength > maxLength) {
+        maxLength = columnLength;
+      }
+    });
+
+    column.width = maxLength + 2;
+  });
+}
+
+
   exportLoadSheet() {
     let workbook = new Workbook();
     let worksheet = workbook.addWorksheet('Ship PMS Master');

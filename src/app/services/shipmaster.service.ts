@@ -1772,5 +1772,30 @@ copyJobs(fromVessel: number, selectedSpares: any[], vesselId: number): Observabl
     httpOptions
   );
 }
+// copyShipComponents(vesselIds: string, type: string): Observable<any> {debugger
+//   return this.httpClient.post(
+//     `${this.linkurl}copyShipComponents?vesselIds=${vesselIds}&type=${type}`,
+//    { responseType: 'blob' }
+//   );
+// }
+
+copyShipComponents(vesselIds: string, type: string): Observable<Blob> {
+
+  const body = {
+    vesselIds,
+    type
+  };
+
+  return this.httpClient.post<Blob>(
+    `${this.linkurl}copyShipComponents`,
+    body,
+    { responseType: 'blob' as 'json' }
+  );
+}
+ExportLastDoneDate(vesselId: number) {
+  return this.httpClient.get<any[]>(
+    `${this.linkurl}GetLastDoneDateData?vesselId=${vesselId}`
+  );
+}
   //#endregion
 }
