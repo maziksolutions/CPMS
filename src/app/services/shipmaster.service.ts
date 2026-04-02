@@ -1772,6 +1772,14 @@ copyJobs(fromVessel: number, selectedSpares: any[], vesselId: number): Observabl
     httpOptions
   );
 }
+
+copyCounters(fromVessel: number, selectedCounters: any[], vesselId: number ): Observable<CopyComponentsResponse> {debugger
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyCounters/${fromVessel}/${vesselId}`, 
+    selectedCounters, 
+    httpOptions
+  );
+}
 // copyShipComponents(vesselIds: string, type: string): Observable<any> {debugger
 //   return this.httpClient.post(
 //     `${this.linkurl}copyShipComponents?vesselIds=${vesselIds}&type=${type}`,

@@ -35,7 +35,7 @@ export class CounterMasterComponent implements OnInit{
   rows: number = 200;
 
    first: number = 0;
-
+  selectedCounters: any[];copyCounterForm: FormGroup;
   constructor(private router: Router,public dialog: DialogService, private fb: FormBuilder,private userManagementService: UserManagementService,
     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private route: ActivatedRoute,
     private shipmasterService: ShipmasterService, private pmsgroupService: PmsgroupService,private vesselManagementService:VesselManagementService,private ngxUiLoaderService: NgxUiLoaderService) { }
@@ -68,7 +68,9 @@ export class CounterMasterComponent implements OnInit{
     excel: [''],
     vesselId:['0']
   });
-
+ this.copyCounterForm = this.fb.group({
+      vesselId: [0]
+    });
   if(this.targetLoc=='Vessel')
   {
   this.VesselId=environment.vesselId; 
@@ -348,4 +350,84 @@ getLink(Id) {
     this.loaddata(value); 
   }
 
+  copyDataPopup() {
+    var message = ""
+    var title = "";
+    message = "Data copied successfully.";
+    title = "you want to copy data."
+
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      this.selectedCounters = numSelected;
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          $("#copyDataModal").modal('show');
+          this.loadActiveVessels();
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+  }
+
+  closeCopyDataModal() {
+    $("#copyDataModal").modal('hide');
+    this.selection = [];
+    this.selectedCounters = [];
+  }
+
+  loadActiveVessels() {
+    this.shipmasterService.getActiveVessels(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data.filter(v => v.vesselId !== this.VesselId);
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  copyCounters() {
+    this.ngxUiLoaderService.start();
+
+    const fromVessel = this.VesselId;
+    const toVessel = this.copyCounterForm.controls.vesselId.value;
+
+    if (!toVessel || toVessel <= 0) {
+      this.ngxUiLoaderService.stop();
+      this.swal.error("Please select a valid target vessel.");
+      return;
+    }
+    this.shipmasterService.copyCounters(fromVessel, this.selectedCounters, toVessel).
+      subscribe({
+        next: (result) => {
+          this.ngxUiLoaderService.stop();
+          if (result.status) {
+            this.swal.success("Data copied successfully");
+            this.selection = [];
+            this.selectedCounters = [];
+            $("#copyDataModal").modal('hide');
+            this.loaddata(0);
+          } else {
+            this.swal.error(result.message || "Copy failed");
+          }
+        },
+        error: (err) => {
+          this.ngxUiLoaderService.stop();
+          console.error("CopyCounters error:", err);
+          this.swal.error("An error occurred while copying Counters.");
+        }
+      });
+  }
 }
