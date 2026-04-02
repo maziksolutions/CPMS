@@ -77,10 +77,10 @@ ImportPurchaseTemplates(formData: any): Observable<any> {
     responseType: 'blob' as 'json', observe: 'response' })
    .pipe(catchError(this.handleError));
 }
-ImportLastDoneDate(formData: FormData) {
-  return this.httpClient.post(`${this.linkurl}ImportLastDoneDate`, formData,{
+ImportLastDoneDate(formData: FormData,VesselId: number) {
+  return this.httpClient.post(`${this.linkurl}ImportLastDoneDate/${VesselId}`, formData,{
     responseType: 'blob' as 'json', observe: 'response'})
-    .pipe(catchError(this.handleError));
+    .pipe(catchError(this.handleError));    
 }
 //#region "Ship Classification Society"
 //Get unit data

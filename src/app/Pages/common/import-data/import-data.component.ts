@@ -16,14 +16,14 @@ export class ImportDataComponent implements OnInit{
   fileToUpload: File;fileUrl;shownote:string;
   importfrm: FormGroup;errormessage: string;
   FileName: string = "Choose file";
-  tablename : string; column :string;column1 :string;column2 :string;
+  tablename : string; column :string;column1 :string;column2 :string;VesselId:any;
   constructor(public dialogRef: DynamicDialogRef, public config: DynamicDialogConfig,
     private swal: SwalToastService,private sanitizer: DomSanitizer,private fb: FormBuilder,
     private unitmasterService: UnitmasterService, private importexcelservice :ImportExcelService,private exportExcelService: ExportExcelService,
     ) { }
 
    ngOnInit(): void {
-
+  this.VesselId = localStorage.getItem('searchVessel');
     this.tablename = this.config.data.tablename; this.column = this.config.data.columname;
     this.column2 = this.config.data.columname1;this.column1 = this.config.data.columname2;
     this.importfrm = this.fb.group({
@@ -419,7 +419,7 @@ if(response.data.length >0)
 
    else if (this.config.data.importType === "LastDoneDate") {
 
-  this.unitmasterService.ImportLastDoneDate(formData)
+  this.unitmasterService.ImportLastDoneDate(formData,this.VesselId)
     .subscribe(response => {
 
       const contentType = response.headers.get('content-type');
