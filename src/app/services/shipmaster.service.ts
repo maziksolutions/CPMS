@@ -504,6 +504,10 @@ export class ShipmasterService {
     return this.httpClient.get<any[]>(`${this.linkurl}GetCounterName/${status}/${componentId}`, httpOptions);
   }
 
+   GetCurrentCounter(status, counterId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetCurrentCounter/${status}/${counterId}`, httpOptions);
+  }
+
   GetCounterCompJobLinks(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
   }

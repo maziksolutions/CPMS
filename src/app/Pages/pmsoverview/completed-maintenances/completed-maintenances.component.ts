@@ -74,7 +74,7 @@ export class CompletedMaintenancesComponent implements OnInit {
   selectedStatus: number = 0;
 
 displayDialog: boolean = false;
-  HeaderName: string[] = ['VesselName', 'Job Number', 'Maintenance', 'Component', 'Parent Component', 'Planned Date', 'Frequency & Interval', 'Responsibility', 'Completion Date', 'Maintenance Type'];
+  HeaderName: string[] = ['VesselName', 'Job Number', 'Maintenance', 'Component', 'Parent Component', 'Planned Date', 'Frequency & Interval', 'Responsibility', 'Completion Date', 'Maintenance Type','Current Counter'];
 modifiycolumnList: any[];
 
   constructor(private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private fb: FormBuilder, private router: Router, private swal: SwalToastService, private pmsGroupService: PmsgroupService,
@@ -398,7 +398,7 @@ modifiycolumnList: any[];
       this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
       this.ngxUiLoaderService.start();
       this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())
-        .subscribe((response) => {
+        .subscribe((response) => {debugger
           this.flag = status;
           this.SearchPagination = 'No';
           this.SimplePagination = 'Yes';

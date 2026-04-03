@@ -46,6 +46,7 @@ export class JobCompletionComponent implements OnInit{
   isprocedureChecked: any = false;
 permitToWork:boolean=false;
   responsibilities: any;
+  CounterValue: any;
   reasons: any;  selectionattachment:any[];
   attachmentdataSource:any[];
   attachmentdownloaddataSource: any;
@@ -85,6 +86,7 @@ estScheduleDate:any;
 windowStart:any;
 windowEnd:any;
 nonRoutineValue:any;
+showCounterMessage:boolean=false;
 
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
@@ -276,6 +278,9 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
 
           this.checkOverDue(this.nextScheduleDate, this.estScheduleDate, this.windowStart, this.windowEnd, this.nonRoutineValue,new Date());
           this.loadCounterName(response.data.shipComponentJobLink?.shipComponentId);
+          if (response.data.shipComponentJobLink?.alternateFrequencyType === 'Hourly') {
+            this.loadCurrentCounterValue(response.data.shipComponentJobLink?.components?.counterId);
+          }
           this.ShipMaintenanceAttachment(response.data.shipMaintenanceMaster?.shipMaintenanceId);
 
 
@@ -464,7 +469,12 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
    // this.swal.error('Please select the Maintenance Cause.');
    // return;
  }
- if (this.isprocedureChecked == false) {
+ if (this.showCounterMessage == true) {
+   message += '-Please update counter first.\n';
+   // this.swal.error('Please select maintenance prodecure');
+   // return false;
+ }
+  if (this.isprocedureChecked == false) {
    message += '-Please select maintenance prodecure.\n';
    // this.swal.error('Please select maintenance prodecure');
    // return false;
@@ -974,6 +984,47 @@ let completionDate = new Date(compDate);
         (error) => {
           console.log(error);
         })
+  }
+   
+  loadCurrentCounterValue(counterId) {
+    this.shipmasterService.GetCurrentCounter(0, counterId)
+      .subscribe((response) => {
+
+        if (response.data && response.data.length > 0) {
+          const counterData = response.data[0];
+          const counterDate = new Date(counterData.counterUpdateDate);
+          const today = new Date();
+
+          if (
+            counterDate.getFullYear() === today.getFullYear() &&
+            counterDate.getMonth() === today.getMonth() &&
+            counterDate.getDate() === today.getDate()
+          ) {
+            this.CounterValue = counterData.currentCounter;
+            this.showCounterMessage = false;
+            this.workOrderForm.patchValue({
+              currentCounterValue: counterData.currentCounter
+            });
+            this.workOrderForm.get('currentCounterValue')?.disable();
+
+          } else {
+            this.showCounterMessage = true;
+            this.CounterValue = '';
+            this.workOrderForm.patchValue({
+              currentCounterValue: ''
+            });
+            this.workOrderForm.get('currentCounterValue')?.disable();
+          }
+
+        } else {
+          this.showCounterMessage = true;
+          this.CounterValue = '';
+          this.workOrderForm.patchValue({
+            currentCounterValue: ''
+          });
+          this.workOrderForm.get('currentCounterValue')?.disable();
+        }
+      });
   }
 
 
