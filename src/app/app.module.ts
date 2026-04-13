@@ -103,13 +103,12 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   ],
   providers: [
     ConfigServiceService,
-    // TokenMonitorService,
-    // {
-    //   provide: APP_INITIALIZER,
-    //   useFactory: appInitializerFn,
-    //   multi: true,
-    //   deps: [ConfigServiceService]
-    // },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: appInitializerFn,
+      multi: true,
+      deps: [ConfigServiceService]
+    },
     DatePipe,
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptorService, multi: true },
