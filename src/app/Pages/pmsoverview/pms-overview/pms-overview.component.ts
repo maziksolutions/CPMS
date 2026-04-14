@@ -1743,26 +1743,9 @@ else{
     modal.show();
   }
 
- copyDataPopup() {
-    var message = ""
-    var title = "";
-    message = "Data copied successfully.";
-    title = "you want to copy data."
-
-  Swal.fire({
-    title: 'Are you sure?',
-    text: title,
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Yes',
-    cancelButtonText: 'No'
-  }).then((result) => {
-
-    if (result.value) {
-      $("#copyCounterDataModal").modal('show');
-      this.loadActiveVessels();
-    }
-  });
+  copyDataPopup() {
+    $("#copyCounterDataModal").modal('show');
+    this.loadActiveVessels();
   }
 
     loadActiveVessels() {

@@ -87,7 +87,7 @@ estScheduleDate:any;
 windowStart:any;
 windowEnd:any;
 nonRoutineValue:any;
-showCounterMessage:boolean=false;
+showCounterMessage:boolean=false;isCounterOutOfRange: boolean = false;
 dueDateData:any;conterData:any;showReason = false;dateBefore:any;dateAfter:any;causeType:any;filteredCause:any;minCounter: number;maxCounter: number;
 
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
@@ -174,12 +174,10 @@ this.searchFormSpareParts = this.fb.group({
     .subscribe(val => {
       if (val !== null && val !== '') {
         const isValid = this.checkCounterValue(val);
-        if (!isValid) {
-          this.workOrderForm.get('currentCounterValue')?.setErrors({ outOfRange: true });
-        } else {
-          this.workOrderForm.get('currentCounterValue')?.setErrors(null);
-        }
-      }
+        this.isCounterOutOfRange = !isValid;  
+    } else {
+      this.isCounterOutOfRange = false;
+    }
     });
   }
 
