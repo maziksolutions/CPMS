@@ -1789,6 +1789,7 @@ copyCounterComponents(){
           this.ngxUiLoaderService.stop(); 
           if (result.status) {
             this.swal.success("Data copied successfully");
+            this.copyCounterComponentForm.reset();
             this.fromVessels = [];
             this.toVessels = [];
             $("#copyCounterDataModal").modal('hide');
