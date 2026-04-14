@@ -238,7 +238,9 @@ export class AddVesselComponent implements OnInit{
         syncthingAPIKey: [''],
         isParallelRun:[''],
         qhseActivated:[''],
-        isParallelEmail:['']
+        isParallelEmail:[''],
+        tsiPhone:[''],
+        tsiEmail: ['', Validators.email],
         
       });
       this.updateVesselForm = this.fb.group({

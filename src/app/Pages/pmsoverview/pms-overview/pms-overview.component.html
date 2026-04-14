@@ -98,7 +98,9 @@
                 
                 </a>
               </div>
-            </div>
+            </div>&nbsp;
+             <a *ngIf="this.targetLoc=='Office'" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Copy data" tooltipPosition="bottom" aria-label="" (click)="copyDataPopup()"><i
+                class="fas fa-solid fa-copy text-primary"></i></a>
 
             <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
               <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
@@ -2230,6 +2232,95 @@
 
         </div>
 
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="copyCounterDataModal" tabindex="-1" role="dialog"
+  aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg mt-6" role="document">
+    <div class="modal-content border-0">
+
+      <form [formGroup]="copyCounterComponentForm" (ngSubmit)="copyCounterComponents()">
+        <div class="modal-header">
+
+          <h5 class="modal-title font-medium-1 d-block w-100" id="changePassLabel">Copy Components
+            <br>
+            <div class="row g-2 mt-0">
+              <div class="col-lg">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="fromVessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="fromVessel" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="From Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-lg">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="toVessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="toVessel" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="To Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                  pTooltip="Save" tooltipPosition="bottom" aria-label="" type="submit"><i
+                    class="fas fa-save"></i></button>
+
+                <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                  title="" type="button" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""
+                  (click)="closeCopyDataModal()"><i class="fas fa-ban"></i></button>
+              </div>
+            </div>
+          </h5>
+
+        </div>
+
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="row">
+              <h6><b>Copy Options :</b></h6>
+              <p-radioButton value="Comps" formControlName="copyOption" label="Only Components"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Spares" formControlName="copyOption" label="Only Components + Linked Spares"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Jobs" formControlName="copyOption" label="Only Components + Linked Jobs"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Counters" formControlName="copyOption" label="Components + Linked Counters"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="All" formControlName="copyOption" label="Components + All Linked Data"
+                class="m-r-10"></p-radioButton>
+            </div>
+            <hr>
+          </div>
+        </div>
       </form>
     </div>
   </div>

@@ -1318,13 +1318,6 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                           </div>
                         </th>
-                        <th pSortableColumn="workOrderNo" pResizableColumn style="min-width: 80px !important;">
-                          <div class="p-d-flex p-jc-between p-ai-center">
-                            Work Order Number
-                            <!-- <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>-->
-                            <p-sortIcon field="workOrderNo"></p-sortIcon>
-                          </div>
-                        </th>
 
                         <th pSortableColumn="vesselName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
@@ -1361,6 +1354,18 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                             <p-sortIcon field="targetDate"></p-sortIcon>
                           </div>
                         </th>
+                        <th pSortableColumn="intervalSort" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Frequency & Interval
+                            <p-sortIcon field="intervalSort"></p-sortIcon>
+                          </div>
+                        </th>
+                         <th pSortableColumn="jsaCompleted" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            JSA Completed
+                            <p-sortIcon field="jsaCompleted"></p-sortIcon>
+                          </div>
+                        </th>
                         <th pSortableColumn="positionName" pResizableColumn>
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Responsibility
@@ -1387,9 +1392,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                             <i class="fas fa-clock font-13 m-r-5  overdue"></i> </span>
                           <!-- <span *ngIf="item.includes('-')" pTooltip="{{item}}" tooltipPosition="bottom">{{item}}</span> -->
                         </td>
-                        <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom">
+                        <!-- <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom">
                           {{data.workOrderNo}}
-                        </td>
+                        </td> -->
                         <td>
                           {{data.vesselName}}
                         </td>
@@ -1408,6 +1413,14 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                         </td>
                         <td>
                           {{data.targetDate | date:'dd-MMM-yyyy'}}
+                        </td>
+                         <td>
+                          {{data.frequency>0?(data.frequency+' '+data.frequencyType):''}} {{(data.frequency>0 &&
+                          data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+'
+                          '+data.alternateFrequencyType):''}}
+                        </td>
+                        <td>
+                        {{ data.jsaFilled == null ? 'No' : 'Yes' }}
                         </td>
                         <td>
                           <span>{{data.positionName }}</span>

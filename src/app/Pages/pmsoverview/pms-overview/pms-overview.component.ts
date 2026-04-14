@@ -18,7 +18,7 @@ import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
 
 import { saveAs } from 'file-saver';
-declare let $: any;
+declare let  Swal, $: any;
 @Component({
   selector: 'app-pms-overview',
   templateUrl: './pms-overview.component.html',
@@ -107,7 +107,7 @@ export class PmsOverviewComponent implements OnInit {
   SearchPagination: string;
   inventoryTypes: any;
   FleetId: string | null;
-  checkFlag: boolean = false; sepTotal: number = 0;
+  checkFlag: boolean = false; sepTotal: number = 0;copyCounterComponentForm: FormGroup;toVessels:any;fromVessels:any;
   selectedOption: string | null = null; vesselsName: any;vesselss: any;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService,
@@ -207,6 +207,11 @@ export class PmsOverviewComponent implements OnInit {
       componentCodesss: [''],
       componentTypesss: [''],
       categoriesss: [''],
+    });
+      this.copyCounterComponentForm = this.fb.group({
+      fromVessel: [''],
+      toVessel: [''],
+      copyOption: ['All']
     });
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -1736,6 +1741,93 @@ else{
     const modal = new (window as any).bootstrap.Modal(
       document.getElementById('copyDataModal'));
     modal.show();
+  }
+
+ copyDataPopup() {
+    var message = ""
+    var title = "";
+    message = "Data copied successfully.";
+    title = "you want to copy data."
+
+  Swal.fire({
+    title: 'Are you sure?',
+    text: title,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes',
+    cancelButtonText: 'No'
+  }).then((result) => {
+
+    if (result.value) {
+      $("#copyCounterDataModal").modal('show');
+      this.loadActiveVessels();
+    }
+  });
+  }
+
+    loadActiveVessels() {
+    this.shipmasterService.getActiveVesselsWithComponentsandWithoutComponents(0)
+      .subscribe((response) => {
+        if (response.status) {
+         const vessels = response.data.filter(v => v.vesselId !== this.VesselId);
+         this.fromVessels = vessels.filter(v => v.hasComponents);
+         this.toVessels   = vessels.filter(v => !v.hasComponents);
+      } else {
+        this.fromVessels = [];
+        this.toVessels = [];
+      }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+copyCounterComponents(){
+ this.ngxUiLoaderService.start();
+
+  const fromVessel = this.copyCounterComponentForm.controls.fromVessel.value;
+  const toVessel = this.copyCounterComponentForm.controls.toVessel.value;
+  const copyOption = this.copyCounterComponentForm.controls.copyOption.value;
+
+  if (!fromVessel || fromVessel <= 0) {
+    this.ngxUiLoaderService.stop();
+    this.swal.error("Please select From Vessel.");
+    return;
+  }
+
+  if (!toVessel || toVessel <= 0) {
+    this.ngxUiLoaderService.stop();
+    this.swal.error("Please select To Vessel.");
+    return;
+  }
+     this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption)
+      .subscribe({
+        next: (result) => {
+          this.ngxUiLoaderService.stop(); 
+          if (result.status) {
+            this.swal.success("Data copied successfully");
+            this.fromVessels = [];
+            this.toVessels = [];
+            $("#copyCounterDataModal").modal('hide');
+            // this.loaddata(0);
+          } else {
+            this.swal.error(result.message || "Copy failed");
+          }
+        },
+        error: (err) => {
+          this.ngxUiLoaderService.stop(); 
+          console.error("CopyComponents error:", err);
+          this.swal.error("An error occurred while copying components.");
+        }
+      });
+}
+
+
+  closeCopyDataModal() {
+    this.copyCounterComponentForm.reset();
+    $("#copyCounterDataModal").modal('hide');
+    this.fromVessels = [];
+    this.toVessels = [];
   }
 
 }

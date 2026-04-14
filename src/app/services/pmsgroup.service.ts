@@ -538,6 +538,10 @@ export class PmsgroupService {
     return this.httpClient.get<any[]>(`${this.linkurl}causes/${status}`, httpOptions)
       .pipe(catchError(this.handleError));;
   }
+   getType(status): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getType/${status}`, httpOptions)
+      .pipe(catchError(this.handleError));;
+  }
 
 
   Filtercauses(formData): Observable<any> {
