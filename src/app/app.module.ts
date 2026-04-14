@@ -103,7 +103,6 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   ],
   providers: [
     ConfigServiceService,
-    TokenMonitorService,
     {
       provide: APP_INITIALIZER,
       useFactory: appInitializerFn,
