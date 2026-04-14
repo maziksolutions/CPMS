@@ -9,7 +9,6 @@ export class ConfigServiceService {
 private configuration: any;
 
   constructor( private httpClient: HttpClient) { }
-
   setConfig() : Promise<any>{
     return this.httpClient
       .get('/assets/app-config.json')
@@ -19,8 +18,11 @@ private configuration: any;
         Object.assign(environment, this.configuration);
       });
   }
+get apiUrl(): string {
+  return this.configuration?.apiurl;
+}
 
-  readConfig() {
+readConfig() {
     return this.configuration;
-  }
+}
 }
