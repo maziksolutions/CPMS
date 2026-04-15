@@ -1,21 +1,17 @@
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
-import { JwtHelperService } from '@auth0/angular-jwt';
-import { Observable, throwError } from 'rxjs';
-import { catchError, switchMap } from 'rxjs/operators';
-import { Keys } from 'src/app/Pages/Shared/localKeys';
-import { TokenRefreshService } from '../Auth/token-refresh.service';
-
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Router } from "@angular/router";
+import { TokenRefreshService } from "../Auth/token-refresh.service";
+import { catchError, Observable, switchMap, throwError } from "rxjs";
+import { Keys } from "src/app/Pages/Shared/localKeys";
 
 @Injectable()
 export class AuthInterceptorService implements HttpInterceptor {
 
-    private logoutTriggered = false;
+    private isRefreshing = false;
 
     constructor(
         private router: Router,
-        private jwtHelper: JwtHelperService,
         private tokenRefreshService: TokenRefreshService
     ) { }
 
@@ -27,12 +23,6 @@ export class AuthInterceptorService implements HttpInterceptor {
 
         const token = localStorage.getItem(Keys.token);
 
-
-        if (token && this.isTokenExpiringSoon(token)) {
-            return this.refreshAndRetry(req, next);
-        }
-
-
         if (token) {
             req = this.addToken(req, token);
         }
@@ -41,22 +31,22 @@ export class AuthInterceptorService implements HttpInterceptor {
             catchError(err => {
 
                 if (err.status === 401) {
-                    return this.refreshAndRetry(req, next);
+                    return this.handle401(req, next);
                 }
+
                 return throwError(() => err);
             })
         );
     }
 
+    private handle401(req: HttpRequest<any>, next: HttpHandler) {
 
-
-    private refreshAndRetry(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
         return this.tokenRefreshService.refresh().pipe(
-            switchMap(token => next.handle(this.addToken(req, token))),
+            switchMap(newToken => {
+                return next.handle(this.addToken(req, newToken));
+            }),
             catchError(err => {
-                if (err.status === 401 || err.status === 403) {
-                    this.logout();
-                }
+                this.logout();
                 return throwError(() => err);
             })
         );
@@ -68,17 +58,8 @@ export class AuthInterceptorService implements HttpInterceptor {
         });
     }
 
-    private logout(): void {
-        if (this.logoutTriggered) return;
-        this.logoutTriggered = true;
+    private logout() {
         localStorage.removeItem(Keys.token);
         this.router.navigate(['/login']);
-    }
-
-    private isTokenExpiringSoon(token: string): boolean {
-        const exp = this.jwtHelper.getTokenExpirationDate(token);
-        if (!exp) return true;
-        const diffSeconds = (exp.getTime() - Date.now()) / 1000;
-        return diffSeconds < 10;
     }
 }
