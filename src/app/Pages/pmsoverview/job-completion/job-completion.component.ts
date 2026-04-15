@@ -10,6 +10,7 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { environment } from 'src/environments/environment';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 declare let Swal, $: any;
 @Component({
   selector: 'app-job-completion',
@@ -44,8 +45,9 @@ export class JobCompletionComponent implements OnInit{
   dataSpareSource: any[];
   isResaonCheck: any = false;
   isprocedureChecked: any = false;
-
+permitToWork:boolean=false;
   responsibilities: any;
+  CounterValue: any;
   reasons: any;  selectionattachment:any[];
   attachmentdataSource:any[];
   attachmentdownloaddataSource: any;
@@ -85,6 +87,8 @@ estScheduleDate:any;
 windowStart:any;
 windowEnd:any;
 nonRoutineValue:any;
+showCounterMessage:boolean=false;isCounterOutOfRange: boolean = false;
+dueDateData:any;conterData:any;showReason = false;dateBefore:any;dateAfter:any;causeType:any;filteredCause:any;minCounter: number;maxCounter: number;
 
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
     private fb: FormBuilder, private unitmasterService: UnitmasterService, private pmsGroupService: PmsgroupService,
@@ -115,6 +119,8 @@ nonRoutineValue:any;
       completionRemarks: [''],
       overDueRemarks: [''],
       workOrderStatus: [''],
+      unplannedReason:[''],
+      maintenanceType:['']
     });
 
     this.attachmentfrm = this.fb.group({
@@ -151,6 +157,7 @@ this.searchFormSpareParts = this.fb.group({
     // this.loadReference();
     
     this.loadCause();
+    this.loadType();
     this.loadCompCondition();
     this.loadResponsibility();
     this.loadReasonMaster();
@@ -159,6 +166,19 @@ this.searchFormSpareParts = this.fb.group({
     this.loadattachment(0);
     this.fillattachmenttype();
     // this.downloadLoadAttachment();
+     this.workOrderForm.get('currentCounterValue')?.valueChanges
+    .pipe(
+      debounceTime(500),
+      distinctUntilChanged() 
+    )
+    .subscribe(val => {
+      if (val !== null && val !== '') {
+        const isValid = this.checkCounterValue(val);
+        this.isCounterOutOfRange = !isValid;  
+    } else {
+      this.isCounterOutOfRange = false;
+    }
+    });
   }
 
   get afm() { return this.attachmentfrm.controls };
@@ -215,12 +235,35 @@ get spfm() { return this.searchFormSpareParts.controls }
         this.compConditions = response.data;
       })
   }
+
   loadCause() {
     this.pmsGroupService.getCauses(0)
       .subscribe(response => {
         this.cause = response.data;
+        this.filteredCause = this.cause;
       })
   }
+
+  loadType() {
+    this.pmsGroupService.getType(0)
+      .subscribe(response => {
+        this.causeType = response.data;
+
+        if (this.showReason) {
+          const unplanned = this.causeType.find(x => x.toLowerCase() === 'unplanned');
+          if (unplanned) {
+            this.workOrderForm.patchValue({
+              maintenanceType: unplanned
+            });
+             this.loadCauseByType(unplanned);
+          }
+        }
+      });
+  }
+
+  loadCauseByType(type: string) {
+  this.filteredCause = this.cause.filter(x => x.type === type);
+}
 
   loadResponsibility() {
     this.userManagementService.getUserPostions(0)
@@ -245,6 +288,8 @@ get spfm() { return this.searchFormSpareParts.controls }
           if (counterDetails > 0) this.isCounterBased = true;
           else this.isCounterBased = false;
           this.workOrderDetails = response.data;
+          console.log(this.workOrderDetails)
+          this.permitToWork = this.workOrderDetails.shipMaintenanceMaster.permitToWork;
           this.alternateFrequencyType =  this.workOrderDetails.shipComponentJobLink.alternateFrequencyType;
           this.frequencyType = this.workOrderDetails.shipComponentJobLink.frequencyType;
           this.workOrderStatus = this.workOrderDetails.workOrderStatus;
@@ -274,6 +319,11 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
 
           this.checkOverDue(this.nextScheduleDate, this.estScheduleDate, this.windowStart, this.windowEnd, this.nonRoutineValue,new Date());
           this.loadCounterName(response.data.shipComponentJobLink?.shipComponentId);
+          if (response.data.shipComponentJobLink?.alternateFrequencyType === 'Hourly') {
+            this.loadCurrentCounterValue(response.data.shipComponentJobLink?.components?.counterId);
+          }
+          this.loadDueDate(response.data.shipComponentJobLink?.shipComponentJobLinkId)
+          this.loadCounterData(response.data.shipComponentJobLink?.components?.counterId)
           this.ShipMaintenanceAttachment(response.data.shipMaintenanceMaster?.shipMaintenanceId);
 
 
@@ -424,9 +474,11 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
         })
   }
   onSubmit() {
-    // debugger
-    // this.loader.start();
+  // this.loader.start();
   var message = "";
+  if (this.showCounterMessage == false) {
+   message += '-Please update counter first.\n';
+ }
  if(this.fm.componentConditionId.value=='' ){
    $("#componentCondition").addClass('ng-invalid');
    message += '-Please select the component condition.\n';
@@ -462,7 +514,17 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
    // this.swal.error('Please select the Maintenance Cause.');
    // return;
  }
- if (this.isprocedureChecked == false) {
+ 
+ if (this.showReason && !this.fm.unplannedReason.value) {
+  message += '-Please enter unplanned reason for job completion.\n';
+}
+
+ if (this.isCounterBased > 0 && this.fm.currentCounterValue.value) {
+   if (!this.checkCounterValue(this.fm.currentCounterValue.value)) {
+     message += `-Please fill counter reading between ${this.minCounter} and ${this.maxCounter}.\n`;
+   }
+ }
+  if (this.isprocedureChecked == false) {
    message += '-Please select maintenance prodecure.\n';
    // this.swal.error('Please select maintenance prodecure');
    // return false;
@@ -476,7 +538,6 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
   this.swal.error(message.replace("\n", "<br>"));
    return;
  }
-
  if((this.alternateFrequencyType=='Hourly' || this.frequencyType=='Hourly') && (this.alternateFrequencyType!='Monthly' || this.frequencyType!='Monthly') && (this.fm.lastCounterValue.value>this.fm.currentCounterValue.value)){
 this.swal.error('Please enter a value for “Current Counter Reading” that is greater than the “Last Counter Reading.');
 return;
@@ -535,56 +596,63 @@ return;
       });
   }
 
-  checkAttachments() {
-    if (this.isprocedureChecked == false) {
-      this.swal.error('Please select maintenance prodecure');
-      return false;
-    }
-    if (this.isResaonCheck == false && this.status == 'OverDue') {
-      this.swal.error('Please select overdue reason.');
-      return false;
-    }
+checkAttachments() {
 
-    if (this.RiskAssessmentToggle == true || this.RARequiredToggle == true || this.SafetyToggle == true || this.TechFormToggle == true || this.CompanyApprovalToggle == true || this.IsPhotoMandatoryToggle == true || this.ManagementOfChangeAttachment == true) {
-      if (this.attachmentdataSource.length > 0) {
-        if ((this.RiskAssessmentToggle == true || this.RARequiredToggle == true) && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('risk asses')).length <= 0) {
-          this.swal.error('Please attach risk assessment form.');
-          return false;
-        }
-        // if (this.RARequiredToggle == true && this.attachmentdataSource.data.filter(x => x.attachmentTypeName.toString().toLowerCase() == 'risk assesment').length <= 0) {
-        //   this.swal.error('Please attach risk assesment form.');
-        //   return false;
-        // }
-        if (this.SafetyToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('safety checklist')).length <= 0) {
-          this.swal.error('Please attach safety checklist form.');
-          return false;
-        }
-        if (this.TechFormToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('tech form')).length <= 0) {
-          this.swal.error('Please attach tech form.');
-          return false;
-        }
-        if (this.CompanyApprovalToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('company approval')).length <= 0) {
-          this.swal.error('Please attach company approval.');
-          return false;
-        }
-        if (this.IsPhotoMandatoryToggle == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('photos')).length <= 0) {
-          this.swal.error('Please attach photos.');
-          return false;
-        }
-        if (this.ManagementOfChangeAttachment == true && this.attachmentdataSource.filter(x => x.attachmentTypeName.toString().toLowerCase().includes('management of change')).length <= 0) {
-          this.swal.error('Please attach management of change attachment');
-          return false;
-        }
-      }
-      else {
-        this.swal.error('Attachments not added.');
-        return false;
-      }
-    }
-    return true;
+  if (!this.isprocedureChecked) {
+    this.swal.error('Please select maintenance procedure');
+    return false;
   }
 
+  if (!this.isResaonCheck && this.status === 'OverDue') {
+    this.swal.error('Please select overdue reason.');
+    return false;
+  }
 
+  const missingItems: string[] = [];
+
+  const hasAttachment = (keyword: string) => {
+    return this.attachmentdataSource?.some(x =>
+      x.attachmentTypeName?.toLowerCase().includes(keyword)
+    );
+  };
+
+  // Check required attachments
+  if ((this.RiskAssessmentToggle || this.RARequiredToggle) && !hasAttachment('risk asses')) {
+    missingItems.push('Risk Assessment');
+  }
+
+  if (this.SafetyToggle && !hasAttachment('safety checklist')) {
+    missingItems.push('Safety Checklist');
+  }
+
+  if (this.TechFormToggle && !hasAttachment('tech form')) {
+    missingItems.push('Tech Form');
+  }
+
+  if (this.CompanyApprovalToggle && !hasAttachment('company approval')) {
+    missingItems.push('Company Approval');
+  }
+
+  if (this.IsPhotoMandatoryToggle && !hasAttachment('photo')) {
+    missingItems.push('Photograph');
+  }
+
+  if (this.permitToWork && !hasAttachment('permit to work')) {
+    missingItems.push('Work Permit');
+  }
+
+  if (this.ManagementOfChangeAttachment && !hasAttachment('management of change')) {
+    missingItems.push('Management of Change');
+  }
+
+  // Final validation
+  if (missingItems.length > 0) {
+    this.swal.error(`Please attach ${missingItems.join(', ')}.`);
+    return false;
+  }
+
+  return true;
+}
 
   Deleteattachment() {
     var message = ""
@@ -966,6 +1034,196 @@ let completionDate = new Date(compDate);
         (error) => {
           console.log(error);
         })
+  }
+  
+  loadDueDate(ShipComponentJobLinkId) {
+    this.shipmasterService.GetDuedate(0, ShipComponentJobLinkId)
+      .subscribe((response) => {
+        this.dueDateData = response.data;
+         this.checkDue(this.dueDateData[0].nextScheduleDate,this.dueDateData[0].estScheduleDate,this.dueDateData[0].windowStart,this.dueDateData[0].windowEnd);
+      }
+      )
+  }
+
+  loadCounterData(counterId) {
+    this.shipmasterService.GetCounterData(0, counterId)
+      .subscribe((response) => {
+        this.conterData = response.data;
+        if (this.workOrderForm.get('completionDate')?.value) {
+          this.checkCounterRange(this.workOrderForm.get('completionDate')?.value);
+        }
+      }
+      )
+  }
+
+  checkDue(nextScheduleDate, estScheduleDate, windowStart, windowEnd) {
+    const today = new Date();
+    const dateOnly = today.toLocaleDateString('en-CA');
+    var next=(nextScheduleDate==null?null: new Date(nextScheduleDate).toLocaleDateString('en-CA'));
+    var est=(estScheduleDate==null?null:new Date(estScheduleDate).toLocaleDateString('en-CA'));
+  
+      if (windowStart != null) {
+        var dateBefore;
+        var dateAfter
+  
+        if (next != null && est != null) {
+          if (next > est) {
+            dateBefore = moment(new Date(est)).add(-windowStart, 'd');
+            dateAfter = moment(new Date(est)).add(windowEnd, 'd');
+            if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly))
+              return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+            else if (new Date(dateAfter) < new Date(dateOnly)) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+  
+            else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          }
+          else {
+            dateBefore = moment(new Date(next)).add(-windowStart, 'd');
+            dateAfter = moment(new Date(next)).add(windowEnd, 'd');
+  
+            if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly)) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+            else if (new Date(dateAfter) < new Date(dateOnly)) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+            else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          }
+        }
+        else if (next != null && est == null) {
+          dateBefore = moment(new Date(next)).add(-windowStart, 'd');
+          dateAfter = moment(new Date(next)).add(windowEnd, 'd');
+          this.dateBefore = dateBefore;
+          this.dateAfter = dateAfter;
+  
+          if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly))
+            return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          else if (new Date(dateAfter) < new Date(dateOnly)) {
+            return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+  
+          }
+          else {
+            return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          }
+        }
+        else if (next == null && est != null) {
+          dateBefore = moment(new Date(est)).add(-windowStart, 'd');
+          dateAfter = moment(new Date(est)).add(windowEnd, 'd');
+          this.dateBefore = dateBefore;
+          this.dateAfter = dateAfter;
+  
+          if (new Date(dateAfter) >= new Date(dateOnly) && new Date(dateBefore) <= new Date(dateOnly)) return new Array('Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+          else if (new Date(dateAfter) < new Date(dateOnly)) return new Array('OverDue', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+  
+          else return new Array('Not Due', dateBefore.format('DD.MMM.YYYY') + ' - ' + dateAfter.format('DD.MMM.YYYY'));
+        }
+      }
+    }
+
+  checkCompletion(compDate) {
+    const completionDate = new Date(compDate);
+    if (completionDate >= this.dateBefore && completionDate <= this.dateAfter) {
+      this.showReason = false;
+      this.workOrderForm.patchValue({
+        maintenanceType: '',
+        // currentCounterValue:''
+      });
+      this.filteredCause = this.cause;
+    }
+    else {
+      this.showReason = true;
+      this.loadType();
+    }
+  }
+
+//   checkCounterRange(completionDate: string) {
+//   const compDate = new Date(completionDate);
+
+//   for (let i = 0; i < this.conterData.length - 1; i++) {
+//     const start = new Date(this.conterData[i].counterUpdateDate);
+//     const end = new Date(this.conterData[i + 1].counterUpdateDate);
+//     if (compDate >= start && compDate <= end) {
+//       this.minCounter = this.conterData[i].currentCounter;
+//       this.maxCounter = this.conterData[i + 1].currentCounter;
+//       break;
+//     }
+//   }
+// }
+checkCounterRange(completionDate: string) {
+  if (!completionDate || !this.conterData || this.conterData.length === 0) {
+    return;
+  }
+
+  const compDate = new Date(completionDate);
+  compDate.setHours(0, 0, 0, 0);
+
+  for (let i = 0; i < this.conterData.length - 1; i++) {
+    const start = new Date(this.conterData[i].counterUpdateDate);
+    const end = new Date(this.conterData[i + 1].counterUpdateDate);
+    
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    
+    if (compDate >= start && compDate <= end) {
+      this.minCounter = this.conterData[i].currentCounter;
+      this.maxCounter = this.conterData[i + 1].currentCounter;
+      return; 
+    }
+  }
+  
+  if (this.conterData.length > 0) {
+    const firstDate = new Date(this.conterData[0].counterUpdateDate);
+    firstDate.setHours(0, 0, 0, 0);
+    
+    if (compDate < firstDate) {
+      this.minCounter = 0;
+      this.maxCounter = this.conterData[0].currentCounter;
+    }
+  }
+}
+
+checkCounterValue(value: number): boolean { 
+  const counter = Number(value);
+  if (counter < this.minCounter || counter > this.maxCounter) {
+    return false;
+  }
+  return true;
+}
+
+  loadCurrentCounterValue(counterId) {
+    this.shipmasterService.GetCurrentCounter(0, counterId)
+      .subscribe((response) => {
+
+        if (response.data && response.data.length > 0) {
+          const counterData = response.data[0];
+          const counterDate = new Date(counterData.counterUpdateDate);
+          const today = new Date();
+
+          if (
+            counterDate.getFullYear() === today.getFullYear() &&
+            counterDate.getMonth() === today.getMonth() &&
+            counterDate.getDate() === today.getDate()
+          ) {
+            this.CounterValue = counterData.currentCounter;
+            this.showCounterMessage = true;
+            this.workOrderForm.patchValue({
+              currentCounterValue: counterData.currentCounter
+            });
+            // this.workOrderForm.get('currentCounterValue')?.disable();
+
+          } else {
+            this.showCounterMessage = false;
+            this.CounterValue = '';
+            this.workOrderForm.patchValue({
+              currentCounterValue: ''
+            });
+            // this.workOrderForm.get('currentCounterValue')?.disable();
+          }
+
+        } else {
+          this.showCounterMessage = false;
+          this.CounterValue = '';
+          this.workOrderForm.patchValue({
+            currentCounterValue: ''
+          });
+          // this.workOrderForm.get('currentCounterValue')?.disable();
+        }
+      });
   }
 
 

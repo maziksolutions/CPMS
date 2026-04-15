@@ -18,7 +18,7 @@ import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
 
 import { saveAs } from 'file-saver';
-declare let $: any;
+declare let  Swal, $: any;
 @Component({
   selector: 'app-pms-overview',
   templateUrl: './pms-overview.component.html',
@@ -103,11 +103,12 @@ export class PmsOverviewComponent implements OnInit {
   fullVesselList: any;
   CompletedId: number;
   defaultFleetId: any;
-  vesselName: string; isMultiSelectDisable: boolean; selectedVessel: string[] = [];
+  vesselName: string; isMultiSelectDisable: boolean; selectedVessel: any[] = [];
   SearchPagination: string;
   inventoryTypes: any;
   FleetId: string | null;
-  checkFlag: boolean = false; sepTotal: number = 0;
+  checkFlag: boolean = false; sepTotal: number = 0;copyCounterComponentForm: FormGroup;toVessels:any;fromVessels:any;
+  selectedOption: string | null = null; vesselsName: any;vesselss: any;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
     private unitmasterService: UnitmasterService,
     private pmsHierarchyService: PMSHierarchyService,
@@ -206,6 +207,11 @@ export class PmsOverviewComponent implements OnInit {
       componentCodesss: [''],
       componentTypesss: [''],
       categoriesss: [''],
+    });
+      this.copyCounterComponentForm = this.fb.group({
+      fromVessel: [''],
+      toVessel: [''],
+      copyOption: ['All']
     });
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -778,21 +784,35 @@ loadShipComponentList(id, type) {
   this.FetchComponentData(null);
 }
 
-  loadVessels() {
+  // loadVessels() {
+  //   this.vesselManagementService.getVessels(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         if (this.VesselId > 0) {
+  //           this.vessels = response.data.filter(x => x.vesselId == this.VesselId);
+  //           this.fullVesselList = response.data;
+  //         }
+  //         else {
+  //           this.vessels = response.data;
+
+  //         }
+  //         // else {
+  //         //   this.vessels = [];
+  //         //   this.fullVesselList=[];
+  //       }
+  //     },
+  //       (error) => {
+  //         console.log(error);
+  //       })
+  // }
+   loadVessels() {
     this.vesselManagementService.getVessels(0)
       .subscribe((response) => {
         if (response.status) {
-          if (this.VesselId > 0) {
-            this.vessels = response.data.filter(x => x.vesselId == this.VesselId);
-            this.fullVesselList = response.data;
-          }
-          else {
-            this.vessels = response.data;
-
-          }
-          // else {
-          //   this.vessels = [];
-          //   this.fullVesselList=[];
+          this.vesselss = response.data;
+          this.vesselsName = response.data.vesselName;
+        } else {
+          this.vesselss = [];
         }
       },
         (error) => {
@@ -1661,5 +1681,137 @@ else{
       });
 }
 
+  onChange(value: string) {
+    if (this.selectedOption === value) {
+      this.selectedOption = null;
+    } else {
+      this.selectedOption = value;
+    }
+  }
+
+  copyComponents() {
+    if (!this.selectedVessel || this.selectedVessel.length === 0) {
+      this.swal.error('Please select vessel');
+      return;
+    }
+
+    if (!this.selectedOption) {
+      this.swal.error('Please select Type');
+      return;
+    }
+
+    const vesselIds = this.selectedVessel.toString();
+    this.ngxUiLoaderService.start();
+
+    this.shipmasterService.copyShipComponents(vesselIds, this.selectedOption)
+      .subscribe((data: Blob) => {
+
+        const blob = new Blob([data], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "ShipData.xlsx";
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+
+        const modal = document.getElementById('copyDataModal');
+        this.resetSelection();
+        const modalInstance = (window as any).bootstrap.Modal.getInstance(modal);
+        modalInstance.hide();
+
+        this.ngxUiLoaderService.stop();
+      },
+        (error) => {
+          this.ngxUiLoaderService.stop();
+          this.swal.error('Something went wrong');
+        }
+      );
+  }
+
+  resetSelection() {
+    this.selectedVessel = [];
+    this.selectedOption = null;
+  }
+
+  openCopyModal() {
+    const modal = new (window as any).bootstrap.Modal(
+      document.getElementById('copyDataModal'));
+    modal.show();
+  }
+
+  copyDataPopup() {
+    $("#copyCounterDataModal").modal('show');
+    this.loadActiveVessels();
+  }
+
+    loadActiveVessels() {
+    this.shipmasterService.getActiveVesselsWithComponentsandWithoutComponents(0)
+      .subscribe((response) => {
+        if (response.status) {
+         const vessels = response.data.filter(v => v.vesselId !== this.VesselId);
+         this.fromVessels = vessels.filter(v => v.hasComponents);
+         this.toVessels   = vessels.filter(v => !v.hasComponents);
+      } else {
+        this.fromVessels = [];
+        this.toVessels = [];
+      }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+copyCounterComponents(){
+ this.ngxUiLoaderService.start();
+
+  const fromVessel = this.copyCounterComponentForm.controls.fromVessel.value;
+  const toVessel = this.copyCounterComponentForm.controls.toVessel.value;
+  const copyOption = this.copyCounterComponentForm.controls.copyOption.value;
+
+  if (!fromVessel || fromVessel <= 0) {
+    this.ngxUiLoaderService.stop();
+    this.swal.error("Please select From Vessel.");
+    return;
+  }
+
+  if (!toVessel || toVessel <= 0) {
+    this.ngxUiLoaderService.stop();
+    this.swal.error("Please select To Vessel.");
+    return;
+  }
+     this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption)
+      .subscribe({
+        next: (result) => {
+          this.ngxUiLoaderService.stop(); 
+          if (result.status) {
+            this.swal.success("Data copied successfully");
+            this.copyCounterComponentForm.reset();
+            this.fromVessels = [];
+            this.toVessels = [];
+            $("#copyCounterDataModal").modal('hide');
+            // this.loaddata(0);
+          } else {
+            this.swal.error(result.message || "Copy failed");
+          }
+        },
+        error: (err) => {
+          this.ngxUiLoaderService.stop(); 
+          console.error("CopyComponents error:", err);
+          this.swal.error("An error occurred while copying components.");
+        }
+      });
+}
+
+
+  closeCopyDataModal() {
+    this.copyCounterComponentForm.reset();
+    $("#copyCounterDataModal").modal('hide');
+    this.fromVessels = [];
+    this.toVessels = [];
+  }
 
 }

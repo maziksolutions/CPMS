@@ -238,7 +238,9 @@ export class AddVesselComponent implements OnInit{
         syncthingAPIKey: [''],
         isParallelRun:[''],
         qhseActivated:[''],
-        isParallelEmail:['']
+        isParallelEmail:[''],
+        tsiPhone:[''],
+        tsiEmail: ['', Validators.email],
         
       });
       this.updateVesselForm = this.fb.group({
@@ -551,6 +553,7 @@ export class AddVesselComponent implements OnInit{
     // (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.vesselManagementService.getVesselById(id)
       .subscribe((response) => {
+        console.log(response.data) ;
         if (response.status) {
           if (response.data.moduleAccess != null) {
             this.selectedAccessModules = response.data.moduleAccess.split(',');
@@ -562,6 +565,7 @@ export class AddVesselComponent implements OnInit{
           this.addVesselForm.patchValue(response.data);
           this.updateVesselForm.patchValue(response.data);
           this.pkey = response.data.vesselId;
+          this.addVesselForm.controls.delivery.setValue(response.data.delivery != null ? response.data.delivery.split('T')[0] : '');
 this.addVesselForm.controls.takeoverDate.setValue(response.data.takeoverDate != null ? response.data.takeoverDate.split('T')[0] : '');
 this.addVesselForm.controls.handoverDate.setValue(response.data.handoverDate != null ? response.data.handoverDate.split('T')[0] : '');
         }

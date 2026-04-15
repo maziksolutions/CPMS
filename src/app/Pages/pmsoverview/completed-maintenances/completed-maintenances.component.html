@@ -152,6 +152,13 @@
               <p-sortIcon field="nonRoutine"></p-sortIcon>
             </div>
           </th>
+          <th pSortableColumn="nonRoutine" pResizableColumn *ngIf="isColumnVisible('Current Counter')">
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Counter Reading
+              <!-- <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter> -->
+              <p-sortIcon field="nonRoutine"></p-sortIcon>
+            </div>
+          </th>
 
         </tr>
       </ng-template>
@@ -202,6 +209,9 @@
           </td>
           <td *ngIf="isColumnVisible('Maintenance Type')">
             {{data.nonRoutine!=true?'Routine':'Non-Routine'}}
+          </td>
+           <td *ngIf="isColumnVisible('Current Counter')">
+            {{data.currentCounter}}
           </td>
 
         </tr>

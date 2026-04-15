@@ -89,8 +89,18 @@
                     <span> &nbsp;Consolidated Overdue Report</span>
                   </p>
                 </a>
+                <a class="dropdown-item" type="button" (click)="openCopyModal()">
+                
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                    <span> &nbsp;Export Vessel Data</span>
+                  </p>
+                
+                </a>
               </div>
-            </div>
+            </div>&nbsp;
+             <a *ngIf="this.targetLoc=='Office'" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Copy data" tooltipPosition="bottom" aria-label="" (click)="copyDataPopup()"><i
+                class="fas fa-solid fa-copy text-primary"></i></a>
 
             <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
               <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
@@ -2094,6 +2104,222 @@
 </div>
 
 
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="copyDataModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg mt-6" role="document">
+    <div class="modal-content border-0">
+
+  <form (ngSubmit)="copyComponents()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            Export Vessel Data
+          </h5>
+
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  (click)="resetSelection()">
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row mb-3 align-items-center">
+            <div class="col-md-2">
+              <label class="form-label fw-bold mb-0">Vessel</label>
+            </div>
+            <div class="col-md-8">
+              <div class="dropdownwithset">
+                <p-dropdown [options]="vesselss" optionLabel="vesselName" optionValue="vesselId" dataKey="vesselId"
+                  [(ngModel)]="selectedVessel" [ngModelOptions]="{standalone: true}" [filter]="true" filterBy="vesselName"
+                  [showClear]="true" placeholder="Select Vessel">
+        
+                  <ng-template let-item pTemplate="item">
+                    <div>{{ item.vesselName | titlecase }}</div>
+                  </ng-template>
+        
+                </p-dropdown>
+              </div>
+            </div>
+          </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt1" [checked]="selectedOption === 'all'"
+                  (change)="onChange('all')">
+
+                <label class="form-check-label" for="opt1">
+                  All(ShipComponent/Job/Spares)
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt2" [checked]="selectedOption === 'ship'"
+                  (change)="onChange('ship')">
+
+                <label class="form-check-label" for="opt2">
+                  Only ShipComponents
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt3" [checked]="selectedOption === 'shipJob'"
+                  (change)="onChange('shipJob')">
+
+                <label class="form-check-label" for="opt3">
+                  ShipComponents And Jobs
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt4" [checked]="selectedOption === 'shipSpares'"
+                  (change)="onChange('shipSpares')">
+
+                <label class="form-check-label" for="opt4">
+                  ShipComponents And Spares
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt5" [checked]="selectedOption === 'job'"
+                  (change)="onChange('job')">
+
+                <label class="form-check-label" for="opt5">
+                  Only Job
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt6" [checked]="selectedOption === 'spares'"
+                  (change)="onChange('spares')">
+
+                <label class="form-check-label" for="opt6">
+                  Only Spares
+                </label>
+              </div>
+            </div>
+          </div>
+           
+         <div class="modal-footer">
+
+          <button type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                  (click)="resetSelection()">
+            Close
+          </button>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-file-excel"></i> Export
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="copyCounterDataModal" tabindex="-1" role="dialog"
+  aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg mt-6" role="document">
+    <div class="modal-content border-0">
+
+      <form [formGroup]="copyCounterComponentForm" (ngSubmit)="copyCounterComponents()">
+        <div class="modal-header">
+
+          <h5 class="modal-title font-medium-1 d-block w-100" id="changePassLabel">Copy Components
+            <br>
+            <div class="row g-2 mt-0">
+              <div class="col-lg">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="fromVessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="fromVessel" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="From Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-lg">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="toVessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="toVessel" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="To Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                  pTooltip="Save" tooltipPosition="bottom" aria-label="" type="submit"><i
+                    class="fas fa-save"></i></button>
+
+                <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                  title="" type="button" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""
+                  (click)="closeCopyDataModal()"><i class="fas fa-ban"></i></button>
+              </div>
+            </div>
+          </h5>
+
+        </div>
+
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="row">
+              <h6><b>Copy Options :</b></h6>
+              <p-radioButton value="Comps" formControlName="copyOption" label="Only Components"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Spares" formControlName="copyOption" label="Components + Linked Spares"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Jobs" formControlName="copyOption" label="Components + Linked Jobs"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Counters" formControlName="copyOption" label="Components + Linked Counters"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="All" formControlName="copyOption" label="Components + All Linked Data"
+                class="m-r-10"></p-radioButton>
+            </div>
+            <hr>
+          </div>
         </div>
       </form>
     </div>

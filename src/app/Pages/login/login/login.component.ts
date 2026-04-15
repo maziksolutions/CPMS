@@ -4,6 +4,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { Keys } from '../../Shared/localKeys';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/Auth/auth.service';
 declare let Swal, PerfectScrollbar: any;
 @Component({
   selector: 'app-login',
@@ -21,12 +22,13 @@ export class LoginComponent implements OnInit {
   Ip: any;
   City: any;
   //#endregion
-isSubmitting:boolean=false;
+  isSubmitting: boolean = false;
   passwordFieldType: string = 'password';
+  returnUrl = '/';
   constructor(private swal: SwalToastService,
     private userManagementService: UserManagementService,
     private router: Router, private fb: FormBuilder,
-    //  private authStatusService: AuthStatusService
+    private authService: AuthService
   ) { }
   ngOnInit(): void {
     // this.userId = this.authStatusService.userId();
@@ -123,19 +125,9 @@ isSubmitting:boolean=false;
   hidePassword() {
     this.passwordFieldType = 'password';
   }
-  
-
   loginHandler() {
-    // Proceed with login regardless of health banner; real errors will be handled
-    if (this.formControl.userName.invalid) {
-      this.swal.error('User name is required');
-      return;
-    }
-    if (this.formControl.password.invalid) {
-      this.swal.error('Password is required');
-      return;
-    }
     if (this.loginForm.invalid) return;
+    const { userName, password } = this.loginForm.value;
     this.isSubmitting = true;
     const startTime = Date.now();
     const MIN_LOADING_MS = 1200; // ensure user sees "Logging in..."
@@ -147,7 +139,7 @@ isSubmitting:boolean=false;
       allowEscapeKey: false,
       didOpen: () => { Swal.showLoading(); }
     });
-    this.userManagementService.Auth(this.loginForm.value).subscribe({
+    this.authService.login(userName, password).subscribe({
       next: (response) => {
         const elapsed = Date.now() - startTime;
         const remaining = Math.max(0, MIN_LOADING_MS - elapsed);
@@ -157,31 +149,95 @@ isSubmitting:boolean=false;
             localStorage.removeItem('sepValid');
             localStorage.setItem(Keys.userId, response.userId);
             localStorage.setItem(Keys.site, response.site);
-            localStorage.setItem(Keys.userName, response.userName);
+            //localStorage.setItem(Keys.userName, response.userName);
             localStorage.setItem(Keys.token, response.token);
-            localStorage.setItem(Keys.refreshtoken, response.refreshToken);
-            localStorage.setItem(Keys.Permission, response?.userPermissions?.responseData);
+            //localStorage.setItem(Keys.refreshtoken, response.refreshToken);
+            //localStorage.setItem(Keys.Permission, response?.userPermissions?.responseData);
             Swal.fire({ icon: 'success', title: 'Logged in', text: 'Welcome', timer: SUCCESS_SHOW_MS, showConfirmButton: false });
-            setTimeout(() => this.router.navigateByUrl("/welcome"), SUCCESS_SHOW_MS + 100);
+            setTimeout(() => this.router.navigateByUrl(
+              this.returnUrl !== '/' && this.returnUrl !== '/login'
+                ? this.returnUrl
+                : '/welcome'
+            ), SUCCESS_SHOW_MS + 100);
+            //setTimeout(() => this.router.navigateByUrl("/welcome"), SUCCESS_SHOW_MS + 100);
           }
-          else {
-            Swal.fire('', 'Username/Password not found', "error");
-          }
+          // localStorage.setItem(Keys.token, response.token);
+          // localStorage.setItem(Keys.userId, response.userId);
+          // sessionStorage.removeItem('returnUrl');
+          // this.router.navigateByUrl(
+          //   this.returnUrl !== '/' && this.returnUrl !== '/login'
+          //     ? this.returnUrl
+          //     : '/welcome'
+          // );
         }, remaining);
       },
-      error: () => {
-        const elapsed = Date.now() - startTime;
-        const remaining = Math.max(0, MIN_LOADING_MS - elapsed);
-        setTimeout(() => {
-          Swal.close();
-          Swal.fire('', 'Login failed. Please try again', 'error');
-        }, remaining);
-      },
-      complete: () => {
-        this.isSubmitting = false;
+      error: (err) => {
+        if (err.status === 401) {
+          Swal.fire('', 'Username/Password not found', "error");
+        } else {
+          Swal.fire('', 'Something went wrong', "error");
+        }
       }
-    })
-
+    });
   }
+
+  // loginHandler() {
+  //   // Proceed with login regardless of health banner; real errors will be handled
+  //   if (this.formControl.userName.invalid) {
+  //     this.swal.error('User name is required');
+  //     return;
+  //   }
+  //   if (this.formControl.password.invalid) {
+  //     this.swal.error('Password is required');
+  //     return;
+  //   }
+  //   if (this.loginForm.invalid) return;
+  //   this.isSubmitting = true;
+  //   const startTime = Date.now();
+  //   const MIN_LOADING_MS = 1200; // ensure user sees "Logging in..."
+  //   const SUCCESS_SHOW_MS = 1500; // show "Logged in" briefly
+  //   Swal.fire({
+  //     title: 'Logging in... ',
+  //     html: 'Please wait',
+  //     allowOutsideClick: false,
+  //     allowEscapeKey: false,
+  //     didOpen: () => { Swal.showLoading(); }
+  //   });
+  //   this.userManagementService.Auth(this.loginForm.value).subscribe({
+  //     next: (response) => {
+  //       const elapsed = Date.now() - startTime;
+  //       const remaining = Math.max(0, MIN_LOADING_MS - elapsed);
+  //       setTimeout(() => {
+  //         Swal.close();
+  //         if (response.success) {
+  //           localStorage.removeItem('sepValid');
+  //           localStorage.setItem(Keys.userId, response.userId);
+  //           localStorage.setItem(Keys.site, response.site);
+  //           localStorage.setItem(Keys.userName, response.userName);
+  //           localStorage.setItem(Keys.token, response.token);
+  //           localStorage.setItem(Keys.refreshtoken, response.refreshToken);
+  //           localStorage.setItem(Keys.Permission, response?.userPermissions?.responseData);
+  //           Swal.fire({ icon: 'success', title: 'Logged in', text: 'Welcome', timer: SUCCESS_SHOW_MS, showConfirmButton: false });
+  //           setTimeout(() => this.router.navigateByUrl("/welcome"), SUCCESS_SHOW_MS + 100);
+  //         }
+  //         else {
+  //           Swal.fire('', 'Username/Password not found', "error");
+  //         }
+  //       }, remaining);
+  //     },
+  //     error: () => {
+  //       const elapsed = Date.now() - startTime;
+  //       const remaining = Math.max(0, MIN_LOADING_MS - elapsed);
+  //       setTimeout(() => {
+  //         Swal.close();
+  //         Swal.fire('', 'Login failed. Please try again', 'error');
+  //       }, remaining);
+  //     },
+  //     complete: () => {
+  //       this.isSubmitting = false;
+  //     }
+  //   })
+
+  // }
 }
 

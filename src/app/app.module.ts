@@ -40,7 +40,7 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 // Multi-select
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
-
+import { ApiBaseUrlInterceptor } from './services/guards/api-base-url.interceptor';
 // App initializer
 const appInitializerFn = (configService: ConfigServiceService) => {
   return () => configService.setConfig();
@@ -103,7 +103,6 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
   ],
   providers: [
     ConfigServiceService,
-    TokenMonitorService,
     {
       provide: APP_INITIALIZER,
       useFactory: appInitializerFn,
@@ -111,6 +110,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
       deps: [ConfigServiceService]
     },
     DatePipe,
+    { provide: HTTP_INTERCEPTORS,  useClass: ApiBaseUrlInterceptor,  multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptorService, multi: true },
   ],

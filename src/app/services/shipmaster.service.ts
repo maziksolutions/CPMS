@@ -504,6 +504,16 @@ export class ShipmasterService {
     return this.httpClient.get<any[]>(`${this.linkurl}GetCounterName/${status}/${componentId}`, httpOptions);
   }
 
+   GetCurrentCounter(status, counterId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetCurrentCounter/${status}/${counterId}`, httpOptions);
+  }
+   GetDuedate(status, ShipComponentJobLinkId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetDuedate/${status}/${ShipComponentJobLinkId}`, httpOptions);
+  }
+   GetCounterData(status, counterId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}GetCounterData/${status}/${counterId}`, httpOptions);
+  }
+
   GetCounterCompJobLinks(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}jobCounterCompLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.counterId}`, httpOptions);
   }
@@ -1749,10 +1759,20 @@ updateMaintenanceHistoryModifyColumn(VendorColumn: any[]): Observable<string> {
     return this.httpClient.get<any[]>(`${this.linkurl}activeVessels/${status}`, httpOptions);
   }
 
+  getActiveVesselsWithComponentsandWithoutComponents(status): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}activeVesselsWithComponents/${status}`, httpOptions);
+  }
+
 copyComponents(fromVessel: number, selectedComponents: any[], vesselId: number, copyOption: string): Observable<CopyComponentsResponse> {
   return this.httpClient.post<CopyComponentsResponse>(
     `${this.linkurl}copyComponents/${fromVessel}/${vesselId}/${copyOption}`, 
     selectedComponents, 
+    httpOptions
+  );
+}
+copyCounterComponents(fromVessel: number, toVessel: number, copyOption: string): Observable<CopyComponentsResponse> {
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyCounterComponents/${fromVessel}/${toVessel}/${copyOption}`, 
     httpOptions
   );
 }
@@ -1770,6 +1790,39 @@ copyJobs(fromVessel: number, selectedSpares: any[], vesselId: number): Observabl
     `${this.linkurl}copyJobs/${fromVessel}/${vesselId}`, 
     selectedSpares, 
     httpOptions
+  );
+}
+
+copyCounters(fromVessel: number, selectedCounters: any[], vesselId: number ): Observable<CopyComponentsResponse> {
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyCounters/${fromVessel}/${vesselId}`, 
+    selectedCounters, 
+    httpOptions
+  );
+}
+// copyShipComponents(vesselIds: string, type: string): Observable<any> {
+//   return this.httpClient.post(
+//     `${this.linkurl}copyShipComponents?vesselIds=${vesselIds}&type=${type}`,
+//    { responseType: 'blob' }
+//   );
+// }
+
+copyShipComponents(vesselIds: string, type: string): Observable<Blob> {
+
+  const body = {
+    vesselIds,
+    type
+  };
+
+  return this.httpClient.post<Blob>(
+    `${this.linkurl}copyShipComponents`,
+    body,
+    { responseType: 'blob' as 'json' }
+  );
+}
+ExportLastDoneDate(vesselId: number) {
+  return this.httpClient.get<any[]>(
+    `${this.linkurl}GetLastDoneDateData?vesselId=${vesselId}`
   );
 }
   //#endregion

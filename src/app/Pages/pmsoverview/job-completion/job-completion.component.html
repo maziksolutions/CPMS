@@ -135,8 +135,7 @@
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Completion Date</label>
-                  <input #compDate class="form-control datetimepicker form-small" type="date" placeholder="dd/mm/yyyy" formControlName="completionDate" id="completionDate" (change)="checkOverDue(nextScheduleDate,estScheduleDate,windowStart,windowEnd,nonRoutineValue,compDate.value)"
-                    data-options='{"disableMobile":true}' [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
+                  <input #compDate class="form-control datetimepicker form-small" type="date" placeholder="dd/mm/yyyy" formControlName="completionDate" id="completionDate" (change)="checkOverDue(nextScheduleDate,estScheduleDate,windowStart,windowEnd,nonRoutineValue,compDate.value);checkCompletion(compDate.value);checkCounterRange(compDate.value)" data-options='{"disableMobile":true}' [max]="currentDate | date:'yyyy-MM-dd'" onkeydown="return false;">
                 </fieldset>
               </div>
               <div class="col-sm">
@@ -193,19 +192,37 @@
                   </div>
                 </fieldset>
               </div> -->
-           
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label class="m-b-5">Maintenance Type</label>
+                  <select #typeSelect class="form-control form-small form-select" formControlName="maintenanceType"
+                    (change)="loadCauseByType(typeSelect.value)">
+                    <option value=""  disabled>Select Type</option>
+                    <option *ngFor="let item of causeType" [value]="item">
+                      {{ item | titlecase }}
+                    </option>
+                  
+                  </select>
+                </fieldset>
+              </div>
               <div class="col-sm">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Maintenance Cause</label>
                   <select class="form-control form-small form-select" id="maintenanceCause" formControlName="maintenanceCause">
                     <option value="" selected disabled>Select Cause</option>
-                    <option *ngFor="let item of cause" value="{{item.maintenanceCauseId}}">
+                    <option *ngFor="let item of filteredCause" value="{{item.maintenanceCauseId}}">
                       {{item.maintenanceCause | titlecase}}
                     </option>
                   </select>
                 </fieldset>
-              </div>             
-            </div>       
+              </div>   
+            </div>  
+              <div class="col-sm mb-2" *ngIf="showReason">
+                 <label for="" class="m-b-5">Reason of Unplanned job Completion</label>
+                <fieldset class="form-group mb-0">
+                  <textarea class="form-control"  placeholder=""  formControlName="unplannedReason"></textarea>
+                </fieldset>
+              </div>
             <div class="row g-3 mb-1">
               <div class="col-sm">
                 <fieldset class="form-group mb-0 bg-300 card-body">
