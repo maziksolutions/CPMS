@@ -211,7 +211,9 @@ export class PmsOverviewComponent implements OnInit {
       this.copyCounterComponentForm = this.fb.group({
       fromVessel: [''],
       toVessel: [''],
-      copyOption: ['All']
+      copyOption: ['All'],
+      serial: [false],
+      drawing: [false]
     });
     this.dropdownVesselSetting = {
       singleSelection: false,
@@ -1771,7 +1773,8 @@ copyCounterComponents(){
   const fromVessel = this.copyCounterComponentForm.controls.fromVessel.value;
   const toVessel = this.copyCounterComponentForm.controls.toVessel.value;
   const copyOption = this.copyCounterComponentForm.controls.copyOption.value;
-
+  const serial = this.copyCounterComponentForm.controls.serial.value;
+  const drawing = this.copyCounterComponentForm.controls.drawing.value;
   if (!fromVessel || fromVessel <= 0) {
     this.ngxUiLoaderService.stop();
     this.swal.error("Please select From Vessel.");
@@ -1783,7 +1786,7 @@ copyCounterComponents(){
     this.swal.error("Please select To Vessel.");
     return;
   }
-     this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption)
+     this.shipmasterService.copyCounterComponents(fromVessel, toVessel, copyOption, serial, drawing)
       .subscribe({
         next: (result) => {
           this.ngxUiLoaderService.stop(); 
