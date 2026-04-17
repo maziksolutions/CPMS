@@ -1770,10 +1770,13 @@ copyComponents(fromVessel: number, selectedComponents: any[], vesselId: number, 
     httpOptions
   );
 }
-copyCounterComponents(fromVessel: number, toVessel: number, copyOption: string): Observable<CopyComponentsResponse> {
+copyCounterComponents( fromVessel: number,toVessel: number, copyOption: string, serial: boolean, drawing: boolean): Observable<CopyComponentsResponse> {
+  const serialVal = serial ?? false;
+  const drawingVal = drawing ?? false;
   return this.httpClient.post<CopyComponentsResponse>(
-    `${this.linkurl}copyCounterComponents/${fromVessel}/${toVessel}/${copyOption}`, 
-    httpOptions
+    `${this.linkurl}copyCounterComponents/${fromVessel}/${toVessel}/${copyOption}/${serialVal}/${drawingVal}`,
+    {}, // ✅ empty body
+    httpOptions // ✅ correct place
   );
 }
 

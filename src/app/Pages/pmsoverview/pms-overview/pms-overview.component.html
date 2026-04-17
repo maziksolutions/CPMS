@@ -2318,6 +2318,11 @@
               <p-radioButton value="All" formControlName="copyOption" label="Components + All Linked Data"
                 class="m-r-10"></p-radioButton>
             </div>
+            <div class="row">
+              <h6><b>Additional Options :</b></h6>
+             <p-checkbox formControlName="serial" [binary]="true" label="Copy Serial Numbers"  class="m-r-10"></p-checkbox>
+             <p-checkbox formControlName="drawing" [binary]="true" label="Copy Drawing Numbers" class="m-r-10"></p-checkbox>
+            </div>
             <hr>
           </div>
         </div>
