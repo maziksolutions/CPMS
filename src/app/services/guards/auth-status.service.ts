@@ -52,7 +52,7 @@ export class AuthStatusService {
   FullName(): string { return this.decodeTokenField('fullName'); }
   Email(): string { return this.decodeTokenField('Email'); }
   companyName(): string { return this.decodeTokenField('companyName'); }
-  userId(): string { return this.decodeTokenField('userId', 'userId'); }
+  userId(): string { return this.decodeTokenField('userid', 'userid'); }
   ModuleAccess(): string { return this.decodeTokenField('ModuleAccess'); }
 
 }
