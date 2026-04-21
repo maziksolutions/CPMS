@@ -515,7 +515,7 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
    // return;
  }
  
- if (this.showReason && !this.fm.unplannedReason.value) {
+ if (this.showReason && !this.fm.unplannedReason.value&& this.workOrderForm.get('maintenanceType')?.value == 'UnPlanned') {
   message += '-Please enter unplanned reason for job completion.\n';
 }
 
