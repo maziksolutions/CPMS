@@ -89,7 +89,7 @@
                     <span> &nbsp;Consolidated Overdue Report</span>
                   </p>
                 </a>
-                <a class="dropdown-item" type="button" (click)="openCopyModal()">
+                <a class="dropdown-item" type="button" (click)="openCopyModal()" *ngIf="targetLoc=='Office'">
                 
                   <p style="margin-bottom: 5px !important;">
                     <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
@@ -2317,6 +2317,11 @@
                 class="m-r-10"></p-radioButton>
               <p-radioButton value="All" formControlName="copyOption" label="Components + All Linked Data"
                 class="m-r-10"></p-radioButton>
+            </div>
+            <div class="row">
+              <h6><b>Additional Options :</b></h6>
+             <p-checkbox formControlName="serial" [binary]="true" label="Copy Serial Numbers"  class="m-r-10"></p-checkbox>
+             <p-checkbox formControlName="drawing" [binary]="true" label="Copy Drawing Numbers" class="m-r-10"></p-checkbox>
             </div>
             <hr>
           </div>
