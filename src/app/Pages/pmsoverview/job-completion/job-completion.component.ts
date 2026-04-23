@@ -87,7 +87,7 @@ estScheduleDate:any;
 windowStart:any;
 windowEnd:any;
 nonRoutineValue:any;
-showCounterMessage:boolean=false;isCounterOutOfRange: boolean = false;
+showCounterMessage:boolean=false;isCounterOutOfRange: boolean = false;alternateFrequencyTypeHourly: any;
 dueDateData:any;conterData:any;showReason = false;dateBefore:any;dateAfter:any;causeType:any;filteredCause:any;minCounter: number;maxCounter: number;
 
   constructor(private elementRef: ElementRef, private route: ActivatedRoute, private shipmasterService: ShipmasterService,
@@ -319,8 +319,13 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
 
           this.checkOverDue(this.nextScheduleDate, this.estScheduleDate, this.windowStart, this.windowEnd, this.nonRoutineValue,new Date());
           this.loadCounterName(response.data.shipComponentJobLink?.shipComponentId);
-          if (response.data.shipComponentJobLink?.alternateFrequencyType === 'Hourly') {
+          this.alternateFrequencyTypeHourly = response.data.shipComponentJobLink?.alternateFrequencyType;
+          if (this.alternateFrequencyTypeHourly === 'Hourly') {
             this.loadCurrentCounterValue(response.data.shipComponentJobLink?.components?.counterId);
+            this.workOrderForm.get('currentCounterValue')?.enable();
+          }
+          else {
+            this.workOrderForm.get('currentCounterValue')?.disable();
           }
           this.loadDueDate(response.data.shipComponentJobLink?.shipComponentJobLinkId)
           this.loadCounterData(response.data.shipComponentJobLink?.components?.counterId)
@@ -476,9 +481,10 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
   onSubmit() {
   // this.loader.start();
   var message = "";
-  if (this.showCounterMessage == false) {
-   message += '-Please update counter first.\n';
- }
+  
+if (!this.showCounterMessage && this.alternateFrequencyTypeHourly === 'Hourly') {
+  message += '-Please update counter first.\n';
+}
  if(this.fm.componentConditionId.value=='' ){
    $("#componentCondition").addClass('ng-invalid');
    message += '-Please select the component condition.\n';
@@ -1116,6 +1122,9 @@ let completionDate = new Date(compDate);
     }
 
   checkCompletion(compDate) {
+    if (this.alternateFrequencyTypeHourly !== 'Hourly') {
+    return;
+  }
     const completionDate = new Date(compDate);
     if (completionDate >= this.dateBefore && completionDate <= this.dateAfter) {
       this.showReason = false;
