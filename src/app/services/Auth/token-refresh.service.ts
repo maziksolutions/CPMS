@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
@@ -8,7 +8,6 @@ import { AuthService } from '../Auth/auth.service';
 export class TokenRefreshService {
 
   private refreshInProgress$: Observable<string> | null = null;
-
   constructor(private authService: AuthService) { }
 
   refresh(): Observable<string> {
@@ -23,10 +22,7 @@ export class TokenRefreshService {
           this.refreshInProgress$ = null;
           return throwError(() => err);
         })
-
       );
-
-
       this.refreshInProgress$
         .subscribe({
           complete: () => setTimeout(() => this.refreshInProgress$ = null, 100),
