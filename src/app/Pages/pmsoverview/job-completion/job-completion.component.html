@@ -217,7 +217,7 @@
                 </fieldset>
               </div>   
             </div>  
-              <div class="col-sm mb-2" *ngIf="showReason">
+              <div class="col-sm mb-2" *ngIf="showReason && workOrderForm.get('maintenanceType')?.value == 'UnPlanned'">
                  <label for="" class="m-b-5">Reason of Unplanned job Completion</label>
                 <fieldset class="form-group mb-0">
                   <textarea class="form-control"  placeholder=""  formControlName="unplannedReason"></textarea>
