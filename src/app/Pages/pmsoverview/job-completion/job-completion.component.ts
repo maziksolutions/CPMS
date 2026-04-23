@@ -284,11 +284,12 @@ get spfm() { return this.searchFormSpareParts.controls }
       .subscribe((response) => {
         if (response.status) {
 
-          var counterDetails = this.workOrderDetails?.shipComponentJobLink?.alternateFrequency;
-          if (counterDetails > 0) this.isCounterBased = true;
-          else this.isCounterBased = false;
+          // var counterDetails = this.workOrderDetails?.shipComponentJobLink?.alternateFrequency;
+          
+          // if (counterDetails > 0) this.isCounterBased = true;
+          // else this.isCounterBased = false;
+          
           this.workOrderDetails = response.data;
-          console.log(this.workOrderDetails)
           this.permitToWork = this.workOrderDetails.shipMaintenanceMaster.permitToWork;
           this.alternateFrequencyType =  this.workOrderDetails.shipComponentJobLink.alternateFrequencyType;
           this.frequencyType = this.workOrderDetails.shipComponentJobLink.frequencyType;
@@ -311,20 +312,22 @@ get spfm() { return this.searchFormSpareParts.controls }
           this.workOrderForm.controls.maintenanceCause.setValue('');       
          
 
-this.nextScheduleDate = response.data.jobForecast?.nextScheduleDate;
-this.estScheduleDate = response.data.jobForecast?.estScheduleDate;
-this.windowStart = response.data.shipComponentJobLink?.windowStart;
-this.windowEnd = response.data.shipComponentJobLink?.windowEnd;
-this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.nonRoutineValue;
+          this.nextScheduleDate = response.data.jobForecast?.nextScheduleDate;
+          this.estScheduleDate = response.data.jobForecast?.estScheduleDate;
+          this.windowStart = response.data.shipComponentJobLink?.windowStart;
+          this.windowEnd = response.data.shipComponentJobLink?.windowEnd;
+          this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.nonRoutineValue;
 
           this.checkOverDue(this.nextScheduleDate, this.estScheduleDate, this.windowStart, this.windowEnd, this.nonRoutineValue,new Date());
-          this.loadCounterName(response.data.shipComponentJobLink?.shipComponentId);
+          // this.loadCounterName(response.data.shipComponentJobLink?.shipComponentId);
           this.alternateFrequencyTypeHourly = response.data.shipComponentJobLink?.alternateFrequencyType;
           if (this.alternateFrequencyTypeHourly === 'Hourly') {
+           this.isCounterBased = true;
             this.loadCurrentCounterValue(response.data.shipComponentJobLink?.components?.counterId);
             this.workOrderForm.get('currentCounterValue')?.enable();
           }
           else {
+            this.isCounterBased = false;
             this.workOrderForm.get('currentCounterValue')?.disable();
           }
           this.loadDueDate(response.data.shipComponentJobLink?.shipComponentJobLinkId)
@@ -478,7 +481,7 @@ this.nonRoutineValue =response.data.shipMaintenanceMaster?.maintenanceMaster?.no
           console.log(error);
         })
   }
-  onSubmit() {
+  onSubmit() {   
   // this.loader.start();
   var message = "";
   
