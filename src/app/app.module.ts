@@ -4,7 +4,6 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './Pages/login/login/login.component';
@@ -14,7 +13,6 @@ import { SiteLayoutComponent } from './_layout/site-layout/site-layout.component
 import { HeaderComponent } from './_layout/header/header.component';
 import { ImportDataComponent } from './Pages/common/import-data/import-data.component';
 import { AdministrationLayoutComponent } from './_layout/administration-layout/administration-layout.component';
-
 import { NgxUiLoaderModule, NgxUiLoaderRouterModule, NgxUiLoaderConfig, PB_DIRECTION, POSITION, SPINNER } from 'ngx-ui-loader';
 import { JwtModule } from '@auth0/angular-jwt';
 import { environment } from 'src/environments/environment';
@@ -23,7 +21,6 @@ import { AuthInterceptorService } from './services/guards/auth-interceptor.servi
 import { LoaderInterceptorService } from './services/LoaderInterceptor.service';
 import { ConfigServiceService } from './services/config-service.service';
 import { TokenMonitorService } from './services/guards/token-monitor.service';
-
 // PrimeNG modules
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
@@ -40,11 +37,10 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 // Multi-select
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
-import { ApiBaseUrlInterceptor } from './services/guards/api-base-url.interceptor';
-// App initializer
-const appInitializerFn = (configService: ConfigServiceService) => {
+
+export function appInitializer(configService: ConfigServiceService) {
   return () => configService.setConfig();
-};
+}
 
 // ✅ Token getter for JwtModule
 export function tokenGetter() {
@@ -105,12 +101,11 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     ConfigServiceService,
     {
       provide: APP_INITIALIZER,
-      useFactory: appInitializerFn,
+      useFactory: appInitializer,
       multi: true,
       deps: [ConfigServiceService]
     },
     DatePipe,
-    { provide: HTTP_INTERCEPTORS,  useClass: ApiBaseUrlInterceptor,  multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptorService, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptorService, multi: true },
   ],
