@@ -53,7 +53,7 @@ export class SiteLayoutComponent implements OnInit {
   userLoc: any; targetLoc: string; VesselId: any; myFleet: any; defaultFleetId: any; vessels: any; fullVesselList: any;
   purchaseUrl: string; accountUrl: string; sepValid: boolean = false; sepPassForm: FormGroup; userActivity; City: any; Minutues: any;
   userInactive: Subject<any> = new Subject(); LogInTime: any; usertimelogForm: FormGroup; loaction: any; Countryname: any; Ip: any;
-  activeRouteResult: boolean = false; isConfigSection: boolean = false; isRegisterSection: boolean = false; isPmsMasterSection: boolean = false;
+  activeRouteResult: boolean = false; isConfigSection: boolean = false; isRegisterSection: boolean = false; isPmsMasterSection: boolean = false;isLibrarySection: boolean = false;isMachinerySection: boolean = false;
   //#endregion
 
   private timeoutId: any; private countdownId: any; private countdownValue: number;
@@ -128,6 +128,13 @@ export class SiteLayoutComponent implements OnInit {
           url.includes('/PMSmaster/addspare') ||
           url.includes('/PMSmaster/stores') ||
           url.includes('/PMSmaster/addstore')
+
+
+ this.isLibrarySection = url.includes('/library/componentLibrary') ||
+url.includes('/library/maintenanceLibrary') ||
+url.includes('/library/spareLibrary') ||
+url.includes('/library/addcomponentLinkLibrary') ||
+url.includes('/library/positionLibrary')
       }
     })
   }

@@ -165,3 +165,14 @@ export enum RFQLinkNavEnum {
   QuotationCompare = 'QuotComparison',
   POlist = 'PurchaseOrder',
 }
+
+export enum LibraryNavEnum {
+  ComponentLibrary = 'componentLibrary',
+  MaintenanceLibrary = 'maintenanceLibrary',
+  SpareLibrary = 'spareLibrary',
+  AddComponentLinkLibrary = 'addComponentLinkLibrary',
+  PositionLibrary = 'positionLibrary',
+  SpareAssemblyLibrary = 'spareAssemblyLibrary',
+
+  
+}

@@ -20,7 +20,7 @@ const routes: Routes = [
   { path: 'pmsHierarchy', loadChildren: () => import('./Pages/pmssetup/pmshierarchy/pmshierarchy.module').then(m => m.PMSHierarchyModule), canActivate: [Guard] },
   { path: 'administration', loadChildren: () => import('./Pages/administration/administration.module').then(m => m.AdministrationModule), canActivate: [Guard] },
   { path: 'pmsOverview', loadChildren: () => import('./Pages/pmsoverview/pmsoverview.module').then(m => m.PMSOverviewModule), canActivate: [Guard] },
-
+{ path: 'library', loadChildren: () => import('./Pages/library/library.module').then(m => m.LibraryModule), canActivate: [Guard] },
   // Wildcard for 404
   { path: '**', component: PageNotFoundComponent }
 ];

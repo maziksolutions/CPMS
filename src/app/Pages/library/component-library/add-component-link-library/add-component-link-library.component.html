@@ -1,0 +1,287 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+            <div class="col-auto">            
+                <h5 class="mb-0 font-medium-1">Component Link Library</h5>
+                <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+                        class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Library<span
+                            class="fas fa-chevron-right ms-1 fs--2"></span></span> &nbsp;<span class="btn-sm p-0">Component Link Library</span> - <b class="badge rounded-pill badge-soft-success">{{ComponentName}}</b>
+            </div>
+            <div class="col-auto ms-auto">
+                <form [formGroup]="simplesearchForm">
+                <div class="form-inline float-end mt-2">
+                    <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadComponentLibraryToStatus($any($event.target).value)">
+                        <option selected="" value="0">Active Data</option>
+                        <option value="1">Archive Data</option>
+                        <option value="2">All Data</option>
+                    </select>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                    <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
+                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                    <button class="btn btn-primary form-small m-r-5" pTooltip="Search" tooltipPosition="bottom" (click)="applyFilter()"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="" 
+                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+
+                    <!-- <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" type="button" pTooltip="Add" tooltipPosition="bottom" data-bs-toggle="collapse"
+                        data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"><i
+                            class="fas fa-plus text-primary"></i></a> -->
+
+
+<a *ngIf="rights?.ammendRight" class="accordion-btn collapsed px-2 m-r-1" type="button"
+                      pTooltip="Add" tooltipPosition="bottom" (click)="closeCompModal()" (click)="closeComponent()"
+                      href="#addCompModal" data-bs-toggle="modal" aria-expanded="false"><i
+                        class="fas fa-plus text-primary"></i></a>
+
+
+
+
+                            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                            data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-trash text-danger"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+
+                            <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"  (click)="generateExcel()" 
+                             aria-label=""><i
+                                class="fas fa-file-excel"></i></a>
+
+   <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+              [routerLink]="['/library/componentLibrary/']" data-bs-placement="top"
+              pTooltip="Go to Component page" tooltipPosition="bottom" aria-label=""
+              style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button></li>
+
+                    <!-- <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top"  pTooltip="Export load data sheet" tooltipPosition="bottom" (click)="exportLoadSheet()"  
+                         aria-label=""><i
+                            class="fas fa-file-export text-primary"></i></a>
+
+                            <a *ngIf="rights?.addRight" class="" (click)="openModal()" type="button"  data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom"  aria-label=""><i class="fas fa-file-download text-primary"></i></a> -->
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="libComponentLinkId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+    <ng-template pTemplate="header">
+                  <tr>
+                    <th style="width:50px !important;">
+                      <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                  </th>
+        
+                    <th pSortableColumn="childComponentName" pResizableColumn >
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Component Name
+                        <p-columnFilter type="text" field="childComponentName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="childComponentName"></p-sortIcon>
+                      </div>      
+                    </th>
+                    <th pSortableColumn="childComponentCode" pResizableColumn >
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Component Code
+                        <p-columnFilter type="text" field="childComponentCode" display="menu"></p-columnFilter>
+                        <p-sortIcon field="childComponentCode"></p-sortIcon>
+                      </div>      
+                    </th>
+                    <th pSortableColumn="childComponentType" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                             Type
+                          <p-columnFilter type="text" field="childComponentType" display="menu"></p-columnFilter>
+                          <p-sortIcon field="childComponentType"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="childCategoryName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Category 
+                          <p-columnFilter type="text" field="childCategoryName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="childCategoryName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="isAutoSaved" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Origin
+                          <p-columnFilter type="text" field="isAutoSaved" display="menu"></p-columnFilter>
+                          <p-sortIcon field="isAutoSaved"></p-sortIcon>
+                        </div>      
+                      </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr [ngClass]="{'highlight': (data.libComponentLinkId==selectedIndex)}">
+                    <td>
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                  </td>
+        
+                  <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.childComponentName}}</span>     
+                  </td>
+                     <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.childComponentCode}}</span>     
+                  </td>
+                  <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.childComponentType}}</span>   
+                  </td>
+                    <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.childCategoryName}}</span>   
+                  </td>
+                  <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.isAutoSaved==true?'Auto':'Manual'}}</span>   
+                  </td>
+                  </tr>
+                </ng-template>
+                 <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+    </p-table>
+    <div class="flex justify-content-center">
+                 <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="addCompModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl mt-6" role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="CompLinkForm">
+        <div class="modal-header">
+
+          <div class="col-xl-4 col-lg-12">
+            <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">Link Component
+            </h5>
+          </div>
+          <div class="col-xl-8 col-lg-12">
+            <div class="form-inline float-end" style="float: right;">
+              <form [formGroup]="searchForm">
+                <input type="text" class="form-control form-small" placeholder="Search" formControlName="keyword"
+                  (keydown.enter)="filteredData()" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+                <button class="btn btn-primary form-small  m-r-5" (click)="filteredData()"
+                  style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                  data-bs-toggle="tooltip" data-bs-placement="top" title="" pTooltip="Search" tooltipPosition="bottom"
+                  aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                  data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                  (click)="clearSearchInputComp()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                &nbsp;
+                <button *ngIf="rights?.ammendRight || this.clfm.libComponentLinkId.value=='0'"
+                  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" pTooltip="Save"
+                  tooltipPosition="bottom" (click)="onComponentLinkSubmit()" data-bs-placement="top" type="button"
+                  aria-label=""><i class="fas fa-save"></i></button>
+
+                <button type="button" pTooltip="Cancel" tooltipPosition="bottom" class="btn btn-danger form-small m-r-5"
+                  (click)="closeCompModal()" data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="row mb-2">
+              <div class="col">
+              </div>
+            </div>
+            <div class="row mb-2">
+              <div class="col">
+                <p-table #dt1 [value]="dataSourceComp" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                  dataKey="libComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                  [(selection)]="selectionComp">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th style="width:50px !important;">
+                        <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+                      </th>
+
+                      <th pSortableColumn="libComponentName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Name
+                          <p-columnFilter type="text" field="libComponentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="libComponentName"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="componentType" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Type
+                          <p-columnFilter type="text" field="componentType" display="menu"></p-columnFilter>
+                          <p-sortIcon field="componentType"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="category" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Category
+                          <p-columnFilter type="text" field="category" display="menu"></p-columnFilter>
+                          <p-sortIcon field="category"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="priority" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Priority
+                          <p-columnFilter type="text" field="priority" display="menu"></p-columnFilter>
+                          <p-sortIcon field="priority"></p-sortIcon>
+                        </div>
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                      </td>
+                      <td>
+                        {{data.libComponentName}}
+                      </td>
+                      <td>
+                        {{data.componentType}}
+                      </td>
+                      <td>
+                        {{data.categoryName}}
+                      </td>
+                      <td>
+                        {{data.priorityName}}
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+
+ <div class="flex justify-content-center">
+                 <p-paginator (onPageChange)="onPageChangeSearch($event); onChangePageSearch($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.firstSearch + 1}} to {last} of {totalRecords} entries" [first]="firstSearch"
+        [rows]="pageComp" [totalRecords]="this.totalcomp" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer " style="background:#F5F5F5;padding:0.5rem;">
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
