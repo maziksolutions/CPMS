@@ -7,6 +7,7 @@ import { MaintenanceLibraryComponent } from './maintenance-library/maintenance-l
 import { SpareLibraryComponent } from './spare-library/spare-library.component';
 import { AddComponentLinkLibraryComponent } from './component-library/add-component-link-library/add-component-link-library.component';
 import { PositionLibraryComponent } from './position-library/position-library.component';
+import { SpareAssemblyLibraryComponent } from './spare-assembly-library/spare-assembly-library.component';
 const routes: Routes = [
   {
       path: '', component: SiteLayoutComponent,
@@ -16,7 +17,7 @@ const routes: Routes = [
     {path: 'spareLibrary',component: SpareLibraryComponent,canActivate:[Guard]},
     { path: 'addcomponentLinkLibrary/:id', component: AddComponentLinkLibraryComponent ,canActivate:[Guard]},
     {path: 'positionLibrary',component: PositionLibraryComponent,canActivate:[Guard]},
-    
+      {path: 'spareAssemblyLibrary',component: SpareAssemblyLibraryComponent,canActivate:[Guard]},
   ]}
 ];
 

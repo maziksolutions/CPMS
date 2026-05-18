@@ -134,7 +134,8 @@ export class SiteLayoutComponent implements OnInit {
 url.includes('/library/maintenanceLibrary') ||
 url.includes('/library/spareLibrary') ||
 url.includes('/library/addcomponentLinkLibrary') ||
-url.includes('/library/positionLibrary')
+url.includes('/library/positionLibrary') ||
+url.includes('/library/spareAssemblyLibrary')
       }
     })
   }

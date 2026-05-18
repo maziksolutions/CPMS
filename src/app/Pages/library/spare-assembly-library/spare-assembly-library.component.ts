@@ -131,7 +131,7 @@ clear() {
           cancelButtonText: 'No'
         }).then((result) => {
           if (result.value) {
-            this.libraryService.archivePostionLibrary(numSelected).subscribe(result => {
+            this.libraryService.archiveSpareAssemblyLibrary(numSelected).subscribe(result => {
               this.selection=[];
               this.swal.success(message);
               this.loadData(this.flag);
@@ -162,7 +162,7 @@ clear() {
           cancelButtonText: 'No'
         }).then((result) => {
           if (result.value) {
-            this.libraryService.UnArchivePostionLibrary(numSelected).subscribe(result => {
+            this.libraryService.UnArchiveSpareAssemblyLibrary(numSelected).subscribe(result => {
               this.selection=[];
               this.swal.success(message);
               this.loadData(this.flag);
@@ -181,7 +181,7 @@ clear() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
-    this.libraryService.getPostions(this.searchForm.value)
+    this.libraryService.getSpareAssemblys(this.searchForm.value)
     .subscribe((response) => {
       if (response.data.length == 0)
       this.swal.info('No data to Export');
@@ -193,7 +193,7 @@ clear() {
 
     exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
-      delete item.libPositionId,
+      delete item.libSpareAssemblyId,
       delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Library', 'Maintenance Library');
@@ -201,7 +201,7 @@ clear() {
 
   onSubmit(form: any) {
       this.loader.start();
-this.libraryService.addPositionLibrary(form.value)
+this.libraryService.addSpareAssemblyLibrary(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
@@ -242,7 +242,7 @@ this.libraryService.addPositionLibrary(form.value)
         this.selectedIndex=id;
         (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
         (document.getElementById('collapse1') as HTMLElement).classList.add("show");
-        this.libraryService.getSparePositionById(id)
+        this.libraryService.getSpareSpareAssemblyById(id)
           .subscribe((response) => {
             if (response.status) {
               $("html, body").animate({ scrollTop: 0  }, "fast");
