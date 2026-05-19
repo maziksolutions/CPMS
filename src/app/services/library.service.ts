@@ -23,6 +23,10 @@ export class LibraryService {
 
 //#region  Component Library
 
+getComponentLibraries(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getComponentLibraries/${status}`, httpOptions);
+}
+
 getComponentLibrary(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentLibraries?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }

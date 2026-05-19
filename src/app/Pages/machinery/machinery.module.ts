@@ -18,10 +18,15 @@ import { TooltipModule } from 'primeng/tooltip';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { TreeTableModule } from 'primeng/treetable';
 import { DirectivesModule } from 'src/app/directives.module';
+import { ComponentMachineryComponent } from './Component Machinery/component-machinery/component-machinery.component';
+import { AddComponentMachineryComponent } from './Component Machinery/add-component-machinery/add-component-machinery.component';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    ComponentMachineryComponent,
+    AddComponentMachineryComponent,
+  ],
   imports: [
     CommonModule,TreeModule,RadioButtonModule,
     MachineryRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,

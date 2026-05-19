@@ -413,37 +413,37 @@
 
 <!-- Library Section Start Here-->
 <a class="nav-link dropdown-indicator" href="#library" role="button" data-bs-toggle="collapse"
-                [attr.aria-expanded]="isLibrarySection" aria-controls="register" *ngIf="rights[0]?.viewRight">
+                [attr.aria-expanded]="isLibrarySection" aria-controls="register" *ngIf="libraryRights[0]?.viewRight">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-sharp fa-regular fa-book-open"></span></span><span class="nav-link-text ps-1">Library</span>
                 </div>
               </a>
 <ul class="nav collapse" id="library" [ngClass]="{'show': isLibrarySection}">
-                <li id="componentLibrary" routerLinkActive="active" *ngIf="rights[0]?.viewRight" class="nav-item"><a
+                <li id="componentLibrary" routerLinkActive="active" *ngIf="libraryRights[0]?.viewRight" class="nav-item"><a
                     class="nav-link" routerLink="/library/componentLibrary" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Library</span>
                     </div>
                   </a>
                 </li>
-                <li id="maintenanceLibrary" routerLinkActive="active" *ngIf="rights[1]?.viewRight" class="nav-item"><a
+                <li id="maintenanceLibrary" routerLinkActive="active" *ngIf="libraryRights[1]?.viewRight" class="nav-item"><a
                     class="nav-link" routerLink="/library/maintenanceLibrary" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Library</span>
                     </div>
                   </a>
                 </li>
-                 <li id="spareLibrary" routerLinkActive="active" *ngIf="rights[2]?.viewRight" class="nav-item"><a
+                 <li id="spareLibrary" routerLinkActive="active" *ngIf="libraryRights[2]?.viewRight" class="nav-item"><a
                     class="nav-link" routerLink="/library/spareLibrary" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Library</span>
                     </div>
                   </a>
                 </li>
-                <li id="positionLibrary" routerLinkActive="active" *ngIf="rights[3]?.viewRight" class="nav-item"><a
+                <li id="positionLibrary" routerLinkActive="active" *ngIf="libraryRights[3]?.viewRight" class="nav-item"><a
                     class="nav-link" routerLink="/library/positionLibrary" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Position Library</span>
                     </div>
                   </a>
                 </li>
-                <li id="spareAssemblyLibrary" routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item"><a
+                <li id="spareAssemblyLibrary" routerLinkActive="active" *ngIf="libraryRights[4]?.viewRight" class="nav-item"><a
                     class="nav-link" routerLink="/library/spareAssemblyLibrary" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Assembly Library</span>
                     </div>
@@ -454,18 +454,18 @@
 
 <!-- Machinery Section Start Here-->
 <a class="nav-link dropdown-indicator" href="#machinery" role="button" data-bs-toggle="collapse"
-                [attr.aria-expanded]="isMachinerySection" aria-controls="register" *ngIf="rights[0]?.viewRight">
+                [attr.aria-expanded]="isMachinerySection" aria-controls="register" *ngIf="machineryRights[0]?.viewRight">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-cog"></span></span><span class="nav-link-text ps-1">Machinery</span>
                 </div>
               </a>
 <ul class="nav collapse" id="machinery" [ngClass]="{'show': isMachinerySection}">
-                <!-- <li id="jobType" routerLinkActive="active" *ngIf="rights[0]?.viewRight" class="nav-item"><a
-                    class="nav-link" routerLink="/master/jobType" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Type Master</span>
+                <li routerLinkActive="active" *ngIf="machineryRights[0]?.viewRight" id="componentMachinery" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/machinery/componentMachinery/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Machinery Component</span>
                     </div>
                   </a>
-                </li> -->
+                </li>
                 <!-- <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
                   <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
                     <div class="d-flex align-items-center">

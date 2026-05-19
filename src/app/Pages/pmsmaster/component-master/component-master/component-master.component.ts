@@ -40,7 +40,6 @@ export class ComponentMasterComponent implements OnInit {
     $('#component').removeClass('active');
   }
   ngAfterViewInit() {
-    debugger
     setTimeout(() => {
       $('#component').addClass('active');
     }, 500)

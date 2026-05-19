@@ -4,7 +4,7 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
-import { configurationEnum, moduleEnum, pmsMasterNavEnum, pmsOverviewEnum, pmsStepEnum, registerNavEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
+import { configurationEnum, LibraryNavEnum, MachineryNavEnum, moduleEnum, pmsMasterNavEnum, pmsOverviewEnum, pmsStepEnum, registerNavEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
@@ -31,11 +31,13 @@ export class SiteLayoutComponent implements OnInit {
   pmsConfigEnums: string[] = Object.keys(configurationEnum).map(key => configurationEnum[key]);
   pmsOverviewEnum: string[] = Object.keys(pmsOverviewEnum).map(key => pmsOverviewEnum[key]);
   shipMasterMenus: string[] = Object.keys(shipMasterEnum).map(key => shipMasterEnum[key]);
+  libraryMenus: string[] = Object.keys(LibraryNavEnum).map(key => LibraryNavEnum[key]);
+ machineryMenus: string[] = Object.keys(MachineryNavEnum).map(key => MachineryNavEnum[key]);
 
   pmsSetupMenus: string[] = Object.keys(pmsStepEnum).map(key => pmsStepEnum[key]);
   Administration_View: boolean = false; Purchase_View: boolean = false; Crewlink_View: boolean = false;
   private modules: any[] = []; rights: RightsModel[] = []; pmsMasterRights: RightsModel[] = [];
-
+libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
   pmsOverViewRights: RightsModel[] = [];
   pmsConfig: RightsModel[] = [];
   shipPMS: RightsModel[] = [];
@@ -276,6 +278,9 @@ url.includes('/library/spareAssemblyLibrary')
     this.loadRights();
     this.loadSepValidation();
     this.loadAlert();
+    this.loadRightsLibrary();
+    this.loadRightsMachinery();
+    
     //#region UserTimeLog form
 
 
@@ -476,6 +481,44 @@ url.includes('/library/spareAssemblyLibrary')
       next: (response) => {
         if (response.status) {
           this.pmsMasterRights = response.data;
+          this.masterView = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
+ loadRightsLibrary() {
+    this.userManagementService.checkAccessRightByUrlListNew(moduleEnum.PMS, this.libraryMenus.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.libraryRights = response.data;
+          this.masterView = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
+loadRightsMachinery() {
+    this.userManagementService.checkAccessRightByUrlListNew(moduleEnum.PMS, this.machineryMenus.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.machineryRights = response.data;
           this.masterView = true;
           // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
           //    this.masterView = false;
