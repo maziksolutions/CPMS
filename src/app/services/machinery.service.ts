@@ -24,6 +24,9 @@ export class MachineryService {
 
 //#region Machinery Component
 
+getComponentsMachineries(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getComponentsMachineries/${status}`, httpOptions);
+}
 
 GetComponentsMachinery(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterComponentsMachinery?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
@@ -43,6 +46,26 @@ GetComponentsMachinery(formData): Observable<any> {
 
 AddComponentMachinery(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addComponentMachinery', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+  //#endregion
+
+ //#region  Machinery Component Link
+
+GetComponentMachineryLinksByDTO(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}componentMachineryLinkssByDTO?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
+  }
+
+ ArchiveComponentMachineryLink(components: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveComponentMachineryLink/`, components, httpOptions);
+  }
+  UnArchiveComponentMachineryLink(components: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveComponentMachineryLink/`, components, httpOptions);
+  }
+
+ AddComponentMachineryLink(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addComponentMachineryLink', formData)
       .pipe(catchError(this.handleError));
   }
 
