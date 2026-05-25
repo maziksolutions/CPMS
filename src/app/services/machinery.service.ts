@@ -72,8 +72,64 @@ GetComponentMachineryLinksByDTO(formData): Observable<any> {
 //#endregion
 
 
+//#region Machinery Component Maintenance Linked
+
+GetComponentJobMachineryLinks(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}componentJobMachineryLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
+  }
 
 
+ArchiveComponentJobLinkMachinery(components: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveComponentJobLinkMachinery/`, components, httpOptions);
+  }
+  UnArchiveComponentJobLinkMachinery(components: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}unArchiveComponentJobLinkMachinery/`, components, httpOptions);
+  }
+
+ AddComponentJobLinkMachinery(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addComponentJobLinkMachinery', formData, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+  
+loadautoJobdata(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchJobdata/${query}`, httpOptions);
+}
+
+getComponentJobLinkMachineryById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'componentJobLinkMachinery/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+//#endregion
+
+
+//#region  Machinery Component Spare Linked
+
+GetComponentSpareMachineryLinks(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}componentSpareMachineryLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
+  }
+
+ArchiveComponentSpareLinkMachinery(components: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveComponentSpareLinkMachinery/`, components, httpOptions);
+  }
+
+  UnArchiveComponentSpareLinkMachinery(components: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}unArchiveComponentSpareLinkMachinery/`, components, httpOptions);
+  }
+
+getComponentSpareLinkMachineryById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'componentSpareLinkMachinery/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+
+ AddComponentSpareLinkMachinery(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addComponentSpareLinkMachinery', formData, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+loadautoSparedata(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchSparedata/${query}`, httpOptions);
+}
+//#endregion
 
  private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

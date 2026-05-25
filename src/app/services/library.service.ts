@@ -142,6 +142,9 @@ getSparePositionById(id):Observable<any>{
 //#endregion
 
 //#region  SpareAssembly library
+getSpareAssemblies(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getSpareAssemblies/${status}`, httpOptions);
+}
 
 getSpareAssemblys(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}spareAssemblyLibraries?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);

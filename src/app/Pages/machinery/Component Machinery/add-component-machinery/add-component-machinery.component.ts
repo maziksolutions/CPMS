@@ -28,6 +28,15 @@ ComponentId: any;componentForm: FormGroup;componentName: any;isMultiSelectDisabl
 componentSearchForm: FormGroup;  rows: number = 200;  pageNumber: number = 0;firstComponentLinked: number = 0;
 selection: any[];componentFlag;dataSource: any[]; PageTotal2: any;page: number = 1;
 selectionComp: any[];CompLinkForm: FormGroup;flag;searchForm: FormGroup;dataSourceComp: any[];totalcomp: number;
+maintenanceSearchForm: FormGroup;maintenanceRows: number = 200; maintenancePageNumber: number = 0;
+firstMaintenanceLinked: number = 0;jobSelection: any[];jobDataSource: any[];jobFlag;PageTotalJob: any;
+JobLinkForm: FormGroup;selected: any[];pkey: number = 0;spareRows: number = 200;spareFlag;
+jobRows: number = 200;dataSourceJobs: any[];responsibilities:any[];spareSearchForm: FormGroup;
+sparePageNumber: number = 0;firstSpareLinked: number = 0;spareSelection: any[];spareDataSource: any[];
+PageTotalSpare: any;spareLinkForm: FormGroup;sparepkey: number = 0;spareAssemblyData:any[];
+selectedSpare: any[];
+
+
 
 constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitService: UnitmasterService, private typeService: TypemasterService,private swal: SwalToastService, private loader:NgxUiLoaderService,private libraryService: LibraryService,) {}
@@ -100,13 +109,76 @@ constructor(private fb: FormBuilder, private route: ActivatedRoute,
       parentComponentId: [''],
       childComponentId: ['0', [Validators.required]],
       componentIds: ['']
-    })
+    });
+    
  this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
       keyword: ['']
     });
+ this.maintenanceSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.maintenanceRows],
+      status: ['0'],
+      keyword: [''],
+      excel: [''],
+      componentId: [this.ComponentId]
+    });
+
+this.spareSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.spareRows],
+      status: ['0'],
+      keyword: [''],
+      excel: [''],
+      componentId: [this.ComponentId]
+    });
+
+
+
+ this.JobLinkForm = this.fb.group({
+      componentJobLinkMachineryId: [0],
+      macComponentId: [''],
+      libMaintenanceId: ['0', [Validators.required]],
+      frequency: ['0'],
+      frequencyType: [''],
+      alternateFrequency: ['0'],
+      alternateFrequencyType: [''],
+      responsibilityId: ['0'],
+      isCritical: [''],
+      cmsId: [''],
+      initialFrequency: [''],
+      permitToWork: [''],
+      isPhotoMandatory: [''],
+      companyApproval: [''],
+      techForm: [''],
+      moc: [''],
+      isUnitBased: [''],
+      isConditionBased: [''],
+      riskAssessment: [''],
+      safetyChecklist: [''],
+      searchvalue: [''],
+    });
+
+ this.spareLinkForm = this.fb.group({
+macComponentSpareId: [0],
+macComponentId: ['0'],
+libSpareId: ['0'],
+libSpareAssemblyId: ['0'],
+drawingNo: [''],
+partNo: [''],
+modelNo: [''],
+drgPosition: [''],
+isCritical: [''],
+isOwnerEssential: [''],
+accountCode: [''],
+minimumLevel: ['0'],
+makerId: ['0'],
+searchSparevalue: [''],
+ });
+
+
 
 this.loadRights();
 this.loadLibrarycomponent();
@@ -119,11 +191,34 @@ this.loadCounterComponents();
  }
   }
 
-  get fm() { return this.componentForm.controls };
+ get fm() { return this.componentForm.controls };
  get csfm() { return this.componentSearchForm.controls };
+ get msfm() { return this.maintenanceSearchForm.controls };
+ get ssfm() { return this.spareSearchForm.controls };
  get clfm() { return this.CompLinkForm.controls };
+ get jlfm() { return this.JobLinkForm.controls };
  get sfm() { return this.searchForm.controls };
+ get slfm() { return this.spareLinkForm.controls };
 
+ 
+
+tabSelect(tab){
+  if(tab=='tab1'){
+    this.UpdateComponentData(this.ComponentId);
+  
+  }
+   if(tab=='tab2'){
+  this.loadComponentLink(0);
+   }
+   if(tab=='tab3'){
+this.loadJobLink(0);
+this.loadResponsibility();
+   }
+   if(tab=='tab4'){
+    this.loadSpareLink(0);
+    this.getSpareAssembly();
+   }
+}
 
 loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, MachineryNavEnum.ComponentMachinery).subscribe((response) => {
@@ -521,7 +616,589 @@ clearLink() {
   onChangePageComponentLink(event: PaginatorState) {
       this.firstComponentLinked = event.first ?? 0;
     }
-  
+
+//#endregion
+
+
+
+//#region  Linked Maintenance
+
+  loadDataJobLinkToStatus(value: number) {
+    this.maintenancePageNumber = 0;
+    this.firstMaintenanceLinked = 0;
+    this.loadJobLink(value);
+  }
+
+loadJobLink(status) {
+    this.jobSelection = [];
+    this.msfm.pageNumber.setValue(this.maintenancePageNumber);
+    this.msfm.pageSize.setValue(this.maintenanceRows);
+    this.csfm.excel.setValue('False');
+    this.machineryService.GetComponentJobMachineryLinks(this.maintenanceSearchForm.value)
+      .subscribe((response) => {
+        this.jobFlag = status;
+        this.jobDataSource = response.data;
+        this.PageTotalJob = response.total;
+
+        if (response.total == 0) {
+          this.firstMaintenanceLinked = -1;
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+onPageChangeCompJob(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.maintenanceRows = event.rows;
+      this.maintenancePageNumber = event.page;
+      this.loadJobLink(this.jobFlag);
+    }
+  }
+  onChangePageComponentJobLink(event: PaginatorState) {
+      this.firstMaintenanceLinked = event.first ?? 0;
+    }
+
+
+
+applyComponentJobLinksFilter() {
+  this.maintenancePageNumber = 0;
+    this.loadJobLink(this.jobFlag);
+  }
+clearComponentJobSearchInput() {
+    this.msfm.keyword.setValue('');
+    this.applyComponentJobLinksFilter();
+  }
+
+closeJobModal() {
+    // this.clear();
+    $("#addJobModal").modal('hide');
+    this.clearSearchInputComp();
+    this.closeJob();
+  }
+
+   DeleteJobLink() {
+    var message = ""
+    var title = "";
+
+    // if (this.componentFlag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+    // }
+    const numSelected = this.jobDataSource.filter((val) => this.jobSelection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.machineryService.ArchiveComponentJobLinkMachinery(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadJobLink(this.jobFlag);
+          })
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
+    }
+  }
+
+  UnArchiveJobLinkData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.jobDataSource.filter((val) => this.jobSelection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.machineryService.UnArchiveComponentJobLinkMachinery(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadJobLink(this.jobFlag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+
+generateComponentJobLinkExcel() {
+    this.msfm.pageNumber.setValue(this.maintenancePageNumber);
+    this.msfm.pageSize.setValue(this.maintenanceRows);
+    this.msfm.excel.setValue('True');
+   this.machineryService.GetComponentJobMachineryLinks(this.maintenanceSearchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXComponentJobLink(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSXComponentJobLink(data: any[]): void {
+    data = data.map(item => ({
+      componentName: item.componentName, JobName: item.jobName,JobCode:item.jobCode,Responsibility:item.positionName,
+    }));
+    this.exportExcelService.exportAsExcelFile(data, 'Component Job Machinery Linking', 'Linked Component Job Machinery:' + this.componentName);
+  }
+
+ loadJobList() {
+    // this.libraryService.getJobLibrary(this.jobSearchForm.getRawValue())
+    //   .subscribe((response) => {
+    //     if (response.status) {
+    //       this.dataSourceJobs = response.data;
+
+    //     }
+    //     else {
+
+    //       this.dataSourceJobs = [];
+    //     }
+    //   },
+    //     (error) => {
+
+    //     });
+  }
+
+
+onComponentJobLinkSubmit(form: any) {
+    
+    this.loader.start();                                                                             
+    if (this.ComponentId > 0) {                                                                             
+      this.JobLinkForm.controls.macComponentId.setValue(this.ComponentId);
+      this.machineryService.AddComponentJobLinkMachinery(form.value)
+        .subscribe(data => {
+          if (data.message == "data added") {
+            this.swal.success('Added successfully.');
+            this.loader.stop();
+            this.clearLink();
+            this.closeJobModal();
+            this.loadJobLink(this.jobFlag);
+          }
+          else if (data.message == "updated") {
+            this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
+            this.clearLink();
+            this.closeJobModal();
+            this.loadJobLink(this.jobFlag);
+          }
+          else if (data.message == "duplicate") {
+            this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
+            this.loadJobLink(this.jobFlag);
+          }
+          else if (data.message == "not found") {
+            this.swal.info('Data exist not exist');
+            this.loader.stop();
+            this.loadJobLink(this.jobFlag);
+          }
+          else {
+            (error) => {
+              //  this.loader.stop();
+            }
+          }
+        });
+      this.loader.stop();
+    }
+  }
+
+
+clearJobLink() {
+    // this.CompLinkForm.reset();
+    this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
+  }
+
+  loadResponsibility() {
+    this.userManagementService.getUserPostions(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.responsibilities = response.data
+        } else {
+          this.responsibilities = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+
+ getEngPosts(job) {
+    this.JobLinkForm.controls.libMaintenanceId.setValue(job.libMaintenanceId);
+  }
+
+search($event: any) {
+
+    this.machineryService.loadautoJobdata($event.query).subscribe(
+      (response) => {
+        this.selected = response;
+      }
+    );
+  }
+
+UpdateJobdata(id) {
+        this.machineryService.getComponentJobLinkMachineryById(id)
+          .subscribe((response) => {
+            if (response.status) {
+              this.JobLinkForm.patchValue(response.data);
+this.getJobName(response.data.libMaintenanceId);
+              this.pkey = response.data.componentJobLinkMachineryId;
+    $("#addJobModal").modal('show');
+            }
+          },
+            (error) => {
+    
+            });
+      }
+
+
+closeJob() {
+    this.JobLinkForm.reset();
+    this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
+    this.jlfm.macComponentId.setValue('');
+    this.jlfm.libMaintenanceId.setValue('0');
+    this.jlfm.frequency.setValue('0');
+    this.jlfm.frequencyType.setValue('');
+    this.jlfm.alternateFrequency.setValue('0');
+    this.jlfm.alternateFrequencyType.setValue('');
+    this.jlfm.responsibilityId.setValue('0');
+    this.jlfm.isCritical.setValue('');
+    this.jlfm.cmsId.setValue('');
+    this.jlfm.initialFrequency.setValue('');
+    this.jlfm.permitToWork.setValue('');
+    this.jlfm.isPhotoMandatory.setValue('');
+    this.jlfm.companyApproval.setValue('');
+    this.jlfm.techForm.setValue('');
+    this.jlfm.moc.setValue('');
+    this.jlfm.isUnitBased.setValue('');
+    this.jlfm.isConditionBased.setValue('');
+    this.jlfm.riskAssessment.setValue('');
+    this.jlfm.safetyChecklist.setValue('');
+    this.jlfm.searchvalue.setValue('');
+
+  }
+
+getJobName(id){
+  this.libraryService.getJobLibraryById(id)
+          .subscribe((response) => {
+            if (response.status) {
+this.jlfm.searchvalue.setValue(response.data.jobName);
+            }
+          },
+            (error) => {
+    
+            });
+}
+
+//#endregion
+
+
+
+//#region  Spares
+
+ loadDataSpareLinkToStatus(value: number) {
+    this.sparePageNumber = 0;
+    this.firstSpareLinked = 0;
+    this.loadSpareLink(value);
+  }
+
+applyComponentSpareLinksFilter() {
+  this.sparePageNumber = 0;
+    this.loadSpareLink(this.spareFlag);
+  }
+
+clearComponentSpareSearchInput() {
+    this.ssfm.keyword.setValue('');
+    this.applyComponentSpareLinksFilter();
+  }
+
+
+onPageChangeCompSpare(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.spareRows = event.rows;
+      this.sparePageNumber = event.page;
+      this.loadSpareLink(this.spareFlag);
+    }
+  }
+
+  onChangePageComponentSpareLink(event: PaginatorState) {
+      this.firstSpareLinked = event.first ?? 0;
+    }
+
+
+
+loadSpareLink(status) {
+    this.spareSelection = [];
+    this.ssfm.pageNumber.setValue(this.sparePageNumber);
+    this.ssfm.pageSize.setValue(this.spareRows);
+    this.ssfm.excel.setValue('False');
+    this.machineryService.GetComponentSpareMachineryLinks(this.spareSearchForm.value)
+      .subscribe((response) => {
+        this.spareFlag = status;
+        this.spareDataSource = response.data;
+        this.PageTotalSpare = response.total;
+
+        if (response.total == 0) {
+          this.firstSpareLinked = -1;
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+closeSpareModal() {
+    // this.clear();
+    $("#addSpareModal").modal('hide');
+    this.closeSpare();
+  }
+closeSpare() {
+     this.spareLinkForm.reset();
+     this.spareLinkForm.controls.macComponentSpareId.setValue(0);
+     this.slfm.searchSparevalue.setValue('');
+       this.slfm.macComponentId.setValue('0');
+     this.slfm.libSpareId.setValue('0');
+     this.slfm.libSpareAssemblyId.setValue('0');
+    this.slfm.drawingNo.setValue('');
+    this.slfm.partNo.setValue('');
+    this.slfm.modelNo.setValue('');
+     this.slfm.drgPosition.setValue('');
+    this.slfm.isCritical.setValue('');
+    this.slfm.isOwnerEssential.setValue('');
+    this.slfm.accountCode.setValue('');
+    this.slfm.minimumLevel.setValue('0');
+    this.slfm.makerId.setValue('0');
+
+  }
+
+
+  DeleteSpareLink() {
+    var message = ""
+    var title = "";
+
+    // if (this.componentFlag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+    // }
+    const numSelected = this.spareDataSource.filter((val) => this.spareSelection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.machineryService.ArchiveComponentSpareLinkMachinery(numSelected).subscribe(result => {
+            this.spareSelection = [];
+            this.swal.success(message);
+            this.loadSpareLink(this.spareFlag);
+          })
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
+    }
+  }
+
+  UnArchiveSpareLinkData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.spareDataSource.filter((val) => this.spareSelection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.machineryService.UnArchiveComponentSpareLinkMachinery(numSelected).subscribe(result => {
+            this.spareSelection = [];
+            this.swal.success(message);
+            this.loadSpareLink(this.spareFlag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+
+generateComponentSpareLinkExcel() {
+    this.ssfm.pageNumber.setValue(this.sparePageNumber);
+    this.ssfm.pageSize.setValue(this.spareRows);
+    this.ssfm.excel.setValue('True');
+   this.machineryService.GetComponentSpareMachineryLinks(this.spareSearchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSXComponentSpareLink(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSXComponentSpareLink(data: any[]): void {
+    data = data.map(item => ({
+      componentName: item.componentName, InventoryName: item.inventoryName,SpareAssembly:item.spareAssembly,PartNo:item.partNo,
+    }));
+    this.exportExcelService.exportAsExcelFile(data, 'Component Spare Machinery Linking', 'Linked Component Spare Machinery:' + this.componentName);
+  }
+
+
+UpdateSparedata(id) {
+        this.machineryService.getComponentSpareLinkMachineryById(id)
+          .subscribe((response) => {
+            if (response.status) {
+              console.log(response.data)
+              this.spareLinkForm.patchValue(response.data);
+ this.getSpareName(response.data.libSpareId);
+              this.sparepkey = response.data.macComponentSpareId;
+    $("#addSpareModal").modal('show');
+            }
+          },
+            (error) => {
+    
+            });
+      }
+
+onComponentSpareLinkSubmit(form: any) {
+    
+    this.loader.start();                                                                             
+    if (this.ComponentId > 0) {                                                                             
+      this.spareLinkForm.controls.macComponentId.setValue(this.ComponentId);
+      this.machineryService.AddComponentSpareLinkMachinery(form.value)
+        .subscribe(data => {
+          if (data.message == "data added") {
+            this.swal.success('Added successfully.');
+            this.loader.stop();
+            this.clearLink();
+            this.closeSpareModal();
+            this.loadSpareLink(0);
+          }
+          else if (data.message == "updated") {
+            this.swal.success('Data has been updated successfully.');
+            this.loader.stop();
+            this.clearLink();
+             this.closeSpareModal();
+            this.loadSpareLink(0);
+          }
+          else if (data.message == "duplicate") {
+            this.swal.info('Data already exist. Please enter new data');
+            this.loader.stop();
+      this.loadSpareLink(0);
+          }
+          else if (data.message == "not found") {
+            this.swal.info('Data exist not exist');
+            this.loader.stop();
+             this.loadSpareLink(0);
+          }
+          else {
+            (error) => {
+              //  this.loader.stop();
+            }
+          }
+        });
+      this.loader.stop();
+    }
+  }
+
+ getSpares(job) {
+    this.spareLinkForm.controls.libSpareId.setValue(job.libSpareId);
+  }
+
+searchSpare($event: any) {
+
+    this.machineryService.loadautoSparedata($event.query).subscribe(
+      (response) => {
+        this.selectedSpare = response;
+      }
+    );
+  }
+
+getSpareName(id){
+  this.libraryService.getSpareLibraryById(id)
+          .subscribe((response) => {
+            if (response.status) {
+this.slfm.searchSparevalue.setValue(response.data.inventoryName);
+            }
+          },
+            (error) => {
+    
+            });
+}
+
+getSpareAssembly(){
+this.libraryService.getSpareAssemblies(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.spareAssemblyData = response.data
+        } else {
+          this.spareAssemblyData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+}
 //#endregion
 
 
