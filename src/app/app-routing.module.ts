@@ -22,6 +22,7 @@ const routes: Routes = [
   { path: 'pmsOverview', loadChildren: () => import('./Pages/pmsoverview/pmsoverview.module').then(m => m.PMSOverviewModule), canActivate: [Guard] },
 { path: 'library', loadChildren: () => import('./Pages/library/library.module').then(m => m.LibraryModule), canActivate: [Guard] },
 { path: 'machinery', loadChildren: () => import('./Pages/machinery/machinery.module').then(m => m.MachineryModule), canActivate: [Guard] },
+{ path: 'ship', loadChildren: () => import('./Pages/vessel-level/vessel-level.module').then(m => m.VesselLevelModule), canActivate: [Guard] },
   // Wildcard for 404
   { path: '**', component: PageNotFoundComponent }
 ];

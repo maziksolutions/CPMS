@@ -74,7 +74,7 @@ export class AppComponent implements OnInit {
       'addDefectManagement', 'addCounterUpdate', 'jobCompletion', 'certificateDetail', 'addSpareAssemblys',
       'RequisitionsNew', 'MaterialReceiptNew', 'addShipPms', 'addCounterMaster', 'addMaintenanceMaster',
       'addShipMaintenanceProcedure',
-      'CreateDispatch', 'addShipSpareParts', 'addShipMaintenanceReference', 'vesselMaterial', '/master/', '/PMSmaster/', '/pmsHierarchy/'
+      'CreateDispatch', 'addShipSpareParts', 'addShipMaintenanceReference', 'vesselMaterial', '/master/', '/PMSmaster/', '/pmsHierarchy/','/library/','/machinery/'
     ].some(path => currentUrl.includes(path));
 
     const elements = [

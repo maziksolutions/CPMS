@@ -163,6 +163,10 @@ UnArchiveReason(reason: any[]): Observable < string > {
 
 //#region  Maker Master
 
+getMakersss(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}makersss/${status}`, httpOptions);
+}
+
 getMakers(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}makers/${status}`, httpOptions);
 }

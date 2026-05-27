@@ -4,7 +4,7 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
-import { configurationEnum, LibraryNavEnum, MachineryNavEnum, moduleEnum, pmsMasterNavEnum, pmsOverviewEnum, pmsStepEnum, registerNavEnum, shipMasterEnum } from 'src/app/Pages/Shared/rights-enum';
+import { configurationEnum, LibraryNavEnum, MachineryNavEnum, moduleEnum, pmsMasterNavEnum, pmsOverviewEnum, pmsStepEnum, registerNavEnum, shipMasterEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
 import { AuthStatusService } from 'src/app/services/guards/auth-status.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
@@ -33,12 +33,14 @@ export class SiteLayoutComponent implements OnInit {
   shipMasterMenus: string[] = Object.keys(shipMasterEnum).map(key => shipMasterEnum[key]);
   libraryMenus: string[] = Object.keys(LibraryNavEnum).map(key => LibraryNavEnum[key]);
  machineryMenus: string[] = Object.keys(MachineryNavEnum).map(key => MachineryNavEnum[key]);
+vesselLevelMenus: string[] = Object.keys(VesselLevelNavEnum).map(key => VesselLevelNavEnum[key]);
+
 
   pmsSetupMenus: string[] = Object.keys(pmsStepEnum).map(key => pmsStepEnum[key]);
   Administration_View: boolean = false; Purchase_View: boolean = false; Crewlink_View: boolean = false;
   private modules: any[] = []; rights: RightsModel[] = []; pmsMasterRights: RightsModel[] = [];
 libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
-  pmsOverViewRights: RightsModel[] = [];
+  pmsOverViewRights: RightsModel[] = [];vesselLevelRights: RightsModel[] = [];
   pmsConfig: RightsModel[] = [];
   shipPMS: RightsModel[] = [];
 
@@ -56,6 +58,7 @@ libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
   purchaseUrl: string; accountUrl: string; sepValid: boolean = false; sepPassForm: FormGroup; userActivity; City: any; Minutues: any;
   userInactive: Subject<any> = new Subject(); LogInTime: any; usertimelogForm: FormGroup; loaction: any; Countryname: any; Ip: any;
   activeRouteResult: boolean = false; isConfigSection: boolean = false; isRegisterSection: boolean = false; isPmsMasterSection: boolean = false;isLibrarySection: boolean = false;isMachinerySection: boolean = false;
+  isVesselLevelSection: boolean = false;
   //#endregion
 
   private timeoutId: any; private countdownId: any; private countdownValue: number;
@@ -280,7 +283,7 @@ url.includes('/library/spareAssemblyLibrary')
     this.loadAlert();
     this.loadRightsLibrary();
     this.loadRightsMachinery();
-    
+    this.loadRightsVesselLevel();
     //#region UserTimeLog form
 
 
@@ -532,6 +535,27 @@ loadRightsMachinery() {
       }
     })
   }
+
+
+  loadRightsVesselLevel() {
+    this.userManagementService.checkAccessRightByUrlListNew(moduleEnum.PMS, this.vesselLevelMenus.join(',')).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.vesselLevelRights = response.data;
+          this.masterView = true;
+          // if (this.pmsMasterRights.find(x => x.viewRight) === undefined) {
+          //    this.masterView = false;
+          // } else {
+          //    this.masterView = true;
+          // }
+        }
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
 
   loadRightsShipPms() {
     this.userManagementService.checkAccessRightByUrlListNew(moduleEnum.PMS, this.shipMasterMenus.join(',')).subscribe({

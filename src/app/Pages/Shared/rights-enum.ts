@@ -180,3 +180,8 @@ export enum MachineryNavEnum {
   ComponentMachinery = 'componentMachinery',
 
 }
+
+export enum VesselLevelNavEnum {
+  ShipComponent = 'shipComponent',
+
+}

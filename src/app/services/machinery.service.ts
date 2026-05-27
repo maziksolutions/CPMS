@@ -33,10 +33,10 @@ GetComponentsMachinery(formData): Observable<any> {
   }
 
  ArchiveComponentMachinery(pmsgroup: any[]): Observable<string> {
-    return this.httpClient.post<string>(`${this.linkurl}archiveComponent/`, pmsgroup, httpOptions);
+    return this.httpClient.post<string>(`${this.linkurl}archiveComponentMachinery/`, pmsgroup, httpOptions);
   }
   UnArchiveComponentMachinery(pmsgroup: any[]): Observable<string> {
-    return this.httpClient.post<string>(`${this.linkurl}UnArchiveComponent/`, pmsgroup, httpOptions);
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveComponentMachinery/`, pmsgroup, httpOptions);
   }
 
   GetComponentMachineryById(id): Observable<any> {

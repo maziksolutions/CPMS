@@ -28,7 +28,7 @@ spareAssemblyLibraryForm:FormGroup;selectedIndex: any;
 constructor(private swal: SwalToastService,private userManagementService: UserManagementService, private loader: NgxUiLoaderService,private router:Router,private fb: FormBuilder, private exportExcelService: ExportExcelService,private libraryService: LibraryService){}
 
 ngOnInit(): void {
-$('#positionLibrary').addClass('active');
+$('#spareAssemblyLibrary').addClass('active');
 const userSession = localStorage.getItem(Keys.token);
 if (userSession == null || userSession == '' || userSession == undefined)
       {
