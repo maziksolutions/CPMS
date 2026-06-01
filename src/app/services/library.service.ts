@@ -111,7 +111,6 @@ UnArchiveComponentLinkLibrary(componentLibrary: any[]): Observable < string > {
 }  
 
 AddComponentLinkLibrary(formData): Observable<any> {
-  console.log(formData);
     return this.httpClient.post<any>(this.linkurl + 'addComponentLinkLibrary', formData)
       .pipe(catchError(this.handleError));
   }

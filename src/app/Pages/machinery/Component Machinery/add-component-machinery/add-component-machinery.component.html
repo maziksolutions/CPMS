@@ -987,13 +987,27 @@
                       placeholder="Frequency">
                   </fieldset>
                 </div>
-                <div class="col">
+                <!-- <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Frequency Type</label>
                     <input type="text" formControlName="frequencyType" class="form-control form-small"
                       placeholder="Frequency Type">
                   </fieldset>
+                </div> -->
+<div class="col">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Frequency Type</label>
+                    <select class="form-control form-small form-select" id=""
+                      formControlName="frequencyType">
+                      <option value="">NA</option>
+                      <option>Weekly</option>
+                      <option>Monthly</option>
+                      <option>Yearly</option>
+                    </select>
+                  </fieldset>
                 </div>
+
+
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Alternate Frequency</label>
@@ -1001,14 +1015,23 @@
                       placeholder="Alternate Frequency">
                   </fieldset>
                 </div>
-                <div class="col">
+                <!-- <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Alternate Frequency Type</label>
                     <input type="text" formControlName="alternateFrequencyType" class="form-control form-small"
                       placeholder="Alternate Frequency Type">
                   </fieldset>
+                </div> -->
+                <div class="col">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Alternate Frequency Type</label>
+                    <select class="form-control form-small form-select"
+                      formControlName="alternateFrequencyType">
+                      <option value="">NA</option>
+                      <option>Hourly</option>
+                    </select>
+                  </fieldset>
                 </div>
-                
             </div>
              <div class="row mb-2">
               <div class="col">

@@ -121,7 +121,6 @@ export class UseractivelogComponent {
       .subscribe(response => {
         this.flag2 = status;
         this.dataSource2 = response.data;
-        console.log("tabb2",this.dataSource2)
         this.PageTotal2 = response.total;
 
       });

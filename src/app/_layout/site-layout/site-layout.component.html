@@ -478,12 +478,12 @@
 <a class="nav-link dropdown-indicator" href="#vesselLevel" role="button" data-bs-toggle="collapse"
                 [attr.aria-expanded]="isVesselLevelSection" aria-controls="register" *ngIf="vesselLevelRights[0]?.viewRight">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
-                      class="fas fa-cog"></span></span><span class="nav-link-text ps-1">Vessel Level</span>
+                      class="fas fa-ship"></span></span><span class="nav-link-text ps-1">Vessel Level</span>
                 </div>
               </a>
 <ul class="nav collapse" id="vesselLevel" [ngClass]="{'show': isVesselLevelSection}">
 <li routerLinkActive="active" *ngIf="vesselLevelRights[0]?.viewRight" id="shipComponent" class="nav-item"><a
-                    class="nav-link" [routerLink]="['/ship/shipComponent/'+getLink(0)]" aria-expanded="false">
+                    class="nav-link" [routerLink]="['/ship/shipComponent/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Component</span>
                     </div>
                   </a>

@@ -1344,7 +1344,6 @@ showRFQItemAttachment(filePath: string) {
           next: (res) => {
             if (res.status === true) {
               this.poItemDatasource = res.data
-              console.log(res.data)
             }
           }
         })
@@ -1354,8 +1353,7 @@ showRFQItemAttachment(filePath: string) {
         this.materialReceiptService.GetPOServiceJobData(this.MaterialReceiptId, 0).subscribe({
           next: (res) => {
             if (res.status === true) {
-              this.poItemDatasource = res.data
-              console.log(res.data)
+              this.poItemDatasource = res.data;
             }
           }
         })
@@ -1542,8 +1540,7 @@ showRFQItemAttachment(filePath: string) {
     this.materialReceiptService.getDispatchPoList(id).subscribe({
       next: (res) => {
         if (res.status === true) {
-          this.dispatchPOList = res.data
-          console.log(this.dispatchPOList)
+          this.dispatchPOList = res.data;
           // this.showDispatchPo = true
         }
       }

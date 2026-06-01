@@ -10,6 +10,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
+import { environment } from 'src/environments/environment';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-ship-component-list',
@@ -20,7 +21,7 @@ declare let Swal: any, $: any;
 export class ShipComponentListComponent implements OnInit{
 ShipComponentId:any;Id:any;searchForm: FormGroup;selection: any[];rows: number = 200;
 rights: RightsModel;pageNumber: number = 0; flag; PageTotal: number=0;dataSource:any[];
-first: number = 0;
+first: number = 0;VesselId: any;targetLoc: string;
 
 
 
@@ -39,22 +40,64 @@ const userSession = localStorage.getItem(Keys.token);
 
 this.ShipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
-
+this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
 
 this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
       keyword: [''],
+      vesselId: ['0'],
       excel: ['']
     });
 
+ if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
+    }
+
 this.loadRights();
 
-
+if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.searchForm.controls.vesselId.setValue(environment.vesselId);
+      this.searchForm.controls.vesselId.disable();
+      this.loadData(0);
+    }
+    else {
+      if (localStorage.getItem('searchVessel')) {
+        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.VesselId = localStorage.getItem('searchVessel');
+        this.loadData(0);
+      }
+      else {
+        this.VesselId = null;
+      }
+    }
 }
 
  get sfm() { return this.searchForm.controls };
+
+
+// ngAfterViewInit() {
+//     if (this.targetLoc == 'Vessel') {
+//       this.VesselId = environment.vesselId;
+//       this.searchForm.controls.vesselId.setValue(environment.vesselId);
+//       this.searchForm.controls.vesselId.disable();
+//       this.loadData(0);
+//     }
+//     else {
+//       if (localStorage.getItem('searchVessel')) {
+//         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+//         this.VesselId = localStorage.getItem('searchVessel');
+//         this.loadData(0);
+//       }
+//       else {
+//         this.VesselId = null;
+//       }
+//     }
+//   }
+
 
 loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, VesselLevelNavEnum.ShipComponent).subscribe((response) => {
@@ -76,16 +119,20 @@ loadRights() {
 
 loadData(status: number) {
     this.selection = [];
-    if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
-      this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
-      this.pageNumber = this.sfm.pageNumber.value;
-      this.rows = this.sfm.pageSize.value;
-      this.Id = '0'
+     if (this.VesselId == 0 || this.VesselId == null) {
+      this.swal.info('Please select Vessel.');
+      return;
     }
-    else {
+    // if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
+    //   this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
+    //   this.pageNumber = this.sfm.pageNumber.value;
+    //   this.rows = this.sfm.pageSize.value;
+    //   this.Id = '0'
+    // }
+    // else {
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
-    }
+    // }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
 
@@ -100,6 +147,18 @@ loadData(status: number) {
         }
       });
   }
+
+routerLinkAdd() {
+    if (this.sfm.vesselId.value == 0) {
+      this.swal.error('Please select the Ship then click on add button')
+      return;
+    }
+    this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa('0') + '/' + btoa(this.sfm.vesselId.value));
+  }
+
+routerLinkUpdate(shipComponentId,vesselId){
+  this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa(shipComponentId) + '/' + btoa(vesselId));
+}
 
 DeleteData() {
     var message = ""

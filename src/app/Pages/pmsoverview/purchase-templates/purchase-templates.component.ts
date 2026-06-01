@@ -529,15 +529,14 @@ export class PurchaseTemplatesComponent implements OnInit {
           const filteredVessels = response.data.filter(x => x.vesselId == environment.vesselId);
           if (filteredVessels.length > 0) {
             this.vesselList = filteredVessels;
-            this.TemplateForm.patchValue({ vesselIds: filteredVessels })
-            this.isMultiSelectDisabled = true
-            this.dialogWidth = '50vw'
-            console.log(this.TemplateForm.value)
+            this.TemplateForm.patchValue({ vesselIds: filteredVessels });
+            this.isMultiSelectDisabled = true;
+            this.dialogWidth = '50vw';
           }
         } else {
           this.vesselList = response.data;
-          this.isMultiSelectDisabled = false
-          this.dialogWidth = '60vw'
+          this.isMultiSelectDisabled = false;
+          this.dialogWidth = '60vw';
         }
       },
       error: (err) => {

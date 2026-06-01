@@ -553,7 +553,6 @@ export class AddVesselComponent implements OnInit{
     // (document.getElementById('collapse1') as HTMLElement).classList.add("show");
     this.vesselManagementService.getVesselById(id)
       .subscribe((response) => {
-        console.log(response.data) ;
         if (response.status) {
           if (response.data.moduleAccess != null) {
             this.selectedAccessModules = response.data.moduleAccess.split(',');

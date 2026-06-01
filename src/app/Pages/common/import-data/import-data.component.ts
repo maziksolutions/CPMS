@@ -465,7 +465,7 @@ if(response.data.length >0)
     // else if(this.config.data.tablename == "tblAttachmentType")
     // {
     //   this.unitmasterService.ImportSinglecolumn(formData).subscribe(response =>{
-    //     console.log(response.data);console.log(response);
+    //     console.log(response.data);
     //           this.dyanmicDownloadByHtmlTag({
     //             fileName: 'duplicate data',
     //             text: JSON.stringify(response.data)

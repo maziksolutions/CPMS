@@ -1,0 +1,274 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+      <div class="row">
+        <div class="col-lg-3">
+          <h5 class="mb-0 font-medium-1">Ship Component</h5>
+                <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">Vessel Level<span
+                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Ship Component</span>
+        </div>
+        <div class="col-lg-9">
+          <div class="float-end" style="color: #0066d9; font-weight: 800;">
+            <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{VesselName}}
+            </div>
+        </div>
+      </div>  
+    </div>
+  </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="tab-content">
+                <div class="tab-pane preview-tab-pane active" role="tabpanel"
+        aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+<ul class="nav nav-tabs paginate" id="myTab" role="tablist">
+    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" (click)="tabSelect('tab1')" role="tab" aria-selected="true">Component</a></li>
+
+
+    <li class="nav-item"> <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
+                [routerLink]="['/ship/shipComponent/'+getLink(ShipComponentId)+'/'+getLink(VesselId)]" data-bs-placement="top"
+               pTooltip="Go to Ship Component page" tooltipPosition="bottom" aria-label=""
+                style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button></li>
+</ul>
+<div class="tab-content border-top py-2" id="myTabContent">
+    <div class="tab-pane fade active show" id="tab1" role="tabpanel">
+        <form (ngSubmit)="onSubmit()" [formGroup]="shipComponentForm">
+            <div class="row">
+                    <div class="col-xl-6 col-lg-12">
+                      <h5 class="card-title proper-case font-medium-1">Details</h5>
+                      <!-- <small class="text-primary">{{VesselName}}</small> -->
+                    </div>
+                    <div class="col-xl-6 col-lg-12">
+                      <div class="float-end">
+    
+                        <button  *ngIf="ShipComponentId >0"type="button" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" id="btnEdit"
+                          (click)="editComponent()" data-bs-placement="top" pTooltip="Edit" tooltipPosition="bottom" 
+                          aria-label=""><i class="fas fa-edit"></i></button>
+    
+                        <button   type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip"
+                          id="btnSubmit" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom"  aria-label=""
+                          [disabled]="shipComponentForm.invalid || !shipComponentForm.dirty"><i class="fas fa-save"></i></button>
+    
+                          
+                      </div>
+                    </div>
+                  </div>
+
+                  <hr class="mb-3">
+                  <div class="row mb-1">
+                    <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Name</label>
+                        <input type="text" formControlName="shipComponentName" class="form-control form-small" required noWhiteSpace id="abc" maxlength="100">
+                      </fieldset>
+                    </div>
+                    <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Code</label>
+                        <input type="text" formControlName="shipComponentCode" class="form-control form-small" maxlength="25" required>
+                      </fieldset>
+                    </div>
+                <div class="col">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Machinery Component</label>
+                    <p-autoComplete field="componentName" formControlName="machineryComponentSearchvalue" [minLength]="3" placeholder="Search Machinery Component"
+                    styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="search($event)"
+                    (onSelect)="getMachineryComponents($event.value)">
+                    <ng-template let-selected pTemplate="item">
+                        <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                            <div>
+                                {{selected.componentName}}
+                            </div>
+                        </div>
+                    </ng-template>
+                </p-autoComplete>
+
+                  </fieldset>
+                </div> 
+                   <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Serial No.</label>
+                        <input type="text" formControlName="serialNo" class="form-control form-small">
+                      </fieldset>
+                    </div>
+<div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Installation Date</label>
+                        <input class="form-control datetimepicker form-small" id="datepicker"
+                          formControlName="installationDate" type="datetime-local" placeholder="dd/mm/yyyy"
+                          data-options='{"disableMobile":true}'>
+                      </fieldset>
+                    </div>
+
+                  </div>
+                  <div class="row mb-1">
+                    <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Running Hours</label>
+                        <input type="number" formControlName="runningHours" class="form-control form-small">
+                      </fieldset>
+                    </div>
+
+<div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Counter Update Date</label>
+                        <input class="form-control datetimepicker form-small" id="datepicker"
+                          formControlName="counterUpdateDate" type="date" placeholder="dd/mm/yyyy">
+                      </fieldset>
+                    </div>
+<div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Power</label>
+                        <input type="text" formControlName="power" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                    <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">RPM</label>
+                        <input type="text" formControlName="rpm" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                    <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Voltage</label>
+                        <input type="text" formControlName="voltage" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                  </div>
+                   <div class="row mb-1">
+                    <div class="col">
+                        <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5"></label>
+                  <div class="form-group mb-0" *ngIf="!shipComponentForm.get('isChildCounter')?.value">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" formControlName="isSourceCounter" id="" type="checkbox">
+                      <label class="form-check-label text-bold-600" for="">Source Counter</label>
+
+                    </div>
+                  </div>
+                        </fieldset>
+                </div>
+<div class="col">
+    <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5"></label>
+                  <div class="form-group mb-0" *ngIf="!shipComponentForm.get('isSourceCounter')?.value">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" formControlName="isChildCounter" id="childCounter" type="checkbox">
+                      <label class="form-check-label text-bold-600" for="">Child Counter</label>
+                    </div>
+                  </div>
+    </fieldset>
+                </div>
+
+<div class="col">
+                  <fieldset class="form-group mb-0" *ngIf="!shipComponentForm.get('isSourceCounter')?.value && shipComponentForm.get('isChildCounter')?.value">
+                    <label for="" class="m-b-5">Source Counters</label>
+                    <div class="dropdownwithset">
+                      <p-dropdown [options]="counterComponents" [disabled]="isMultiSelectDisable"
+                        optionLabel="shipComponentName" dataKey="shipComponentId" optionValue="shipComponentId"
+                        formControlName="sourceCounterId" [filter]="true" filterBy="shipComponentName" [showClear]="true"
+                        placeholder="Select Source Counter">
+                        <ng-template pTemplate="counterComponents" let-selectedOption>
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ selectedOption.shipComponentName }}</div>
+                          </div>
+                        </ng-template>
+                        <ng-template let-component pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                            <div>{{ component.shipComponentName }}</div>
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col">
+                        <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5"></label>
+                  <div class="form-group mb-0">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" formControlName="isDataOverridden" id="" type="checkbox">
+                      <label class="form-check-label text-bold-600" for="">Data Overridden</label>
+
+                    </div>
+                  </div>
+                        </fieldset>
+                </div>
+                <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Set No.</label>
+                        <input type="number" formControlName="setNo" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                   </div>
+                   <div class="row mb-1">
+                    <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Working Position</label>
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="workingPositions"
+                          optionLabel="position"
+                          dataKey="positionId" 
+                           optionValue="positionId"
+                          formControlName="workPositionId"
+                          [filter]="true"
+                          [disabled]="isMultiSelectDisable"
+                          filterBy="position"
+                          [showClear]="true"
+                          placeholder="Select Working Position">
+                          <ng-template pTemplate="workingPositions" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.position }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.position }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
+                      </fieldset>
+                    </div>
+
+  <div class="col">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Storage Position</label>
+                        <div class="dropdownwithset">
+                          <p-dropdown 
+                          [options]="storagePositions"
+                          optionLabel="position"
+                          dataKey="positionId" 
+                           optionValue="positionId"
+                          formControlName="storePositionId"
+                          [filter]="true"
+                          [disabled]="isMultiSelectDisable"
+                          filterBy="position"
+                          [showClear]="true"
+                          placeholder="Select Storage Position">
+                          <ng-template pTemplate="storagePositions" let-selectedOption>
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ selectedOption.position }}</div>
+                            </div>
+                        </ng-template>
+                        <ng-template let-country pTemplate="item">
+                          <div class="flex align-items-center gap-2">
+                              <div>{{ country.position }}</div>
+                          </div>
+                      </ng-template>        
+                        </p-dropdown>
+                      </div>
+                      </fieldset>
+                    </div>
+<div class="col"></div>
+<div class="col"></div>
+<div class="col"></div>
+                   </div>
+        </form>
+    </div>
+</div>
+        </div>
+            </div>
+        </div>
+    </div>

@@ -1099,8 +1099,7 @@ export class RequisitionNewComponent implements OnInit, OnDestroy {
     dialogRef.onClose.subscribe(result => {
       debugger
       if (result.result === 'success') {
-        const data = result.dataToSend
-        console.log(data)
+        const data = result.dataToSend;
         if (data.savedIds !== '') {
           this.savedIds = data.savedIds
         }
@@ -2985,7 +2984,6 @@ ENDSEC;`;
 
   //#region Edit ROB Pop Up Modal
   openEditRob(data) {
-    console.log(data)
     this.showRobPopUp = true
     this.type = data.spareId != null ? 'Spare' : data.storeId != null ? 'Store' : '';
     this.dataStockReconciliation = [data]

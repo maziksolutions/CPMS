@@ -1,6 +1,6 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
 const httpOptions = {
@@ -26,7 +26,7 @@ getShipComponents(status): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}getShipComponents/${status}`, httpOptions);
 }
 GetShipComponent(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterShipComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
   }
  ArchiveShipComponent(pmsgroup: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveShipComponent/`, pmsgroup, httpOptions);
@@ -35,7 +35,29 @@ GetShipComponent(formData): Observable<any> {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveShipComponent/`, pmsgroup, httpOptions);
   }
 
+GetShipComponentById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getShipComponentById/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+AddShipComponent(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addShipComponent', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+  loadautoMachineryComponents(query:string) {  
+  return this.httpClient.get<any[]>(`${this.linkurl}searchMachineryComponents/${query}`, httpOptions);
+}
+
 //#endregion
 
-
+private handleError(error: HttpErrorResponse) {
+    if (error.error instanceof ErrorEvent) {
+      console.error('An error occurred:', error.error.message);
+    } else {
+      console.error(
+        `Backend returned code ${error.status}, ` +
+        `body was: ${error.error}`);
+    }
+    return throwError("Some thing went wrong.Please check with administrator.");
+  }
 }

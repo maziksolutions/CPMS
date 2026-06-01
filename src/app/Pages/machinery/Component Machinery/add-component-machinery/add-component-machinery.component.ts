@@ -525,7 +525,7 @@ return;
     this.machineryService.GetComponentsMachinery(this.searchForm.getRawValue())
       .subscribe((response) => {
         if (response.status) {
-          this.dataSourceComp = response.data.filter(x => x.macComponentId != this.ComponentId);
+          this.dataSourceComp = response.data.filter(x => x.macComponentId != this.ComponentId && !this.dataSource.some(y => y.childComponentId === x.macComponentId));
           this.totalcomp = this.dataSourceComp.length;
 
         }
@@ -864,7 +864,7 @@ search($event: any) {
 
     this.machineryService.loadautoJobdata($event.query).subscribe(
       (response) => {
-        this.selected = response;
+        this.selected = response.filter(x =>!this.jobDataSource.some(y => y.libMaintenanceId === x.libMaintenanceId));
       }
     );
   }
@@ -1108,7 +1108,6 @@ UpdateSparedata(id) {
         this.machineryService.getComponentSpareLinkMachineryById(id)
           .subscribe((response) => {
             if (response.status) {
-              console.log(response.data)
               this.spareLinkForm.patchValue(response.data);
  this.getSpareName(response.data.libSpareId);
               this.sparepkey = response.data.macComponentSpareId;
@@ -1125,6 +1124,11 @@ onComponentSpareLinkSubmit(form: any) {
     this.loader.start();                                                                             
     if (this.ComponentId > 0) {                                                                             
       this.spareLinkForm.controls.macComponentId.setValue(this.ComponentId);
+
+if(this.spareLinkForm.controls.makerId.value==0){
+  this.spareLinkForm.controls.makerId.setValue(null);
+}
+
       this.machineryService.AddComponentSpareLinkMachinery(form.value)
         .subscribe(data => {
           if (data.message == "data added") {
@@ -1169,7 +1173,8 @@ searchSpare($event: any) {
 
     this.machineryService.loadautoSparedata($event.query).subscribe(
       (response) => {
-        this.selectedSpare = response;
+        this.selectedSpare = response.filter(x =>
+        !this.spareDataSource.some(y => y.libSpareId === x.libSpareId));
       }
     );
   }

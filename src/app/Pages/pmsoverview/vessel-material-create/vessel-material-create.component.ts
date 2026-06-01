@@ -202,7 +202,6 @@ export class VesselMaterialCreateComponent {
             alert('you have no view right')
             this.router.navigate(['welcome']);
           }
-          console.log(this.rights)
         },
         error: (error) => {
           console.log(error);
@@ -462,8 +461,7 @@ export class VesselMaterialCreateComponent {
     this.materialReceiptService.getVesselMaterialItems(matRecId, delInfoId).subscribe({
       next: (res) => {
         this.MaterialReceiptItems = res.data;
-        this.isAllFullReceived = this.MaterialReceiptItems.every(i => i.remainingQty === 0)
-        console.log(this.MaterialReceiptItems)
+        this.isAllFullReceived = this.MaterialReceiptItems.every(i => i.remainingQty === 0);
       },
       error: (err) => {
         console.log(err.message);
@@ -677,7 +675,6 @@ export class VesselMaterialCreateComponent {
       .subscribe(response => {
         this.flag = status;
         this.attachmentDataSource = response.data;
-        console.log(this.attachmentDataSource);
         $("#collapse10").collapse('hide')
         this.loadUser();
       });
