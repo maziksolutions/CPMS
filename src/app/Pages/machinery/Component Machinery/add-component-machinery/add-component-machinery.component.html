@@ -106,7 +106,7 @@
                         optionLabel="makerName" dataKey="makerId" optionValue="makerId"
                         formControlName="makerId" [filter]="true" filterBy="makerName" [showClear]="true"
                         placeholder="Select Maker">
-                        <ng-template pTemplate="componentTypes" let-selectedOption>
+                        <ng-template pTemplate="makers" let-selectedOption>
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.makerName }}</div>
                           </div>
