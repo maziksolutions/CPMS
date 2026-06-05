@@ -3,12 +3,17 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { RightsModel } from 'src/app/Pages/Models/page-rights';
+import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { MachineryService } from 'src/app/services/machinery.service';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
+import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import * as moment from 'moment';
+import { TypemasterService } from 'src/app/services/typemaster.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-ship-component',
@@ -21,10 +26,15 @@ isMultiSelectDisable: boolean;shipComponentName:string;VesselName:string;
 selected: any[];counterComponents:any[];workingPositions:any[];storagePositions:any[];
 
 
+ selectionJob: any[];pageNumber: number = 0; MaintenanceSearchForm: FormGroup;rows: number = 200;
+Maintenanceflag;  dataJobSource: any[]; PageTotal2: number=0;page: number = 1;rights: RightsModel;
+JobEditForm: FormGroup;responsibilities:any[];startupAvg: any;errorMsg: string;
 
+SpareSearchForm: FormGroup;spareRows: number = 200;sparePageNumber: number = 0;selectionSpare: any[];makers:any[];
+Spareflag;  dataSpareSource: any[]; PageTotalSpare: number=0;pageSpare: number = 1;SpareEditForm: FormGroup;
 
 constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,
-     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private vesselManagementService: VesselManagementService,private shipmasterService: ShipmasterService ,private machineryService: MachineryService) { }
+     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private vesselManagementService: VesselManagementService,private shipmasterService: ShipmasterService ,private machineryService: MachineryService,private userManagementService: UserManagementService,private typeService: TypemasterService, ) { }
 
  ngOnDestroy() {
     $('#shipComponent').removeClass('active');
@@ -58,10 +68,64 @@ storePositionId: [''],
 workPositionId: [''],
 machineryComponentSearchvalue: [''],
 });
+
+ this.MaintenanceSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      shipComponentId: [this.ShipComponentId]
+    });
+
+ this.SpareSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.spareRows],
+      status: ['0'],
+      keyword: [''],
+      shipComponentId: [this.ShipComponentId]
+    });
+
+    
+this.JobEditForm = this.fb.group({
+      shipComponentJobLinkId: [0],
+      vesselId: [this.VesselId],
+      shipComponentId: [this.ShipComponentId],
+      componentJobLinkId: [''],
+      frequency: [''],
+      frequencyType: [''],
+      alternateFrequency: [''],
+      alternateFrequencyType: [''],
+      responsibilityId: [''],
+      lastDoneDate: [''],
+      nextScheduleDate: [''],
+      estScheduleDate: [''],
+      lastCounterValue: [''],
+      remainingHours: [''],
+      jobName: [''],
+      jobCode: [''],
+});
+
+this.SpareEditForm = this.fb.group({
+shipComponentSpareId: [0],
+shipComponentId: [this.ShipComponentId],
+componentSpareId: [''],
+vesselId: [this.VesselId],
+inventoryName: [''],
+drawingNo: [''],
+partNo: [''],
+modelNo: [''],
+drgPosition: [''],
+quantityOrder: [''],
+rob: [''],
+makerId: [''],
+spareName: ['']
+
+});
 this.getVesselDetails();
 this.loadPositions();
 this.loadStoragePositions();
 this.loadCounterComponents();
+this.loadRights();
  if (parseInt(this.ShipComponentId) > 0) {
       this.UpdateComponentData(this.ShipComponentId);
     } else
@@ -69,23 +133,36 @@ this.loadCounterComponents();
 
 }
 get fm() { return this.shipComponentForm.controls };
+ get msfm() { return this.MaintenanceSearchForm.controls };
+get jfm() { return this.JobEditForm.controls };
+ get ssfm() { return this.SpareSearchForm.controls };
+get sfm() { return this.SpareEditForm.controls };
+loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, VesselLevelNavEnum.ShipComponent).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
 
 tabSelect(tab) {
-    // if (tab == 'tab2') {
-    //   this.loadComponentSpare(0);
-    // }
-    // if (tab == 'tab3') {
-    //   this.loadChildComponents();
-
-    // }
-    // if (tab == 'tab5') {
-    //   this.loadComponentJobLink(0);
-
-    // }
-    // if (tab == 'tab6') {
-    //   this.fillattachmenttype();
-    //   this.loadattachment(0);
-    // }
+    if (tab == 'tab2') {
+      this.loadComponentJobLink(0);
+      this.loadResponsibility();
+    }
+    if (tab == 'tab3') {
+      this.loadComponentSpareLink(0);
+      this.loadMaker();
+    }
   }
 
 editComponent() {
@@ -115,7 +192,8 @@ UpdateComponentData(id) {
         if (response.status) {
           this.shipComponentForm.patchValue(response.data);
           this.cancelEditComponent();
-          this.getMachineryComponentName(response.data.macComponentId)
+          this.getMachineryComponentName(response.data.macComponentId);
+          this.shipComponentForm.controls['machineryComponentSearchvalue'].disable();
           this.shipComponentName = this.shipComponentForm.controls.shipComponentName.value;
           if (response.data.componentId != null || response.data.componentId > 0) {
             this.shipComponentForm.controls.componentCode.setValue(response.data.componentMaster.componentCode)
@@ -148,6 +226,7 @@ onSubmit() {
     formData.append('data', JSON.stringify(this.shipComponentForm.value));
     this.vesselLevelService.AddShipComponent(formData)
       .subscribe(data => {
+        console.log(data)
         this.shipComponentName = this.fm.shipComponentName.value;
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
@@ -202,6 +281,7 @@ getLink(Id) {
 
 
 getMachineryComponents(job) {
+  console.log(job);
     this.shipComponentForm.controls.macComponentId.setValue(job.macComponentId);
   }
 
@@ -253,5 +333,462 @@ loadStoragePositions() {
           console.log(error);
         })
   }
+
+//#region  Job Link
+
+loadComponentJobLink(status) {
+    this.selectionJob = [];
+    this.msfm.pageNumber.setValue(this.pageNumber);
+    this.msfm.pageSize.setValue(this.rows);
+    this.msfm.shipComponentId.setValue(this.ShipComponentId);
+    this.vesselLevelService.GetComponentJobLinks(this.MaintenanceSearchForm.value)
+      .subscribe((response) => {
+        this.Maintenanceflag = status;
+        this.dataJobSource = response.data;
+        this.PageTotal2 = response.total;
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+applyJobLinksFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadComponentJobLink(this.Maintenanceflag);
+  }
+  clearSearchJobInput() {
+    this.msfm.keyword.setValue('');
+    this.applyJobLinksFilter();
+  }
+
+
+
+ DeleteJobLink() {
+    var message = ""
+    var title = "";
+
+    // if (this.Maintenanceflag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.vesselLevelService.ArchiveComponentJobLink(numSelected).subscribe(result => {
+            this.selectionJob = [];
+            this.swal.success(message);
+            this.loadComponentJobLink(this.Maintenanceflag);
+          })
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
+    }
+  }
+  UnArchiveJobLinkData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.vesselLevelService.UnArchiveComponentJobLink(numSelected).subscribe(result => {
+            this.selectionJob = [];
+            this.swal.success(message);
+            this.loadComponentJobLink(this.Maintenanceflag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+
+ generateJobLinkExcel() {
+    if (this.dataJobSource.length == 0)
+      this.swal.info('No data to Export');
+    else
+      this.exportAsXLSXJobLink(JSON.parse(JSON.stringify(this.dataJobSource)));
+  }
+  exportAsXLSXJobLink(data: any[]): void {
+    data = data.map(item => ({
+      Name: item.jobName, Code: item.jobCode, Type: item.jobType, Group: item.jobGroup, Responsibility: item.positionName,
+      Frequency: item.frequency,
+    }));
+    this.exportExcelService.exportAsExcelFile(data, 'ComponentJobLinking', 'LinkedJobs :' + this.shipComponentName);
+  }
+  onPageChangeJob(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadComponentJobLink(this.Maintenanceflag);
+    }
+  }
+
+
+UpdateMaintenanceData(id) {
+    this.vesselLevelService.GetComponentJobLinkById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          // if (response.data.manualWindow == true) {
+          //   $("#windowStart").attr("readonly", false);
+          //   $("#windowEnd").attr("readonly", false);
+          // }
+          this.JobEditForm.patchValue(response.data);
+          this.JobEditForm.controls.jobName.setValue(response.data.componentJobLinkMachinery?.maintenanceLibrary?.jobName);
+ this.JobEditForm.controls.jobCode.setValue(response.data.componentJobLinkMachinery?.maintenanceLibrary.jobCode);
+          if (response.data.lastDoneDate != null && response.data.lastDoneDate != undefined)
+            this.JobEditForm.controls.lastDoneDate.setValue(response.data.lastDoneDate.split("T")[0]);
+
+          if (response.data.nextScheduleDate != null && response.data.nextScheduleDate != undefined)
+            this.JobEditForm.controls.nextScheduleDate.setValue(response.data.nextScheduleDate.split("T")[0]);
+
+          if (response.data.estScheduleDate != null && response.data.estScheduleDate != undefined)
+            this.JobEditForm.controls.estScheduleDate.setValue(response.data.estScheduleDate.split("T")[0]);
+
+        }
+      },
+        (error) => {
+
+        });
+    //  $("#editJobModal").modal('show');
+
+  }
+
+    onComponentJobEditSubmit() {
+    this.ngxUiLoaderService.start();
+    // if (this.JobEditForm.controls.asRequired.value == true) {
+    // }
+    // else {
+    //   if ((this.frequencytype == undefined) && (this.alternatefrequencytype == undefined)) {
+    //     this.swal.error("Please select frequency type or counter field.")
+    //     return;
+    //   }
+    // }
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(this.JobEditForm.value));
+    this.vesselLevelService.AddComponentJobLink(formData)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
+          this.JobEditForm.reset();
+          this.closeJobEditModal();
+          this.loadComponentJobLink(this.Maintenanceflag);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
+          this.JobEditForm.reset();
+          this.closeJobEditModal();
+          this.loadComponentJobLink(this.Maintenanceflag);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
+          this.loadComponentJobLink(this.Maintenanceflag);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
+          this.loadComponentJobLink(this.Maintenanceflag);
+        }
+        else {
+          (error) => {
+            this.ngxUiLoaderService.stop();
+          }
+        }
+
+      });
+  }
+
+ closeJobEditModal() {
+    $("#editJobModal").modal('hide');
+  }
+
+
+loadResponsibility() {
+    this.userManagementService.getUserPostions(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.responsibilities = response.data
+        } else {
+          this.responsibilities = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+calculateDue() {
+    var dueDate;
+    var lastDonedate = new Date(this.JobEditForm.controls.lastDoneDate.value);
+    var frqType = this.JobEditForm.controls.frequencyType.value;
+    var frq = this.JobEditForm.controls.frequency.value;
+    if (frqType == 'Weekly') {
+      dueDate = moment(new Date(lastDonedate)).add(7 * frq, 'd').format("YYYY-MM-DD").toString();
+    }
+    else if (frqType == 'Monthly') {
+      dueDate = moment(new Date(lastDonedate)).add(1 * frq, 'M').format("YYYY-MM-DD").toString();
+    }
+    else if (frqType == 'Yearly') {
+      dueDate = moment(new Date(lastDonedate)).add(1 * frq, 'y').format("YYYY-MM-DD").toString();
+    }
+
+    this.JobEditForm.controls.nextScheduleDate.setValue(dueDate);
+
+    var estDueDate;
+    var altFrq = this.JobEditForm.controls.alternateFrequency.value;
+    if (this.startupAvg <= 0 || this.startupAvg == undefined) {
+      this.errorMsg = 'Startup avg is missing. Counter based due date cannot be calculated.';
+      return null;
+    }
+    else {
+      if (altFrq > 0) {
+        var days = altFrq / this.startupAvg;
+        // console.log(this.startupAvg)
+        // console.log(days)
+        // console.log(altFrq)
+        estDueDate = moment(new Date(lastDonedate)).add(days, 'd').format("YYYY-MM-DD").toString();
+        this.JobEditForm.controls.estScheduleDate.setValue(estDueDate);
+      }
+    }
+  }
+//#endregion
+
+//#region  Spare Link
+
+loadComponentSpareLink(status) {
+    this.selectionJob = [];
+    this.ssfm.pageNumber.setValue(this.sparePageNumber);
+    this.ssfm.pageSize.setValue(this.spareRows)
+    this.ssfm.shipComponentId.setValue(this.ShipComponentId);
+    this.vesselLevelService.GetComponentSpareLinks(this.SpareSearchForm.value)
+      .subscribe((response) => {
+        this.Spareflag = status;
+        this.dataSpareSource = response.data;
+        this.PageTotalSpare = response.total;
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+onPageChangeSpare(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.spareRows = event.rows;
+      this.sparePageNumber = event.page;
+      this.loadComponentSpareLink(this.Spareflag);
+    }
+  }
+
+applySpareLinksFilter() {
+    this.pageSpare = 1; this.sparePageNumber = 0;
+    this.loadComponentSpareLink(this.Spareflag);
+  }
+  clearSearchSpareInput() {
+    this.ssfm.keyword.setValue('');
+    this.applySpareLinksFilter();
+  }
+
+DeleteSpareLink() {
+    var message = ""
+    var title = "";
+
+    // if (this.Maintenanceflag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSpareSource.filter((val) => this.selectionSpare?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.vesselLevelService.ArchiveComponentSpareLink(numSelected).subscribe(result => {
+            this.selectionSpare = [];
+            this.swal.success(message);
+            this.loadComponentSpareLink(this.Spareflag);
+          })
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
+    }
+  }
+  UnArchiveSpareLinkData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataJobSource.filter((val) => this.selectionSpare?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.vesselLevelService.UnArchiveComponentSpareLink(numSelected).subscribe(result => {
+            this.selectionSpare = [];
+            this.swal.success(message);
+            this.loadComponentSpareLink(this.Spareflag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+
+ generateSpareLinkExcel() {
+    if (this.dataSpareSource.length == 0)
+      this.swal.info('No data to Export');
+    else
+      this.exportAsXLSXSpareLink(JSON.parse(JSON.stringify(this.dataSpareSource)));
+  }
+  exportAsXLSXSpareLink(data: any[]): void {
+    data = data.map(item => ({
+      Name: item.inventoryName, DrawingNo: item.drawingNo, PartNo: item.partNo, ModelNo: item.modelNo, ROB: item.rob
+    }));
+    this.exportExcelService.exportAsExcelFile(data, 'ComponentSpareLinking', 'LinkedSpares :' + this.shipComponentName);
+  }
+
+UpdateSpareData(id) {
+    this.vesselLevelService.GetComponentSpareLinkById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.SpareEditForm.patchValue(response.data);
+          this.SpareEditForm.controls.spareName.setValue(response.data.componentSpareLinkMachinery?.spareLibrary?.inventoryName);
+
+        }
+      },
+        (error) => {
+
+        });
+
+  }
+
+    onComponentSpareEditSubmit() {
+    this.ngxUiLoaderService.start();
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(this.SpareEditForm.value));
+    this.vesselLevelService.AddComponentSpareLink(formData)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.ngxUiLoaderService.stop();
+          this.SpareEditForm.reset();
+          this.closeSpareEditModal();
+          this.loadComponentSpareLink(this.Spareflag);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.ngxUiLoaderService.stop();
+          this.SpareEditForm.reset();
+          this.closeSpareEditModal();
+          this.loadComponentSpareLink(this.Spareflag);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.ngxUiLoaderService.stop();
+          this.loadComponentSpareLink(this.Spareflag);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.ngxUiLoaderService.stop();
+          this.loadComponentSpareLink(this.Spareflag);
+        }
+        else {
+          (error) => {
+            this.ngxUiLoaderService.stop();
+          }
+        }
+
+      });
+  }
+
+closeSpareEditModal() {
+    $("#editSpareModal").modal('hide');
+  }
+
+   loadMaker() {
+    this.typeService.getMakers(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.makers = response.data;
+        } else {
+          this.makers = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+//#endregion
 
 }

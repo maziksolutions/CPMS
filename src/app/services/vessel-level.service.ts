@@ -50,6 +50,59 @@ AddShipComponent(formData): Observable<any> {
 
 //#endregion
 
+
+//#region  Ship Component Job Link
+
+  GetComponentJobLinks(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}shipComponentJobLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
+  }
+
+ArchiveComponentJobLink(pmsgroup: any): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveShipComponentJobLink/`, pmsgroup, httpOptions);
+  }
+  UnArchiveComponentJobLink(pmsgroup: any): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveComponentJobLink/`, pmsgroup, httpOptions);
+  }
+
+GetComponentJobLinkById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getShipComponentJobLinkById/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+AddComponentJobLink(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addShipComponentJobLink', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+//#endregion
+
+
+//#region  Ship Component Spare Link
+
+ GetComponentSpareLinks(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}shipComponentSpareLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
+  }
+
+ArchiveComponentSpareLink(pmsgroup: any): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveShipComponentSpareLink/`, pmsgroup, httpOptions);
+  }
+  UnArchiveComponentSpareLink(pmsgroup: any): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveComponentSpareLink/`, pmsgroup, httpOptions);
+  }
+
+GetComponentSpareLinkById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getShipComponentSpareLinkById/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+AddComponentSpareLink(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addShipComponentSpareLink', formData)
+      .pipe(catchError(this.handleError));
+  }
+//#endregion
+
+
+
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
       console.error('An error occurred:', error.error.message);

@@ -874,6 +874,7 @@ UpdateJobdata(id) {
           .subscribe((response) => {
             if (response.status) {
               this.JobLinkForm.patchValue(response.data);
+              this.JobLinkForm.controls['searchvalue'].disable();
 this.getJobName(response.data.libMaintenanceId);
               this.pkey = response.data.componentJobLinkMachineryId;
     $("#addJobModal").modal('show');
@@ -1109,6 +1110,7 @@ UpdateSparedata(id) {
           .subscribe((response) => {
             if (response.status) {
               this.spareLinkForm.patchValue(response.data);
+              this.spareLinkForm.controls['searchSparevalue'].disable();
  this.getSpareName(response.data.libSpareId);
               this.sparepkey = response.data.macComponentSpareId;
     $("#addSpareModal").modal('show');
