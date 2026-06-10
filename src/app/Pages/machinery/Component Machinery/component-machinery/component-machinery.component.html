@@ -117,6 +117,7 @@
                   <p-sortIcon field="isAutoSaved"></p-sortIcon>
                 </div>      
               </th>
+              <th style="width: 8%; !important"></th>
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-data>
@@ -146,6 +147,16 @@
              <td>
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.isAutoSaved==true?'Auto':'Manual'}}</span>
             </td>
+            <td>
+              <button type="button" class="btn"data-bs-toggle="modal" data-bs-target="#componentLinkWithVessels"(click)="ComponentLinkWithVessels(data.macComponentId)" pTooltip="Link With Vessels" tooltipPosition="bottom"><i class="fas fa-slash fa-ship text-primary"></i></button>
+             
+              <button type="button"  class="btn"data-bs-toggle="modal" data-bs-target="#componentUnLinkWithVessels">
+              <span class="fa-layers fa-fw">
+    <i class="fas fa-ship text-primary"></i>
+    <i class="fas fa-slash text-danger"></i>
+</span>
+</button>
+            </td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
@@ -167,4 +178,76 @@
         [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
         </div>
     </div>
+</div>
+
+
+
+<div class="modal fade" id="componentLinkWithVessels" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl mt-6" role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="singleComponentWithVesselsForm">
+<div class="modal-header">
+  <div class="col-xl-4 col-lg-12">
+     <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">{{this.ComponentName}}</h5>
+          </div>
+          <div class="col-xl-8 col-lg-12">
+            <div class="form-inline float-end" style="float: right;">
+                <button   class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" pTooltip="Save"
+                  tooltipPosition="bottom" data-bs-placement="top" type="submit" (click)="onComponentVesselsSubmit()"
+                  aria-label=""><i class="fas fa-save"></i></button>
+
+                <button type="button" pTooltip="Cancel" tooltipPosition="bottom" class="btn btn-danger form-small m-r-5"
+                  (click)="closecomponentLinkWithVesselsModal()" data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+            </div>
+          </div>
+</div>
+<div class="modal-body" style="font-weight: 400;">
+  <div class="row">
+    <div class="col-auto">
+      <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">Vessels</h5>
+    </div>
+    <div class="col-auto ms-auto">
+    <input
+      type="checkbox"
+      id="selectAllVessels"
+      [checked]="isAllSelected()"
+      (change)="toggleSelectAll($event)"
+    >
+    <label for="selectAllVessels" class="mb-0">
+      <strong class="ms-2">Select All Vessels</strong>
+    </label>
+  </div>
+  </div>  
+  <hr>
+  <div class="form">
+    
+        
+              <div class="row">
+      <div class="col-lg-2" *ngFor="let item of  vessels">
+        <div style="white-space: nowrap">
+                <input type="checkbox" class="custom-control-input m-r-5" [id]="item.vesselId"
+                    (change)="updateCheckbox($event)" [value]="item.vesselId"
+                    [checked]="getChecked(item.vesselId)">
+                <label class="custom-control-label"
+                    [for]="item.vesselId">{{item.vesselName}}</label>
+                </div>
+                </div>
+                </div>
+  </div>
+</div>
+      </form>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="modal fade" id="componentUnLinkWithVessels" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl mt-6" role="document">
+    
+  </div>
+
 </div>

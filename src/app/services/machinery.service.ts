@@ -49,6 +49,14 @@ AddComponentMachinery(formData): Observable<any> {
       .pipe(catchError(this.handleError));
   }
 
+ AddComponentWithVessels(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addComponentWithVessels', formData)
+      .pipe(catchError(this.handleError));
+  }
+  GetComponentVesselsById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getComponentVesselsById/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
   //#endregion
 
  //#region  Machinery Component Link

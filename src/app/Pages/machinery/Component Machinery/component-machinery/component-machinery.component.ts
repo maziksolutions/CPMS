@@ -10,6 +10,7 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { MachineryNavEnum, moduleEnum } from '../../../Shared/rights-enum';
 import { RightsModel } from '../../../Models/page-rights';
 import { PaginatorState } from 'primeng/paginator';
+import { VesselManagementService } from 'src/app/services/vessel-management.service';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-component-machinery',
@@ -20,13 +21,13 @@ declare let Swal: any, $: any;
 export class ComponentMachineryComponent implements OnInit{
 ComponentId: any; searchForm: FormGroup;selection: any[];
   Id: any;  rows: number = 200;rights: RightsModel; dataSource: any[];
-pageNumber: number = 0;  flag; PageTotal: number=0;
-first: number = 0;
-
+pageNumber: number = 0;  flag; PageTotal: number=0;vessels:any[];
+first: number = 0;singleComponentWithVesselsForm: FormGroup;
+selectedVessels: any[] = [];ComponentName:string;selectedComponents: any[] = [];
     constructor(private fb: FormBuilder,
       private exportExcelService: ExportExcelService, private router: Router,
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService) { }
+      private swal: SwalToastService, private userManagementService: UserManagementService,private vesselManagementService: VesselManagementService,) { }
 
 
       ngOnDestroy() {
@@ -58,12 +59,21 @@ this.searchForm = this.fb.group({
       excel: ['']
     });
 
+    this.singleComponentWithVesselsForm = this.fb.group({
+      componentId:[''],
+      vesselIds:[''],
+      componentIds:[''],
+    });
+
+
+    
   this.loadRights();
   this.loadData(0);
   
 
 }
  get sfm() { return this.searchForm.controls };
+ get scvfm() { return this.singleComponentWithVesselsForm.controls };
 
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, MachineryNavEnum.ComponentMachinery).subscribe((response) => {
@@ -244,4 +254,134 @@ Updatedata(id) {
       this.loadData(value);
     }
     
+
+ComponentLinkWithVessels(componentId){
+   this.selectedVessels = [];
+this.scvfm.componentId.setValue(componentId);
+const component = this.dataSource.find(
+    x => x.macComponentId === componentId
+  );
+this.ComponentName = component ? component.componentName : '';
+this.loadVessels();
+this.fillVessels(componentId);
+}
+
+closecomponentLinkWithVesselsModal(){
+  $("#componentLinkWithVessels").modal('hide');
+  this.selectedVessels = [];
+}
+
+loadVessels(){
+  this.vesselManagementService.vesselShort()
+      .subscribe((response) => {
+        if (response.status) {
+          this.vessels = response.data;
+        } else {
+          this.vessels = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+}
+// getChecked(vesselId: number) {
+//       let index = this.selectedVessels.findIndex(x => x == vesselId);
+//       if (index != -1) {
+//         return true;
+//       }
+//     }
+  getChecked(vesselId: number): boolean {
+  return this.selectedVessels.includes(vesselId);
+}
+
+
+updateCheckbox(event: any) {
+  const vesselId = Number(event.target.value);
+  const isChecked = event.target.checked;
+
+  if (isChecked) {
+    this.selectedVessels.push(vesselId);
+  } else {
+    const index = this.selectedVessels.findIndex(x => x === vesselId);
+    if (index !== -1) {
+      this.selectedVessels.splice(index, 1);
+    }
+  }
+
+  this.selectedVessels = [...new Set(this.selectedVessels)];
+}
+
+onComponentVesselsSubmit(){
+  this.scvfm.vesselIds.setValue(this.selectedVessels.join(','));
+  this.scvfm.componentIds.setValue(this.selectedComponents.join(','));
+  const formData = new FormData();
+  formData.append('data', JSON.stringify(this.singleComponentWithVesselsForm.value));
+      this.machineryService.AddComponentWithVessels(formData)
+      .subscribe(data => {
+          if (data.message == "data saved") {
+            this.swal.success('Added successfully.');
+            this.closecomponentLinkWithVesselsModal();
+            this.loadData(0);
+            // this.CompanyId=data.companyId;
+          }
+  
+          else if (data.message == "data updated") {
+            this.swal.success('Data has been updated successfully.');
+            this.closecomponentLinkWithVesselsModal();
+            this.loadData(0);
+            // this.CompanyId=data.companyId;
+          }
+          else if (data.message == "duplicate") {
+            this.swal.info('Data already exist. Please enter new data');
+            // this.CompanyId=data.companyId;
+          }
+          else if (data.message == "not found") {
+            this.swal.info('Data exist not exist');
+            // this.CompanyId=data.companyId;
+          }
+          else {
+          }
+        });
+}
+
+fillVessels(id){
+  this.machineryService.GetComponentVesselsById(id)
+      .subscribe((response) => {
+        if (response.status) {
+console.log(response.data)
+if(response.data){
+this.selectedComponents = [
+          ...new Set(
+            response.data.map((x: any) => x.shipComponentId)
+          )
+        ];
+}
+          this.selectedVessels = [
+          ...new Set(
+            response.data.map((x: any) => x.vesselId)
+          )
+        ];
+
+        }
+      },
+        (error) => {
+
+        });
+}
+toggleSelectAll(event: any) {
+  const isChecked = event.target.checked;
+
+  if (isChecked) {
+    // Saare vessel IDs select karo
+    this.selectedVessels = this.vessels.map(v => v.vesselId);
+  } else {
+    // Sab remove karo
+    this.selectedVessels = [];
+  }
+}
+
+isAllSelected(): boolean {
+  return (this.vessels?.length ?? 0) > 0 &&
+         this.selectedVessels.length === this.vessels.length;
+}
 }
