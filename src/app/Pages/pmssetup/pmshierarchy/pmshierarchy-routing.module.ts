@@ -8,6 +8,8 @@ import { PmsTemplateComponent } from './pms-template/pms-template.component';
 import { ShipPMSSetUpComponent } from '../ship-pmsset-up/ship-pmsset-up.component';
 import { AddpmsTemplateComponent } from './addpms-template/addpms-template.component';
 import { ComponentSetUpComponent } from './component-set-up/component-set-up.component';
+import { PMSTemplateNewComponent } from './PMS-Template-New/pmstemplate-new/pmstemplate-new.component';
+import { AddPmsTemplateNewComponent } from './PMS-Template-New/add-pms-template-new/add-pms-template-new.component';
 const routes: Routes = [
   {path: '',component:SiteLayoutComponent,
 children:[
@@ -17,6 +19,8 @@ children:[
   { path: 'addpmsTemplate/:id', component: AddpmsTemplateComponent },
   { path: 'pmssetup', component: ShipPMSSetUpComponent,canActivate:[Guard]},
   { path: 'componentSetUp/:id', component: ComponentSetUpComponent,canActivate:[Guard]},
+  { path: 'pmsTemplateNew', component: PMSTemplateNewComponent ,canActivate:[Guard]},
+  { path: 'addpmsTemplateNew/:id', component: AddPmsTemplateNewComponent ,canActivate:[Guard]},
 ]
 
 

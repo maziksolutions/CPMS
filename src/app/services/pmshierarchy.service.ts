@@ -53,6 +53,51 @@ export class PMSHierarchyService {
   }
   //#endregion
 
+
+//#region  PMS Template New
+
+getTemplateByIdNew(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'TemplateNew/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+getNewTemplateLists(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterNewTemplateLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+  }
+
+deletePMSTemplateNew(user: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}deleteTemplateNew/`, user, httpOptions);
+  }
+
+  UnarchivePMSTemplateNew(user: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnarchivePMSTemplateNew/`, user, httpOptions);
+  }
+
+addPMSTemplateNew(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addPMSTemplateNew', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+  getPMSComponentNew(): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}pmsComponentNew`, httpOptions);
+  }
+
+ getTemplateTreeNew(): Observable<TemplateTree[]> {
+    return this.httpClient.get<TemplateTree[]>(this.linkurl + 'templateTreeNew');
+  }
+  AddTemplateGroupNew(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addTemplateGroupNew', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+AddTemplateComponentNew(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addTemplateComponentNew', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+//#endregion
+
+
   //#region Pms set-uptime
   //Add PMS Groups
 
