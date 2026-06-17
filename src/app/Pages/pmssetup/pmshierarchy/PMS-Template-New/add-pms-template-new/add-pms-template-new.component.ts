@@ -181,6 +181,7 @@ onGroupAdd() {
     this.pmsHierarchyService.getTemplateTreeNew()
       .subscribe((data: TemplateTree[]) => {
         this.dataSourceTree = this.transformData(data);
+        console.log(this.dataSourceTree)
       });
   }
 
@@ -291,7 +292,24 @@ LinkComponents(groupId) {
 clearSearchInput() {
     this.searchInput.nativeElement.value = '';
     this.applyFilterComponent(this.searchInput.nativeElement.value);
-    // this.components.data = this.filteredComponents;
   }
+deleteNode(node: any, rowData: any) {
+  console.log('Delete', rowData);
+ this.UnlinkData(rowData.groupId);
+}
 
+UnlinkData(groupId){
+ this.pmsHierarchyService.UnLinkHirarchyComponent(groupId)
+      .subscribe(response => {
+          this.swal.success('Component unlinked Successfully.');
+          this.loadComponent();
+          this.loadTemplateTree();
+      });
+}
+
+closeMoveModal(){
+  $("#addMoveModal").modal('hide');
+  $(".active-node").removeClass("active-node");
+  
+}
 }

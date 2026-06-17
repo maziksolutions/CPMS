@@ -140,10 +140,7 @@
                     <div class="tab-content">
                         <div class="tab-pane preview-tab-pane active" role="tabpanel">
                             <p-table #dt1 [value]="components"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="libComponentName" [resizableColumns]="true" [rows]="20"
-responsiveLayout="stack"
-styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
- [(selection)]="selection" 
->
+responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection" >
   <ng-template pTemplate="header">
     <tr >
       <th style="width:50px !important;">
@@ -219,7 +216,10 @@ styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                                 <i class="fa fa-folder m-r-5" aria-hidden="true"></i> 
                                 {{rowData.groupName}}</a>
 
-                                <a  style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0
+
+
+
+                                <a  style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0t
                                 ">
                                     <i class="fa fa-bars m-r-5" aria-hidden="true"></i> 
                                     {{rowData.groupName}}</a>
@@ -234,7 +234,15 @@ styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                                       <i class="fa fa-cog m-r-5"></i>
                                       {{rowData.groupName}}
                                     </a>
-                                    
+
+                                   <a type="button" *ngIf="rowData.type=='Component' && node.node.children.length > 0" (click)="deleteNode(node, rowData)"> <i  class="fa fa-trash text-danger ms-2" style="cursor:pointer">
+        </i></a>
+        <!-- <a type="button" *ngIf="rowData.type=='Component' && node.node.children.length > 0" (click)="deleteNode(node, rowData)"><i class="fa fa-trash text-info ms-2"></i></a> -->
+
+<a *ngIf="rowData.type=='Component' && node.node.children.length > 0" class="collapsed" type="button"
+                      pTooltip="Add" tooltipPosition="bottom" href="#addMoveModal" data-bs-toggle="modal" aria-expanded="false"><i class="fa fa-trash text-info ms-2"></i></a>
+
+
                         </td>
                     </tr>
                 </ng-template>
@@ -245,4 +253,33 @@ styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
             </div>
         </div>
     </div>
+</div>
+
+
+<div class="modal fade" id="addMoveModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+<div class="modal-dialog modal-xl mt-6" role="document">
+  <div class="modal-content border-0">
+    <!-- <form [formGroup]="CompLinkForm"> -->
+<div class="modal-header">
+  <div class="col-xl-4 col-lg-12">
+            <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">Move Components
+            </h5>
+          </div>
+          <div class="col-xl-8 col-lg-12">
+            <div class="form-inline float-end" style="float: right;">
+              <button  class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" pTooltip="Save"
+                  tooltipPosition="bottom" data-bs-placement="top" type="button"
+                  aria-label=""><i class="fas fa-save"></i></button>
+
+                <button type="button" pTooltip="Cancel" tooltipPosition="bottom" class="btn btn-danger form-small m-r-5"
+                  (click)="closeMoveModal()" data-mdb-dismiss="modal">
+                  <i class="fas fa-ban"></i>
+                </button>
+            </div>
+          </div>
+</div>
+    <!-- </form> -->
+  </div>
+</div>  
 </div>

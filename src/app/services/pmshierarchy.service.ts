@@ -95,6 +95,12 @@ AddTemplateComponentNew(formData): Observable<any> {
       .pipe(catchError(this.handleError));
   }
 
+UnLinkHirarchyComponent(componentId): Observable<string> {
+return this.httpClient.post<any>(this.linkurl + 'UnLinkHirarchyComponent/' + componentId, httpOptions)
+      .pipe(catchError(this.handleError));
+
+  }
+
 //#endregion
 
 
