@@ -48,6 +48,17 @@ export class PMSHierarchyService {
     return this.httpClient.get<any[]>(`${this.linkurl}pmsGroup`, httpOptions);
   }
 
+/*Central Part*/
+
+
+  linkedGroup(): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}linkedGroup`, httpOptions);
+  }
+
+   getCentralGroup(): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}pmsGroupCentral`, httpOptions);
+  }
+
   getPMSComponent(): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}pmsComponent`, httpOptions);
   }
@@ -100,7 +111,11 @@ return this.httpClient.post<any>(this.linkurl + 'UnLinkHirarchyComponent/' + com
       .pipe(catchError(this.handleError));
 
   }
+  
 
+moveComponent(model: any): Observable<boolean> {
+  return this.httpClient.post<boolean>(`${this.linkurl}movecomponent`, model);
+}
 //#endregion
 
 

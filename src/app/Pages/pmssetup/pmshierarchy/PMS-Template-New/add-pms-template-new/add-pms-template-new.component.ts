@@ -8,19 +8,26 @@ import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
-declare let $: any;
+
+declare let $,Swal: any;
+
 @Component({
   selector: 'app-add-pms-template-new',
   templateUrl: './add-pms-template-new.component.html',
   styleUrls: ['./add-pms-template-new.component.css']
 })
 export class AddPmsTemplateNewComponent implements OnInit{
+  selectedGroupId: number;
+selectedGroupName: string;
+selectedRowData: any;
 pmsTemplateForm: FormGroup; TemplateId:any;pmsGroupForm: FormGroup;
 groups: any;selectionG: any[];dataSourceTree: any; filteredGroups: any[];
 selection: any[];@ViewChild('searchInput2') searchInput2: ElementRef;pmsComponentForm: FormGroup;
 components: any[];GroupId: any;@ViewChild('searchInput') searchInput: ElementRef;
  hasChild = (_: number, node: ExampleGroupFlatNode) => node.expandable;
  activeNode: any;
+  linkedGroups: any;
+  TargetGroupID: number;
   constructor(private route: ActivatedRoute, private fb: FormBuilder, private userManagementService: UserManagementService,
     private pmsHierarchyService: PMSHierarchyService, private router: Router, private swal: SwalToastService,
     private loader: NgxUiLoaderService,) { }
@@ -68,6 +75,7 @@ if (parseInt(this.TemplateId) > 0) {
       this.Updatedata(this.TemplateId);
       this.loadTemplateTree()
     }
+    this.linkedGroup();
     this.loadGroup();
   }
 
@@ -128,13 +136,23 @@ onSubmit(form: any) {
 
 loadGroup() {
   this.selectionG = [];
-    this.pmsHierarchyService.getPMSGroup()
+    this.pmsHierarchyService.getCentralGroup()
       .subscribe(response => {
         this.groups = response.data;
          this.filteredGroups = response.data;
 
       });
   }
+
+
+linkedGroup() {
+  this.selectionG = [];
+    this.pmsHierarchyService.linkedGroup()
+      .subscribe(response => {
+        this.linkedGroups = response.data;        
+      });
+  }
+  
 
 onGroupAdd() {
     const numSelected = this.groups.filter((val) => this.selectionG?.includes(val));
@@ -154,6 +172,7 @@ onGroupAdd() {
             // this.clear();
             // this.closeModal();
             this.loadGroup();
+            this.linkedGroup();
             this.loadTemplateTree()
           }
           else if (data.message == "updated") {
@@ -293,23 +312,80 @@ clearSearchInput() {
     this.searchInput.nativeElement.value = '';
     this.applyFilterComponent(this.searchInput.nativeElement.value);
   }
-deleteNode(node: any, rowData: any) {
-  console.log('Delete', rowData);
+deleteNode(node: any, rowData: any) {  
  this.UnlinkData(rowData.groupId);
 }
 
-UnlinkData(groupId){
- this.pmsHierarchyService.UnLinkHirarchyComponent(groupId)
-      .subscribe(response => {
-          this.swal.success('Component unlinked Successfully.');
+UnlinkData(groupId: number) {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'You want to unlink this component from the hierarchy.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes',
+    cancelButtonText: 'No'
+  }).then((result) => {
+    if (result.value) { // or result.isConfirmed for newer SweetAlert2 versions
+      this.pmsHierarchyService.UnLinkHirarchyComponent(groupId)
+        .subscribe(() => {
+          this.swal.success('Component unlinked successfully.');
           this.loadComponent();
           this.loadTemplateTree();
-      });
+        });
+    }
+  });
 }
-
 closeMoveModal(){
   $("#addMoveModal").modal('hide');
   $(".active-node").removeClass("active-node");
   
+}
+selectedComponentId: number;
+
+openMoveModal(node: any, rowData: any) {
+  const parentNode = node.parent;
+  if (parentNode) {
+    // console.log('Parent Group Id:', parentNode.data.groupId);
+    // console.log('Parent Group Name:', parentNode.data.groupName);
+
+    this.selectedGroupId = parentNode.data.groupId;
+    this.selectedGroupName = parentNode.data.groupName;
+  }
+
+   this.TargetGroupID = parentNode.data.groupId;
+
+  this.selectedComponentId = rowData.groupId; // your component id  t
+  this.moveModel.componentId=rowData.groupId; 
+  this.moveModel.sourceGroupId=parentNode.data.groupId;
+}
+
+moveModel = {
+  componentId: 0,
+  sourceGroupId: 0,
+  targetGroupId: 0
+};
+
+changeGroup() {
+
+  this.moveModel.targetGroupId=this.TargetGroupID;
+  
+  this.pmsHierarchyService
+    .moveComponent(this.moveModel)
+    .subscribe((response) => {
+      if (response) {
+        this.swal.success('Group changed successfully.');
+        this.loadTemplateTree();
+        this.closeMoveModal();
+      } else {
+        this.swal.error('Failed to change group.');
+      }
+    });
+}
+
+onTargetGroupChange(value: any) {
+  console.log('Changed:', value);
+
+  this.TargetGroupID = value;
+  this.moveModel.targetGroupId = value;
 }
 }
