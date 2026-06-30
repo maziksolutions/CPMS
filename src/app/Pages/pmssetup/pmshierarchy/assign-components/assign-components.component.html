@@ -1,0 +1,262 @@
+<div class="card shadow-sm border-0 rounded-3 px-4 py-3 mb-3">
+    <div class="position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-4">
+                <h4 class="mb-0 fw-bold text-primary">
+                    <i class="fas fa-anchor me-2"></i>Assign Components to Vessels
+                </h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0 bg-transparent">
+                        <li class="breadcrumb-item">
+                            <a href="#" class="text-decoration-none text-primary fw-semibold">PMS Setup</a>
+                        </li>
+                        <li class="breadcrumb-item active text-secondary" aria-current="page">Assign Components to Vessels</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form [formGroup]="singleComponentWithVesselsForm">
+    <!-- Main Content Card -->
+    <div class="card shadow-sm border-0 rounded-3 px-3 py-2 mb-3" style="height: calc(100vh - 260px);">
+        <div class="position-relative h-100">
+            <div class="row g-0 h-100">
+                <!-- Left Panel - Component Hierarchy -->
+                <div class="col-3 pe-2 h-100">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+                        <div class="card-header bg-gradient-primary text-white py-2">
+                            <h6 class="mb-0 fw-bold">
+                                <i class="fas fa-sitemap me-2"></i>Component Hierarchy
+                            </h6>
+                        </div>
+                        <div class="card-body p-0 scrollbar">
+                            <p-treeTable #tt id="treeTable" [value]="dataSourceTree" 
+                                class="w-full expand-tree" 
+                                selectionMode="multiple" 
+                                [globalFilterFields]="['groupName']" 
+                                [style]="{'overflow-anchor': 'none'}">
+                                
+                                <ng-template pTemplate="caption">
+                                    <div class="p-2 bg-light border-bottom">
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" pInputText placeholder="Search Component..." 
+                                                class="form-control border-end-0" 
+                                                (input)="tt.filterGlobal($any($event.target).value, 'contains')" />
+                                            <button id="btnClearHierarchy" 
+                                                class="btn btn-primary" 
+                                                type="button"
+                                                (click)="tt.filterGlobal('', 'contains'); clearHierarchy()"
+                                                data-bs-toggle="tooltip" 
+                                                data-bs-placement="top" 
+                                                pTooltip="Clear Search" 
+                                                tooltipPosition="bottom"
+                                                aria-label="Clear search">
+                                                <i class="fas fa-eraser"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </ng-template>
+
+                                <ng-template pTemplate="body" let-node let-rowData="rowData">
+                                    <tr [ttRow]="node" 
+                                        (click)="onNodeSelect(node)" 
+                                        [ngClass]="{'active-node': activeNode === node}"
+                                        class="tree-row">
+                                        <td style="padding: 4px 8px;" class="align-middle">
+                                            <span class="me-1">
+                                                <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                                            </span>
+                                            
+                                            <!-- Group with children -->
+                                            <span *ngIf="rowData.type=='Group' && node.node.children.length > 0" 
+                                                class="cursor-pointer" 
+                                                pTooltip="{{rowData.groupName}}" 
+                                                tooltipPosition="bottom">
+                                                <i class="fas fa-folder-open text-warning me-1"></i>
+                                                <span class="fw-semibold text-dark">{{rowData.groupName}}</span>
+                                            </span>
+
+                                            <!-- Component with children -->
+                                            <span *ngIf="rowData.type=='Component' && node.node.children.length > 0" 
+                                                class="cursor-pointer" 
+                                                pTooltip="{{rowData.groupName}}"
+                                                tooltipPosition="bottom">
+                                                <i class="fas fa-layer-group text-info me-1"></i>
+                                                <span class="text-dark">{{rowData.groupName}}</span>
+                                            </span>
+
+                                            <!-- Group without children -->
+                                            <span *ngIf="rowData.type=='Group' && node.node.children.length <= 0" 
+                                                class="cursor-pointer" 
+                                                pTooltip="{{rowData.groupName}}" 
+                                                tooltipPosition="bottom">
+                                                <i class="fas fa-folder text-warning me-1"></i>
+                                                <span class="text-dark">{{rowData.groupName}}</span>
+                                            </span>
+
+                                            <!-- Component without children (clickable) -->
+                                            <a *ngIf="rowData.type=='Component' && node.node.children.length <= 0" 
+                                                class="cursor-pointer text-decoration-none" 
+                                                (click)="loadShipComponentList(rowData.groupId)" 
+                                                pTooltip="{{rowData.groupName}}" 
+                                                tooltipPosition="bottom">
+                                                <i class="fas fa-cog text-primary me-1"></i>
+                                                <span class="text-dark">{{rowData.groupName}}</span>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-treeTable>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Components Table -->
+                <div class="col-9 ps-2 h-100">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+                        <div class="card-header bg-gradient-primary text-white py-2 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <h6 class="mb-0 fw-bold">
+                                    <i class="fas fa-list me-2"></i>Component List
+                                </h6>
+                                <span class="ms-3 badge bg-light text-dark rounded-pill">
+                                    {{dataSource?.length || 0}} Components
+                                </span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="vessel-selection">
+                                    <label class="fw-bold mb-0 text-white-50 me-2" style="font-size: 0.85rem;">
+                                        <i class="fas fa-ship me-1"></i>Vessels
+                                    </label>
+                                        
+                                    <ng-multiselect-dropdown  style="width: 250px !important;" 
+                                        placeholder="Select Vessels" paginatorDropdownAppendTo="body"
+                                        [(ngModel)]="selectVessel" 
+                                        [data]="vessels" 
+                                        class="multiselect-dropdown vessel-dropdown" 
+                                        formControlName="vesselId" 
+                                        [settings]="dropdownVesselSetting" 
+                                        (onSelect)="onVesselSelect($event)"
+                                        (onSelectAll)="onVesselSelectAll($event)" 
+                                        (onDeSelect)="onVesselDeSelect($event)"
+                                        (onDeSelectAll)="onVesselDeSelectAll($event)">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-0 scrollbar">
+                            <div class="table-responsive">
+                                <table id="tblComponent" class="table table-hover table-striped table-sm mb-0">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th class="text-center" style="width: 40px;">
+                                                <input type="checkbox" class="form-check-input" 
+                                                    [checked]="isAllSelected" 
+                                                    (change)="toggleAllRows($event)">
+                                            </th>
+                                            <th class="fw-semibold text-secondary" style="min-width: 140px;">Component Name</th>
+                                            <th class="fw-semibold text-secondary" style="min-width: 120px;">Component Code</th>
+                                            <th class="fw-semibold text-secondary" style="min-width: 120px;">Maker</th>
+                                            <th class="fw-semibold text-secondary" style="min-width: 120px;">Model</th>
+                                            <th class="fw-semibold text-secondary text-center" style="min-width: 100px;">Qty/Set</th>
+                                            <th class="fw-semibold text-secondary" style="min-width: 160px;">Store Position</th>
+                                            <th class="fw-semibold text-secondary" style="min-width: 160px;">Work Position</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of dataSource" 
+                                            [ngClass]="{'table-primary bg-opacity-10': item.isSelected}">
+                                            <td class="text-center align-middle">
+                                                <input type="checkbox" class="form-check-input" 
+                                                    [(ngModel)]="item.isSelected" 
+                                                    (change)="toggleRow(item, $event)">
+                                            </td>
+                                            <td class="align-middle">
+                                                <label id="{{item.macComponentId}}" class="mb-0 fw-medium text-dark">
+                                                    {{item.componentName}}
+                                                </label>
+                                            </td>
+                                            <td class="align-middle">
+                                                <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                                    {{item.componentCode}}
+                                                </span>
+                                            </td>
+                                            <td class="align-middle">{{item.makerName}}</td>
+                                            <td class="align-middle">{{item.modelNo}}</td>
+                                            <td class="text-center align-middle">
+                                                <input type="number" min="0" 
+                                                    [disabled]="!item.isSelected"
+                                                    [ngClass]="{'form-control-sm': true, 'bg-light': !item.isSelected}"
+                                                    class="form-control form-control-sm text-center"
+                                                    id='{{"quantity"+item.macComponentId}}'
+                                                    value="1"
+                                                    style="width: 80px; margin: 0 auto;">
+                                            </td>
+                                            <td class="align-middle" style="padding-right: 8px !important;">
+                                                <select [disabled]="!item.isSelected" 
+                                                    [(ngModel)]="item.storePosition" 
+                                                    [ngClass]="{'bg-light': !item.isSelected}"
+                                                    class="form-select form-select-sm storePosition" 
+                                                    id='{{"storePosition"+item.macComponentId}}'>
+                                                    <option value="0" disabled selected>Select Store Position</option>
+                                                    <option *ngFor="let items of storagePositions" value="{{items.positionId}}">
+                                                        {{items.position | titlecase}}
+                                                    </option>
+                                                </select>
+                                            </td>
+                                            <td class="align-middle" style="padding-right: 8px !important;">
+                                                <select [disabled]="!item.isSelected" 
+                                                    [(ngModel)]="item.workPosition" 
+                                                    [ngClass]="{'bg-light': !item.isSelected}"
+                                                    class="form-select form-select-sm workPosition" 
+                                                    id='{{"workPosition"+item.macComponentId}}'>
+                                                    <option value="0" disabled selected>Select Work Position</option>
+                                                    <option *ngFor="let items of workPositions" value="{{items.positionId}}">
+                                                        {{items.position | titlecase}}
+                                                    </option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr *ngIf="!dataSource || dataSource.length === 0">
+                                            <td colspan="8" class="text-center py-5 text-muted">
+                                                <i class="fas fa-inbox fa-2x d-block mb-2"></i>
+                                                No components found
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons Card -->
+    <div class="card shadow-sm border-0 rounded-3 px-4 py-3 mb-3">
+        <div class="position-relative">
+            <div class="row">
+                <div class="col-xl-6 col-lg-12"></div>
+                <div class="col-xl-6 col-lg-12">
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary px-4" data-mdb-dismiss="modal">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </button>
+                        <button (click)="onComponentVesselsSubmit()" 
+                            class="btn btn-primary px-4" 
+                            data-bs-toggle="tooltip" 
+                            data-bs-placement="top" 
+                            type="submit" 
+                            data-bs-original-title="Save" 
+                            aria-label="Save">
+                            <i class="fas fa-save me-1"></i>Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

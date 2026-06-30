@@ -34,7 +34,7 @@ JobLinkForm: FormGroup;selected: any[];pkey: number = 0;spareRows: number = 200;
 jobRows: number = 200;dataSourceJobs: any[];responsibilities:any[];spareSearchForm: FormGroup;
 sparePageNumber: number = 0;firstSpareLinked: number = 0;spareSelection: any[];spareDataSource: any[];
 PageTotalSpare: any;spareLinkForm: FormGroup;sparepkey: number = 0;spareAssemblyData:any[];
-selectedSpare: any[];
+selectedSpare: any[];libComponentCode:string='';
 
 
 
@@ -61,8 +61,8 @@ constructor(private fb: FormBuilder, private route: ActivatedRoute,
     this.componentForm = this.fb.group({
       macComponentId: [0],
       componentName: ['', [Validators.required]],
-      componentCode: ['', [Validators.required]],
-      libComponentId: [''],
+      componentCode: [''],
+      libComponentId: ['', [Validators.required]],
       makerId: [''],
       modelNo: [''],
       capacity: [''],
@@ -244,13 +244,35 @@ loadRights() {
           this.componentForm.patchValue(response.data);
           this.cancelEditComponent();
           this.componentName = this.componentForm.controls.componentName.value;
-
+this.getLibComponentCode(id);
         }
       },
         (error) => {
 
         });
   }
+
+getLibComponentCode(id){
+  this.machineryService.GetComponentLibCode(id)
+      .subscribe((response) => {
+        if (response.status) {
+          if(response.data.libComponentCode==undefined){
+            this.libComponentCode = '';
+          }
+          this.libComponentCode = response.data.libComponentCode;
+          this.fm.componentCode.setValue(response.data.libComponentCode);
+          // this.componentForm.patchValue(response.data);
+          // this.cancelEditComponent();
+          // this.componentName = this.componentForm.controls.componentName.value;
+
+        }
+      },
+        (error) => {
+
+        });
+}
+
+
 cancelEditComponent() {
     this.isMultiSelectDisable = true;
     $("#tab1 :input").attr("disabled", true);
@@ -272,6 +294,7 @@ cancelEditComponent() {
  onSubmit() {
     this.loader.start();
     const formData = new FormData();
+
     if (this.ComponentId > 0)
       this.componentForm.controls.macComponentId.setValue(this.ComponentId);
     formData.append('data', JSON.stringify(this.componentForm.value));
@@ -284,6 +307,7 @@ cancelEditComponent() {
           this.swal.success('Added successfully.');
           this.loader.stop();
           this.ComponentId = data.componentId;
+          this.getLibComponentCode(data.componentId);
           this.cancelEditComponent();
         }
 

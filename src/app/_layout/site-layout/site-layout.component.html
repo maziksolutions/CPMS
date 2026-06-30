@@ -603,15 +603,21 @@
                 </div>
               </a>
               <ul class="nav collapse" id="pmsSetup" [ngClass]="{'show': routeUrl=='pmsHierarchy'}">
-                <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" id="pmsHierarchy" class="nav-item"><a
+                <!-- <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" id="pmsHierarchy" class="nav-item"><a
                     class="nav-link" routerLink="/pmsHierarchy/pmsTemplate" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Hierarchy</span>
                     </div>
                   </a>
-                </li>
+                </li> -->
                 <li routerLinkActive="active" id="pmsHierarchyNew" class="nav-item"><a
                     class="nav-link" routerLink="/pmsHierarchy/pmsTemplateNew" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Hierarchy New</span>
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">PMS Hierarchy</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" id="assignComponents" class="nav-item"><a
+                    class="nav-link" routerLink="/pmsHierarchy/assignComponent" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Assign Components</span>
                     </div>
                   </a>
                 </li>

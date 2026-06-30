@@ -49,12 +49,20 @@ AddComponentMachinery(formData): Observable<any> {
       .pipe(catchError(this.handleError));
   }
 
- AddComponentWithVessels(formData): Observable<any> {
-    return this.httpClient.post<any>(this.linkurl + 'addComponentWithVessels', formData)
-      .pipe(catchError(this.handleError));
+ AddComponentWithVessels(formData: FormData, vesselIds: string): Observable<any> {
+ return this.httpClient.post<any>(`${this.linkurl}addComponentWithVessels?vesselIds=${vesselIds}`,
+    formData).pipe(catchError(this.handleError));
   }
   GetComponentVesselsById(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getComponentVesselsById/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+getMachineryComponentsByLibId(libId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByLibId/${libId}`, httpOptions);
+}
+ GetComponentLibCode(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getComponentLibCode/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
   //#endregion

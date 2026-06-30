@@ -71,15 +71,15 @@
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Code</label>
-                    <input type="text" formControlName="componentCode" maxlength="25" maxlength="25"
-                      class="form-control form-small" required noWhiteSpace>
+                    <input type="text" [value]="this.libComponentCode"
+                      class="form-control form-small" readonly>
                   </fieldset>
                 </div>
-<div class="col">
+               <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Component Library</label>
                     <div class="dropdownwithset">
-                      <p-dropdown [options]="componentLibraries" [disabled]="isMultiSelectDisable"
+                      <p-dropdown [options]="componentLibraries" [disabled]="isMultiSelectDisable" 
                         optionLabel="libComponentName" dataKey="libComponentId" optionValue="libComponentId"
                         formControlName="libComponentId" [filter]="true" filterBy="libComponentName" [showClear]="true"
                         placeholder="Select Component Library">
@@ -155,7 +155,7 @@
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Quantity/Set</label>
-                    <input type="number" formControlName="quantityOrSet" class="form-control form-small" >
+                    <input type="number" formControlName="quantityOrSet" class="form-control form-small" min="0">
                   </fieldset>
                 </div>
 </div>
@@ -984,7 +984,7 @@
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Frequency</label>
                     <input type="number" formControlName="frequency" class="form-control form-small"
-                      placeholder="Frequency">
+                      placeholder="Frequency" min="0">
                   </fieldset>
                 </div>
                 <!-- <div class="col">
@@ -1012,7 +1012,7 @@
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Alternate Frequency</label>
                     <input type="number" formControlName="alternateFrequency" class="form-control form-small"
-                      placeholder="Alternate Frequency">
+                      placeholder="Alternate Frequency" min="0">
                   </fieldset>
                 </div>
                 <!-- <div class="col">
@@ -1284,7 +1284,7 @@
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Minimum Level</label>
-                    <input type="number" formControlName="minimumLevel" class="form-control form-small">
+                    <input type="number" formControlName="minimumLevel" class="form-control form-small" min="0">
                   </fieldset>
                 </div>
  </div>

@@ -24,6 +24,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { ComponentSetUpComponent } from './component-set-up/component-set-up.component';
 import { PMSTemplateNewComponent } from './PMS-Template-New/pmstemplate-new/pmstemplate-new.component';
 import { AddPmsTemplateNewComponent } from './PMS-Template-New/add-pms-template-new/add-pms-template-new.component';
+import { AssignComponentsComponent } from './assign-components/assign-components.component';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { AddPmsTemplateNewComponent } from './PMS-Template-New/add-pms-template-
     AddpmsTemplateComponent,
     ComponentSetUpComponent,
     PMSTemplateNewComponent,
-    AddPmsTemplateNewComponent
+    AddPmsTemplateNewComponent,
+    AssignComponentsComponent
   ],
   imports: [
     PMSHierarchyRoutingModule,CheckboxModule,

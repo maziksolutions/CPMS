@@ -312,36 +312,36 @@ updateCheckbox(event: any) {
 }
 
 onComponentVesselsSubmit(){
-  this.scvfm.vesselIds.setValue(this.selectedVessels.join(','));
-  this.scvfm.componentIds.setValue(this.selectedComponents.join(','));
-  const formData = new FormData();
-  formData.append('data', JSON.stringify(this.singleComponentWithVesselsForm.value));
-      this.machineryService.AddComponentWithVessels(formData)
-      .subscribe(data => {
-          if (data.message == "data saved") {
-            this.swal.success('Added successfully.');
-            this.closecomponentLinkWithVesselsModal();
-            this.loadData(0);
-            // this.CompanyId=data.companyId;
-          }
+  // this.scvfm.vesselIds.setValue(this.selectedVessels.join(','));
+  // this.scvfm.componentIds.setValue(this.selectedComponents.join(','));
+  // const formData = new FormData();
+  // formData.append('data', JSON.stringify(this.singleComponentWithVesselsForm.value));
+  //     this.machineryService.AddComponentWithVessels(formData)
+  //     .subscribe(data => {
+  //         if (data.message == "data saved") {
+  //           this.swal.success('Added successfully.');
+  //           this.closecomponentLinkWithVesselsModal();
+  //           this.loadData(0);
+  //           // this.CompanyId=data.companyId;
+  //         }
   
-          else if (data.message == "data updated") {
-            this.swal.success('Data has been updated successfully.');
-            this.closecomponentLinkWithVesselsModal();
-            this.loadData(0);
-            // this.CompanyId=data.companyId;
-          }
-          else if (data.message == "duplicate") {
-            this.swal.info('Data already exist. Please enter new data');
-            // this.CompanyId=data.companyId;
-          }
-          else if (data.message == "not found") {
-            this.swal.info('Data exist not exist');
-            // this.CompanyId=data.companyId;
-          }
-          else {
-          }
-        });
+  //         else if (data.message == "data updated") {
+  //           this.swal.success('Data has been updated successfully.');
+  //           this.closecomponentLinkWithVesselsModal();
+  //           this.loadData(0);
+  //           // this.CompanyId=data.companyId;
+  //         }
+  //         else if (data.message == "duplicate") {
+  //           this.swal.info('Data already exist. Please enter new data');
+  //           // this.CompanyId=data.companyId;
+  //         }
+  //         else if (data.message == "not found") {
+  //           this.swal.info('Data exist not exist');
+  //           // this.CompanyId=data.companyId;
+  //         }
+  //         else {
+  //         }
+  //       });
 }
 
 fillVessels(id){

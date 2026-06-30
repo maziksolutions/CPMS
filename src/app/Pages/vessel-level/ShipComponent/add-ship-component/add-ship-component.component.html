@@ -67,7 +67,7 @@
                     <div class="col">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Code</label>
-                        <input type="text" formControlName="shipComponentCode" class="form-control form-small" maxlength="25" required>
+                        <input type="text" class="form-control form-small" maxlength="25" [value]="this.libComponentCode" readonly>
                       </fieldset>
                     </div>                                                                                                                          
                 <div class="col">
@@ -107,7 +107,7 @@
                     <div class="col">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Running Hours</label>
-                        <input type="number" formControlName="runningHours" class="form-control form-small">
+                        <input type="number" formControlName="runningHours" class="form-control form-small" min="0">
                       </fieldset>
                     </div>
 
@@ -199,7 +199,7 @@
                 <div class="col">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Set No.</label>
-                        <input type="number" formControlName="setNo" class="form-control form-small">
+                        <input type="number" formControlName="setNo" class="form-control form-small" min="0">
                       </fieldset>
                     </div>
                    </div>

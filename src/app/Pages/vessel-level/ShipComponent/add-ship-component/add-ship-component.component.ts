@@ -29,7 +29,7 @@ selected: any[];counterComponents:any[];workingPositions:any[];storagePositions:
  selectionJob: any[];pageNumber: number = 0; MaintenanceSearchForm: FormGroup;rows: number = 200;
 Maintenanceflag;  dataJobSource: any[]; PageTotal2: number=0;page: number = 1;rights: RightsModel;
 JobEditForm: FormGroup;responsibilities:any[];startupAvg: any;errorMsg: string;
-
+libComponentCode:string='';
 SpareSearchForm: FormGroup;spareRows: number = 200;sparePageNumber: number = 0;selectionSpare: any[];makers:any[];
 Spareflag;  dataSpareSource: any[]; PageTotalSpare: number=0;pageSpare: number = 1;SpareEditForm: FormGroup;
 
@@ -48,9 +48,9 @@ $('#shipComponent').addClass('active');
 
 this.shipComponentForm = this.fb.group({
 shipComponentId: [0],
-macComponentId: [0],
+macComponentId: [0, [Validators.required]],
 shipComponentName: ['', [Validators.required]],
-shipComponentCode: ['', [Validators.required]],
+shipComponentCode: [''],
 vesselId: [this.VesselId],
 serialNo: [''],
 installationDate: [''],
@@ -193,10 +193,17 @@ UpdateComponentData(id) {
           this.shipComponentForm.patchValue(response.data);
           this.cancelEditComponent();
           this.getMachineryComponentName(response.data.macComponentId);
+           if(response.data.shipComponentCode){
+            this.libComponentCode = response.data.shipComponentCode;
+           }
+           else{
+this.getLibComponentCode(id);
+           }
+          
           this.shipComponentForm.controls['machineryComponentSearchvalue'].disable();
           this.shipComponentName = this.shipComponentForm.controls.shipComponentName.value;
           if (response.data.componentId != null || response.data.componentId > 0) {
-            this.shipComponentForm.controls.componentCode.setValue(response.data.componentMaster.componentCode)
+            this.shipComponentForm.controls.componentCode.setValue(response.data.componentMaster.componentCode);
           }
         }
       },
@@ -204,6 +211,26 @@ UpdateComponentData(id) {
 
         });
   }
+
+getLibComponentCode(id){
+  this.vesselLevelService.GetComponentLibCode(id)
+      .subscribe((response) => {
+        if (response.status) {
+          if(response.data.libComponentCode==undefined){
+            this.libComponentCode = '';
+          }
+          this.libComponentCode = response.data.libComponentCode;
+          this.fm.componentCode.setValue(response.data.libComponentCode);
+          // this.componentForm.patchValue(response.data);
+          // this.cancelEditComponent();
+          // this.componentName = this.componentForm.controls.componentName.value;
+
+        }
+      },
+        (error) => {
+
+        });
+}
 
 getMachineryComponentName(id){
   this.machineryService.GetComponentMachineryById(id)
@@ -226,12 +253,12 @@ onSubmit() {
     formData.append('data', JSON.stringify(this.shipComponentForm.value));
     this.vesselLevelService.AddShipComponent(formData)
       .subscribe(data => {
-        console.log(data)
         this.shipComponentName = this.fm.shipComponentName.value;
         if (data.message == "data added") {
           this.swal.success('Added successfully.');
           this.ngxUiLoaderService.stop();
           this.ShipComponentId = data.componentId;
+          this.getLibComponentCode(data.componentId);
           this.cancelEditComponent();
         }
 
@@ -281,7 +308,6 @@ getLink(Id) {
 
 
 getMachineryComponents(job) {
-  console.log(job);
     this.shipComponentForm.controls.macComponentId.setValue(job.macComponentId);
   }
 
@@ -582,9 +608,6 @@ calculateDue() {
     else {
       if (altFrq > 0) {
         var days = altFrq / this.startupAvg;
-        // console.log(this.startupAvg)
-        // console.log(days)
-        // console.log(altFrq)
         estDueDate = moment(new Date(lastDonedate)).add(days, 'd').format("YYYY-MM-DD").toString();
         this.JobEditForm.controls.estScheduleDate.setValue(estDueDate);
       }
