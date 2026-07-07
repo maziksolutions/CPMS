@@ -20,28 +20,28 @@ declare let $, Swal: any;
   selector: 'app-add-component-machinery',
   templateUrl: './add-component-machinery.component.html',
   styleUrls: ['./add-component-machinery.component.css'],
-      providers: [DialogService]
+  providers: [DialogService]
 })
-export class AddComponentMachineryComponent implements OnInit{
-ComponentId: any;componentForm: FormGroup;componentName: any;isMultiSelectDisable: boolean;
-  rights: RightsModel;componentLibraries:any[];makers:any[];counterComponents:any[];
-componentSearchForm: FormGroup;  rows: number = 200;  pageNumber: number = 0;firstComponentLinked: number = 0;
-selection: any[];componentFlag;dataSource: any[]; PageTotal2: any;page: number = 1;
-selectionComp: any[];CompLinkForm: FormGroup;flag;searchForm: FormGroup;dataSourceComp: any[];totalcomp: number;
-maintenanceSearchForm: FormGroup;maintenanceRows: number = 200; maintenancePageNumber: number = 0;
-firstMaintenanceLinked: number = 0;jobSelection: any[];jobDataSource: any[];jobFlag;PageTotalJob: any;
-JobLinkForm: FormGroup;selected: any[];pkey: number = 0;spareRows: number = 200;spareFlag;
-jobRows: number = 200;dataSourceJobs: any[];responsibilities:any[];spareSearchForm: FormGroup;
-sparePageNumber: number = 0;firstSpareLinked: number = 0;spareSelection: any[];spareDataSource: any[];
-PageTotalSpare: any;spareLinkForm: FormGroup;sparepkey: number = 0;spareAssemblyData:any[];
-selectedSpare: any[];libComponentCode:string='';
+export class AddComponentMachineryComponent implements OnInit {
+  ComponentId: any; componentForm: FormGroup; componentName: any; isMultiSelectDisable: boolean;
+  rights: RightsModel; componentLibraries: any[]; makers: any[]; counterComponents: any[];
+  componentSearchForm: FormGroup; rows: number = 200; pageNumber: number = 0; firstComponentLinked: number = 0;
+  selection: any[]; componentFlag; dataSource: any[]; PageTotal2: any; page: number = 1;
+  selectionComp: any[]; CompLinkForm: FormGroup; flag; searchForm: FormGroup; dataSourceComp: any[]; totalcomp: number;
+  maintenanceSearchForm: FormGroup; maintenanceRows: number = 200; maintenancePageNumber: number = 0;
+  firstMaintenanceLinked: number = 0; jobSelection: any[]; jobDataSource: any[]; jobFlag; PageTotalJob: any;
+  JobLinkForm: FormGroup; selected: any[]; pkey: number = 0; spareRows: number = 200; spareFlag;
+  jobRows: number = 200; dataSourceJobs: any[]; responsibilities: any[]; spareSearchForm: FormGroup;
+  sparePageNumber: number = 0; firstSpareLinked: number = 0; spareSelection: any[]; spareDataSource: any[];
+  PageTotalSpare: any; spareLinkForm: FormGroup; sparepkey: number = 0; spareAssemblyData: any[];
+  selectedSpare: any[]; libComponentCode: string = ''; RunningHourstoggle: boolean = false;
 
 
 
-constructor(private fb: FormBuilder, private route: ActivatedRoute,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitService: UnitmasterService, private typeService: TypemasterService,private swal: SwalToastService, private loader:NgxUiLoaderService,private libraryService: LibraryService,) {}
+  constructor(private fb: FormBuilder, private route: ActivatedRoute,
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitService: UnitmasterService, private typeService: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
 
- ngOnDestroy() {
+  ngOnDestroy() {
     $('#componentMachinery').removeClass('active');
   }
   ngAfterViewInit() {
@@ -51,11 +51,11 @@ constructor(private fb: FormBuilder, private route: ActivatedRoute,
   }
 
   ngOnInit(): void {
-     const userSession = localStorage.getItem(Keys.token);
-        if (userSession == null || userSession == '' || userSession == undefined) {
-          this.swal.infoPopUp("Your session has expired. please log in again to continue")
-          this.router.navigateByUrl('/login');
-        };
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    };
 
     this.ComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.componentForm = this.fb.group({
@@ -92,10 +92,17 @@ constructor(private fb: FormBuilder, private route: ActivatedRoute,
       imoNo: [''],
       isSourceCounter: [''],
       isChildCounter: [''],
-      sourceCounterId: ['']
+      sourceCounterId: [''],
+      startupAverage: [''],
+      entriestoCalculateRunningAverage: [''],
+      isRunningHours: [''],
+      benchMarkAverage: [''],
+      longTimeNoEntry: [''],
+      maximumPerDayAverageHrs: [''],
+      maximumRHRCounterUpdate: ['']
 
     });
-     this.componentSearchForm = this.fb.group({
+    this.componentSearchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
@@ -104,20 +111,20 @@ constructor(private fb: FormBuilder, private route: ActivatedRoute,
       componentId: [this.ComponentId]
     });
 
-   this.CompLinkForm = this.fb.group({
+    this.CompLinkForm = this.fb.group({
       componentMachineryLinkId: [0],
       parentComponentId: [''],
       childComponentId: ['0', [Validators.required]],
       componentIds: ['']
     });
-    
- this.searchForm = this.fb.group({
+
+    this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
       keyword: ['']
     });
- this.maintenanceSearchForm = this.fb.group({
+    this.maintenanceSearchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.maintenanceRows],
       status: ['0'],
@@ -126,7 +133,7 @@ constructor(private fb: FormBuilder, private route: ActivatedRoute,
       componentId: [this.ComponentId]
     });
 
-this.spareSearchForm = this.fb.group({
+    this.spareSearchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.spareRows],
       status: ['0'],
@@ -137,7 +144,7 @@ this.spareSearchForm = this.fb.group({
 
 
 
- this.JobLinkForm = this.fb.group({
+    this.JobLinkForm = this.fb.group({
       componentJobLinkMachineryId: [0],
       macComponentId: [''],
       libMaintenanceId: ['0', [Validators.required]],
@@ -161,66 +168,68 @@ this.spareSearchForm = this.fb.group({
       searchvalue: [''],
     });
 
- this.spareLinkForm = this.fb.group({
-macComponentSpareId: [0],
-macComponentId: ['0'],
-libSpareId: ['0'],
-libSpareAssemblyId: ['0'],
-drawingNo: [''],
-partNo: [''],
-modelNo: [''],
-drgPosition: [''],
-isCritical: [''],
-isOwnerEssential: [''],
-accountCode: [''],
-minimumLevel: ['0'],
-makerId: ['0'],
-searchSparevalue: [''],
- });
+    this.spareLinkForm = this.fb.group({
+      macComponentSpareId: [0],
+      macComponentId: ['0'],
+      libSpareId: ['0'],
+      libSpareAssemblyId: ['0'],
+      drawingNo: [''],
+      partNo: [''],
+      modelNo: [''],
+      drgPosition: [''],
+      isCritical: [''],
+      isOwnerEssential: [''],
+      accountCode: [''],
+      minimumLevel: ['0'],
+      makerId: ['0'],
+      searchSparevalue: [''],
+    });
 
 
 
-this.loadRights();
-this.loadLibrarycomponent();
-this.loadMakers();
-this.loadCounterComponents();
- if (parseInt(this.ComponentId) > 0) {
+    this.loadRights();
+    this.loadLibrarycomponent();
+    this.loadMakers();
+    this.loadCounterComponents();
 
-    this.UpdateComponentData(this.ComponentId);
-    this.loadComponentLink(0);
- }
+    if (parseInt(this.ComponentId) > 0) {
+
+      this.UpdateComponentData(this.ComponentId);
+      this.loadComponentLink(0);
+    }
+
   }
 
- get fm() { return this.componentForm.controls };
- get csfm() { return this.componentSearchForm.controls };
- get msfm() { return this.maintenanceSearchForm.controls };
- get ssfm() { return this.spareSearchForm.controls };
- get clfm() { return this.CompLinkForm.controls };
- get jlfm() { return this.JobLinkForm.controls };
- get sfm() { return this.searchForm.controls };
- get slfm() { return this.spareLinkForm.controls };
+  get fm() { return this.componentForm.controls };
+  get csfm() { return this.componentSearchForm.controls };
+  get msfm() { return this.maintenanceSearchForm.controls };
+  get ssfm() { return this.spareSearchForm.controls };
+  get clfm() { return this.CompLinkForm.controls };
+  get jlfm() { return this.JobLinkForm.controls };
+  get sfm() { return this.searchForm.controls };
+  get slfm() { return this.spareLinkForm.controls };
 
- 
 
-tabSelect(tab){
-  if(tab=='tab1'){
-    this.UpdateComponentData(this.ComponentId);
-  
+
+  tabSelect(tab) {
+    if (tab == 'tab1') {
+      this.UpdateComponentData(this.ComponentId);
+
+    }
+    if (tab == 'tab2') {
+      this.loadComponentLink(0);
+    }
+    if (tab == 'tab3') {
+      this.loadJobLink(0);
+      this.loadResponsibility();
+    }
+    if (tab == 'tab4') {
+      this.loadSpareLink(0);
+      this.getSpareAssembly();
+    }
   }
-   if(tab=='tab2'){
-  this.loadComponentLink(0);
-   }
-   if(tab=='tab3'){
-this.loadJobLink(0);
-this.loadResponsibility();
-   }
-   if(tab=='tab4'){
-    this.loadSpareLink(0);
-    this.getSpareAssembly();
-   }
-}
 
-loadRights() {
+  loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, MachineryNavEnum.ComponentMachinery).subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
@@ -237,14 +246,16 @@ loadRights() {
     })
   }
 
-    UpdateComponentData(id) {
+  UpdateComponentData(id) {
     this.machineryService.GetComponentMachineryById(id)
       .subscribe((response) => {
         if (response.status) {
           this.componentForm.patchValue(response.data);
-          this.cancelEditComponent();
           this.componentName = this.componentForm.controls.componentName.value;
-this.getLibComponentCode(id);
+          this.getLibComponentCode(id);
+          setTimeout(() => {
+            this.cancelEditComponent();
+          }, 0);
         }
       },
         (error) => {
@@ -252,11 +263,11 @@ this.getLibComponentCode(id);
         });
   }
 
-getLibComponentCode(id){
-  this.machineryService.GetComponentLibCode(id)
+  getLibComponentCode(id) {
+    this.machineryService.GetComponentLibCode(id)
       .subscribe((response) => {
         if (response.status) {
-          if(response.data.libComponentCode==undefined){
+          if (response.data.libComponentCode == undefined) {
             this.libComponentCode = '';
           }
           this.libComponentCode = response.data.libComponentCode;
@@ -270,19 +281,19 @@ getLibComponentCode(id){
         (error) => {
 
         });
-}
+  }
 
 
-cancelEditComponent() {
+  cancelEditComponent() {
     this.isMultiSelectDisable = true;
-    $("#tab1 :input").attr("disabled", true);
+    $("#tab1 :input").prop("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
 
     $("#btnEdit").show();
     $("#btnSubmit").hide();
   }
- editComponent() {
+  editComponent() {
     this.isMultiSelectDisable = false;
     $("#tab1 :input").attr("disabled", false);
     $("#btnSubmit").attr("disabled", false);
@@ -291,7 +302,7 @@ cancelEditComponent() {
     $("#btnSubmit").show();
     $("#btnEdit").hide();
   }
- onSubmit() {
+  onSubmit() {
     this.loader.start();
     const formData = new FormData();
 
@@ -334,7 +345,7 @@ cancelEditComponent() {
     this.loader.stop();
   }
 
- loadLibrarycomponent() {
+  loadLibrarycomponent() {
     this.libraryService.getComponentLibraries(0)
       .subscribe((response) => {
         if (response.status) {
@@ -347,14 +358,14 @@ cancelEditComponent() {
           console.log(error);
         })
   }
- loadMakers() {
+  loadMakers() {
     this.typeService.getMakers(0)
       .subscribe((response) => {
         if (response.status) {
           this.makers = response.data;
         } else {
           this.makers = [];
-          
+
         }
       },
         (error) => {
@@ -362,11 +373,18 @@ cancelEditComponent() {
         })
   }
 
-loadCounterComponents() {
+  loadCounterComponents() {
     this.machineryService.getComponentsMachineries(0)
       .subscribe((response) => {
         if (response.status) {
-          this.counterComponents = response.data.filter(x=>x.isSourceCounter==true);
+
+          if (parseInt(this.ComponentId) > 0) {
+
+            this.counterComponents = response.data.filter(x => x.isSourceCounter == true && x.macComponentId != this.ComponentId);
+          }
+          else {
+            this.counterComponents = response.data.filter(x => x.isSourceCounter == true);
+          }
         } else {
           this.counterComponents = [];
         }
@@ -375,11 +393,11 @@ loadCounterComponents() {
           console.log(error);
         })
   }
-getLink(Id) {
+  getLink(Id) {
     return `${btoa(Id)}`;
   }
 
-//#region  linked Component
+  //#region  linked Component
 
   loadDataComponentLinkToStatus(value: number) {
     this.pageNumber = 0;
@@ -387,7 +405,7 @@ getLink(Id) {
     this.loadComponentLink(value);
   }
 
-loadComponentLink(status) {
+  loadComponentLink(status) {
     this.selection = [];
     this.csfm.pageNumber.setValue(this.pageNumber);
     this.csfm.pageSize.setValue(this.rows);
@@ -407,16 +425,16 @@ loadComponentLink(status) {
         })
   }
 
- applyComponentLinksFilter() {
+  applyComponentLinksFilter() {
     this.page = 1; this.pageNumber = 0;
     this.loadComponentLink(this.componentFlag);
   }
-clearComponentSearchInput() {
+  clearComponentSearchInput() {
     this.csfm.keyword.setValue('');
     this.applyComponentLinksFilter()
   }
 
- closeCompModal() {
+  closeCompModal() {
     // this.clear();
     this.selectionComp = [];
     $("#addCompModal").modal('hide');
@@ -424,7 +442,7 @@ clearComponentSearchInput() {
     this.closeComponent();
   }
 
- clear() {
+  clear() {
     this.dataSource = [];
     // this.spareLinkForm.reset();
     // this.spareLinkForm.controls.componentSpareId.setValue(0);
@@ -437,7 +455,7 @@ clearComponentSearchInput() {
   }
 
 
-    DeleteComponentLink() {
+  DeleteComponentLink() {
     var message = ""
     var title = "";
 
@@ -512,11 +530,11 @@ clearComponentSearchInput() {
 
   }
 
-generateLinkExcel() {
+  generateLinkExcel() {
     this.csfm.pageNumber.setValue(this.pageNumber);
     this.csfm.pageSize.setValue(this.rows);
     this.csfm.excel.setValue('True');
-   this.machineryService.GetComponentMachineryLinksByDTO(this.componentSearchForm.value)
+    this.machineryService.GetComponentMachineryLinksByDTO(this.componentSearchForm.value)
       .subscribe((response) => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');
@@ -527,23 +545,23 @@ generateLinkExcel() {
   }
   exportAsXLSXLink(data: any[]): void {
     data = data.map(item => ({
-      componentName: item.childComponentName, componentCode: item.childComponentCode,Maker:item.makerName
+      componentName: item.childComponentName, componentCode: item.childComponentCode, Maker: item.makerName
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Component Machinery Linking', 'Linked Component Machinery:' + this.componentName);
   }
 
-filteredData() {
+  filteredData() {
     this.selectionComp = [];
     this.page = 1; this.pageNumber = 0;
     this.loadComponentList();
   }
 
- loadComponentList() {
-if(this.sfm.keyword.value=='' || this.sfm.keyword.value==null){
-this.totalcomp = 0;
-this.dataSourceComp = [];
-return;
-}
+  loadComponentList() {
+    if (this.sfm.keyword.value == '' || this.sfm.keyword.value == null) {
+      this.totalcomp = 0;
+      this.dataSourceComp = [];
+      return;
+    }
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.machineryService.GetComponentsMachinery(this.searchForm.getRawValue())
@@ -562,15 +580,15 @@ return;
 
         });
   }
-clearSearchInputComp() {
+  clearSearchInputComp() {
     this.sfm.keyword.setValue('');
-      this.dataSourceComp = [];
+    this.dataSourceComp = [];
     // this.filteredData()
     this.totalcomp = 0;
   }
 
 
- onComponentLinkSubmit() {
+  onComponentLinkSubmit() {
     const numSelected = this.dataSourceComp.filter((val) => this.selectionComp?.includes(val));
     if (numSelected.length <= 0) {
       this.swal.error('There is no child component selected');
@@ -581,9 +599,9 @@ clearSearchInputComp() {
     if (this.ComponentId > 0) {
       this.CompLinkForm.controls.parentComponentId.setValue(this.ComponentId);
 
-      if (this.CompLinkForm.controls.childComponentId.value == null || this.CompLinkForm.controls.childComponentId.value == undefined){
+      if (this.CompLinkForm.controls.childComponentId.value == null || this.CompLinkForm.controls.childComponentId.value == undefined) {
         this.CompLinkForm.controls.childComponentId.setValue(0);
-}
+      }
       this.CompLinkForm.controls.componentIds.setValue(numSelected.map(x => x.macComponentId).join(','));
       formData.append('data', JSON.stringify(this.CompLinkForm.value));
       this.machineryService.AddComponentMachineryLink(formData)
@@ -622,12 +640,12 @@ clearSearchInputComp() {
     }
   }
 
-clearLink() {
+  clearLink() {
     // this.CompLinkForm.reset();
     this.CompLinkForm.controls.componentMachineryLinkId.setValue(0);
   }
 
- onPageChangeComp(event: any) {
+  onPageChangeComp(event: any) {
     if (event == undefined) {
 
     }
@@ -638,14 +656,14 @@ clearLink() {
     }
   }
   onChangePageComponentLink(event: PaginatorState) {
-      this.firstComponentLinked = event.first ?? 0;
-    }
+    this.firstComponentLinked = event.first ?? 0;
+  }
 
-//#endregion
+  //#endregion
 
 
 
-//#region  Linked Maintenance
+  //#region  Linked Maintenance
 
   loadDataJobLinkToStatus(value: number) {
     this.maintenancePageNumber = 0;
@@ -653,7 +671,7 @@ clearLink() {
     this.loadJobLink(value);
   }
 
-loadJobLink(status) {
+  loadJobLink(status) {
     this.jobSelection = [];
     this.msfm.pageNumber.setValue(this.maintenancePageNumber);
     this.msfm.pageSize.setValue(this.maintenanceRows);
@@ -673,7 +691,7 @@ loadJobLink(status) {
         })
   }
 
-onPageChangeCompJob(event: any) {
+  onPageChangeCompJob(event: any) {
     if (event == undefined) {
 
     }
@@ -684,28 +702,28 @@ onPageChangeCompJob(event: any) {
     }
   }
   onChangePageComponentJobLink(event: PaginatorState) {
-      this.firstMaintenanceLinked = event.first ?? 0;
-    }
+    this.firstMaintenanceLinked = event.first ?? 0;
+  }
 
 
 
-applyComponentJobLinksFilter() {
-  this.maintenancePageNumber = 0;
+  applyComponentJobLinksFilter() {
+    this.maintenancePageNumber = 0;
     this.loadJobLink(this.jobFlag);
   }
-clearComponentJobSearchInput() {
+  clearComponentJobSearchInput() {
     this.msfm.keyword.setValue('');
     this.applyComponentJobLinksFilter();
   }
 
-closeJobModal() {
+  closeJobModal() {
     // this.clear();
     $("#addJobModal").modal('hide');
     this.clearSearchInputComp();
     this.closeJob();
   }
 
-   DeleteJobLink() {
+  DeleteJobLink() {
     var message = ""
     var title = "";
 
@@ -780,11 +798,11 @@ closeJobModal() {
 
   }
 
-generateComponentJobLinkExcel() {
+  generateComponentJobLinkExcel() {
     this.msfm.pageNumber.setValue(this.maintenancePageNumber);
     this.msfm.pageSize.setValue(this.maintenanceRows);
     this.msfm.excel.setValue('True');
-   this.machineryService.GetComponentJobMachineryLinks(this.maintenanceSearchForm.value)
+    this.machineryService.GetComponentJobMachineryLinks(this.maintenanceSearchForm.value)
       .subscribe((response) => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');
@@ -795,12 +813,12 @@ generateComponentJobLinkExcel() {
   }
   exportAsXLSXComponentJobLink(data: any[]): void {
     data = data.map(item => ({
-      componentName: item.componentName, JobName: item.jobName,JobCode:item.jobCode,Responsibility:item.positionName,
+      componentName: item.componentName, JobName: item.jobName, JobCode: item.jobCode, Responsibility: item.positionName,
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Component Job Machinery Linking', 'Linked Component Job Machinery:' + this.componentName);
   }
 
- loadJobList() {
+  loadJobList() {
     // this.libraryService.getJobLibrary(this.jobSearchForm.getRawValue())
     //   .subscribe((response) => {
     //     if (response.status) {
@@ -818,10 +836,10 @@ generateComponentJobLinkExcel() {
   }
 
 
-onComponentJobLinkSubmit(form: any) {
-    
-    this.loader.start();                                                                             
-    if (this.ComponentId > 0) {                                                                             
+  onComponentJobLinkSubmit(form: any) {
+
+    this.loader.start();
+    if (this.ComponentId > 0) {
       this.JobLinkForm.controls.macComponentId.setValue(this.ComponentId);
       this.machineryService.AddComponentJobLinkMachinery(form.value)
         .subscribe(data => {
@@ -860,7 +878,7 @@ onComponentJobLinkSubmit(form: any) {
   }
 
 
-clearJobLink() {
+  clearJobLink() {
     // this.CompLinkForm.reset();
     this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
   }
@@ -880,37 +898,37 @@ clearJobLink() {
   }
 
 
- getEngPosts(job) {
+  getEngPosts(job) {
     this.JobLinkForm.controls.libMaintenanceId.setValue(job.libMaintenanceId);
   }
 
-search($event: any) {
+  search($event: any) {
 
     this.machineryService.loadautoJobdata($event.query).subscribe(
       (response) => {
-        this.selected = response.filter(x =>!this.jobDataSource.some(y => y.libMaintenanceId === x.libMaintenanceId));
+        this.selected = response.filter(x => !this.jobDataSource.some(y => y.libMaintenanceId === x.libMaintenanceId));
       }
     );
   }
 
-UpdateJobdata(id) {
-        this.machineryService.getComponentJobLinkMachineryById(id)
-          .subscribe((response) => {
-            if (response.status) {
-              this.JobLinkForm.patchValue(response.data);
-              this.JobLinkForm.controls['searchvalue'].disable();
-this.getJobName(response.data.libMaintenanceId);
-              this.pkey = response.data.componentJobLinkMachineryId;
-    $("#addJobModal").modal('show');
-            }
-          },
-            (error) => {
-    
-            });
-      }
+  UpdateJobdata(id) {
+    this.machineryService.getComponentJobLinkMachineryById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.JobLinkForm.patchValue(response.data);
+          this.JobLinkForm.controls['searchvalue'].disable();
+          this.getJobName(response.data.libMaintenanceId);
+          this.pkey = response.data.componentJobLinkMachineryId;
+          $("#addJobModal").modal('show');
+        }
+      },
+        (error) => {
+
+        });
+  }
 
 
-closeJob() {
+  closeJob() {
     this.JobLinkForm.reset();
     this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
     this.jlfm.macComponentId.setValue('');
@@ -936,42 +954,42 @@ closeJob() {
 
   }
 
-getJobName(id){
-  this.libraryService.getJobLibraryById(id)
-          .subscribe((response) => {
-            if (response.status) {
-this.jlfm.searchvalue.setValue(response.data.jobName);
-            }
-          },
-            (error) => {
-    
-            });
-}
+  getJobName(id) {
+    this.libraryService.getJobLibraryById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.jlfm.searchvalue.setValue(response.data.jobName);
+        }
+      },
+        (error) => {
 
-//#endregion
+        });
+  }
+
+  //#endregion
 
 
 
-//#region  Spares
+  //#region  Spares
 
- loadDataSpareLinkToStatus(value: number) {
+  loadDataSpareLinkToStatus(value: number) {
     this.sparePageNumber = 0;
     this.firstSpareLinked = 0;
     this.loadSpareLink(value);
   }
 
-applyComponentSpareLinksFilter() {
-  this.sparePageNumber = 0;
+  applyComponentSpareLinksFilter() {
+    this.sparePageNumber = 0;
     this.loadSpareLink(this.spareFlag);
   }
 
-clearComponentSpareSearchInput() {
+  clearComponentSpareSearchInput() {
     this.ssfm.keyword.setValue('');
     this.applyComponentSpareLinksFilter();
   }
 
 
-onPageChangeCompSpare(event: any) {
+  onPageChangeCompSpare(event: any) {
     if (event == undefined) {
 
     }
@@ -983,12 +1001,12 @@ onPageChangeCompSpare(event: any) {
   }
 
   onChangePageComponentSpareLink(event: PaginatorState) {
-      this.firstSpareLinked = event.first ?? 0;
-    }
+    this.firstSpareLinked = event.first ?? 0;
+  }
 
 
 
-loadSpareLink(status) {
+  loadSpareLink(status) {
     this.spareSelection = [];
     this.ssfm.pageNumber.setValue(this.sparePageNumber);
     this.ssfm.pageSize.setValue(this.spareRows);
@@ -1008,22 +1026,22 @@ loadSpareLink(status) {
         })
   }
 
-closeSpareModal() {
+  closeSpareModal() {
     // this.clear();
     $("#addSpareModal").modal('hide');
     this.closeSpare();
   }
-closeSpare() {
-     this.spareLinkForm.reset();
-     this.spareLinkForm.controls.macComponentSpareId.setValue(0);
-     this.slfm.searchSparevalue.setValue('');
-       this.slfm.macComponentId.setValue('0');
-     this.slfm.libSpareId.setValue('0');
-     this.slfm.libSpareAssemblyId.setValue('0');
+  closeSpare() {
+    this.spareLinkForm.reset();
+    this.spareLinkForm.controls.macComponentSpareId.setValue(0);
+    this.slfm.searchSparevalue.setValue('');
+    this.slfm.macComponentId.setValue('0');
+    this.slfm.libSpareId.setValue('0');
+    this.slfm.libSpareAssemblyId.setValue('0');
     this.slfm.drawingNo.setValue('');
     this.slfm.partNo.setValue('');
     this.slfm.modelNo.setValue('');
-     this.slfm.drgPosition.setValue('');
+    this.slfm.drgPosition.setValue('');
     this.slfm.isCritical.setValue('');
     this.slfm.isOwnerEssential.setValue('');
     this.slfm.accountCode.setValue('');
@@ -1108,11 +1126,11 @@ closeSpare() {
 
   }
 
-generateComponentSpareLinkExcel() {
+  generateComponentSpareLinkExcel() {
     this.ssfm.pageNumber.setValue(this.sparePageNumber);
     this.ssfm.pageSize.setValue(this.spareRows);
     this.ssfm.excel.setValue('True');
-   this.machineryService.GetComponentSpareMachineryLinks(this.spareSearchForm.value)
+    this.machineryService.GetComponentSpareMachineryLinks(this.spareSearchForm.value)
       .subscribe((response) => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');
@@ -1123,37 +1141,37 @@ generateComponentSpareLinkExcel() {
   }
   exportAsXLSXComponentSpareLink(data: any[]): void {
     data = data.map(item => ({
-      componentName: item.componentName, InventoryName: item.inventoryName,SpareAssembly:item.spareAssembly,PartNo:item.partNo,
+      componentName: item.componentName, InventoryName: item.inventoryName, SpareAssembly: item.spareAssembly, PartNo: item.partNo,
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Component Spare Machinery Linking', 'Linked Component Spare Machinery:' + this.componentName);
   }
 
 
-UpdateSparedata(id) {
-        this.machineryService.getComponentSpareLinkMachineryById(id)
-          .subscribe((response) => {
-            if (response.status) {
-              this.spareLinkForm.patchValue(response.data);
-              this.spareLinkForm.controls['searchSparevalue'].disable();
- this.getSpareName(response.data.libSpareId);
-              this.sparepkey = response.data.macComponentSpareId;
-    $("#addSpareModal").modal('show');
-            }
-          },
-            (error) => {
-    
-            });
-      }
+  UpdateSparedata(id) {
+    this.machineryService.getComponentSpareLinkMachineryById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.spareLinkForm.patchValue(response.data);
+          this.spareLinkForm.controls['searchSparevalue'].disable();
+          this.getSpareName(response.data.libSpareId);
+          this.sparepkey = response.data.macComponentSpareId;
+          $("#addSpareModal").modal('show');
+        }
+      },
+        (error) => {
 
-onComponentSpareLinkSubmit(form: any) {
-    
-    this.loader.start();                                                                             
-    if (this.ComponentId > 0) {                                                                             
+        });
+  }
+
+  onComponentSpareLinkSubmit(form: any) {
+
+    this.loader.start();
+    if (this.ComponentId > 0) {
       this.spareLinkForm.controls.macComponentId.setValue(this.ComponentId);
 
-if(this.spareLinkForm.controls.makerId.value==0){
-  this.spareLinkForm.controls.makerId.setValue(null);
-}
+      if (this.spareLinkForm.controls.makerId.value == 0) {
+        this.spareLinkForm.controls.makerId.setValue(null);
+      }
 
       this.machineryService.AddComponentSpareLinkMachinery(form.value)
         .subscribe(data => {
@@ -1168,18 +1186,18 @@ if(this.spareLinkForm.controls.makerId.value==0){
             this.swal.success('Data has been updated successfully.');
             this.loader.stop();
             this.clearLink();
-             this.closeSpareModal();
+            this.closeSpareModal();
             this.loadSpareLink(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
             this.loader.stop();
-      this.loadSpareLink(0);
+            this.loadSpareLink(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
             this.loader.stop();
-             this.loadSpareLink(0);
+            this.loadSpareLink(0);
           }
           else {
             (error) => {
@@ -1191,34 +1209,34 @@ if(this.spareLinkForm.controls.makerId.value==0){
     }
   }
 
- getSpares(job) {
+  getSpares(job) {
     this.spareLinkForm.controls.libSpareId.setValue(job.libSpareId);
   }
 
-searchSpare($event: any) {
+  searchSpare($event: any) {
 
     this.machineryService.loadautoSparedata($event.query).subscribe(
       (response) => {
         this.selectedSpare = response.filter(x =>
-        !this.spareDataSource.some(y => y.libSpareId === x.libSpareId));
+          !this.spareDataSource.some(y => y.libSpareId === x.libSpareId));
       }
     );
   }
 
-getSpareName(id){
-  this.libraryService.getSpareLibraryById(id)
-          .subscribe((response) => {
-            if (response.status) {
-this.slfm.searchSparevalue.setValue(response.data.inventoryName);
-            }
-          },
-            (error) => {
-    
-            });
-}
+  getSpareName(id) {
+    this.libraryService.getSpareLibraryById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.slfm.searchSparevalue.setValue(response.data.inventoryName);
+        }
+      },
+        (error) => {
 
-getSpareAssembly(){
-this.libraryService.getSpareAssemblies(0)
+        });
+  }
+
+  getSpareAssembly() {
+    this.libraryService.getSpareAssemblies(0)
       .subscribe((response) => {
         if (response.status) {
           this.spareAssemblyData = response.data
@@ -1229,8 +1247,8 @@ this.libraryService.getSpareAssemblies(0)
         (error) => {
           console.log(error);
         })
-}
-//#endregion
+  }
+  //#endregion
 
 
 }

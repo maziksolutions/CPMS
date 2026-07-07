@@ -23,7 +23,7 @@ declare let Swal, $: any;
 export class AddShipComponentComponent implements OnInit {
 ShipComponentId:any;VesselId:any;shipComponentForm: FormGroup;
 isMultiSelectDisable: boolean;shipComponentName:string;VesselName:string;
-selected: any[];counterComponents:any[];workingPositions:any[];storagePositions:any[];
+selected: any[];counterComponents:any[];workingPositions:any[];storagePositions:any[];RunningHourstoggle: boolean = false;
 
 
  selectionJob: any[];pageNumber: number = 0; MaintenanceSearchForm: FormGroup;rows: number = 200;
@@ -56,9 +56,6 @@ serialNo: [''],
 installationDate: [''],
 runningHours: [''],
 counterUpdateDate: [''],
-power: [''],
-rpm: [''],
-voltage: [''],
 isSourceCounter: [''],
 isChildCounter: [''],
 sourceCounterId: [''],
@@ -67,6 +64,40 @@ setNo: [''],
 storePositionId: [''],
 workPositionId: [''],
 machineryComponentSearchvalue: [''],
+startupAverage: [''],
+entriestoCalculateRunningAverage: [''],
+isRunningHours: [''],
+benchMarkAverage: [''],
+longTimeNoEntry: [''],
+maximumPerDayAverageHrs: [''],
+maximumRHRCounterUpdate: [''],
+            makerId: [''],
+      modelNo: [''],
+      capacity: [''],
+      drawingNo: [''],
+      partNo: [''],
+      cmsId: [''],
+      quantityOrSet: [0],
+      accountCode: [''],
+      unitBased: [''],
+      isCritical: [''],
+      isOwnerEssential: [''],
+      isActive: [''],
+      rotate: [''],
+      spare: [''],
+      tools: [''],
+      instrument: [''],
+      environmentlyCritical: [''],
+      power: [''],
+      poles: [''],
+      rpm: [''],
+      volts: [''],
+      amPs: [''],
+      hz: [''],
+      firingOrder: [''],
+      frameType: [''],
+      specifications: [''],
+      imoNo: [''],
 });
 
  this.MaintenanceSearchForm = this.fb.group({
@@ -121,6 +152,7 @@ makerId: [''],
 spareName: ['']
 
 });
+this.loadMaker();
 this.getVesselDetails();
 this.loadPositions();
 this.loadStoragePositions();
@@ -132,6 +164,7 @@ this.loadRights();
       this.editComponent();
 
 }
+
 get fm() { return this.shipComponentForm.controls };
  get msfm() { return this.MaintenanceSearchForm.controls };
 get jfm() { return this.JobEditForm.controls };
