@@ -31,4 +31,12 @@ GetCounterMasterlist(formData): Observable<any> {
 }
 //#endregion
 
+
+//#region  Counter Master
+GetCounterDetail(formData): Observable<any> {  
+  var vesselId=environment.location=='Vessel'?environment.vesselId:formData.vesselId;
+  return this.httpClient.get<any[]>(`${this.linkurl}getCounterDetail?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword.replace('#','%23')}&Excel=${formData.excel}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SortOrder=${formData.sortOrder}&SortField=${formData.sortField}`, httpOptions);
+}
+
+
 }

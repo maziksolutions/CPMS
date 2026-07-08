@@ -1,0 +1,20 @@
+small, .small
+{
+    font-size: 80% !important;
+}
+
+::ng-deep .p-scroller {
+    height:calc(100vh - 255px)!important;
+}
+
+
+
+::ng-deep .viewport {
+  height: calc(100vh - 255px)!important;
+  overflow: auto!important;
+}
+/* <p-dataview [value]="products()" [rows]="5" [paginator]="true"> */
+.modal-dialog
+{
+    max-width: 650px !important;
+}
