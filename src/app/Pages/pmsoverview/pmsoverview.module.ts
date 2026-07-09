@@ -67,6 +67,8 @@ import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templa
 import { DocViewerComponent } from './new-requisition/Common/doc-viewer/doc-viewer.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { MaintenanceForecastCentralComponent } from './maintenance-forecast-central/maintenance-forecast-central.component';
+import { CountersComponent } from './counters/counters.component';
+import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -100,7 +102,9 @@ import { MaintenanceForecastCentralComponent } from './maintenance-forecast-cent
     DefectChartflowComponent,
     PurchaseTemplatesComponent,
     DocViewerComponent,
-    MaintenanceForecastCentralComponent
+    MaintenanceForecastCentralComponent,
+    CountersComponent,
+    AddCounterDetailComponent
   ],
   imports: [
     CommonModule,
