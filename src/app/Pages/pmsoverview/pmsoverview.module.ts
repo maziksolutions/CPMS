@@ -66,6 +66,7 @@ import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.co
 import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templates.component';
 import { DocViewerComponent } from './new-requisition/Common/doc-viewer/doc-viewer.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { MaintenanceForecastCentralComponent } from './maintenance-forecast-central/maintenance-forecast-central.component';
 import { CountersComponent } from './counters/counters.component';
 import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
 @NgModule({
@@ -101,6 +102,7 @@ import { AddCounterDetailComponent } from './counters/add-counter-detail/add-cou
     DefectChartflowComponent,
     PurchaseTemplatesComponent,
     DocViewerComponent,
+    MaintenanceForecastCentralComponent,
     CountersComponent,
     AddCounterDetailComponent
   ],

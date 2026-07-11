@@ -389,3 +389,17 @@ tr:hover .form-check-input {
   background: #667eea !important;
   border-color: #667eea !important;
 }
+/* ::ng-deep .multiselect-dropdown .dropdown-list{
+    position: absolute !important;
+    z-index: 999999 !important;
+} */
+
+.card-body{
+    position: relative;
+    z-index: 1;
+}
+
+.card-header{
+    position: relative;
+    z-index: 1000;
+}

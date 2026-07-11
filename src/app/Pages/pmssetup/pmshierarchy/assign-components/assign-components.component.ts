@@ -19,7 +19,7 @@ declare let $: any;
   styleUrls: ['./assign-components.component.css']
 })
 export class AssignComponentsComponent implements OnInit {
-  vessels: any[];
+  vessels: any[];showVesselDropdown = true;
   selectedVessel: string[] = [];
   selectVessel: string[] = [];
   dropdownVesselSetting: { 
@@ -31,7 +31,8 @@ export class AssignComponentsComponent implements OnInit {
     itemsShowLimit: number; 
     allowSearchFilter: boolean; 
     tooltipField: string; 
-    disabled: boolean 
+    disabled: boolean ,
+    limitSelection: number;
   };
   public dataSourceTree: any;
   activeNode: any;
@@ -72,7 +73,8 @@ export class AssignComponentsComponent implements OnInit {
       itemsShowLimit: 1,
       allowSearchFilter: true,
       tooltipField: 'vesselName',
-      disabled: false // Enable dropdown
+      disabled: false,
+      limitSelection: this.vessels?.length || 9999   // 0 = unlimited
     };
     
     this.loadVessels();
@@ -91,7 +93,13 @@ export class AssignComponentsComponent implements OnInit {
       this.loadShipComponentList(node.data.groupId);
     }
   }
+refreshDropdown() {
+  this.showVesselDropdown = false;
 
+  setTimeout(() => {
+    this.showVesselDropdown = true;
+  });
+}
   loadVessels() {
     this.vesselManagementService.vesselShort()
       .subscribe((response) => {
@@ -106,20 +114,109 @@ export class AssignComponentsComponent implements OnInit {
         console.log(error);
       })
   }
+resetComponentSelection() {
 
-  onVesselSelect(event: any) {
-    let isSelect = event.vesselId;
-    if (isSelect) {
-      this.selectedVessel.push(event.vesselId);
-      this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
-    }
+  this.selectedComponents = [];
+  this.selectedComponentIds.clear();
+  this.isAllSelected = false;
+
+  if (this.dataSource) {
+
+    this.dataSource.forEach(x => {
+
+      x.isSelected = false;
+      x.storePosition = "0";
+      x.workPosition = "0";
+
+      const qty = document.getElementById(
+        'quantity' + x.macComponentId
+      ) as HTMLInputElement;
+
+      if (qty) {
+        qty.value = "1";
+      }
+
+    });
+
   }
 
-  onVesselSelectAll(event: any) {
-    if (event) {
-      this.selectedVessel = event.map((x: { vesselId: any; }) => x.vesselId);
-      this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+}
+
+
+onVesselSelect(event: any) {
+  if (this.selectedComponentIds.size > 1 && this.selectedVessel.length >= 1) {
+
+    this.swal.info('Multiple components are selected. Please select only one vessel.');
+
+    // Remove newly selected vessel
+    const index = this.selectVessel.findIndex((x: any) => x.vesselId === event.vesselId);
+    if (index !== -1) {
+      this.selectVessel.splice(index, 1);
     }
+
+    // this.selectedVessel = this.selectVessel.map((x: any) => x.vesselId);
+    this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+
+    // Uncheck only clicked checkbox
+    setTimeout(() => {
+      const checkboxes = document.querySelectorAll(
+        '.multiselect-item-checkbox input[type="checkbox"]'
+      );
+
+      checkboxes.forEach((cb: any) => {
+        if (cb.ariaLabel == event.vesselName) {
+          cb.checked = false;
+        }
+      });
+    });
+
+    return;
+  }
+
+  this.selectedVessel.push(event.vesselId);
+  this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+}
+
+// onVesselSelect(event: any) {
+//   // Check if multiple components are selected
+//   if (this.selectedComponentIds.size > 1 && this.selectedVessel.length >= 1) {
+//     this.swal.info('Multiple components are selected. Please select only one vessel.');
+    
+//     // Remove the newly selected vessel from the selection
+//     // The event parameter contains the selected item
+//     // We need to remove it from both selectVessel and selectedVessel
+//     const index = this.selectVessel.findIndex((x: any) => x.vesselId === event.vesselId);
+//     if (index !== -1) {
+//       this.selectVessel.splice(index, 1);
+//     }
+    
+//     // Update selectedVessel to match selectVessel
+//     this.selectedVessel = this.selectVessel.map((x: any) => x.vesselId);
+//     this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+    
+//     // DO NOT refresh dropdown - this causes the issue
+//     // Just update the form control
+    
+//     return;
+//   }
+
+//   // If we get here, selection is allowed
+//   this.selectedVessel.push(event.vesselId);
+//   this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+// }
+
+  onVesselSelectAll(event: any) {
+    if (this.selectedComponentIds.size > 1) {
+
+    this.swal.info('Multiple components are selected. Please select only one vessel.');
+
+    this.selectVessel = [];
+    this.selectedVessel = [];
+    return;
+  }
+
+  this.selectedVessel = event.map((x: any) => x.vesselId);
+  this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
   }
 
   onVesselDeSelect(event: any) {
@@ -223,31 +320,86 @@ export class AssignComponentsComponent implements OnInit {
         console.log(error);
       })
   }
+isMultipleVesselsSelected(): boolean {
+  return this.selectedVessel.length > 1;
+}
+toggleRow(item: any, event: any) {
 
-  toggleRow(item: any, event: any) {
-    item.isSelected = event.target.checked;
-    if (item.isSelected) {
-      // Add to selected components set
-      this.selectedComponentIds.add(item.macComponentId);
-    } else {
-      // Remove from selected components set
-      this.selectedComponentIds.delete(item.macComponentId);
-      // Reset dropdown values
-      item.storePosition = "0";
-      item.workPosition = "0";
-      // Reset quantity input
-      const quantityInput = document.getElementById('quantity' + item.macComponentId) as HTMLInputElement;
-      if (quantityInput) {
-        quantityInput.value = '1';
-      }
-    }
-    
-    // Update selectedComponents array
-    this.selectedComponents = Array.from(this.selectedComponentIds);
-    
-    // Check if all are selected
-    this.isAllSelected = this.dataSource.every(x => x.isSelected);
+  const checked = event.target.checked;
+
+  // ==============================
+  // Multiple vessels => Only 1 component
+  // ==============================
+  if (
+    checked &&
+    this.selectedVessel.length > 1 &&
+    this.selectedComponentIds.size > 0 &&
+    !this.selectedComponentIds.has(item.macComponentId)
+  ) {
+    event.target.checked = false;
+
+    this.swal.info(
+      'Multiple vessels are selected. Only one component can be selected.'
+    );
+
+    return;
   }
+
+  // Select / Unselect Component
+  item.isSelected = checked;
+
+  if (checked) {
+
+    this.selectedComponentIds.add(item.macComponentId);
+
+  } else {
+
+    this.selectedComponentIds.delete(item.macComponentId);
+
+    // Reset controls
+    item.storePosition = "0";
+    item.workPosition = "0";
+
+    const qty = document.getElementById(
+      'quantity' + item.macComponentId
+    ) as HTMLInputElement;
+
+    if (qty) {
+      qty.value = "1";
+    }
+  }
+
+  this.selectedComponents = Array.from(this.selectedComponentIds);
+
+  // ==========================================
+  // Multiple components => Only 1 vessel
+  // ==========================================
+  if (this.selectedComponentIds.size > 1) {
+
+    // Agar pehle se multiple vessels selected hain
+    // to first vessel hi rehne do
+    if (this.selectedVessel.length > 1) {
+
+      this.selectedVessel = [this.selectedVessel[0]];
+      this.selectVessel = [this.selectVessel[0]];
+
+      this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+
+      this.swal.info(
+        'Multiple components are selected. Only one vessel can be selected.'
+      );
+    }
+
+    this.dropdownVesselSetting.limitSelection = 1;
+
+  } else {
+
+    // 0 ya 1 component => Unlimited vessels
+    this.dropdownVesselSetting.limitSelection = 9999;
+
+  }
+
+}
 
   toggleAllRows(event: any) {
     const checked = event.target.checked;
@@ -269,9 +421,21 @@ export class AssignComponentsComponent implements OnInit {
     });
     
     this.selectedComponents = Array.from(this.selectedComponentIds);
-    this.isAllSelected = checked;
+    // Agar multiple components selected hain to sirf 1 vessel allow
+if (this.selectedComponentIds.size > 1) {
+  this.dropdownVesselSetting = {
+    ...this.dropdownVesselSetting,
+    limitSelection: 1
+  };
+}
+// Agar 0 ya 1 component selected hai to unlimited vessels allow
+else {
+  this.dropdownVesselSetting = {
+    ...this.dropdownVesselSetting,
+    limitSelection: this.vessels.length   // ya 9999
+  };
   }
-
+  }
   onComponentVesselsSubmit() {
     // Validate vessel selection
     if (this.selectedVessel.length === 0) {
