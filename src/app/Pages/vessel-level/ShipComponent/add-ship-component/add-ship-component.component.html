@@ -370,17 +370,17 @@
                     <label for="" class="m-b-5">Source Counters</label>
                     <div class="dropdownwithset">
                       <p-dropdown [options]="counterComponents" [disabled]="isMultiSelectDisable"
-                        optionLabel="componentName" dataKey="macComponentId" optionValue="macComponentId"
-                        formControlName="sourceCounterId" [filter]="true" filterBy="componentName" [showClear]="true"
+                        optionLabel="shipComponentName" dataKey="shipComponentId" optionValue="shipComponentId"
+                        formControlName="sourceCounterId" [filter]="true" filterBy="shipComponentName" [showClear]="true"
                         placeholder="Select Source Counter">
                         <ng-template pTemplate="counterComponents" let-selectedOption>
                           <div class="flex align-items-center gap-2">
-                            <div>{{ selectedOption.componentName }}</div>
+                            <div>{{ selectedOption.shipComponentName }} {{ selectedOption.shipComponentCode }}</div>
                           </div>
                         </ng-template>
                         <ng-template let-component pTemplate="item">
                           <div class="flex align-items-center gap-2">
-                            <div>{{ component.componentName }}</div>
+                            <div>{{ component.shipComponentName }} {{ component.shipComponentCode }}</div>
                           </div>
                         </ng-template>
                       </p-dropdown>

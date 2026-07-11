@@ -25,6 +25,12 @@ export class VesselLevelService {
 getShipComponents(status): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getShipComponents/${status}`, httpOptions);
 }
+
+getSourceCounter(vesselId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getSourceCounter/${vesselId}`, httpOptions);
+}
+
+
 GetShipComponent(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterShipComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
   }
@@ -106,7 +112,34 @@ AddComponentSpareLink(formData): Observable<any> {
   }
 //#endregion
 
+//#Region counters
+  GetCounterUpdateById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getCounterData/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
 
+  AddCounterUpdate(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addCounterValue', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+ LoadCountersBySID(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'loadCountersBySID/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+  GetCounterDetails(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getCounterDetails/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+
+//get Components i.e. Linked to counter or Sourcse counter
+   GetLinkedCounters(formData): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}getLinkedCounters?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.shipComponentId}`, httpOptions);
+    }
+
+ //#endregion 
 
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

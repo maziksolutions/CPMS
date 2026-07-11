@@ -28,11 +28,15 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 // import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
 import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templates.component';
+import { CountersComponent } from './counters/counters.component';
+import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
 
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
     children: [
+      { path: 'counters/:id/:vesselId/:vesselGroupId', component: CountersComponent, canActivate: [Guard] },
+      { path: 'addcounters/:id/:vesselId/:vesselGroupId', component: AddCounterDetailComponent, canActivate: [Guard] },
       { path: 'counterUpdate/:id/:vesselId/:vesselGroupId', component: CounterUpdateComponent, canActivate: [Guard] },
       { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent, canActivate: [Guard] },
       { path: 'completedMaintenances', component: CompletedMaintenancesComponent, canActivate: [Guard] },

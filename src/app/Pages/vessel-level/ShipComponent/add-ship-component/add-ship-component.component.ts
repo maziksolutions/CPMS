@@ -353,7 +353,7 @@ search($event: any) {
     );
   }
 loadCounterComponents() {
-    this.vesselLevelService.getShipComponents(0)
+    this.vesselLevelService.getSourceCounter(this.VesselId)
       .subscribe((response) => {
         if (response.status) {
           this.counterComponents = response.data.filter(x=>x.isSourceCounter==true);
