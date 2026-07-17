@@ -2753,8 +2753,6 @@ this.openModalDirectCalender();
     let jobPlanJson: any[] = [];
     $("#tblJobPlan tr").each(function () {
       var shipComponentJobLinkId = $(this).find("label:first").attr('id');
-      // var jobForcastId = $(this).find("b:first").html();
-      var maintenanceId = $(this).find("span:first").html();
 
       if (shipComponentJobLinkId > 0) {
         var lastDoneDate = $('#LastDone' + shipComponentJobLinkId).html();
@@ -2774,7 +2772,6 @@ this.openModalDirectCalender();
 
         else {
           jobPlanJson.push({
-            // jobForecastId: jobForcastId,
             shipComponentJobLinkId: shipComponentJobLinkId,
             responsibilityId: $('#responsibilities' + shipComponentJobLinkId).val(),
             targetDate: $('#nextScheduleDate' + shipComponentJobLinkId).val(),
@@ -3967,7 +3964,7 @@ loadLazyData(event: any) {
 
   loadattachment(status: number) {
     this.selectionattachment = [];
-    this.shipmasterService.getmattachment(status, 'Job Postpone Approval', this.JobPostponeId)
+    this.shipmasterService.getmattachment(status, 'Vessel Job Postpone Approval', this.JobPostponeId)
       .subscribe(response => {
         this.flagAttac = status;
         this.attachmentdataSource = response.data;
