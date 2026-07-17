@@ -113,6 +113,15 @@
                     </div>
                   </a>
                 </li>
+          <li routerLinkActive="active" class="nav-item" id="counters"><a class="nav-link"
+                    [routerLink]="['/pmsOverview/counters/'+getLink(0)+'/'+getLink(0)+'/'+getLink(0)]"
+                    aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Counters</span>
+                    </div>
+                  </a>
+                </li>
+
+
                 <li routerLinkActive="active" class="nav-item"><a class="nav-link"
                     routerLink="/pmsOverview/completedMaintenances" aria-expanded="false"
                     *ngIf="pmsOverViewRights[3]?.viewRight">

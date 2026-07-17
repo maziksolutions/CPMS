@@ -13,7 +13,7 @@
           <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
           &nbsp;
           <button type="button" class="btn btn-secondary m-l-10" data-bs-toggle="tooltip"
-            [routerLink]="['/pmsOverview/counterUpdate/'+getLink(CounterId)+'/'+getLink(CounterId)+'/'+getLink(CounterId)]"
+            [routerLink]="['/pmsOverview/counters/'+getLink(shipComponentId)+'/'+getLink(shipComponentId)+'/'+getLink(shipComponentId)]"
             data-bs-placement="top" pTooltip="Go to Counter Update page" tooltipPosition="bottom" aria-label=""
             style="line-height: 0.65rem; font-size: 0.65rem"><i class="fas fa-arrow-left"></i></button>
         </div>
@@ -30,10 +30,10 @@
 
 
         <div class="row g-3 mb-1">
-          <div class="col-sm">
+          <div class="col-sm-4">
             <fieldset class="form-group mb-0">
               <label for="" class="m-b-5">Counter Code/Name</label><br>
-               <input style="width: 28%; float: left;" type="text" readonly formControlName="counterCode" class="form-control form-small m-r-5" placeholder=""><input  style="width: 69%;" type="text" readonly formControlName="counterName" class="form-control form-small">
+               <input style="width: 180px; float: left;" type="text" readonly formControlName="shipComponentCode" class="form-control form-small m-r-5" placeholder=""><input  style="width: 300px;" type="text" readonly formControlName="shipComponentName" class="form-control form-small">
             </fieldset>
           </div>
           <div class="col-sm">
@@ -53,7 +53,7 @@
 
           <div class="col-sm">
             <fieldset class="form-group mb-0">
-              <label for="" class="m-b-5">Start-up Average</label>
+              <label for="" class="m-b-5">Start-up Avg</label>
               <input readonly type="text" formControlName="startupAverage" class="form-control form-small">
             </fieldset>
           </div>
@@ -61,7 +61,7 @@
 
           <div class="col-sm">
             <fieldset class="form-group mb-0">
-              <label for="" class="m-b-5">Entries to calculate running average</label>
+              <label for="" class="m-b-5">Entries to calculate running avg</label>
               <input readonly type="text" formControlName="entriestoCalculateRunningAverage"
                 class="form-control form-small">
             </fieldset>
@@ -81,7 +81,7 @@
       <div class="row">
         <div class="col-xl-12 col-lg-12">
           <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
-            dataKey="counterUpdateId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+            dataKey="counterLogId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
             <ng-template pTemplate="header">
               <tr>
@@ -145,9 +145,9 @@
                   {{data.cumulativeAverage}}
                 </td>
                 <td>
-                  <a class="px-2 m-r-1" type="button" (click)="reverseCounter(data.counterUpdateId)"
+                  <a class="px-2 m-r-1" type="button" (click)="reverseCounter(data.counterLogId)"
                     data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Reserve" tooltipPosition="bottom"
-                    aria-label="" *ngIf="data.counterUpdateId==topRow"><i class="fas fa-undo text-primary"></i></a>
+                    aria-label="" *ngIf="data.counterLogId==topRow"><i class="fas fa-undo text-primary"></i></a>
                 </td>
               </tr>
             </ng-template>
@@ -226,7 +226,7 @@
                     <p-sortIcon field="categoryName"></p-sortIcon>
                   </div>
                 </th>
-                <th pSortableColumn="lifeTimeHrs" pResizableColumn>
+                <!-- <th pSortableColumn="lifeTimeHrs" pResizableColumn>
                   <div class="p-d-flex p-jc-between p-ai-center">
                     Life Time Hrs
                     <p-columnFilter type="text" field="lifeTimeHrs" display="menu"></p-columnFilter>
@@ -239,7 +239,7 @@
                     <p-columnFilter type="text" field="counterUpdateDate" display="menu"></p-columnFilter>
                     <p-sortIcon field="counterUpdateDate"></p-sortIcon>
                   </div>
-                </th>
+                </th> -->
               </tr>
             </ng-template>
             <ng-template pTemplate="body" let-data>
@@ -259,12 +259,12 @@
                 <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom">
                   <span> {{data.categoryName}}</span>
                 </td>
-                <td>
+                <!-- <td>
                   <span> {{data.lifeTimeHrs}}</span>
                 </td>
                 <td>
                   <span> {{data.counterUpdateDate | date:'dd-MMM-yyyy'}}</span>
-                </td>
+                </td> -->
               </tr>
             </ng-template>
             <ng-template pTemplate="emptymessage">

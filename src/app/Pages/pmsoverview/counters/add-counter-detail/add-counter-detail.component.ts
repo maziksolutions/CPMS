@@ -9,6 +9,11 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import * as Highcharts from 'highcharts';
 declare let $: any, Swal;
 import * as moment from 'moment';
+import { VesselLevelService } from 'src/app/services/vessel-level.service';
+
+
+
+
 @Component({
   selector: 'app-add-counter-detail',
   templateUrl: './add-counter-detail.component.html',
@@ -69,7 +74,7 @@ chart: {
 
 
   };
-  CounterId: any; VesselId: any; counterMasterForm: FormGroup; counterName: any; RunningHours: any;
+   VesselId: any; counterMasterForm: FormGroup; counterName: any; RunningHours: any;
   dataSourceComp: any[]; display = "none"; CounterUpdateId: any; VesselGroupId: any;
   dataSource: any[]; counterUpdateForm: FormGroup; vesselName: any; dataJobSource: any[];
   lastCounter: any;  data: any;
@@ -82,7 +87,7 @@ chart: {
   shipComponentId: any;
   selectedShipcomponent: any;
   constructor(private swal: SwalToastService, private datePipe: DatePipe, private vesselManagementService: VesselManagementService,
-    private fb: FormBuilder, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private ngxUiLoaderService: NgxUiLoaderService) { }
+    private fb: FormBuilder, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService) { }
   ngOnDestroy() {
     $('#counterUpdate').removeClass('active');
   }
@@ -90,15 +95,15 @@ chart: {
   ngOnInit(): void {
     $('#counterUpdate').addClass('active');
 
-    this.CounterId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.shipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
     this.VesselGroupId = atob(this.route.snapshot.paramMap.get('vesselGroupId')!);
 
     this.counterMasterForm = this.fb.group({
-      counterId: [0],
+      shipComponentId: [0],
       vesselId: [this.VesselId],
-      counterName: ['', [Validators.required]],
-      counterCode: ['', [Validators.required]],
+      shipComponentName: ['', [Validators.required]],
+      shipComponentCode: ['', [Validators.required]],
       startupAverage: ['', [Validators.required]],
       entriestoCalculateRunningAverage: [''],
       runningHours: [''],
@@ -112,7 +117,7 @@ chart: {
     this.counterUpdateForm = this.fb.group({
       counterUpdateId: [0],
       vesselId: [this.VesselId],
-      counterId: [this.CounterId],
+      shipComponentId: [this.shipComponentId],
       counterUpdateDate: [''],
       currentCounter: [''],
       runningHours: [''],
@@ -125,10 +130,10 @@ chart: {
       status: ['0'],
       keyword: [''],
       excel: [''],
-      counterId: ['']
+      shipComponentId: ['']
     });
-    this.UpdateComponentData(this.CounterId);
-    this.loadCounters(this.CounterId);
+    this.UpdateComponentData(this.shipComponentId);
+    this.loadCounters(this.shipComponentId);
     this.loadComponentList(this.VesselId);
    // this.loadComponentJobLink();
     this.getVesselDetails();
@@ -139,7 +144,7 @@ chart: {
   get sfm() { return this.searchForm.controls };
 
   UpdateComponentData(id) {
-    this.shipmasterService.getCounterDetails(id)
+    this.vesselLevelService.GetCounterDetails(id)
       .subscribe((response) => {
         if (response.status) {
 
@@ -191,7 +196,7 @@ chart: {
   }
 
   onSubmit() {
-    this.cufm.counterId.setValue(this.CounterId);
+    this.cufm.shipComponentId.setValue(this.shipComponentId);
     this.cufm.vesselId.setValue(this.VesselId);
     this.cufm.counterUpdateId.setValue(this.CounterUpdateId)
 
@@ -206,14 +211,14 @@ chart: {
           this.swal.success('Added successfully.');
           this.ngxUiLoaderService.stop();
           this.closeModal();
-          this.loadCounters(this.CounterId);
+          this.loadCounters(this.shipComponentId);
         }
 
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
           this.ngxUiLoaderService.stop();
           this.closeModal();
-          this.loadCounters(this.CounterId);
+          this.loadCounters(this.shipComponentId);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
@@ -238,7 +243,7 @@ chart: {
   }
 
   loadCounters(id) {
-    this.shipmasterService.LoadCounters(id)
+    this.vesselLevelService.LoadCountersBySID(id)
       .subscribe((response) => {
         if (response.status) {         
           this.PageTotal = response.total;
@@ -265,7 +270,7 @@ chart: {
     else {
       this.rows = event.rows;
       this.pageNumber = event.page;
-      this.loadCounters(this.CounterId);
+      this.loadCounters(this.shipComponentId);
     }
   }
   onPageChangeComp(event: any) {
@@ -281,8 +286,8 @@ chart: {
   loadComponentList(vesselId) {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
-    this.sfm.counterId.setValue(this.CounterId);
-    this.shipmasterService.GetComponentCounterLinkss(this.searchForm.value)
+    this.sfm.shipComponentId.setValue(this.shipComponentId);
+    this.vesselLevelService.GetLinkedCounters(this.searchForm.value)
       .subscribe((response) => {
         if (response.status) {
           this.dataSourceComp = response.data;
@@ -315,8 +320,8 @@ chart: {
     this.selectedShipcomponent=name;
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rowsss);
-    this.sfm.counterId.setValue(this.shipComponentId);
-    this.shipmasterService.GetCounterCompJobLinks(this.searchForm.value)
+    this.sfm.shipComponentId.setValue(this.shipComponentId);
+    this.vesselLevelService.GetComponentJobLinks(this.searchForm.value)
       .subscribe((response) => {
         this.dataJobSource = response.data;
         this.pageTotalJob = response.total;
@@ -369,7 +374,7 @@ chart: {
         this.ngxUiLoaderService.start();
         this.shipmasterService.reverseCounter(counterUpdateId)
           .subscribe((response) => {
-            this.loadCounters(this.CounterId);
+            this.loadCounters(this.shipComponentId);
             this.ngxUiLoaderService.stop();
           });
       }

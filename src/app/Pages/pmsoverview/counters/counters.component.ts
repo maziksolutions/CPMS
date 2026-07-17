@@ -16,7 +16,11 @@ import { Keys } from '../../Shared/localKeys';
 import { moduleEnum, pmsOverviewEnum } from '../../Shared/rights-enum';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { LazyLoadEvent } from 'primeng/api';
+import { VesselLevelService } from 'src/app/services/vessel-level.service';
+
+
 declare let $: any;
+
 @Component({
   selector: 'app-counters',
   templateUrl: './counters.component.html',
@@ -61,7 +65,7 @@ export class CountersComponent  implements OnInit {
   selection: never[];
   activeTab: string;
   constructor(private fb: FormBuilder, private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private router: Router, private shipmasterService: ShipmasterService, private route: ActivatedRoute, private vesselManagementService: VesselManagementService,
-    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService) { }
+    private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService) { }
 
   ngOnDestroy() {
     $('#counterUpdate').removeClass('active');
@@ -418,7 +422,7 @@ export class CountersComponent  implements OnInit {
 
   UpdateCounterData(id) {
 
-    this.shipmasterService.GetCounterUpdateById(id)
+    this.vesselLevelService.GetCounterUpdateById(id)
       .subscribe((response) => {
         if (response.status) {
           this.lastCounter = response.data.currentCounter;
@@ -492,7 +496,7 @@ export class CountersComponent  implements OnInit {
     formData.append('data', JSON.stringify(this.counterUpdateForm.value));
     // this.counterMasterForm.controls.entriestoCalculateRunningAverage.setValue(this.fm.entriestoCalculateRunningAverage.value);
     this.ngxUiLoaderService.start();
-    this.shipmasterService.AddCounterUpdate(formData)
+    this.vesselLevelService.AddCounterUpdate(formData)
       .subscribe(data => {
         if (data.message == "data added") {
           this.loaddata(0);
