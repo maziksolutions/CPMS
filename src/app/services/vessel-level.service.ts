@@ -107,6 +107,97 @@ AddComponentSpareLink(formData): Observable<any> {
 //#endregion
 
 
+//#region  Maintenance Forecast DirectComplete
+
+GetmaintenanceDirectComplete(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteBySP?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&Type=${formData.type}&Site=${formData.site}`, httpOptions);
+  }
+
+MFCompleteSearchBySP(formData): Observable<any> {
+  var vesselId = environment.location == 'Vessel'? environment.vesselId : formData.vesselDirect;
+   formData.vesselIds = vesselId;
+  return this.httpClient.post<any>(`${this.linkurl}DirectCompleteSearchBySP`,formData,httpOptions);
+}
+
+ GetmaintenanceDirectByCalender(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}GetmaintenanceDirectByCalender?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}
+      &Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+  }
+
+  GetmaintenanceForecastBySP(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceDirectCompleteBySP?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&Type=${formData.type}&Site=${formData.site}`, httpOptions);
+  }
+
+ GetmaintenanceForecastById(id): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}shipMaintenanceForecastById/${id}`, httpOptions);
+  }
+
+JobPlanDirectSubmit(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}jobPlanDirectSubmit`, formData);
+  }
+
+  LoadDueCountsCalender(id, today, fleetId): Observable<any> {
+      var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
+      return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${vesselId}/${today}/${fleetId}`, httpOptions);
+    }
+
+
+
+JobPlanSubmit(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}jobPlansSubmit`, formData);
+  }
+
+JobPlanPostpone(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}postponeJob`, formData);
+  }
+
+
+ GetPostPoneJobs(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}postponeJobs?PageNumber=${formData.pageNumber}&FromDate=${formData.fromDate}
+      &ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}
+      &VesselId=${formData.vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}`, httpOptions);
+  }
+
+ ApprovePostpone(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}approvePostpone`, formData);
+  }
+
+GetEstimatedDate(jobForcastId, frequency, pNo, type) {
+    return this.httpClient.get<any[]>(`${this.linkurl}getEstimationDate/${jobForcastId}/${pNo}/${frequency}/${type}`, httpOptions);
+  }
+
+//#endregion
+
+//#region Maintenance Forecast Work Order
+GetWorkOrderList(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+
+    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderLists?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SortField=${formData.sortField}&SortOrder=${formData.sortOrder}`, httpOptions);
+  }
+   submitCancelJob(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}submitCancelJob`, formData);
+  }
+  getJSADataJoin(status, workOrderId): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}getJSAByJoin/${status}/${workOrderId}`, httpOptions);
+    }
+
+JSASubmit(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}JSASubmit`, formData);
+  }
+
+ WorkOrderCompleteSearch(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselWO;
+
+    return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderCompleteSearch?WoVesselIds=${vesselId}&FleetId=${formData.fleetId}&WoComponentIds=${formData.woComponentIds}&ResponsibilityWorkOrder=${formData.responsibilityWorkOrder}&GroupWorkOrder=${formData.groupWorkOrder}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerEssential=${formData.ownerEssential}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}`, httpOptions);
+  }
+
+//#endregion
+
+
 
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

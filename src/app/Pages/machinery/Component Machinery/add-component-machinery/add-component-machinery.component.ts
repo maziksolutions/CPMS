@@ -166,6 +166,9 @@ export class AddComponentMachineryComponent implements OnInit {
       riskAssessment: [''],
       safetyChecklist: [''],
       searchvalue: [''],
+      windowStart: [''],
+      windowEnd: [''],
+      includeWindowAfter: [''],
     });
 
     this.spareLinkForm = this.fb.group({

@@ -28,6 +28,7 @@ import { PMSDashboardComponent } from './pmsdashboard/pmsdashboard.component';
 // import { DefectPieChartComponent } from './defect-pie-chart/defect-pie-chart.component';
 import { DefectChartflowComponent } from './defect-chartflow/defect-chartflow.component';
 import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templates.component';
+import { MaintenanceForecastCentralComponent } from './maintenance-forecast-central/maintenance-forecast-central.component';
 
 const routes: Routes = [
   {
@@ -63,8 +64,8 @@ const routes: Routes = [
       // { path: 'defectPieChartComponent', component: DefectPieChartComponent, canActivate: [Guard] },
 
       { path: 'pmsDashboardComponent/:id', component: PMSDashboardComponent, canActivate: [Guard] },
-
       { path: 'defectChart/:id', component: DefectChartflowComponent, canActivate: [Guard] },
+      { path: 'maintenanceForecastCentral', component: MaintenanceForecastCentralComponent, canActivate: [Guard] },
     ]
   }
 ];

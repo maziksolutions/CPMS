@@ -117,7 +117,7 @@
                   <p-sortIcon field="isAutoSaved"></p-sortIcon>
                 </div>      
               </th>
-              <th style="width: 8%; !important"></th>
+              <!-- <th style="width: 8%; !important"></th> -->
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-data>
@@ -147,7 +147,7 @@
              <td>
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.isAutoSaved==true?'Auto':'Manual'}}</span>
             </td>
-            <td>
+            <!-- <td>
               <button type="button" class="btn"data-bs-toggle="modal" data-bs-target="#componentLinkWithVessels"(click)="ComponentLinkWithVessels(data.macComponentId)" pTooltip="Link With Vessels" tooltipPosition="bottom"><i class="fas fa-slash fa-ship text-primary"></i></button>
              
               <button type="button"  class="btn"data-bs-toggle="modal" data-bs-target="#componentUnLinkWithVessels">
@@ -156,7 +156,7 @@
     <i class="fas fa-slash text-danger"></i>
 </span>
 </button>
-            </td>
+            </td> -->
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">

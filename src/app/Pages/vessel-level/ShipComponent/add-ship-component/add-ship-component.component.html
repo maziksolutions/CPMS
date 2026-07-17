@@ -668,12 +668,9 @@
                         <span [ngClass]="{'red':data.isDeleted==true}"> {{data.positionName}}</span>
                       </td>
                       <td>
-                        <span
-                          [ngClass]="{'red':data.isDeleted==true}">{{data.frequency>0?(data.frequency+''+data.frequencyType):''}}
-                          {{(data.frequency>0 && data.alternateFrequency>0)?', ':''}}
-                          {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}}
-                        </span>
+                         <span [ngClass]="{'red':data.isDeleted==true}">{{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0 && data.alternateFrequency>0)?', ':''}} {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}} </span>
                       </td>
+                      <td><span [ngClass]="{'red':data.isDeleted==true}">{{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency) | date: 'dd-MMM-yyyy'}}</span></td>
                       <td>
                         <a class="px-2 m-r-1" type="button" pTooltip="Edit" tooltipPosition="bottom"
                           (click)="UpdateMaintenanceData(data.shipComponentJobLinkId)" href="#editJobModal"
@@ -1000,6 +997,51 @@
               </fieldset>
             </div>
             <div class="col-sm">
+               <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">CMS Id</label>
+                <input class="form-control form-small" min="0" formControlName="cmsId" type="text">
+              </fieldset>
+            </div>
+            <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Window Start</label>
+                <input class="form-control form-small" min="0" formControlName="windowStart" type="number" min="0">
+              </fieldset>
+            </div>
+            <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                <label for="" class="m-b-5">Window End</label>
+                <input class="form-control form-small" min="0" formControlName="windowEnd" type="number" min="0">
+              </fieldset>
+            </div>
+          </div>
+          <div class="row g-3 mb-1">
+            <div class="col-sm">
+                <div class="form-group mb-0">
+                  <div class="form-check form-switch p-l-0">
+                    <label class="m-b-5">Include Window After</label><br>
+                    <input class="form-check-input float-none m-l-0" formControlName="includeWindowAfter" id="" type="checkbox">
+                  
+                </div>
+              </div>
+            </div>
+            <div class="col-sm">
+                <div class="form-group mb-0">
+                  <div class="form-check form-switch p-l-0">
+                    <label class="m-b-5">Critical</label><br>
+                    <input class="form-check-input float-none m-l-0" formControlName="isCritical" id="" type="checkbox">
+                  
+                </div>
+              </div>
+            </div>
+            <div class="col-sm">
+              <div class="form-group mb-0">
+                  <div class="form-check form-switch p-l-0">
+                    <label class="m-b-5">Initial Frequency</label><br>
+                    <input class="form-check-input float-none m-l-0" formControlName="initialFrequency" id="" type="checkbox">
+                  
+                </div>
+              </div>
             </div>
             <div class="col-sm"></div>
             <div class="col-sm"></div>

@@ -1148,6 +1148,18 @@
                 </fieldset>
               </div>
               <div class="col">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Window Period Start</label>
+                  <input type="text" formControlName="windowStart" class="form-control form-small">
+                </fieldset>
+              </div>
+              <div class="col">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Window Period End</label>
+                  <input type="text" formControlName="windowEnd" class="form-control form-small">
+                </fieldset>
+              </div>
+              <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch p-l-0">
                     <label class="m-b-5">Critical</label><br>
@@ -1155,7 +1167,6 @@
                   </div>
                 </div>
               </div>
-              <div class="col"></div>
             </div>
             <hr class="mt-4 mb-4">
             <div class="row mb-2">
@@ -1247,6 +1258,17 @@
                   <div class="form-check form-switch">
                     <input class="form-check-input" formControlName="safetyChecklist" id="" type="checkbox">
                     <label class="form-check-label text-bold-600" for="">Safety Checklist</label>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-2">
+               <div class="col">
+                <div class="form-group mb-0">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" formControlName="includeWindowAfter" id="" type="checkbox">
+                    <label class="form-check-label text-bold-600" for="">Include Window After</label>
 
                   </div>
                 </div>

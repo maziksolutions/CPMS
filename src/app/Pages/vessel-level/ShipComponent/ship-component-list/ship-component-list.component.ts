@@ -263,10 +263,10 @@ applyFilter() {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      Name: item.shipComponentName, Code: item.shipComponentCode, Component: item.componentName,
-      VesselName: item.vesselName, SerialNo: item.serialNo, Critical: item.isCritical == true ? 'Yes' : 'No'
+     VesselName:item.vesselName, Name: item.shipComponentName, Code: item.shipComponentCode, MachineryComponent: item.componentName,
+       SerialNo: item.serialNo, Critical: item.isCritical == true ? 'Yes' : 'No'
     }));
-    this.exportExcelService.exportAsExcelFile(data, 'Component Machinery', 'Component Machinery');
+    this.exportExcelService.exportAsExcelFile(data, 'Ship Component', 'Ship Component');
   }
 
 

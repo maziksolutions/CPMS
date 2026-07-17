@@ -134,6 +134,12 @@ this.JobEditForm = this.fb.group({
       remainingHours: [''],
       jobName: [''],
       jobCode: [''],
+      cmsId: [''],
+      windowStart: ['0'],
+      windowEnd: ['0'],
+      includeWindowAfter: [''],
+      isCritical: [''],
+      initialFrequency: [''],
 });
 
 this.SpareEditForm = this.fb.group({
@@ -552,14 +558,6 @@ UpdateMaintenanceData(id) {
 
     onComponentJobEditSubmit() {
     this.ngxUiLoaderService.start();
-    // if (this.JobEditForm.controls.asRequired.value == true) {
-    // }
-    // else {
-    //   if ((this.frequencytype == undefined) && (this.alternatefrequencytype == undefined)) {
-    //     this.swal.error("Please select frequency type or counter field.")
-    //     return;
-    //   }
-    // }
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.JobEditForm.value));
     this.vesselLevelService.AddComponentJobLink(formData)
@@ -846,5 +844,24 @@ closeSpareEditModal() {
         })
   }
 //#endregion
-
+ getDue(nextScheduleDate, estScheduleDate, freq, alternateFreq) {
+    if (freq <= 0 || freq == null) {
+      return estScheduleDate;
+    }
+    else if (alternateFreq <= 0 || alternateFreq == null) {
+      return nextScheduleDate;
+    }
+    else if ((freq <= 0 || freq == null) && (alternateFreq <= 0 || alternateFreq == null)) {
+      return null;
+    }
+    else if (nextScheduleDate != '1970-01-01T00:00:00' && nextScheduleDate != null && estScheduleDate != null && estScheduleDate != '1970-01-01T00:00:00' && (nextScheduleDate < estScheduleDate)) {
+      return nextScheduleDate;
+    }
+    else if ((nextScheduleDate == '1970-01-01T00:00:00' || nextScheduleDate == null) && (estScheduleDate != null && estScheduleDate != '1970-01-01T00:00:00'))
+      return estScheduleDate;
+    else if ((estScheduleDate == '1970-01-01T00:00:00' || estScheduleDate == null) && (nextScheduleDate != null && nextScheduleDate != '1970-01-01T00:00:00'))
+      return nextScheduleDate;
+    else
+      return null;
+  }
 }

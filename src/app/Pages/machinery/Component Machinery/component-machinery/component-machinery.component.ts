@@ -219,8 +219,8 @@ loadData(status: number) {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-      Name: item.componentName, Code: item.componentCode, Maker: item.makerName,
-      DrawingNo: item.drawingNo, PartNo: item.partNo, Critical: item.isCritical == true ? 'Yes' : 'No'
+      Name: item.componentName, Code: item.componentCode, Maker: item.makerName,LibraryComponent: item.libraryComponentName,
+      PartNo: item.partNo, Critical: item.isCritical == true ? 'Yes' : 'No',Origin: item.isAutoSaved==true?'Auto':'Manual'
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Component Machinery', 'Component Machinery');
   }
