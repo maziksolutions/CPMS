@@ -1870,7 +1870,6 @@ closeModalDirectCalender() {
       .subscribe((response) => {
         if (response.status) {
           this.JobPostponeDetail = response.data;
-          console.log(response.data)
         }
         else {
 
@@ -2403,7 +2402,6 @@ this.SearchPaginationMtoP = 'No';
       .subscribe((response) => {
         this.events = [];
         this.datasourceCalMtoP = response.data;
-        console.log(response.data)
         response.data.forEach(element => {
           this.DueColor = 'True';
           this.events.push(
@@ -2520,7 +2518,6 @@ this.SearchPaginationMtoP = 'No';
     this.vesselLevelService.LoadDueCountsCalenderPostpone(this.VesselId, today, this.FleetId)
       .subscribe((response) => {
         this.events = [];
-        console.log(response.data)
         
         response.data.forEach(element => {
           this.DueColor = 'True';
