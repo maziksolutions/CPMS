@@ -34,7 +34,6 @@ export class MaintenanceReferenceComponent implements OnInit {
     $('#maintenanceReference').removeClass('active');
   }  
   ngAfterViewInit() {
-    debugger
     setTimeout(() => {
       $('#maintenanceReference').addClass('active');
     }, 500)

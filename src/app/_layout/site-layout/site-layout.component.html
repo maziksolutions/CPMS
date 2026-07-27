@@ -81,16 +81,16 @@
                     </div>
                   </a>
                 </li>
-                <li routerLinkActive="active" class="nav-item" id="maintenanceForecast"
+                <!-- <li routerLinkActive="active" class="nav-item" id="maintenanceForecast"
                   *ngIf="pmsOverViewRights[0]?.viewRight"><a class="nav-link"
                     routerLink="/pmsOverview/maintenanceForecast" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Forecast</span>
                     </div>
                   </a>
-                </li>
-                <li routerLinkActive="active" class="nav-item" id="maintenanceForecastCentral"><a class="nav-link"
+                </li> -->
+                <li routerLinkActive="active" class="nav-item" id="maintenanceForecastCentral" *ngIf="pmsOverViewRights[0]?.viewRight"><a class="nav-link"
                     routerLink="/pmsOverview/maintenanceForecastCentral" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Forecast New</span>
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Forecast</span>
                     </div>
                   </a>
                 </li>
@@ -464,6 +464,21 @@
                     </div>
                   </a>
                 </li>
+                <li routerLinkActive="active" *ngIf="libraryRights[5]?.viewRight" id="maintenanceProcedureLibrary" class="nav-item">
+                  <a class="nav-link" [routerLink]="['/library/maintenanceProcedureLibrary/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Maintenance Procedure</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="rights[6]?.viewRight" id="maintenanceReferenceLibrary" class="nav-item">
+                  <a class="nav-link" [routerLink]="['/library/maintenanceReferenceLibrary/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                      <span class="nav-link-text ps-1">Maintenance Reference</span>
+                    </div>
+                  </a>
+                </li>
+
               </ul>
 <!-- Central Section End Here-->
 

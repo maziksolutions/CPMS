@@ -103,10 +103,9 @@ ArchiveComponentJobLinkMachinery(components: any[]): Observable<string> {
   }
 
  AddComponentJobLinkMachinery(formData): Observable<any> {
-    return this.httpClient.post<any>(this.linkurl + 'addComponentJobLinkMachinery', formData, httpOptions)
+    return this.httpClient.post<any>(this.linkurl + 'addComponentJobLinkMachinery', formData)
       .pipe(catchError(this.handleError));
   }
-  
 loadautoJobdata(query:string) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchJobdata/${query}`, httpOptions);
 }

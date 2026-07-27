@@ -167,6 +167,55 @@ getSpareSpareAssemblyById(id):Observable<any>{
 
 //#endregion
 
+//#region  Maintenance Procedure Library
+
+getMaintenanceProcedures(status,type): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}maintenanceProcedures/${status}/${type}`, httpOptions);
+}
+getMaintenanceProceduress(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}maintenanceProceduress?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+getMaintenanceProcedureById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'maintenanceProcedure/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+archiveMaintenanceProcedure(maintenanceProcedure: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveMaintenanceProcedure/`, maintenanceProcedure, httpOptions);  
+} 
+UnArchiveMaintenanceProcedure(maintenanceProcedure: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnArchiveMaintenanceProcedure/`, maintenanceProcedure, httpOptions);  
+} 
+addMaintenanceProcedure(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addMaintenanceProcedure', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+//#endregion
+
+//#region Maintenance Reference Library
+
+getMaintenanceReferences(status,type): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}maintenanceReferences/${status}/${type}`, httpOptions);
+}
+getMaintenanceReferencess(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}maintenanceReferencess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+}
+archiveMaintenanceReference(maintenanceReference: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}archiveMaintenanceReference/`, maintenanceReference, httpOptions);  
+}  
+UnArchiveMaintenanceReference(maintenanceReference: any[]): Observable < string > {   
+  return this.httpClient.post<string> (`${this.linkurl}UnArchiveMaintenanceReference/`, maintenanceReference, httpOptions);  
+}  
+getMaintenanceReferenceById(id):Observable<any>{  
+  return  this.httpClient.get<any>(this.linkurl + 'maintenanceReference/' + id,httpOptions)
+  .pipe(catchError(this.handleError));
+}
+addMaintenanceReference(formData): Observable<any> {
+  return this.httpClient.post<any>(this.linkurl + 'addMaintenanceReference', formData, httpOptions)
+  .pipe(catchError(this.handleError));
+}
+//#endregion
+
+
 private handleError(error: HttpErrorResponse) {
   if (error.error instanceof ErrorEvent) {
     console.error('An error occurred:', error.error.message);

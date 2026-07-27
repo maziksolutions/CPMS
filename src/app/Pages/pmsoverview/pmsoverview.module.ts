@@ -69,6 +69,8 @@ import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { MaintenanceForecastCentralComponent } from './maintenance-forecast-central/maintenance-forecast-central.component';
 import { CountersComponent } from './counters/counters.component';
 import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
+import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
+import { MaintenanceDetailsComponent } from './maintenance-details/maintenance-details.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -104,7 +106,9 @@ import { AddCounterDetailComponent } from './counters/add-counter-detail/add-cou
     DocViewerComponent,
     MaintenanceForecastCentralComponent,
     CountersComponent,
-    AddCounterDetailComponent
+    AddCounterDetailComponent,
+    JobCompletionCentralComponent,
+    MaintenanceDetailsComponent
   ],
   imports: [
     CommonModule,

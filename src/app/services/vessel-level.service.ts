@@ -112,11 +112,7 @@ AddComponentSpareLink(formData): Observable<any> {
   }
 //#endregion
 
-//#Region counters
-  GetCounterUpdateById(id): Observable<any> {
-    return this.httpClient.get<any>(this.linkurl + 'getCounterData/' + id, httpOptions)
-      .pipe(catchError(this.handleError));
-  }
+
 
 //#region  Maintenance Forecast DirectComplete
 
@@ -151,12 +147,6 @@ JobPlanDirectSubmit(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}jobPlanDirectSubmit`, formData);
   }
 
-  LoadDueCountsCalender(id, today, fleetId): Observable<any> {
-      var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
-      return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${vesselId}/${today}/${fleetId}`, httpOptions);
-    }
-
-
 
 JobPlanSubmit(formData): Observable<any> {
     return this.httpClient.post<any>(`${this.linkurl}jobPlansSubmit`, formData);
@@ -181,6 +171,62 @@ GetEstimatedDate(jobForcastId, frequency, pNo, type) {
     return this.httpClient.get<any[]>(`${this.linkurl}getEstimationDate/${jobForcastId}/${pNo}/${frequency}/${type}`, httpOptions);
   }
 
+GetJobPostponeDetailById(id): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}jobPostponeDetailById/${id}`, httpOptions);
+  }
+
+   GetCompletedjobsByJobForcastId(id): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}completedjobsByJobForcastId?id=${id}`, httpOptions);
+    }
+
+ sideNavSearchMtoP(formData): Observable<any> {
+   var vesselId = environment.location == 'Vessel'? environment.vesselId: formData.vesselPlan;
+   formData.vesselIds = vesselId;
+   return this.httpClient.post<any>(`${this.linkurl}DirectCompleteSearchBySP`,formData,httpOptions);
+ }
+
+ PostponeSearch(formData): Observable<any> {
+     var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselPO;
+ 
+     return this.httpClient.get<any[]>(`${this.linkurl}PostponeSearch?PoVesselIds=${vesselId}&PoComponentIds=${formData.poComponentIds}&FleetId=${formData.fleetId}&ResponsibilityPostpone=${formData.responsibilityPostpone}&GroupPostpone=${formData.groupPostpone}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&JobStatus=${formData.jobStatus}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerEssential=${formData.ownerEssential}&DryDock=${formData.dryDock}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}`, httpOptions);
+   }
+ GetattachmentByOperationalProcedure(tablePkeyIds: string): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}GetAttachmentsByTablePkeyIds?tablePkeyIds=${tablePkeyIds}`);
+  }
+//#endregion
+
+//#region  Maintenance Forecast Calendar View
+
+
+  LoadDueCountsCalender(id, today, fleetId): Observable<any> {
+      var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
+      return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalender/${vesselId}/${today}/${fleetId}`, httpOptions);
+    }
+
+ LoadDueCountsCalenderMtoP(id, today, fleetId): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
+
+    return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalenderMtoP/${vesselId}/${today}/${fleetId}`, httpOptions);
+  }
+LoadDueCountsCalenderWO(id, today, fleetId): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
+    return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalenderWO/${vesselId}/${today}/${fleetId}`, httpOptions);
+  }
+
+  LoadDueCountsCalenderPostpone(id, today, fleetId): Observable<any> {
+      var vesselId = environment.location == 'Vessel' ? environment.vesselId : id;
+      return this.httpClient.get<any[]>(`${this.linkurl}LoadDueCountsCalenderPostpone/${vesselId}/${today}/${fleetId}`, httpOptions);
+    }
+ GetMtoPByCalender(formData): Observable<any> {
+      var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+      return this.httpClient.get<any[]>(`${this.linkurl}GetMtoPByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    }
+     GetPostponeByCalender(formData): Observable<any> {
+        var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+        return this.httpClient.get<any[]>(`${this.linkurl}GetPostponeByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+          &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
+          &Excel=${formData.excel}`, httpOptions);
+      }
 //#endregion
 
 //#region Maintenance Forecast Work Order
@@ -205,9 +251,27 @@ JSASubmit(formData): Observable<any> {
 
     return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderCompleteSearch?WoVesselIds=${vesselId}&FleetId=${formData.fleetId}&WoComponentIds=${formData.woComponentIds}&ResponsibilityWorkOrder=${formData.responsibilityWorkOrder}&GroupWorkOrder=${formData.groupWorkOrder}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&PriorityId=${formData.priorityId}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&OwnerEssential=${formData.ownerEssential}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&DateType=${formData.dateType}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&DateTypeInput=${formData.dateTypeInput}&Excel=${formData.excel}&Frequency=${formData.frequency}`, httpOptions);
   }
+GetWOByCalender(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}GetWOByCalender?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${vesselId}&FleetId=${formData.fleetId}&SelectedDate=${formData.selectedDate}&Type=${formData.type}
+      &Excel=${formData.excel}`, httpOptions);
+  }
 
+CompleteJob(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}completeJob`, formData);
+  }
+GetjobsHistoryByJFId(id): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}jobsHistoryByJobId?id=${id}`, httpOptions);
+  }
 //#endregion
 
+//#region Counters
+
+  GetCounterUpdateById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getCounterData/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
 
   AddCounterUpdate(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addCounterValue', formData)
@@ -230,7 +294,17 @@ JSASubmit(formData): Observable<any> {
       return this.httpClient.get<any[]>(`${this.linkurl}getLinkedCounters?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&CounterId=${formData.shipComponentId}`, httpOptions);
     }
 
- //#endregion 
+    //#endregion
+
+//#region Job Completion
+
+getjobCompletionbyid(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getjobCompletionbyid/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+  
+//#endregion
+
 
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

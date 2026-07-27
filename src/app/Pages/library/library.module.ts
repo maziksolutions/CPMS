@@ -24,6 +24,10 @@ import { SpareLibraryComponent } from './spare-library/spare-library.component';
 import { AddComponentLinkLibraryComponent } from './component-library/add-component-link-library/add-component-link-library.component';
 import { PositionLibraryComponent } from './position-library/position-library.component';
 import { SpareAssemblyLibraryComponent } from './spare-assembly-library/spare-assembly-library.component';
+import { MaintenanceReferenceLibraryComponent } from './Maintenance_Reference/maintenance-reference-library/maintenance-reference-library.component';
+import { MaintenanceProcedureLibraryComponent } from './Maintenance_Procedure/maintenance-procedure-library/maintenance-procedure-library.component';
+import { AddmaintenanceProcedureLibraryComponent } from './Maintenance_Procedure/addmaintenance-procedure-library/addmaintenance-procedure-library.component';
+import { AddMaintenanceReferenceLibraryComponent } from './Maintenance_Reference/add-maintenance-reference-library/add-maintenance-reference-library.component';
 
 
 @NgModule({
@@ -33,7 +37,11 @@ import { SpareAssemblyLibraryComponent } from './spare-assembly-library/spare-as
     SpareLibraryComponent,
     AddComponentLinkLibraryComponent,
     PositionLibraryComponent,
-    SpareAssemblyLibraryComponent
+    SpareAssemblyLibraryComponent,
+    MaintenanceReferenceLibraryComponent,
+    MaintenanceProcedureLibraryComponent,
+    AddmaintenanceProcedureLibraryComponent,
+    AddMaintenanceReferenceLibraryComponent
   ],
   imports: [
  CommonModule,TreeModule,RadioButtonModule,

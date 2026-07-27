@@ -14,6 +14,7 @@ import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
 import * as moment from 'moment';
 import { TypemasterService } from 'src/app/services/typemaster.service';
+import { LibraryService } from 'src/app/services/library.service';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-ship-component',
@@ -32,9 +33,16 @@ JobEditForm: FormGroup;responsibilities:any[];startupAvg: any;errorMsg: string;
 libComponentCode:string='';
 SpareSearchForm: FormGroup;spareRows: number = 200;sparePageNumber: number = 0;selectionSpare: any[];makers:any[];
 Spareflag;  dataSpareSource: any[]; PageTotalSpare: number=0;pageSpare: number = 1;SpareEditForm: FormGroup;
-
+safetyProcedureData:any;operationalProcData:any;documentReferenceData:any;procedureReferenceData:any;
+selectSafetyProc: string[] = [];selectedSafetyProc: string[] = [];
+dropdownSafetyProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+dropdownOperationalProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
+selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];selectDocumentReference: string[] = [];
+dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
+  selectedProcedureReference: string[] = [];
+  dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,
-     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private vesselManagementService: VesselManagementService,private shipmasterService: ShipmasterService ,private machineryService: MachineryService,private userManagementService: UserManagementService,private typeService: TypemasterService, ) { }
+     private exportExcelService: ExportExcelService, private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private vesselManagementService: VesselManagementService,private shipmasterService: ShipmasterService ,private machineryService: MachineryService,private userManagementService: UserManagementService,private typeService: TypemasterService,private libraryService: LibraryService, ) { }
 
  ngOnDestroy() {
     $('#shipComponent').removeClass('active');
@@ -140,6 +148,10 @@ this.JobEditForm = this.fb.group({
       includeWindowAfter: [''],
       isCritical: [''],
       initialFrequency: [''],
+      safetyProcedureIds:[''],
+      operationalProcedureIds:[''],
+      scheduleReferenceIds:[''],
+      procedureReferenceIds:[''],
 });
 
 this.SpareEditForm = this.fb.group({
@@ -158,11 +170,54 @@ makerId: [''],
 spareName: ['']
 
 });
+
+this.dropdownSafetyProcedureSetting = {
+      singleSelection: false,
+      idField: 'procedureId',
+      textField: 'procedure',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+ this.dropdownOperationalProcedureSetting = {
+      singleSelection: false,
+      idField: 'procedureId',
+      textField: 'procedure',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+this.dropdownDocumentReferenceSetting = {
+      singleSelection: false,
+      idField: 'referenceId',
+      textField: 'reference',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+this.dropdownProcedureReferenceSetting = {
+      singleSelection: false,
+      idField: 'referenceId',
+      textField: 'reference',
+      selectAllText: 'Select All',
+      unSelectAllText: 'UnSelect All',
+      itemsShowLimit: 1,
+      allowSearchFilter: true
+    };
+
+
 this.loadMaker();
 this.getVesselDetails();
 this.loadPositions();
 this.loadStoragePositions();
 this.loadCounterComponents();
+ this.loadSafetyProcedure();
+    this.loadOperationalProcedure();
+    this.loadScheduleReference();
+    this.loadProcedureReference();
 this.loadRights();
  if (parseInt(this.ShipComponentId) > 0) {
       this.UpdateComponentData(this.ShipComponentId);
@@ -195,13 +250,71 @@ loadRights() {
 
 tabSelect(tab) {
     if (tab == 'tab2') {
-      this.loadComponentJobLink(0);
-      this.loadResponsibility();
+    this.loadComponentJobLink(0);
+    this.loadResponsibility();
+   
     }
     if (tab == 'tab3') {
       this.loadComponentSpareLink(0);
       this.loadMaker();
+    
     }
+  }
+
+  loadSafetyProcedure() {
+    this.libraryService.getMaintenanceProcedures(0,'Safety')
+      .subscribe((response) => {
+        if (response.status) {
+          this.safetyProcedureData = response.data;
+        } else {
+          this.safetyProcedureData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadOperationalProcedure() {
+    this.libraryService.getMaintenanceProcedures(0,'Operational')
+      .subscribe((response) => {
+        if (response.status) {
+          this.operationalProcData = response.data;
+        } else {
+          this.operationalProcData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadScheduleReference() {
+    this.libraryService.getMaintenanceReferences(0,'Schedule')
+      .subscribe((response) => {
+        if (response.status) {
+          this.documentReferenceData = response.data;
+        } else {
+          this.documentReferenceData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+  loadProcedureReference() {
+    this.libraryService.getMaintenanceReferences(0,'Procedure')
+      .subscribe((response) => {
+        if (response.status) {
+          this.procedureReferenceData = response.data;
+        } else {
+          this.procedureReferenceData = [];
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
   }
 
 editComponent() {
@@ -547,6 +660,59 @@ UpdateMaintenanceData(id) {
           if (response.data.estScheduleDate != null && response.data.estScheduleDate != undefined)
             this.JobEditForm.controls.estScheduleDate.setValue(response.data.estScheduleDate.split("T")[0]);
 
+        // Safety Procedure Patch
+         var objSafety = [];
+          this.selectSafetyProc = [];
+       if (response.data.safetyProcedureIds != '' && response.data.safetyProcedureIds != null) {
+            objSafety = response.data.safetyProcedureIds.split(',')
+            this.selectedSafetyProc = response.data.safetyProcedureIds.split(',');
+            objSafety.forEach((item) => {
+              this.selectSafetyProc.push(this.safetyProcedureData.filter(x => x.procedureId == item));
+            })
+            const merge1 = this.selectSafetyProc.flat(1);
+            this.selectSafetyProc = merge1;
+          }
+
+ // Operational Procedure Patch
+
+          var objOp = [];
+          this.selectOperationalProc = [];
+          if (response.data.operationalProcedureIds != '' && response.data.operationalProcedureIds != null) {
+            objOp = response.data.operationalProcedureIds.split(',')
+            this.selectedOperationalProc = response.data.operationalProcedureIds.split(',');
+            objOp.forEach((item) => {
+              this.selectOperationalProc.push(this.operationalProcData.filter(x => x.procedureId == item));
+            })
+            const merge2 = this.selectOperationalProc.flat(1);
+            this.selectOperationalProc = merge2;
+          }
+// Operational Reference Patch
+
+        var objDocR = [];
+          this.selectDocumentReference = [];
+          if (response.data.scheduleReferenceIds != '' && response.data.scheduleReferenceIds != null) {
+            objDocR = response.data.scheduleReferenceIds.split(',')
+            this.selectedOperationalProc = response.data.scheduleReferenceIds.split(',');
+            objDocR.forEach((item) => {
+              this.selectDocumentReference.push(this.documentReferenceData.filter(x => x.referenceId == item));
+            })
+            const merge3 = this.selectDocumentReference.flat(1);
+            this.selectDocumentReference = merge3;
+          }
+// Procedure Reference Patch
+            var objProcR = [];
+            this.selectProcedureReference = [];
+            if (response.data.procedureReferenceIds != '' && response.data.procedureReferenceIds != null) {
+            objProcR = response.data.procedureReferenceIds.split(',')
+            this.selectedProcedureReference = response.data.procedureReferenceIds.split(',');
+            objProcR.forEach((item) => {
+              this.selectProcedureReference.push(this.procedureReferenceData.filter(x => x.referenceId == item));
+            })
+            const merge4 = this.selectProcedureReference.flat(1);
+            this.selectProcedureReference = merge4;
+          }
+
+
         }
       },
         (error) => {
@@ -558,6 +724,15 @@ UpdateMaintenanceData(id) {
 
     onComponentJobEditSubmit() {
     this.ngxUiLoaderService.start();
+let formValues = this.JobEditForm.value;
+    formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
+    formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
+    formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
+    formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
+// const fmdata = new FormData();
+//     fmdata.append('data', JSON.stringify(formValues));
+
+
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.JobEditForm.value));
     this.vesselLevelService.AddComponentJobLink(formData)
@@ -864,4 +1039,99 @@ closeSpareEditModal() {
     else
       return null;
   }
+
+   onSafetyProcedureSelect(event: any) {
+    let isSelect = event.procedureId;
+    if (isSelect) {
+      this.selectedSafetyProc.push(event.procedureId);
+    }
+  }
+
+  onProcedureSafetySelectAll(event: any) {
+    if (event)
+      this.selectedSafetyProc = event.map((x: { procedureId: any; }) => x.procedureId);
+  }
+  onProcedureSafetyDeSelect(event: any) {
+    let rindex = this.selectedSafetyProc.findIndex(procedureId => procedureId == event.procedureId);
+    if (rindex != -1) {
+      this.selectedSafetyProc.splice(rindex, 1)
+    }
+  }
+  onProcedureSafetyDeSelectAll(event: any) {
+    this.selectedSafetyProc.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+
+ 
+  onOperationalProcedureSelect(event: any) {
+    let isSelect = event.procedureId;
+    if (isSelect) {
+      this.selectedOperationalProc.push(event.procedureId);
+    }
+  }
+  onProcedureOperationalSelectAll(event: any) {
+    if (event)
+      this.selectedOperationalProc = event.map((x: { procedureId: any; }) => x.procedureId);
+  }
+
+  onProcedureOperationalDeSelect(event: any) {
+    let rindex = this.selectedOperationalProc.findIndex(procedureId => procedureId == event.procedureId);
+    if (rindex != -1) {
+      this.selectedOperationalProc.splice(rindex, 1)
+    }
+  }
+  onProcedureOperationalDeSelectAll(event: any) {
+    this.selectedOperationalProc.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+ onDocumentReferenceSelect(event: any) {
+    let isSelect = event.referenceId;
+    if (isSelect) {
+      this.selectedDocumentReference.push(event.referenceId);
+
+    }
+  }
+  onDocumentReferenceSelectAll(event: any) {
+    if (event)
+      this.selectedDocumentReference = event.map((x: { referenceId: any; }) => x.referenceId);
+  }
+  onDocumentReferenceDeSelect(event: any) {
+    let rindex = this.selectedDocumentReference.findIndex(referenceId => referenceId == event.referenceId);
+    if (rindex != -1) {
+      this.selectedDocumentReference.splice(rindex, 1)
+    }
+  }
+  onDocumentReferenceDeSelectAll(event: any) {
+    this.selectedDocumentReference.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+
+  onProcedureReferenceSelect(event: any) {
+    let isSelect = event.referenceId;
+    if (isSelect) {
+      this.selectedProcedureReference.push(event.referenceId);
+
+    }
+  }
+  onProcedureReferenceSelectAll(event: any) {
+    if (event)
+      this.selectedProcedureReference = event.map((x: { referenceId: any; }) => x.referenceId);
+  }
+
+  onProcedureReferenceDeSelect(event: any) {
+    let rindex = this.selectedProcedureReference.findIndex(referenceId => referenceId == event.referenceId);
+    if (rindex != -1) {
+      this.selectedProcedureReference.splice(rindex, 1)
+    }
+  }
+  onProcedureReferenceDeSelectAll(event: any) {
+    this.selectedProcedureReference.length = 0;
+    // this.selectedCountries.splice(0, this.selectedCountries.length);
+  }
+
+
+
 }

@@ -31,6 +31,7 @@ import { PurchaseTemplatesComponent } from './purchase-templates/purchase-templa
 import { MaintenanceForecastCentralComponent } from './maintenance-forecast-central/maintenance-forecast-central.component';
 import { CountersComponent } from './counters/counters.component';
 import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
+import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
 
 const routes: Routes = [
   {
@@ -70,6 +71,7 @@ const routes: Routes = [
       { path: 'pmsDashboardComponent/:id', component: PMSDashboardComponent, canActivate: [Guard] },
       { path: 'defectChart/:id', component: DefectChartflowComponent, canActivate: [Guard] },
       { path: 'maintenanceForecastCentral', component: MaintenanceForecastCentralComponent, canActivate: [Guard] },
+      { path: 'jobCompletionCentral/:shipComponentJobLinkId/:id', component: JobCompletionCentralComponent, canActivate: [Guard] },
     ]
   }
 ];

@@ -173,7 +173,8 @@ export enum LibraryNavEnum {
   PositionLibrary = 'positionLibrary',
   SpareAssemblyLibrary = 'spareAssemblyLibrary',
   AddComponentLinkLibrary = 'addComponentLinkLibrary',
-
+maintenanceProcedureLibrary='maintenanceProcedureLibrary',
+maintenanceReferenceLibrary='maintenanceReferenceLibrary',
 }
 
 export enum MachineryNavEnum {

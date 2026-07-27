@@ -1,0 +1,24 @@
+::ng-deep .dropdown-multiselect__caret
+      {
+        line-height: 12px !important;
+      }
+      ::ng-deep .p-dropdown-clear-icon {
+      margin-top: -.45rem !important;
+    }
+    ::ng-deep .ng-multiselect-dropdown span{
+        font-size: 0.90rem !important;
+      }
+      ::ng-deep .dropdown-btn
+      {
+        padding: 3px 15px !important;
+        border: 1px solid var(--pms-input-border-color)  !important;
+      }
+      
+      ::ng-deep span{
+        font-size: 0.90rem !important;
+      }
+      ::ng-deep multiselect-item-checkbox
+      {
+      width: 11px !important;
+      height: 11px !important;
+      }

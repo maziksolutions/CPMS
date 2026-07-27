@@ -1,0 +1,373 @@
+<div class="card custom-card mb-2 shadow-sm border-0 mt-2">
+    <div class="card-body p-3">
+        <div class="d-flex align-items-center mb-2">
+            <div class="icon-wrapper bg-light-primary text-primary me-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 50px; height: 50px;">
+                <i class="fas fa-cogs fs-3"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h4 class="fw-bold mb-1 text-dark">
+                    {{ MaintenanceForecast?.jobName | titlecase }}
+                    <span *ngIf="MaintenanceForecast?.frequency > 0 || MaintenanceForecast?.alternateFrequency > 0" class="text-muted mx-1">-</span>
+                    <span *ngIf="MaintenanceForecast?.frequency > 0" class="text-primary">
+                        {{MaintenanceForecast?.frequency}} {{MaintenanceForecast?.frequencyType}}
+                    </span>
+                    <span *ngIf="MaintenanceForecast?.frequency > 0 && MaintenanceForecast?.alternateFrequency > 0" class="text-muted mx-1">|</span>
+                    <span *ngIf="MaintenanceForecast?.alternateFrequency > 0" class="text-purple">
+                        {{MaintenanceForecast?.alternateFrequency}} {{MaintenanceForecast?.alternateFrequencyType}}
+                    </span>
+                </h4>
+                <span class="text-muted">Job Code: <span class="text-primary">{{MaintenanceForecast?.jobCode}}</span></span>
+            </div>
+            <div class="ms-3">
+                <button type="button" class="btn btn-danger form-small shadow-sm" (click)="closeModal()" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card custom-card mb-2 shadow-sm border-0">
+    <div class="card-body p-2">
+        <div class="row pt-2 pb-2">
+            <div class="col border-end d-flex align-items-center justify-content-center">
+                <i class="fas fa-tags text-primary me-2 fs-3"></i>
+                <div class="text-start">
+                    <div class="text-muted fs--1">Category</div>
+                    <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.categoryName || '-'}}</div>
+                </div>
+            </div>
+            <div class="col border-end d-flex align-items-center justify-content-center">
+                <i class="far fa-user text-primary me-2 fs-3"></i>
+                <div class="text-start">
+                    <div class="text-muted fs--1">Responsibility</div>
+                    <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.positionName || '-'}}</div>
+                </div>
+            </div>
+            <div class="col border-end d-flex align-items-center justify-content-center">
+                <i class="fas fa-clipboard-list text-success me-2 fs-3"></i>
+                <div class="text-start">
+                    <div class="text-muted fs--1">Job Type</div>
+                    <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.jobType || '-'}}</div>
+                </div>
+            </div>
+            <div class="col border-end d-flex align-items-center justify-content-center">
+                <i class="fas fa-users text-warning me-2 fs-3"></i>
+                <div class="text-start">
+                    <div class="text-muted fs--1">Job Group</div>
+                    <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.jobGroup || '-'}}</div>
+                </div>
+            </div>
+            <div class="col d-flex align-items-center justify-content-center">
+                <i class="far fa-star text-danger me-2 fs-3"></i>
+                <div class="text-start">
+                    <div class="text-muted fs--1">Priority</div>
+                    <div class="fw-bold text-primary fs--1">{{MaintenanceForecast?.priorityName || '-'}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card custom-card shadow-sm border-0 mb-2">
+            <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                <h6 class="text-dark fw-bold mb-0"><i class="fas fa-cog text-primary me-2"></i>COMPONENT INFORMATION</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <span class="text-muted fs--1">Component Code</span>
+                    <span class="fw-bold text-primary fs--1">{{MaintenanceForecast?.shipComponentCode}}</span>
+                </div>
+                <div class="d-flex justify-content-between border-bottom py-2">
+                    <span class="text-muted fs--1">Component Name</span>
+                    <span class="fw-bold text-primary fs--1">{{MaintenanceForecast?.shipComponentName}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card custom-card shadow-sm border-0 mb-2">
+            <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                <h6 class="text-dark fw-bold mb-0"><i class="far fa-calendar-alt text-primary me-2"></i>SCHEDULE & DATES</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2 mb-2">
+                    <div class="col-4">
+                        <div class="date-box bg-light rounded text-center p-2 border">
+                            <div class="text-muted fs--1 mb-1"><i class="far fa-calendar text-primary me-1"></i>Last Done Date</div>
+                            <div class="fw-bold text-primary">{{MaintenanceForecast?.lastDoneDate | date:'dd-MMM-yyyy' || '-'}}</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="date-box bg-light rounded text-center p-2 border">
+                            <div class="text-muted fs--1 mb-1"><i class="far fa-calendar-check text-success me-1"></i>Next Schedule Date</div>
+                            <div class="fw-bold text-success">{{MaintenanceForecast?.nextScheduleDate | date:'dd-MMM-yyyy' || '-'}}</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="date-box bg-light rounded text-center p-2 border">
+                            <div class="text-muted fs--1 mb-1"><i class="far fa-calendar-plus text-warning me-1"></i>Est. Schedule Date</div>
+                            <div class="fw-bold text-warning">{{MaintenanceForecast?.estScheduleDate | date:'dd-MMM-yyyy' || '-'}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-2">
+    <div class="card-header bg-light">
+        <div class="row mt-0">
+            <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch2" aria-expanded="false" aria-controls="dispatch2">
+                <h5 class="proper-case mb-0" style="font-size: medium;">
+                    <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance Procedure
+                </h5>
+            </div>
+            <div class="col-xl-6 col-lg-12 text-end">
+                <button class="btn btn-primary form-small m-r-5 text-white" data-bs-toggle="tooltip" data-bs-placement="top"
+                    pTooltip="View Attachment Details" tooltipPosition="bottom" aria-label="View" 
+                    (click)="$event.stopPropagation(); onView()">
+                    <i class="fas fa-paperclip" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <hr class="m-0">
+    <div class="card-body fs--1 collapse" id="dispatch2">
+        <div class="divProc" style="min-height: 200px;">
+            <div id="divSaf" class="px-1 py-1">
+                <ng-container *ngIf="SafetyProcedureData.length > 0">
+                    <span class="fw-bold">Safety Procedure</span>
+                    <div *ngFor="let item of SafetyProcedureData" [innerHTML]="formatRemarks(item)"></div>
+                </ng-container>
+            </div>
+            <div id="divOp" class="px-1 py-1 mt-3">
+                <ng-container *ngIf="OperationalProcedureData.length > 0">
+                    <span class="fw-bold">Operational Procedure</span>
+                    <div *ngFor="let item of OperationalProcedureData" [innerHTML]="formatRemarks(item)"></div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mb-2 border-primary" *ngIf="showAttachmentSection">
+    <div class="card-header bg-light">
+        <div class="row mt-0">
+            <div class="col-xl-11 col-lg-10" type="button" data-bs-toggle="collapse" data-bs-target="#dispatchAttachments" aria-expanded="true" aria-controls="dispatchAttachments">
+                <h5 class="proper-case mb-0 " style="font-size: medium;">
+                    <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Attachment Details
+                </h5>
+            </div>
+            <div class="col-xl-1 col-lg-2 text-end">
+                <button class="btn btn-danger form-small m-r-5" (click)="$event.stopPropagation(); showAttachmentSection = false">
+                     <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <hr class="m-0 border-primary">
+    
+    <div class="card-body fs--1 collapse show" id="dispatchAttachments"> 
+        <div class="row">
+            <div class="col-xl-12 col-lg-12">
+                <p-table #dt1 [value]="procedureAttachments" [rowHover]="true" [scrollable]="true" scrollHeight="300px" 
+                         dataKey="filename" [resizableColumns]="true" responsiveLayout="stack" 
+                         styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                  
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="attachmentType" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Attachment Type
+                          <p-columnFilter type="text" field="attachmentType" display="menu"></p-columnFilter>
+                          <p-sortIcon field="attachmentType"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filename" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          File Name
+                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filename"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="description" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Description
+                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-sortIcon field="description"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filesize" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Size
+                          <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filesize"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="filess" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">Action</div>      
+                      </th>
+                    </tr>
+                  </ng-template>
+                  
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td pTooltip="{{data.attachmentType}}" tooltipPosition="bottom">
+                        <span [ngClass]="{'red':data.isDeleted==true}" class="px-2 m-r-5">
+                          {{data.attachmentType}}
+                        </span>    
+                      </td>
+                      <td pTooltip="{{data.filename}}" tooltipPosition="bottom">
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.filename}}</span>
+                      </td>
+                      <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.description}}</span>
+                      </td>
+                      <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.fileSize}} KB</span>
+                      </td>
+                      <td>
+                        <a href="javascript:void(0)" (click)="showAttachment(data.filePath)" pTooltip="Show & Download Attachment" tooltipPosition="bottom">
+                          <i class="fas fa-paperclip text-primary"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  </ng-template>
+                  
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-2">
+    <div class="card-header bg-light">
+        <div class="row mt-0">
+            <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch3" aria-expanded="false" aria-controls="dispatch3">
+                <h5 class="proper-case mb-0" style="font-size: medium;">
+                    <span class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance Reference
+                </h5>
+            </div>
+        </div>
+    </div>
+    <hr class="m-0">
+    <div class="card-body fs--1 collapse" id="dispatch3">
+        <div class="divProc px-1 py-1" style="min-height: 200px;">
+            <div id="divOp" class="px-1 py-1">
+                <ng-container *ngIf="ProcedureReferenceData.length > 0">
+                    <span class="fw-bold">Procedure Reference</span>
+                    <div *ngFor="let item of ProcedureReferenceData" [innerHTML]="formatRemarks(item)"></div>
+                </ng-container>
+            </div>
+            <div id="divSaf" class="mt-3">
+                <ng-container *ngIf="(DocumentReferenceData || []).length > 0">
+                    <span class="fw-bold">Document Reference</span>
+                    <div *ngFor="let item of DocumentReferenceData" [innerHTML]="formatRemarks(item)"></div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mb-3">
+    <div class="card-header bg-light">
+        <div class="row mt-0">
+            <a (click)="getMaintenanceHistory(MaintenanceForecast?.shipComponentJobLinkId)">
+                <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch4"
+                    aria-expanded="false" aria-controls="dispatch4">
+                    <h5 class="proper-case" style="font-size: medium;"><span
+                            class="fas fa-caret-right accordion-icon me-3"
+                            data-fa-transform="shrink-2"></span>Maintenance
+                        History</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+    <hr class="m-0">
+    <div class="card-body fs--1 collapse" id="dispatch4">
+        <div class="row g-3 mb-1">
+            <p-table #dt1 [value]="maintenanceHistoryData" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
+                responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                [paginator]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                [showPageLinks]="false" [showFirstLastIcon]="false">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="workOrderNo" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Work Order Number
+                                <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
+                                <p-sortIcon field="workOrderNo"></p-sortIcon>
+                            </div>
+                        </th>
+                        <th pSortableColumn="jobName" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Maintenance
+                                <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="jobName"></p-sortIcon>
+                            </div>
+                        </th>
+                        <th pSortableColumn="shipComponentName" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Component
+                                <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="shipComponentName"></p-sortIcon>
+                            </div>
+                        </th>
+                        <th pSortableColumn="plannedDate" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Planned Date
+                                <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter>
+                                <p-sortIcon field="plannedDate"></p-sortIcon>
+                            </div>
+                        </th>
+                        <th pSortableColumn="positionName" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Responsibility
+                                <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="positionName"></p-sortIcon>
+                            </div>
+                        </th>
+                        <th pSortableColumn="completionDate" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Completion Date
+                                <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter>
+                                <p-sortIcon field="completionDate"></p-sortIcon>
+                            </div>
+                        </th>
+                        <th pSortableColumn="nonRoutine" pResizableColumn>
+                            <div class="p-d-flex p-jc-between p-ai-center">
+                                Maintenance Type
+                                <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter>
+                                <p-sortIcon field="nonRoutine"></p-sortIcon>
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                    <tr>
+                        <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom"><span>{{data.workOrderNo}}</span></td>
+                        <td pTooltip="{{data.jobName}}" tooltipPosition="bottom"><span>{{data.jobName}}</span></td>
+                        <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom"><span>{{data.shipComponentName}}</span></td>
+                        <td><span>{{data.plannedDate | date:'dd-MMM-yyyy'}}</span></td>
+                        <td pTooltip="{{data.positionName}}" tooltipPosition="bottom"><span>{{data.positionName}}</span></td>
+                        <td><span>{{data.completionDate | date:'dd-MMM-yyyy'}}</span></td>
+                        <td><span>{{data.nonRoutine!=true?'Routine':'Non-Routine'}}</span></td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

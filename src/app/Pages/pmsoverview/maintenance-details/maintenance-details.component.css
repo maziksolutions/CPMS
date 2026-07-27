@@ -1,0 +1,111 @@
+.maintenance-container {
+  background-color: #f4f6f9; /* Image jaisa light grayish background */
+  min-height: 100%;
+}
+
+.custom-card {
+  border-radius: 8px;
+  border: 1px solid #e9ecef !important;
+}
+
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+  background-color: #e6f0ff; /* Light blue background for icon */
+}
+
+/* Helper for small fonts */
+.fs--1 {
+  font-size: 0.85rem !important;
+}
+
+/* Custom Text Colors matching the image */
+.text-purple {
+  color: #6f42c1 !important; /* Counter Schedule Color */
+}
+
+.date-box {
+  background-color: #fcfcfd !important;
+  border-color: #e9ecef !important;
+}
+
+.date-box .fw-bold {
+  font-size: 0.95rem;
+}
+
+.border-end {
+  border-right: 1px solid #dee2e6 !important;
+}
+
+/* Remove border on last column in row */
+.border-end:last-child {
+  border-right: none !important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #f1f3f5 !important;
+}
+
+
+:host::ng-deep .span {
+    font-size: 0.90rem !important;
+}
+
+::ng-deep .p-dialog .p-dialog-header {
+    background: #ffffff !important;
+    padding: 0.4rem 1rem !important; 
+    border-bottom: 0 none !important;
+}
+/* 1. Main Background (Mask) ko scrollable banana (Main Bahar Wala Scroller) */
+::ng-deep .p-dialog-mask {
+    overflow-y: auto !important; 
+    align-items: flex-start !important; /* Popup ko top se start karne ke liye */
+}
+
+/* 2. Dialog Box ki height auto karna taaki wo content ke sath lamba ho sake */
+::ng-deep .outside-scroll-dialog {
+    height: auto !important;
+    max-height: none !important; /* Koi limit nahi */
+    margin-top: 4vh !important;  /* Upar se thoda margin */
+    margin-bottom: 4vh !important; /* Niche se thoda margin */
+    position: relative !important; /* Taki header content ke upar na chade */
+    border: 10px solid #c6d3e1 !important;
+}
+
+/* 3. Dialog ke andar ka scroll hamesha ke liye band karna */
+::ng-deep .outside-scroll-dialog .p-dialog-content {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* 4. Header ka border hatana (Optional, clean look ke liye) */
+::ng-deep .outside-scroll-dialog .p-dialog-header {
+    border-bottom: none !important;
+    /* padding: 1rem 1.5rem 0.5rem 1.5rem !important; */
+}
+.custom-close-btn {
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+/* Hover karne par red color */
+.custom-close-btn:hover {
+    color: #dddddd !important; 
+}
+/* ::ng-deep .p-dialog-mask {
+    width: 100vw !important; 
+    overflow-y: auto !important; 
+    align-items: flex-start !important; 
+} */
+
+
+/* style.css*/
+/* html {
+    scrollbar-gutter: stable !important;
+}
+body.p-overflow-hidden {
+    overflow: hidden !important; 
+    padding-right: 0 !important; 
+} */
+

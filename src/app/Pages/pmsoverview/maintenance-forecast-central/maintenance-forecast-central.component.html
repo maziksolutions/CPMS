@@ -668,14 +668,14 @@
                   <div class="flex justify-content-center">
 
                     <p-paginator
-                      *ngIf="this.SimplePagination=='Yes'&& (this.CalendarPagination=='No' && this.SearchPagination=='No'&& this.SimplePaginationByCard=='No')"
+                      *ngIf="this.SimplePagination=='Yes'&& (this.CalendarPagination=='No' && this.SearchPagination=='No')"
                       [showCurrentPageReport]="true"
                       currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotal}} entries"
                       (onPageChange)="onPageChangeDirect($event)" [rows]="rowsDirect"
                       [totalRecords]="this.directPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
                     <p-paginator
-                      *ngIf="this.SearchPagination=='Yes' && (this.CalendarPagination=='No' && this.SimplePagination=='No'&& this.SimplePaginationByCard=='No')"
+                      *ngIf="this.SearchPagination=='Yes' && (this.CalendarPagination=='No' && this.SimplePagination=='No')"
                       [showCurrentPageReport]="true"
                       currentPageReportTemplate="Showing {first} to {last} of {{this.directPageTotalSearch}} entries"
                       (onPageChange)="onPageChangeDirectSearch($event)" [rows]="rowsDirectSearch"
@@ -683,19 +683,11 @@
                       [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
                     <p-paginator
-                      *ngIf="this.CalendarPagination=='Yes' && (this.SearchPagination=='No' && this.SimplePagination=='No' && this.SimplePaginationByCard=='No')"
+                      *ngIf="this.CalendarPagination=='Yes' && (this.SearchPagination=='No' && this.SimplePagination=='No')"
                       [showCurrentPageReport]="true"
                       currentPageReportTemplate="Showing {first} to {last} of {{this.directPageCalenTotal}} entries"
                       (onPageChange)="onPageChangeDirectCalendar($event)" [rows]="rowsDirectCal"
                       [totalRecords]="this.directPageCalenTotal"
-                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
-
-                    <p-paginator
-                      *ngIf="this.SimplePaginationByCard=='Yes'&& (this.SearchPagination=='No' && this.SimplePagination=='No' && this.CalendarPagination=='No')"
-                      [showCurrentPageReport]="true"
-                      currentPageReportTemplate="Showing {first} to {last} of {{this.directCardPageTotal}} entries"
-                      (onPageChange)="onPageChangeDirectCard($event)" [rows]="rowsDirectCard"
-                      [totalRecords]="this.directCardPageTotal"
                       [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
                 </div>
@@ -770,17 +762,18 @@
 
                         <ng-template #customCellTemplateMtoP let-day="day" let-locale="locale"
                           value="badgeTotal.index ? badgeTotal.index : 0">
-                          <div class="cal-cell-top position-relative" (click)="FilterMtoPByCalendar(day.date,'All')">
+                          <div class="cal-cell-top position-relative" (click)="FilterMtoPByCalendar(day.date,'All','')">
                             <span *ngFor="let item of events" class="job-count">
                               <span pTooltip="Due Jobs" tooltipPosition="bottom"
                                 class="cal-day-badge badge rounded-pill bg-warning fs--2"
-                                (click)="filterType('Due Job')" *ngIf="CompareDates(item.start,day.date) && 
-                            item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;">
+                                 *ngIf="CompareDates(item.start,day.date) && 
+                            item.title=='Due Job' && item.badgeTotal>0" style="border-radius: 0;"(click)="$event.stopPropagation(); FilterMtoPByCalendar(day.date, 'All', 'Due Job')">
+                            
                                 {{item.badgeTotal}}
                               </span>
                               <span pTooltip="Overdue Jobs" tooltipPosition="bottom"
                                 class="overdue-job cal-day-badge badge rounded-pill bg-danger fs--2" *ngIf="CompareDates(item.start,day.date) && 
-                              item.title=='Overdue' && item.badgeTotal>0" (click)="filterType('Overdue')"
+                              item.title=='Overdue' && item.badgeTotal>0" (click)="$event.stopPropagation(); FilterMtoPByCalendar(day.date, 'All', 'Overdue')"
                                 style="border-radius: 0;">
                                 {{item.badgeTotal}}
                               </span>
@@ -1127,13 +1120,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                   </p-table>
                   <div class="flex justify-content-center">
                     <p-paginator
-                      *ngIf="this.PaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoPTile=='No')"
+                      *ngIf="this.PaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No')"
                       [showCurrentPageReport]="true"
                       currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotal}} entries"
                       (onPageChange)="onPageChangeMtoPlan($event)" [rows]="rowsMtoPlan"
                       [totalRecords]="this.mToPlanPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                     <p-paginator
-                      *ngIf="this.SearchPaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='No'&& this.PaginationMtoPTile=='No')"
+                      *ngIf="this.SearchPaginationMtoP=='Yes' && (this.CalendarPaginationMtoP=='No' && this.PaginationMtoP=='No')"
                       [showCurrentPageReport]="true"
                       currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanSearchPageTotal}} entries"
                       (onPageChange)="onPageChangeMtoPlanSearch($event)" [rows]="rowsMtoPlanSearch"
@@ -1141,19 +1134,12 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                       [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
                     <p-paginator
-                      *ngIf="this.CalendarPaginationMtoP=='Yes' &&(this.PaginationMtoP=='No' &&this.SearchPaginationMtoP=='No'&& this.PaginationMtoPTile=='No')"
+                      *ngIf="this.CalendarPaginationMtoP=='Yes' &&(this.PaginationMtoP=='No' &&this.SearchPaginationMtoP=='No')"
                       [showCurrentPageReport]="true"
                       currentPageReportTemplate="Showing {first} to {last} of {{this.MtPCalPageTotal}} entries"
                       (onPageChange)="onPageChangeMtoPCalendar($event)" [rows]="rowsMtoPCal"
                       [totalRecords]="this.MtPCalPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
 
-                    <p-paginator
-                      *ngIf="this.PaginationMtoPTile=='Yes' && (this.CalendarPaginationMtoP=='No' && this.SearchPaginationMtoP=='No'&& this.PaginationMtoP=='No')"
-                      [showCurrentPageReport]="true"
-                      currentPageReportTemplate="Showing {first} to {last} of {{this.mToPlanPageTotalTiles}} entries"
-                      (onPageChange)="onPageChangeMtoPTiles($event)" [rows]="rowsMtoPTiles"
-                      [totalRecords]="this.mToPlanPageTotalTiles"
-                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
                   </div>
                 </div>
               </div>
@@ -2009,7 +1995,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
 
 
 
-          <!-- <div class="card mb-3">
+          <div class="card mb-3">
             <div class="card-header bg-light">
 
               <div class="row mt-0">
@@ -2047,9 +2033,9 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                 </div>
               </div>
             </div>
-          </div> -->
+          </div>
 
-          <!-- <div class="card mb-3">
+          <div class="card mb-3">
             <div class="card-header bg-light">
 
               <div class="row mt-0">
@@ -2086,7 +2072,7 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
                 </div>
               </div>
             </div>
-          </div> -->
+          </div>
           <div class="card mb-3">
             <div class="card-header bg-light">
               <div class="row mt-0">
@@ -4241,13 +4227,13 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
           <div class="col-sm">
             <fieldset class="form-group mb-0">
               <label for="" class="m-b-5">Maintenance</label>
-              <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.shipMaintenanceMaster?.jobName}}</small>
+              <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.shipCompJobLink?.componentJobLinkMachinery?.maintenanceLibrary?.jobName}}</small>
             </fieldset>
           </div>
           <div class="col-sm">
             <fieldset class="form-group mb-0">
               <label for="" class="m-b-5">Maintenance Code</label>
-              <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.shipMaintenanceMaster?.jobCode}}</small>
+              <br> <small class="text-primary fw-bold">{{JobPostponeDetail?.shipCompJobLink?.componentJobLinkMachinery?.maintenanceLibrary?.jobCode}}</small>
             </fieldset>
           </div>
         </div>
