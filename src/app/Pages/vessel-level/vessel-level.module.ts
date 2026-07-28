@@ -20,12 +20,14 @@ import { TreeTableModule } from 'primeng/treetable';
 import { DirectivesModule } from 'src/app/directives.module';
 import { ShipComponentListComponent } from './ShipComponent/ship-component-list/ship-component-list.component';
 import { AddShipComponentComponent } from './ShipComponent/add-ship-component/add-ship-component.component';
+import { ShipSpareRobComponent } from './ship-spare-rob/ship-spare-rob.component';
 
 
 @NgModule({
   declarations: [
     ShipComponentListComponent,
-    AddShipComponentComponent
+    AddShipComponentComponent,
+    ShipSpareRobComponent
   ],
   imports: [
     CommonModule,TreeModule,RadioButtonModule,

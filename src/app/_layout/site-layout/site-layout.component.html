@@ -518,6 +518,12 @@
                     </div>
                   </a>
                 </li>
+                <li routerLinkActive="active" *ngIf="vesselLevelRights[0]?.viewRight" id="shipSpareRobComponent" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/ship/shipSpareRobComponent/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Spare</span>
+                    </div>
+                  </a>
+                </li>
 </ul>
 
 
