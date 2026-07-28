@@ -60,6 +60,20 @@ AddShipComponent(formData): Observable<any> {
   }
 
 //#endregion
+//#region  ShipSpareROB
+GetShipSpare(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipSpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
+  }
+  ArchiveShipSpare(pmsgroup: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveShipSpare/`, pmsgroup, httpOptions);
+  }
+  UnArchiveShipSpare(pmsgroup: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveShipSpare/`, pmsgroup, httpOptions);
+  }
+  updateShipSpareROB(formData: any): Observable<any> {
+    return this.httpClient.put(`${this.linkurl}UpdateROB`, formData);
+  }
+  //#endregion
 
 
 //#region  Ship Component Job Link

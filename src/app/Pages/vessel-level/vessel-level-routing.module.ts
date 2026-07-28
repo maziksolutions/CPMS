@@ -4,6 +4,7 @@ import { SiteLayoutComponent } from 'src/app/_layout/site-layout/site-layout.com
 import { ShipComponentListComponent } from './ShipComponent/ship-component-list/ship-component-list.component';
 import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.service';
 import { AddShipComponentComponent } from './ShipComponent/add-ship-component/add-ship-component.component';
+import { ShipSpareRobComponent } from './ship-spare-rob/ship-spare-rob.component';
 const routes: Routes = [
 
 {
@@ -11,6 +12,7 @@ const routes: Routes = [
     children:[
       { path: 'shipComponent/:id/:vesselId', component: ShipComponentListComponent ,canActivate:[Guard]},
       { path: 'addshipComponent/:id/:vesselId', component: AddShipComponentComponent,canActivate:[Guard]},
+      { path: 'shipSpareRobComponent/:id/:vesselId', component: ShipSpareRobComponent,canActivate:[Guard]},
     ]}
 
 ];
