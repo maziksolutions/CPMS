@@ -56,7 +56,7 @@
 <div class="card mb-3">
     <div class="card-body">
         <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
-            dataKey="robId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+            dataKey="shipSpareROBId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
             styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
 
             <ng-template pTemplate="header">
@@ -112,7 +112,7 @@
             </ng-template>
 
             <ng-template pTemplate="body" let-data>
-                <tr [ngClass]="{'highlight': RobId == data.robId}">
+                <tr [ngClass]="{'highlight': ShipSpareROBId == data.shipSpareROBId}">
                     <td>
                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                     </td>
@@ -149,7 +149,7 @@
             </ng-template>
             
             <ng-template let-data>
-                <tr [ngClass]="{'highlight': RobId == data.robId}">
+                <tr [ngClass]="{'highlight': ShipSpareROBId == data.shipSpareROBId}">
                 </tr>
             </ng-template>
         </p-table>
@@ -207,7 +207,7 @@
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label class="m-b-5">Quantity Order</label>
-                <input type="number" step="0.01" class="form-control form-control-sm text-primary fw-bold" 
+                <input type="number" class="form-control form-control-sm text-primary fw-bold" 
                        formControlName="quantityOrder">
               </fieldset>
             </div>

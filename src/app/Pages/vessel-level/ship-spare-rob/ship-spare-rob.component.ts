@@ -20,7 +20,7 @@ declare let Swal: any, $: any;
   providers: [DialogService]
 })
 export class ShipSpareRobComponent implements OnInit {
-  RobId:any;Id:any;searchForm: FormGroup;selection: any[];rows: number = 200;
+  ShipSpareROBId:any;Id:any;searchForm: FormGroup;selection: any[];rows: number = 200;
 rights: RightsModel;pageNumber: number = 0; flag; PageTotal: number=0;dataSource:any[];
 first: number = 0;VesselId: any;targetLoc: string;
 displayEditModal: boolean = false; 
@@ -39,7 +39,7 @@ const userSession = localStorage.getItem(Keys.token);
       this.router.navigateByUrl('/login');
     }
 
-this.RobId = atob(this.route.snapshot.paramMap.get('id')!);
+this.ShipSpareROBId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
 this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
 
@@ -52,7 +52,7 @@ this.searchForm = this.fb.group({
       excel: ['']
     });
     this.ShipSpareForm = this.fb.group({
-      robId: [''],
+      shipSpareROBId: [''],
       spareName: ['', [Validators.required]],
       rob: ['', [Validators.required]],
       quantityOrder: ['', [Validators.required]],
@@ -132,7 +132,7 @@ loadData(status: number) {
 
 openEditModal(data: any) {
     this.ShipSpareForm.patchValue({
-      robId: data.robId,
+      shipSpareROBId: data.shipSpareROBId,
       spareName: data.spareName,
       rob: data.rob,
       quantityOrder: data.quantityOrder,
