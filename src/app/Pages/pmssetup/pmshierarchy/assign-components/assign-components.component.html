@@ -204,8 +204,8 @@
                                                     class="form-select form-select-sm storePosition" 
                                                     id='{{"storePosition"+item.macComponentId}}'>
                                                     <option value="0" disabled selected>Select Store Position</option>
-                                                    <option *ngFor="let items of storagePositions" value="{{items.positionId}}">
-                                                        {{items.position | titlecase}}
+                                                    <option *ngFor="let items of storagePositions" value="{{items.libPositionId}}">
+                                                        {{items.positionName | titlecase}}
                                                     </option>
                                                 </select>
                                             </td>
@@ -216,8 +216,8 @@
                                                     class="form-select form-select-sm workPosition" 
                                                     id='{{"workPosition"+item.macComponentId}}'>
                                                     <option value="0" disabled selected>Select Work Position</option>
-                                                    <option *ngFor="let items of workPositions" value="{{items.positionId}}">
-                                                        {{items.position | titlecase}}
+                                                    <option *ngFor="let items of workPositions" value="{{items.libPositionId}}">
+                                                        {{items.positionName | titlecase}}
                                                     </option>
                                                 </select>
                                             </td>

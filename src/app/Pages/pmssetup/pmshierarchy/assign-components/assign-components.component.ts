@@ -4,6 +4,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TreeNode } from 'primeng/api';
 import { TemplateTree } from 'src/app/Pages/Models/response-model';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { LibraryService } from 'src/app/services/library.service';
 import { MachineryService } from 'src/app/services/machinery.service';
 import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { ShipmasterService } from 'src/app/services/shipmaster.service';
@@ -50,7 +51,7 @@ export class AssignComponentsComponent implements OnInit {
     private pmsHierarchyService: PMSHierarchyService, 
     private vesselManagementService: VesselManagementService, 
     private shipmasterService: ShipmasterService, 
-    private machineryService: MachineryService
+    private machineryService: MachineryService,private libraryService: LibraryService
   ) { }
 
   ngOnInit(): void {
@@ -80,7 +81,7 @@ export class AssignComponentsComponent implements OnInit {
     this.loadVessels();
     this.loadTemplateTree();
     this.loadStoragePositions();
-    this.loadWorkPositions();
+    // this.loadWorkPositions();
   }
 
   get scvfm() { return this.singleComponentWithVesselsForm.controls };
@@ -294,25 +295,13 @@ onVesselSelect(event: any) {
   }
 
   loadStoragePositions() {
-    this.shipmasterService.getStoragePositions(0)
+    this.libraryService.getPostionss(0)
       .subscribe((response) => {
         if (response.status) {
-          this.storagePositions = response.data;
+          this.storagePositions = response.data.filter(x=>x.type=='Store');
+          this.workPositions = response.data.filter(x=>x.type=='Work');
         } else {
           this.storagePositions = [];
-        }
-      },
-      (error) => {
-        console.log(error);
-      })
-  }
-
-  loadWorkPositions() {
-    this.shipmasterService.getworkingPositions(0)
-      .subscribe((response) => {
-        if (response.status) {
-          this.workPositions = response.data;
-        } else {
           this.workPositions = [];
         }
       },
@@ -320,6 +309,20 @@ onVesselSelect(event: any) {
         console.log(error);
       })
   }
+
+  // loadWorkPositions() {
+  //   this.shipmasterService.getworkingPositions(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         this.workPositions = response.data;
+  //       } else {
+  //         this.workPositions = [];
+  //       }
+  //     },
+  //     (error) => {
+  //       console.log(error);
+  //     })
+  // }
 isMultipleVesselsSelected(): boolean {
   return this.selectedVessel.length > 1;
 }

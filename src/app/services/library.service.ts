@@ -118,7 +118,9 @@ AddComponentLinkLibrary(formData): Observable<any> {
 //#endregion
 
 //#region Position Library
-
+getPostionss(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}positionLibrariess/${status}`, httpOptions);
+}
 getPostions(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}positionLibraries?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
