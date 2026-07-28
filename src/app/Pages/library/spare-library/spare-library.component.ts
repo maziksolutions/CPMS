@@ -45,6 +45,9 @@ if (userSession == null || userSession == '' || userSession == undefined)
         makerId: [''],
         categoryId: [''],
         unitId: [''],
+        drawingNo:[''],
+        partNo:[''],
+        drgPosition:[''],
         makerReference: ['']
       });
       this.searchForm = this.fb.group({

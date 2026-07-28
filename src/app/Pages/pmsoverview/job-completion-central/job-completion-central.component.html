@@ -751,20 +751,20 @@ aria-hidden="true">
                 
 <tr *ngFor="let item of dataSpareSource">
   <td>
-    <input type="checkbox" class="checkId"  (change)="enableFields($event,item.shipSpares?.shipSpareId)" 
-    id='{{item.shipSpares?.shipSpareId}}'>
+    <input type="checkbox" class="checkId"  (change)="enableFields($event,item.shipComponentSpareId)" 
+    id='{{item.shipComponentSpareId}}'>
   </td>
 <td pTooltip="{{item.shipSpares?.inventoryName}}" tooltipPosition="bottom"> {{item.shipSpares?.inventoryName}}
-  <b hidden>{{item.shipSpares?.shipSpareId}}</b>
+  <b hidden>{{item.shipComponentSpareId}}</b>
 </td>
 <td> {{item.shipSpares?.drawingNumber}}</td>
 <td> {{item.shipSpares?.partNo}}</td>
 <td> {{item.shipSpares?.rob}}</td>
 
-<td><input type="number" min="0" (input)="onROBConsumed(item.shipSpares?.rob,item.shipSpares?.shipSpareId )" id='{{"consumed"+ item.shipSpares?.shipSpareId}}'
+<td><input type="number" min="0" (input)="onROBConsumed(item.shipSpares?.rob,item.shipComponentSpareId )" id='{{"consumed"+ item.shipComponentSpareId}}'
   class="consumed form-control form-small m-l-5 aaaa" disabled></td>
 
-  <td> <input type="number" [readonly]="item.shipSpares?.rob>0"  min="0" id='{{"rob" + item.shipSpares?.shipSpareId}}'
+  <td> <input type="number" [readonly]="item.shipSpares?.rob>0"  min="0" id='{{"rob" + item.shipComponentSpareId}}'
     class="rob form-control form-small m-l-5 aaaab" disabled>
   </td>
 </tr> </tbody>

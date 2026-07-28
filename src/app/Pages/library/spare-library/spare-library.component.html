@@ -61,14 +61,14 @@
     <div class="accordion-body">
         <form (ngSubmit)="onSubmit(spareLibraryForm)" [formGroup]="spareLibraryForm">
 <div class="row">
-<div class="col-3">
+<div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Name</label>
                         <input type="text" formControlName="inventoryName" class="form-control form-small" required noWhiteSpace id="abc" maxlength="100">
                       </fieldset>
                     </div>
 
-<div class="col-3">
+<div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Maker</label>
                         <div class="dropdownwithset">
@@ -96,7 +96,7 @@
                       </div>
                       </fieldset>
                     </div>
-<div class="col-3">
+<div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Category</label>
                         <div class="dropdownwithset">
@@ -127,7 +127,7 @@
                     
 
 
-<div class="col-3">
+<div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Unit</label>
                         <div class="dropdownwithset">
@@ -156,6 +156,28 @@
                       </fieldset>
                     </div>
 </div>
+<div class="row">
+            <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Drawing No.</label>
+                        <input type="text" formControlName="drawingNo" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Part No.</label>
+                        <input type="text" formControlName="partNo" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                    <div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Drawing Position</label>
+                        <input type="text" formControlName="drgPosition" class="form-control form-small">
+                      </fieldset>
+                    </div>
+                    <div class="col-sm"></div>
+                    
+          </div>
 <div class="row mb-2 mt-1">
             <div class="col">
               <fieldset class="form-group mb-0">
@@ -165,6 +187,7 @@
               </fieldset>
             </div>
           </div>
+          
 <div class="row">
     <div class="col-md-2">
                         <button *ngIf="rights?.ammendRight || this.fm.jobGroupId.value=='0'"type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="spareLibraryForm.invalid  || !spareLibraryForm.dirty"><i

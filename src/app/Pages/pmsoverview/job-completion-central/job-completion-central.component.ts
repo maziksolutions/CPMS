@@ -206,6 +206,7 @@ addRemarks() {
 
   loadCauseByType(type: string) {
   this.filteredCause = this.cause.filter(x => x.type === type);
+  this.showReason=true;
 }
 
   loadResponsibility() {
@@ -227,15 +228,16 @@ addRemarks() {
       .subscribe((response) => {
         if (response.status) {
           this.workOrderDetails = response.data;
+          console.log(response.data)
           if (response.data.targetDate != null && response.data.targetDate != undefined)
             this.workOrderForm.controls.targetDate.setValue(response.data.targetDate.split("T")[0]);
-          if (response.data.shipComponentJobLink.safetyProcedureId != null && response.data.shipComponentJobLink.safetyProcedureId != '') {
-            this.safetyProcedure = response.data.shipComponentJobLink.safetyProcedureId;
+          if (response.data.shipComponentJobLink.safetyProcedureIds != null && response.data.shipComponentJobLink.safetyProcedureIds != '') {
+            this.safetyProcedure = response.data.shipComponentJobLink.safetyProcedureIds.split(',');
                     }
           
-          if (response.data.shipComponentJobLink.operationalProcedureId != null && response.data.shipComponentJobLink.operationalProcedureId != '') {
-            this.operationalProcedure = response.data.shipComponentJobLink.operationalProcedureId;          
-              this.loadShipReference(response.data.shipComponentJobLink.operationalProcedureId);
+          if (response.data.shipComponentJobLink.operationalProcedureIds != null && response.data.shipComponentJobLink.operationalProcedureIds != '') {
+            this.operationalProcedure = response.data.shipComponentJobLink.operationalProcedureIds.split(',');   
+              this.loadShipReference(response.data.shipComponentJobLink.operationalProcedureIds.split(',')[0]);
           }
 
           // this.permitToWork = this.workOrderDetails.shipMaintenanceMaster.permitToWork;
@@ -1142,7 +1144,7 @@ checkCounterValue(value: number): boolean {
     this.spfm.workOrderId.setValue(this.WorkOrderId);
     this.spfm.pageNumber.setValue(this.currentPage);
     this.spfm.pageSize.setValue(this.pageSize);
-    this.shipmasterService.GetWorkOrderSparesList(this.searchFormSpareParts.value)
+    this.vesselLevelService.GetWorkOrderSparesList(this.searchFormSpareParts.value)
       .subscribe((response) => {
         this.dataSpareSource = response.data;
         this.totalRecords = response.total;
@@ -1172,10 +1174,10 @@ checkCounterValue(value: number): boolean {
     
     let WorkOrderSparesJson: any[] = [];
     $("#tblAddSpares tr").each(function () {
-      var shipSpareId = $(this).find("b:first").html();
-      this.abcdef = $('#consumed' + shipSpareId).val();
-      this.abcdefg = $('#rob' + shipSpareId).val();
-      if (shipSpareId > 0) {
+      var shipComponentSpareId = $(this).find("b:first").html();
+      this.abcdef = $('#consumed' + shipComponentSpareId).val();
+      this.abcdefg = $('#rob' + shipComponentSpareId).val();
+      if (shipComponentSpareId > 0) {
 
         var chkBox = $(this).find("input:checkbox")[0];
         if (chkBox == undefined) {
@@ -1185,29 +1187,29 @@ checkCounterValue(value: number): boolean {
           return;
         }
         else {
-          if ($('#rob' + shipSpareId).val() != null && $('#rob' + shipSpareId).val() != undefined && $('#rob' + shipSpareId).val() == '') {
+          if ($('#rob' + shipComponentSpareId).val() != null && $('#rob' + shipComponentSpareId).val() != undefined && $('#rob' + shipComponentSpareId).val() == '') {
             flag = 'rob Missing';
             return;
           }
 
-          if ($('#consumed' + shipSpareId).val() != null && $('#consumed' + shipSpareId).val() != undefined && $('#consumed' + shipSpareId).val() == '') {
+          if ($('#consumed' + shipComponentSpareId).val() != null && $('#consumed' + shipComponentSpareId).val() != undefined && $('#consumed' + shipComponentSpareId).val() == '') {
             flag = 'consumed Missing';
             return;
           }
-if($('#consumed' + shipSpareId).val()<0){
+if($('#consumed' + shipComponentSpareId).val()<0){
   flag = 'nagetive consumed';
   return;
 }
-if($('#rob' + shipSpareId).val()<0){
+if($('#rob' + shipComponentSpareId).val()<0){
   flag = 'nagetive rob';
   return;
 }
 
           WorkOrderSparesJson.push({
-            shipSpareId: shipSpareId,
+            shipComponentSpareId: shipComponentSpareId,
             workOrderId: WId,
-            rob: $('#rob' + shipSpareId).val(),
-            consumed: $('#consumed' + shipSpareId).val(),
+            rob: $('#rob' + shipComponentSpareId).val(),
+            consumed: $('#consumed' + shipComponentSpareId).val(),
              vesselId: this.VesselId,
             // drawingNumber: $('#DrawingNumber' + shipSpareId).val(),
             // partNo: $('#PartNo' + shipSpareId).val(),
@@ -1244,7 +1246,7 @@ if($('#rob' + shipSpareId).val()<0){
        this.loader.start();
       const formData = new FormData();
       formData.append('data', JSON.stringify(WorkOrderSparesJson));
-      this.shipmasterService.WorkOrderSpareSubmit(formData).subscribe(data => {
+      this.vesselLevelService.WorkOrderSpareSubmit(formData).subscribe(data => {
         if (data.message) {
           this.swal.success('Spares Added Successfully.');
           this.loader.stop();
@@ -1278,7 +1280,7 @@ if($('#rob' + shipSpareId).val()<0){
         (document.querySelector('.fa-trash-restore') as HTMLElement).classList.remove("fa-trash-restore", "text-primary");
       }
     }
-    this.shipmasterService.GetWorkOrderSpares(status, this.WorkOrderId)
+    this.vesselLevelService.GetWorkOrderSpares(status, this.WorkOrderId)
       .subscribe(response => {
         this.spareflag = status;
         this.workSparesdataSource = response.data;
@@ -1344,7 +1346,8 @@ if($('#rob' + shipSpareId).val()<0){
     if (this.safetyProcedure != null && this.safetyProcedure != '') {
       if (this.ProcedureData != null && this.ProcedureData != undefined) 
         {
-        var description=this.ProcedureData?.filter(x => x.procedureId== this.safetyProcedure).map(x => x.description).join(',');
+           var description=this.ProcedureData?.filter(x => this.safetyProcedure?.includes(x.procedureId.toString())).map(x => x.description).join(',');
+        // var description=this.ProcedureData?.filter(x => x.procedureId== this.safetyProcedure).map(x => x.description).join(',');
         if(description!= null && description != undefined)
       this.SafetyProcedureData = description.split('/*');
     else
@@ -1352,7 +1355,7 @@ if($('#rob' + shipSpareId).val()<0){
     }
   }
     if (this.operationalProcedure != null && this.operationalProcedure != '') {      
-      // this.OperationalProcedureData = this.ShipOperationalData.filter(x => this.operationalProcedure.includes(x.shipProcedureId.toString())).map(x => x.description).join(',').split('/*');
+      //  this.OperationalProcedureData = this.ShipOperationalData.filter(x => this.operationalProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').split('/*');
      if( this.ShipOperationalData?.description != null && this.ShipOperationalData?.description != undefined)
       this.OperationalProcedureData = this.ShipOperationalData?.description.split('/*');
     else

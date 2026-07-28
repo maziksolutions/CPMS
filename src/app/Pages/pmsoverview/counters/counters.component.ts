@@ -68,10 +68,10 @@ export class CountersComponent  implements OnInit {
     private pmsOverviewService: PmsOverviewService, private datePipe: DatePipe, private authStatusService: AuthStatusService, private swal: SwalToastService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService) { }
 
   ngOnDestroy() {
-    $('#counterUpdate').removeClass('active');
+    $('#counters').removeClass('active');
   }
   ngOnInit(): void {
-    $('#counterUpdate').addClass('active');
+    $('#counters').addClass('active');
     $('#maintenanceForecast').removeClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {

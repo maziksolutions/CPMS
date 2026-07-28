@@ -264,6 +264,15 @@ CompleteJob(formData): Observable<any> {
 GetjobsHistoryByJFId(id): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}jobsHistoryByJobId?id=${id}`, httpOptions);
   }
+  GetWorkOrderSparesList(formData): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}workOrderSparesList?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&ShipCompoId=${formData.shipCompoId}&WorkOrderId=${formData.workOrderId}`, httpOptions);
+    }
+ GetWorkOrderSpares(status, WorkOrderId): Observable<any> {
+        return this.httpClient.get<any[]>(`${this.linkurl}WorkOrderSpares/${status}/${WorkOrderId}`, httpOptions);
+   }
+   WorkOrderSpareSubmit(formData): Observable<any> {
+   return this.httpClient.post<any>(`${this.linkurl}workOrderSpareSubmit`, formData);
+  }
 //#endregion
 
 //#region Counters

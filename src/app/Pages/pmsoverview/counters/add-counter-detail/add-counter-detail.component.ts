@@ -89,11 +89,11 @@ chart: {
   constructor(private swal: SwalToastService, private datePipe: DatePipe, private vesselManagementService: VesselManagementService,
     private fb: FormBuilder, private route: ActivatedRoute, private shipmasterService: ShipmasterService, private ngxUiLoaderService: NgxUiLoaderService, private vesselLevelService:VesselLevelService) { }
   ngOnDestroy() {
-    $('#counterUpdate').removeClass('active');
+    $('#counters').removeClass('active');
   }
 
   ngOnInit(): void {
-    $('#counterUpdate').addClass('active');
+    $('#counters').addClass('active');
 
     this.shipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);

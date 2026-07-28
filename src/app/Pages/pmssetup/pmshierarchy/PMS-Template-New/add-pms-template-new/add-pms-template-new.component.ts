@@ -297,6 +297,7 @@ loadComponent() {
     this.pmsHierarchyService.getPMSComponentNew()
       .subscribe(response => {
         this.components = response.data;
+        
       });
   }
 LinkComponents(groupId) {
