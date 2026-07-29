@@ -32,7 +32,7 @@ export class JobCompletionCentralComponent implements OnInit{
     abcdef: any;abcdefg: any;IsDeleted: any;currentPage: number = 0; pageSize: number = 20;totalRecords:number=0;
   searchFormSpareParts: FormGroup;nextScheduleDate:any;estScheduleDate:any;windowStart:any;windowEnd:any;nonRoutineValue:any;
   showCounterMessage:boolean=false;isCounterOutOfRange: boolean = false;alternateFrequencyTypeHourly: any;dueDateData:any;conterData:any;showReason = false;dateBefore:any;dateAfter:any;causeType:any;filteredCause:any;minCounter: number;
-  maxCounter: number;
+  maxCounter: number;procedureAttachments: any[] = [];atttachmentTotal:number=0;
 
 
 constructor(private route: ActivatedRoute, private shipmasterService: ShipmasterService,
@@ -228,7 +228,7 @@ addRemarks() {
       .subscribe((response) => {
         if (response.status) {
           this.workOrderDetails = response.data;
-          console.log(response.data)
+          // console.log(response.data)
           if (response.data.targetDate != null && response.data.targetDate != undefined)
             this.workOrderForm.controls.targetDate.setValue(response.data.targetDate.split("T")[0]);
           if (response.data.shipComponentJobLink.safetyProcedureIds != null && response.data.shipComponentJobLink.safetyProcedureIds != '') {
@@ -239,6 +239,19 @@ addRemarks() {
             this.operationalProcedure = response.data.shipComponentJobLink.operationalProcedureIds.split(',');   
               this.loadShipReference(response.data.shipComponentJobLink.operationalProcedureIds.split(',')[0]);
           }
+this.shipCompoId = response.data.shipComponentJobLink?.shipComponentId;
+if (this.operationalProcedure && this.operationalProcedure.length > 0) {
+            const opIds = this.operationalProcedure
+              .map((id: any) => id.trim())
+              .filter((id: any) => id)
+              .join(',');
+
+            if (opIds) {
+              this.procedureAttachments = []; 
+              this.loadProcedureAttachments(opIds); 
+            }
+          }
+
 
           // this.permitToWork = this.workOrderDetails.shipMaintenanceMaster.permitToWork;
           // this.alternateFrequencyType =  this.workOrderDetails.shipComponentJobLink.alternateFrequencyType;
@@ -253,7 +266,7 @@ addRemarks() {
           // this.ShipMaintenanceId = response.data.shipMaintenanceMaster?.shipMaintenanceId;
 
           // this.VesselId = response.data.shipComponentJobLink?.vessel?.vesselId;
-          // this.shipCompoId = this.workOrderDetails?.shipComponentJobLink?.components?.shipComponentId;
+           
           // this.workOrderForm.patchValue(response.data);          
           
           
@@ -1391,5 +1404,26 @@ if(ROB>0)
   }
 
 
+openModalAttachment(){
+  $("#openModalAttachment").modal('show');
+  // $("#openModalPlan").modal('show');
+}
+closeModalAttachment(){
+   $("#openModalAttachment").modal('hide');
+}
+
+ loadProcedureAttachments(tablePkeyIds: string) {
+  this.vesselLevelService.GetattachmentByOperationalProcedure(tablePkeyIds).subscribe(
+    (res: any) => {
+      if (res && res.status) {
+        this.procedureAttachments = res.data;
+        this.atttachmentTotal = this.procedureAttachments.length; 
+      }
+    },
+    (error) => {
+      console.error("Error fetching attachments:", error);
+    }
+  );
+}
 
 }
