@@ -1,5 +1,5 @@
 <div class="card px-3 py-2 mb-1">
-    <div class="position-relative">
+    <div class="position-relative"> 
         <div class="row">
             <div class="col-lg-3">            
                 <h5 class="mb-0 font-medium-1">Component Library</h5>
@@ -77,7 +77,7 @@
                     <div class="col-3">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Code</label>
-                        <input type="text" formControlName="libComponentCode" class="form-control form-small" required noWhiteSpace id="abc" maxlength="100">
+                        <input type="text" formControlName="libComponentCode" class="form-control form-small" required noWhiteSpace maxlength="13">
                       </fieldset>
                     </div>
 
@@ -172,7 +172,7 @@
 </div>
 <div class="row mt-2">
     <div class="col-md-2">
-                        <button *ngIf="rights?.ammendRight || this.fm.jobGroupId.value=='0'"type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="componentLibraryForm.invalid  || !componentLibraryForm.dirty"><i
+                        <button *ngIf="rights?.ammendRight || this.fm.libComponentId.value=='0'"type="submit" class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Save" tooltipPosition="bottom" aria-label=""  [disabled]="componentLibraryForm.invalid  || !componentLibraryForm.dirty"><i
                                 class="fas fa-save"></i></button>
                         <button type="button" class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" (click)="close()" 
                             data-bs-placement="top" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""><i

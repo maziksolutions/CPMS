@@ -65,6 +65,10 @@ getMachineryComponentsByLibId(libId): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getComponentLibCode/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
+ GetComponentLibNameCode(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getComponentLibNameCode/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
   //#endregion
 
  //#region  Machinery Component Link

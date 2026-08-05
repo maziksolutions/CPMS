@@ -23,7 +23,7 @@ declare let $, Swal: any;
   providers: [DialogService]
 })
 export class AddComponentMachineryComponent implements OnInit {
-  ComponentId: any; componentForm: FormGroup; componentName: any; isMultiSelectDisable: boolean;
+  ComponentId: any; componentForm: FormGroup; componentName: any; isMultiSelectDisable: boolean;IsChildComponentDisable: boolean;
   rights: RightsModel; componentLibraries: any[]; makers: any[]; counterComponents: any[];
   componentSearchForm: FormGroup; rows: number = 200; pageNumber: number = 0; firstComponentLinked: number = 0;
   selection: any[]; componentFlag; dataSource: any[]; PageTotal2: any; page: number = 1;
@@ -260,10 +260,10 @@ this.dropdownProcedureReferenceSetting = {
 
 
   tabSelect(tab) {
-    if (tab == 'tab1') {
-      this.UpdateComponentData(this.ComponentId);
+    // if (tab == 'tab1') {
+    //   this.UpdateComponentData(this.ComponentId);
 
-    }
+    // }
     if (tab == 'tab2') {
       this.loadComponentLink(0);
     }
@@ -338,19 +338,24 @@ this.dropdownProcedureReferenceSetting = {
 
   cancelEditComponent() {
     this.isMultiSelectDisable = true;
+    this.IsChildComponentDisable = true;
     $("#tab1 :input").prop("disabled", true);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
-
     $("#btnEdit").show();
     $("#btnSubmit").hide();
   }
   editComponent() {
+    if(this.ComponentId>0){
+      this.IsChildComponentDisable = true;
+    }
+    else{
+      this.IsChildComponentDisable = false;
+    }
     this.isMultiSelectDisable = false;
     $("#tab1 :input").attr("disabled", false);
     $("#btnSubmit").attr("disabled", false);
     $("#btnEdit").attr("disabled", false);
-
     $("#btnSubmit").show();
     $("#btnEdit").hide();
   }
@@ -873,22 +878,6 @@ openJobModal(){
     this.exportExcelService.exportAsExcelFile(data, 'Component Job Machinery Linking', 'Linked Component Job Machinery:' + this.componentName);
   }
 
-  loadJobList() {
-    // this.libraryService.getJobLibrary(this.jobSearchForm.getRawValue())
-    //   .subscribe((response) => {
-    //     if (response.status) {
-    //       this.dataSourceJobs = response.data;
-
-    //     }
-    //     else {
-
-    //       this.dataSourceJobs = [];
-    //     }
-    //   },
-    //     (error) => {
-
-    //     });
-  }
 
 
   onComponentJobLinkSubmit(form: any) {
@@ -1524,4 +1513,14 @@ loadSafetyProcedure() {
   }
   //#endregion
 
+fillComponentCode(id){
+this.machineryService.GetComponentLibNameCode(id)
+      .subscribe((response) => {
+        if (response.status) {
+          this.fm.componentName.setValue(response.data.libComponentName);
+          this.fm.componentCode.setValue(response.data.libComponentCode);
+          this.libComponentCode = response.data.libComponentCode;
+        }
+})
+}
 }

@@ -264,7 +264,7 @@ generateExcel() {
       delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
     })
     this.exportExcelService.exportAsExcelFile(data, 'Component Library', 'Component Library');
-  }
+  } 
 
 onSubmit(form: any) {
       this.loader.start();
