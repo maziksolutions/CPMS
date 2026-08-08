@@ -61,6 +61,11 @@ AddComponentMachinery(formData): Observable<any> {
 getMachineryComponentsByLibId(libId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByLibId/${libId}`, httpOptions);
 }
+
+getMachineryComponentsByMacId(macId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByMacId/${macId}`, httpOptions);
+}
+
  GetComponentLibCode(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getComponentLibCode/' + id, httpOptions)
       .pipe(catchError(this.handleError));

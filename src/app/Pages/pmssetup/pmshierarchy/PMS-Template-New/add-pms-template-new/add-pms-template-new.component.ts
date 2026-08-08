@@ -200,7 +200,6 @@ onGroupAdd() {
     this.pmsHierarchyService.getTemplateTreeNew()
       .subscribe((data: TemplateTree[]) => {
         this.dataSourceTree = this.transformData(data);
-        console.log(this.dataSourceTree)
       });
   }
 

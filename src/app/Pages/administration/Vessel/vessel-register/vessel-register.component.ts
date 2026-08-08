@@ -327,19 +327,8 @@ generateExcel() {
 }
 exportAsXLSX(data: any[]): void {
   data = data.map(item => ({
-    Vessel: item.vesselName ,  Code: item.vesselCode, Owners: item.company?.companyName,ShipType: item.shipType.type,Flag: item.countryMaster.countryName, CallSign: item.callSign,IMO: item.imo,Status: item.isActive?'Active':'InActive'
+    Vessel: item.vesselName ,  Code: item.vesselCode, Owners: item.companyName,ShipType: item.type,Flag: item.countryName, CallSign: item.callSign,IMO: item.imo,Status: item.isActive?'Active':'InActive'
   }));
-  // data.forEach((item) => {
-  //   delete item.engineTypeId,delete item.engineSubTypeId,delete item.engineModelId,delete item.vesselId,delete item.engineModel,
-  //  delete item.classification,delete item.company, delete item.countryMaster, delete item.ecdis, delete item.engineType, delete item.shipType,
-  //  delete item.shipId,delete item.classificationId,delete item.ownerId,delete item.disponentOwnerId,delete item.principalId,
-  //  delete item.keelLaid,delete item.launched,delete item.launched,delete item.delivery,delete item.takeoverDate,delete item.handoverDate,
-  //  delete item.builderId,delete item.commercialManager1,delete item.commercialManager2,delete item.crewmanager1,delete item.crewmanager2,
-  //  delete item.techManager1,delete item.techManager2,delete item.bunkermanager1,delete item.bunkermanager2,delete item.suez,
-  //  delete item.isHighVoltageEquipment,delete item.mainEngine,delete item.mCR,delete item.aauxEngine1,delete item.auxKw1,
-  //  delete item.panama,delete item.pi,delete item.hm,delete item.deductible1,delete item.deductible2,delete item.serviceSpeed,
-  //     delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
-  // })
   this.exportExcelService.exportAsExcelFile(data, 'Vessel Register', 'Vessel Register');
 }
 

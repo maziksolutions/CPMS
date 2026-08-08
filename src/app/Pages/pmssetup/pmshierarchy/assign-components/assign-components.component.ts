@@ -42,7 +42,7 @@ export class AssignComponentsComponent implements OnInit {
   workPositions: any[];
   singleComponentWithVesselsForm: FormGroup;
   selectedComponents: string[] = [];
-  isAllSelected: boolean = false;
+  isAllSelected: boolean = false;componentsMachineries:any[];
   selectedComponentIds: Set<string> = new Set(); // Track selected component IDs
 
   constructor(
@@ -79,7 +79,8 @@ export class AssignComponentsComponent implements OnInit {
     };
     
     this.loadVessels();
-    this.loadTemplateTree();
+    // this.loadTemplateTree();
+    this.loadComponentsMachineries();
     this.loadStoragePositions();
     // this.loadWorkPositions();
   }
@@ -268,10 +269,11 @@ onVesselSelect(event: any) {
   }
 
   loadShipComponentList(id: number) {
-    this.machineryService.getMachineryComponentsByLibId(id)
+    this.machineryService.getMachineryComponentsByMacId(id)
       .subscribe((response) => {
         if (response.status) {
           this.dataSource = response.data;
+          console.log(response.data)
           $(".storePosition").attr("disabled", "disabled");
            $(".workPosition").attr("disabled", "disabled");
           // Initialize each item with isSelected flag
@@ -294,6 +296,22 @@ onVesselSelect(event: any) {
       })
   }
 
+  loadComponentsMachineries() {
+    this.machineryService.getComponentsMachineries(0)
+      .subscribe((response) => {
+        if (response.status) {
+          this.componentsMachineries = response.data;
+          console.log(response.data)
+        } else {
+          this.componentsMachineries = [];
+        }
+      },
+      (error) => {
+        console.log(error);
+      })
+  }
+
+getComponentsMachineries
   loadStoragePositions() {
     this.libraryService.getPostionss(0)
       .subscribe((response) => {
@@ -326,83 +344,79 @@ onVesselSelect(event: any) {
 isMultipleVesselsSelected(): boolean {
   return this.selectedVessel.length > 1;
 }
-toggleRow(item: any, event: any) {
+// toggleRow(item: any, event: any) {
+//   const checked = event.target.checked;
+//   // ==============================
+//   // Multiple vessels => Only 1 component
+//   // ==============================
+//   if (
+//     checked &&
+//     this.selectedVessel.length > 1 &&
+//     this.selectedComponentIds.size > 0 &&
+//     !this.selectedComponentIds.has(item.macComponentId)
+//   ) {
+//     event.target.checked = false;
+//     this.swal.info(
+//       'Multiple vessels are selected. Only one component can be selected.'
+//     );
+//     return;
+//   }
 
-  const checked = event.target.checked;
+//   // Select / Unselect Component
+//   item.isSelected = checked;
 
-  // ==============================
-  // Multiple vessels => Only 1 component
-  // ==============================
-  if (
-    checked &&
-    this.selectedVessel.length > 1 &&
-    this.selectedComponentIds.size > 0 &&
-    !this.selectedComponentIds.has(item.macComponentId)
-  ) {
-    event.target.checked = false;
+//   if (checked) {
 
-    this.swal.info(
-      'Multiple vessels are selected. Only one component can be selected.'
-    );
+//     this.selectedComponentIds.add(item.macComponentId);
 
-    return;
-  }
+//   } else {
 
-  // Select / Unselect Component
-  item.isSelected = checked;
+//     this.selectedComponentIds.delete(item.macComponentId);
 
-  if (checked) {
+//     // Reset controls
+//     item.storePosition = "0";
+//     item.workPosition = "0";
 
-    this.selectedComponentIds.add(item.macComponentId);
+//     const qty = document.getElementById(
+//       'quantity' + item.macComponentId
+//     ) as HTMLInputElement;
 
-  } else {
+//     if (qty) {
+//       qty.value = "1";
+//     }
+//   }
 
-    this.selectedComponentIds.delete(item.macComponentId);
+//   this.selectedComponents = Array.from(this.selectedComponentIds);
 
-    // Reset controls
-    item.storePosition = "0";
-    item.workPosition = "0";
+//   // ==========================================
+//   // Multiple components => Only 1 vessel
+//   // ==========================================
+//   if (this.selectedComponentIds.size > 1) {
 
-    const qty = document.getElementById(
-      'quantity' + item.macComponentId
-    ) as HTMLInputElement;
+//     // Agar pehle se multiple vessels selected hain
+//     // to first vessel hi rehne do
+//     if (this.selectedVessel.length > 1) {
 
-    if (qty) {
-      qty.value = "1";
-    }
-  }
+//       this.selectedVessel = [this.selectedVessel[0]];
+//       this.selectVessel = [this.selectVessel[0]];
 
-  this.selectedComponents = Array.from(this.selectedComponentIds);
+//       this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
 
-  // ==========================================
-  // Multiple components => Only 1 vessel
-  // ==========================================
-  if (this.selectedComponentIds.size > 1) {
+//       this.swal.info(
+//         'Multiple components are selected. Only one vessel can be selected.'
+//       );
+//     }
 
-    // Agar pehle se multiple vessels selected hain
-    // to first vessel hi rehne do
-    if (this.selectedVessel.length > 1) {
+//     this.dropdownVesselSetting.limitSelection = 1;
 
-      this.selectedVessel = [this.selectedVessel[0]];
-      this.selectVessel = [this.selectVessel[0]];
+//   } else {
 
-      this.scvfm.vesselIds.setValue(this.selectedVessel.join(','));
+//     // 0 ya 1 component => Unlimited vessels
+//     this.dropdownVesselSetting.limitSelection = 9999;
 
-      this.swal.info(
-        'Multiple components are selected. Only one vessel can be selected.'
-      );
-    }
+//   }
 
-    this.dropdownVesselSetting.limitSelection = 1;
-
-  } else {
-
-    // 0 ya 1 component => Unlimited vessels
-    this.dropdownVesselSetting.limitSelection = 9999;
-
-  }
-
-}
+// }
 
   toggleAllRows(event: any) {
     const checked = event.target.checked;
@@ -439,114 +453,173 @@ else {
   };
   }
   }
-  onComponentVesselsSubmit() {
-    // Validate vessel selection
-    if (this.selectedVessel.length === 0) {
-      this.swal.error('Please select at least one vessel.');
-      return;
+//   onComponentVesselsSubmit() {
+//     // Validate vessel selection
+//     if (this.selectedVessel.length === 0) {
+//       this.swal.error('Please select at least one vessel.');
+//       return;
+//     }
+
+
+//     let isValid = true;
+//     let jobPlanJson: any[] = [];
+
+
+// this.dataSource.forEach(item => {
+
+//   const quantity = (
+//       document.getElementById('quantity' + item.macComponentId) as HTMLInputElement
+//   )?.value || '1';
+
+//   if (+quantity <= 0) {
+//     this.swal.error('Please enter valid quantity.');
+//     return;
+//   }
+
+//   if (!item.storePosition || item.storePosition == '0') {
+//     this.swal.error('Please select Store Position.');
+//     return;
+//   }
+
+//   if (!item.workPosition || item.workPosition == '0') {
+//     this.swal.error('Please select Work Position.');
+//     return;
+//   }
+
+//   jobPlanJson.push({
+//       macComponentId: item.macComponentId,
+//       quantity: quantity,
+//       storePositionId: item.storePosition,
+//       workPositionId: item.workPosition
+//   });
+// });
+
+
+//     // Prepare FormData
+//     const formData = new FormData();
+//     formData.append('data', JSON.stringify(jobPlanJson));
+//     formData.append('vesselIds', this.selectedVessel.join(','));
+
+//     // Send to API
+//     this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','))
+//       .subscribe(data => {
+//         if (data.message == "data saved") {
+//           this.swal.success('Components assigned to vessels successfully.');
+//           // Reset selections after successful save
+//           this.loadTemplateTree();
+//           this.resetForm();
+//         } else if (data.message == "data updated") {
+//           this.swal.success('Data has been updated successfully.');
+//           this.loadTemplateTree();
+//         } else if (data.message == "duplicate") {
+//           this.swal.info('Data already exists. Please enter new data');
+//           this.loadTemplateTree();
+//         } else if (data.message == "not found") {
+//           this.swal.info('Data does not exist');
+//           this.loadTemplateTree();
+//         } else {
+//           this.swal.error('An error occurred while saving.');
+//         }
+//       }, (error) => {
+//         console.error('Error saving components:', error);
+//         this.swal.error('An error occurred while saving. Please try again.');
+//       });
+//   }
+
+onComponentVesselsSubmit() {
+
+  // Validate vessel selection
+  if (this.selectedVessel.length === 0) {
+    this.swal.error('Please select at least one vessel.');
+    return;
+  }
+
+  if (!this.dataSource || this.dataSource.length === 0) {
+    this.swal.error('No component found.');
+    return;
+  }
+
+  let isValid = true;
+  const jobPlanJson: any[] = [];
+
+  for (const item of this.dataSource) {
+
+    const quantity = (
+      document.getElementById('quantity' + item.macComponentId) as HTMLInputElement
+    )?.value || '1';
+
+    // Quantity Validation
+    if (!quantity || +quantity <= 0) {
+      this.swal.error('Please enter valid quantity.');
+      isValid = false;
+      break;
     }
 
-    // Validate component selection
-    if (this.selectedComponents.length === 0) {
-      this.swal.error('Please select at least one component.');
-      return;
+    // Store Position Validation
+    if (!item.storePosition || item.storePosition == '0') {
+      this.swal.error('Please select Store Position.');
+      isValid = false;
+      break;
     }
 
-    let isValid = true;
-    let jobPlanJson: any[] = [];
+    // Work Position Validation
+    if (!item.workPosition || item.workPosition == '0') {
+      this.swal.error('Please select Work Position.');
+      isValid = false;
+      break;
+    }
 
-    // Loop through table rows
-    $("#tblComponent tr").each(function () {
-      const macComponentId = $(this).find("label:first").attr('id');
-      // Check if this row has a checkbox and is selected
-      const checkbox = $(this).find('input[type="checkbox"]');
-      const isSelected = checkbox.is(':checked');
-      
-      // Only process selected rows
-      if (isSelected && macComponentId) {
-        const quantity = $('#quantity' + macComponentId).val() as string;
-        
-        // Validate quantity
-        if (quantity !== undefined && quantity !== null && quantity !== '') {
-          const qtyNum = parseInt(quantity);
-          if (qtyNum < 0) {
-            alert('Quantity cannot be less than 0');
-            isValid = false;
-            return false;
-          }
-          if (isNaN(qtyNum) || qtyNum === 0) {
-            alert('Please enter a valid quantity (minimum 1)');
-            isValid = false;
-            return false;
-          }
+    jobPlanJson.push({
+      macComponentId: item.macComponentId,
+      quantity: quantity,
+      storePositionId: item.storePosition,
+      workPositionId: item.workPosition
+    });
+  }
+
+  if (!isValid) {
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('data', JSON.stringify(jobPlanJson));
+  this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','))
+    .subscribe({
+      next: (data: any) => {
+
+        if (data.message === 'data saved') {
+
+          this.swal.success('Components assigned to vessels successfully.');
+          this.loadTemplateTree();
+          this.resetForm();
+
+        } else if (data.message === 'data updated') {
+
+          this.swal.success('Data has been updated successfully.');
+          this.loadTemplateTree();
+
+        } else if (data.message === 'duplicate') {
+
+          this.swal.info('Data already exists.');
+
+        } else if (data.message === 'not found') {
+
+          this.swal.info('Data does not exist.');
+
+        } else {
+
+          this.swal.error('An error occurred while saving.');
+
         }
-
-        const storePositionId = $('#storePosition' + macComponentId).val() as string;
-        const workPositionId = $('#workPosition' + macComponentId).val() as string;
-
-        // Validate store position
-        if (!storePositionId || storePositionId === '0') {
-          alert('Please select Store Position for component: ' + $(this).find("label:first").text());
-          isValid = false;
-          return false;
-        }
-
-        // Validate work position
-        if (!workPositionId || workPositionId === '0') {
-          alert('Please select Work Position for component: ' + $(this).find("label:first").text());
-          isValid = false;
-          return false;
-        }
-
-        // Add to job plan
-        jobPlanJson.push({
-          macComponentId: macComponentId,
-          quantity: quantity || '1',
-          storePositionId: storePositionId,
-          workPositionId: workPositionId
-        });
+      },
+      error: (err) => {
+        console.error(err);
+        this.swal.error('An error occurred while saving.');
       }
     });
 
-    if (!isValid) {
-      return;
-    }
+}
 
-    if (jobPlanJson.length === 0) {
-      this.swal.error('No selected components to save.');
-      return;
-    }
-
-    // Prepare FormData
-    const formData = new FormData();
-    formData.append('data', JSON.stringify(jobPlanJson));
-    formData.append('vesselIds', this.selectedVessel.join(','));
-
-    // Send to API
-    this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','))
-      .subscribe(data => {
-        if (data.message == "data saved") {
-          this.swal.success('Components assigned to vessels successfully.');
-          // Reset selections after successful save
-          this.loadTemplateTree();
-          this.resetForm();
-        } else if (data.message == "data updated") {
-          this.swal.success('Data has been updated successfully.');
-          this.loadTemplateTree();
-        } else if (data.message == "duplicate") {
-          this.swal.info('Data already exists. Please enter new data');
-          this.loadTemplateTree();
-        } else if (data.message == "not found") {
-          this.swal.info('Data does not exist');
-          this.loadTemplateTree();
-        } else {
-          this.swal.error('An error occurred while saving.');
-        }
-      }, (error) => {
-        console.error('Error saving components:', error);
-        this.swal.error('An error occurred while saving. Please try again.');
-      });
-  }
 
   resetForm() {
     // Clear all selections
