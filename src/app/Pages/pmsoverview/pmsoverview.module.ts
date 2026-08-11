@@ -147,6 +147,7 @@ import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview
     ChartModule,
     ScrollingModule,
     NgxDocViewerModule,
+    ButtonModule ,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,

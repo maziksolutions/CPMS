@@ -1,1 +1,2980 @@
-<p>pms-overview-central works!</p>
+<div class="card px-3 py-2 mb-1">
+  <!--/.bg-holder-->
+
+  <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-4">
+        <h4 class="mb-0 font-medium-1">PMS Overview</h4>
+        <span class="btn-sm ps-0 text-primary fw-bold">PMS<span class="fas fa-chevron-right ms-1 fs--2"></span></span>
+        <span class="btn-sm p-0">PMS Overview</span>
+      </div>
+      <div class="col-lg-8">
+        <form [formGroup]="searchForm">
+          <div class="form-inline float-end m-t-10">
+            <select class="form-control form-small form-select m-r-5" (change)="ViewByChange(type.value)" #type
+              formControlName="types">
+              <option selected="Hierarchy" value="Hierarchy" disabled>View By</option>
+              <option value="Hierarchy">Hierarchy</option>
+              <option value="Maker">Maker</option>
+            </select>
+            <span class="m-r-5" *ngIf="targetLoc=='Office'">|</span>
+            <!-- <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'" formControlName="fleetId" (change)="filteredVessels($any($event.target).value)">
+                <option selected="" value="" disabled>Select Vessel Group</option>
+                <option *ngFor="let item of myFleet" value="{{item.userFleetId}}">
+                  {{item.fleetName | titlecase}}
+                </option>
+              </select>   -->
+
+            <!-- <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span>   -->
+
+            <!-- <select class="form-control form-small form-select mb-d3" *ngIf="targetLoc=='Office'"  formControlName="vesselId" (change)="filteredData()">
+                <option value="0" disabled>Select Ship</option>
+                <option *ngFor="let item of vessels" value="{{item.vesselId}}">
+                  {{item.vesselName | titlecase}}
+                </option>
+              </select>   -->
+            <!-- <span class="m-r-5" *ngIf="targetLoc=='Office'" >|</span> -->
+
+            <!-- <span class="m-r-5">|</span> -->
+            <!-- <a class="float-end" style="font-size: 0.90rem;" type="button" (click)="sizePlus()" class="m-r-5"> <i class="fa fa-plus"></i></a> Size  <a class="float-end" style="font-size: 0.90rem;" type="button" (click)="sizeMinus()" class="m-l-5 m-r-5"> <i class="fa fa-minus"></i></a>
+  <span class="m-r-5">|</span> -->
+
+
+            <!-- <a class="float-end m-r-5" id="btnHide" style="font-size: 0.90rem;" type="button" (click)="loadTemplateTree('NoCode')"> Hide Code</a>
+  
+              <a class="float-end m-r-5" id="btnShow" style="font-size: 0.90rem;" type="button" (click)="loadTemplateTree('Default')"> Show Code</a>
+              <span class="m-r-5">|</span> -->
+
+            <!-- <a class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" matTooltip="Excel" formControlName="excel"  (click)="generateExcel()"
+              aria-label=""><i
+                 class="fas fa-file-excel"></i></a> -->
+
+
+            <!-- <span class="p-l-10 p-r-10 mm-t-3">|</span> -->
+            <div class="dropdown font-sans-serif btn-reveal-trigger">
+
+              <button pTooltip="Excel" tooltipPosition="bottom"
+                class="dropdown-toggle dropdown-caret-none btn-reveal btn" type="button" id="" data-bs-toggle="dropdown"
+                data-boundary="viewport" aria-haspopup="true" style="color: green; border: 1px solid #ccc;"
+                aria-expanded="false"><i class="fas fa-file-excel" aria-hidden="true"></i></button>
+
+
+              <div class="dropdown-menu">
+
+                <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" (click)="generateExcel()">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                    <span>&nbsp; All data </span>
+                  </p>
+                </a>
+
+                <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare
+                  (click)="GenerateExceldata('critical')">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-pdf" style="color: #2c7be5;"></i>
+                    <span>&nbsp; Critical Equipments & Spares</span>
+                  </p>
+                </a>
+                <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare
+                  (click)="GenerateExceldata('owner')">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-pdf" style="color: #2c7be5;"></i>
+                    <span>&nbsp; Owner Essential Spares</span>
+                  </p>
+                </a>
+                <a class="dropdown-item" type="button" data-bs-toggle="modal" aria-label="" #CriticalSpare
+                  (click)="GenerateExceldata('OverDue')">
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                    <span> &nbsp;Consolidated Overdue Report</span>
+                  </p>
+                </a>
+                <a class="dropdown-item" type="button" (click)="openCopyModal()" *ngIf="targetLoc=='Office'">
+                
+                  <p style="margin-bottom: 5px !important;">
+                    <i class="fas fa-file-excel" aria-hidden="true" style="color: green;"></i>
+                    <span> &nbsp;Export Vessel Data</span>
+                  </p>
+                
+                </a>
+              </div>
+            </div>&nbsp;
+             <a *ngIf="this.targetLoc=='Office'" class="px-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Copy data" tooltipPosition="bottom" aria-label="" (click)="copyDataPopup()"><i
+                class="fas fa-solid fa-copy text-primary"></i></a>
+
+            <div *ngIf="targetLoc=='Vessel'" style="color: #0066d9; font-weight: 800;">
+              <i class="fa fa-ship" aria-hidden="true"></i>&nbsp; {{vesselName}}
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<div class="row g-0">
+  <p-splitter [panelSizes]="[25,70]" styleClass="mb-5">
+    <ng-template pTemplate>
+      <div class="col flex align-items-center justify-content-center overflow-auto border">
+        <div id="Div1">
+          <div class="card overflow-hidden">
+            <div class="card-body">
+              <!-- <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small"> -->
+              <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2">
+                <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree"
+                  selectionMode="multiple" [globalFilterFields]="['groupName']" [style]="{'overflow-anchor': 'none'}">
+                  <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
+                    <div class="flex justify-content-end align-items-center ">
+                      <div class="input-group">
+                        <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear"
+                          (input)="tt.filterGlobal($any($event.target).value, 'contains')" />
+                        <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                          data-bs-toggle="tooltip" (click)="tt.filterGlobal('', 'contains')" (click)="CrearHierarchy()"
+                          data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"
+                          aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                      </div>
+
+                    </div>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-node let-rowData="rowData">
+                    <tr [ttRow]="node">
+                      <td style="margin: 2px; padding: 2px;" (click)="activeNode = node"
+                        [ngClass]="{ 'active-node': activeNode === node}">
+                        <ng-container>
+                          <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                        </ng-container>
+
+                        <span><a (click)="loadShipComponentList(rowData.groupId,'group')"><span style="cursor: pointer;"
+                              *ngIf="rowData.type=='Group' && node.node.children.length > 0"
+                              pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                              <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
+                              {{rowData.groupName}}</span></a></span>
+
+                        <a style="cursor: pointer; " *ngIf="rowData.type=='Component' && node.node.children.length > 0"
+                          (click)="loadShipComponentList(rowData.groupId,'component')" pTooltip="{{rowData.groupName}}"
+                          tooltipPosition="bottom">
+                          <i class="fa fa-bars m-r-5 " style="color: #6279a5;" aria-hidden="true"></i>
+                          {{rowData.groupName}}</a>
+
+                        <span> <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId,'group')"
+                            *ngIf="rowData.type=='Group'&& node.node.children.length <= 0"
+                            pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                            <i class="far fa-folder m-r-5" aria-hidden="true"></i>
+                            {{rowData.groupName}}
+                          </a></span>
+                        <a style="cursor: pointer;" (click)="loadShipComponentList(rowData.groupId,'component')"
+                          *ngIf="rowData.type=='Component' && node.node.children.length <= 0"
+                          pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                          <i class="fa fa-cog" style="color: #6279a5;" aria-hidden="true"></i>
+                          {{rowData.groupName}}
+                        </a>
+
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-treeTable>
+
+              </div>
+              <form [formGroup]="searchForm">
+
+                <div class="flex justify-content-end align-items-center border" style="padding: 10px;">
+                  <div class="input-group">
+                    <input *ngIf="this.sfm.types.value=='Maker'" type="text" class="form-control treeDataClear"
+                      formControlName="keyword" placeholder="Search Makers (press enter)"
+                      (keydown.enter)="searchMaker()">
+                    <button *ngIf="this.sfm.types.value=='Maker'" class="btn btn-primary form-small m-r-5"
+                      (click)="clearSearchMaker()" style="border-top-left-radius: 0; border-bottom-left-radius: 0px"
+                      type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Clear Search Makers"
+                      tooltipPosition="bottom" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                  </div>
+                </div>
+
+
+                <div *ngIf="this.sfm.types.value=='Maker'" class="border border-1">
+                  <p-table #dt1 [value]="makers" [rowHover]="true" [scrollable]="true" scrollHeight="70vh"
+                    dataKey="makerId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                    styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                    <ng-template pTemplate="header">
+                      <tr>
+
+                        <th pSortableColumn="makerName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr [ngClass]="{'active-aseembly': data.makerId===activeMaker}">
+                        <td>
+                          <a class="hover-link" (click)="loadDataByMaker(data.makerId)" pTooltip="{{data.makerName}}"
+                            tooltipPosition="bottom">{{data.makerName}}</a>
+                        </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate>
+      <div class="col flex align-items-center justify-content-center overflow-auto border">
+        <div id="Div2">
+          <div class="card">
+            <div class="card-body">
+                  <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="66.4vh"
+                    dataKey="shipComponentName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                    styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th pSortableColumn="vesselName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Vessel
+                            <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="vesselName"></p-sortIcon>
+                          </div>
+                        </th>
+
+                        <th pSortableColumn="shipComponentName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Component
+                            <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="shipComponentName"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="shipComponentCode" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Code
+                            <p-columnFilter type="text" field="shipComponentCode" display="menu"></p-columnFilter>
+                            <p-sortIcon field="shipComponentCode"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="priorityName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Priority
+                            <p-columnFilter type="text" field="priorityName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="priorityName"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="componentType" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Type
+                            <p-columnFilter type="text" field="componentType" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentType"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="makerName" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Maker
+                            <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="makerName"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="modelNo" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Model Number
+                            <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+                            <p-sortIcon field="modelNo"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="storeLocationPosition" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Storage Location
+                            <p-columnFilter type="text" field="storeLocationPosition" display="menu"></p-columnFilter>
+                            <p-sortIcon field="storeLocationPosition"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="workLocationPosition" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Working Location
+                            <p-columnFilter type="text" field="workLocationPosition" display="menu"></p-columnFilter>
+                            <p-sortIcon field="workLocationPosition"></p-sortIcon>
+                          </div>
+                        </th>
+                        <th pSortableColumn="CmsId" pResizableColumn>
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                           CmsId
+                            <p-columnFilter type="text" field="CmsId" display="menu"></p-columnFilter>
+                            <p-sortIcon field="CmsId"></p-sortIcon>
+                          </div>
+                        </th>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-data>
+                      <tr [ngClass]="{'highlight': ShiPmsId == data.shipComponentId}">
+                        <td>
+                          {{data.vesselName}}
+                        </td>
+                        <!-- <td>
+                          <a class="hand-cursor" pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom"
+                            (click)="FetchComponentData(data.shipComponentId)">
+                            {{data.shipComponentName}}</a>
+                        </td> -->
+                      <td>
+                        <a class="hand-cursor text-blue" pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom"
+                          (click)="showSidebar = true; selectedVesselName = data.vesselName; FetchComponentData(data.shipComponentId)">
+                          {{data.shipComponentName}}
+                        </a>
+                      </td>
+                        <td>
+                          <span [ngClass]="{'red':data.critical==true}" pTooltip="{{data.shipComponentCode}}"
+                            tooltipPosition="bottom">
+                            {{data.shipComponentCode}}</span>
+
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.priorityName}}"
+                            tooltipPosition="bottom">{{data.priorityName}} </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.componentType}}"
+                            tooltipPosition="bottom">{{data.componentType}} </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.makerName}}" tooltipPosition="bottom">{{data.makerName}}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.modelNo}}" tooltipPosition="bottom">{{data.modelNo}}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.storeLocationPosition}}"
+                            tooltipPosition="bottom">{{data.storeLocationPosition}} </span>
+                        </td>
+                        <td>
+                          <span class="spn" pTooltip="{{data.workLocationPosition}}"
+                            tooltipPosition="bottom">{{data.workLocationPosition}} </span>
+                        </td>
+                         <td>
+                        <span [ngClass]="{'red':data.isDeleted==true}">{{data.cmsId | titlecase}}  </span>
+                    </td>
+                      </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                      <tr>
+                        <td colspan="7" style="text-align: center;">No Data found.</td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                  <div class="flex justify-content-center">
+                    <p-paginator *ngIf="this.sfm.types.value=='Hierarchy' && this.SearchPagination != 'Yes'"
+                      [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries"
+                      (onPageChange)="onPageChange($event)" [rows]="pageSize" [totalRecords]="this.pageTotal"
+                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+                  <div *ngIf="this.sfm.types.value=='Maker' && this.SearchPagination != 'Yes'"
+                    class="flex justify-content-center">
+                    <p-paginator [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotalMaker}} entries"
+                      (onPageChange)="onPageChange($event)" [rows]="makerpageSize" [totalRecords]="this.pageTotalMaker"
+                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+                  <div *ngIf="this.SearchPagination == 'Yes'" class="flex justify-content-center">
+                    <p-paginator [showCurrentPageReport]="true"
+                      currentPageReportTemplate="Showing {first} to {last} of {{this.pageTotal}} entries"
+                      (onPageChange)="onPageChangeSearch($event)" [rows]="pageSizeS" [totalRecords]="this.pageTotal"
+                      [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                  </div>
+              <hr class="mb-1 mt-0">
+              <!-- <div class="tab-content">
+                <div class="tab-pane preview-tab-pane active" role="tabpanel"
+                  aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"
+                  id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab"> -->
+                  <!-- <ul class="nav nav-tabs" id="myTab" role="tablist"> -->
+                    <!-- <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+                        aria-selected="true">Name Plate</a></li> -->
+                    <!-- <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                        aria-selected="false">Maintenance</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
+                        aria-selected="false">Spares</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
+                        aria-selected="false">History</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab6" role="tab"
+                        aria-selected="false">Defect</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab5" role="tab"
+                        aria-selected="false">Attachments</a></li> -->
+                  <!-- </ul> -->
+                  <!-- <div class="tab-content border-top py-2" id="myTabContent"> -->
+                 
+                    <!-- <div class="tab-pane fade" id="tab2" role="tabpanel">
+                      <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                        dataKey="jobName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                        [showCurrentPageReport]="true"
+                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                        [showPageLinks]="false" [showFirstLastIcon]="false">
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <th pSortableColumn="jobName" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Name
+                                <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="jobName"></p-sortIcon>
+                              </div>
+                            </th>
+
+                            <th pSortableColumn="jobCode" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Code
+                                <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
+                                <p-sortIcon field="jobCode"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="jobType" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Type
+                                <p-columnFilter type="text" field="jobType" display="menu"></p-columnFilter>
+                                <p-sortIcon field="jobType"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="jobGroup" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Group
+                                <p-columnFilter type="text" field="jobGroup" display="menu"></p-columnFilter>
+                                <p-sortIcon field="jobGroup"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="positionName" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Responsibility
+                                <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="positionName"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="frequency" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Frequency & Interval
+                                <p-columnFilter type="text" field="frequency" display="menu"></p-columnFilter>
+                                <p-sortIcon field="frequency"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="nextScheduleDate" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Due Date
+                                <p-columnFilter type="text" field="nextScheduleDate" display="menu"></p-columnFilter>
+                                <p-sortIcon field="nextScheduleDate"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="view" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                              </div>
+                            </th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data>
+                          <tr>
+                            <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                              <span> {{data.jobName}}</span>
+                            </td>
+                            <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                              <span> {{data.jobCode}}</span>
+                            </td>
+                            <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
+                              <span> {{data.jobType}}</span>
+
+                            </td>
+                            <td pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">
+                              <span> {{data.jobGroup}}</span>
+                            </td>
+                            <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
+                              <span> {{data.positionName}}</span>
+                            </td>
+                            <td>
+                              <span>{{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0
+                                && data.alternateFrequency>0)?', ':''}}
+                                {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}}
+                              </span>
+                            </td>
+                            <td>
+                              {{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency)
+                              | date: 'dd-MMM-yyyy'}}
+                            </td>
+                            <td>
+                              <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
+                                type="button" (click)="openMaintenance(data.shipComponentJobLinkId)"
+                                data-bs-toggle="modal" aria-expanded="false"><i class="fa fa-folder-open"></i></a>
+                            </td>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                          <tr>
+                            <td colspan="7" style="text-align: center;">No Data found.</td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div> -->
+                    <!-- <div class="tab-pane fade" id="tab3" role="tabpanel">
+                      <p-table #dt1 [value]="dataSpareSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                        dataKey="inventoryName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                        [showCurrentPageReport]="true"
+                        styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [paginator]="true"
+                        currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                        [showPageLinks]="false" [showFirstLastIcon]="false">
+                        <ng-template pTemplate="header">
+                          <tr>
+                            <th pSortableColumn="inventoryName" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Name
+                                <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                                <p-sortIcon field="inventoryName"></p-sortIcon>
+                              </div>
+                            </th>
+
+                            <th pSortableColumn="inventoryCode" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Code
+                                <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                                <p-sortIcon field="inventoryCode"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="drawingNo" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Drawing Number
+                                <p-columnFilter type="text" field="drawingNo" display="menu"></p-columnFilter>
+                                <p-sortIcon field="drawingNo"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="partNo" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Part Number
+                                <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                                <p-sortIcon field="partNo"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="modelNo" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Model Number
+                                <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+                                <p-sortIcon field="modelNo"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="rob" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                ROB
+                                <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                                <p-sortIcon field="rob"></p-sortIcon>
+                              </div>
+                            </th>
+                            <th pSortableColumn="drgPosition" pResizableColumn>
+                              <div class="p-d-flex p-jc-between p-ai-center">
+                                Position
+                                <p-columnFilter type="text" field="drgPosition" display="menu"></p-columnFilter>
+                                <p-sortIcon field="drgPosition"></p-sortIcon>
+                              </div>
+                            </th>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data>
+                          <tr>
+                            <td pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">
+                              <span>{{data.inventoryName}}</span>
+                            </td>
+                            <td pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
+                              <span>{{data.inventoryCode}}</span>
+                            </td>
+                            <td pTooltip="{{data.drawingNo}}" tooltipPosition="bottom">
+                              <span>{{data.drawingNo}}</span>
+
+                            </td>
+                            <td pTooltip="{{data.partNo}}" tooltipPosition="bottom">
+                              <span>{{data.partNo}}</span>
+                            </td>
+                            <td pTooltip="{{data.modelNo}}" tooltipPosition="bottom">
+                              <span>{{data.modelNo}}</span>
+                            </td>
+                            <td>
+                              {{data.rob}}
+                            </td>
+                            <td>
+                              {{data.drgPosition}}
+                            </td>
+                          </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                          <tr>
+                            <td colspan="7" style="text-align: center;">No Data found.</td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div> -->
+                    <!-- <div class="tab-pane fade" id="tab4" role="tabpanel">
+                      <div class="card mb-3">
+                        <div class="card-body">
+                          <p-table #dt1 [value]="dataCompletedSource" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
+                            [showCurrentPageReport]="true" responsiveLayout="stack"
+                            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                            [paginator]="true"
+                            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                            [showPageLinks]="false" [showFirstLastIcon]="false">
+                            <ng-template pTemplate="header">
+                              <tr>
+                                <th pSortableColumn="workOrderNo" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Work Order Number
+                                    <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="workOrderNo"></p-sortIcon>
+                                  </div>
+                                </th>
+
+                                <th pSortableColumn="jobName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Maintenance
+                                    <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="jobName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="shipComponentName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Component
+                                    <p-columnFilter type="text" field="shipComponentName"
+                                      display="menu"></p-columnFilter>
+                                    <p-sortIcon field="shipComponentName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="plannedDate" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Planned Date
+                                    <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="plannedDate"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="positionName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Responsibility
+                                    <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="positionName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="completionDate" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Completion Date
+                                    <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="completionDate"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="nonRoutine" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Maintenance Type
+                                    <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="nonRoutine"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="action" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                  </div>
+                                </th>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                              <tr>
+                                <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom">
+                                  <span>{{data.workOrderNo}}</span>
+                                </td>
+                                <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                                  <span>{{data.jobName}}</span>
+                                </td>
+                                <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                                  <span>{{data.shipComponentName}}</span>
+
+                                </td>
+                                <td>
+                                  <span>{{data.plannedDate | date:'dd-MMM-yyyy'}}</span>
+                                </td>
+                                <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
+                                  <span>{{data.positionName}}</span>
+                                </td>
+                                <td>
+                                  <span>{{data.completionDate | date:'dd-MMM-yyyy'}}</span>
+                                </td>
+                                <td>
+                                  <span>{{data.nonRoutine!=true?'Routine':'Non-Routine'}}</span>
+                                </td>
+                                <td>
+                                  <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
+                                    type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
+                                    aria-expanded="false"><i class="fa fa-folder-open"></i></a>
+                                </td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="7" style="text-align: center;">No Data found.</td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
+                        </div>
+                      </div>
+                    </div> -->
+                    <!-- <div class="tab-pane fade" id="tab5" role="tabpanel">
+                      <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                          <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="372px" dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="200"
+                            [showCurrentPageReport]="true" responsiveLayout="stack"
+                            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                            [paginator]="true"
+                            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                            [showPageLinks]="false" [showFirstLastIcon]="false">
+                            <ng-template pTemplate="header">
+                              <tr>
+                                <th pSortableColumn="attachmentTypeName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Attachment Type
+                                    <p-columnFilter type="text" field="attachmentTypeName"
+                                      display="menu"></p-columnFilter>
+                                    <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                                  </div>
+                                </th>
+
+                                <th pSortableColumn="filename" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    File Name
+                                    <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="filename"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="description" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Description
+                                    <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="description"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="filesize" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Size
+                                    <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="filesize"></p-sortIcon>
+                                  </div>
+                                </th>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                              <tr>
+                                <td>
+                                  {{data.attachmentTypeName}}
+                                </td>
+                                <td>
+                                  {{data.filename}}
+                                </td>
+                                <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                                  {{data.description}}
+                                </td>
+                                <td>
+                                  {{data.fileSize}} KB
+                                </td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="7" style="text-align: center;">No Data found.</td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
+
+                        </div>
+                      </div>
+                    </div> -->
+                    <!-- <div class="tab-pane fade" id="tab6" role="tabpanel">
+                      <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                          <p-table #dt1 [value]="sepData" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="calc(100vh - 335px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
+                            responsiveLayout="stack"
+                            styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
+                            <ng-template pTemplate="header">
+                              <tr>
+                                <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Vessel Name
+                                    <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="vesselName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Defect Number
+                                    <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="defectNumber"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Status
+                                    <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="defectStatus"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="targetDate" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Target
+                                    <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="targetDate"></p-sortIcon>
+                                  </div>
+                                </th>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                              <tr>
+                                <td>
+                                  {{data.vesselName}}
+                                </td>
+                                <td>
+                                  {{data.defectNumber}}
+                                </td>
+                                <td>
+                                  {{data.defectStatus}}
+                                </td>
+                                <td>
+                                  {{data.targetDate | date:'dd-MMM-yyyy'}}
+                                </td>
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="7" style="text-align: center;">No Data found.</td>
+                              </tr>
+                            </ng-template>
+                          </p-table>
+                          <div class="row">
+                            <p style="text-align: right; margin-right: 20px;">Total = {{this.sepTotal}}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div> -->
+                  <!-- </div> -->
+                <!-- </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-splitter>
+</div>
+
+<p-sidebar [(visible)]="showSidebar" position="right" [style]="{width: '700px'}" [baseZIndex]="1000" [showCloseIcon]="false">
+
+<ng-template pTemplate="header"> 
+  <div class="d-flex align-items-start justify-content-between w-100">
+    
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      
+      <div class="d-flex flex-column">
+        <h5 class="font-16 fw-bold mb-1 text-dark" id="sidebarLabel">
+            {{shipComponentData?.shipComponentName || 'N/A'}}
+        </h5>
+        <span class="text-muted" style="font-size: 13px;">
+        Job Code: <span class="text-primary fw-bold">{{shipComponentData?.shipComponentCode || 'N/A'}}</span>
+        </span>
+      </div>
+      
+      <div class="d-flex align-items-center">
+        <span class="px-2 py-1 rounded-2 bg-light border text-primary fw-bold mt-1" style="font-size: 12px;">
+          <i class="fa fa-ship me-1"></i>
+          {{ selectedVesselName || 'N/A' }}
+        </span>
+      </div>
+
+    </div>
+    
+    <button type="button" class="btn-close text-muted border-0 bg-transparent ms-3 mt-1" aria-label="Close" (click)="showSidebar = false" style="font-size: 1.2rem; cursor: pointer;">
+    </button>
+    
+  </div>
+</ng-template>
+
+  <div class="tab-content w-100 mt-2">
+    <div class="tab-pane preview-tab-pane active" role="tabpanel" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
+
+    <ul class="nav nav-tabs border-bottom-0 bg-light pt-2 px-2" id="myTab" role="tablist"
+        style="flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none;">
+        
+        <li class="nav-item">
+          <a class="nav-link active font-13 px-3 py-2" id="default-tab-link" data-bs-toggle="tab" href="#tab1" role="tab" aria-selected="true">Name Plate</a>
+        </li>
+        
+        <li class="nav-item"><a class="nav-link font-13 px-3 py-2" data-bs-toggle="tab" href="#tab2" role="tab"
+            aria-selected="false">Maintenance</a></li>
+        <li class="nav-item"><a class="nav-link font-13 px-3 py-2" data-bs-toggle="tab" href="#tab3" role="tab"
+            aria-selected="false">Spares</a></li>
+        <li class="nav-item"><a class="nav-link font-13 px-3 py-2" data-bs-toggle="tab" href="#tab4" role="tab"
+            aria-selected="false">History</a></li>
+        <li class="nav-item"><a class="nav-link font-13 px-3 py-2" data-bs-toggle="tab" href="#tab6" role="tab"
+            aria-selected="false">Defect</a></li>
+        <li class="nav-item"><a class="nav-link font-13 px-3 py-2" data-bs-toggle="tab" href="#tab5" role="tab"
+            aria-selected="false">Attachments</a></li>
+      </ul>
+
+      <div class="tab-content border-top py-3" id="myTabContent">
+        <div class="tab-pane fade active show px-1 py-2" id="tab1" role="tabpanel">
+
+          <div class="row g-2 mb-4">
+            <!-- <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Component Name</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">
+                  {{shipComponentData?.shipComponentName || 'N/A'}}</div>
+              </div>
+            </div> -->
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Component Code</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">
+                  {{shipComponentData?.shipComponentCode || 'N/A'}}</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Component Type</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">{{componentType ||
+                  'N/A'}}
+                </div>
+              </div>
+            </div>
+
+           
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">RHR Average</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">
+                  {{shipComponentData?.runningAverage || '0'}} Hrs</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Life Time Hrs</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">
+                  {{shipComponentData?.lifeTimeHrs || '0'}} Hrs</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Counter Name</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">{{CounterNameData ||
+                  'N/A'}}
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Installation Date</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">
+                  {{(shipComponentData?.installationDate | date:'dd MMM yyyy') || 'N/A'}}</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Priority</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">{{priorityName || '-'}}
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Working Location</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">{{workLoaction || '-'}}
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Storage Location</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">{{storageLocation ||
+                  '-'}}</div>
+              </div>
+            </div>
+             <div class="col-12">
+              <div class="p-3 border bg-white h-100"
+                style="border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+                <div class="text-muted mb-1" style="font-size: 12px; font-weight: 500;">Rating / Capacity</div>
+                <div class="text-dark fw-bold" style="font-size: 13px; word-break: break-word;">
+                  {{shipComponentData?.capacity
+                  || 'N/A'}}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border mb-3 shadow-none" style="border-radius: 8px;">
+            <div class="card-header bg-light py-2 border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#check" aria-expanded="false">
+              <h6 class="mb-0 fw-bold text-dark" style="font-size: 14px;"><span
+                  class="fas fa-caret-right accordion-icon me-2"></span> Checks</h6>
+            </div>
+            <div class="collapse" id="check">
+              <div class="card-body border-top pt-3 pb-3 bg-white">
+                <div class="row g-3">
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Critical?</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.critical ? 'Yes' : 'No'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Unit Based?</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.unitBased ? 'Yes' : 'No'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Rotate?</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.rotate ? 'Yes' : 'No'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Spare?</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.spare
+                      ? 'Yes' : 'No'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Instrument?</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.instrument ? 'Yes' : 'No'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Inactive?</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.inactive ? 'Yes' : 'No'}}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border mb-3 shadow-none" style="border-radius: 8px;">
+            <div class="card-header bg-light py-2 border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#Spec" aria-expanded="false">
+              <h6 class="mb-0 fw-bold text-dark" style="font-size: 14px;"><span
+                  class="fas fa-caret-right accordion-icon me-2"></span> Specifications</h6>
+            </div>
+            <div class="collapse" id="Spec">
+              <div class="card-body border-top pt-3 pb-3 bg-white">
+                <div class="row g-3">
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Power</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.power || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Poles</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.poles || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">RPM</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.rpm || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Volts</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.volts || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">AMPs</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.amPs || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Hz</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.hz ||'-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Firing Order</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.firingOrder || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Frame Type</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.frameType || '-'}}</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Detailed Specifications</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.specifications || '-'}}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border mb-3 shadow-none" style="border-radius: 8px;">
+            <div class="card-header bg-light py-2 border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#makerDetail" aria-expanded="false">
+              <h6 class="mb-0 fw-bold text-dark" style="font-size: 14px;"><span
+                  class="fas fa-caret-right accordion-icon me-2"></span> Maker Detail</h6>
+            </div>
+            <div class="collapse" id="makerDetail">
+              <div class="card-body border-top pt-3 pb-3 bg-white">
+                <div class="row g-3">
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Maker</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">{{makerName || '-'}}
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Date of Manufacture</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{(shipComponentData?.dateofManufacture | date:'dd MMM yyyy') || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Category</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">{{categoryName || '-'}}
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Model Number</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.modelNo || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Drawing Number</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.drawingNo || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Serial Number</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.serialNo || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">Part Number</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.partNo || '-'}}</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted mb-1" style="font-size: 13px;">IMO Number</div>
+                    <div class="text-dark fw-bold" style="font-size: 14px; word-break: break-word;">
+                      {{shipComponentData?.imoNo || '-'}}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="tab-pane fade px-1 py-2" id="tab2" role="tabpanel">
+
+          <p-table #dt1 [value]="dataJobSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+            dataKey="jobName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+            [showCurrentPageReport]="true" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            [paginator]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [showPageLinks]="false" [showFirstLastIcon]="false">
+            <ng-template pTemplate="header">
+              <tr>
+                 <th pSortableColumn="view" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                  </div>
+                </th>
+                <th pSortableColumn="jobName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Name
+                    <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobName"></p-sortIcon>
+                  </div>
+                </th>
+
+                <th pSortableColumn="jobCode" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Code
+                    <p-columnFilter type="text" field="jobCode" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobCode"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="jobType" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Type
+                    <p-columnFilter type="text" field="jobType" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobType"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="jobGroup" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Group
+                    <p-columnFilter type="text" field="jobGroup" display="menu"></p-columnFilter>
+                    <p-sortIcon field="jobGroup"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="positionName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Responsibility
+                    <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="positionName"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="frequency" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Frequency & Interval
+                    <p-columnFilter type="text" field="frequency" display="menu"></p-columnFilter>
+                    <p-sortIcon field="frequency"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="nextScheduleDate" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Due Date
+                    <p-columnFilter type="text" field="nextScheduleDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="nextScheduleDate"></p-sortIcon>
+                  </div>
+                </th>
+               
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                 <td>
+                  <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail" type="button"
+                    (click)="openMaintenance(data.shipComponentJobLinkId)" data-bs-toggle="modal"
+                    aria-expanded="false"><i class="fa fa-folder-open"></i></a>
+                </td>
+                <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                  <span> {{data.jobName}}</span>
+                </td>
+                <td pTooltip="{{data.jobCode}}" tooltipPosition="bottom">
+                  <span> {{data.jobCode}}</span>
+                </td>
+                <td pTooltip="{{data.jobType}}" tooltipPosition="bottom">
+                  <span> {{data.jobType}}</span>
+
+                </td>
+                <td pTooltip="{{data.jobGroup}}" tooltipPosition="bottom">
+                  <span> {{data.jobGroup}}</span>
+                </td>
+                <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
+                  <span> {{data.positionName}}</span>
+                </td>
+                <td>
+                  <span>{{data.frequency>0?(data.frequency+''+data.frequencyType):''}} {{(data.frequency>0
+                    && data.alternateFrequency>0)?', ':''}}
+                    {{data.alternateFrequency>0?(data.alternateFrequency+''+data.alternateFrequencyType):''}}
+                  </span>
+                </td>
+                <td>
+                  {{getDue(data.nextScheduleDate,data.estScheduleDate,data.frequency,data.alternateFrequency)
+                  | date: 'dd-MMM-yyyy'}}
+                </td>
+               
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+
+        </div>
+        <div class="tab-pane fade" id="tab3" role="tabpanel">
+          <p-table #dt1 [value]="dataSpareSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+            dataKey="inventoryName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+            [showCurrentPageReport]="true" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+            [paginator]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [showPageLinks]="false" [showFirstLastIcon]="false">
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="inventoryName" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Name
+                    <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                    <p-sortIcon field="inventoryName"></p-sortIcon>
+                  </div>
+                </th>
+
+                <!-- <th pSortableColumn="inventoryCode" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Code
+                    <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                    <p-sortIcon field="inventoryCode"></p-sortIcon>
+                  </div>
+                </th> -->
+                <th pSortableColumn="drawingNo" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Drawing Number
+                    <p-columnFilter type="text" field="drawingNo" display="menu"></p-columnFilter>
+                    <p-sortIcon field="drawingNo"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="partNo" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Part Number
+                    <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                    <p-sortIcon field="partNo"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="modelNo" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Model Number
+                    <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+                    <p-sortIcon field="modelNo"></p-sortIcon>
+                  </div>
+                </th>
+                <th pSortableColumn="rob" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    ROB
+                    <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                    <p-sortIcon field="rob"></p-sortIcon>
+                  </div>
+                </th>
+                <!-- <th pSortableColumn="drgPosition" pResizableColumn>
+                  <div class="p-d-flex p-jc-between p-ai-center">
+                    Position
+                    <p-columnFilter type="text" field="drgPosition" display="menu"></p-columnFilter>
+                    <p-sortIcon field="drgPosition"></p-sortIcon>
+                  </div>
+                </th> -->
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">
+                  <span>{{data.inventoryName}}</span>
+                </td>
+                <!-- <td pTooltip="{{data.inventoryCode}}" tooltipPosition="bottom">
+                  <span>{{data.inventoryCode}}</span>
+                </td> -->
+                <td pTooltip="{{data.drawingNo}}" tooltipPosition="bottom">
+                  <span>{{data.drawingNo}}</span>
+
+                </td>
+                <td pTooltip="{{data.partNo}}" tooltipPosition="bottom">
+                  <span>{{data.partNo}}</span>
+                </td>
+                <td pTooltip="{{data.modelNo}}" tooltipPosition="bottom">
+                  <span>{{data.modelNo}}</span>
+                </td>
+                <td>
+                  {{data.rob}}
+                </td>
+                <!-- <td>
+                  {{data.drgPosition}}
+                </td> -->
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7" style="text-align: center;">No Data found.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+        <div class="tab-pane fade" id="tab4" role="tabpanel">
+          <div class="card mb-3">
+            <div class="card-body">
+              <p-table #dt1 [value]="dataCompletedSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                dataKey="workOrderId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
+                responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                [paginator]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                [showPageLinks]="false" [showFirstLastIcon]="false">
+                <ng-template pTemplate="header">
+                  <tr>
+                      <th pSortableColumn="action" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                      </div>
+                    </th>
+                    <th pSortableColumn="workOrderNo" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Work Order Number
+                        <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
+                        <p-sortIcon field="workOrderNo"></p-sortIcon>
+                      </div>
+                    </th>
+
+                    <th pSortableColumn="jobName" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Maintenance
+                        <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="jobName"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="shipComponentName" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Component
+                        <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="shipComponentName"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="plannedDate" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Planned Date
+                        <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter>
+                        <p-sortIcon field="plannedDate"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="positionName" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Responsibility
+                        <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="positionName"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="completionDate" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Completion Date
+                        <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter>
+                        <p-sortIcon field="completionDate"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="nonRoutine" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Maintenance Type
+                        <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter>
+                        <p-sortIcon field="nonRoutine"></p-sortIcon>
+                      </div>
+                    </th>
+                  
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                     <td>
+                      <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
+                        type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
+                        aria-expanded="false"><i class="fa fa-folder-open"></i></a>
+                    </td>
+                    <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom">
+                      <span>{{data.workOrderNo}}</span>
+                    </td>
+                    <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                      <span>{{data.jobName}}</span>
+                    </td>
+                    <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                      <span>{{data.shipComponentName}}</span>
+
+                    </td>
+                    <td>
+                      <span>{{data.plannedDate | date:'dd-MMM-yyyy'}}</span>
+                    </td>
+                    <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
+                      <span>{{data.positionName}}</span>
+                    </td>
+                    <td>
+                      <span>{{data.completionDate | date:'dd-MMM-yyyy'}}</span>
+                    </td>
+                    <td>
+                      <span>{{data.nonRoutine!=true?'Routine':'Non-Routine'}}</span>
+                    </td>
+                   
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="tab5" role="tabpanel">
+          <div class="row">
+            <div class="col-xl-12 col-lg-12">
+              <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                dataKey="shipAttachmentId" [resizableColumns]="true" [rows]="200" [showCurrentPageReport]="true"
+                responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                [paginator]="true" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                [showPageLinks]="false" [showFirstLastIcon]="false">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th pSortableColumn="attachmentTypeName" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Attachment Type
+                        <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                      </div>
+                    </th>
+
+                    <th pSortableColumn="filename" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        File Name
+                        <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                        <p-sortIcon field="filename"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="description" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Description
+                        <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                        <p-sortIcon field="description"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="filesize" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Size
+                        <p-columnFilter type="text" field="filesize" display="menu"></p-columnFilter>
+                        <p-sortIcon field="filesize"></p-sortIcon>
+                      </div>
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                    <td>
+                      {{data.attachmentTypeName}}
+                    </td>
+                    <td>
+                      {{data.filename}}
+                    </td>
+                    <td pTooltip="{{data.description}}" tooltipPosition="bottom">
+                      {{data.description}}
+                    </td>
+                    <td>
+                      {{data.fileSize}} KB
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="tab6" role="tabpanel">
+          <div class="row">
+            <div class="col-xl-12 col-lg-12">
+              <p-table #dt1 [value]="sepData" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+                dataKey="defectId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines border">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <!-- <th pSortableColumn="vesselName" pResizableColumn rowspan="2">
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Vessel Name
+                        <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                        <p-sortIcon field="vesselName"></p-sortIcon>
+                      </div>
+                    </th> -->
+                    <th pSortableColumn="defectNumber" pResizableColumn rowspan="2">
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Defect Number
+                        <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                        <p-sortIcon field="defectNumber"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="defectStatus" pResizableColumn rowspan="2">
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Status
+                        <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
+                        <p-sortIcon field="defectStatus"></p-sortIcon>
+                      </div>
+                    </th>
+                    <th pSortableColumn="targetDate" pResizableColumn>
+                      <div class="p-d-flex p-jc-between p-ai-center">
+                        Target
+                        <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
+                        <p-sortIcon field="targetDate"></p-sortIcon>
+                      </div>
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                    <!-- <td>
+                      {{data.vesselName}}
+                    </td> -->
+                    <td>
+                      {{data.defectNumber}}
+                    </td>
+                    <td>
+                      {{data.defectStatus}}
+                    </td>
+                    <td>
+                      {{data.targetDate | date:'dd-MMM-yyyy'}}
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+              <div class="row">
+                <p style="text-align: right; margin-right: 20px;">Total = {{this.sepTotal}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-sidebar>
+
+<div class="offcanvas offcanvas-end settings-panel border-0" id="settings-offcanvas" tabindex="-1"
+  aria-labelledby="settings-offcanvas">
+  <div class="offcanvas-header settings-panel-header bg-primary">
+    <div class="z-index-1 py-1 light">
+      <h5 class="text-white">Search</h5>
+    </div>
+    <button class="btn-close btn-close-white z-index-1 mt-0" type="button" data-bs-dismiss="offcanvas"
+      aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body scrollbar-overlay px-card" id="themeController1">
+    <form [formGroup]="OverviewSearchForm" (ngSubmit)="SearchSubmit()">
+      <div class="py-2 px-3 bg-light border mb-2">
+        <div class="form-group mb-0">
+          <p-radioButton class="m-r-10" [value]="8" formControlName="filterType"></p-radioButton>
+          <label class="form-group mb-0">Match All</label>
+          &nbsp;&nbsp;
+          <p-radioButton [value]="9" [(ngModel)]="FilterToggle" formControlName="filterType"
+            class=" m-r-10"></p-radioButton>
+          <label class="form-group mb-0">Match Any</label>
+          <!-- <mat-radio-group aria-label="Select an option" [(ngModel)]="FilterToggle" formControlName="filterType">
+              <mat-radio-button [value]="8" class=" m-r-10">Match All</mat-radio-button>
+              <mat-radio-button [value]="9" [checked]="true" class=" m-r-10">Match Any</mat-radio-button>
+            </mat-radio-group>      -->
+        </div>
+      </div>
+      <hr>
+      <div class="row g-3 mb-3">
+        <div class="col-sm">
+          <!-- <fieldset class="form-group mb-0">        
+            <select class="form-control form-small form-select" formControlName="priorityId">
+              <option value="" selected="" disabled>Select Priority</option>
+              <option *ngFor="let item of priorities" value="{{item.priorityId}}">
+                {{item.priorityName | titlecase}}
+              </option>
+            </select>
+          </fieldset> -->
+
+          <div class="dropdownwithset">
+            <p-dropdown [options]="priorities" optionLabel="priorityName" dataKey="priorityId" optionValue="priorityId"
+              formControlName="priorityId" [filter]="true" filterBy="priorityName" [showClear]="true"
+              placeholder="Select Priority">
+              <ng-template pTemplate="priorities" let-selectedOption>
+                <div class="flex align-items-center gap-2">
+                  <div>{{ selectedOption.priorityName }}</div>
+                </div>
+              </ng-template>
+              <ng-template let-country pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                  <div>{{ country.priorityName }}</div>
+                </div>
+              </ng-template>
+            </p-dropdown>
+          </div>
+
+
+        </div>
+        <div class="col-sm">
+          <ng-multiselect-dropdown placeholder="Select Category" formControlName="categoriesss" [data]="categories"
+            class="multiselect-dropdown" [settings]="dropdownComponentCategorySetting"
+            (onSelect)="onComponentCategorySelect($event)" (onSelectAll)="onComponentCategorySelectAll($event)"
+            (onDeSelect)="onComponentCategoryDeSelect($event)"
+            (onDeSelectAll)="onComponentCategoryDeSelectAll($event)"></ng-multiselect-dropdown>
+        </div>
+      </div>
+      <hr>
+      <div class="py-2 px-3 bg-light border mb-2">
+        <!-- <mat-radio-group aria-label="Select an option" [(ngModel)]="FilterComponentToggle" formControlName="componentFilterType">
+        <mat-radio-button [value]="1" [checked]="true" (click)="ComponentName()" class=" m-r-10">Component Name</mat-radio-button>
+        <mat-radio-button [value]="2" (click)="ComponentType()" class=" m-r-10">Component Code</mat-radio-button>
+      </mat-radio-group> -->
+        <p-radioButton class=" m-r-10" [value]="1" formControlName="componentFilterType"
+          (click)="ComponentName()"></p-radioButton>
+        <label class="form-group mb-0">Component Name</label>
+        &nbsp;&nbsp;
+        <p-radioButton [value]="2" [(ngModel)]="FilterComponentToggle" formControlName="componentFilterType"
+          class=" m-r-10" (click)="ComponentType()"></p-radioButton>
+        <label class="form-group mb-0">Component Code</label>
+      </div>
+      <div class="row g-3 mb-3">
+        <div *ngIf="this.ComponentNameToggle == true" class="col-sm">
+          <ng-multiselect-dropdown placeholder="Select Components" formControlName="componentsss" [data]="components"
+            class="multiselect-dropdown" [settings]="dropdownComponentSetting" (onSelect)="onComponentSelect($event)"
+            (onSelectAll)="onComponentSelectAll($event)" (onDeSelect)="onComponentDeSelect($event)"
+            (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
+        </div>
+        <div *ngIf="this.ComponentTypeToggle == true" class="col-sm">
+          <ng-multiselect-dropdown placeholder="Select Code" [data]="components" formControlName="componentCodesss"
+            class="multiselect-dropdown" [settings]="dropdownComponentCodeSetting"
+            (onSelect)="onComponentSelect($event)" (onSelectAll)="onComponentSelectAll($event)"
+            (onDeSelect)="onComponentDeSelect($event)"
+            (onDeSelectAll)="onComponentDeSelectAll($event)"></ng-multiselect-dropdown>
+        </div>
+        <div class="col-sm">
+          <ng-multiselect-dropdown placeholder="Select Component Type" formControlName="componentTypesss"
+            [data]="componentTypes" class="multiselect-dropdown" [settings]="dropdownComponentTypeSetting"
+            (onSelect)="onComponentTypeSelect($event)" (onSelectAll)="onComponentTypeSelectAll($event)"
+            (onDeSelect)="onComponentTypeDeSelect($event)"
+            (onDeSelectAll)="onComponentTypeDeSelectAll($event)"></ng-multiselect-dropdown>
+        </div>
+
+
+      </div>
+      <div class="row g-3">
+
+
+
+        <div class="col-sm">
+          <!-- <div class="dropdownwithset">
+          <p-dropdown 
+          [options]="makers"
+          optionLabel="makerName"
+          dataKey="makerId" 
+           optionValue="makerId"
+          formControlName="makerId"
+          [filter]="true"
+          filterBy="makerName"
+          [showClear]="true"
+          placeholder="Select Maker">
+          <ng-template pTemplate="makers" let-selectedOption>
+            <div class="flex align-items-center gap-2">
+                <div>{{ selectedOption.makerName }}</div>
+            </div>
+        </ng-template>
+        <ng-template let-country pTemplate="item">
+          <div class="flex align-items-center gap-2">
+              <div>{{ country.makerName }}</div>
+          </div>
+      </ng-template>        
+        </p-dropdown>
+      </div> -->
+          <fieldset class="form-group mb-0">
+            <select class="form-control form-small form-select" formControlName="makerId">
+              <option value="" selected="" disabled>Select Maker</option>
+              <option *ngFor="let item of makers" value="{{item.makerId}}">
+                {{item.makerName}}
+              </option>
+            </select>
+          </fieldset>
+        </div>
+        <div class="col-sm">
+          <label for="" class="mt-1">&nbsp;</label>
+          <input class="form-check-input float-none m-l-0 m-r-5 mt-1" id="" type="checkbox"
+            [(ngModel)]="ComponentCritical" formControlName="critical">
+          <label class="form-check-label text-bold-600 " for="">Component Critical</label>
+        </div>
+      </div>
+      <div class="row">
+         <div class="col-sm mt-4">
+          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"
+            formControlName="cms">
+          <label class="form-check-label text-bold-600 " for="">Show All CMS Linked Data</label>
+        </div>
+        <div class="col-sm-6">
+          <fieldset class="form-group mb-0">
+            <label for="" class="m-b-5">CMS Id</label>
+      
+            <p-autoComplete formControlName="cmsId" [minLength]="3" placeholder="Search CMS Id"
+              styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="search($event)">
+      
+              <ng-template let-item pTemplate="item">
+                <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                  <div>
+                    {{ item }}
+                  </div>
+                </div>
+              </ng-template>
+      
+            </p-autoComplete>
+          </fieldset>
+        </div>
+      </div>
+      <div class="row g-3">
+        <!-- <div class="col-sm">
+          <fieldset class="form-group mb-0">    
+            <label for="" class="m-b-2">Inventory Type</label>     
+            <select class="form-control form-small form-select" formControlName="inventoryTypeId">
+              <option value="" selected="" disabled>Select Inventory Type</option>
+              <option *ngFor="let item of inventoryTypes" value="{{item.inventoryTypeId}}">
+                {{item.inventoryType | titlecase}}
+              </option>
+            </select>
+          </fieldset>
+        </div> -->
+        <div class="col-sm">
+          <!-- <fieldset class="form-group mb-0">
+              <label for="" class="m-b-5">Name</label>
+              <input formControlName="jobName" type="text" class="form-control form-small" required noWhiteSpace id="abc">
+            </fieldset> -->
+
+
+
+          <fieldset class="form-group mt-3 mb-0">
+            <label for="" class="m-b-5">Search Model No. / Drawing No. / Serial No. /Part No. /IMO No.</label>
+            <input type="text" formControlName="textSearch" class="form-control form-small" placeholder="Search"
+              maxlength="100">
+          </fieldset>
+        </div>
+      </div>
+      <hr>
+      <div class="float-end">
+        <button type="submit" class="btn btn-primary  m-r-5" data-bs-toggle="offcanvas">Search</button>
+        <button type="button" (click)="SearchReset()" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<a class="card setting-toggle" href="#settings-offcanvas" data-bs-toggle="offcanvas">
+  <div class="card-body d-flex align-items-center py-md-2 px-2 py-1">
+    <div class="bg-soft-primary position-relative rounded-start" style="height:34px;width:28px">
+      <div class="settings-popover" style="top: 15%;"><i class="fa fa-search" aria-hidden="true"></i></div>
+    </div><small class="text-uppercase text-primary fw-bold bg-soft-primary py-2 pe-2 ps-1 rounded-end"
+      (click)="SideNavLoad()">Search</small>
+  </div>
+</a>
+
+<!-- <div class="modal fade" id="openModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-xl " role="document">
+    <div class="modal-content border-0">
+      <div class="modal-header">
+        <div class="col-xl-6 col-lg-12">
+          <h5 class="modal-title">Work Order No. :<span class="text-primary"> <b>
+                {{workOrderDetails?.workOrderNo}}</b></span>
+          </h5>
+        </div>
+        <div class="col-xl-6 col-lg-12">
+          <div class="float-end">
+            <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeOpenModal()"
+              data-mdb-dismiss="modal">
+              <i class="fas fa-ban"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body" style="font-weight: 400;">
+
+
+        <div class="card mb-3">
+          <div class="card-header bg-light">
+
+            <div class="row mt-0">
+              <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
+                aria-expanded="true" aria-controls="dispatch">
+                <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
+                    data-fa-transform="shrink-2"></span>Work Order Details</h5>
+              </div>
+              <div class="col-xl-6 col-lg-12">
+              </div>
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body fs--1 collapse show" id="dispatch">
+            <div class="row g-3 mb-1">
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Maintenance Name</label><br>
+                  <small> {{workOrderDetails?.jobName}}</small>
+                </fieldset>
+              </div>
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Component Name</label><br>
+                  <small> {{workOrderDetails?.shipComponentName}}
+                  </small>
+                </fieldset>
+              </div>
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Component Code</label><br>
+                  <small>
+                    {{workOrderDetails?.shipComponentCode}}</small>
+                </fieldset>
+              </div>
+
+
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Planned Date</label><br>
+                  {{workOrderDetails?.plannedDate| date: 'dd/MMM/yyyy'}}
+                </fieldset>
+              </div>
+            </div>
+            <div class="row g-3 mb-1">
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Component Condition</label> <br>
+                  {{workOrderDetails?.componentCondition}}
+                </fieldset>
+              </div>
+
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Time Taken(Hours)</label> <br>
+                  {{workOrderDetails?.timeTaken}}
+                </fieldset>
+              </div>
+
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Completion Date</label> <br>
+                  {{workOrderDetails?.completionDate| date: 'dd/MMM/yyyy'}}
+                </fieldset>
+              </div>
+
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Assignee</label> <br>
+                  {{workOrderDetails?.positionName}}
+                </fieldset>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Last Counter Reading</label> <br>
+                  {{workOrderDetails?.lastCounterValue}}
+                </fieldset>
+              </div>
+              <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Current Counter Reading</label> <br>
+                  {{workOrderDetails?.currentCounterValue}}
+                </fieldset>
+              </div> -->
+              <!-- <div class="col-sm">
+              <fieldset class="form-group mb-0">
+                <div class="form-group mb-0">
+                  <div class="form-check form-switch p-l-0">
+                    <label class="form-check-label text-bold-600" for="">Non Routine</label><br>
+                    <input class="form-check-input float-none m-l-0" id="" type="checkbox">
+                  </div>
+                </div>
+              </fieldset>
+            </div> -->
+
+              <!-- <div class="col-sm">
+                <fieldset class="form-group mb-0">
+                  <label for="" class="m-b-5">Maintenance Cause</label><br>
+                  {{workOrderDetails?.maintenanceCausename}}
+                </fieldset>
+              </div>
+              <div class="col-sm"></div>
+            </div>
+            <div class="row g-3 mb-1">
+              <div class="col-sm">
+                <fieldset class="form-group mb-0 bg-300 card-body">
+                  <div> <label for="" class="m-b-5 font-small-3">Maintenance Completion Remarks </label>
+                  </div>
+                  <div style="height: 150px;"  [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)"></div>
+                </fieldset>
+              </div>
+              <div class="col-sm">
+                <fieldset class="form-group mb-0 bg-300 card-body">
+                  <div> <label for="" class="m-b-5 font-small-3">Overdue Remarks </label>
+                  </div>
+                  <div style="height: 150px;" [innerHTML]="formatRemarks(workOrderDetails?.overDueRemarks)"></div>
+                </fieldset>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="card mb-3">
+          <div class="card-header bg-light">
+            <div type="button" data-bs-toggle="collapse" data-bs-target="#check" aria-expanded="false"
+              aria-controls="check">
+              <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
+                  data-fa-transform="shrink-2"></span>Supporting Documents</h5>
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body fs--1 collapse" id="check">
+            <div class="row">
+              <div class="col-xl-12 col-lg-12">
+                <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+                  dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+                  styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="attachmentTypeName" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Attachment Type
+                          <p-columnFilter type="text" field="attachmentTypeName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="attachmentTypeName"></p-sortIcon>
+                        </div>
+                      </th>
+
+                      <th pSortableColumn="filename" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          File Name
+                          <p-columnFilter type="text" field="filename" display="menu"></p-columnFilter>
+                          <p-sortIcon field="filename"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="description" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          Description
+                          <p-columnFilter type="text" field="description" display="menu"></p-columnFilter>
+                          <p-sortIcon field="description"></p-sortIcon>
+                        </div>
+                      </th>
+                      <th pSortableColumn="fileSize" pResizableColumn>
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                          File Size
+                          <p-columnFilter type="text" field="fileSize" display="menu"></p-columnFilter>
+                          <p-sortIcon field="fileSize"></p-sortIcon>
+                        </div>
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data>
+                    <tr>
+                      <td>
+                        {{data.attachmentTypeName}}
+                      </td>
+                      <td>
+                        {{data.filename}}
+                      </td>
+                      <td>
+                        {{data.description}}
+                      </td>
+                      <td>
+                        {{data.fileSize}} KB
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="7" style="text-align: center;">No Data found.</td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <div class="card mb-3">
+          <div class="card-header bg-light">
+            <div class="row mt-0">
+              <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#spare"
+                aria-expanded="false" aria-controls="spare">
+                <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"
+                    data-fa-transform="shrink-2"></span>Spare Parts Consumption</h5>
+              </div>
+              <div class="col-xl-6 col-lg-12">
+                <div class="float-end">
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <hr class="m-0">
+          <div class="card-body fs--1 collapse" id="spare">
+            <p-table #dt1 [value]="workSparesdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="372px"
+              dataKey="rob" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+              styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="inventoryName" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Spares
+                      <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="inventoryName"></p-sortIcon>
+                    </div>
+                  </th>
+
+                  <th pSortableColumn="rob" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      ROB
+                      <p-columnFilter type="text" field="rob" display="menu"></p-columnFilter>
+                      <p-sortIcon field="rob"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="drawingNumber" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Drawing No.
+                      <p-columnFilter type="text" field="drawingNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="drawingNumber"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="partNo" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Part No.
+                      <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                      <p-sortIcon field="partNo"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="consumed" pResizableColumn>
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Consumed
+                      <p-columnFilter type="text" field="consumed" display="menu"></p-columnFilter>
+                      <p-sortIcon field="consumed"></p-sortIcon>
+                    </div>
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{data.shipSpare?.inventoryName}}
+                  </td>
+                  <td>
+                    {{data.rob}}
+                  </td>
+                  <td>
+                    {{data.drawingNumber}}
+                  </td>
+                  <td>
+                    {{data.partNo}}
+                  </td>
+                  <td>
+                    {{data.consumed}}
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+<p-dialog [(visible)]="displayWorkOrderModal" [modal]="true" position="top" 
+  [style]="{width: '95vw', maxWidth: '95vw',marginTop: '64px'}" 
+  styleClass="custom-modal-border"
+  [baseZIndex]="20000" [draggable]="false" [resizable]="false" [closable]="false" [dismissableMask]="false">
+
+  <ng-template pTemplate="header">
+    <div class="d-flex justify-content-between align-items-center w-100" style="padding: 1rem 1rem;">
+      <h5 class="modal-title mb-0">Maintenance Name :<span class="text-primary"> <b>{{workOrderDetails?.jobName}}</b></span></h5>
+      <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeOpenModal()">
+        <i class="fas fa-ban"></i>
+      </button>
+    </div>
+  </ng-template>
+
+  <hr class="m-0">
+  <div style="font-weight: 400; padding: 1rem;">
+    <div class="card mb-3">
+      <div class="card-header bg-light">
+        <div class="row mt-0">
+          <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch" aria-expanded="true" aria-controls="dispatch">
+            <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"></span>Work Order Details</h5>
+          </div>
+        </div>
+      </div>
+      <hr class="m-0">
+      <div class="card-body fs--1 collapse show" id="dispatch">
+        
+        <div class="row g-3 mb-1">
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Maintenance Name</label><br>
+              <span class="fw-bold">{{workOrderDetails?.jobName}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Component Name</label><br>
+              <span class="fw-bold">{{workOrderDetails?.shipComponentName}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Component Code</label><br>
+              <span class="fw-bold">{{workOrderDetails?.shipComponentCode}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Planned Date</label><br>
+              <span class="fw-bold">{{workOrderDetails?.plannedDate | date: 'dd/MMM/yyyy'}}</span>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-1">
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Component Condition</label> <br>
+              <span class="fw-bold">{{workOrderDetails?.componentCondition}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Time Taken(Hours)</label> <br>
+              <span class="fw-bold">{{workOrderDetails?.timeTaken}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Completion Date</label> <br>
+              <span class="fw-bold">{{workOrderDetails?.completionDate | date: 'dd/MMM/yyyy'}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Assignee</label> <br>
+              <span class="fw-bold">{{workOrderDetails?.positionName}}</span>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3 ">
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Last Counter Reading</label> <br>
+              <span class="fw-bold">{{workOrderDetails?.lastCounterValue}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Current Counter Reading</label> <br>
+              <span class="fw-bold">{{workOrderDetails?.currentCounterValue}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0">
+              <label class="m-b-5 text-muted small">Maintenance Cause</label><br>
+              <span class="fw-bold">{{workOrderDetails?.maintenanceCausename}}</span>
+            </fieldset>
+          </div>
+          <div class="col-sm"></div>
+        </div>
+
+        <div class="row g-3 mb-1">
+          <div class="col-sm">
+            <fieldset class="form-group mb-0 card-body border rounded" style="background-color: #D8E2EF;">
+              <label class="m-b-5 font-small-3 text-muted">Maintenance Completion Remarks </label>
+              <div style="height: 150px; overflow-y: auto;" [innerHTML]="formatRemarks(workOrderDetails?.completionRemarks)">
+              </div>
+            </fieldset>
+          </div>
+          <div class="col-sm">
+            <fieldset class="form-group mb-0 card-body border rounded" style="background-color: #D8E2EF;">
+              <label class="m-b-5 font-small-3 text-muted">Overdue Remarks </label>
+              <div style="height: 150px; overflow-y: auto;" [innerHTML]="formatRemarks(workOrderDetails?.overDueRemarks)"></div>
+            </fieldset>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-light">
+        <div type="button" data-bs-toggle="collapse" data-bs-target="#checkDocs" aria-expanded="false" aria-controls="checkDocs">
+          <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"></span>Supporting Documents</h5>
+        </div>
+      </div>
+      <hr class="m-0">
+      <div class="card-body fs--1 collapse" id="checkDocs">
+        <div class="row">
+          <div class="col-xl-12 col-lg-12">
+            <p-table #dt1 [value]="attachmentdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="300px" dataKey="attachmentTypeName" [resizableColumns]="true" [rows]="200" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="attachmentTypeName" pResizableColumn>Attachment Type <p-sortIcon field="attachmentTypeName"></p-sortIcon></th>
+                  <th pSortableColumn="filename" pResizableColumn>File Name <p-sortIcon field="filename"></p-sortIcon></th>
+                  <th pSortableColumn="description" pResizableColumn>Description <p-sortIcon field="description"></p-sortIcon></th>
+                  <th pSortableColumn="fileSize" pResizableColumn>File Size <p-sortIcon field="fileSize"></p-sortIcon></th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>{{data.attachmentTypeName}}</td>
+                  <td>{{data.filename}}</td>
+                  <td pTooltip="{{data.description}}" tooltipPosition="bottom">{{data.description}}</td>
+                  <td>{{data.fileSize}} KB</td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr><td colspan="4" style="text-align: center;">No Data found.</td></tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-header bg-light">
+        <div type="button" data-bs-toggle="collapse" data-bs-target="#spareParts" aria-expanded="false" aria-controls="spareParts">
+          <h5 class="proper-case" style="font-size: medium;"><span class="fas fa-caret-right accordion-icon me-3"></span>Spare Parts Consumption</h5>
+        </div>
+      </div>
+      <hr class="m-0">
+      <div class="card-body fs--1 collapse" id="spareParts">
+        <p-table #dt2 [value]="workSparesdataSource" [rowHover]="true" [scrollable]="true" scrollHeight="300px" dataKey="rob" [resizableColumns]="true" [rows]="200" responsiveLayout="stack" styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines">
+          <ng-template pTemplate="header">
+            <tr>
+              <th pSortableColumn="inventoryName" pResizableColumn>Spares <p-sortIcon field="inventoryName"></p-sortIcon></th>
+              <th pSortableColumn="rob" pResizableColumn>ROB <p-sortIcon field="rob"></p-sortIcon></th>
+              <th pSortableColumn="drawingNumber" pResizableColumn>Drawing No. <p-sortIcon field="drawingNumber"></p-sortIcon></th>
+              <th pSortableColumn="partNo" pResizableColumn>Part No. <p-sortIcon field="partNo"></p-sortIcon></th>
+              <th pSortableColumn="consumed" pResizableColumn>Consumed <p-sortIcon field="consumed"></p-sortIcon></th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-data>
+            <tr>
+              <td>{{data.shipSpare?.inventoryName}}</td>
+              <td>{{data.rob}}</td>
+              <td>{{data.drawingNumber}}</td>
+              <td>{{data.partNo}}</td>
+              <td>{{data.consumed}}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr><td colspan="5" style="text-align: center;">No Data found.</td></tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+
+  </div>
+</p-dialog>
+<div class="modal fade" id="openMaintenance" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true">
+  <div class="modal-dialog mt-6 modal-xl " role="document">
+    <div class="modal-content border-0">
+      <form [formGroup]="searchForm">
+        <div class="modal-header">
+          <div class="col-xl-6 col-lg-12">
+
+            <h5 class="modal-title font-medium-1">Maintenance Detail: <span class="text-primary">
+                <b>
+  {{ MaintenanceForecast?.jobName | titlecase }}
+
+  <ng-container *ngIf="MaintenanceForecast?.frequency > 0">
+    , {{ MaintenanceForecast?.frequency }}
+    {{ MaintenanceForecast?.frequencyType | titlecase }}
+  </ng-container>
+
+  <ng-container *ngIf="MaintenanceForecast?.alternateFrequency > 0">
+    <span *ngIf="MaintenanceForecast?.frequency > 0"> | </span>
+    {{ MaintenanceForecast?.alternateFrequency }}
+    {{ MaintenanceForecast?.alternateFrequencyType | titlecase }}
+  </ng-container>
+</b></span>
+            </h5>
+          </div>
+          <div class="col-xl-6 col-lg-12">
+            <div class="float-end">
+              <button type="button" class="btn btn-danger form-small m-r-5" (click)="closeMaintenance()"
+                data-mdb-dismiss="modal">
+                <i class="fas fa-ban"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+
+          <div class="card mb-3">
+            <div class="card-header bg-light">
+
+              <div class="row mt-0">
+                <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch"
+                  aria-expanded="true" aria-controls="dispatch">
+                  <h5 class="proper-case" style="font-size: medium;"><span
+                      class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Detail</h5>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+            <div class="card-body fs--1 collapse show" id="dispatch">
+              <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Job Code</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.jobCode}} </small>
+                  </fieldset>
+                </div>
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Job Name</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.jobName}} </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Component Code</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.shipComponentCode}}
+                    </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Component Name</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.shipComponentName}}
+                      -{{MaintenanceForecast?.components?.shipComponentCode}}
+                    </small>
+                  </fieldset>
+                </div>
+
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Job Category</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.categoryName}}
+                    </small>
+                  </fieldset>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Responsiblity</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.positionName}} </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Job Type</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.jobType}}
+                    </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Job Group</label>
+                    <br><small class="text-primary fw-bold">{{MaintenanceForecast?.jobGroup}}
+                    </small>
+                  </fieldset>
+                </div>
+
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Window Start Period</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.windowStart}} </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Window End Period</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.windowEnd}} </small>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Priority</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.priorityName}}
+                    </small>
+                  </fieldset>
+                </div>
+                
+                
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Last Done Date</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.lastDoneDate | date:'dd-MMM-yyyy'}}
+                    </small>
+                  </fieldset>
+                </div>
+             
+
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Calendar Frequency</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.frequencyType  || '-'}} </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Interval</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.frequency  || '-'}} </small>
+                  </fieldset>
+                </div>
+                   <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Next Schedule Date</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.nextScheduleDate |
+                      date:'dd-MMM-yyyy'}}
+                    </small>
+                  </fieldset>
+                </div>
+               </div>
+            <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Counter</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.alternateFrequencyType  || '-'}} </small>
+                  </fieldset>
+                </div>
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Interval</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.alternateFrequency  || '-'}} </small>
+                  </fieldset>
+                </div>
+
+
+               <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Est. Schedule Date</label>
+                    <br> <small class="text-primary fw-bold">{{MaintenanceForecast?.estScheduleDate |
+                      date:'dd-MMM-yyyy'}}
+                    </small>
+                  </fieldset>
+                </div>                
+                  <div class="col-sm"></div>
+                  <div class="col-sm"></div>
+              </div>
+             
+            </div>
+          </div>
+
+
+
+          <div class="card mb-3">
+            <div class="card-header bg-light">
+              <div class="row mt-0">
+                <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch2"
+                  aria-expanded="false" aria-controls="dispatch2">
+                  <h5 class="proper-case" style="font-size: medium;"><span
+                      class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
+                    Procedure</h5>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+            <div class="card-body fs--1 collapse" id="dispatch2">
+              <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <div class='divProc' style="min-height: 300px;">                                      
+<div id="divSaf" class="px-1 py-1">
+  <ng-container *ngIf="SafetyProcedureData?.length > 1">
+    <span class="fw-bold">Safety Procedure</span>     
+    <div *ngFor="let item of SafetyProcedureData" [innerHTML]="formatRemarks(item)"></div>
+  </ng-container>
+</div>
+
+
+<div id="divOp" class="px-1 py-1">
+  <ng-container *ngIf="OperationalProcedureData?.length > 1">
+    <span class="fw-bold">Operational Procedure</span>
+    <div *ngFor="let item of OperationalProcedureData" [innerHTML]="formatRemarks(item)"></div>
+  </ng-container>
+</div>
+
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header bg-light">
+
+              <div class="row mt-0">
+                <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch3"
+                  aria-expanded="false" aria-controls="dispatch3">
+                  <h5 class="proper-case" style="font-size: medium;"><span
+                      class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
+                    Reference</h5>
+                </div>
+              </div>
+            </div>
+            <hr class="m-0">
+            <div class="card-body fs--1 collapse" id="dispatch3">
+
+              <div class="row g-3 mb-1">
+                <div class="col-sm">
+                  <fieldset class="form-group mb-0">
+                    <div class='divProc' class="px-1 py-1" style="min-height: 300px;">
+                      <div id="divOp" class="px-1 py-1">
+                        <ng-container *ngIf="ProcedureReferenceData?.length > 0">
+                          <span class="fw-bold">Procedure Reference</span>
+                          {{ProcedureReferenceData}}
+                          <div *ngFor="let item of ProcedureReferenceData" [innerHTML]="formatRemarks(item)"></div>
+                        </ng-container>
+                      </div>
+                      <div id="divSaf">
+                        <ng-container *ngIf="DocumentReferenceData?.length > 0">
+                          <span class="fw-bold">Document Reference</span>
+                          <div *ngFor="let item of DocumentReferenceData" [innerHTML]="formatRemarks(item)"></div>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </div>
+
+<div class="card mb-3">
+  <div class="card-header bg-light">
+    <div class="row mt-0">
+      <a (click)="getMaintenanceHistory(MaintenanceForecast?.jobForcastId)">
+      <div class="col-xl-6 col-lg-12" type="button" data-bs-toggle="collapse" data-bs-target="#dispatch4" 
+                    aria-expanded="false" aria-controls="dispatch4">
+                    <h5 class="proper-case" style="font-size: medium;"><span
+                        class="fas fa-caret-right accordion-icon me-3" data-fa-transform="shrink-2"></span>Maintenance
+                      History</h5>
+                  </div>
+                  </a>
+    </div>
+  </div>
+   <hr class="m-0">
+   <div class="card-body fs--1 collapse" id="dispatch4">
+    <div class="row g-3 mb-1">
+      <p-table #dt1 [value]="maintenanceHistoryData" [rowHover]="true" [scrollable]="true"
+                            scrollHeight="372px" dataKey="workOrderId" [resizableColumns]="true" [rows]="200"
+                            [showCurrentPageReport]="true" responsiveLayout="stack"
+                            styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+                            [paginator]="true"
+                            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                            [showPageLinks]="false" [showFirstLastIcon]="false">
+                          <ng-template pTemplate="header">
+                            <tr>
+                                <th pSortableColumn="workOrderNo" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Work Order Number
+                                    <p-columnFilter type="text" field="workOrderNo" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="workOrderNo"></p-sortIcon>
+                                  </div>
+                                </th>
+
+                                <th pSortableColumn="jobName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Maintenance
+                                    <p-columnFilter type="text" field="jobName" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="jobName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="shipComponentName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Component
+                                    <p-columnFilter type="text" field="shipComponentName"
+                                      display="menu"></p-columnFilter>
+                                    <p-sortIcon field="shipComponentName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="plannedDate" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Planned Date
+                                    <p-columnFilter type="text" field="plannedDate" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="plannedDate"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="positionName" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Responsibility
+                                    <p-columnFilter type="text" field="positionName" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="positionName"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="completionDate" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Completion Date
+                                    <p-columnFilter type="text" field="completionDate" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="completionDate"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <th pSortableColumn="nonRoutine" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                    Maintenance Type
+                                    <p-columnFilter type="text" field="nonRoutine" display="menu"></p-columnFilter>
+                                    <p-sortIcon field="nonRoutine"></p-sortIcon>
+                                  </div>
+                                </th>
+                                <!-- <th pSortableColumn="action" pResizableColumn>
+                                  <div class="p-d-flex p-jc-between p-ai-center">
+                                  </div>
+                                </th> -->
+                              </tr>
+                          </ng-template>
+                           <ng-template pTemplate="body" let-data>
+                              <tr>
+                                <td pTooltip="{{data.workOrderNo}}" tooltipPosition="bottom">
+                                  <span>{{data.workOrderNo}}</span>
+                                </td>
+                                <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
+                                  <span>{{data.jobName}}</span>
+                                </td>
+                                <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
+                                  <span>{{data.shipComponentName}}</span>
+
+                                </td>
+                                <td>
+                                  <span>{{data.plannedDate | date:'dd-MMM-yyyy'}}</span>
+                                </td>
+                                <td pTooltip="{{data.positionName}}" tooltipPosition="bottom">
+                                  <span>{{data.positionName}}</span>
+                                </td>
+                                <td>
+                                  <span>{{data.completionDate | date:'dd-MMM-yyyy'}}</span>
+                                </td>
+                                <td>
+                                  <span>{{data.nonRoutine!=true?'Routine':'Non-Routine'}}</span>
+                                </td>
+                                <!-- <td>
+                                  <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" matTooltip="View Detail"
+                                    type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
+                                    aria-expanded="false"><i class="fa fa-folder-open"></i></a>
+                                </td> -->
+                              </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                              <tr>
+                                <td colspan="7" style="text-align: center;">No Data found.</td>
+                              </tr>
+                            </ng-template>
+                          
+                          </p-table>
+    </div>
+   </div>
+</div>
+
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="copyDataModal" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
+  aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg mt-6" role="document">
+    <div class="modal-content border-0">
+
+  <form (ngSubmit)="copyComponents()">
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            Export Vessel Data
+          </h5>
+
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  (click)="resetSelection()">
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row mb-3 align-items-center">
+            <div class="col-md-2">
+              <label class="form-label fw-bold mb-0">Vessel</label>
+            </div>
+            <div class="col-md-8">
+              <div class="dropdownwithset">
+                <p-dropdown [options]="vesselss" optionLabel="vesselName" optionValue="vesselId" dataKey="vesselId"
+                  [(ngModel)]="selectedVessel" [ngModelOptions]="{standalone: true}" [filter]="true" filterBy="vesselName"
+                  [showClear]="true" placeholder="Select Vessel">
+        
+                  <ng-template let-item pTemplate="item">
+                    <div>{{ item.vesselName | titlecase }}</div>
+                  </ng-template>
+        
+                </p-dropdown>
+              </div>
+            </div>
+          </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt1" [checked]="selectedOption === 'all'"
+                  (change)="onChange('all')">
+
+                <label class="form-check-label" for="opt1">
+                  All(ShipComponent/Job/Spares)
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt2" [checked]="selectedOption === 'ship'"
+                  (change)="onChange('ship')">
+
+                <label class="form-check-label" for="opt2">
+                  Only ShipComponents
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt3" [checked]="selectedOption === 'shipJob'"
+                  (change)="onChange('shipJob')">
+
+                <label class="form-check-label" for="opt3">
+                  ShipComponents And Jobs
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt4" [checked]="selectedOption === 'shipSpares'"
+                  (change)="onChange('shipSpares')">
+
+                <label class="form-check-label" for="opt4">
+                  ShipComponents And Spares
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt5" [checked]="selectedOption === 'job'"
+                  (change)="onChange('job')">
+
+                <label class="form-check-label" for="opt5">
+                  Only Job
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 mt-1">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="opt6" [checked]="selectedOption === 'spares'"
+                  (change)="onChange('spares')">
+
+                <label class="form-check-label" for="opt6">
+                  Only Spares
+                </label>
+              </div>
+            </div>
+          </div>
+           
+         <div class="modal-footer">
+
+          <button type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                  (click)="resetSelection()">
+            Close
+          </button>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-file-excel"></i> Export
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="copyCounterDataModal" tabindex="-1" role="dialog"
+  aria-labelledby="authentication-modal-label" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg mt-6" role="document">
+    <div class="modal-content border-0">
+
+      <form [formGroup]="copyCounterComponentForm" (ngSubmit)="copyCounterComponents()">
+        <div class="modal-header">
+
+          <h5 class="modal-title font-medium-1 d-block w-100" id="changePassLabel">Copy Components
+            <br>
+            <div class="row g-2 mt-0">
+              <div class="col-lg">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="fromVessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="fromVessel" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="From Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-lg">
+                <fieldset class="form-group mb-0">
+                  <div class="dropdownwithset">
+                    <p-dropdown [options]="toVessels" optionLabel="vesselName" dataKey="vesselId" optionValue="vesselId"
+                      formControlName="toVessel" [filter]="true" filterBy="vesselName" [showClear]="true"
+                      placeholder="To Vessel">
+                      <ng-template pTemplate="vessels" let-selectedOption>
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ selectedOption.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                      <ng-template let-country pTemplate="item">
+                        <div class="flex align-items-center gap-2">
+                          <div>{{ country.vesselName }}</div>
+                        </div>
+                      </ng-template>
+                    </p-dropdown>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                  pTooltip="Save" tooltipPosition="bottom" aria-label="" type="submit"><i
+                    class="fas fa-save"></i></button>
+
+                <button class="btn btn-danger form-small m-r-5" data-bs-toggle="tooltip" data-bs-placement="top"
+                  title="" type="button" pTooltip="Cancel" tooltipPosition="bottom" aria-label=""
+                  (click)="closeCopyDataModal()"><i class="fas fa-ban"></i></button>
+              </div>
+            </div>
+          </h5>
+
+        </div>
+
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="form">
+            <div class="row">
+              <h6><b>Copy Options :</b></h6>
+              <p-radioButton value="Comps" formControlName="copyOption" label="Only Components"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Spares" formControlName="copyOption" label="Components + Linked Spares"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Jobs" formControlName="copyOption" label="Components + Linked Jobs"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="Counters" formControlName="copyOption" label="Components + Linked Counters"
+                class="m-r-10"></p-radioButton>
+              <p-radioButton value="All" formControlName="copyOption" label="Components + All Linked Data"
+                class="m-r-10"></p-radioButton>
+            </div>
+            <div class="row">
+              <h6><b>Additional Options :</b></h6>
+             <p-checkbox formControlName="serial" [binary]="true" label="Copy Serial Numbers"  class="m-r-10"></p-checkbox>
+             <p-checkbox formControlName="drawing" [binary]="true" label="Copy Drawing Numbers" class="m-r-10"></p-checkbox>
+            </div>
+            <hr>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
