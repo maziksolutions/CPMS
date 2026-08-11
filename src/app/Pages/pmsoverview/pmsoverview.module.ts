@@ -71,6 +71,7 @@ import { CountersComponent } from './counters/counters.component';
 import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
 import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
 import { MaintenanceDetailsComponent } from './maintenance-details/maintenance-details.component';
+import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -108,7 +109,8 @@ import { MaintenanceDetailsComponent } from './maintenance-details/maintenance-d
     CountersComponent,
     AddCounterDetailComponent,
     JobCompletionCentralComponent,
-    MaintenanceDetailsComponent
+    MaintenanceDetailsComponent,
+    PMSOverviewCentralComponent
   ],
   imports: [
     CommonModule,

@@ -45,7 +45,7 @@ if (userSession == null || userSession == '' || userSession == undefined)
         makerId: [''],
         categoryId: [''],
         unitId: [''],
-        drawingNo:[''],
+        partPositionNumber:[''],
         partNo:[''],
         drgPosition:[''],
         makerReference: ['']
@@ -94,6 +94,7 @@ loadRights(){
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
+          console.log(response.data)
           this.PageTotal = response.total;
           this.clear();
            if (response.total == 0) {
