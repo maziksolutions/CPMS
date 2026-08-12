@@ -72,6 +72,7 @@ import { AddCounterDetailComponent } from './counters/add-counter-detail/add-cou
 import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
 import { MaintenanceDetailsComponent } from './maintenance-details/maintenance-details.component';
 import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
+import { SidebarModule } from 'primeng/sidebar';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -110,7 +111,8 @@ import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview
     AddCounterDetailComponent,
     JobCompletionCentralComponent,
     MaintenanceDetailsComponent,
-    PMSOverviewCentralComponent
+    PmsOverviewComponent,
+    PMSOverviewCentralComponent,
   ],
   imports: [
     CommonModule,
@@ -148,6 +150,7 @@ import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview
     ScrollingModule,
     NgxDocViewerModule,
     ButtonModule ,
+    SidebarModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,

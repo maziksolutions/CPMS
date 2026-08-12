@@ -328,6 +328,10 @@ getjobCompletionbyid(id): Observable<any> {
   
 //#endregion
 
+getMachineryComponentsByMacId(macId): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByMacId/${macId}`, httpOptions);
+}
+
 
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

@@ -32,7 +32,7 @@ import { MaintenanceForecastCentralComponent } from './maintenance-forecast-cent
 import { CountersComponent } from './counters/counters.component';
 import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
 import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
-
+import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -57,10 +57,7 @@ const routes: Routes = [
       { path: 'RequisitionTracking', component: PurchaseTrackingComponent, canActivate: [Guard] },
       { path: 'Requisitionslist', component: RequisitionListComponent, canActivate: [Guard] },
       { path: 'RequisitionsNew', component: RequisitionNewComponent, canActivate: [Guard] },
-      {
-        path: 'RequisitionsNew/:requisitionId',
-        component: RequisitionNewComponent, canActivate: [Guard]
-      },
+      { path: 'RequisitionsNew/:requisitionId', component: RequisitionNewComponent, canActivate: [Guard]},
       { path: 'materiallist', component: MaterialListComponent, canActivate: [Guard] },
       { path: 'MaterialReceiptNew/:id', component: MaterialReceiptComponent, canActivate: [Guard] },
       { path: 'vesselMaterialList', component: VesselMaterialListComponent, canActivate: [Guard] },
@@ -72,6 +69,8 @@ const routes: Routes = [
       { path: 'defectChart/:id', component: DefectChartflowComponent, canActivate: [Guard] },
       { path: 'maintenanceForecastCentral', component: MaintenanceForecastCentralComponent, canActivate: [Guard] },
       { path: 'jobCompletionCentral/:shipComponentJobLinkId/:id', component: JobCompletionCentralComponent, canActivate: [Guard] },
+      { path: 'PMSOverviewCentral', component: PMSOverviewCentralComponent, canActivate: [Guard] },
+      
     ]
   }
 ];
