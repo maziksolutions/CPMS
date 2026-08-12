@@ -188,7 +188,7 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
       drawingNo: [''],
       partNo: [''],
       modelNo: [''],
-      drgPosition: [''],
+      partPositionNumber: [''],
       isCritical: [''],
       isOwnerEssential: [''],
       accountCode: [''],
@@ -1211,7 +1211,7 @@ loadSafetyProcedure() {
     this.slfm.drawingNo.setValue('');
     this.slfm.partNo.setValue('');
     this.slfm.modelNo.setValue('');
-    this.slfm.drgPosition.setValue('');
+    this.slfm.partPositionNumber.setValue('');
     this.slfm.isCritical.setValue('');
     this.slfm.isOwnerEssential.setValue('');
     this.slfm.accountCode.setValue('');

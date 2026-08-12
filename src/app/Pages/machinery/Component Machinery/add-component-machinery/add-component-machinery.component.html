@@ -133,8 +133,8 @@
                 </div>
                 <div class="col">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Part Position Number</label>
-                    <input type="text" formControlName="partPositionNumber" class="form-control form-small">
+                    <label for="" class="m-b-5">Drawing No</label>
+                    <input type="text" formControlName="drawingNo" class="form-control form-small">
                   </fieldset>
                 </div>
                 <div class="col">
@@ -970,11 +970,11 @@
                           <p-sortIcon field="componentCode"></p-sortIcon>
                         </div>
                       </th>
-                      <th pSortableColumn="partPositionNumber" pResizableColumn>
+                      <th pSortableColumn="drawingNo" pResizableColumn>
                         <div class="p-d-flex p-jc-between p-ai-center">
-                          PartPositionNumber
-                          <p-columnFilter type="text" field="partPositionNumber" display="menu"></p-columnFilter>
-                          <p-sortIcon field="partPositionNumber"></p-sortIcon>
+                          Drawing No.
+                          <p-columnFilter type="text" field="drawingNo" display="menu"></p-columnFilter>
+                          <p-sortIcon field="drawingNo"></p-sortIcon>
                         </div>
                       </th>
                       <th pSortableColumn="makerName" pResizableColumn>
@@ -998,7 +998,7 @@
                         {{data.componentCode}}
                       </td>
                       <td>
-                        {{data.partPositionNumber}}
+                        {{data.drawingNo}}
                       </td>
                       <td>
                         {{data.makerName}}
@@ -1469,8 +1469,8 @@
               </div>
               <div class="col">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">Part Position Number</label>
-                  <input type="text" formControlName="partPositionNumber" class="form-control form-small">
+                  <label for="" class="m-b-5">Drawing No.</label>
+                  <input type="text" formControlName="drawingNo" class="form-control form-small">
                 </fieldset>
               </div>
               <div class="col">
@@ -1490,8 +1490,8 @@
               </div>
               <div class="col">
                 <fieldset class="form-group mb-0">
-                  <label for="" class="m-b-5">DRG Position</label>
-                  <input type="text" formControlName="drgPosition" class="form-control form-small">
+                  <label for="" class="m-b-5">Part Position Number</label>
+                  <input type="text" formControlName="partPositionNumber" class="form-control form-small">
                 </fieldset>
               </div>
               <div class="col">
