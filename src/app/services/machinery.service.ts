@@ -24,10 +24,12 @@ export class MachineryService {
 
 //#region Machinery Component
 
-getComponentsMachineries(status): Observable<any> {  
-  return this.httpClient.get<any[]>(`${this.linkurl}getComponentsMachineries/${status}`, httpOptions);
+// getComponentsMachineries(status): Observable<any> {  
+//   return this.httpClient.get<any[]>(`${this.linkurl}getComponentsMachineries/${status}`, httpOptions);
+// }
+getComponentsMachineries(formData): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}componentsMachineryAssign?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}`, httpOptions);
 }
-
 GetComponentsMachinery(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterComponentsMachinery?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
   }
@@ -49,8 +51,8 @@ AddComponentMachinery(formData): Observable<any> {
       .pipe(catchError(this.handleError));
   }
 
- AddComponentWithVessels(formData: FormData, vesselIds: string): Observable<any> {
- return this.httpClient.post<any>(`${this.linkurl}addComponentWithVessels?vesselIds=${vesselIds}`,
+ AddComponentWithVessels(formData: FormData, vesselIds: string,saveChildData:boolean): Observable<any> {
+ return this.httpClient.post<any>(`${this.linkurl}addComponentWithVessels?vesselIds=${vesselIds}&SaveChildData=${saveChildData}`,
     formData).pipe(catchError(this.handleError));
   }
   GetComponentVesselsById(id): Observable<any> {

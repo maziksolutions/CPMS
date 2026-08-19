@@ -403,3 +403,85 @@ tr:hover .form-check-input {
     position: relative;
     z-index: 1000;
 }
+
+:host ::ng-deep .p-splitter-panel > div {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+:host ::ng-deep .p-splitter-gutter {
+    flex: 0 0 8px !important;
+    width: 8px !important;
+    background: #dee2e6 !important;
+    cursor: col-resize !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+:host ::ng-deep .p-splitter-gutter-handle {
+    width: 4px !important;
+    height: 45px !important;
+    background: #6c757d !important;
+    border-radius: 4px !important;
+}
+
+.table-container {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.table-container table {
+    min-width: 950px;
+}
+
+.table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f8f9fa;
+}
+
+.p-paginator {
+    padding: 0.35rem 0.5rem !important;
+}
+
+
+/* Right panel */
+.table-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+/* Table width */
+.table-container table {
+    min-width: 1000px;
+    margin-bottom: 0;
+}
+
+/* Sticky header */
+.table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #f8f9fa;
+}
+
+/* Pagination should stay at bottom */
+.right-pagination {
+    flex: 0 0 auto;
+    background: #fff;
+}
+
+/* Splitter panels must not grow because of table content */
+:host ::ng-deep .p-splitter {
+    min-height: 0 !important;
+}
+
+:host ::ng-deep .p-splitter-panel {
+    min-height: 0 !important;
+    overflow: hidden !important;
+}

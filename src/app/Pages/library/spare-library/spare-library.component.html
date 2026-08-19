@@ -255,12 +255,19 @@
                           <p-sortIcon field="unitName"></p-sortIcon>
                         </div>      
                       </th>
+                      <th pSortableColumn="partPositionNumber" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Part Position Number
+                          <p-columnFilter type="text" field="partPositionNumber" display="menu"></p-columnFilter>
+                          <p-sortIcon field="partPositionNumber"></p-sortIcon>
+                        </div>      
+                      </th>
                       <th pSortableColumn="isAutoSaved" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Origin
                           <p-columnFilter type="text" field="isAutoSaved" display="menu"></p-columnFilter>
                           <p-sortIcon field="isAutoSaved"></p-sortIcon>
-                        </div>      
+                        </div>     
                       </th>
                   </tr>
                 </ng-template>
@@ -289,7 +296,9 @@
                    <td>
                     <span [ngClass]="{'red':data.isDeleted==true}"> {{data.unitName}}</span>   
                   </td>
-
+                  <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.partPositionNumber}}</span>   
+                  </td>
                   <td>
                     <span [ngClass]="{'red':data.isDeleted==true}"> {{data.isAutoSaved==true?'Auto':'Manual'}}</span>   
                   </td>

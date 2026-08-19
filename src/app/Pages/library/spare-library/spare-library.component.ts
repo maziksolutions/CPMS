@@ -94,7 +94,6 @@ loadRights(){
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
-          console.log(response.data)
           this.PageTotal = response.total;
           this.clear();
            if (response.total == 0) {

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TreeNode } from 'primeng/api';
+import { PaginatorState } from 'primeng/paginator';
 import { TemplateTree } from 'src/app/Pages/Models/response-model';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { LibraryService } from 'src/app/services/library.service';
@@ -20,9 +21,12 @@ declare let $: any;
   styleUrls: ['./assign-components.component.css']
 })
 export class AssignComponentsComponent implements OnInit {
-  vessels: any[];showVesselDropdown = true;
-  selectedVessel: string[] = [];
-  selectVessel: string[] = [];
+  vessels: any[];showVesselDropdown = true;searchForm: FormGroup;
+  selectedVessel: string[] = [];pageNumber: number = 0;selection:any[];first: number = 0;
+  selectVessel: string[] = [];PageTotal: any;selectedIndex: any;saveChildData:boolean=false;
+  rightFirst: number = 0;
+rightRows: number = 200;
+paginatedDataSource: any[] = [];
   dropdownVesselSetting: { 
     singleSelection: boolean; 
     idField: string; 
@@ -44,7 +48,7 @@ export class AssignComponentsComponent implements OnInit {
   selectedComponents: string[] = [];
   isAllSelected: boolean = false;componentsMachineries:any[];
   selectedComponentIds: Set<string> = new Set(); // Track selected component IDs
-
+ rows: number = 200;
   constructor(
     private swal: SwalToastService, 
     private fb: FormBuilder,
@@ -77,7 +81,11 @@ export class AssignComponentsComponent implements OnInit {
       disabled: false,
       limitSelection: this.vessels?.length || 9999   // 0 = unlimited
     };
-    
+    this.searchForm = this.fb.group({
+        pageNumber: [''],
+        pageSize: [this.rows],
+        keyword: [''],
+      });
     this.loadVessels();
     // this.loadTemplateTree();
     this.loadComponentsMachineries();
@@ -86,7 +94,7 @@ export class AssignComponentsComponent implements OnInit {
   }
 
   get scvfm() { return this.singleComponentWithVesselsForm.controls };
-
+get sfm() { return this.searchForm.controls };
   // Method to handle node selection in hierarchy
   onNodeSelect(node: any) {
     this.activeNode = node;
@@ -269,49 +277,83 @@ onVesselSelect(event: any) {
   }
 
   loadShipComponentList(id: number) {
-    this.machineryService.getMachineryComponentsByMacId(id)
-      .subscribe((response) => {
-        if (response.status) {
-          this.dataSource = response.data;
-          console.log(response.data)
-          $(".storePosition").attr("disabled", "disabled");
-           $(".workPosition").attr("disabled", "disabled");
-          // Initialize each item with isSelected flag
-          this.dataSource.forEach(x => {
-            x.isSelected = false;
-            // Set default values for dropdowns
-            x.storePosition = "0";
-            x.workPosition = "0";
-          });
-          // Clear selected components tracking
-          this.selectedComponentIds.clear();
-          this.isAllSelected = false;
-          this.selectedComponents = [];
-        } else {
-          this.dataSource = [];
-        }
-      },
-      (error) => {
-        console.log(error);
-      })
+    this.selectedIndex=id;
+this.dataSource=this.selection;
+this.rightFirst = 0;
+this.paginateRightTable();
+return;
+
+
+    // this.machineryService.getMachineryComponentsByMacId(id)
+    //   .subscribe((response) => {
+    //     if (response.status) {
+    //       this.dataSource = response.data;
+    //       $(".storePosition").attr("disabled", "disabled");
+    //        $(".workPosition").attr("disabled", "disabled");
+    //       // Initialize each item with isSelected flag
+    //       this.dataSource.forEach(x => {
+    //         x.isSelected = false;
+    //         // Set default values for dropdowns
+    //         x.storePosition = "0";
+    //         x.workPosition = "0";
+    //       });
+    //       // Clear selected components tracking
+    //       this.selectedComponentIds.clear();
+    //       this.isAllSelected = false;
+    //       this.selectedComponents = [];
+    //     } else {
+    //       this.dataSource = [];
+    //     }
+    //   },
+    //   (error) => {
+    //     console.log(error);
+    //   })
   }
 
-  loadComponentsMachineries() {
-    this.machineryService.getComponentsMachineries(0)
-      .subscribe((response) => {
-        if (response.status) {
+  // loadComponentsMachineries() {
+  //   this.machineryService.getComponentsMachineries(0)
+  //     .subscribe((response) => {
+  //       if (response.status) {
+  //         this.componentsMachineries = response.data;
+  //       } else {
+  //         this.componentsMachineries = [];
+  //       }
+  //     },
+  //     (error) => {
+  //       console.log(error);
+  //     })
+  // }
+
+loadComponentsMachineries() {
+      this.selection=[];
+      this.sfm.pageNumber.setValue(this.pageNumber);
+      this.sfm.pageSize.setValue(this.rows);
+      this.machineryService.getComponentsMachineries(this.searchForm.value)
+        .subscribe(response => {
           this.componentsMachineries = response.data;
-          console.log(response.data)
-        } else {
-          this.componentsMachineries = [];
-        }
-      },
-      (error) => {
-        console.log(error);
-      })
-  }
+          this.PageTotal = response.total;
+        });
+    }
+applyFilter() {
+    //  this.page = 1; 
+      this.pageNumber = 0;
+      this.loadComponentsMachineries();
+    }
 
-getComponentsMachineries
+    onPageChange(event: any) {
+      if (event == undefined) {
+  
+      }
+      else {
+      this.rows =  event.rows;
+      this.pageNumber =  event.page;
+      this.loadComponentsMachineries();
+      }
+  }
+   onChangePage(event: PaginatorState) {
+      this.first = event.first ?? 0;
+    }
+
   loadStoragePositions() {
     this.libraryService.getPostionss(0)
       .subscribe((response) => {
@@ -583,7 +625,7 @@ onComponentVesselsSubmit() {
 
   const formData = new FormData();
   formData.append('data', JSON.stringify(jobPlanJson));
-  this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','))
+  this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','),this.saveChildData)
     .subscribe({
       next: (data: any) => {
 
@@ -643,4 +685,36 @@ onComponentVesselsSubmit() {
       });
     }
   }
+isChildComponent(event: any){
+  if (event.target.checked) {
+    this.saveChildData=true;
+  }else{
+      this.saveChildData=false;
+  }
+}
+selectAllComponents(){
+  this.dataSource=this.selection;
+  this.paginateRightTable();}
+onRightTablePageChange(event: any): void {
+
+    this.rightFirst = event.first;
+    this.rightRows = event.rows;
+
+    this.paginateRightTable();
+}
+paginateRightTable(): void {
+
+    if (!this.dataSource || this.dataSource.length === 0) {
+        this.paginatedDataSource = [];
+        return;
+    }
+
+    const startIndex = this.rightFirst;
+    const endIndex = startIndex + this.rightRows;
+
+    this.paginatedDataSource = this.dataSource.slice(
+        startIndex,
+        endIndex
+    );
+}
 }

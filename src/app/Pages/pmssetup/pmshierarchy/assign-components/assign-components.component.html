@@ -21,20 +21,32 @@
 
 <form [formGroup]="singleComponentWithVesselsForm">
     <!-- Main Content Card -->
-    <div class="card shadow-sm border-0 rounded-3 px-3 py-2 mb-3" style="height: calc(100vh - 260px);">
+    <div class="card shadow-sm border-0 rounded-3 px-3 py-2 mb-3"
+     style="height: calc(100vh - 185px);">
         <div class="position-relative h-100">
-            <div class="row g-0 h-100">
+
+<p-splitter
+    [style]="{'height': '100%',
+        'width': '100%',
+        'min-height': '0'}"
+    [panelSizes]="[35, 65]"
+    [minSizes]="[15, 30]">
+ <ng-template pTemplate="panel">
+     <div class="pe-2 h-100 w-100">
                 <!-- Left Panel - Component Hierarchy -->
-                <div class="col-3 pe-2 h-100">
                     <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
                         <div class="card-header bg-gradient-primary text-white py-2">
+                            <form [formGroup]="searchForm" >
                             <h6 class="mb-0 fw-bold">
                                 <i class="fas fa-sitemap me-2"></i>Components
                             </h6>
+                            <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
+                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+</form>
                         </div>
                         <div class="card-body p-0 scrollbar">
 
-<ul class="list-group list-group-flush">
+<!-- <ul class="list-group list-group-flush">
         <li
             *ngFor="let item of componentsMachineries"
             class="list-group-item cursor-pointer"
@@ -43,7 +55,81 @@
             <i class="fas fa-cog text-primary me-2"></i>
             {{ item.componentName }}
         </li>
-    </ul>
+    </ul> -->
+
+
+<p-table #dt1 [value]="componentsMachineries" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+      dataKey="macComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
+      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"  [(selection)]="selection">
+    <ng-template pTemplate="header">
+                  <tr >
+                    <th style="width:30px !important;">
+                      <p-tableHeaderCheckbox (click)="selectAllComponents()"></p-tableHeaderCheckbox>
+                  </th>
+                    <th pSortableColumn="componentName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Name
+                          <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="componentName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="componentCode" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Code
+                          <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
+                          <p-sortIcon field="componentCode"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="makerName" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Maker
+                          <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
+                          <p-sortIcon field="makerName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="modelNo" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Model
+                          <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+                          <p-sortIcon field="modelNo"></p-sortIcon>
+                        </div>      
+                      </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr [ngClass]="{'highlight': (data.macComponentId==selectedIndex)}" (click)="loadShipComponentList(data.macComponentId)" style="cursor: pointer;">
+                    <td>
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                  </td>
+                  <td>
+                     {{data.componentName}}     
+                  </td>
+                  
+                    <td>
+                     {{data.componentCode}}
+                  </td>
+                  <td>
+                     {{data.makerName}}
+                  </td>
+                  <td>
+                     {{data.modelNo}}  
+                  </td>
+                  </tr>
+                </ng-template>
+                 <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="7" style="text-align: center;">No Data found.</td>
+                  </tr>
+                </ng-template>
+    </p-table>
+<div class="flex justify-content-center">
+                <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                 <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+        </div>
+
 
 
                             <!-- <p-treeTable #tt id="treeTable" [value]="dataSourceTree" 
@@ -121,10 +207,11 @@
                             </p-treeTable> -->
                         </div>
                     </div>
-                </div>
-
+                 </div>
+</ng-template>
+ <ng-template pTemplate="panel">
+    <div class="pe-2 h-100 w-100 d-flex flex-column overflow-hidden">
                 <!-- Right Panel - Components Table -->
-                <div class="col-9 ps-2 h-100">
                     <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
                         <div class="card-header bg-gradient-primary text-white py-2 d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center">
@@ -135,8 +222,23 @@
                                     {{dataSource?.length || 0}} Components
                                 </span>
                             </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="vessel-selection">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="form-check d-flex align-items-center mb-0">
+        <input
+            type="checkbox"
+            class="form-check-input mt-0"
+            id="saveChildData" (change)="isChildComponent($event)"
+            [(ngModel)]="saveChildData"
+            [ngModelOptions]="{standalone:true}">
+
+        <label
+            class="form-check-label fw-semibold text-white ms-1"
+            for="saveChildData"
+            style="font-size: 0.85rem; cursor: pointer;">
+            Save Child Data
+        </label>
+    </div>
+                                <div class="vessel-selection d-flex align-items-center">
                                     <label class="fw-bold mb-0 text-white-50 me-2" style="font-size: 0.85rem;">
                                         <i class="fas fa-ship me-1"></i>Vessels
                                     </label>
@@ -157,110 +259,181 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-body p-0 scrollbar">
-                            <!-- <div class="table-responsive"> -->
-                                <table id="tblComponent" class="table table-hover table-striped table-sm mb-0">
-                                    <thead class="table-light sticky-top">
-                                        <tr>
-                                            <!-- <th class="text-center" style="width: 40px;"> -->
-                                                <!-- <input type="checkbox" class="form-check-input" 
-    [checked]="isAllSelected"
-    [disabled]="isMultipleVesselsSelected()"
-    (change)="toggleAllRows($event)"> -->
-                                            <!-- </th> -->
-                                            <th class="fw-semibold text-secondary" style="min-width: 140px;">Component Name</th>
-                                            <th class="fw-semibold text-secondary" style="min-width: 120px;">Component Code</th>
-                                            <th class="fw-semibold text-secondary" style="min-width: 120px;">Maker</th>
-                                            <th class="fw-semibold text-secondary" style="min-width: 120px;">Model</th>
-                                            <th class="fw-semibold text-secondary text-center" style="min-width: 100px;">Qty/Set</th>
-                                            <th class="fw-semibold text-secondary" style="min-width: 160px;">Store Position</th>
-                                            <th class="fw-semibold text-secondary" style="min-width: 160px;">Work Position</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr *ngFor="let item of dataSource" 
-                                            [ngClass]="{'table-primary bg-opacity-10': item.isSelected}">
-                                            <!-- <td class="text-center align-middle">
-                                                <input type="checkbox" class="form-check-input" 
-                                                    [checked]="item.isSelected"
-                                                    (change)="toggleRow(item, $event)">
-                                            </td> -->
-                                            <td class="align-middle">
-                                                <label id="{{item.macComponentId}}" class="mb-0 fw-medium text-dark">
-                                                    {{item.componentName}}
-                                                </label>
-                                            </td>
-                                            <td class="align-middle">
-                                                <span class="badge bg-secondary bg-opacity-10 text-secondary">
-                                                    {{item.componentCode}}
-                                                </span>
-                                            </td>
-                                            <td class="align-middle">{{item.makerName}}</td>
-                                            <td class="align-middle">{{item.modelNo}}</td>
-                                            <td class="text-center align-middle">
-                                                <input type="number" min="0" 
-                                                    class="form-control form-control-sm text-center"
-                                                    id='{{"quantity"+item.macComponentId}}'
-                                                    value="1"
-                                                    style="width: 80px; margin: 0 auto;">
-                                            </td>
-                                            <td class="align-middle" style="padding-right: 8px !important;">
-                                                <!-- <select [disabled]="!item.isSelected" 
-                                                    [(ngModel)]="item.storePosition" 
-                                                    class="form-select form-select-sm storePosition" 
-                                                    id='{{"storePosition"+item.macComponentId}}'>
-                                                    <option value="0" disabled selected>Select Store Position</option>
-                                                    <option *ngFor="let items of storagePositions" value="{{items.libPositionId}}">
-                                                        {{items.positionName | titlecase}}
-                                                    </option>
-                                                </select> -->
+                        <div class="card-body p-0 d-flex flex-column overflow-hidden">
 
-<select
-    class="form-select form-select-sm"
-    [(ngModel)]="item.storePosition"
-    [ngModelOptions]="{standalone:true}">
+    <!-- Table Scroll Area -->
+    <div class="table-container flex-grow-1 overflow-auto">
 
-    <option [ngValue]="0">Select Store Position</option>
+        <table id="tblComponent"
+               class="table table-hover table-striped table-sm mb-0">
 
-    <option *ngFor="let pos of storagePositions"
-            [ngValue]="pos.libPositionId">
-        {{pos.positionName}}
-    </option>
+            <thead class="table-light sticky-top">
+                <tr>
+                    <th class="fw-semibold text-secondary"
+                        style="min-width: 140px;">
+                        Name
+                    </th>
 
-</select>
+                    <th class="fw-semibold text-secondary"
+                        style="min-width: 120px;">
+                        Code
+                    </th>
 
-                                            </td>
-                                            <td class="align-middle" style="padding-right: 8px !important;">
-                                                <!-- <select [disabled]="!item.isSelected" 
-                                                    [(ngModel)]="item.workPosition" 
-                                                    class="form-select form-select-sm workPosition" 
-                                                    id='{{"workPosition"+item.macComponentId}}'>
-                                                    <option value="0" disabled selected>Select Work Position</option>
-                                                    <option *ngFor="let items of workPositions" value="{{items.libPositionId}}">
-                                                        {{items.positionName | titlecase}}
-                                                    </option>
-                                                </select> -->
-                                                <select class="form-select form-select-sm" [(ngModel)]="item.workPosition"
-    [ngModelOptions]="{standalone:true}">
-    <option [ngValue]="0">Select Work Position</option>
-    <option *ngFor="let pos of workPositions" [ngValue]="pos.libPositionId">
-        {{pos.positionName}}</option>
-</select>
-                                            </td>
-                                        </tr>
-                                        <tr *ngIf="!dataSource || dataSource.length === 0">
-                                            <td colspan="8" class="text-center py-5 text-muted">
-                                                <i class="fas fa-inbox fa-2x d-block mb-2"></i>
-                                                No components found
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            <!-- </div> -->
-                        </div>
+                    <th class="fw-semibold text-secondary"
+                        style="min-width: 120px;">
+                        Maker
+                    </th>
+
+                    <th class="fw-semibold text-secondary"
+                        style="min-width: 120px;">
+                        Model
+                    </th>
+
+                    <th class="fw-semibold text-secondary text-center"
+                        style="min-width: 100px;">
+                        Qty/Set
+                    </th>
+
+                    <th class="fw-semibold text-secondary"
+                        style="min-width: 160px;">
+                        Store Position
+                    </th>
+
+                    <th class="fw-semibold text-secondary"
+                        style="min-width: 160px;">
+                        Work Position
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of paginatedDataSource"
+                    [ngClass]="{'table-primary bg-opacity-10': item.isSelected}">
+
+                    <!-- Name -->
+                    <td class="align-middle">
+                        <label id="{{item.macComponentId}}"
+                               class="mb-0 fw-medium text-dark">
+                            {{item.componentName}}
+                        </label>
+                    </td>
+
+                    <!-- Code -->
+                    <td class="align-middle">
+                        <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                            {{item.componentCode}}
+                        </span>
+                    </td>
+
+                    <!-- Maker -->
+                    <td class="align-middle">
+                        {{item.makerName}}
+                    </td>
+
+                    <!-- Model -->
+                    <td class="align-middle">
+                        {{item.modelNo}}
+                    </td>
+
+                    <!-- Qty -->
+                    <td class="text-center align-middle">
+
+                        <input type="number"
+                               min="0"
+                               class="form-control form-control-sm text-center"
+                               id="{{'quantity'+item.macComponentId}}"
+                               [(ngModel)]="item.quantity"
+                               [ngModelOptions]="{standalone:true}"
+                               style="width: 80px; margin: 0 auto;">
+
+                    </td>
+
+                    <!-- Store Position -->
+                    <td class="align-middle"
+                        style="padding-right: 8px !important;">
+
+                        <select class="form-select form-select-sm"
+                                [(ngModel)]="item.storePosition"
+                                [ngModelOptions]="{standalone:true}">
+
+                            <option [ngValue]="0">
+                                Select Store Position
+                            </option>
+
+                            <option *ngFor="let pos of storagePositions"
+                                    [ngValue]="pos.libPositionId">
+                                {{pos.positionName}}
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                    <!-- Work Position -->
+                    <td class="align-middle"
+                        style="padding-right: 8px !important;">
+
+                        <select class="form-select form-select-sm"
+                                [(ngModel)]="item.workPosition"
+                                [ngModelOptions]="{standalone:true}">
+
+                            <option [ngValue]="0">
+                                Select Work Position
+                            </option>
+
+                            <option *ngFor="let pos of workPositions"
+                                    [ngValue]="pos.libPositionId">
+                                {{pos.positionName}}
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                </tr>
+
+                <!-- No Data -->
+                <tr *ngIf="!paginatedDataSource || paginatedDataSource.length === 0">
+
+                    <td colspan="7"
+                        class="text-center py-5 text-muted">
+
+                        <i class="fas fa-inbox fa-2x d-block mb-2"></i>
+
+                        No components found
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Right Table Pagination -->
+    <div class="right-pagination border-top bg-white flex-shrink-0">
+
+        <p-paginator
+            [first]="rightFirst"
+            [rows]="rightRows"
+            [totalRecords]="dataSource?.length || 0"
+            [rowsPerPageOptions]="[200, 400, 600, 1000]"
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            (onPageChange)="onRightTablePageChange($event)">
+        </p-paginator>
+
+    </div>
+
+</div>
                     </div>
-                </div>
-            </div>
+                 </div>
+                </ng-template>
+                </p-splitter>
         </div>
     </div>
 
