@@ -129,10 +129,10 @@
                         <span class="text-primary fw-bold" style="font-size: 0.85rem;">
                             {{selection?.length || 0}} components selected
                         </span>
-                        <a href="javascript:void(0)" class="text-danger fw-bold text-decoration-none" 
+                        <!-- <a href="javascript:void(0)" class="text-danger fw-bold text-decoration-none" 
                            style="font-size: 0.85rem;" (click)="selection = []">
                            <i class="fas fa-times"></i> Clear 
-                        </a>
+                        </a> -->
                     </div>
                 </div>
             </ng-template>
@@ -184,13 +184,13 @@
                             <thead class="bg-white sticky-top border-bottom">
                                 <tr>
                                     <!-- <th style="width: 40px;"></th> -->
-                                    <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem;">Name</th>
-                                    <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem;">Code</th>
-                                    <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem;">Maker / Model</th>
+                                    <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem; min-width: 100px;">Name</th>
+                                    <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem; min-width: 100px;">Code</th>
+                                    <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem; min-width: 150px;">Maker / Model</th>
                                     <th class="fw-bold text-dark text-opacity-75 py-3 text-center" style="font-size: 0.85rem; width: 100px;">Qty/Set</th>
                                     <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem; width: 150px;">Store Position</th>
                                     <th class="fw-bold text-dark text-opacity-75 py-3" style="font-size: 0.85rem; width: 150px;">Work Position</th>
-                                    <th style="width: 6%;"></th>
+                                    
                                 </tr>
                             </thead>
                             <tbody>
@@ -245,11 +245,6 @@
                                     </td>
 
                                     <!-- Delete Action -->
-                                    <td class="text-center">
-                                        <button type="button" class="btn btn-link text-danger p-0 shadow-none opacity-75">
-                                            <i class="far fa-trash-alt"></i>
-                                        </button>
-                                    </td>
                                 </tr>
 
                                 <!-- Empty State -->
@@ -272,7 +267,7 @@
                     <!-- Right Panel Footer (Actions) -->
                     <div class="card-footer bg-white border-top p-3 d-flex justify-content-between align-items-center">
                         <div class="text-secondary small d-flex align-items-center">
-                            <i class="fas fa-info-circle me-2 opacity-50"></i> Drag to reorder components if required.
+                            <!-- <i class="fas fa-info-circle me-2 opacity-50"></i> Drag to reorder components if required. -->
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-white border fw-bold text-dark px-4 rounded-3" data-mdb-dismiss="modal">
