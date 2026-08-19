@@ -237,6 +237,11 @@ moveComponent(model: any): Observable<boolean> {
     return this.httpClient.get<any>(this.linkurl + 'getShipPmsComponentId/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
+
+  GetShipComponentById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getShipComponentId/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
   //#endregion
 
   //#region Postpone Config

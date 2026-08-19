@@ -242,7 +242,7 @@ ngOnInit(): void {
     };
     this.dropdownComponentSetting = {
       singleSelection: false,
-      idField: 'componentId',
+      idField: 'macComponentId',
       textField: 'componentName',
       selectAllText: 'Select All',
       unSelectAllText: 'UnSelect All',
@@ -308,7 +308,7 @@ get fm() { return this.shipComponentForm.controls };
 
 loadCompletedJobs(id: number) {
     this.CompletedId = id;
-    this.shipmasterService.GetCompletedjobs(id)
+    this.vesselLevelService.GetCompletedjobs(id)
       .subscribe((response) => {
         this.dataCompletedSource = response.data;
       });
@@ -353,7 +353,6 @@ loadCompletedJobs(id: number) {
             this.activeMaker = data[0]["groupId"];
             this.searchForm.controls.type.setValue('group');
             this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
-            console.log(data)
             this.dataSourceTree = this.transformData(data);
             if (this.targetLoc == 'Vessel') {
               this.VesselId = environment.vesselId;
@@ -745,7 +744,7 @@ loadShipComponentList(id, type) {
       this.ShipCompId = id;
       this.ShiPmsId = id;
       this.ngxUiLoaderService.start();
-      this.pmsHierarchyService.GetShipPmsComponentyId(id)
+      this.pmsHierarchyService.GetShipComponentById(id)
         .subscribe((response) => {
           if (response.status) {
             this.shipComponentData = response.data;
@@ -760,7 +759,7 @@ loadShipComponentList(id, type) {
             this.loadCounterName(0);
             this.loadComponentJobLink(0);
             this.loadComponentSpare(0);
-            this.loadattachment(0);
+            // this.loadattachment(0);
             this.loadSepData(id);
             setTimeout(() => {
               const defaultTab = document.getElementById('default-tab-link');
@@ -779,7 +778,7 @@ loadShipComponentList(id, type) {
     }
   }
   loadSepData(id) {
-    this.shipmasterService.getSEPListByComp(id)
+    this.vesselLevelService.getSEPListByComp(id)
       .subscribe((response) => {
         if (response.status) {
           this.sepData = response.data;
@@ -809,7 +808,7 @@ loadShipComponentList(id, type) {
         })
   }
   loadComponentJobLink(status) {
-    this.shipmasterService.GetComponentJobLink(status, this.ShipCompId)
+    this.vesselLevelService.GetComponentJobLink(status, this.ShipCompId)
       .subscribe((response) => {
         this.flag = status;
         this.dataJobSource = response.data;
@@ -820,7 +819,7 @@ loadShipComponentList(id, type) {
   }
 
   loadComponentSpare(status) {
-    this.shipmasterService.GetComponentSpares(status, this.ShipCompId)
+    this.vesselLevelService.GetComponentSpares(status, this.ShipCompId)
       .subscribe((response) => {
         this.flag = status;
         this.dataSpareSource = response.data;
@@ -986,7 +985,7 @@ loadShipComponentList(id, type) {
         })
   }
   loadComponents() {
-    this.pmsService.GetComponent(0)
+    this.machineryService.getComponentsMachineriess(0)
       .subscribe((response) => {
         if (response.status) {
           this.components = response.data;
@@ -1043,7 +1042,7 @@ loadShipComponentList(id, type) {
       }
 
 
-      this.shipmasterService.ComponentSearch(this.OverviewSearchForm.getRawValue())
+      this.vesselLevelService.ComponentSearch(this.OverviewSearchForm.getRawValue())
         .subscribe((response) => {
           this.SearchPagination = 'Yes';
           this.dataSource = response.data;
@@ -1319,7 +1318,7 @@ openMaintenance(id: any) {
       this.sfm.vesselId.setValue(this.VesselId);
     }
     this.sfm.excel.setValue('True');
-    this.pmsHierarchyService.GetShipPmslist(this.searchForm.value)
+     this.vesselLevelService.getMachineryComponentsByMacId(this.activeMaker)
       .subscribe(response => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');

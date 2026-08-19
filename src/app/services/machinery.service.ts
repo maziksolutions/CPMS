@@ -24,9 +24,9 @@ export class MachineryService {
 
 //#region Machinery Component
 
-// getComponentsMachineries(status): Observable<any> {  
-//   return this.httpClient.get<any[]>(`${this.linkurl}getComponentsMachineries/${status}`, httpOptions);
-// }
+getComponentsMachineriess(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getComponentsMachineries/${status}`, httpOptions);
+}
 getComponentsMachineries(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}componentsMachineryAssign?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}`, httpOptions);
 }

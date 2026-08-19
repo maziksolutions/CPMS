@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { CopyComponentsResponse } from '../Pages/Models/user-model';
 
 const httpOptions = {
   headers: new HttpHeaders({
@@ -99,6 +100,10 @@ AddComponentJobLink(formData): Observable<any> {
       .pipe(catchError(this.handleError));
   }
 
+GetComponentJobLink(status, componentId): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}shipComponentJobLinks/${status}/${componentId}`, httpOptions);
+  }
+
 //#endregion
 
 
@@ -124,6 +129,17 @@ AddComponentSpareLink(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addShipComponentSpareLink', formData)
       .pipe(catchError(this.handleError));
   }
+
+  
+    GetComponentSpares(status, componentId): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}componentSpares/${status}/${componentId}`, httpOptions);
+    }
+    GetCompletedjobs(id): Observable<any> {
+        return this.httpClient.get<any[]>(`${this.linkurl}completedjobs?id=${id}`, httpOptions);
+      }
+      getSEPListByComp(id): Observable<any> {
+          return this.httpClient.get<any[]>(`${this.linkurl}getSEPListByComp/${id}`, httpOptions);
+        }
 //#endregion
 
 
@@ -332,6 +348,24 @@ getMachineryComponentsByMacId(macId): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByMacId/${macId}`, httpOptions);
 }
 
+ ComponentSearch(formData): Observable<any> {
+    var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &VesselId=${vesselIds}&ComponentIds=${formData.component}&PriorityId=${formData.priorityId}
+      &ComponentTypeIds=${formData.componentTypes}&Critical=${formData.critical}&FilterType=${formData.filterType}
+      &ComponentFilterType=${formData.componentFilterType}&type=${formData.type}&ComponentCategoryIds=${formData.componentCategoryIds}
+      &MakerId=${formData.makerId}&KeyWord=${formData.textSearch}&FleetId=${formData.fleetId}`, httpOptions);
+  }
+
+copyCounterComponents( fromVessel: number,toVessel: number, copyOption: string, serial: boolean, drawing: boolean): Observable<CopyComponentsResponse> {
+  const serialVal = serial ?? false;
+  const drawingVal = drawing ?? false;
+  return this.httpClient.post<CopyComponentsResponse>(
+    `${this.linkurl}copyCounterComponents/${fromVessel}/${toVessel}/${copyOption}/${serialVal}/${drawingVal}`,
+    {}, // ✅ empty body
+    httpOptions // ✅ correct place
+  );
+}
 
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
