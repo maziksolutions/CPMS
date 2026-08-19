@@ -485,3 +485,11 @@ tr:hover .form-check-input {
     min-height: 0 !important;
     overflow: hidden !important;
 }
+
+:host ::ng-deep .p-custom-table .p-datatable-tbody>tr>td {
+border: 0px solid var(--pms-input-border-color) !important;
+}
+
+:host ::ng-deep .p-custom-table  {
+border: 0px solid var(--pms-input-border-color) !important;
+}

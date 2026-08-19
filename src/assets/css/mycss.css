@@ -642,3 +642,9 @@ th {
 {
   padding: 0.3rem !important;
 } */
+
+@media (min-width: 576px) {
+    .content {
+        padding-bottom: 0rem !important;
+    }
+}
