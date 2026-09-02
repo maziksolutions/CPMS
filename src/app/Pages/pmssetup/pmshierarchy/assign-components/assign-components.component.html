@@ -43,9 +43,6 @@
                                     {{PageTotal || 0}}
                                 </span>
                             </h5>
-                            <button type="button" class="btn btn-secondary border-1 text-secondary bg-transparent">
-                                <i class="fas fa-filter"></i>
-                            </button>
                         </div>
                         
                         <form [formGroup]="searchForm" class="mb-1">
@@ -117,7 +114,7 @@
                     </div>
 
                     <!-- Hidden Paginator (Functionality kept, visually streamlined) -->
-                    <div class="d-none">
+                    <div class="flex justify-content-center">
                         <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" 
                             [first]="first" [rows]="rows" [totalRecords]="PageTotal" 
                             [rowsPerPageOptions]="[200, 400, 600, 1000]">

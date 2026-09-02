@@ -19,7 +19,7 @@ declare let Swal: any, $: any;
     providers: [DialogService]
 })
 export class ComponentMachineryComponent implements OnInit{
-ComponentId: any; searchForm: FormGroup;selection: any[];
+ComponentId: any; searchForm: FormGroup;selection: any[];componentForm: FormGroup; 
   Id: any;  rows: number = 200;rights: RightsModel; dataSource: any[];
 pageNumber: number = 0;  flag; PageTotal: number=0;vessels:any[];
 first: number = 0;singleComponentWithVesselsForm: FormGroup;
@@ -64,7 +64,9 @@ this.searchForm = this.fb.group({
       vesselIds:[''],
       componentIds:[''],
     });
-
+this.componentForm = this.fb.group({
+macComponentId: [0],
+});
 
     
   this.loadRights();
@@ -73,6 +75,7 @@ this.searchForm = this.fb.group({
 
 }
  get sfm() { return this.searchForm.controls };
+ get fm() { return this.componentForm.controls };
  get scvfm() { return this.singleComponentWithVesselsForm.controls };
 
   loadRights() {
@@ -117,6 +120,25 @@ loadData(status: number) {
         }
       });
   }
+
+addVersion(id){
+const formData = new FormData();
+this.componentForm.controls.macComponentId.setValue(id);
+formData.append('data', JSON.stringify(this.componentForm.value));
+  this.machineryService.AddComponentMachineryVersion(formData)
+      .subscribe(data => {
+        if (data.message == "updated") {
+          this.swal.success('Version added successfully.');
+          this.loadData(0);
+        }
+        else {
+          (error) => {
+            //  this.loader.stop();
+          }
+        }
+      });
+}
+
  DeleteData() {
     var message = ""
     var title = "";

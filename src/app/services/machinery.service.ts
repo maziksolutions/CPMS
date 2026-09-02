@@ -50,7 +50,10 @@ AddComponentMachinery(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addComponentMachinery', formData)
       .pipe(catchError(this.handleError));
   }
-
+AddComponentMachineryVersion(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addComponentMachineryVersion', formData)
+      .pipe(catchError(this.handleError));
+  }
  AddComponentWithVessels(formData: FormData, vesselIds: string,saveChildData:boolean): Observable<any> {
  return this.httpClient.post<any>(`${this.linkurl}addComponentWithVessels?vesselIds=${vesselIds}&SaveChildData=${saveChildData}`,
     formData).pipe(catchError(this.handleError));

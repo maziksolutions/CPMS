@@ -397,8 +397,7 @@ modifiycolumnList: any[];
       this.sfm.sortField.setValue(this.sortField || '');
       this.sfm.sortOrder.setValue(this.sortOrder === 1 ? 'asc' : 'desc');
       this.ngxUiLoaderService.start();
-      this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())
-        .subscribe((response) => {debugger
+      this.shipmasterService.GetCompletedWorkOrderList(this.searchForm.getRawValue())        .subscribe((response) => {
           this.flag = status;
           this.SearchPagination = 'No';
           this.SimplePagination = 'Yes';

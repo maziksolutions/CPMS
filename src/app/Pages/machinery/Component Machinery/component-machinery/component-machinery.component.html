@@ -117,6 +117,7 @@
                   <p-sortIcon field="isAutoSaved"></p-sortIcon>
                 </div>      
               </th>
+              <th style="width: 80px; text-align: center;">Version</th>
               <!-- <th style="width: 8%; !important"></th> -->
             </tr>
           </ng-template>
@@ -157,6 +158,30 @@
 </span>
 </button>
             </td> -->
+
+<td class="text-center">
+  <!-- Parent condition: makerName aur modelNo dono hone zaroori hain -->
+  <ng-container *ngIf="data.makerName && data.modelNo">
+    
+    <!-- 1. Agar version null, undefined, '' ya 0 hai -> Add Button dikhao -->
+    <button *ngIf="!data.version || data.version == 0" 
+            type="button" 
+            class="btn btn-sm btn-outline-primary" 
+            pTooltip="Add Version" 
+            tooltipPosition="bottom"
+            (click)="addVersion(data.macComponentId)">
+      <i class="fas fa-plus-circle"></i>
+    </button>
+
+    <!-- 2. Agar version me value mojood hai aur vo 0 nahi hai -> Version text dikhao -->
+    <span *ngIf="data.version && data.version != 0" 
+          class="badge bg-info text-dark">
+      {{ data.version }}
+    </span>
+
+  </ng-container>
+</td>
+
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
