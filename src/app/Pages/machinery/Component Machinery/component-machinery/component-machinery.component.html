@@ -89,6 +89,13 @@
                   <p-sortIcon field="makerName"></p-sortIcon>
                 </div>      
               </th>
+              <th pSortableColumn="modelNo" pResizableColumn >
+                <div class="p-d-flex p-jc-between p-ai-center">
+                    Model No.
+                  <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+                  <p-sortIcon field="modelNo"></p-sortIcon>
+                </div>      
+              </th>
               <th pSortableColumn="libraryComponentName" pResizableColumn >
                 <div class="p-d-flex p-jc-between p-ai-center">
                     Library Component
@@ -135,6 +142,9 @@
             </td>
             <td>
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.makerName | titlecase}}</span> 
+            </td>
+            <td>
+                <span [ngClass]="{'red':data.isDeleted==true}">{{data.modelNo | titlecase}}</span> 
             </td>
             <td>
                 <span [ngClass]="{'red':data.isDeleted==true}">{{data.libraryComponentName | titlecase}}</span> 
