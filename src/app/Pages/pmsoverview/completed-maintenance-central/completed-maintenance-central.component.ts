@@ -76,8 +76,8 @@ WorkOrderId: any; searchForm: FormGroup; page: number = 1; VesselId: any; vessel
 
 displayDialog: boolean = false;
   HeaderName: string[] = ['VesselName', 'Job Number', 'Maintenance', 'Component', 'Parent Component', 'Planned Date', 'Frequency & Interval', 'Responsibility', 'Completion Date', 'Maintenance Type','Current Counter'];
-modifiycolumnList: any[];
-
+modifiycolumnList: any[];showAttachmentSection: boolean = false;procedureAttachments: any[] = [];
+attachmentTotal: number = 0;
   constructor(private shipmasterService: ShipmasterService, private exportExcelService: ExportExcelService, private fb: FormBuilder, private router: Router, private swal: SwalToastService, private pmsGroupService: PmsgroupService,
     private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private userManagementService: UserManagementService, private hierarchyService: PMSHierarchyService, private unitmasterService: UnitmasterService, private ngxUiLoaderService: NgxUiLoaderService, private typemasterService: TypemasterService,public vesselLevelService:VesselLevelService,public machineryService:MachineryService) { }
   ngOnInit(): void {
@@ -794,12 +794,22 @@ modifiycolumnList: any[];
       .subscribe((response) => {
         if (response.status) {
           this.MaintenanceForecast = response.data;
-
           this.JobCritical = response.data?.isCritical;
           this.CriticalToggle = response.data?.isCritical;
 
           // if (response.data.safetyProcedure != null && response.data.safetyProcedure != '') {
+this.operationalProcedure = response.data.operationalProcedureId.split(',');  
+           if (this.operationalProcedure && this.operationalProcedure.length > 0) {
+            const opIds = this.operationalProcedure
+              .map((id: any) => id.trim())
+              .filter((id: any) => id)
+              .join(',');
 
+            if (opIds) {
+              this.procedureAttachments = []; 
+              this.loadProcedureAttachments(opIds); 
+            }
+          } 
           //   var SafetyProcedure = response.data.safetyProcedure.split(',');
           //   this.SafetyProcedureData = this.ProcedureData.filter(x => SafetyProcedure.includes(x.procedureId.toString())).map(x => x.description).join(',').replace(/\//g, ' ').split('*');
           this.SafetyProcedureData = response.data?.safetyProcedure.replace(/\//g, ' ').split('*');
@@ -831,7 +841,19 @@ modifiycolumnList: any[];
         }
       })
   }
-
+ loadProcedureAttachments(tablePkeyIds: string) {
+    this.vesselLevelService.GetattachmentByOperationalProcedure(tablePkeyIds).subscribe(
+      (res: any) => {
+        if (res && res.status) {
+          this.procedureAttachments = res.data;
+          this.attachmentTotal = this.procedureAttachments.length;
+        }
+      },
+      (error) => {
+        console.error("Error fetching attachments:", error);
+      }
+    );
+  }
   getCode(str) {
     if (str != null && str != undefined) {
       let newString = str.substring(str.length - 3);
@@ -1440,5 +1462,7 @@ isColumnVisible(columnName: string): boolean {
   }
 
 //#endregion
-
+onView() {
+    this.showAttachmentSection = !this.showAttachmentSection;
+  }
 }
