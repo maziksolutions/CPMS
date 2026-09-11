@@ -33,6 +33,7 @@ import { CountersComponent } from './counters/counters.component';
 import { AddCounterDetailComponent } from './counters/add-counter-detail/add-counter-detail.component';
 import { JobCompletionCentralComponent } from './job-completion-central/job-completion-central.component';
 import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
+import { CompletedMaintenanceCentralComponent } from './completed-maintenance-central/completed-maintenance-central.component';
 const routes: Routes = [
   {
     path: '', component: SiteLayoutComponent,
@@ -41,7 +42,7 @@ const routes: Routes = [
       { path: 'addcounters/:id/:vesselId/:vesselGroupId', component: AddCounterDetailComponent, canActivate: [Guard] },
       { path: 'counterUpdate/:id/:vesselId/:vesselGroupId', component: CounterUpdateComponent, canActivate: [Guard] },
       { path: 'addCounterUpdate/:id/:vesselId/:vesselGroupId', component: AddCounterUpdateComponent, canActivate: [Guard] },
-      { path: 'completedMaintenances', component: CompletedMaintenancesComponent, canActivate: [Guard] },
+      { path: 'completedMaintenances', component: CompletedMaintenanceCentralComponent, canActivate: [Guard] },
       { path: 'maintenanceForecast', component: MaintenanceForecastComponent, canActivate: [Guard] },
       { path: 'defect/:id', component: DefectComponent, canActivate: [Guard] },
       { path: 'FileExplorer', component: FileExplorerComponent, canActivate: [Guard] },

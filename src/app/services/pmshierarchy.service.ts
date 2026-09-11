@@ -233,6 +233,12 @@ moveComponent(model: any): Observable<boolean> {
       &PageSize=${formData.pageSize}&Status=${formData.status}&VesselId=${vesselId}&FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}
       &Type=${formData.type}&Excel=${formData.excel}&MakerId=${formData.makerId}`, httpOptions);
   }
+   GetShipPmslistByMakerCentral(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsCentralByMakerId?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${formData.status}&VesselId=${vesselId}&FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}
+      &Type=${formData.type}&Excel=${formData.excel}&MakerId=${formData.makerId}`, httpOptions);
+  }
   GetShipPmsComponentyId(id): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getShipPmsComponentId/' + id, httpOptions)
       .pipe(catchError(this.handleError));

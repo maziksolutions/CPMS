@@ -73,6 +73,7 @@ import { JobCompletionCentralComponent } from './job-completion-central/job-comp
 import { MaintenanceDetailsComponent } from './maintenance-details/maintenance-details.component';
 import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
 import { SidebarModule } from 'primeng/sidebar';
+import { CompletedMaintenanceCentralComponent } from './completed-maintenance-central/completed-maintenance-central.component';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -113,6 +114,7 @@ import { SidebarModule } from 'primeng/sidebar';
     MaintenanceDetailsComponent,
     PmsOverviewComponent,
     PMSOverviewCentralComponent,
+    CompletedMaintenanceCentralComponent,
   ],
   imports: [
     CommonModule,

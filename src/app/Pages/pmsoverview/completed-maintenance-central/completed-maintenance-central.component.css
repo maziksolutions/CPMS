@@ -1,0 +1,53 @@
+.card-header
+{padding:5px !important}
+
+
+:host .settings-panel {
+    max-width: 30rem !important;
+}
+label{
+    font-weight: 600 !important;
+}
+/* 
+.modal.show .modal-dialog {    
+    max-height: 80vh !important;
+    overflow-y: scroll;
+} */
+.offcanvas-end
+  {
+   min-width: 37% !important;
+  }
+ ::ng-deep #items .p-datatable .p-datatable-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+#divSaf span::after{
+    content: "\a";
+    white-space: pre;
+}
+#divOp span::after{
+    content: "\a";
+    white-space: pre;
+}
+#divOp label
+{
+    margin-bottom: 0 !important;
+}
+#divSaf label
+{
+    margin-bottom: 0 !important;
+}
+  .modal-xl
+  {
+    max-width: 95% !important;
+  }
+/* .modal-dialog{
+  overflow-y: none !important;
+} */
+
+
+.red
+  {
+    color:#f54141 !important;
+  }
+  

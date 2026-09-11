@@ -344,6 +344,28 @@ getjobCompletionbyid(id): Observable<any> {
   
 //#endregion
 
+//#region  Completed Jobs
+
+GetCompletedWorkOrderList(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}CompletedWorkOrderListBySP?PageNumber=${formData.pageNumber}
+      &FromDate=${formData.fromDate}&ToDate=${formData.toDate}&PageSize=${formData.pageSize}&Status=${formData.status}&Type=${formData.type}&KeyWord=${formData.keyword}&VesselId=${vesselId}&FleetId=${formData.fleetId}&Excel=${formData.excel}&SortField=${formData.sortField}&SortOrder=${formData.sortOrder}`, httpOptions);
+  }
+
+  getWorkOrderdetail(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getWorkOrderdetail/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+    EditWorkOrder(formData): Observable<any> {
+    return this.httpClient.post<any>(`${this.linkurl}editWorkOrder`, formData);
+  }
+    getWorkOrder(id): Observable<any> {
+      return this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id, httpOptions)
+        .pipe(catchError(this.handleError));
+    }
+//#endregion
+
 getMachineryComponentsByMacId(macId): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByMacId/${macId}`, httpOptions);
 }
