@@ -1847,7 +1847,6 @@ export class AddDefectManagementComponent implements OnInit {
 
   //#region Add Requisition
   addLinkDef() {
-    debugger
     if (this.DefectId > 0) {
       const reqId = this.requisitionNo.requisitionId
       const reqNo = this.requisitionNo.documentHeader
@@ -1953,7 +1952,6 @@ export class AddDefectManagementComponent implements OnInit {
     const site = this.targetLoc === 'Office' ? 'Shore' : 'Ship'
     this.shipmasterService.getUserRoleMap(site).subscribe({
       next: (res) => {
-        debugger
         const userIdNum = parseInt(this.userId);
         const user = res.find(i => i.userId === userIdNum);
         if (user) {
@@ -2028,5 +2026,30 @@ export class AddDefectManagementComponent implements OnInit {
       this.swal.error('Defect item not found...')
     }
   }
+
+getMaxDate(item: any): string {
+  if (!item || !item.targetDate) return '';
+  let limitDate = new Date();
+
+  if (item.isSignificant || item.isCritical) {
+    if (item.identifiedDate) {
+      limitDate = new Date(item.identifiedDate);
+      limitDate.setDate(limitDate.getDate() + 60);
+    } else {
+      limitDate = new Date(item.targetDate);
+      limitDate.setDate(limitDate.getDate() + 30);
+    }
+  } else {
+    limitDate = new Date(item.targetDate);
+    limitDate.setDate(limitDate.getDate() + 90);
+  }
+  const yyyy = limitDate.getFullYear();
+  const mm = String(limitDate.getMonth() + 1).padStart(2, '0');
+  const dd = String(limitDate.getDate()).padStart(2, '0');
+
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+
   //#endregion  
 }

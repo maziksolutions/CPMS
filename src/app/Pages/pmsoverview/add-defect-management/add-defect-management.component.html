@@ -1467,7 +1467,7 @@
                     <td>{{this.targetDate |date:'dd-MMM-yyyy'}} </td>
                     <td *ngIf="this.isPostponeDefect!=1 && this.defectStatus!='Closed'">
                       <input type="date" style="width: 100%;" id='{{"defectPostponeDate"+this.DefectId}}'
-                        class="form-control form-small abcd" onkeydown="return false;" />
+                        class="form-control form-small abcd" [max]="getMaxDate(defectData)" onkeydown="return false;" />
                       <!-- <span *ngIf="item.isPostpone==1 || item.defectStatus=='Closed'">Not allowed for this Defect.</span> -->
                     </td>
 
