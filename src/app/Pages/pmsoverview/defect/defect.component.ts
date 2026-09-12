@@ -25,6 +25,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { VesselLevelService } from 'src/app/services/vessel-level.service';
 //1.5.2024
 
 // import { Title } from '@angular/platform-browser';
@@ -181,19 +182,19 @@ export class DefectComponent {
   OverdueDefect: any;
   overdueDefectCount: any;
   InProgresDefect: any;
-  inProgresDefectCount: any;
+  inProgresDefectCount: any;PageTotalGDCList: number = 0;
   completedDefectCount: number = 0; criticalOpenDefect: number = 0; criticalCloseDefectCount: number = 0; criticalOverdueDefectCount: number = 0; criticalCompletedDefectCount: number = 0;
   significantOpenDefect: number = 0; significantCloseDefectCount: number = 0; significantCompletedDefectCount: number = 0;
   dataSourceDefectPostpone: any[];
   postReasons: any;
 
   first: number = 0;
-  posponeUsers: any;
+  posponeUsers: any;dataSourceGuaranteeDefectClaim: any[];
 displayDialog: boolean = false;
   HeaderName: string[] = ['VesselName', 'Reference', 'Status', 'Defect Category', 'Defect Classification', 'Reason/Cause', 'Ship Component', 'BDD', 'Identified Date', 'Target Date','Rectified Date','Assigned To','Shore Assistence Required'];
   modifiycolumnList: any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
-    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService) {
+    private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService,public vesselLevelService:VesselLevelService,) {
   }
   ngOnDestroy() {
     $('#defect').removeClass('active');
@@ -356,7 +357,13 @@ displayDialog: boolean = false;
       this.fillattachmenttype();
       this.loadUser();
     }
-
+else if (tab == 'tab7') {
+      this.selectionDefect = [];
+      this.loadReasonMasterofDefect();
+      this.loadUsers();
+      this.loadGDCData(0);
+      this.loadDefectModifyColumn();
+    }
   }
 
   loadRights() {
@@ -1813,6 +1820,258 @@ isColumnVisible(columnName: string): boolean {
   }
 //#endregion
 
+//#region  Tab 3
 
+ loadGDCData(status: number) {
+
+    if (this.Id != '0') {
+      this.defectForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
+      this.pageNumber = this.dfm.pageNumber.value;
+      this.rows = this.dfm.pageSize.value;
+      this.Id = '0';
+      this.defectForm.controls.excel.setValue('False');
+      this.defectForm.controls.type.setValue('Defect');
+    }
+
+
+    this.selectionDefect = [];
+    this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
+    this.defectForm.controls.pageSize.setValue(this.rowsDefect);
+    //this.defectForm.controls.rights.setValue(this.showHiddenRights);
+    if (localStorage.getItem('searchVessel')) {
+      this.defectForm.controls.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.dfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.defectForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.defectForm.controls.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.defectForm.controls.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    }
+    this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    this.defectForm.controls.excel.setValue('False');
+    this.defectForm.controls.type.setValue('Defect');
+    localStorage.setItem('searchData', JSON.stringify(this.defectForm.getRawValue()))
+    this.ngxUiLoaderService.start();
+    const formData = this.defectForm.value;
+    this.vesselLevelService.getGuaranteeDefectClaimList(formData)
+      .subscribe(response => {
+        this.defectFlag = status;
+        this.dataSourceGuaranteeDefectClaim = response.data;
+        this.UnReadCount = response.data.filter(x => x.isRead == false);
+        //  alert(this.UnReadCount)
+        this.PageTotalGDCList = response.total.total;
+        this.PageTotalDefect = this.UnReadCount.length;
+
+        if (response.total == 0) {
+          this.first = -1;
+        }
+
+        this.openDefectCount = response.total.openDefect;
+        this.closeDefectCount = response.total.closeDefectCount;
+        this.overdueDefectCount = response.total.overdueDefectCount;
+        this.completedDefectCount = response.total.completedDefectCount;
+        this.totalDefectCount = response.total.totalDefectCount;
+
+        this.criticalOpenDefect = response.total.criticalOpenDefect;
+        this.criticalCloseDefectCount = response.total.criticalCloseDefectCount;
+        this.criticalOverdueDefectCount = response.total.criticalOverdueDefectCount;
+        this.criticalCompletedDefectCount = response.total.criticalCompletedDefectCount;
+        this.totalCriticalDefectCount = response.total.totalCriticalDefectCount;
+
+        this.significantOpenDefect = response.total.significantOpenDefect;
+        this.significantCloseDefectCount = response.total.significantCloseDefectCount;
+        this.significantCompletedDefectCount = response.total.significantCompletedDefectCount;
+        this.totalsignificantDefectCount = response.total.totalSignificantDefectCount;
+        this.significantOverdueCount = response.total.significantOverdueCount;
+        this.ngxUiLoaderService.stop();
+      });
+    this.ngxUiLoaderService.stop();
+  }
+
+    generateGDCExcelDefect() {
+
+    this.selectionDefect = [];
+    this.defectForm.controls.pageNumber.setValue(this.pageNumberDefect);
+    this.defectForm.controls.pageSize.setValue(this.rowsDefect);
+
+    this.defectForm.controls.excel.setValue('True');
+
+    if (localStorage.getItem('searchVessel')) {
+      this.defectForm.controls.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.sfm.vesselId.setValue(localStorage.getItem('searchVessel') as string);
+      this.VesselId = localStorage.getItem('searchVessel');
+    }
+    if (localStorage.getItem('searchFleet')) {
+
+      this.defectForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));
+      this.FleetId = localStorage.getItem('searchFleet');
+    }
+    if (this.targetLoc == 'Vessel') {
+      this.VesselId = environment.vesselId;
+      this.defectForm.controls.vesselId.setValue(environment.vesselId);
+    }
+    else {
+      this.defectForm.controls.vesselId.setValue(this.VesselId == null ? 0 : this.VesselId);
+    }
+    this.defectForm.controls.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
+    // this.defectForm.controls.excel.setValue('False');
+    this.vesselLevelService.getGuaranteeDefectClaimList(this.defectForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+
+          this.exportAsXLSXGDC(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSXGDC(data: any[]): void {
+    this.excelName = 'Guarantee Defect Claim';
+    if (this.defectForm.controls.significant.value == 'Significant') {
+      this.excelName = 'Guarantee Defect Claim (Significants)';
+    }
+    if (this.defectForm.controls.significant.value == 'Critical') {
+      this.excelName = 'Guarantee Defect Claim (Criticals)';
+    }
+    if (this.defectForm.controls.significant.value == 'Both') {
+      this.excelName = 'Guarantee Defect Claim (Significants & Criticals)';
+    }
+
+    if (this.defectForm.controls.dueStatus.value == 'OverDue') {
+      this.excelName = 'Guarantee Defect Claim (OverDue)';
+    }
+    if (this.defectForm.controls.dueStatus.value == 'Not OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Not OverDue)';
+    }
+
+    if (this.defectForm.controls.significant.value == 'Significant' && this.defectForm.controls.dueStatus.value == 'OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Significants & OverDue)';
+    }
+    if (this.defectForm.controls.significant.value == 'Critical' && this.defectForm.controls.dueStatus.value == 'OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Criticals & OverDue)';
+    }
+    if (this.defectForm.controls.significant.value == 'Both' && this.defectForm.controls.dueStatus.value == 'OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Significants & Criticals , OverDue)';
+    }
+
+    if (this.defectForm.controls.significant.value == 'Significant' && this.defectForm.controls.dueStatus.value == 'Not OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Significants & Not OverDue)';
+    }
+    if (this.defectForm.controls.significant.value == 'Critical' && this.defectForm.controls.dueStatus.value == 'Not OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Criticals & Not OverDue)';
+    }
+    if (this.defectForm.controls.significant.value == 'Both' && this.defectForm.controls.dueStatus.value == 'Not OverDue') {
+      this.excelName = 'Guarantee Defect Claim (Significants & Criticals , Not OverDue)';
+    }
+
+
+
+    data = data.map(item => ({
+      VesselName: item.vesselName, DefectNumber: item.defectNumber, Description: item.defectDescription, Reason: item.reasonName,
+      ShipComponent: item.shipComponentName, Category: item.categoryName, DefectType: item.defectType,
+      DefectSeverity: item.defectSeverity, IdentifiedDate: moment(new Date(item.identifiedDate)).format("DD-MMM-YYYY"), TargetDate: moment(new Date(item.targetDate)).format("DD-MMM-YYYY"),
+      RectifiedDate: moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY") !== '01-Jan-1970' ? moment(new Date(item.rectifiedDate)).format("DD-MMM-YYYY") : '', JobAssignedOn: item.jobAssignedType, JobAssignedTo: item.roleName, ShoreAssistenceRequired: item.shoreAssistenceRequired, Status: item.defectStatus,
+
+
+    }))
+    data.forEach((item) => {
+
+      delete item.defectId, delete item.isDeleted, delete item.vesselId
+    })
+    this.exportExcelService.exportAsExcelFile(data, this.excelName, this.excelName);
+    this.ngxUiLoaderService.stop();
+  }
+
+   UnArchiveGDCData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+
+    const numSelected = this.dataSourceGuaranteeDefectClaim.filter((val) => this.selectionDefect?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.UnArchiveDefectData(numSelected).subscribe(result => {
+            this.selectionDefect = [];
+            this.swal.success(message);
+            this.loadGDCData(this.defectFlag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+  }
+
+   DeleteGDCData() {
+    var message = ""
+    var title = "";
+
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSourceGuaranteeDefectClaim.filter((val) => this.selectionDefect?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.shipmasterService.archiveDefect(numSelected).subscribe(result => {
+            this.selectionDefect = [];
+            this.swal.success(message);
+            this.loadGDCData(this.defectFlag);
+          })
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+  }
+    applyGDCFilter() {
+    //this.page = 1; 
+    this.pageNumberDefect = 0;
+    this.first = 0;
+    this.loadGDCData(this.defectFlag);
+  }
+
+  clearGDCSearchInput() {
+    this.defectForm.controls.keyword.setValue('');
+    this.applyGDCFilter();
+  }
+  loadGDCDataToStatus(value: number) {
+    this.pageNumberDefect = 0;
+    this.first = 0;
+    this.loadGDCData(value);
+  }
+
+  //#endregion
 }
 

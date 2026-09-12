@@ -388,7 +388,11 @@ copyCounterComponents( fromVessel: number,toVessel: number, copyOption: string, 
     httpOptions // ✅ correct place
   );
 }
-
+getGuaranteeDefectClaimList(formData: any): Observable<any> {
+    formData.vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any>(this.linkurl + 'GuaranteeDefectClaimPaginate', { params: formData })
+      .pipe(catchError(this.handleError));
+  }
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
       console.error('An error occurred:', error.error.message);

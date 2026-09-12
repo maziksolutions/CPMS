@@ -108,6 +108,8 @@
                 pTooltip="UnRead Defects" tooltipPosition="bottom">({{this.PageTotalDefect}})</span></a></li>
           <li class="nav-item"><a class="nav-link" id="tablink6" (click)="tabSelect('tab6')" data-bs-toggle="tab"
               href="#tab6" role="tab" aria-selected="false">Postpone Defects</a></li>
+               <li class="nav-item"><a class="nav-link" id="tablink7" (click)="tabSelect('tab7')" data-bs-toggle="tab"
+              href="#tab7" role="tab" aria-selected="false">Guarantee Claim Defect</a></li>
         </ul>
         <div class="tab-content border-top py-3" id="myTabContent">
 
@@ -772,6 +774,420 @@
                 (onPageChange)="onPageChangeDefectPostpone($event)" [rows]="rowsDefect"
                 [totalRecords]="this.postponeDefectPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
             </div>
+          </div>
+          <div class="tab-pane fade " id="tab7" role="tabpanel">
+
+            <div class="card px-3 py-2 mb-1 bg-400">
+              <div class="position-relative">
+                <div class="row">
+                  <div *ngIf="this.activeTab=='tab7'" class="col-lg-12">
+                    <div class="form-inline float-end">
+                      <form [formGroup]="defectForm">
+
+                        <select class="form-control form-small form-select m-r-5" formControlName="significant"
+                          (change)="loadGDCData($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="All">All</option>
+                          <option value="Significant">Significant</option>
+                          <option value="Critical">Critical</option>
+                          <option value="Both">Both</option>
+                        </select>
+
+                        <select class="form-control form-small form-select m-r-5" formControlName="defectStatus"
+                          (change)="loadGDCData($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="All">All</option>
+                          <option value="Open">Open</option>
+                          <option value="Closed">Closed</option>
+                          <option value="Completed">Completed</option>
+                        </select>
+                        <select class="form-control form-small form-select m-r-5" formControlName="dueStatus"
+                          (change)="loadGDCData($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="All">All</option>
+                          <option value="OverDue">OverDue</option>
+                          <option value="Not OverDue">Not OverDue</option>
+                        </select>
+                        <select class="form-control form-small form-select m-r-5" #docStatusDef formControlName="status"
+                          (change)="loadGDCDataToStatus($any($event.target).value)" style="width: 160px;">
+                          <option selected="" value="0">Active Data</option>
+                          <option value="1">Archive Data</option>
+                          <option value="2">All Data</option>
+                        </select>
+
+                        <input type="text" class="form-control form-small" formControlName="keyword"
+                          (keydown.enter)="applyGDCFilter()" placeholder="Search"
+                          style="border-top-right-radius: 0; border-bottom-right-radius: 0px" #searchInput>
+                        <button class="btn btn-primary form-small m-r-3" pTooltip="Search" tooltipPosition="bottom"
+                          (click)="applyGDCFilter()"
+                          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i
+                            class="fa fa-search" aria-hidden="true"></i></button>
+
+
+                        <button class="btn btn-primary form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                          data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+                          (click)="clearGDCSearchInput()" aria-label=""><i
+                            class="fa fa-solid fa-eraser"></i></button>
+                        <a class="btn btn-primary postpone m-r-3" href="javascript:void(0)"
+                          (click)="openModalPostponeDefect()" pTooltip="Postpone Defect" tooltipPosition="bottom"
+                          type="button" data-bs-toggle="modal" aria-expanded="false"><i
+                            class="fa fa-calendar-times"></i></a>
+
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='0' || docStatusDef.value=='2'"
+                          class="btn btn-danger form-small m-r-3" type="button" data-bs-toggle="tooltip"
+                          (click)="DeleteGDCData()" data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom"
+                          aria-label=""><i class="fas fa-trash text-white"></i></a>
+
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='1'" class="btn btn-primary m-r-5"
+                          type="button" data-bs-toggle="tooltip" (click)="UnArchiveGDCData()" data-bs-placement="top"
+                          pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash-restore text-white"></i></a>
+
+                        <a *ngIf="rights?.deleteRight && docStatusDef.value=='2'" class="btn btn-primary m-r-5 "
+                          type="button" data-bs-toggle="tooltip" (click)="UnArchiveGDCData()" data-bs-placement="top"
+                          pTooltip="UnArchive" tooltipPosition="bottom" aria-label=""><i
+                            class="fas fa-trash-restore text-white"></i></a>
+
+
+                        <a class="btn bg-light  m-r-5" style="color: green; border: 1px solid #ccc;" type="button"
+                          data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+                          (click)="generateGDCExcelDefect()" aria-label=""><i class="fas fa-file-excel"></i></a>
+
+                        <a class="px-1 m-r-5 btn btn-primary" tooltipPosition="bottom" pTooltip="Modify Column"
+                                  (click)="showDialog()"><i class="fas fa-columns"></i></a>
+
+
+                        <button class="accordion-btn collapsed btn btn-secondary m-r-5" type="button"
+                          data-bs-toggle="collapse" data-bs-target="#collapseTile" aria-expanded="true"
+                          aria-controls="collapseTile" pTooltip="Defect Statistics" tooltipPosition="bottom"><i
+                            class="fas fa-chart-line"></i></button>
+                       
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="accordion-collapse collapse mb-3 mt-4" id="collapseTile" aria-labelledby="heading12"
+              data-bs-parent="#accordionExampless">
+              <div class="accordion-body p-0">
+                <div class="row g-3 mb-1">
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Defect Details
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                              style="font-size: 10px !important;"> Open: {{openDefectCount}}</span> &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 10px !important;">Closed: {{closeDefectCount}}</span>
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 10px !important; ">Completed: {{completedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Critical Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalCriticalDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                              style="font-size: 10px !important;"> Open: {{criticalOpenDefect}}</span>
+                            &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 10px !important;">Closed: {{criticalCloseDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 10px !important; ">Completed: {{criticalCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Significant Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{totalsignificantDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-warning fw-normal" 
+                              style="font-size: 10px !important;"> Open: {{significantOpenDefect}}</span>
+                            &nbsp;
+                            <span class="badge rounded-pill badge-soft-success fw-normal"
+                              style="font-size: 10px !important;">Closed: {{significantCloseDefectCount}}</span>&nbsp;
+                            <span class="badge rounded-pill badge-soft-info fw-normal float-end"
+                              style="font-size: 10px !important; ">Completed: {{significantCompletedDefectCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div class="col-sm-6 col-md-3">
+                    <div class="card">
+                      <div class="bg-holder bg-card"
+                        style="background-image:url(assets/img/icons/spot-illustrations/corner-1.png);"> </div>
+                      <div class="card-body">
+                        <div class="row flex-between-center">
+                          <div class="col d-md-flex d-lg-block flex-between-center">
+                            <h6 class="mb-md-0 mb-lg-2 w-100">Overdue Defect
+                              <span class="fs-3 fw-normal text-700 float-end"> {{overdueDefectCount}}</span>
+                            </h6>
+                          </div>
+                        </div>
+                        <div class="row flex-between-center">
+                          <div class="col-auto w-100">
+                            <span class="badge rounded-pill badge-soft-danger fw-normal" style="font-size: 10px !important; "> Critical:
+                              {{criticalOverdueDefectCount}}</span> &nbsp;
+
+                            <span class="badge rounded-pill badge-soft-danger fw-normal float-end"
+                              style="font-size: 10px !important; ">Significant:
+                              {{significantOverdueCount}}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <p-table #tblDefects [value]="dataSourceGuaranteeDefectClaim" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 355px)" dataKey="defectId" [resizableColumns]="true" [rows]="200"
+              responsiveLayout="stack" styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+              [(selection)]="selectionDefect">
+
+              <ng-template pTemplate="header">
+                <tr>
+                  <th style="min-width:120px !important;" rowspan="2">
+                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                  </th>
+
+                  <th pSortableColumn="vesselName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('VesselName')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Vessel Name
+                      <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="vesselName"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="defectNumber" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Reference')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Reference
+                      <p-columnFilter type="text" field="defectNumber" display="menu"></p-columnFilter>
+                      <p-sortIcon field="defectNumber"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="defectStatus" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Status')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Status
+                      <p-columnFilter type="text" field="defectStatus" display="menu"></p-columnFilter>
+                      <p-sortIcon field="defectStatus"></p-sortIcon>
+                    </div>
+                  </th>
+
+
+                  <th pSortableColumn="categoryName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Defect Category')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Defect Category
+                      <p-columnFilter type="text" field="categoryName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="categoryName"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="defectClassification" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Defect Classification')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Defect Classification
+                      <p-columnFilter type="text" field="defectClassification" display="menu"></p-columnFilter>
+                      <p-sortIcon field="defectClassification"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="reasonName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Reason/Cause')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Reason/Cause
+                      <p-columnFilter type="text" field="reasonName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="reasonName"></p-sortIcon>
+                    </div>
+                  </th>
+
+                  <th pSortableColumn="shipComponentName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Ship Component')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Ship Component
+                      <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="shipComponentName"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="defectDescription" pResizableColumn pTooltip="Brief Description of Defect"
+                    tooltipPosition="bottom" rowspan="2" *ngIf="isColumnVisible('BDD')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      BDD
+                      <p-columnFilter type="text" field="defectDescription" display="menu"></p-columnFilter>
+                      <p-sortIcon field="defectDescription"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="identifiedDate" pResizableColumn *ngIf="isColumnVisible('Identified Date')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Identified Date
+                      <p-columnFilter type="text" field="identifiedDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="identifiedDate"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="targetDate" pResizableColumn *ngIf="isColumnVisible('Target Date')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Target Date
+                      <p-columnFilter type="text" field="targetDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="targetDate"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="rectifiedDate" pResizableColumn *ngIf="isColumnVisible('Rectified Date')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Rectified Date
+                      <p-columnFilter type="text" field="rectifiedDate" display="menu"></p-columnFilter>
+                      <p-sortIcon field="rectifiedDate"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="roleName" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Assigned To')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Assigned To
+                      <p-columnFilter type="text" field="roleName" display="menu"></p-columnFilter>
+                      <p-sortIcon field="roleName"></p-sortIcon>
+                    </div>
+                  </th>
+                  <th pSortableColumn="shoreAssistenceRequired" pResizableColumn rowspan="2" *ngIf="isColumnVisible('Shore Assistence Required')">
+                    <div class="p-d-flex p-jc-between p-ai-center">
+                      Shore Assistence Required
+                      <p-columnFilter type="text" field="shoreAssistenceRequired" display="menu"></p-columnFilter>
+                      <p-sortIcon field="shoreAssistenceRequired"></p-sortIcon>
+                    </div>
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr [ngClass]="{'bold': data.isRead==false,'highlight': DefectId == data.defectId}">
+                  <td>
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    &nbsp;
+                    <span *ngIf="data.overdueStatus==true" pTooltip="Overdue" tooltipPosition="bottom"> <i
+                        class="fas fa-clock font-12 m-r-3 overdue"></i> </span>
+
+                    <a *ngIf="data.postponeStatus=='Waiting For First Approval' || data.postponeStatus=='Waiting For Second Approval'"
+                      class="text-warning m-r-3" style="float: center;" href="javascript:void(0)"
+                      pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom" type="button"
+                      data-bs-toggle="modal" aria-expanded="false"><i class="fa fa-calendar-times"></i></a>
+
+                    <a *ngIf="data.postponeStatus=='Rejected'" class="text-danger m-r-3" style="float: center;"
+                      href="javascript:void(0)" pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom"
+                      type="button" data-bs-toggle="modal" aria-expanded="false"><i
+                        class="fa fa-calendar-times"></i></a>
+
+                    <a *ngIf="data.postponeStatus=='Approved'" class="text-success m-r-3" style="float: center;"
+                      href="javascript:void(0)" pTooltip="{{'Postpone '+data.postponeStatus}}" tooltipPosition="bottom"
+                      type="button" data-bs-toggle="modal" aria-expanded="false"><i
+                        class="fa fa-calendar-times"></i></a>
+
+                    <a *ngIf="data.isHidden==true" href="javascript:void(0);" style="color: #333; float: right;"
+                      pTooltip="Hidden Defect" tooltipPosition="bottom" class="m-r-3">
+                      <i class="fas fa-eye-slash" aria-hidden="true"></i></a>
+
+
+                    <span pTooltip="Critical Defect" *ngIf="data.isCritical==true" aria-hidden="true"
+                      tooltipPosition="bottom" class="m-r-3"> <i
+                        class="fas fa-exclamation-triangle text-warning font-12"></i> </span>
+
+                    <span *ngIf="data.isSignificant==true" aria-hidden="true" pTooltip="Significant Defect"
+                      tooltipPosition="bottom"> <i class="fas fa-exclamation-circle text-warning font-12"></i></span>
+                  </td>
+                  <td *ngIf="isColumnVisible('VesselName')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.vesselName}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('Reference')">
+                    <a [routerLink]="['/pmsOverview/addDefectManagement/'+getLink(data.defectId)+'/'+getLink(data.vesselId)]"
+                      [ngClass]="{'red':data.isDeleted==true}">
+                      {{data.defectNumber}}
+                    </a>
+                  </td>
+                  <td pTooltip="{{data.DefectStatus}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Status')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectStatus}}</span>
+                  </td>
+                  <td pTooltip="{{data.categoryName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Defect Category')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.categoryName}}</span>
+                  </td>
+
+                  <td pTooltip="{{data.defectClassification}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Defect Classification')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectClassification}}</span>
+                  </td>
+
+                  <td pTooltip="{{data.reasonName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Reason/Cause')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.reasonName}}</span>
+                  </td>
+
+                  <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom" *ngIf="isColumnVisible('Ship Component')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.shipComponentName}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('BDD')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.defectDescription}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('Identified Date')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.identifiedDate |
+                      date:'dd-MMM-yyyy'}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('Target Date')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.targetDate | date:'dd-MMM-yyyy'}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('Rectified Date')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.rectifiedDate |
+                      date:'dd-MMM-yyyy'}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('Assigned To')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}">{{data.roleName}}</span>
+                  </td>
+                  <td *ngIf="isColumnVisible('Shore Assistence Required')">
+                    <span [ngClass]="{'redDefect':data.isDeleted==true}"> {{data.shoreAssistenceRequired}}</span>
+                  </td>
+                </tr>
+
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="7" style="text-align: center;">No Data found.</td>
+                </tr>
+              </ng-template>
+            </p-table>
+            <div class="flex justify-content-center">
+              <p-paginator (onPageChange)="onPageChangeDefect($event); onChangePage($event)"
+                [showCurrentPageReport]="true"
+                currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries"
+                [first]="first" [rows]="rows" [totalRecords]="this.PageTotalGDCList"
+                [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+            </div>
+
           </div>
         </div>
       </div>
