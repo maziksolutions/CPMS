@@ -393,6 +393,11 @@ getGuaranteeDefectClaimList(formData: any): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'GuaranteeDefectClaimPaginate', { params: formData })
       .pipe(catchError(this.handleError));
   }
+  downloadWorkorderReport(WorkOrderId: number): Observable<Blob> {
+    return this.httpClient.get(`${this.linkurl}download-workorder-report/${WorkOrderId}`, {
+      responseType: 'blob'
+    });
+  }
 private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
       console.error('An error occurred:', error.error.message);

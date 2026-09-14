@@ -1465,4 +1465,26 @@ isColumnVisible(columnName: string): boolean {
 onView() {
     this.showAttachmentSection = !this.showAttachmentSection;
   }
+   onDownloadReport(WorkOrderId) {
+    if (!WorkOrderId) {
+      this.swal.warning("Invalid WorkOrderId. Cannot download report.");
+      return;
+    }
+    this.ngxUiLoaderService.start();
+    this.vesselLevelService.downloadWorkorderReport(WorkOrderId).subscribe({
+      next: (blob: Blob) => {
+        const fileURL = window.URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = fileURL;
+        anchor.download = 'PMS_Job_Report.pdf'; 
+        anchor.click();
+        window.URL.revokeObjectURL(fileURL);
+        this.ngxUiLoaderService.stop();
+      },
+      error: (err) => {
+        console.error('PDF download failed', err);
+        this.ngxUiLoaderService.stop();
+      }
+    });
+  }
 }

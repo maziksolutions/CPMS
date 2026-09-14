@@ -165,6 +165,9 @@
       <ng-template pTemplate="body" let-data>
         <tr>
           <td>
+            <a type="button" class="text-danger font-medium-1 shadow-sm me-2" (click)="onDownloadReport(data.workOrderId)" >
+                    <i class="fas fa-file-pdf"></i>
+             </a>
             <a class="px-2 font-medium-1 m-r-5" href="javascript:void(0)" pTooltip="View Detail"
               tooltipPosition="bottom" type="button" (click)="openModal(data.workOrderId)" data-bs-toggle="modal"
               aria-expanded="false"><i class="fa fa-folder-open"></i></a>
