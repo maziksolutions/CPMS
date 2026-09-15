@@ -1331,6 +1331,23 @@
           <label class="form-check-label text-bold-600" for="">Closed as Overdue</label>
         </div>
       </div>
+      <div class="row g-3 mb-3">
+        <div class="col-sm">
+          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="UnPlanned"
+            formControlName="unPlanned">
+          <label class="form-check-label " for="">UnPlanned</label>
+        </div>
+         <div class="col-sm">
+          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="Breakdown"
+            formControlName="breakdown">
+          <label class="form-check-label " for="">Breakdown</label>
+        </div>
+         <div class="col-sm">
+          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="historyAttachments"
+            formControlName="historyAttachments">
+          <label class="form-check-label " for="">Only With Attachments</label>
+        </div>        
+      </div>
       <hr>
       <div class="row g-3 mb-3">
         <div class="col-sm">

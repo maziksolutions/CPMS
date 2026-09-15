@@ -18,6 +18,8 @@ import { ActivatedRoute } from '@angular/router';
 import * as moment from 'moment';
 
 import { saveAs } from 'file-saver';
+import { DialogService } from 'primeng/dynamicdialog';
+import { MaintenanceDetailsComponent } from '../maintenance-details/maintenance-details.component';
 declare let  Swal, $: any;
 @Component({
   selector: 'app-pms-overview',
@@ -110,7 +112,7 @@ export class PmsOverviewComponent implements OnInit {
   checkFlag: boolean = false; sepTotal: number = 0;copyCounterComponentForm: FormGroup;toVessels:any;fromVessels:any;
   selectedOption: string | null = null; vesselsName: any;vesselss: any;
   constructor(private swal: SwalToastService, private pmsService: PmsgroupService, private fb: FormBuilder,
-    private unitmasterService: UnitmasterService,
+    private unitmasterService: UnitmasterService,public dialog: DialogService,
     private pmsHierarchyService: PMSHierarchyService,
     private typemasterService: TypemasterService, private shipmasterService: ShipmasterService, private vesselManagementService: VesselManagementService, private exportExcelService: ExportExcelService, private userManagementService: UserManagementService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService
   ) { }
@@ -1354,15 +1356,35 @@ loadShipComponentList(id, type) {
       })
   }
 
-  openMaintenance(id) {
- const element = document.getElementById('dispatch4');
-    if (element && element.classList.contains('show')) {
-      element.classList.remove('show');
-    }
+//   openMaintenance(id) {
+//  const element = document.getElementById('dispatch4');
+//     if (element && element.classList.contains('show')) {
+//       element.classList.remove('show');
+//     }
 
-    $("#openMaintenance").modal('show');
-    this.loadComponentJobLinkById(id);
+//     $("#openMaintenance").modal('show');
+//     this.loadComponentJobLinkById(id);
+//   }
+
+
+openMaintenance(id: any) {
+    const dialogRef = this.dialog.open(MaintenanceDetailsComponent, {
+      header: ' ', 
+      showHeader: true, 
+      closable: false,
+      width: '95%', 
+      styleClass: 'outside-scroll-dialog', 
+      contentStyle: { "overflow": "visible", "padding": "1rem" },
+      dismissableMask: true,
+      baseZIndex: 10000,
+      data: { ShipComponentJobLinkId: id }
+    });
+
+    dialogRef.onClose.subscribe((result) => {
+      if (result === 'success') {}
+    });
   }
+
   closeMaintenance() {
     $("#openMaintenance").modal('hide');
   }

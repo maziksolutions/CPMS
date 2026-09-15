@@ -19,6 +19,9 @@
                 <span class="text-muted">Job Code: <span class="text-primary">{{MaintenanceForecast?.jobCode}}</span></span>
             </div>
             <div class="ms-3">
+                 <button type="button" class="btn btn-primary form-small shadow-sm me-2" (click)="onDownloadReport(MaintenanceForecast?.shipComponentJobLinkId)" >
+                    <i class="fas fa-file-pdf"></i>
+                </button>
                 <button type="button" class="btn btn-danger form-small shadow-sm" (click)="closeModal()" title="Close">
                     <i class="fas fa-times"></i>
                 </button>

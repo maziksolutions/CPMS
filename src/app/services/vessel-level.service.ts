@@ -364,6 +364,13 @@ GetCompletedWorkOrderList(formData): Observable<any> {
       return this.httpClient.get<any>(this.linkurl + 'getWorkOrder/' + id, httpOptions)
         .pipe(catchError(this.handleError));
     }
+
+MaintenanceHistorySearch(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}MaintenanceHistorySearchBySP?VesselIds=${vesselId}&FleetId=${formData.fleetId}&ComponentIds=${formData.componentIds}&ResponsibilitySearch=${formData.responsibilitySearch}&JobTypeId=${formData.jobTypeId}&JobGroupId=${formData.jobGroupId}&FrequencyType=${formData.frequencyType}&Frequency=${formData.frequency}&FromDate=${formData.fromDate}&ToDate=${formData.toDate}&ComponentCritical=${formData.componentCritical}&MaintenanceCritical=${formData.maintenanceCritical}&ClosedAsOverdue=${formData.closedAsOverdue}&FilterType=${formData.filterType}&PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&ColumnName=${formData.columnName}&SearchText=${formData.searchText}&Excel=${formData.excel}&UnPlanned=${formData.unPlanned}&Breakdown=${formData.breakdown}&HistoryAttachments=${formData.historyAttachments}`, httpOptions);
+  }
+
+
 //#endregion
 
 getMachineryComponentsByMacId(macId): Observable<any> {  
@@ -395,6 +402,11 @@ getGuaranteeDefectClaimList(formData: any): Observable<any> {
   }
   downloadWorkorderReport(WorkOrderId: number): Observable<Blob> {
     return this.httpClient.get(`${this.linkurl}download-workorder-report/${WorkOrderId}`, {
+      responseType: 'blob'
+    });
+  }
+  downloadJobReport(ShipComponentJobLinkId: number): Observable<Blob> {
+    return this.httpClient.get(`${this.linkurl}download-job-report/${ShipComponentJobLinkId}`, {
       responseType: 'blob'
     });
   }

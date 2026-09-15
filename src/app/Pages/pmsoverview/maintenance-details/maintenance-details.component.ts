@@ -6,6 +6,7 @@ import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { environment } from 'src/environments/environment';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 declare let Swal, $: any;
 @Component({
   selector: 'app-maintenance-details',
@@ -30,7 +31,7 @@ export class MaintenanceDetailsComponent implements OnInit {
   constructor(
     @Optional() public config: DynamicDialogConfig, 
     @Optional() public ref: DynamicDialogRef,       
-    
+    private ngxUiLoaderService: NgxUiLoaderService,
     private shipmasterService: ShipmasterService,private swal: SwalToastService, private vesselLevelService: VesselLevelService
   ) { }
 
@@ -54,17 +55,7 @@ export class MaintenanceDetailsComponent implements OnInit {
           // this.ProcedureReferenceData = response.data?.procedureReference?.replace(/\//g, ' ').split('*');
           // this.DocumentReferenceData = response.data?.scheduleReference?.replace(/\//g, ' ').split('*');
 
-          this.SafetyProcedureData = response.data?.safetyProcedure.replace(/\//g, ' ').split('*');
-          this.OperationalProcedureData = response.data?.operationalProcedure.replace(/\//g, ' ').split('*');
-
-          this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');          
-          this.DocumentReferenceData = response.data?.documentReference.replace(/\//g, ' ').split('*');
-
-
-
            this.operationalProcedure = response.data.operationalProcedureId.split(',');    
-
-
            if (this.operationalProcedure && this.operationalProcedure.length > 0) {
             const opIds = this.operationalProcedure
               .map((id: any) => id.trim())
@@ -76,6 +67,13 @@ export class MaintenanceDetailsComponent implements OnInit {
               this.loadProcedureAttachments(opIds); 
             }
           } 
+          // this.SafetyProcedureData = response.data?.safetyProcedure.replace(/\//g, ' ').split('*');
+          // this.OperationalProcedureData = response.data?.operationalProcedure.replace(/\//g, ' ').split('*');
+
+          // this.ProcedureReferenceData = response.data?.procedureReference.replace(/\//g, ' ').split('*');          
+          // this.DocumentReferenceData = response.data?.documentReference.replace(/\//g, ' ').split('*');
+
+
         }
         else {
           this.MaintenanceForecast = null;
@@ -129,5 +127,26 @@ export class MaintenanceDetailsComponent implements OnInit {
     }
     $('.tooltip').remove();
   }
-
+onDownloadReport(ShipComponentJobLinkId) {
+    if (!ShipComponentJobLinkId) {
+      this.swal.warning("Invalid Job ID. Cannot download report.");
+      return;
+    }
+    this.ngxUiLoaderService.start();
+    this.vesselLevelService.downloadJobReport(ShipComponentJobLinkId).subscribe({
+      next: (blob: Blob) => {
+        const fileURL = window.URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = fileURL;
+        anchor.download = 'PMS_Job_Report.pdf'; 
+        anchor.click();
+        window.URL.revokeObjectURL(fileURL);
+        this.ngxUiLoaderService.stop();
+      },
+      error: (err) => {
+        console.error('PDF download failed', err);
+        this.ngxUiLoaderService.stop();
+      }
+    });
+  }
 }

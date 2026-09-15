@@ -73,8 +73,9 @@ WorkOrderId: any; searchForm: FormGroup; page: number = 1; VesselId: any; vessel
 
   searchFormAttachment: FormGroup;
   selectedStatus: number = 0;
-
-displayDialog: boolean = false;
+UnPlanned: boolean = false;
+  Breakdown: boolean = false;
+displayDialog: boolean = false;historyAttachments: boolean = false; 
   HeaderName: string[] = ['VesselName', 'Job Number', 'Maintenance', 'Component', 'Parent Component', 'Planned Date', 'Frequency & Interval', 'Responsibility', 'Completion Date', 'Maintenance Type','Current Counter'];
 modifiycolumnList: any[];showAttachmentSection: boolean = false;procedureAttachments: any[] = [];
 attachmentTotal: number = 0;
@@ -146,6 +147,9 @@ attachmentTotal: number = 0;
       columnName: [''],
       searchText: [''],
       excel: [''],
+      unPlanned: [''],
+    breakdown: [''],
+    historyAttachments: ['']
     });
 
     this.dropdownComponentSetting = {
@@ -591,7 +595,7 @@ attachmentTotal: number = 0;
     this.msfm.responsibilitySearch.setValue(this.selectResponsibilityDirect.join(','));
     this.msfm.excel.setValue('False');
     this.ngxUiLoaderService.start();
-    this.shipmasterService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
+    this.vesselLevelService.MaintenanceHistorySearch(this.maintenanceHistorySearchForm.value)
       .subscribe((response) => {
         this.SearchPagination = 'Yes';
         this.SimplePagination = 'No';
