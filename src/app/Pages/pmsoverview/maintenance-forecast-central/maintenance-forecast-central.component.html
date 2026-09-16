@@ -3409,6 +3409,36 @@ data-bs-toggle="modal" aria-expanded="false"> {{data.jobCode}}</a>
           </fieldset>
         </div>
       </div>
+      <div class="row g-3 mb-3">
+        <div class="col-sm mt-5">
+          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="cms"
+            formControlName="cms">
+          <label class="form-check-label text-bold-600 " for="">Show All CMS Linked Data</label>
+        </div>
+         <div class="col-sm mt-5">
+          <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox" [(ngModel)]="operationalAttachments"
+            formControlName="operationalAttachments">
+          <label class="form-check-label text-bold-600 " for="">Only With Attachments</label>
+        </div>
+        <div class="col-sm">
+          <fieldset class="form-group mb-0">
+            <label for="" class="m-b-5">CMS Id</label>
+
+            <p-autoComplete formControlName="cmsId" [minLength]="3" placeholder="Search CMS Id"
+              styleClass="d-block dropdownwithset" [suggestions]="selected" (completeMethod)="search($event)">
+
+              <ng-template let-item pTemplate="item">
+                <div class="flex align-items-center gap-2" style="font-size: 0.75rem;">
+                  <div>
+                    {{ item }}
+                  </div>
+                </div>
+              </ng-template>
+
+            </p-autoComplete>
+          </fieldset>
+        </div>
+      </div>
       <div class="row g-3 mb-2">
         <div class="col-sm">
           <input class="form-check-input float-none m-l-0 m-r-5" id="" type="checkbox"

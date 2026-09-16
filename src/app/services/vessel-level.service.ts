@@ -223,6 +223,11 @@ GetJobPostponeDetailById(id): Observable<any> {
  GetattachmentByOperationalProcedure(tablePkeyIds: string): Observable<any> {
     return this.httpClient.get<any>(`${this.linkurl}GetAttachmentsByTablePkeyIds?tablePkeyIds=${tablePkeyIds}`);
   }
+
+loadMaintenanceDirectCMSIddata(vesselId: number, query: string) {
+  return this.httpClient.get<string[]>(`${this.linkurl}searchMaintenanceDirectCMSID/${vesselId}/${query}`, httpOptions);
+}
+
 //#endregion
 
 //#region  Maintenance Forecast Calendar View

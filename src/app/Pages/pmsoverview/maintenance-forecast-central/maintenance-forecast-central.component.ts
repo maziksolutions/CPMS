@@ -102,8 +102,8 @@ SimplePagination: string;
   flagDefectPostpone;
   attachmentfrm: FormGroup; defectAttachmentfrm: FormGroup; jobAttachmentfrm: FormGroup;
   //#region  Select Component
-Next:any;
-  selectComponent: string[] = [];
+Next:any;operationalAttachments: boolean = false;
+  selectComponent: string[] = [];cms: boolean = false;
   selectDirectComponent: string[] = [];
   selectWorkOrderComponent: string[] = [];
   selectPostponeComponent: string[] = [];
@@ -279,7 +279,7 @@ selectedDate:any;
 firstTab1: number = 0;firstTab2: number = 0;firstTab3: number = 0;firstTab4: number = 0;
 selectAll: boolean = false;
 checkedJobPlanSourceCalender: any[] = [];
-  postUsers: any;
+  postUsers: any;selected:any[];
   constructor(private router: Router, private route: ActivatedRoute, private exportExcelService: ExportExcelService, private pmsGroupService: PmsgroupService, private unitmasterService: UnitmasterService, private fb: FormBuilder, private shipmasterService: ShipmasterService,
     private typemasterService: TypemasterService, private swal: SwalToastService, private userManagementService: UserManagementService, private vesselManagementService: VesselManagementService, private hierarchyService: PMSHierarchyService, private authStatusService: AuthStatusService, private ngxUiLoaderService: NgxUiLoaderService, private datePipe : DatePipe,private vesselLevelService: VesselLevelService,public dialog: DialogService) {
   }
@@ -417,7 +417,10 @@ checkedJobPlanSourceCalender: any[] = [];
       responsibilityIds: [''],
       excel: [''],
       frequency:[''],
-      type:['']
+      type:[''],
+      cmsId:[''],
+      cms:[],
+      operationalAttachments:['']
     });
 
     this.MaintenanceToPlanSearchForm = this.fb.group({
@@ -4572,4 +4575,19 @@ document.querySelector('.p-checkbox .p-checkbox-box')?.classList.remove('p-check
   }
   this.selectAllMtoP = this.selection.length === this.dataJobSource.filter(r => r.jobStatus !== 'Planned').length;
 }
+
+search($event: any) {
+   const vesselId = this.searchForm.controls.vesselId.value;
+   if (vesselId=='0') {
+    this.swal.error('Please select vessel');
+    return;
+  }
+  this.vesselLevelService.loadMaintenanceDirectCMSIddata(vesselId, $event.query).subscribe(
+    (response) => {
+      this.selected = response; 
+    }
+  );
+}
+
+
 }
