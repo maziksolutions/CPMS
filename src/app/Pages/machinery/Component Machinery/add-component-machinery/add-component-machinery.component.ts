@@ -41,7 +41,7 @@ dropdownSafetyProcedureSetting: { singleSelection: boolean; idField: string; tex
 dropdownOperationalProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];selectDocumentReference: string[] = [];
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
-  selectedProcedureReference: string[] = [];
+  selectedProcedureReference: string[] = [];originalJobData: any = {};
   dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitService: UnitmasterService, private typeService: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
@@ -178,6 +178,7 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
       operationalProcedureIds:[''],
       scheduleReferenceIds:[''],
       procedureReferenceIds:[''],
+      overriddenColumns: ['']
     });
 
     this.spareLinkForm = this.fb.group({
@@ -892,6 +893,64 @@ let formValues = this.JobLinkForm.value;
     formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
     formValues.procedureReferenceIds = this.selectedProcedureReference.join(',');
 
+
+
+
+if (this.JobLinkForm.controls.componentJobLinkMachineryId.value > 0) {
+      const ignoredControls = ['componentJobLinkMachineryId', 'macComponentId', 'searchvalue', 'overriddenColumns'];
+      const changedColumns: string[] = [];
+
+      // Backend table mapping ke liye mapping dictionary
+      const columnMapping: { [key: string]: string } = {
+        libMaintenanceId: 'LibMaintenanceId',
+        frequency: 'Frequency',
+        frequencyType: 'FrequencyType',
+        alternateFrequency: 'AlternateFrequency',
+        alternateFrequencyType: 'AlternateFrequencyType',
+        responsibilityId: 'ResponsibilityId',
+        isCritical: 'IsCritical',
+        cmsId: 'CMSId',
+        initialFrequency: 'InitialFrequency',
+        permitToWork: 'PermitToWork',
+        isPhotoMandatory: 'IsPhotoMandatory',
+        companyApproval: 'CompanyApproval',
+        techForm: 'TechForm',
+        moc: 'MOC',
+        isUnitBased: 'IsUnitBased',
+        isConditionBased: 'IsConditionBased',
+        riskAssessment: 'RiskAssessment',
+        safetyChecklist: 'SafetyChecklist',
+        windowStart: 'WindowStart',
+        windowEnd: 'WindowEnd',
+        includeWindowAfter: 'IncludeWindowAfter',
+        safetyProcedureIds: 'SafetyProcedureIds',
+        operationalProcedureIds: 'OperationalProcedureIds',
+        scheduleReferenceIds: 'ScheduleReferenceIds',
+        procedureReferenceIds: 'ProcedureReferenceIds'
+      };
+
+      Object.keys(columnMapping).forEach(key => {
+        if (!ignoredControls.includes(key)) {
+          let origVal = this.originalJobData[key] ?? '';
+          let currVal = formValues[key] ?? '';
+
+          // Number ya boolean type normalize karke compare karein
+          if (String(origVal).trim() !== String(currVal).trim()) {
+            changedColumns.push(columnMapping[key]);
+          }
+        }
+      });
+
+      formValues.overriddenColumns = changedColumns.join(',');
+      this.JobLinkForm.controls.overriddenColumns.setValue(formValues.overriddenColumns);
+    }
+
+
+
+
+
+
+
 const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     // this.shipmasterService.AddShipMaintenanceMaster(fmdata)
@@ -901,7 +960,7 @@ const fmdata = new FormData();
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
             this.loader.stop();
-            this.clearLink();
+            this.clearLink(); 
             this.closeJobModal();
             this.loadJobLink(this.jobFlag);
           }
@@ -1029,8 +1088,8 @@ loadSafetyProcedure() {
           this.JobLinkForm.controls['searchvalue'].disable();
           this.getJobName(response.data.libMaintenanceId);
           this.pkey = response.data.componentJobLinkMachineryId;
-
-
+let original = { ...this.JobLinkForm.getRawValue() };
+this.originalJobData = JSON.parse(JSON.stringify(original));
           // Safety Procedure Patch
          var objSafety = [];
           this.selectSafetyProc = [];
@@ -1100,6 +1159,7 @@ loadSafetyProcedure() {
 
   closeJob() {
     this.JobLinkForm.reset();
+    this.originalJobData = {};
     this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
     this.jlfm.macComponentId.setValue('');
     this.jlfm.libMaintenanceId.setValue('0');
@@ -1116,6 +1176,7 @@ loadSafetyProcedure() {
     this.jlfm.companyApproval.setValue('');
     this.jlfm.techForm.setValue('');
     this.jlfm.moc.setValue('');
+    this.jlfm.overriddenColumns.setValue('');
     this.jlfm.isUnitBased.setValue('');
     this.jlfm.isConditionBased.setValue('');
     this.jlfm.riskAssessment.setValue('');
