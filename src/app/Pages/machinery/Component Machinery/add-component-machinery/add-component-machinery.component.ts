@@ -41,7 +41,7 @@ dropdownSafetyProcedureSetting: { singleSelection: boolean; idField: string; tex
 dropdownOperationalProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];selectDocumentReference: string[] = [];
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
-  selectedProcedureReference: string[] = [];originalJobData: any = {};
+  selectedProcedureReference: string[] = [];originalJobData: any = {};isFieldDisabled: { [key: string]: boolean } = {};
   dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitService: UnitmasterService, private typeService: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
@@ -783,6 +783,8 @@ this.dropdownProcedureReferenceSetting = {
   }
 openJobModal(){
      this.closeJob();
+     this.JobLinkForm.enable();
+  this.isFieldDisabled = {};
 }
   DeleteJobLink() {
     var message = ""
@@ -886,8 +888,8 @@ openJobModal(){
     this.loader.start();
     if (this.ComponentId > 0) {
       this.JobLinkForm.controls.macComponentId.setValue(this.ComponentId);
-
-let formValues = this.JobLinkForm.value;
+let formValues = this.JobLinkForm.getRawValue();
+// let formValues = this.JobLinkForm.value;
     formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
     formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
     formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
@@ -1088,6 +1090,7 @@ loadSafetyProcedure() {
           this.JobLinkForm.controls['searchvalue'].disable();
           this.getJobName(response.data.libMaintenanceId);
           this.pkey = response.data.componentJobLinkMachineryId;
+          // this.applyOverriddenDisabledFields(response.data.overriddenColumns);
 let original = { ...this.JobLinkForm.getRawValue() };
 this.originalJobData = JSON.parse(JSON.stringify(original));
           // Safety Procedure Patch
@@ -1160,6 +1163,8 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
   closeJob() {
     this.JobLinkForm.reset();
     this.originalJobData = {};
+    this.JobLinkForm.enable();
+    this.isFieldDisabled = {};
     this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
     this.jlfm.macComponentId.setValue('');
     this.jlfm.libMaintenanceId.setValue('0');
@@ -1584,4 +1589,68 @@ this.machineryService.GetComponentLibNameCode(id)
         }
 })
 }
+
+applyOverriddenDisabledFields(overriddenColumnsStr: string) {
+  // 1. Pehle saare controls ko enable karke flags reset karein
+  this.JobLinkForm.enable();
+  this.isFieldDisabled = {};
+
+  // searchvalue hamesha disabled rehta hai edit mode me
+  this.JobLinkForm.controls['searchvalue'].disable();
+
+  if (!overriddenColumnsStr || overriddenColumnsStr.trim() === '') {
+    return;
+  }
+
+  // Column Name (C#) -> FormControl Name (Angular) mapping
+  const columnToControlMap: { [key: string]: string } = {
+    'LibMaintenanceId': 'libMaintenanceId',
+    'Frequency': 'frequency',
+    'FrequencyType': 'frequencyType',
+    'AlternateFrequency': 'alternateFrequency',
+    'AlternateFrequencyType': 'alternateFrequencyType',
+    'ResponsibilityId': 'responsibilityId',
+    'CMSId': 'cmsId',
+    'WindowStart': 'windowStart',
+    'WindowEnd': 'windowEnd',
+    'IsCritical': 'isCritical',
+    'SafetyProcedureIds': 'safetyProcedureIds',
+    'OperationalProcedureIds': 'operationalProcedureIds',
+    'ScheduleReferenceIds': 'scheduleReferenceIds',
+    'ProcedureReferenceIds': 'procedureReferenceIds',
+    'InitialFrequency': 'initialFrequency',
+    'PermitToWork': 'permitToWork',
+    'IsPhotoMandatory': 'isPhotoMandatory',
+    'CompanyApproval': 'companyApproval',
+    'TechForm': 'techForm',
+    'MOC': 'moc',
+    'IsUnitBased': 'isUnitBased',
+    'IsConditionBased': 'isConditionBased',
+    'RiskAssessment': 'riskAssessment',
+    'SafetyChecklist': 'safetyChecklist',
+    'IncludeWindowAfter': 'includeWindowAfter'
+  };
+
+  const overriddenCols = overriddenColumnsStr
+    .split(',')
+    .map(x => x.trim().toLowerCase());
+
+  Object.keys(columnToControlMap).forEach(col => {
+    if (overriddenCols.includes(col.toLowerCase())) {
+      const formControlName = columnToControlMap[col];
+
+      // Reactive form control disable karein
+      if (this.JobLinkForm.controls[formControlName]) {
+        this.JobLinkForm.controls[formControlName].disable();
+      }
+
+      // Template dropdowns ke liye flag true karein
+      this.isFieldDisabled[formControlName] = true;
+    }
+  });
+}
+
+
+
+
 }

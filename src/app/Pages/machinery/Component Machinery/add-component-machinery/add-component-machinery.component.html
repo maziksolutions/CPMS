@@ -1072,7 +1072,7 @@
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Frequency</label>
                   <input type="number" formControlName="frequency" class="form-control form-small"
-                    placeholder="Frequency" min="0">
+                    placeholder="Frequency" min="0" [disabled]="isFieldDisabled['frequency']">
                 </fieldset>
               </div>
               <!-- <div class="col">
@@ -1085,7 +1085,7 @@
               <div class="col">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Frequency Type</label>
-                  <select class="form-control form-small form-select" id="" formControlName="frequencyType">
+                  <select class="form-control form-small form-select" id="" formControlName="frequencyType"  [disabled]="isFieldDisabled['frequencyType']">
                     <option value="">NA</option>
                     <option>Weekly</option>
                     <option>Monthly</option>
@@ -1099,7 +1099,7 @@
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Alternate Frequency</label>
                   <input type="number" formControlName="alternateFrequency" class="form-control form-small"
-                    placeholder="Alternate Frequency" min="0">
+                    placeholder="Alternate Frequency" min="0" [disabled]="isFieldDisabled['alternateFrequency']">
                 </fieldset>
               </div>
               <!-- <div class="col">
@@ -1112,7 +1112,7 @@
               <div class="col">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Alternate Frequency Type</label>
-                  <select class="form-control form-small form-select" formControlName="alternateFrequencyType">
+                  <select class="form-control form-small form-select" formControlName="alternateFrequencyType" [disabled]="isFieldDisabled['alternateFrequencyType']">
                     <option value="">NA</option>
                     <option>Hourly</option>
                   </select>
@@ -1126,7 +1126,7 @@
                   <div class="dropdownwithset">
                     <p-dropdown [options]="responsibilities" optionLabel="positionName" dataKey="userPositionId"
                       [filter]="true" [showClear]="true" optionValue="userPositionId" formControlName="responsibilityId"
-                      filterBy="positionName" placeholder="Select Responsibility">
+                      filterBy="positionName" placeholder="Select Responsibility" [disabled]="isFieldDisabled['responsibilityId']">
                       <ng-template pTemplate="responsibilities" let-selectedOption>
                         <div class="flex align-items-center gap-2">
                           <div>{{ selectedOption.positionName }}</div>
@@ -1144,26 +1144,26 @@
               <div class="col">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">CMS Id</label>
-                  <input type="text" formControlName="cmsId" class="form-control form-small" placeholder="CMS Id">
+                  <input type="text" formControlName="cmsId" class="form-control form-small" placeholder="CMS Id" [disabled]="isFieldDisabled['cmsId']">
                 </fieldset>
               </div>
               <div class="col">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Window Period Start</label>
-                  <input type="text" formControlName="windowStart" class="form-control form-small">
+                  <input type="text" formControlName="windowStart" class="form-control form-small"  [disabled]="isFieldDisabled['windowStart']">
                 </fieldset>
               </div>
               <div class="col">
                 <fieldset class="form-group mb-0">
                   <label for="" class="m-b-5">Window Period End</label>
-                  <input type="text" formControlName="windowEnd" class="form-control form-small">
+                  <input type="text" formControlName="windowEnd" class="form-control form-small" [disabled]="isFieldDisabled['windowEnd']">
                 </fieldset>
               </div>
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch p-l-0">
                     <label class="m-b-5">Critical</label><br>
-                    <input class="form-check-input float-none m-l-0" formControlName="isCritical" id="" type="checkbox">
+                    <input class="form-check-input float-none m-l-0" formControlName="isCritical" id="" type="checkbox" [disabled]="isFieldDisabled['isCritical']">
                   </div>
                 </div>
               </div>
@@ -1191,7 +1191,7 @@
                   </div> -->
                   <ng-multiselect-dropdown placeholder="Select Safety Procedure" [ngModelOptions]="{standalone: true}"
                         [(ngModel)]="selectSafetyProc" [data]="safetyProcedureData" class="multiselect-dropdown" [settings]="dropdownSafetyProcedureSetting" (onSelect)="onSafetyProcedureSelect($event)"
-                        (onSelectAll)="onProcedureSafetySelectAll($event)" 
+                        (onSelectAll)="onProcedureSafetySelectAll($event)" [disabled]="isFieldDisabled['safetyProcedureIds']"
                         (onDeSelect)="onProcedureSafetyDeSelect($event)"
                         (onDeSelectAll)="onProcedureSafetyDeSelectAll($event)">
                         </ng-multiselect-dropdown>
@@ -1217,7 +1217,7 @@
                     </p-dropdown> -->
 
                      <ng-multiselect-dropdown placeholder="Select Operational Procedure" [ngModelOptions]="{standalone: true}" 
-                        [data]="operationalProcData" class="multiselect-dropdown"
+                        [data]="operationalProcData" class="multiselect-dropdown" [disabled]="isFieldDisabled['operationalProcedureIds']"
                         [(ngModel)]="selectOperationalProc" [settings]="dropdownOperationalProcedureSetting" (onSelect)="onOperationalProcedureSelect($event)"
                         (onSelectAll)="onProcedureOperationalSelectAll($event)"
                         (onDeSelect)="onProcedureOperationalDeSelect($event)"
@@ -1247,7 +1247,7 @@
                     </p-dropdown> -->
 
                      <ng-multiselect-dropdown placeholder="Select Schedule Reference" [ngModelOptions]="{standalone: true}"
-                        [data]="documentReferenceData" class="multiselect-dropdown"
+                        [data]="documentReferenceData" class="multiselect-dropdown" [disabled]="isFieldDisabled['scheduleReferenceIds']"
                         [(ngModel)]="selectDocumentReference" [settings]="dropdownDocumentReferenceSetting" (onSelect)="onDocumentReferenceSelect($event)" 
                         (onSelectAll)="onDocumentReferenceSelectAll($event)"
                         (onDeSelect)="onDocumentReferenceDeSelect($event)"
@@ -1277,7 +1277,7 @@
                     </p-dropdown> -->
 
                     <ng-multiselect-dropdown placeholder="Select Procedure Reference" [ngModelOptions]="{standalone: true}"
-                        [data]="procedureReferenceData" class="multiselect-dropdown"
+                        [data]="procedureReferenceData" class="multiselect-dropdown" [disabled]="isFieldDisabled['procedureReferenceIds']"
                         [(ngModel)]="selectProcedureReference" [settings]="dropdownProcedureReferenceSetting" (onSelect)="onProcedureReferenceSelect($event)" 
                         (onSelectAll)="onProcedureReferenceSelectAll($event)"
                         (onDeSelect)="onProcedureReferenceDeSelect($event)"
@@ -1293,7 +1293,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="initialFrequency" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="initialFrequency" id="" type="checkbox" [disabled]="isFieldDisabled['initialFrequency']">
                     <label class="form-check-label text-bold-600" for="">Initial Frequency</label>
 
                   </div>
@@ -1302,7 +1302,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="permitToWork" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="permitToWork" id="" type="checkbox"  [disabled]="isFieldDisabled['permitToWork']">
                     <label class="form-check-label text-bold-600" for="">Permit To Work</label>
 
                   </div>
@@ -1311,7 +1311,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="isPhotoMandatory" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="isPhotoMandatory" id="" type="checkbox"  [disabled]="isFieldDisabled['isPhotoMandatory']">
                     <label class="form-check-label text-bold-600" for="">Photo Mandatory</label>
 
                   </div>
@@ -1320,7 +1320,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="companyApproval" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="companyApproval" id="" type="checkbox"  [disabled]="isFieldDisabled['companyApproval']">
                     <label class="form-check-label text-bold-600" for="">Company Approval</label>
 
                   </div>
@@ -1329,7 +1329,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="techForm" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="techForm" id="" type="checkbox"  [disabled]="isFieldDisabled['techForm']">
                     <label class="form-check-label text-bold-600" for="">Tech Form</label>
 
                   </div>
@@ -1340,7 +1340,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="moc" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="moc" id="" type="checkbox" [disabled]="isFieldDisabled['moc']">
                     <label class="form-check-label text-bold-600" for="">MOC</label>
 
                   </div>
@@ -1349,7 +1349,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="isUnitBased" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="isUnitBased" id="" type="checkbox"  [disabled]="isFieldDisabled['isUnitBased']">
                     <label class="form-check-label text-bold-600" for="">Unit Based</label>
 
                   </div>
@@ -1358,7 +1358,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="isConditionBased" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="isConditionBased" id="" type="checkbox"  [disabled]="isFieldDisabled['isConditionBased']">
                     <label class="form-check-label text-bold-600" for="">Condition Based</label>
 
                   </div>
@@ -1367,7 +1367,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="riskAssessment" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="riskAssessment" id="" type="checkbox"  [disabled]="isFieldDisabled['riskAssessment']">
                     <label class="form-check-label text-bold-600" for="">Risk Assessment</label>
 
                   </div>
@@ -1376,7 +1376,7 @@
               <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="safetyChecklist" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="safetyChecklist" id="" type="checkbox"  [disabled]="isFieldDisabled['safetyChecklist']">
                     <label class="form-check-label text-bold-600" for="">Safety Checklist</label>
 
                   </div>
@@ -1387,7 +1387,7 @@
                <div class="col">
                 <div class="form-group mb-0">
                   <div class="form-check form-switch">
-                    <input class="form-check-input" formControlName="includeWindowAfter" id="" type="checkbox">
+                    <input class="form-check-input" formControlName="includeWindowAfter" id="" type="checkbox"  [disabled]="isFieldDisabled['includeWindowAfter']">
                     <label class="form-check-label text-bold-600" for="">Include Window After</label>
 
                   </div>

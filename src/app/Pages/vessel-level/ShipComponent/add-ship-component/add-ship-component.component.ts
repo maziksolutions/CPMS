@@ -39,7 +39,10 @@ dropdownSafetyProcedureSetting: { singleSelection: boolean; idField: string; tex
 dropdownOperationalProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];selectDocumentReference: string[] = [];
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
-  selectedProcedureReference: string[] = [];
+  selectedProcedureReference: string[] = [];originalJobData: any = {};
+isFieldDisabled: { [key: string]: boolean } = {};
+
+
   dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,
      private exportExcelService: ExportExcelService, private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private vesselManagementService: VesselManagementService,private shipmasterService: ShipmasterService ,private machineryService: MachineryService,private userManagementService: UserManagementService,private typeService: TypemasterService,private libraryService: LibraryService, ) { }
@@ -152,6 +155,7 @@ this.JobEditForm = this.fb.group({
       operationalProcedureIds:[''],
       scheduleReferenceIds:[''],
       procedureReferenceIds:[''],
+      overriddenColumns: ['']
 });
 
 this.SpareEditForm = this.fb.group({
@@ -660,6 +664,17 @@ UpdateMaintenanceData(id) {
           if (response.data.estScheduleDate != null && response.data.estScheduleDate != undefined)
             this.JobEditForm.controls.estScheduleDate.setValue(response.data.estScheduleDate.split("T")[0]);
 
+let original = { ...this.JobEditForm.getRawValue() };
+        original.safetyProcedureIds = this.selectedSafetyProc.join(',');
+        original.operationalProcedureIds = this.selectedOperationalProc.join(',');
+        original.scheduleReferenceIds = this.selectedDocumentReference.join(',');
+        original.procedureReferenceIds = this.selectedProcedureReference.join(',');
+        this.originalJobData = JSON.parse(JSON.stringify(original));
+
+        // Disable fields jo already overridden hain
+        this.applyOverriddenDisabledFields(response.data.overriddenColumns);
+
+
         // Safety Procedure Patch
          var objSafety = [];
           this.selectSafetyProc = [];
@@ -724,7 +739,16 @@ UpdateMaintenanceData(id) {
 
     onComponentJobEditSubmit() {
     this.ngxUiLoaderService.start();
-let formValues = this.JobEditForm.value;
+// let formValues = this.JobEditForm.value;
+
+
+
+let formValues = this.JobEditForm.getRawValue();
+
+
+
+
+
     formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
     formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
     formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
@@ -732,6 +756,57 @@ let formValues = this.JobEditForm.value;
 // const fmdata = new FormData();
 //     fmdata.append('data', JSON.stringify(formValues));
 
+
+// if (this.JobEditForm.controls.shipComponentJobLinkId.value > 0) {
+//     const ignoredControls = ['shipComponentJobLinkId', 'vesselId', 'shipComponentId', 'componentJobLinkId', 'jobName', 'jobCode', 'overriddenColumns'];
+//     const newlyChangedColumns: string[] = [];
+
+//     const columnMapping: { [key: string]: string } = {
+//       frequencyType: 'FrequencyType',
+//       frequency: 'Frequency',
+//       alternateFrequencyType: 'AlternateFrequencyType',
+//       alternateFrequency: 'AlternateFrequency',
+//       responsibilityId: 'ResponsibilityId',
+//       lastDoneDate: 'LastDoneDate',
+//       nextScheduleDate: 'NextScheduleDate',
+//       estScheduleDate: 'EstScheduleDate',
+//       lastCounterValue: 'LastCounterValue',
+//       remainingHours: 'RemainingHours',
+//       cmsId: 'CMSId',
+//       windowStart: 'WindowStart',
+//       windowEnd: 'WindowEnd',
+//       includeWindowAfter: 'IncludeWindowAfter',
+//       isCritical: 'IsCritical',
+//       initialFrequency: 'InitialFrequency',
+//       safetyProcedureIds: 'SafetyProcedureIds',
+//       operationalProcedureIds: 'OperationalProcedureIds',
+//       scheduleReferenceIds: 'ScheduleReferenceIds',
+//       procedureReferenceIds: 'ProcedureReferenceIds'
+//     };
+
+//     Object.keys(columnMapping).forEach(key => {
+//       if (!ignoredControls.includes(key)) {
+//         let origVal = this.originalJobData[key] ?? '';
+//         let currVal = formValues[key] ?? '';
+
+//         if (String(origVal).trim() !== String(currVal).trim()) {
+//           newlyChangedColumns.push(columnMapping[key]);
+//         }
+//       }
+//     });
+
+//     // Pehle se jo overridden columns DB se aaye the unhe retain karein
+//     let existingColumns: string[] = [];
+//     const currentDbOverridden = this.JobEditForm.controls.overriddenColumns.value;
+//     if (currentDbOverridden && currentDbOverridden.trim() !== '') {
+//       existingColumns = currentDbOverridden.split(',').map(x => x.trim());
+//     }
+
+//     // Purane aur naye columns ka unique merge
+//     const allOverridden = Array.from(new Set([...existingColumns, ...newlyChangedColumns]));
+//     formValues.overriddenColumns = allOverridden.join(',');
+//     this.JobEditForm.controls.overriddenColumns.setValue(formValues.overriddenColumns);
+//   }
 
     const formData = new FormData();
     formData.append('data', JSON.stringify(this.JobEditForm.value));
@@ -771,7 +846,11 @@ let formValues = this.JobEditForm.value;
   }
 
  closeJobEditModal() {
-    $("#editJobModal").modal('hide');
+this.JobEditForm.reset();
+  this.JobEditForm.enable();
+    this.isFieldDisabled = {};
+  this.originalJobData = {};
+   $("#editJobModal").modal('hide');
   }
 
 
@@ -1132,6 +1211,63 @@ closeSpareEditModal() {
     // this.selectedCountries.splice(0, this.selectedCountries.length);
   }
 
+//#region  Overriden Functionality
 
+applyOverriddenDisabledFields(overriddenColumnsStr: string) {
+  // 1. Pehle saare controls enable karein aur flags reset karein
+  this.JobEditForm.enable();
+  this.isFieldDisabled = {};
+
+  // Readonly fields ko hamesha disable rakhein
+  this.JobEditForm.controls['jobCode'].disable();
+  this.JobEditForm.controls['jobName'].disable();
+
+  if (!overriddenColumnsStr || overriddenColumnsStr.trim() === '') {
+    return;
+  }
+
+  // C# Table Column Name -> Angular FormControl Name mapping
+  const columnToControlMap: { [key: string]: string } = {
+    'FrequencyType': 'frequencyType',
+    'Frequency': 'frequency',
+    'AlternateFrequencyType': 'alternateFrequencyType',
+    'AlternateFrequency': 'alternateFrequency',
+    'ResponsibilityId': 'responsibilityId',
+    'LastDoneDate': 'lastDoneDate',
+    'NextScheduleDate': 'nextScheduleDate',
+    'EstScheduleDate': 'estScheduleDate',
+    'LastCounterValue': 'lastCounterValue',
+    'RemainingHours': 'remainingHours',
+    'CMSId': 'cmsId',
+    'WindowStart': 'windowStart',
+    'WindowEnd': 'windowEnd',
+    'IncludeWindowAfter': 'includeWindowAfter',
+    'IsCritical': 'isCritical',
+    'InitialFrequency': 'initialFrequency',
+    'SafetyProcedureIds': 'safetyProcedureIds',
+    'OperationalProcedureIds': 'operationalProcedureIds',
+    'ScheduleReferenceIds': 'scheduleReferenceIds',
+    'ProcedureReferenceIds': 'procedureReferenceIds'
+  };
+
+  const overriddenCols = overriddenColumnsStr
+    .split(',')
+    .map(x => x.trim().toLowerCase());
+
+  Object.keys(columnToControlMap).forEach(col => {
+    if (overriddenCols.includes(col.toLowerCase())) {
+      const formControlName = columnToControlMap[col];
+
+      if (this.JobEditForm.controls[formControlName]) {
+        this.JobEditForm.controls[formControlName].disable();
+      }
+
+      this.isFieldDisabled[formControlName] = true;
+    }
+  });
+}
+
+
+//#endregion
 
 }

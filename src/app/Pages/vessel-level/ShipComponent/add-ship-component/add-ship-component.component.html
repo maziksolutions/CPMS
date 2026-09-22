@@ -903,7 +903,7 @@
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Frequency Type</label>
-                <select class="form-control form-small form-select" id="" formControlName="frequencyType">
+                <select class="form-control form-small form-select" id="" formControlName="frequencyType" [disabled]="isFieldDisabled['frequencyType']">
                   <option value="">NA</option>
                   <option>Weekly</option>
                   <option>Monthly</option>
@@ -915,13 +915,13 @@
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Frequency</label>
                 <input type="number" formControlName="frequency" min="0" class="form-control form-small"
-                  placeholder="Frequency">
+                  placeholder="Frequency" [disabled]="isFieldDisabled['frequency']">
               </fieldset>
             </div>
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Alternate Frequency Type</label>
-                <select class="form-control form-small form-select" formControlName="alternateFrequencyType">
+                <select class="form-control form-small form-select" formControlName="alternateFrequencyType" [disabled]="isFieldDisabled['alternateFrequencyType']">
                   <option value="">NA</option>
                   <option>Hourly</option>
                 </select>
@@ -934,7 +934,7 @@
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Alternate Frequency</label>
                 <input type="number" formControlName="alternateFrequency" min="0" class="form-control form-small"
-                  placeholder="Alternate Frequency">
+                  placeholder="Alternate Frequency" [disabled]="isFieldDisabled['alternateFrequency']">
               </fieldset>
             </div>
             <div class="col-sm">
@@ -943,7 +943,7 @@
                 <div class="dropdownwithset">
                   <p-dropdown [options]="responsibilities" optionLabel="positionName" dataKey="userPositionId"
                     [filter]="true" [showClear]="true" optionValue="userPositionId" formControlName="responsibilityId"
-                    filterBy="positionName" placeholder="Select Responsibility">
+                    filterBy="positionName" placeholder="Select Responsibility"  [disabled]="isFieldDisabled['responsibilityId']">
                     <ng-template pTemplate="responsibilities" let-selectedOption>
                       <div class="flex align-items-center gap-2">
                         <div>{{ selectedOption.positionName }}</div>
@@ -965,21 +965,21 @@
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Last Done Date</label>
                 <input class="form-control datetimepicker form-small" id="datepicker" formControlName="lastDoneDate"
-                  (change)="calculateDue()" type="date" placeholder="dd/mm/yyyy">
+                  (change)="calculateDue()" type="date" placeholder="dd/mm/yyyy" [disabled]="isFieldDisabled['lastDoneDate']">
               </fieldset>
             </div>
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Next Schedule Date</label>
                 <input class="form-control datetimepicker form-small" id="datepicker" formControlName="nextScheduleDate"
-                  type="date" placeholder="dd/mm/yyyy">
+                  type="date" placeholder="dd/mm/yyyy"  [disabled]="isFieldDisabled['nextScheduleDate']">
               </fieldset>
             </div>
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Est. Schedule Date</label>
                 <input class="form-control datetimepicker form-small" id="datepicker" formControlName="estScheduleDate"
-                  type="date" placeholder="dd/mm/yyyy">
+                  type="date" placeholder="dd/mm/yyyy" [disabled]="isFieldDisabled['estScheduleDate']">
               </fieldset>
             </div>
           </div>
@@ -987,31 +987,31 @@
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Last Counter Value</label>
-                <input class="form-control form-small" min="0" formControlName="lastCounterValue" type="number">
+                <input class="form-control form-small" min="0" formControlName="lastCounterValue" type="number" [disabled]="isFieldDisabled['lastCounterValue']">
               </fieldset>
             </div>
             <div class="col-sm">
               <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Remaining Hours</label>
-                <input class="form-control form-small" min="0" formControlName="remainingHours" type="number">
+                <input class="form-control form-small" min="0" formControlName="remainingHours" type="number"  [disabled]="isFieldDisabled['remainingHours']">
               </fieldset>
             </div>
             <div class="col-sm">
                <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">CMS Id</label>
-                <input class="form-control form-small" min="0" formControlName="cmsId" type="text">
+                <input class="form-control form-small" min="0" formControlName="cmsId" type="text"  [disabled]="isFieldDisabled['cmsId']">
               </fieldset>
             </div>
             <div class="col-sm">
                 <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Window Start</label>
-                <input class="form-control form-small" min="0" formControlName="windowStart" type="number" min="0">
+                <input class="form-control form-small" min="0" formControlName="windowStart" type="number" min="0" [disabled]="isFieldDisabled['windowStart']">
               </fieldset>
             </div>
             <div class="col-sm">
                 <fieldset class="form-group mb-0">
                 <label for="" class="m-b-5">Window End</label>
-                <input class="form-control form-small" min="0" formControlName="windowEnd" type="number" min="0">
+                <input class="form-control form-small" min="0" formControlName="windowEnd" type="number" min="0" [disabled]="isFieldDisabled['windowEnd']">
               </fieldset>
             </div>
           </div>
@@ -1040,7 +1040,7 @@
                         [(ngModel)]="selectSafetyProc" [data]="safetyProcedureData" class="multiselect-dropdown" [settings]="dropdownSafetyProcedureSetting" (onSelect)="onSafetyProcedureSelect($event)"
                         (onSelectAll)="onProcedureSafetySelectAll($event)" 
                         (onDeSelect)="onProcedureSafetyDeSelect($event)"
-                        (onDeSelectAll)="onProcedureSafetyDeSelectAll($event)">
+                        (onDeSelectAll)="onProcedureSafetyDeSelectAll($event)"  [disabled]="isFieldDisabled['safetyProcedureIds']">
                         </ng-multiselect-dropdown>
 
                   </div>
@@ -1068,7 +1068,7 @@
                         [data]="operationalProcData" class="multiselect-dropdown"
                         [(ngModel)]="selectOperationalProc" [settings]="dropdownOperationalProcedureSetting" (onSelect)="onOperationalProcedureSelect($event)"
                         (onSelectAll)="onProcedureOperationalSelectAll($event)"
-                        (onDeSelect)="onProcedureOperationalDeSelect($event)"
+                        (onDeSelect)="onProcedureOperationalDeSelect($event)" [disabled]="isFieldDisabled['operationalProcedureIds']"
                         (onDeSelectAll)="onProcedureOperationalDeSelectAll($event)"
                         >
                     </ng-multiselect-dropdown>
@@ -1097,7 +1097,7 @@
                         [data]="documentReferenceData" class="multiselect-dropdown"
                         [(ngModel)]="selectDocumentReference" [settings]="dropdownDocumentReferenceSetting" (onSelect)="onDocumentReferenceSelect($event)" 
                         (onSelectAll)="onDocumentReferenceSelectAll($event)"
-                        (onDeSelect)="onDocumentReferenceDeSelect($event)"
+                        (onDeSelect)="onDocumentReferenceDeSelect($event)" [disabled]="isFieldDisabled['scheduleReferenceIds']"
                         (onDeSelectAll)="onDocumentReferenceDeSelectAll($event)"
                         >
                     </ng-multiselect-dropdown>
@@ -1123,7 +1123,7 @@
                       </ng-template>
                     </p-dropdown> -->
                     <ng-multiselect-dropdown placeholder="Select Procedure Reference" [ngModelOptions]="{standalone: true}"
-                        [data]="procedureReferenceData" class="multiselect-dropdown"
+                        [data]="procedureReferenceData" class="multiselect-dropdown"  [disabled]="isFieldDisabled['procedureReferenceIds']"
                         [(ngModel)]="selectProcedureReference" [settings]="dropdownProcedureReferenceSetting" (onSelect)="onProcedureReferenceSelect($event)"  (onSelectAll)="onProcedureReferenceSelectAll($event)" (onDeSelect)="onProcedureReferenceDeSelect($event)" (onDeSelectAll)="onDocumentReferenceDeSelectAll($event)"
                         >
                     </ng-multiselect-dropdown>
@@ -1137,7 +1137,7 @@
                 <div class="form-group mb-0">
                   <div class="form-check form-switch p-l-0">
                     <label class="m-b-5">Include Window After</label><br>
-                    <input class="form-check-input float-none m-l-0" formControlName="includeWindowAfter" id="" type="checkbox">
+                    <input class="form-check-input float-none m-l-0" formControlName="includeWindowAfter" id="" type="checkbox" [disabled]="isFieldDisabled['includeWindowAfter']">
                   
                 </div>
               </div>
@@ -1146,7 +1146,7 @@
                 <div class="form-group mb-0">
                   <div class="form-check form-switch p-l-0">
                     <label class="m-b-5">Critical</label><br>
-                    <input class="form-check-input float-none m-l-0" formControlName="isCritical" id="" type="checkbox">
+                    <input class="form-check-input float-none m-l-0" formControlName="isCritical" id="" type="checkbox" [disabled]="isFieldDisabled['isCritical']">
                   
                 </div>
               </div>
@@ -1155,7 +1155,7 @@
               <div class="form-group mb-0">
                   <div class="form-check form-switch p-l-0">
                     <label class="m-b-5">Initial Frequency</label><br>
-                    <input class="form-check-input float-none m-l-0" formControlName="initialFrequency" id="" type="checkbox">
+                    <input class="form-check-input float-none m-l-0" formControlName="initialFrequency" id="" type="checkbox"  [disabled]="isFieldDisabled['initialFrequency']">
                   
                 </div>
               </div>
