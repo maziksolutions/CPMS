@@ -598,11 +598,11 @@ onComponentVesselsSubmit() {
     }
 
     // Store Position Validation
-    if (!item.storePosition || item.storePosition == '0') {
-      this.swal.error('Please select Store Position.');
-      isValid = false;
-      break;
-    }
+    // if (!item.storePosition || item.storePosition == '0') {
+    //   this.swal.error('Please select Store Position.');
+    //   isValid = false;
+    //   break;
+    // }
 
     // Work Position Validation
     if (!item.workPosition || item.workPosition == '0') {

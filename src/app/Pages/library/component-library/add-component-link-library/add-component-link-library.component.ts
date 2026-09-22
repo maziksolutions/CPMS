@@ -22,7 +22,7 @@ export class AddComponentLinkLibraryComponent  implements OnInit{
 searchForm: FormGroup;rows: number = 200;pageNumber: number = 0;first: number = 0;
 selection:any[];flag;dataSource:any[];PageTotal: any;rights:RightsModel;selectedIndex: any;
 ComponentId:any;ComponentName:any;CompLinkForm: FormGroup;selectionComp: any[];
-pageComp: number = 1;pageNumberComp: number = 0;dataSourceComp:any[];totalcomp: number=0;
+pageComp: number = 200;pageNumberComp: number = 0;dataSourceComp:any[];totalcomp: number=0;
 simplesearchForm: FormGroup;firstSearch: number = 0;
 constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private libraryService: LibraryService, private swal: SwalToastService,private router:Router,private route: ActivatedRoute,
@@ -253,11 +253,11 @@ filteredData() {
   }
 
  loadComponentList() {
-if(this.sfm.keyword.value=='' || this.sfm.keyword.value==null){
-this.totalcomp = 0;
-this.dataSourceComp = [];
-return;
-}
+// if(this.sfm.keyword.value=='' || this.sfm.keyword.value==null){
+// this.totalcomp = 0;
+// this.dataSourceComp = [];
+// return;
+// }
     this.sfm.pageNumber.setValue(this.pageNumberComp);
     this.sfm.pageSize.setValue(this.pageComp);
     this.libraryService.getComponentLibrary(this.searchForm.getRawValue())
@@ -353,6 +353,8 @@ onComponentLinkSubmit() {
     this.CompLinkForm.controls.libComponentLinkId.setValue(0);
   }
 closeCompModal() {
+  this.loadComponentList();
+  this.closeComponent();
     this.selectionComp = [];
     this.dataSourceComp =[];
     this.totalcomp=0;
@@ -365,8 +367,8 @@ closeComponent() {
     this.dataSourceComp =[];
     this.totalcomp=0;
     this.sfm.keyword.setValue('');
-    (document.getElementById('collapse2') as HTMLElement).classList.add("collapse");
-    (document.getElementById('collapse2') as HTMLElement).classList.remove("show");
+    // (document.getElementById('collapse2') as HTMLElement).classList.add("collapse");
+    // (document.getElementById('collapse2') as HTMLElement).classList.remove("show");
   }
 
 
