@@ -21,13 +21,17 @@ import { DirectivesModule } from 'src/app/directives.module';
 import { ShipComponentListComponent } from './ShipComponent/ship-component-list/ship-component-list.component';
 import { AddShipComponentComponent } from './ShipComponent/add-ship-component/add-ship-component.component';
 import { ShipSpareRobComponent } from './ship-spare-rob/ship-spare-rob.component';
+import { ShipMaintenanceListComponent } from './ShipMaintenance/ship-maintenance-list/ship-maintenance-list.component';
+import { AddShipMaintenanceComponent } from './ShipMaintenance/add-ship-maintenance/add-ship-maintenance.component';
 
 
 @NgModule({
   declarations: [
     ShipComponentListComponent,
     AddShipComponentComponent,
-    ShipSpareRobComponent
+    ShipSpareRobComponent,
+    ShipMaintenanceListComponent,
+    AddShipMaintenanceComponent
   ],
   imports: [
     CommonModule,TreeModule,RadioButtonModule,

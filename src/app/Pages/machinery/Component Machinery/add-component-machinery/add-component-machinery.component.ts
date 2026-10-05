@@ -152,7 +152,7 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
     this.JobLinkForm = this.fb.group({
       componentJobLinkMachineryId: [0],
       macComponentId: [''],
-      libMaintenanceId: ['0', [Validators.required]],
+      macMaintenanceId: ['0', [Validators.required]],
       frequency: ['0'],
       frequencyType: [''],
       alternateFrequency: ['0'],
@@ -260,27 +260,27 @@ this.dropdownProcedureReferenceSetting = {
 
 
 
-  tabSelect(tab) {
-    // if (tab == 'tab1') {
-    //   this.UpdateComponentData(this.ComponentId);
+    tabSelect(tab) {
+      // if (tab == 'tab1') {
+      //   this.UpdateComponentData(this.ComponentId);
 
-    // }
-    if (tab == 'tab2') {
-      this.loadComponentLink(0);
+      // }
+      if (tab == 'tab2') {
+        this.loadComponentLink(0);
+      }
+      if (tab == 'tab3') {
+        this.loadJobLink(0);
+        this.loadResponsibility();
+        this.loadSafetyProcedure();
+    this.loadOperationalProcedure();
+    this.loadScheduleReference();
+    this.loadProcedureReference();
+      }
+      if (tab == 'tab4') {
+        this.loadSpareLink(0);
+        this.getSpareAssembly();
+      }
     }
-    if (tab == 'tab3') {
-      this.loadJobLink(0);
-      this.loadResponsibility();
-       this.loadSafetyProcedure();
-  this.loadOperationalProcedure();
-  this.loadScheduleReference();
-  this.loadProcedureReference();
-    }
-    if (tab == 'tab4') {
-      this.loadSpareLink(0);
-      this.getSpareAssembly();
-    }
-  }
 
   loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, MachineryNavEnum.ComponentMachinery).subscribe((response) => {
@@ -904,7 +904,7 @@ if (this.JobLinkForm.controls.componentJobLinkMachineryId.value > 0) {
 
       // Backend table mapping ke liye mapping dictionary
       const columnMapping: { [key: string]: string } = {
-        libMaintenanceId: 'LibMaintenanceId',
+        macMaintenanceId: 'MacMaintenanceId',
         frequency: 'Frequency',
         frequencyType: 'FrequencyType',
         alternateFrequency: 'AlternateFrequency',
@@ -1070,14 +1070,14 @@ loadSafetyProcedure() {
   }
 
   getEngPosts(job) {
-    this.JobLinkForm.controls.libMaintenanceId.setValue(job.libMaintenanceId);
+    this.JobLinkForm.controls.macMaintenanceId.setValue(job.macMaintenanceId);
   }
 
   search($event: any) {
 
     this.machineryService.loadautoJobdata($event.query).subscribe(
       (response) => {
-        this.selected = response.filter(x => !this.jobDataSource.some(y => y.libMaintenanceId === x.libMaintenanceId));
+        this.selected = response.filter(x => !this.jobDataSource.some(y => y.macMaintenanceId === x.macMaintenanceId));
       }
     );
   }

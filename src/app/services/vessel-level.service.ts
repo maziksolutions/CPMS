@@ -61,6 +61,40 @@ AddShipComponent(formData): Observable<any> {
   }
 
 //#endregion
+
+//#region  Ship Maintenance
+
+getShipMaintenances(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getShipMaintenances/${status}`, httpOptions);
+}
+
+GetShipMaintenance(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipMaintenance?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
+  }
+ArchiveShipMaintenance(jobs: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveShipMaintenance/`, jobs, httpOptions);
+  }
+  UnArchiveShipMaintenance(jobs: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveShipMaintenance/`, jobs, httpOptions);
+  }
+
+   getmaintenancebyid(id): Observable<any> {
+      return this.httpClient.get<any>(this.linkurl + 'getmaintenancebyid/' + id, httpOptions)
+        .pipe(catchError(this.handleError));
+    }
+ AddShipMaintenanceMaster(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addShipMaintenanceMaster', formData)
+      .pipe(catchError(this.handleError));
+  }
+  getShipcomponentlinkss(formData): Observable<any> {
+      return this.httpClient.get<any[]>(`${this.linkurl}getmcomponentlinkss?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+        &Status=${formData.status}&KeyWord=${formData.keyword}&ShipMaintenanceId=${formData.shipMaintenanceId} `, httpOptions);
+    }
+     addShipMainenanceChecks(formData): Observable<any> {
+    return this.httpClient.post(this.linkurl + 'addchecks', formData).pipe(catchError(this.handleError));
+  }
+//#endregion
+
 //#region  ShipSpareROB
 GetShipSpare(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterShipSpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);

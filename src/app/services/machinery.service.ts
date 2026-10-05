@@ -81,6 +81,48 @@ getMachineryComponentsByMacId(macId): Observable<any> {
   }
   //#endregion
 
+//#region Maintenance Machinery
+getMaintenanceMachineriess(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getMaintenanceMachineries/${status}`, httpOptions);
+}
+
+GetMaintenanceMachinery(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterMaintenanceMachinery?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+  }
+
+ArchiveMaintenanceMachinery(pmsgroup: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveMaintenanceMachinery/`, pmsgroup, httpOptions);
+  }
+  UnArchiveMaintenanceMachinery(pmsgroup: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}unArchiveMaintenanceMachinery/`, pmsgroup, httpOptions);
+  }
+AddMaintenanceMachinery(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addMaintenanceMachinery', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+   GetMaintenanceLibNameCode(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getMaintenanceLibNameCode/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+    GetMaintenanceMacNameCode(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getMaintenanceLibNameCode/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+GetMaintenanceMachineryById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getMaintenanceMachineryId/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+
+//  getMacComponentsByJobId(id): Observable<any> {
+//     return this.httpClient.get<any[]>(`${this.linkurl}getMacComponentsByJobId/${id}`, httpOptions);
+//   }
+getMacComponentsByJobId(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getMacComponentsByJobId?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&MaintenanceId=${formData.maintenanceId}&Excel=${formData.excel}`, httpOptions);
+  }
+//#endregion
+
+
  //#region  Machinery Component Link
 
 GetComponentMachineryLinksByDTO(formData): Observable<any> {

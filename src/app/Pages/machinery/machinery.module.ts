@@ -20,12 +20,16 @@ import { TreeTableModule } from 'primeng/treetable';
 import { DirectivesModule } from 'src/app/directives.module';
 import { ComponentMachineryComponent } from './Component Machinery/component-machinery/component-machinery.component';
 import { AddComponentMachineryComponent } from './Component Machinery/add-component-machinery/add-component-machinery.component';
+import { MaintenanceMachineryComponent } from './Maintenance Machinery/maintenance-machinery/maintenance-machinery.component';
+import { AddMaintenanceMachineryComponent } from './Maintenance Machinery/add-maintenance-machinery/add-maintenance-machinery.component';
 
 
 @NgModule({
   declarations: [
     ComponentMachineryComponent,
     AddComponentMachineryComponent,
+    MaintenanceMachineryComponent,
+    AddMaintenanceMachineryComponent,
   ],
   imports: [
     CommonModule,TreeModule,RadioButtonModule,

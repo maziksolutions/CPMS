@@ -496,6 +496,12 @@
                     </div>
                   </a>
                 </li>
+                <li routerLinkActive="active" *ngIf="machineryRights[1]?.viewRight" id="maintenanceMachinery" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/machinery/maintenanceMachinery/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Machinery Maintenance</span>
+                    </div>
+                  </a>
+                </li>
                 <!-- <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
                   <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
                     <div class="d-flex align-items-center">
@@ -518,12 +524,19 @@
                     </div>
                   </a>
                 </li>
-                <li routerLinkActive="active" *ngIf="vesselLevelRights[0]?.viewRight" id="shipSpareRobComponent" class="nav-item"><a
+                <li routerLinkActive="active" *ngIf="vesselLevelRights[1]?.viewRight" id="shipMaintenance" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/ship/shipMaintenance/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Maintenance</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="vesselLevelRights[2]?.viewRight" id="shipSpareRobComponent" class="nav-item"><a
                     class="nav-link" [routerLink]="['/ship/shipSpareRobComponent/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Spare</span>
                     </div>
                   </a>
                 </li>
+                
 </ul>
 
 

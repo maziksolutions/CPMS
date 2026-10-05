@@ -51,6 +51,10 @@ addComponentLibrary(formData): Observable<any> {
 
 //#region  Maintenance Library
 
+getMaintenanceLibrary(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getMaintenanceLibrary/${status}`, httpOptions);
+}
+
 getJobLibrary(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}jobLibraries?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }

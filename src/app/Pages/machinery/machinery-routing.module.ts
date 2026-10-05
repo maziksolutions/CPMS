@@ -4,12 +4,16 @@ import { SiteLayoutComponent } from 'src/app/_layout/site-layout/site-layout.com
 import { ComponentMachineryComponent } from './Component Machinery/component-machinery/component-machinery.component';
 import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.service';
 import { AddComponentMachineryComponent } from './Component Machinery/add-component-machinery/add-component-machinery.component';
+import { MaintenanceMachineryComponent } from './Maintenance Machinery/maintenance-machinery/maintenance-machinery.component';
+import { AddMaintenanceMachineryComponent } from './Maintenance Machinery/add-maintenance-machinery/add-maintenance-machinery.component';
 const routes: Routes = [
   {
         path: '', component: SiteLayoutComponent,
     children:[
       { path: 'componentMachinery/:id', component: ComponentMachineryComponent ,canActivate:[Guard]},
       { path: 'addComponentMachinery/:id', component: AddComponentMachineryComponent ,canActivate:[Guard]},
+      { path: 'maintenanceMachinery/:id', component: MaintenanceMachineryComponent ,canActivate:[Guard]},
+      { path: 'addMaintenanceMachinery/:id', component: AddMaintenanceMachineryComponent ,canActivate:[Guard]},
     ]}
 
 ];

@@ -179,10 +179,11 @@ maintenanceReferenceLibrary='maintenanceReferenceLibrary',
 
 export enum MachineryNavEnum {
   ComponentMachinery = 'componentMachinery',
-
+MaintenanceMachinery = 'maintenanceMachinery',
 }
 
 export enum VesselLevelNavEnum {
   ShipComponent = 'shipComponent',
-
+ShipMaintenance = 'shipMaintenance',
+ShipSpareRobComponent = 'shipSpareRobComponent',
 }
