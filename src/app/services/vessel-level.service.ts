@@ -59,7 +59,12 @@ AddShipComponent(formData): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getComponentLibCode/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
-
+  
+ GetShipChildComponentss(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getShipChildComponentss?PageNumber=${formData.pageNumber}
+      &PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&VesselId=${formData.vesselId}
+      &FleetId=${formData.fleetId}&ShipComponentId=${formData.shipComponentId}`, httpOptions);
+  }
 //#endregion
 
 //#region  Ship Maintenance

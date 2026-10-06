@@ -48,7 +48,7 @@ paginatedDataSource: any[] = [];
   selectedComponents: string[] = [];
   isAllSelected: boolean = false;componentsMachineries:any[];
   selectedComponentIds: Set<string> = new Set(); // Track selected component IDs
- rows: number = 200;
+ rows: number = 200;childComponentsList: any[] = [];selectedChildComponents: any[] = [];subrows: number = 200;
   constructor(
     private swal: SwalToastService, 
     private fb: FormBuilder,
@@ -495,171 +495,63 @@ else {
   };
   }
   }
-//   onComponentVesselsSubmit() {
-//     // Validate vessel selection
-//     if (this.selectedVessel.length === 0) {
-//       this.swal.error('Please select at least one vessel.');
-//       return;
-//     }
-
-
-//     let isValid = true;
-//     let jobPlanJson: any[] = [];
-
-
-// this.dataSource.forEach(item => {
-
-//   const quantity = (
-//       document.getElementById('quantity' + item.macComponentId) as HTMLInputElement
-//   )?.value || '1';
-
-//   if (+quantity <= 0) {
-//     this.swal.error('Please enter valid quantity.');
-//     return;
-//   }
-
-//   if (!item.storePosition || item.storePosition == '0') {
-//     this.swal.error('Please select Store Position.');
-//     return;
-//   }
-
-//   if (!item.workPosition || item.workPosition == '0') {
-//     this.swal.error('Please select Work Position.');
-//     return;
-//   }
-
-//   jobPlanJson.push({
-//       macComponentId: item.macComponentId,
-//       quantity: quantity,
-//       storePositionId: item.storePosition,
-//       workPositionId: item.workPosition
-//   });
-// });
-
-
-//     // Prepare FormData
-//     const formData = new FormData();
-//     formData.append('data', JSON.stringify(jobPlanJson));
-//     formData.append('vesselIds', this.selectedVessel.join(','));
-
-//     // Send to API
-//     this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','))
-//       .subscribe(data => {
-//         if (data.message == "data saved") {
-//           this.swal.success('Components assigned to vessels successfully.');
-//           // Reset selections after successful save
-//           this.loadTemplateTree();
-//           this.resetForm();
-//         } else if (data.message == "data updated") {
-//           this.swal.success('Data has been updated successfully.');
-//           this.loadTemplateTree();
-//         } else if (data.message == "duplicate") {
-//           this.swal.info('Data already exists. Please enter new data');
-//           this.loadTemplateTree();
-//         } else if (data.message == "not found") {
-//           this.swal.info('Data does not exist');
-//           this.loadTemplateTree();
-//         } else {
-//           this.swal.error('An error occurred while saving.');
-//         }
-//       }, (error) => {
-//         console.error('Error saving components:', error);
-//         this.swal.error('An error occurred while saving. Please try again.');
-//       });
-//   }
-
 onComponentVesselsSubmit() {
-
-  // Validate vessel selection
-  if (this.selectedVessel.length === 0) {
-    this.swal.error('Please select at least one vessel.');
-    return;
-  }
-
-  if (!this.dataSource || this.dataSource.length === 0) {
-    this.swal.error('No component found.');
-    return;
-  }
-
-  let isValid = true;
-  const jobPlanJson: any[] = [];
-
-  for (const item of this.dataSource) {
-
-    const quantity = (
-      document.getElementById('quantity' + item.macComponentId) as HTMLInputElement
-    )?.value || '1';
-
-    // Quantity Validation
-    if (!quantity || +quantity <= 0) {
-      this.swal.error('Please enter valid quantity.');
-      isValid = false;
-      break;
+    if (this.selectedVessel.length === 0) {
+        this.swal.error('Please select at least one vessel.');
+        return;
     }
 
-    // Store Position Validation
-    // if (!item.storePosition || item.storePosition == '0') {
-    //   this.swal.error('Please select Store Position.');
-    //   isValid = false;
-    //   break;
-    // }
-
-    // Work Position Validation
-    if (!item.workPosition || item.workPosition == '0') {
-      this.swal.error('Please select Work Position.');
-      isValid = false;
-      break;
+    if (!this.dataSource || this.dataSource.length === 0) {
+        this.swal.error('No component selected.');
+        return;
     }
 
-    jobPlanJson.push({
-      macComponentId: item.macComponentId,
-      quantity: quantity,
-      storePositionId: item.storePosition,
-      workPositionId: item.workPosition
-    });
-  }
+    const jobPlanJson: any[] = [];
+    for (const item of this.dataSource) {
+        const quantityInput = document.getElementById('quantity' + (item.isChild ? 'child' : '') + item.macComponentId) as HTMLInputElement;
+        const qty = quantityInput ? quantityInput.value : (item.quantity || 1);
 
-  if (!isValid) {
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append('data', JSON.stringify(jobPlanJson));
-  this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','),this.saveChildData)
-    .subscribe({
-      next: (data: any) => {
-
-        if (data.message === 'data saved') {
-
-          this.swal.success('Components assigned to vessels successfully.');
-          this.loadTemplateTree();
-          this.resetForm();
-
-        } else if (data.message === 'data updated') {
-
-          this.swal.success('Data has been updated successfully.');
-          this.loadTemplateTree();
-
-        } else if (data.message === 'duplicate') {
-
-          this.swal.info('Data already exists.');
-
-        } else if (data.message === 'not found') {
-
-          this.swal.info('Data does not exist.');
-
-        } else {
-
-          this.swal.error('An error occurred while saving.');
-
+        if (+qty <= 0) {
+            this.swal.error(`Please enter valid quantity for ${item.componentName}.`);
+            return;
         }
-      },
-      error: (err) => {
-        console.error(err);
-        this.swal.error('An error occurred while saving.');
-      }
-    });
 
+        if (!item.workPosition || item.workPosition == '0') {
+            this.swal.error(`Please select Work Position for ${item.componentName}.`);
+            return;
+        }
+
+        jobPlanJson.push({
+            macComponentId: item.macComponentId,
+            parentMacComponentId: item.parentMacComponentId || null,
+            isChild: item.isChild || false,
+            quantity: +qty,
+            storePositionId: item.storePosition || 0,
+            workPositionId: item.workPosition || 0
+        });
+    }
+
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(jobPlanJson));
+
+    this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','), this.saveChildData)
+        .subscribe({
+            next: (data: any) => {
+                if (data.message === 'data saved') {
+                    this.swal.success('Components & Sub-components assigned successfully.');
+                    this.resetForm();
+                    this.childComponentsList = [];
+                    this.selectedChildComponents = [];
+                    this.paginatedDataSource = [];
+                    this.dataSource.length = 0;
+                    this.selectVessel = [];
+                    this.scvfm.vesselId.setValue('');
+                } else {
+                    this.swal.error('Error saving data.');
+                }
+            },
+            error: () => this.swal.error('Server error while saving.')
+        });
 }
 
 
@@ -717,4 +609,72 @@ paginateRightTable(): void {
         endIndex
     );
 }
+
+onParentSelectionChange(selectedParents: any[]) {
+    this.selection = selectedParents;
+
+    const currentParentIds = new Set(this.selection.map(p => p.macComponentId));
+
+    // Jo parent uncheck huye, unke child components middle panel aur selected list dono se hatao
+    this.childComponentsList = this.childComponentsList.filter(c => currentParentIds.has(c.parentMacComponentId));
+    this.selectedChildComponents = this.selectedChildComponents.filter(c => currentParentIds.has(c.parentMacComponentId));
+
+    // Naye select huye parents ke child components fetch karo
+    this.selection.forEach(parent => {
+        const alreadyFetched = this.childComponentsList.some(c => c.parentMacComponentId === parent.macComponentId);
+        
+        if (!alreadyFetched) {
+            this.machineryService.getChildComponentsByParentId(parent.macComponentId).subscribe(res => {
+                if (res.status && res.data) {
+                    const childrenWithParent = res.data.map((c: any) => ({
+                        ...c,
+                        parentMacComponentId: parent.macComponentId,
+                        parentName: parent.componentName,
+                        isChild: true
+                    }));
+
+                    // 1. Middle panel ki display list me add karo
+                    this.childComponentsList = [...this.childComponentsList, ...childrenWithParent];
+
+                    // 2. BY DEFAULT SELECT: Naye aaye saare child components ko selected list me bhi add karo
+                    this.selectedChildComponents = [...this.selectedChildComponents, ...childrenWithParent];
+
+                    // 3. Right side ki table sync karo
+                    this.updateRightTableData();
+                }
+            });
+        }
+    });
+
+    this.updateRightTableData();
+}
+
+onChildSelectionChange(selectedChildren: any[]) {
+    this.selectedChildComponents = selectedChildren;
+    this.updateRightTableData();
+}
+
+updateRightTableData() {
+    const parents = (this.selection || []).map(p => ({
+        ...p,
+        isChild: false,
+        parentMacComponentId: null,
+        quantity: p.quantity || 1,
+        storePosition: p.storePosition || 0,
+        workPosition: p.workPosition || 0
+    }));
+
+    const children = (this.selectedChildComponents || []).map(c => ({
+        ...c,
+        isChild: true,
+        quantity: c.quantity || 1,
+        storePosition: c.storePosition || 0,
+        workPosition: c.workPosition || 0
+    }));
+
+    this.dataSource = [...parents, ...children];
+    this.rightFirst = 0;
+    this.paginateRightTable();
+}
+
 }

@@ -25,7 +25,7 @@ export class AddShipComponentComponent implements OnInit {
 ShipComponentId:any;VesselId:any;shipComponentForm: FormGroup;
 isMultiSelectDisable: boolean;shipComponentName:string;VesselName:string;
 selected: any[];counterComponents:any[];workingPositions:any[];storagePositions:any[];RunningHourstoggle: boolean = false;
-
+TotalPageComp: number = 0;
 
  selectionJob: any[];pageNumber: number = 0; MaintenanceSearchForm: FormGroup;rows: number = 200;
 Maintenanceflag;  dataJobSource: any[]; PageTotal2: number=0;page: number = 1;rights: RightsModel;
@@ -41,7 +41,7 @@ selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];sele
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
   selectedProcedureReference: string[] = [];originalJobData: any = {};
 isFieldDisabled: { [key: string]: boolean } = {};
-
+componentSearchForm: FormGroup;dataSourceChild: any[];
 
   dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,
@@ -175,6 +175,15 @@ spareName: ['']
 
 });
 
+this.componentSearchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: [''],
+      shipComponentId: [this.ShipComponentId]
+    });
+
 this.dropdownSafetyProcedureSetting = {
       singleSelection: false,
       idField: 'procedureId',
@@ -235,6 +244,7 @@ get fm() { return this.shipComponentForm.controls };
 get jfm() { return this.JobEditForm.controls };
  get ssfm() { return this.SpareSearchForm.controls };
 get sfm() { return this.SpareEditForm.controls };
+ get csfm() { return this.componentSearchForm.controls };
 loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, VesselLevelNavEnum.ShipComponent).subscribe((response) => {
       if (response.status) {
@@ -263,6 +273,9 @@ tabSelect(tab) {
       this.loadMaker();
     
     }
+     if (tab == 'tab4') {
+      this.loadChildComponents();
+     }
   }
 
   loadSafetyProcedure() {
@@ -1269,5 +1282,45 @@ applyOverriddenDisabledFields(overriddenColumnsStr: string) {
 
 
 //#endregion
+
+//#region  Linked Components
+
+applyComponentLinksFilter() {
+    this.page = 1; this.pageNumber = 0;
+    this.loadChildComponents();
+  }
+
+  clearComponentSearchInput() {
+    this.csfm.keyword.setValue('');
+    this.applyComponentLinksFilter();
+  }
+
+ loadChildComponents() {
+    this.csfm.pageNumber.setValue(this.pageNumber);
+    this.csfm.pageSize.setValue(this.rows);
+    this.csfm.shipComponentId.setValue(this.ShipComponentId);
+    this.vesselLevelService.GetShipChildComponentss(this.componentSearchForm.value)
+      .subscribe((response) => {
+        this.dataSourceChild = response.data;
+        this.TotalPageComp = response.total;
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
+
+onPageChangeComp(event: any) {
+    if (event == undefined) {
+
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadChildComponents();
+    }
+  }
+
+//#endregion
+
 
 }

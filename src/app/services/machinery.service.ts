@@ -79,6 +79,10 @@ getMachineryComponentsByMacId(macId): Observable<any> {
     return this.httpClient.get<any>(this.linkurl + 'getComponentLibNameCode/' + id, httpOptions)
       .pipe(catchError(this.handleError));
   }
+
+  getChildComponentsByParentId(parentId: number): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}getChildComponentsByParentId/${parentId}`);
+}
   //#endregion
 
 //#region Maintenance Machinery
