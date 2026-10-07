@@ -964,24 +964,25 @@ const fmdata = new FormData();
             this.loader.stop();
             this.clearLink(); 
             this.closeJobModal();
-            this.loadJobLink(this.jobFlag);
+            this.loadJobLink(0);
+            
           }
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
             this.loader.stop();
             this.clearLink();
             this.closeJobModal();
-            this.loadJobLink(this.jobFlag);
+            this.loadJobLink(0);
           }
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
             this.loader.stop();
-            this.loadJobLink(this.jobFlag);
+            this.loadJobLink(0);
           }
           else if (data.message == "not found") {
             this.swal.info('Data exist not exist');
             this.loader.stop();
-            this.loadJobLink(this.jobFlag);
+            this.loadJobLink(0);
           }
           else {
             (error) => {

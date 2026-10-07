@@ -666,8 +666,9 @@ UpdateMaintenanceData(id) {
           //   $("#windowEnd").attr("readonly", false);
           // }
           this.JobEditForm.patchValue(response.data);
-          this.JobEditForm.controls.jobName.setValue(response.data.componentJobLinkMachinery?.maintenanceLibrary?.jobName);
- this.JobEditForm.controls.jobCode.setValue(response.data.componentJobLinkMachinery?.maintenanceLibrary.jobCode);
+          console.log(response.data)
+          this.JobEditForm.controls.jobName.setValue(response.data.vesselMaintenances?.jobName);
+ this.JobEditForm.controls.jobCode.setValue(response.data.vesselMaintenances.jobCode);
           if (response.data.lastDoneDate != null && response.data.lastDoneDate != undefined)
             this.JobEditForm.controls.lastDoneDate.setValue(response.data.lastDoneDate.split("T")[0]);
 

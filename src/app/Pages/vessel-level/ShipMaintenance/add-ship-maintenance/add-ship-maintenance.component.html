@@ -245,7 +245,7 @@
               tooltipPosition="bottom" type="button" (click)="openModalScheduleReference()" data-bs-toggle="modal"
               aria-expanded="false"><i class="fa fa-folder-open"></i></a> -->
 
-                        <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Document Reference" [ngModelOptions]="{standalone: true}"
+                        <ng-multiselect-dropdown [disabled]="isMultiSelectDisable" placeholder="Select Schedule Reference" [ngModelOptions]="{standalone: true}"
                         [data]="documentReferenceData" class="multiselect-dropdown"
                         [(ngModel)]="selectDocumentReference" [settings]="dropdownDocumentReferenceSetting" (onSelect)="onDocumentReferenceSelect($event)" 
                         (onSelectAll)="onDocumentReferenceSelectAll($event)"

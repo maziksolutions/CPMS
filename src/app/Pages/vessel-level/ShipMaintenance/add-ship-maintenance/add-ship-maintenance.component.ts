@@ -36,7 +36,7 @@ InitialFrequency: boolean = false;UnitBased: boolean = false;ConditionBased: boo
 searchForm: FormGroup;  rows: number = 200;pageNumber: number = 0;CompanyApproval: boolean = false;
  checksfrm: FormGroup;RiskAssesment: boolean = false;SafetyChecklist: boolean = false;TechForm: boolean = false;
 IsPhotoMandatory: boolean = false; MOC: boolean = false; Task: boolean = false;
-constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,) { }
+constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) { }
 
 ngOnDestroy() {
     $('#shipMaintenance').removeClass('active');
@@ -152,6 +152,7 @@ else{
   this.jobCode='';
 }
 this.tabSelect('tab1');
+this.getVesselDetails();
 }
 get fm() { return this.shipMaintenanceForm.controls };
 get sfm() { return this.searchForm.controls };
@@ -907,4 +908,20 @@ this.machineryService.GetMaintenanceMachineryById(id)
 
 
 //#endregion
+
+getVesselDetails() {
+    this.vesselManagementService.getVesselById(atob(this.route.snapshot.paramMap.get('vesselId')!))
+      .subscribe((response) => {
+        if (response.status) {
+          this.VesselName = response.data["vesselName"];
+          (document.getElementById('abc') as HTMLElement).focus();
+        } else {
+          this.VesselName = "";
+          (document.getElementById('abc') as HTMLElement).focus();
+        }
+      },
+        (error) => {
+          console.log(error);
+        })
+  }
 }
