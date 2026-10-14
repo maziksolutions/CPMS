@@ -170,6 +170,7 @@ loadautoJobdata(query:string) {
   return this.httpClient.get<any[]>(`${this.linkurl}searchJobdata/${query}`, httpOptions);
 }
 
+
 getComponentJobLinkMachineryById(id):Observable<any>{  
   return  this.httpClient.get<any>(this.linkurl + 'componentJobLinkMachinery/' + id,httpOptions)
   .pipe(catchError(this.handleError));

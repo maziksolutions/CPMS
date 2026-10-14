@@ -421,6 +421,13 @@ getMachineryComponentsByMacId(macId): Observable<any> {
   return this.httpClient.get<any[]>(`${this.linkurl}getMachineryComponentsByMacId/${macId}`, httpOptions);
 }
 
+GetShipPmslist(formData): Observable<any> {
+    var vesselId = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&VesselId=${vesselId}&ComponentId=${formData.componentId}
+      &FleetId=${formData.fleetId > 0 ? formData.fleetId : 0}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+  }
+
  ComponentSearch(formData): Observable<any> {
     var vesselIds = environment.location == 'Vessel' ? environment.vesselId : formData.vesselId;
     return this.httpClient.get<any[]>(`${this.linkurl}ComponentSearch?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}

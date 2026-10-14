@@ -294,6 +294,8 @@ if (environment.location == 'Vessel') {
       }
       else {    
        this.searchForm.controls.fleetId.setValue(localStorage.getItem('searchFleet'));   
+       this.searchForm.controls.vesselId.setValue(localStorage.getItem('searchVessel'));   
+       this.VesselId = localStorage.getItem('searchVessel');
       }
     this.loadVessels();
     this.loadReference();
@@ -662,7 +664,7 @@ loadShipComponentList(id, type) {
   this.sfm.fleetId.setValue(this.FleetId == null ? 0 : this.FleetId);
   this.sfm.excel.setValue('False');
 
- this.vesselLevelService.getMachineryComponentsByMacId(id)
+ this.vesselLevelService.GetShipPmslist(this.searchForm.value)
     .subscribe({
       next: (response) => {
         if (response.status) {

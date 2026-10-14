@@ -49,6 +49,8 @@ paginatedDataSource: any[] = [];
   isAllSelected: boolean = false;componentsMachineries:any[];
   selectedComponentIds: Set<string> = new Set(); // Track selected component IDs
  rows: number = 200;childComponentsList: any[] = [];selectedChildComponents: any[] = [];subrows: number = 200;
+ applyStorePosToAll: boolean = false;
+applyWorkPosToAll: boolean = false;
   constructor(
     private swal: SwalToastService, 
     private fb: FormBuilder,
@@ -544,7 +546,9 @@ onComponentVesselsSubmit() {
                     this.selectedChildComponents = [];
                     this.paginatedDataSource = [];
                     this.dataSource.length = 0;
+                    this.selectedVessel.length = 0;
                     this.selectVessel = [];
+                    this.selection = [];
                     this.scvfm.vesselId.setValue('');
                 } else {
                     this.swal.error('Error saving data.');
@@ -563,7 +567,8 @@ onComponentVesselsSubmit() {
     this.selectedComponentIds.clear();
     this.isAllSelected = false;
     this.scvfm.vesselIds.setValue('');
-    
+    this.applyStorePosToAll = false;
+this.applyWorkPosToAll = false;
     // Reset data source
     if (this.dataSource) {
       this.dataSource.forEach(x => {
@@ -676,5 +681,62 @@ updateRightTableData() {
     this.rightFirst = 0;
     this.paginateRightTable();
 }
+onStorePositionChange(selectedVal: any) {
+  if (this.applyStorePosToAll && this.dataSource) {
+    this.dataSource.forEach(item => {
+      item.storePosition = selectedVal;
+    });
+  }
+}
 
+// Jab user kisi specific row me Work Position change kare
+onWorkPositionChange(selectedVal: any) {
+  if (this.applyWorkPosToAll && this.dataSource) {
+    this.dataSource.forEach(item => {
+      item.workPosition = selectedVal;
+    });
+  }
+}
+toggleAllStorePosition(event: any) {
+  this.applyStorePosToAll = event.target.checked;
+  
+  if (!this.dataSource || this.dataSource.length === 0) return;
+
+  if (this.applyStorePosToAll) {
+    // Checkbox ON: Pehli non-zero value find karo aur sabpe apply kardo
+    const firstValid = this.dataSource.find(x => x.storePosition && x.storePosition !== 0 && x.storePosition !== '0');
+    const valueToApply = firstValid ? firstValid.storePosition : this.dataSource[0].storePosition;
+    
+    if (valueToApply && valueToApply !== 0 && valueToApply !== '0') {
+      this.dataSource.forEach(item => item.storePosition = valueToApply);
+    }
+  } else {
+    // Checkbox OFF: Saare dropdowns ki values khali (default 0) kar do
+    this.dataSource.forEach(item => {
+      item.storePosition = 0;
+    });
+  }
+}
+
+// Jab user Header ka Work Position toggle/checkbox ON/OFF kare
+toggleAllWorkPosition(event: any) {
+  this.applyWorkPosToAll = event.target.checked;
+  
+  if (!this.dataSource || this.dataSource.length === 0) return;
+
+  if (this.applyWorkPosToAll) {
+    // Checkbox ON: Pehli non-zero value find karo aur sabpe apply kardo
+    const firstValid = this.dataSource.find(x => x.workPosition && x.workPosition !== 0 && x.workPosition !== '0');
+    const valueToApply = firstValid ? firstValid.workPosition : this.dataSource[0].workPosition;
+
+    if (valueToApply && valueToApply !== 0 && valueToApply !== '0') {
+      this.dataSource.forEach(item => item.workPosition = valueToApply);
+    }
+  } else {
+    // Checkbox OFF: Saare dropdowns ki values khali (default 0) kar do
+    this.dataSource.forEach(item => {
+      item.workPosition = 0;
+    });
+  }
+}
 }

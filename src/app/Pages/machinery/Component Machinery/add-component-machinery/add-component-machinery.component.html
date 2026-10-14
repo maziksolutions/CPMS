@@ -66,7 +66,7 @@
                     <label for="" class="m-b-5">Component Library</label>
                     <div class="dropdownwithset">
                       <p-dropdown #componentId [options]="componentLibraries" [disabled]="IsChildComponentDisable"
-                        optionLabel="libComponentName" dataKey="libComponentId" optionValue="libComponentId"
+                        optionLabel="libComponentName" dataKey="libComponentId" optionValue="libComponentId"  [virtualScroll]="true" [virtualScrollItemSize]="30" [lazy]="false"
                         formControlName="libComponentId" [filter]="true" filterBy="libComponentName" [showClear]="true"
                         placeholder="Select Component Library" (onChange)="fillComponentCode(componentId.value)" >
                         <ng-template pTemplate="componentLibraries" let-selectedOption>
@@ -76,7 +76,7 @@
                         </ng-template>
                         <ng-template let-component pTemplate="item">
                           <div class="flex align-items-center gap-2">
-                            <div>{{ component.libComponentName }}</div>
+                            <div pTooltip="{{ component.libComponentName }}" tooltipPosition="bottom">{{ component.libComponentName }}</div>
                           </div>
                         </ng-template>
                       </p-dropdown>
@@ -102,7 +102,7 @@
                     <div class="dropdownwithset">
                       <p-dropdown [options]="makers" [disabled]="isMultiSelectDisable" optionLabel="makerName"
                         dataKey="makerId" optionValue="makerId" formControlName="makerId" [filter]="true"
-                        filterBy="makerName" [showClear]="true" placeholder="Select Maker">
+                        filterBy="makerName" [showClear]="true" placeholder="Select Maker" [virtualScroll]="true" [virtualScrollItemSize]="30" [lazy]="false">
                         <ng-template pTemplate="makers" let-selectedOption>
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.makerName }}</div>
@@ -110,7 +110,7 @@
                         </ng-template>
                         <ng-template let-component pTemplate="item">
                           <div class="flex align-items-center gap-2">
-                            <div>{{ component.makerName }}</div>
+                            <div pTooltip="{{ component.makerName }}" tooltipPosition="bottom">{{ component.makerName }}</div>
                           </div>
                         </ng-template>
                       </p-dropdown>

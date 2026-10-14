@@ -947,12 +947,6 @@ if (this.JobLinkForm.controls.componentJobLinkMachineryId.value > 0) {
       this.JobLinkForm.controls.overriddenColumns.setValue(formValues.overriddenColumns);
     }
 
-
-
-
-
-
-
 const fmdata = new FormData();
     fmdata.append('data', JSON.stringify(formValues));
     // this.shipmasterService.AddShipMaintenanceMaster(fmdata)
@@ -1168,7 +1162,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
     this.isFieldDisabled = {};
     this.JobLinkForm.controls.componentJobLinkMachineryId.setValue(0);
     this.jlfm.macComponentId.setValue('');
-    this.jlfm.libMaintenanceId.setValue('0');
+    // this.jlfm.libMaintenanceId.setValue('0');
     this.jlfm.frequency.setValue('0');
     this.jlfm.frequencyType.setValue('');
     this.jlfm.alternateFrequency.setValue('0');

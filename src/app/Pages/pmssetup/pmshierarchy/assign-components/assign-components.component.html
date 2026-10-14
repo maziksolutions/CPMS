@@ -64,7 +64,7 @@
                                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                                     </td>
                                     <td class="py-2 pe-2">
-                                        <div class="fw-bold text-dark text-truncate" style="font-size: 0.85rem;" [title]="data.componentName">
+                                        <div class="fw-bold text-dark text-truncate" style="font-size: 0.85rem;" pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                                             {{data.componentName}}
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center mt-1">
@@ -125,14 +125,14 @@
                                         <p-tableCheckbox [value]="child"></p-tableCheckbox>
                                     </td>
                                     <td class="py-2 pe-2">
-                                        <div class="fw-semibold text-dark text-truncate" style="font-size: 0.85rem;" [title]="child.componentName">
+                                        <div class="fw-semibold text-dark text-truncate" style="font-size: 0.85rem;" pTooltip="{{child.componentName}}" tooltipPosition="bottom">
                                             {{child.componentName}}
                                         </div>
                                         <div class="d-flex justify-content-between align-items-center mt-1">
                                             <span class="badge bg-light text-secondary border px-1" style="font-size: 0.7rem;">
                                                 {{child.componentCode}}
                                             </span>
-                                            <span class="badge bg-warning bg-opacity-10 text-dark text-truncate" style="font-size: 0.65rem; max-width: 110px;" [title]="'Parent: ' + child.parentName">
+                                            <span class="badge bg-warning bg-opacity-10 text-dark text-truncate" style="font-size: 0.65rem; max-width: 110px;" pTooltip="'Parent: ' + {{child.parentName}}" tooltipPosition="bottom">
                                                 {{child.parentName}}
                                             </span>
                                         </div>
@@ -186,8 +186,31 @@
                                     <th class="py-2" style="font-size: 0.8rem;">Type</th>
                                     <th class="py-2" style="font-size: 0.8rem;">Name / Code</th>
                                     <th class="py-2 text-center" style="font-size: 0.8rem; width: 80px;">Qty</th>
-                                    <th class="py-2" style="font-size: 0.8rem; width: 140px;">Store Pos</th>
-                                    <th class="py-2" style="font-size: 0.8rem; width: 140px;">Work Pos</th>
+                                   <th class="py-2" style="font-size: 0.8rem; width: 155px;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span>Store Position</span>
+                        <div class="form-check form-switch m-0 p-0 d-flex align-items-center" pTooltip="Apply to All" tooltipPosition="top">
+                            <input class="form-check-input ms-1" type="checkbox" role="switch"
+                                   [checked]="applyStorePosToAll" 
+                                   (change)="toggleAllStorePosition($event)" 
+                                   style="cursor: pointer; width: 1.8em; height: 0.9em;">
+                        </div>
+                    </div>
+                </th>
+                
+                <!-- Work Position Header with Toggle/Checkbox -->
+                <th class="py-2" style="font-size: 0.8rem; width: 155px;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span>Work Position</span>
+                        <div class="form-check form-switch m-0 p-0 d-flex align-items-center" pTooltip="Apply to All" tooltipPosition="top">
+                            <input class="form-check-input ms-1" type="checkbox" role="switch"
+                                   [checked]="applyWorkPosToAll" 
+                                   (change)="toggleAllWorkPosition($event)" 
+                                   style="cursor: pointer; width: 1.8em; height: 0.9em;">
+                        </div>
+                    </div>
+                </th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -198,7 +221,7 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <div class="fw-bold text-dark" style="font-size: 0.85rem;">{{item.componentName}}</div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.85rem;" pTooltip="{{item.componentName}}" tooltipPosition="bottom">{{item.componentName}}</div>
                                         <small class="text-muted">{{item.componentCode}}</small>
                                     </td>
                                     <td class="text-center">
@@ -206,20 +229,42 @@
                                             [id]="'quantity' + (item.isChild ? 'child' : '') + item.macComponentId" [(ngModel)]="item.quantity" 
                                             [ngModelOptions]="{standalone:true}" style="width: 65px; margin: 0 auto; background: #fafafa;">
                                     </td>
-                                    <td>
+                                    <!-- <td>
                                         <select class="form-select form-select-sm border-light shadow-none rounded-3" 
                                             [(ngModel)]="item.storePosition" [ngModelOptions]="{standalone:true}" style="background: #fafafa;">
-                                            <option [ngValue]="0" class="text-muted">Store Pos</option>
+                                            <option [ngValue]="0" class="text-muted">Store Pos.</option>
                                             <option *ngFor="let pos of storagePositions" [ngValue]="pos.libPositionId">{{pos.positionName}}</option>
                                         </select>
                                     </td>
                                     <td>
                                         <select class="form-select form-select-sm border-light shadow-none rounded-3" 
                                             [(ngModel)]="item.workPosition" [ngModelOptions]="{standalone:true}" style="background: #fafafa;">
-                                            <option [ngValue]="0" class="text-muted">Work Pos</option>
+                                            <option [ngValue]="0" class="text-muted">Work Pos.</option>
                                             <option *ngFor="let pos of workPositions" [ngValue]="pos.libPositionId">{{pos.positionName}}</option>
                                         </select>
-                                    </td>
+                                    </td> -->
+
+                                    <!-- Store Position Dropdown with (ngModelChange) -->
+                <td>
+                    <select class="form-select form-select-sm border-light shadow-none rounded-3" 
+                            [(ngModel)]="item.storePosition" 
+                            (ngModelChange)="onStorePositionChange($event)"
+                            [ngModelOptions]="{standalone:true}" style="background: #fafafa;">
+                        <option [ngValue]="0" class="text-muted">Store Pos.</option>
+                        <option *ngFor="let pos of storagePositions" [ngValue]="pos.libPositionId">{{pos.positionName}}</option>
+                    </select>
+                </td>
+                
+                <td>
+                    <select class="form-select form-select-sm border-light shadow-none rounded-3" 
+                            [(ngModel)]="item.workPosition" 
+                            (ngModelChange)="onWorkPositionChange($event)"
+                            [ngModelOptions]="{standalone:true}" style="background: #fafafa;">
+                        <option [ngValue]="0" class="text-muted">Work Pos.</option>
+                        <option *ngFor="let pos of workPositions" [ngValue]="pos.libPositionId">{{pos.positionName}}</option>
+                    </select>
+                </td>
+
                                 </tr>
                                 <tr *ngIf="!paginatedDataSource || paginatedDataSource.length === 0">
                                     <td colspan="5" class="text-center py-5 text-muted small">
