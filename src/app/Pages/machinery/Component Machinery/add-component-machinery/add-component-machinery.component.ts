@@ -41,7 +41,7 @@ dropdownSafetyProcedureSetting: { singleSelection: boolean; idField: string; tex
 dropdownOperationalProcedureSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
 selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];selectDocumentReference: string[] = [];
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
-  selectedProcedureReference: string[] = [];originalJobData: any = {};isFieldDisabled: { [key: string]: boolean } = {};
+  selectedProcedureReference: string[] = [];originalJobData: any = {}; originalSpareData: any = {};isFieldDisabled: { [key: string]: boolean } = {};
   dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
   constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitService: UnitmasterService, private typeService: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
@@ -196,6 +196,7 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
       minimumLevel: ['0'],
       makerId: ['0'],
       searchSparevalue: [''],
+      overriddenColumns: ['']
     });
     this.dropdownSafetyProcedureSetting = {
       singleSelection: false,
@@ -883,13 +884,12 @@ openJobModal(){
 
 
 
-  onComponentJobLinkSubmit(form: any) {
-
+  onComponentJobLinkSubmit(form: any) {    
     this.loader.start();
     if (this.ComponentId > 0) {
       this.JobLinkForm.controls.macComponentId.setValue(this.ComponentId);
-let formValues = this.JobLinkForm.getRawValue();
-// let formValues = this.JobLinkForm.value;
+    let formValues = this.JobLinkForm.getRawValue();
+    // let formValues = this.JobLinkForm.value;
     formValues.safetyProcedureIds = this.selectedSafetyProc.join(',');
     formValues.operationalProcedureIds = this.selectedOperationalProc.join(',');
     formValues.scheduleReferenceIds = this.selectedDocumentReference.join(',');
@@ -898,7 +898,7 @@ let formValues = this.JobLinkForm.getRawValue();
 
 
 
-if (this.JobLinkForm.controls.componentJobLinkMachineryId.value > 0) {
+    if (this.JobLinkForm.controls.componentJobLinkMachineryId.value > 0) {
       const ignoredControls = ['componentJobLinkMachineryId', 'macComponentId', 'searchvalue', 'overriddenColumns'];
       const changedColumns: string[] = [];
 
@@ -1264,6 +1264,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
   }
   closeSpare() {
     this.spareLinkForm.reset();
+    this.originalSpareData = {};
     this.spareLinkForm.controls.macComponentSpareId.setValue(0);
     this.slfm.searchSparevalue.setValue('');
     this.slfm.macComponentId.setValue('0');
@@ -1379,30 +1380,75 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
 
 
   UpdateSparedata(id) {
-    this.machineryService.getComponentSpareLinkMachineryById(id)
-      .subscribe((response) => {
-        if (response.status) {
-          this.spareLinkForm.patchValue(response.data);
-          this.spareLinkForm.controls['searchSparevalue'].disable();
-          this.getSpareName(response.data.libSpareId);
-          this.sparepkey = response.data.macComponentSpareId;
-          $("#addSpareModal").modal('show');
-        }
-      },
-        (error) => {
-
-        });
-  }
+  this.machineryService.getComponentSpareLinkMachineryById(id)
+    .subscribe((response) => {
+      if (response.status) {
+        this.spareLinkForm.patchValue(response.data);
+        this.spareLinkForm.controls['searchSparevalue'].disable();
+        this.getSpareName(response.data.libSpareId);
+        this.sparepkey = response.data.macComponentSpareId;
+        const original = {
+          ...this.spareLinkForm.getRawValue()
+        };
+        this.originalSpareData = JSON.parse(
+          JSON.stringify(original)
+        );
+        $("#addSpareModal").modal('show');
+      }
+    },
+    (error) => {
+      console.error('Error loading spare data:', error);
+    });
+}
 
   onComponentSpareLinkSubmit(form: any) {
-
     this.loader.start();
     if (this.ComponentId > 0) {
       this.spareLinkForm.controls.macComponentId.setValue(this.ComponentId);
+      let formValues = this.spareLinkForm.getRawValue();
 
       if (this.spareLinkForm.controls.makerId.value == 0) {
         this.spareLinkForm.controls.makerId.setValue(null);
       }
+
+      if(this.spareLinkForm.controls.macComponentSpareId.value > 0) {
+        const ignoredControls = ['MacComponentSpareId', 'macComponentId', 'searchvalue', 'overriddenColumns'];
+        const changedColumns: string[] = [];
+
+        // Backend table mapping ke liye mapping dictionary
+        const ColumnMapping: { [key: string]: string } = {
+        macComponentSpareId: 'MacComponentSpareId',
+        macComponentId: 'MacComponentId',
+        libSpareId: 'LibSpareId',
+        libSpareAssemblyId: 'LibSpareAssemblyId',
+        inventoryName: 'InventoryName',
+        drawingNo: 'DrawingNo',
+        partNo: 'PartNo',
+        modelNo: 'ModelNo',
+        partPositionNumber: 'PartPositionNumber',
+        accountCode: 'AccountCode',
+        isCritical: 'IsCritical',
+        isOwnerEssential: 'IsOwnerEssential',
+        makerId: 'MakerId',
+      };
+
+      Object.keys(ColumnMapping).forEach(key => {
+        if(!ignoredControls.includes(key)) {
+          let orginalValue = this.originalSpareData[key] ?? '';
+          let currentValue = formValues[key] ?? '';
+
+           // Number ya boolean type normalize karke compare karein
+          if (String(orginalValue).trim() !== String(currentValue).trim()) {
+            changedColumns.push(ColumnMapping[key]);
+        }
+      }});
+
+      formValues.overriddenColumns = changedColumns.join(',');
+      this.spareLinkForm.controls.overriddenColumns.setValue(formValues.overriddenColumns);
+      console.log('Changed Columns:', changedColumns);
+    }
+
+    
 
       this.machineryService.AddComponentSpareLinkMachinery(form.value)
         .subscribe(data => {
@@ -1644,8 +1690,4 @@ applyOverriddenDisabledFields(overriddenColumnsStr: string) {
     }
   });
 }
-
-
-
-
 }

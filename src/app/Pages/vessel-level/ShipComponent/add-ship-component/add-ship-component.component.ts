@@ -41,6 +41,7 @@ selectOperationalProc: string[] = [];selectedOperationalProc: string[] = [];sele
 dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };selectedDocumentReference: string[] = [];selectProcedureReference: string[] = [];
   selectedProcedureReference: string[] = [];originalJobData: any = {};
 isFieldDisabled: { [key: string]: boolean } = {};
+isFieldDisabledSpare: { [key: string]: boolean } = {};
 componentSearchForm: FormGroup;dataSourceChild: any[];
 
   dropdownProcedureReferenceSetting: { singleSelection: boolean; idField: string; textField: string; selectAllText: string; unSelectAllText: string; itemsShowLimit: number; allowSearchFilter: boolean; };
@@ -1040,14 +1041,55 @@ DeleteSpareLink() {
     this.exportExcelService.exportAsExcelFile(data, 'ComponentSpareLinking', 'LinkedSpares :' + this.shipComponentName);
   }
 
+  //Gurmani
+  applyOverriddenDisabledFieldsSpare(overriddenColumnsStr: string) {
+    debugger;
+    this.SpareEditForm.enable();
+    this.isFieldDisabledSpare = {};
+
+    if (!overriddenColumnsStr || overriddenColumnsStr.trim() === '') {
+     return;
+    }
+
+    const columnToControlMap: { [key: string]: string } = {
+    'DrawingNo': 'drawingNo',
+    'PartNo': 'partNo',
+    'ModelNo': 'modelNo',
+    'PartPositionNumber': 'partPositionNumber',
+    'AccountCode': 'accountCode',
+    'IsCritical': 'isCritical',
+    'IsOwnerEssential': 'isOwnerEssential'
+  };
+
+  const overriddenCols = overriddenColumnsStr
+    .split(',')
+    .map(x => x.trim().toLowerCase());
+
+
+     Object.keys(columnToControlMap).forEach(col => {
+    if (overriddenCols.includes(col.toLowerCase())) {
+      const controlName = columnToControlMap[col];
+
+      debugger;
+      if (this.SpareEditForm.controls[controlName]) {
+        this.SpareEditForm.controls[controlName].disable();
+        this.isFieldDisabled[controlName] = true;
+      }
+
+    }
+  });
+  }
+
+
 UpdateSpareData(id) {
     this.vesselLevelService.GetComponentSpareLinkById(id)
       .subscribe((response) => {
         if (response.status) {
           this.SpareEditForm.patchValue(response.data);
-          this.SpareEditForm.controls.spareName.setValue(response.data.componentSpareLinkMachinery?.spareLibrary?.inventoryName);
+          this.SpareEditForm.controls.spareName.setValue(response.data.componentSpareLinkMachinery?.spareLibrary?.inventoryName);        }
 
-        }
+         // Disable fields based on API response
+         this.applyOverriddenDisabledFieldsSpare(response.data.overriddenColumns);
       },
         (error) => {
 
