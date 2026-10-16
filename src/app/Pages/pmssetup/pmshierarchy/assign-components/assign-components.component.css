@@ -202,7 +202,7 @@ select:disabled {
 
 /* Button hover effects */
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #667eea 0%, #005FB8 100%);
   border: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -492,4 +492,37 @@ border: 0px solid var(--pms-input-border-color) !important;
 
 :host ::ng-deep .p-custom-table  {
 border: 0px solid var(--pms-input-border-color) !important;
+}
+
+:host::ng-deep .custom-vessel-dropdown .multiselect-dropdown .dropdown-btn {
+    padding-left: 36px !important; 
+    border-color: #dce3eb !important;
+    border-radius: 6px !important;
+    color: #0b2b52 !important;
+}
+
+::ng-deep .custom-vessel-dropdown .multiselect-dropdown .dropdown-btn span.ng-star-inserted {
+    color: #0b2b52;
+}
+::ng-deep .custom-table-header th {
+    background-color: #EDF6FE !important;
+    z-index: 10; 
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight,
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight > td {
+    background-color: #EDF6FE !important;
+    color: #748194 !important;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight .text-dark,
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight .text-muted,
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight .text-secondary {
+    color: #000000 !important;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr.p-highlight .badge.bg-light {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    color: #748194 !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
 }
