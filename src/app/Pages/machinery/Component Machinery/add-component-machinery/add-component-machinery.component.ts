@@ -1083,7 +1083,7 @@ loadSafetyProcedure() {
         if (response.status) {
           this.JobLinkForm.patchValue(response.data);
           this.JobLinkForm.controls['searchvalue'].disable();
-          this.getJobName(response.data.libMaintenanceId);
+          this.getJobName(response.data.macMaintenanceId);
           this.pkey = response.data.componentJobLinkMachineryId;
           // this.applyOverriddenDisabledFields(response.data.overriddenColumns);
 let original = { ...this.JobLinkForm.getRawValue() };
@@ -1186,7 +1186,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
   }
 
   getJobName(id) {
-    this.libraryService.getJobLibraryById(id)
+    this.machineryService.GetMaintenanceMachineryById(id)
       .subscribe((response) => {
         if (response.status) {
           this.jlfm.searchvalue.setValue(response.data.jobName);

@@ -62,20 +62,7 @@
 
               <hr class="mb-3">
               <div class="row mb-1">
-                <div class="col">
-                  <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Name</label>
-                    <input type="text" formControlName="shipComponentName" class="form-control form-small" required
-                      noWhiteSpace id="abc" maxlength="100">
-                  </fieldset>
-                </div>
-                <div class="col">
-                  <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Code</label>
-                    <input type="text" class="form-control form-small" maxlength="25" [value]="this.libComponentCode"
-                      readonly>
-                  </fieldset>
-                </div>
+              
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Machinery Component</label>
@@ -94,6 +81,23 @@
 
                   </fieldset>
                 </div>
+
+                  <div class="col">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Code</label>
+                    <input type="text" class="form-control form-small" maxlength="25" [value]="this.macComponentCode"
+                      readonly>
+                  </fieldset>
+                </div>
+
+                <div class="col">
+                  <fieldset class="form-group mb-0">
+                    <label for="" class="m-b-5">Name</label>
+                    <input type="text" formControlName="shipComponentName" class="form-control form-small" required
+                      noWhiteSpace id="abc" maxlength="100">
+                  </fieldset>
+                </div>
+
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Serial No.</label>
@@ -102,7 +106,7 @@
                 </div>
                 <div class="col">
                   <fieldset class="form-group mb-0">
-                    <label for="" class="m-b-5">Installation Date</label>
+                    <label for="" class="m-b-5">  </label>
                     <input class="form-control datetimepicker form-small" id="datepicker"
                       formControlName="installationDate" type="datetime-local" placeholder="dd/mm/yyyy"
                       data-options='{"disableMobile":true}'>
