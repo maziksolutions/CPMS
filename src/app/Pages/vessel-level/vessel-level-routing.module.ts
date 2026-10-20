@@ -7,6 +7,8 @@ import { AddShipComponentComponent } from './ShipComponent/add-ship-component/ad
 import { ShipSpareRobComponent } from './ship-spare-rob/ship-spare-rob.component';
 import { ShipMaintenanceListComponent } from './ShipMaintenance/ship-maintenance-list/ship-maintenance-list.component';
 import { AddShipMaintenanceComponent } from './ShipMaintenance/add-ship-maintenance/add-ship-maintenance.component';
+import { ShipSpareComponent } from './Ship Spare/ship-spare/ship-spare.component';
+import { AddShipSpareComponent } from './Ship Spare/add-ship-spare/add-ship-spare.component';
 const routes: Routes = [
 
 {
@@ -15,8 +17,10 @@ const routes: Routes = [
       { path: 'shipComponent/:id/:vesselId', component: ShipComponentListComponent ,canActivate:[Guard]},
       { path: 'addshipComponent/:id/:vesselId', component: AddShipComponentComponent,canActivate:[Guard]},
       { path: 'shipSpareRobComponent/:id/:vesselId', component: ShipSpareRobComponent,canActivate:[Guard]},
-        { path: 'shipMaintenance/:id/:vesselId', component: ShipMaintenanceListComponent ,canActivate:[Guard]},
-        { path: 'addShipMaintenance/:id/:vesselId', component: AddShipMaintenanceComponent ,canActivate:[Guard]},
+      { path: 'shipMaintenance/:id/:vesselId', component: ShipMaintenanceListComponent ,canActivate:[Guard]},
+      { path: 'addShipMaintenance/:id/:vesselId', component: AddShipMaintenanceComponent ,canActivate:[Guard]},
+      { path: 'shipSpare/:id/:vesselId', component: ShipSpareComponent ,canActivate:[Guard]},
+      { path: 'addShipSpare/:id/:vesselId', component: AddShipSpareComponent ,canActivate:[Guard]},
     ]}
 
 ];

@@ -100,14 +100,45 @@ ArchiveShipMaintenance(jobs: any[]): Observable<string> {
   }
 //#endregion
 
-//#region  ShipSpareROB
+
+//#region  Ship Spare
+
+getShipSpares(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getShipSpares/${status}`, httpOptions);
+}
+
 GetShipSpare(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}filterShipSpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
   }
-  ArchiveShipSpare(pmsgroup: any[]): Observable<string> {
+ArchiveShipSpare(jobs: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveShipSpare/`, jobs, httpOptions);
+  }
+  UnArchiveShipSpare(jobs: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}UnArchiveShipSpare/`, jobs, httpOptions);
+  }
+    GetShipSparebyid(id): Observable<any> {
+      return this.httpClient.get<any>(this.linkurl + 'getShipSparebyid/' + id, httpOptions)
+        .pipe(catchError(this.handleError));
+    }
+    AddShipSpare(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addShipSpare', formData)
+      .pipe(catchError(this.handleError));
+  }
+
+  AddShipSpareOther(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addShipSpareOther', formData)
+      .pipe(catchError(this.handleError));
+  }
+//#endregion
+
+//#region  ShipSpareROB
+GetShipSpareRob(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipSpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
+  }
+  ArchiveShipSpareRob(pmsgroup: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveShipSpare/`, pmsgroup, httpOptions);
   }
-  UnArchiveShipSpare(pmsgroup: any[]): Observable<string> {
+  UnArchiveShipSpareRob(pmsgroup: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}UnArchiveShipSpare/`, pmsgroup, httpOptions);
   }
   updateShipSpareROB(formData: any): Observable<any> {
@@ -168,6 +199,9 @@ AddComponentSpareLink(formData): Observable<any> {
     return this.httpClient.post<any>(this.linkurl + 'addShipComponentSpareLink', formData)
       .pipe(catchError(this.handleError));
   }
+ GetShipComponentSpareLink(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getShipComponentSpareLink?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword.replace('#', '%23')}&ShipSpareId=${formData.shipSpareId}&VesselId=${formData.vesselId}`, httpOptions);
+  }
 
   
     GetComponentSpares(status, componentId): Observable<any> {
@@ -179,6 +213,7 @@ AddComponentSpareLink(formData): Observable<any> {
       getSEPListByComp(id): Observable<any> {
           return this.httpClient.get<any[]>(`${this.linkurl}getSEPListByComp/${id}`, httpOptions);
         }
+          
 //#endregion
 
 

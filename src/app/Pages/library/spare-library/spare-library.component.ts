@@ -42,6 +42,7 @@ if (userSession == null || userSession == '' || userSession == undefined)
       this.spareLibraryForm = this.fb.group({
         libSpareId: [0],
         inventoryName: ['', [Validators.required]],
+        inventoryCode: ['', [Validators.required]],
         makerId: [''],
         categoryId: [''],
         unitId: [''],

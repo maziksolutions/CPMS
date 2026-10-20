@@ -22,6 +22,8 @@ import { ComponentMachineryComponent } from './Component Machinery/component-mac
 import { AddComponentMachineryComponent } from './Component Machinery/add-component-machinery/add-component-machinery.component';
 import { MaintenanceMachineryComponent } from './Maintenance Machinery/maintenance-machinery/maintenance-machinery.component';
 import { AddMaintenanceMachineryComponent } from './Maintenance Machinery/add-maintenance-machinery/add-maintenance-machinery.component';
+import { SpareMachineryComponent } from './Spare Machinery/spare-machinery/spare-machinery.component';
+import { AddSpareMachineryComponent } from './Spare Machinery/add-spare-machinery/add-spare-machinery.component';
 
 
 @NgModule({
@@ -30,6 +32,8 @@ import { AddMaintenanceMachineryComponent } from './Maintenance Machinery/add-ma
     AddComponentMachineryComponent,
     MaintenanceMachineryComponent,
     AddMaintenanceMachineryComponent,
+    SpareMachineryComponent,
+    AddSpareMachineryComponent,
   ],
   imports: [
     CommonModule,TreeModule,RadioButtonModule,

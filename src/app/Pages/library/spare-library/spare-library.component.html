@@ -67,7 +67,12 @@
                         <input type="text" formControlName="inventoryName" class="form-control form-small" required noWhiteSpace id="abc" maxlength="100">
                       </fieldset>
                     </div>
-
+<div class="col-sm">
+                      <fieldset class="form-group mb-0">
+                        <label for="" class="m-b-5">Code</label>
+                        <input type="text" formControlName="inventoryCode" class="form-control form-small" required maxlength="100">
+                      </fieldset>
+                    </div>
 <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Maker</label>
@@ -127,7 +132,10 @@
                     
 
 
-<div class="col-sm">
+
+</div>
+<div class="row">
+  <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Unit</label>
                         <div class="dropdownwithset">
@@ -155,8 +163,6 @@
                       </div>
                       </fieldset>
                     </div>
-</div>
-<div class="row">
             <div class="col-sm">
                       <fieldset class="form-group mb-0">
                         <label for="" class="m-b-5">Drawing No.</label>
@@ -175,7 +181,6 @@
                         <input type="text" formControlName="partPositionNumber" class="form-control form-small">
                       </fieldset>
                     </div>
-                    <div class="col-sm"></div>
                     
           </div>
 <div class="row mb-2 mt-1">
@@ -218,6 +223,13 @@
                             Name
                           <p-columnFilter type="text" field="inventoryName" display="menu"></p-columnFilter>
                           <p-sortIcon field="inventoryName"></p-sortIcon>
+                        </div>      
+                      </th>
+                      <th pSortableColumn="inventoryCode" pResizableColumn >
+                        <div class="p-d-flex p-jc-between p-ai-center">
+                            Code
+                          <p-columnFilter type="text" field="inventoryCode" display="menu"></p-columnFilter>
+                          <p-sortIcon field="inventoryCode"></p-sortIcon>
                         </div>      
                       </th>
                       <th pSortableColumn="makerName" pResizableColumn >
@@ -280,7 +292,9 @@
                     <a (click)="Updatedata(data.libSpareId)" class="show px-2 m-r-5" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" href="javascript:void(0)"
                     data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"> {{data.inventoryName}}</a>     
                   </td>
-                  
+                   <td>
+                    <span [ngClass]="{'red':data.isDeleted==true}"> {{data.inventoryCode}}</span>   
+                  </td>
                     <td>
                     <span [ngClass]="{'red':data.isDeleted==true}"> {{data.makerName}}</span>   
                   </td>

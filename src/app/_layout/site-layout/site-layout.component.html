@@ -492,13 +492,19 @@
 <ul class="nav collapse" id="machinery" [ngClass]="{'show': isMachinerySection}">
                 <li routerLinkActive="active" *ngIf="machineryRights[0]?.viewRight" id="componentMachinery" class="nav-item"><a
                     class="nav-link" [routerLink]="['/machinery/componentMachinery/'+getLink(0)]" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Machinery Component</span>
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Machinery</span>
                     </div>
                   </a>
                 </li>
                 <li routerLinkActive="active" *ngIf="machineryRights[1]?.viewRight" id="maintenanceMachinery" class="nav-item"><a
                     class="nav-link" [routerLink]="['/machinery/maintenanceMachinery/'+getLink(0)]" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Machinery Maintenance</span>
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Maintenance Machinery</span>
+                    </div>
+                  </a>
+                </li>
+                <li routerLinkActive="active" *ngIf="machineryRights[2]?.viewRight" id="spareMachinery" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/machinery/spareMachinery/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Spare Machinery</span>
                     </div>
                   </a>
                 </li>
@@ -530,12 +536,18 @@
                     </div>
                   </a>
                 </li>
-                <li routerLinkActive="active" *ngIf="vesselLevelRights[2]?.viewRight" id="shipSpareRobComponent" class="nav-item"><a
-                    class="nav-link" [routerLink]="['/ship/shipSpareRobComponent/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
+                <li routerLinkActive="active" *ngIf="vesselLevelRights[2]?.viewRight" id="shipSpare" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/ship/shipSpare/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Spare</span>
                     </div>
                   </a>
                 </li>
+                <!-- <li routerLinkActive="active" *ngIf="vesselLevelRights[2]?.viewRight" id="shipSpareRobComponent" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/ship/shipSpareRobComponent/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Ship Spare</span>
+                    </div>
+                  </a>
+                </li> -->
                 
 </ul>
 

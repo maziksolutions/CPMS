@@ -184,7 +184,7 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
     this.spareLinkForm = this.fb.group({
       macComponentSpareId: [0],
       macComponentId: ['0'],
-      libSpareId: ['0'],
+      macSpareId: ['0'],
       libSpareAssemblyId: ['0'],
       drawingNo: [''],
       partNo: [''],
@@ -1268,7 +1268,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
     this.spareLinkForm.controls.macComponentSpareId.setValue(0);
     this.slfm.searchSparevalue.setValue('');
     this.slfm.macComponentId.setValue('0');
-    this.slfm.libSpareId.setValue('0');
+    this.slfm.macSpareId.setValue('0');
     this.slfm.libSpareAssemblyId.setValue('0');
     this.slfm.drawingNo.setValue('');
     this.slfm.partNo.setValue('');
@@ -1385,7 +1385,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
       if (response.status) {
         this.spareLinkForm.patchValue(response.data);
         this.spareLinkForm.controls['searchSparevalue'].disable();
-        this.getSpareName(response.data.libSpareId);
+        this.getSpareName(response.data.macSpareId);
         this.sparepkey = response.data.macComponentSpareId;
         const original = {
           ...this.spareLinkForm.getRawValue()
@@ -1419,7 +1419,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
         const ColumnMapping: { [key: string]: string } = {
         macComponentSpareId: 'MacComponentSpareId',
         macComponentId: 'MacComponentId',
-        libSpareId: 'LibSpareId',
+        macSpareId: 'MacSpareId',
         libSpareAssemblyId: 'LibSpareAssemblyId',
         inventoryName: 'InventoryName',
         drawingNo: 'DrawingNo',
@@ -1487,7 +1487,7 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
   }
 
   getSpares(job) {
-    this.spareLinkForm.controls.libSpareId.setValue(job.libSpareId);
+    this.spareLinkForm.controls.macSpareId.setValue(job.macSpareId);
   }
 
   searchSpare($event: any) {
@@ -1495,13 +1495,13 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
     this.machineryService.loadautoSparedata($event.query).subscribe(
       (response) => {
         this.selectedSpare = response.filter(x =>
-          !this.spareDataSource.some(y => y.libSpareId === x.libSpareId));
+          !this.spareDataSource.some(y => y.macSpareId === x.macSpareId));
       }
     );
   }
 
   getSpareName(id) {
-    this.libraryService.getSpareLibraryById(id)
+    this.machineryService.GetSpareMachineryById(id)
       .subscribe((response) => {
         if (response.status) {
           this.slfm.searchSparevalue.setValue(response.data.inventoryName);

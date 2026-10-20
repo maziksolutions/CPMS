@@ -36,7 +36,7 @@ InitialFrequency: boolean = false;UnitBased: boolean = false;ConditionBased: boo
 searchForm: FormGroup;  rows: number = 200;pageNumber: number = 0;CompanyApproval: boolean = false;
  checksfrm: FormGroup;RiskAssesment: boolean = false;SafetyChecklist: boolean = false;TechForm: boolean = false;
 IsPhotoMandatory: boolean = false; MOC: boolean = false; Task: boolean = false;
-constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private http: HttpClient,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) { }
+constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) { }
 
 ngOnDestroy() {
     $('#shipMaintenance').removeClass('active');

@@ -127,6 +127,38 @@ getMacComponentsByJobId(formData): Observable<any> {
 //#endregion
 
 
+//#region  Spare Machinery
+
+getSpareMachineriess(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}getSpareMachineries/${status}`, httpOptions);
+}
+
+GetSpareMachinery(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterSpareMachinery?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
+  }
+ArchiveSpareMachinery(pmsgroup: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}archiveSpareMachinery/`, pmsgroup, httpOptions);
+  }
+  UnArchiveSpareMachinery(pmsgroup: any[]): Observable<string> {
+    return this.httpClient.post<string>(`${this.linkurl}unArchiveSpareMachinery/`, pmsgroup, httpOptions);
+  }
+GetSpareMachineryById(id): Observable<any> {
+    return this.httpClient.get<any>(this.linkurl + 'getSpareMachineryId/' + id, httpOptions)
+      .pipe(catchError(this.handleError));
+  }
+AddSpareMachinery(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addSpareMachinery', formData)
+      .pipe(catchError(this.handleError));
+  }
+   loadLibSpareAssemblyautodata(query: string) {
+    return this.httpClient.get<any[]>(`${this.linkurl}searchSpareAssembly/${query}`, httpOptions);
+  }
+   AddSpareMachineryOther(formData): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'addSpareOther', formData)
+      .pipe(catchError(this.handleError));
+  }
+//#endregion
+
  //#region  Machinery Component Link
 
 GetComponentMachineryLinksByDTO(formData): Observable<any> {
@@ -185,6 +217,11 @@ GetComponentSpareMachineryLinks(formData): Observable<any> {
     return this.httpClient.get<any[]>(`${this.linkurl}componentSpareMachineryLinks?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&ComponentId=${formData.componentId}&Excel=${formData.excel}`, httpOptions);
   }
 
+GetComponentSpareLinkMachinery(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}getComponentSpareLinkMachinery?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword.replace('#', '%23')}&MacSpareId=${formData.macSpareId}`, httpOptions);
+  }
+
+
 ArchiveComponentSpareLinkMachinery(components: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveComponentSpareLinkMachinery/`, components, httpOptions);
   }
@@ -205,6 +242,7 @@ getComponentSpareLinkMachineryById(id):Observable<any>{
 loadautoSparedata(query:string) {  
   return this.httpClient.get<any[]>(`${this.linkurl}searchSparedata/${query}`, httpOptions);
 }
+
 //#endregion
 
  private handleError(error: HttpErrorResponse) {

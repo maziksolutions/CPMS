@@ -23,6 +23,8 @@ import { AddShipComponentComponent } from './ShipComponent/add-ship-component/ad
 import { ShipSpareRobComponent } from './ship-spare-rob/ship-spare-rob.component';
 import { ShipMaintenanceListComponent } from './ShipMaintenance/ship-maintenance-list/ship-maintenance-list.component';
 import { AddShipMaintenanceComponent } from './ShipMaintenance/add-ship-maintenance/add-ship-maintenance.component';
+import { ShipSpareComponent } from './Ship Spare/ship-spare/ship-spare.component';
+import { AddShipSpareComponent } from './Ship Spare/add-ship-spare/add-ship-spare.component';
 
 
 @NgModule({
@@ -31,7 +33,9 @@ import { AddShipMaintenanceComponent } from './ShipMaintenance/add-ship-maintena
     AddShipComponentComponent,
     ShipSpareRobComponent,
     ShipMaintenanceListComponent,
-    AddShipMaintenanceComponent
+    AddShipMaintenanceComponent,
+    ShipSpareComponent,
+    AddShipSpareComponent
   ],
   imports: [
     CommonModule,TreeModule,RadioButtonModule,

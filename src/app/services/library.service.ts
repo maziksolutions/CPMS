@@ -77,7 +77,9 @@ getJobLibraryById(id):Observable<any>{
 //#endregion
 
 //#region Spare Library
-
+getSparess(status): Observable<any> {  
+  return this.httpClient.get<any[]>(`${this.linkurl}spareLibrariess/${status}`, httpOptions);
+}
 getSpares(formData): Observable<any> {  
   return this.httpClient.get<any[]>(`${this.linkurl}spareLibraries?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`, httpOptions);
 }
