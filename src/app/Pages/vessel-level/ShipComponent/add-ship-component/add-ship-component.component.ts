@@ -30,7 +30,7 @@ TotalPageComp: number = 0;
  selectionJob: any[];pageNumber: number = 0; MaintenanceSearchForm: FormGroup;rows: number = 200;
 Maintenanceflag;  dataJobSource: any[]; PageTotal2: number=0;page: number = 1;rights: RightsModel;
 JobEditForm: FormGroup;responsibilities:any[];startupAvg: any;errorMsg: string;
-libComponentCode:string='';
+macComponentCode:string='';
 SpareSearchForm: FormGroup;spareRows: number = 200;sparePageNumber: number = 0;selectionSpare: any[];makers:any[];
 Spareflag;  dataSpareSource: any[]; PageTotalSpare: number=0;pageSpare: number = 1;SpareEditForm: FormGroup;
 safetyProcedureData:any;operationalProcData:any;documentReferenceData:any;procedureReferenceData:any;
@@ -57,6 +57,9 @@ $('#shipComponent').addClass('active');
 
  this.ShipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+
+    console.log('ShipComponentId:', this.ShipComponentId);
+    console.log('VesselId:', this.VesselId);
 
 this.shipComponentForm = this.fb.group({
 shipComponentId: [0],
@@ -194,6 +197,7 @@ this.dropdownSafetyProcedureSetting = {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
+
  this.dropdownOperationalProcedureSetting = {
       singleSelection: false,
       idField: 'procedureId',
@@ -203,6 +207,7 @@ this.dropdownSafetyProcedureSetting = {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
+
 this.dropdownDocumentReferenceSetting = {
       singleSelection: false,
       idField: 'referenceId',
@@ -212,6 +217,7 @@ this.dropdownDocumentReferenceSetting = {
       itemsShowLimit: 1,
       allowSearchFilter: true
     };
+
 this.dropdownProcedureReferenceSetting = {
       singleSelection: false,
       idField: 'referenceId',
@@ -222,17 +228,17 @@ this.dropdownProcedureReferenceSetting = {
       allowSearchFilter: true
     };
 
-
 this.loadMaker();
 this.getVesselDetails();
 this.loadPositions();
 this.loadStoragePositions();
 this.loadCounterComponents();
- this.loadSafetyProcedure();
-    this.loadOperationalProcedure();
-    this.loadScheduleReference();
-    this.loadProcedureReference();
+this.loadSafetyProcedure();
+this.loadOperationalProcedure();
+this.loadScheduleReference();
+this.loadProcedureReference();
 this.loadRights();
+
  if (parseInt(this.ShipComponentId) > 0) {
       this.UpdateComponentData(this.ShipComponentId);
     } else
@@ -355,7 +361,6 @@ cancelEditComponent() {
     $("#btnSubmit").hide();
   }
 
-
 UpdateComponentData(id) {
     this.vesselLevelService.GetShipComponentById(id)
       .subscribe((response) => {
@@ -364,11 +369,11 @@ UpdateComponentData(id) {
           this.cancelEditComponent();
           this.getMachineryComponentName(response.data.macComponentId);
            if(response.data.shipComponentCode){
-            this.libComponentCode = response.data.shipComponentCode;
+            this.macComponentCode = response.data.shipComponentCode;
            }
-           else{
-this.getLibComponentCode(id);
-           }
+//            else{
+// this.getLibComponentCode(id);
+//            }
           
           this.shipComponentForm.controls['machineryComponentSearchvalue'].disable();
           this.shipComponentName = this.shipComponentForm.controls.shipComponentName.value;
@@ -383,17 +388,13 @@ this.getLibComponentCode(id);
   }
 
 getLibComponentCode(id){
-  this.vesselLevelService.GetComponentLibCode(id)
+  this.vesselLevelService.GetShipComponentById(id)
       .subscribe((response) => {
         if (response.status) {
           if(response.data.libComponentCode==undefined){
-            this.libComponentCode = '';
+            this.macComponentCode = '';
           }
-          this.libComponentCode = response.data.libComponentCode;
-          this.fm.componentCode.setValue(response.data.libComponentCode);
-          // this.componentForm.patchValue(response.data);
-          // this.cancelEditComponent();
-          // this.componentName = this.componentForm.controls.componentName.value;
+          this.macComponentCode = response.data.libComponentCode;
 
         }
       },
@@ -413,7 +414,6 @@ this.fm.machineryComponentSearchvalue.setValue(response.data.componentName);
     
             });
 }
-
 
 onSubmit() {
     this.ngxUiLoaderService.start();
@@ -457,6 +457,7 @@ onSubmit() {
         }
       });
   }
+
 getVesselDetails() {
     this.vesselManagementService.getVesselById(atob(this.route.snapshot.paramMap.get('vesselId')!))
       .subscribe((response) => {
@@ -472,13 +473,14 @@ getVesselDetails() {
           console.log(error);
         })
   }
+
 getLink(Id) {
     return `${btoa(Id)}`;
   }
 
-
 getMachineryComponents(job) {
     this.shipComponentForm.controls.macComponentId.setValue(job.macComponentId);
+    this.macComponentCode = job.componentCode;
   }
 
 search($event: any) {
@@ -489,6 +491,7 @@ search($event: any) {
       }
     );
   }
+
 loadCounterComponents() {
     this.vesselLevelService.getSourceCounter(this.VesselId)
       .subscribe((response) => {
@@ -516,6 +519,7 @@ loadPositions() {
           console.log(error);
         })
   }
+
 loadStoragePositions() {
     this.shipmasterService.getStoragePositionByVessel(0, this.VesselId)
       .subscribe((response) => {
@@ -547,6 +551,7 @@ loadComponentJobLink(status) {
           console.log(error);
         })
   }
+
 applyJobLinksFilter() {
     this.page = 1; this.pageNumber = 0;
     this.loadComponentJobLink(this.Maintenanceflag);
@@ -555,8 +560,6 @@ applyJobLinksFilter() {
     this.msfm.keyword.setValue('');
     this.applyJobLinksFilter();
   }
-
-
 
  DeleteJobLink() {
     var message = ""
@@ -593,6 +596,7 @@ applyJobLinksFilter() {
       this.swal.info('Select at least one row');
     }
   }
+
   UnArchiveJobLinkData() {
     var message = ""
     var title = "";
@@ -639,6 +643,7 @@ applyJobLinksFilter() {
     else
       this.exportAsXLSXJobLink(JSON.parse(JSON.stringify(this.dataJobSource)));
   }
+
   exportAsXLSXJobLink(data: any[]): void {
     data = data.map(item => ({
       Name: item.jobName, Code: item.jobCode, Type: item.jobType, Group: item.jobGroup, Responsibility: item.positionName,
@@ -646,6 +651,7 @@ applyJobLinksFilter() {
     }));
     this.exportExcelService.exportAsExcelFile(data, 'ComponentJobLinking', 'LinkedJobs :' + this.shipComponentName);
   }
+
   onPageChangeJob(event: any) {
     if (event == undefined) {
 
@@ -656,7 +662,6 @@ applyJobLinksFilter() {
       this.loadComponentJobLink(this.Maintenanceflag);
     }
   }
-
 
 UpdateMaintenanceData(id) {
     this.vesselLevelService.GetComponentJobLinkById(id)
@@ -752,7 +757,7 @@ let original = { ...this.JobEditForm.getRawValue() };
 
   }
 
-    onComponentJobEditSubmit() {
+onComponentJobEditSubmit() {
     this.ngxUiLoaderService.start();
 // let formValues = this.JobEditForm.value;
 
@@ -868,7 +873,6 @@ this.JobEditForm.reset();
    $("#editJobModal").modal('hide');
   }
 
-
 loadResponsibility() {
     this.userManagementService.getUserPostions(0)
       .subscribe((response) => {
@@ -882,6 +886,7 @@ loadResponsibility() {
           console.log(error);
         })
   }
+
 calculateDue() {
     var dueDate;
     var lastDonedate = new Date(this.JobEditForm.controls.lastDoneDate.value);
@@ -948,6 +953,7 @@ applySpareLinksFilter() {
     this.pageSpare = 1; this.sparePageNumber = 0;
     this.loadComponentSpareLink(this.Spareflag);
   }
+
   clearSearchSpareInput() {
     this.ssfm.keyword.setValue('');
     this.applySpareLinksFilter();
@@ -988,6 +994,7 @@ DeleteSpareLink() {
       this.swal.info('Select at least one row');
     }
   }
+
   UnArchiveSpareLinkData() {
     var message = ""
     var title = "";
@@ -1034,6 +1041,7 @@ DeleteSpareLink() {
     else
       this.exportAsXLSXSpareLink(JSON.parse(JSON.stringify(this.dataSpareSource)));
   }
+
   exportAsXLSXSpareLink(data: any[]): void {
     data = data.map(item => ({
       Name: item.inventoryName, DrawingNo: item.drawingNo, PartNo: item.partNo, ModelNo: item.modelNo, ROB: item.rob
@@ -1186,12 +1194,14 @@ closeSpareEditModal() {
     if (event)
       this.selectedSafetyProc = event.map((x: { procedureId: any; }) => x.procedureId);
   }
+
   onProcedureSafetyDeSelect(event: any) {
     let rindex = this.selectedSafetyProc.findIndex(procedureId => procedureId == event.procedureId);
     if (rindex != -1) {
       this.selectedSafetyProc.splice(rindex, 1)
     }
   }
+
   onProcedureSafetyDeSelectAll(event: any) {
     this.selectedSafetyProc.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
@@ -1205,6 +1215,7 @@ closeSpareEditModal() {
       this.selectedOperationalProc.push(event.procedureId);
     }
   }
+
   onProcedureOperationalSelectAll(event: any) {
     if (event)
       this.selectedOperationalProc = event.map((x: { procedureId: any; }) => x.procedureId);
@@ -1216,6 +1227,7 @@ closeSpareEditModal() {
       this.selectedOperationalProc.splice(rindex, 1)
     }
   }
+  
   onProcedureOperationalDeSelectAll(event: any) {
     this.selectedOperationalProc.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
@@ -1228,16 +1240,19 @@ closeSpareEditModal() {
 
     }
   }
+
   onDocumentReferenceSelectAll(event: any) {
     if (event)
       this.selectedDocumentReference = event.map((x: { referenceId: any; }) => x.referenceId);
   }
+
   onDocumentReferenceDeSelect(event: any) {
     let rindex = this.selectedDocumentReference.findIndex(referenceId => referenceId == event.referenceId);
     if (rindex != -1) {
       this.selectedDocumentReference.splice(rindex, 1)
     }
   }
+
   onDocumentReferenceDeSelectAll(event: any) {
     this.selectedDocumentReference.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);
@@ -1251,6 +1266,7 @@ closeSpareEditModal() {
 
     }
   }
+
   onProcedureReferenceSelectAll(event: any) {
     if (event)
       this.selectedProcedureReference = event.map((x: { referenceId: any; }) => x.referenceId);
@@ -1262,6 +1278,7 @@ closeSpareEditModal() {
       this.selectedProcedureReference.splice(rindex, 1)
     }
   }
+
   onProcedureReferenceDeSelectAll(event: any) {
     this.selectedProcedureReference.length = 0;
     // this.selectedCountries.splice(0, this.selectedCountries.length);

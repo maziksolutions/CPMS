@@ -186,9 +186,22 @@
 
 <div class="card mb-3">
     <div class="card-body">
-        <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
-      dataKey="libComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
-      styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
+        <p-table
+  #dt1
+  [value]="dataSource"
+  [rowHover]="true"
+  [scrollable]="true"
+  scrollHeight="calc(100vh - 335px)"
+  dataKey="libComponentId"
+  [resizableColumns]="true"
+  [rows]="100"
+  [virtualScroll]="true"
+  [virtualScrollItemSize]="26"
+  [virtualScrollDelay]="0"
+  [lazy]="false"
+  styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+  [(selection)]="selection"
+>
     <ng-template pTemplate="header">
                   <tr>
                     <th style="width:50px !important;">
