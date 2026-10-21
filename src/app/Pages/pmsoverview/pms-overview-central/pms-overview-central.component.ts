@@ -422,8 +422,8 @@ else {
 else{
       $('#btnHide').show();
       $('#btnShow').hide();
-      this.pmsHierarchyService.getTemplateTreeNew()
-      // this.pmsHierarchyService.getTemplateTreeBySP(0)
+      //this.pmsHierarchyService.getTemplateTreeNew()
+        this.pmsHierarchyService.getTemplateTreeBySPCentral(0)
         .subscribe({
           next: (data: TemplateTree[]) => {
             if (data.length > 0) {
