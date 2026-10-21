@@ -108,7 +108,7 @@ getShipSpares(status): Observable<any> {
 }
 
 GetShipSpare(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterShipSpare?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipSparess?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
   }
 ArchiveShipSpare(jobs: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveShipSpare/`, jobs, httpOptions);

@@ -196,7 +196,6 @@ UpdateSpareData(id){
       .subscribe((response) => {
         if (response.status) {
           this.spareForm.patchValue(response.data);
-          console.log(response.data)
           this.inventoryName = this.spareForm.controls.inventoryName.value;
           //  this.fillMaintenanceCode(response.data.libMaintenanceId);
           this.fm.spareAssemblyName.setValue(response.data.spareAssemblyLibrary.spareAssembly);

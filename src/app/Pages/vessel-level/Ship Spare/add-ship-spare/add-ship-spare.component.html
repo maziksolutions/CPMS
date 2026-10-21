@@ -17,9 +17,9 @@
             <div class="tab-pane preview-tab-pane active" role="tabpanel"
             aria-labelledby="tab-dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab" id="dom-80eaf95d-9d0c-409c-afdc-ee331ded94ab">
 <ul class="nav nav-tabs paginate" id="myTab" role="tablist">
-                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab1" (click)="tabSelect('tab1')" role="tab"
                     aria-selected="true">Details</a></li>
-                <li class="nav-item" *ngIf="this.ShipSpareId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                <li class="nav-item" *ngIf="this.ShipSpareId>0"><a class="nav-link" data-bs-toggle="tab" (click)="tabSelect('tab2')" href="#tab2" role="tab"
                     aria-selected="false">Linked Components</a></li>
                 <li class="nav-item" *ngIf="this.ShipSpareId>0"><a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
                     aria-selected="false">Other Details</a></li>
@@ -433,8 +433,8 @@
                 <td pTooltip="{{data.componentCode}}" tooltipPosition="bottom">
                   <span [ngClass]="{'red':data.isDeleted==true}">      {{data.componentCode}}</span> 
                 </td>
-                <td pTooltip="{{data.libComponentName}}" tooltipPosition="bottom">
-                  <span [ngClass]="{'red':data.isDeleted==true}">      {{data.libComponentName}}</span>
+                <td pTooltip="{{data.macComponentName}}" tooltipPosition="bottom">
+                  <span [ngClass]="{'red':data.isDeleted==true}">      {{data.macComponentName}}</span>
       
                 </td>
                 <td pTooltip="{{data.drawingNo}}" tooltipPosition="bottom">

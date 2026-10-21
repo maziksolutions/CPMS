@@ -39,7 +39,6 @@ $('#shipSpare').addClass('active');
 
  this.ShipSpareId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
-
 this.shipSpareForm = this.fb.group({
       shipSpareId: [0],
       vesselId: [this.VesselId],
@@ -99,6 +98,7 @@ if (parseInt(this.ShipSpareId) > 0) {
       //this.cancelEditComponent();
     }
 this.tabSelect('tab1');
+this.loadRights();
 this.getVesselDetails();
 }
 
@@ -179,7 +179,14 @@ if(this.ShipSpareId>0){
 
 
 tabSelect(tab){
-this.loadLibSpares();
+if(tab=='tab1'){
+  this.loadLibSpares();
+this.loadCategory();
+this.loadPosition();
+}
+if(tab=='tab2'){
+  this.loadSpareComponent();
+}
 }
 getVesselDetails() {
     this.vesselManagementService.getVesselById(atob(this.route.snapshot.paramMap.get('vesselId')!))
@@ -203,8 +210,10 @@ this.vesselLevelService.GetShipSparebyid(id)
       .subscribe((response) => {
         if (response.status) {
           this.shipSpareForm.patchValue(response.data);
+          this.otherfrm.patchValue(response.data);
           this.spareName = this.shipSpareForm.controls.inventoryName.value;
           this.pkey = response.data.shipSpareId;
+          this.fm.spareAssemblyName.setValue(response.data.spareAssemblyLibrary.spareAssembly);
             this.cancelEditComponent();
         }
         this.ngxUiLoaderService.stop();
@@ -337,7 +346,6 @@ searchSpareAssembly($event: any) {
  loadSpareComponent() {
     this.cfm.pageNumber.setValue(this.pageNumber);
     this.cfm.pageSize.setValue(this.rows);
-    // this.pageSize = this.cfm.pageSize.value;
     this.cfm.shipSpareId.setValue(this.ShipSpareId);
     this.cfm.vesselId.setValue(this.VesselId);
     this.vesselLevelService.GetShipComponentSpareLink(this.componentSearchForm.getRawValue())

@@ -1445,7 +1445,6 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
 
       formValues.overriddenColumns = changedColumns.join(',');
       this.spareLinkForm.controls.overriddenColumns.setValue(formValues.overriddenColumns);
-      console.log('Changed Columns:', changedColumns);
     }
 
     
