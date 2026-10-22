@@ -24,6 +24,8 @@ import { MaintenanceMachineryComponent } from './Maintenance Machinery/maintenan
 import { AddMaintenanceMachineryComponent } from './Maintenance Machinery/add-maintenance-machinery/add-maintenance-machinery.component';
 import { SpareMachineryComponent } from './Spare Machinery/spare-machinery/spare-machinery.component';
 import { AddSpareMachineryComponent } from './Spare Machinery/add-spare-machinery/add-spare-machinery.component';
+import { ComponentMachineryHirarchyComponent } from './Component Machinery/component-machinery-hirarchy/component-machinery-hirarchy.component';
+import { NgxUiLoaderModule } from 'ngx-ui-loader';
 
 
 @NgModule({
@@ -34,9 +36,10 @@ import { AddSpareMachineryComponent } from './Spare Machinery/add-spare-machiner
     AddMaintenanceMachineryComponent,
     SpareMachineryComponent,
     AddSpareMachineryComponent,
+    ComponentMachineryHirarchyComponent,
   ],
   imports: [
-    CommonModule,TreeModule,RadioButtonModule,
+    CommonModule,TreeModule,RadioButtonModule,NgxUiLoaderModule,
     MachineryRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
         AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]

@@ -181,6 +181,7 @@ export enum MachineryNavEnum {
   ComponentMachinery = 'componentMachinery',
 MaintenanceMachinery = 'maintenanceMachinery',
 SpareMachinery = 'spareMachinery',
+ComponentMachineryHirarchy = 'componentMachineryHirarchy',
 }
 
 export enum VesselLevelNavEnum {

@@ -508,6 +508,12 @@
                     </div>
                   </a>
                 </li>
+                <li routerLinkActive="active" *ngIf="machineryRights[3]?.viewRight" id="componentMachineryHirarchy" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/machinery/componentMachineryHirarchy/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Machinery</span>
+                    </div>
+                  </a>
+                </li>
                 <!-- <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
                   <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
                     <div class="d-flex align-items-center">

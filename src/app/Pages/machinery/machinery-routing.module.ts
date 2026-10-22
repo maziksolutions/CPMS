@@ -8,11 +8,13 @@ import { MaintenanceMachineryComponent } from './Maintenance Machinery/maintenan
 import { AddMaintenanceMachineryComponent } from './Maintenance Machinery/add-maintenance-machinery/add-maintenance-machinery.component';
 import { SpareMachineryComponent } from './Spare Machinery/spare-machinery/spare-machinery.component';
 import { AddSpareMachineryComponent } from './Spare Machinery/add-spare-machinery/add-spare-machinery.component';
+import { ComponentMachineryHirarchyComponent } from './Component Machinery/component-machinery-hirarchy/component-machinery-hirarchy.component';
 const routes: Routes = [
   {
         path: '', component: SiteLayoutComponent,
     children:[
       { path: 'componentMachinery/:id', component: ComponentMachineryComponent ,canActivate:[Guard]},
+      { path: 'componentMachineryHirarchy/:id', component: ComponentMachineryHirarchyComponent ,canActivate:[Guard]},
       { path: 'addComponentMachinery/:id', component: AddComponentMachineryComponent ,canActivate:[Guard]},
       { path: 'maintenanceMachinery/:id', component: MaintenanceMachineryComponent ,canActivate:[Guard]},
       { path: 'addMaintenanceMachinery/:id', component: AddMaintenanceMachineryComponent ,canActivate:[Guard]},

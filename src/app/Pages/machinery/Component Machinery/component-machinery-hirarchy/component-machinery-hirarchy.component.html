@@ -1,0 +1,236 @@
+<div class="card px-3 py-2 mb-1">
+    <div class="position-relative">
+        <div class="row">
+             <div class="col-lg-4">
+                <h5 class="mb-0 font-medium-1">Component Machinery</h5>
+                <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">Machinery<span
+                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Component Machinery</span>
+            </div>
+             <div class="col-lg-8">
+                <form [formGroup]="searchForm" >
+                <div class="form-inline float-end mt-2">
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="row g-0">
+        <!-- Splitter with fixed height container to prevent page overflow -->
+        <p-splitter [panelSizes]="[25,75]" styleClass="mb-0" [style]="{'height': 'calc(100vh - 150px)', 'border': 'none'}">
+            
+            <!-- LEFT PANEL: Hierarchy TreeTable -->
+            <ng-template pTemplate>
+                <div class="col flex flex-column h-100 overflow-hidden border-end bg-white">
+                    <div class="card overflow-hidden h-100 border-0 shadow-none">
+                        <div class="card-body p-2 d-flex flex-column h-100">
+                            
+                            <div *ngIf="this.sfm.types.value=='Hierarchy'" class="border border-1 scrollbar viewArea2 flex-grow-1 overflow-auto" style="max-height: calc(100vh - 180px);">
+                              <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full expand-tree"
+                                selectionMode="multiple" [globalFilterFields]="['groupName']" [style]="{'overflow-anchor': 'none'}">
+                              
+                              <ng-template pTemplate="caption" *ngIf="this.sfm.types.value=='Hierarchy'">
+                                <div class="flex justify-content-end align-items-center">
+                                  <div class="input-group">
+                                    <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear"
+                                      (input)="tt.filterGlobal($any($event.target).value, 'contains')" />
+                                    <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+                                      style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                                      data-bs-toggle="tooltip" (click)="tt.filterGlobal('', 'contains'); CrearHierarchy()"
+                                      data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"
+                                      aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                                  </div>
+                                </div>
+                              </ng-template>
+
+                              <ng-template pTemplate="body" let-node let-rowData="rowData">
+                                <tr [ttRow]="node">
+                                  <td style="margin: 2px; padding: 2px;" (click)="activeNode = node"
+                                    [ngClass]="{ 'active-node': activeNode === node}">
+                                    
+                                    <ng-container>
+                                      <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+                                    </ng-container>
+
+                                    <!-- 1. Group / SubGroup Jiske Andar Children Hain -->
+                                    <span *ngIf="rowData.type=='Group' && node.node?.children?.length > 0">
+                                      <a style="cursor: pointer;" (click)="loadComponentList(rowData.groupId,'group')"
+                                           pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                                        <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
+                                        {{rowData.groupName}}
+                                      </a>
+                                    </span>
+
+                                    <!-- 2. Group / SubGroup Jiske Andar Koi Child Nahi Hai -->
+                                    <span *ngIf="rowData.type=='Group' && (!node.node?.children || node.node?.children?.length <= 0)">
+                                      <a style="cursor: pointer;" (click)="loadComponentList(rowData.groupId,'group')"
+                                           pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                                        <i class="far fa-folder m-r-5" aria-hidden="true"></i>
+                                        {{rowData.groupName}}
+                                      </a>
+                                    </span>
+
+                                    <!-- 3. Component / SubComponent Jiske Andar Aur SubComponents Hain -->
+                                    <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && node.node?.children?.length > 0"
+                                      (click)="loadComponentList(rowData.groupId,'component')" 
+                                      pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                                      <i class="fa fa-bars m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
+                                      {{rowData.groupName}}
+                                    </a>
+
+                                    <!-- 4. Leaf Component / SubComponent -->
+                                    <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && (!node.node?.children || node.node?.children?.length <= 0)"
+                                      (click)="loadComponentList(rowData.groupId,'component')"
+                                      pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+                                      <i class="fa fa-cog m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
+                                      {{rowData.groupName}}
+                                    </a>
+                                  </td>
+                                </tr>
+                              </ng-template>
+                            </p-treeTable>
+                          </div>
+
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+
+            <!-- RIGHT PANEL: Main Data Table -->
+            <ng-template pTemplate>
+               <div class="card-body p-2 d-flex flex-column h-100 overflow-hidden">
+                 <div class="table-responsive flex-grow-1 overflow-auto">
+                   <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 250px)"
+                     dataKey="macComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="scroll"
+                     styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines w-100" [(selection)]="selection">
+                     
+                       <ng-template pTemplate="header">
+                         <tr>
+                           <th pSortableColumn="componentName" pResizableColumn style="min-width: 150px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Name
+                               <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
+                               <p-sortIcon field="componentName"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th pSortableColumn="componentCode" pResizableColumn style="min-width: 120px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Code
+                               <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
+                               <p-sortIcon field="componentCode"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th pSortableColumn="makerName" pResizableColumn style="min-width: 120px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Maker
+                               <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
+                               <p-sortIcon field="makerName"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th pSortableColumn="modelNo" pResizableColumn style="min-width: 120px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Model No.
+                               <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+                               <p-sortIcon field="modelNo"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th pSortableColumn="libraryComponentName" pResizableColumn style="min-width: 150px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Library Component
+                               <p-columnFilter type="text" field="libraryComponentName" display="menu"></p-columnFilter>
+                               <p-sortIcon field="libraryComponentName"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th pSortableColumn="partNo" pResizableColumn style="min-width: 100px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Part No.
+                               <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+                               <p-sortIcon field="partNo"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th pSortableColumn="critical" pResizableColumn style="min-width: 90px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                Critical
+                               <p-columnFilter type="text" field="critical" display="menu"></p-columnFilter>
+                               <p-sortIcon field="critical"></p-sortIcon>
+                             </div>      
+                           </th>
+                            <th pSortableColumn="isAutoSaved" pResizableColumn style="min-width: 90px;">
+                             <div class="p-d-flex p-jc-between p-ai-center">
+                                 Origin
+                               <p-columnFilter type="text" field="isAutoSaved" display="menu"></p-columnFilter>
+                               <p-sortIcon field="isAutoSaved"></p-sortIcon>
+                             </div>      
+                           </th>
+                           <th style="width: 80px; text-align: center; min-width: 80px;">Version</th>
+                         </tr>
+                       </ng-template>
+
+                       <ng-template pTemplate="body" let-data>
+                         <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
+                           <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
+                               <a [routerLink]="['/machinery/addComponentMachinery/'+getLink(data.macComponentId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
+                                   <span> {{data.componentName | titlecase}}</span></a>   
+                           </td>
+                           <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}">{{data.componentCode | titlecase}}</span>
+                           </td>
+                           <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}">{{data.makerName | titlecase}}</span> 
+                           </td>
+                           <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}">{{data.modelNo | titlecase}}</span> 
+                           </td>
+                           <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}">{{data.libraryComponentName | titlecase}}</span> 
+                           </td>
+                           <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}">{{data.partNo | titlecase}}</span>
+                           </td>
+                           <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}"> {{data.critical==true?'Yes':'No'}}</span>
+                           </td>
+                            <td>
+                               <span [ngClass]="{'red':data.isDeleted==true}">{{data.isAutoSaved==true?'Auto':'Manual'}}</span>
+                           </td>
+                           <td class="text-center">
+                             <ng-container *ngIf="data.makerName && data.modelNo">
+                               <button *ngIf="!data.version || data.version == 0" 
+                                       type="button" 
+                                       class="btn btn-sm btn-outline-primary" 
+                                       pTooltip="Add Version" 
+                                       tooltipPosition="bottom"
+                                       (click)="addVersion(data.macComponentId)">
+                                 <i class="fas fa-plus-circle"></i>
+                               </button>
+                               <span *ngIf="data.version && data.version != 0" 
+                                     class="badge bg-info text-dark">
+                                 {{ data.version }}
+                               </span>
+                             </ng-container>
+                           </td>
+                         </tr>
+                       </ng-template>
+
+                       <ng-template pTemplate="emptymessage">
+                         <tr>
+                           <td colspan="9" style="text-align: center;">No Data found.</td>
+                         </tr>
+                       </ng-template>
+                   </p-table>
+                 </div>
+
+                 <div class="flex justify-content-center mt-2">
+                     <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+                         currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+                         [rows]="rows" [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[200, 400, 600, 1000]"></p-paginator>
+                 </div>
+               </div>
+            </ng-template>
+        </p-splitter>
+    </div>
+</div>

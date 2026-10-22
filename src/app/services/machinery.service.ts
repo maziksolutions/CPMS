@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { TemplateTree } from '../Pages/Models/response-model';
 
 const httpOptions = {
   headers: new HttpHeaders({
@@ -83,6 +84,14 @@ getMachineryComponentsByMacId(macId): Observable<any> {
   getChildComponentsByParentId(parentId: number): Observable<any> {
     return this.httpClient.get<any>(`${this.linkurl}getChildComponentsByParentId/${parentId}`);
 }
+
+getTemplateTreeBySPCentral(status): Observable<TemplateTree[]> {
+    return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${status}`, httpOptions);
+  }
+GetPmslist(formData): Observable<any> {
+    return this.httpClient.get<any[]>(`${this.linkurl}filterPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
+      &Status=${formData.status}&ComponentId=${formData.componentId}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+  }
   //#endregion
 
 //#region Maintenance Machinery

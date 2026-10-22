@@ -1,0 +1,4 @@
+.active-node {
+  background-color: #e2e8f0 !important; /* Light grey/blue highlight */
+  border-left: 4px solid #0d6efd !important; /* Left side blue accent border */
+}
