@@ -885,7 +885,7 @@
 <hr class="mb-2 mt-1">
    <div class="row"> 
                       <div class="col-xl-12 col-lg-12">
-                    <p-table #dt1 [value]="dataSourceChild"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="shipComponentId" [resizableColumns]="true" [rows]="200"
+                    <p-table #dt1 [value]="dataSourceChild"  [rowHover]="true" [scrollable]="true" scrollHeight="372px" dataKey="macComponentId" [resizableColumns]="true" [rows]="200"
                     responsiveLayout="stack"
                     styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
                      
@@ -893,25 +893,25 @@
                     <ng-template pTemplate="header">
                       <tr>
             
-                        <th pSortableColumn="vesselName" pResizableColumn >
-                          <div class="p-d-flex p-jc-between p-ai-center">
-                            Vessel
-                            <p-columnFilter type="text" field="vesselName" display="menu"></p-columnFilter>
-                            <p-sortIcon field="vesselName"></p-sortIcon>
-                          </div>      
-                        </th>
-                        <th pSortableColumn="shipComponentName" pResizableColumn >
+                        <th pSortableColumn="componentName" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Name
-                            <p-columnFilter type="text" field="shipComponentName" display="menu"></p-columnFilter>
-                            <p-sortIcon field="shipComponentName"></p-sortIcon>
+                            <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentName"></p-sortIcon>
                           </div>      
                         </th>
-                        <th pSortableColumn="shipComponentCode" pResizableColumn >
+                        <th pSortableColumn="componentCode" pResizableColumn >
                           <div class="p-d-flex p-jc-between p-ai-center">
                             Code
-                            <p-columnFilter type="text" field="shipComponentCode" display="menu"></p-columnFilter>
-                            <p-sortIcon field="shipComponentCode"></p-sortIcon>
+                            <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
+                            <p-sortIcon field="componentCode"></p-sortIcon>
+                          </div>      
+                        </th>
+                        <th pSortableColumn="makerName" pResizableColumn >
+                          <div class="p-d-flex p-jc-between p-ai-center">
+                            Maker
+                            <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
+                            <p-sortIcon field="makerName"></p-sortIcon>
                           </div>      
                         </th>
                         <th pSortableColumn="critical" pResizableColumn >
@@ -925,15 +925,16 @@
                     </ng-template>
                     <ng-template pTemplate="body" let-data>
                       <tr>
-                        <td>
-                          {{data.vesselName}}
-                      </td>
-                      <td pTooltip="{{data.shipComponentName}}" tooltipPosition="bottom">
-                        <span>{{data.shipComponentName}}</span>   
+                       
+                      <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
+                        <span>{{data.componentName}}</span>   
                       </td>
                       <td>
-                        <span> {{data.shipComponentCode}}</span>
+                        <span> {{data.componentCode}}</span>
             
+                      </td>
+                       <td>
+                          {{data.makerName}}
                       </td>
                       <td>
                         {{data.critical==true?'Yes':'No'}} 

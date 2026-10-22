@@ -152,6 +152,9 @@ moveComponent(model: any): Observable<boolean> {
     const link = this.baseUrl + 'PMRequisitionMaster/';
     return this.httpClient.get<TemplateTree[]>(`${link}componentTemplateTreeBySP/${vesselId}`, httpOptions);
   }
+  getTemplateTreeBySPCentral(vesselId): Observable<TemplateTree[]> {
+    return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${vesselId}`, httpOptions);
+  }
   getGroupTreeBySP(): Observable<TemplateTree[]> {
     const link = this.baseUrl + 'PMRequisitionMaster/';
     return this.httpClient.get<TemplateTree[]>(`${link}groupTemplateTreeBySP`, httpOptions);

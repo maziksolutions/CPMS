@@ -434,6 +434,7 @@ else{
               this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
 
               this.dataSourceTree = this.transformData(data);
+              console.log(this.dataSourceTree)
               if (this.targetLoc == 'Vessel') {
                 this.VesselId = environment.vesselId;
                 this.searchForm.controls.vesselId.setValue(environment.vesselId);
@@ -465,28 +466,38 @@ else{
     }
    }
   }
-  transformData(data: TemplateTree[]): TreeNode[] {
-    // Your transformation logic here
-    return data.map(node => {
-      const treeNode: TreeNode = {
-        label: node.groupName,
-        data: {
-          groupId: node.groupId,
-          type: node.type,
-          groupName: node.groupName,
-          subGroup: node.subGroup,
-        },
-      };
-      if (node.subGroup) { // Handle both object and array cases for subGroup
-        if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
-          treeNode.children = this.transformData(Object.values(node.subGroup));
-        } else {
-          treeNode.children = this.transformData(node.subGroup);
-        }
-      }
-      return treeNode;
-    });
+transformData(data: TemplateTree[]): TreeNode[] {
+  if (!data || !Array.isArray(data)) {
+    return [];
   }
+
+  return data.map(node => {
+    // Pehle children ko recursively transform karein (Multi-level N-depth tak apne aap jayega)
+    let childNodes: TreeNode[] = [];
+
+    if (node.subGroup) {
+      if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
+        childNodes = this.transformData(Object.values(node.subGroup));
+      } else if (Array.isArray(node.subGroup) && node.subGroup.length > 0) {
+        childNodes = this.transformData(node.subGroup);
+      }
+    }
+
+    const treeNode: TreeNode = {
+      label: node.groupName,
+      data: {
+        groupId: node.groupId,
+        type: node.type,
+        groupType: (node as any).groupType, // Optional: 'Group' | 'SubGroup' | 'Component' | 'SubComponent'
+        groupName: node.groupName,
+        subGroup: node.subGroup || [],
+      },
+      children: childNodes // Hamesha array rahega (empty [] ya filled)
+    };
+
+    return treeNode;
+  });
+}
 
 
  loadMakers() {

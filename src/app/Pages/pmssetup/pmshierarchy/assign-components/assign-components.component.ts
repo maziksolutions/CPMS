@@ -631,7 +631,13 @@ onParentSelectionChange(selectedParents: any[]) {
         if (!alreadyFetched) {
             this.machineryService.getChildComponentsByParentId(parent.macComponentId).subscribe(res => {
                 if (res.status && res.data) {
-                    const childrenWithParent = res.data.map((c: any) => ({
+                    
+                    // Filter: Ensure karein ki koi bhi selected parent component child list me na aaye
+                    const validChildren = res.data.filter((c: any) => 
+                        c.macComponentId !== parent.macComponentId && !currentParentIds.has(c.macComponentId)
+                    );
+
+                    const childrenWithParent = validChildren.map((c: any) => ({
                         ...c,
                         parentMacComponentId: parent.macComponentId,
                         parentName: parent.componentName,

@@ -325,6 +325,7 @@ this.dropdownProcedureReferenceSetting = {
             this.libComponentCode = '';
           }
           this.libComponentCode = response.data.libComponentCode;
+          this.componentForm.controls.componentCode.setValue(response.data.libComponentCode);
           this.fm.componentCode.setValue(response.data.libComponentCode);
           // this.componentForm.patchValue(response.data);
           // this.cancelEditComponent();
@@ -365,11 +366,16 @@ this.dropdownProcedureReferenceSetting = {
     this.loader.start();
     const formData = new FormData();
 
+if(this.ComponentId==0){
+  this.libComponentCode = this.componentForm.controls.componentCode.value;
+}
     if (this.ComponentId > 0)
       this.componentForm.controls.macComponentId.setValue(this.ComponentId);
     formData.append('data', JSON.stringify(this.componentForm.value));
 
     this.componentForm.controls.macComponentId.setValue(this.ComponentId);
+
+
     this.machineryService.AddComponentMachinery(formData)
       .subscribe(data => {
         this.componentName = this.fm.componentName.value;
@@ -1626,6 +1632,7 @@ this.machineryService.GetComponentLibNameCode(id)
           this.fm.componentName.setValue(response.data.libComponentName);
           this.fm.componentCode.setValue(response.data.libComponentCode);
           this.libComponentCode = response.data.libComponentCode;
+           this.componentForm.controls.componentCode.setValue(response.data.libComponentCode);
         }
 })
 }

@@ -93,7 +93,7 @@
                 <div class="col">
                   <fieldset class="form-group mb-0">
                     <label for="" class="m-b-5">Code</label>
-                    <input type="text" [value]="this.libComponentCode" class="form-control form-small" readonly>
+                    <input type="text" formControlName="componentCode" class="form-control form-small" [readonly]="ComponentId > 0">
                   </fieldset>
                 </div>
                 <div class="col">
