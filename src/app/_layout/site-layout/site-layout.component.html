@@ -490,8 +490,14 @@
                 </div>
               </a>
 <ul class="nav collapse" id="machinery" [ngClass]="{'show': isMachinerySection}">
-                <li routerLinkActive="active" *ngIf="machineryRights[0]?.viewRight" id="componentMachinery" class="nav-item"><a
+                <!-- <li routerLinkActive="active" *ngIf="machineryRights[0]?.viewRight" id="componentMachinery" class="nav-item"><a
                     class="nav-link" [routerLink]="['/machinery/componentMachinery/'+getLink(0)]" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Machinery</span>
+                    </div>
+                  </a>
+                </li> -->
+                <li routerLinkActive="active" *ngIf="machineryRights[3]?.viewRight" id="componentMachineryHirarchy" class="nav-item"><a
+                    class="nav-link" [routerLink]="['/machinery/componentMachineryHirarchy/'+getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Machinery</span>
                     </div>
                   </a>
@@ -508,12 +514,7 @@
                     </div>
                   </a>
                 </li>
-                <li routerLinkActive="active" *ngIf="machineryRights[3]?.viewRight" id="componentMachineryHirarchy" class="nav-item"><a
-                    class="nav-link" [routerLink]="['/machinery/componentMachineryHirarchy/'+getLink(0)]" aria-expanded="false">
-                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Component Machinery</span>
-                    </div>
-                  </a>
-                </li>
+                
                 <!-- <li routerLinkActive="active" *ngIf="rights[4]?.viewRight" class="nav-item">
                   <a class="nav-link" routerLink="/master/componentCondition" aria-expanded="false">
                     <div class="d-flex align-items-center">
@@ -568,20 +569,20 @@
 
             <!-- Ship Master Section Start Here-->
             <li routerLinkActive="shipmaster" class="nav-item" *ngIf="shipPMS[0]?.viewRight">
-              <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
+              <!-- <div class="row navbar-vertical-label-wrapper mt-3 mb-2">
                 <div class="col-auto navbar-vertical-label">Ship Master
                 </div>
                 <div class="col ps-0">
                   <hr class="mb-0 navbar-vertical-divider" />
                 </div>
-              </div>
-              <a class="nav-link dropdown-indicator" href="#shipmaster" role="button" data-bs-toggle="collapse"
+              </div> -->
+              <!-- <a class="nav-link dropdown-indicator" href="#shipmaster" role="button" data-bs-toggle="collapse"
                 [attr.aria-expanded]="routeUrl === 'shipmaster'" aria-controls="shipmaster"
                 *ngIf="shipPMS[0]?.viewRight">
                 <div class="d-flex align-items-center"><span class="nav-link-icon"><span
                       class="fas fa-ship"></span></span><span class="nav-link-text ps-1">Ship Master</span>
                 </div>
-              </a>
+              </a> -->
               <ul class="nav collapse" id="shipmaster" [ngClass]="{'show': routeUrl=='shipmaster'}">
                 <!-- <li routerLinkActive="active" class="nav-item"><a class="nav-link" routerLink="/shipmaster/position"
                     aria-expanded="false" *ngIf="shipPMS[0]?.viewRight">
@@ -589,12 +590,12 @@
                     </div>
                   </a>
                 </li> -->
-                <li routerLinkActive="active" class="nav-item"><a class="nav-link"
+                <!-- <li routerLinkActive="active" class="nav-item"><a class="nav-link"
                     routerLink="/shipmaster/locationMaster" aria-expanded="false" *ngIf="shipPMS[1]?.viewRight">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Location Master</span>
                     </div>
                   </a>
-                </li>
+                </li> -->
                 <!-- <li routerLinkActive="active" id="spareAssemblysList" class="nav-item"><a class="nav-link"
                     [routerLink]="['/shipmaster/spareAssemblysList/'+getLink(0)+'/'+getLink(0)]" aria-expanded="false"
                     *ngIf="shipPMS[2]?.viewRight">

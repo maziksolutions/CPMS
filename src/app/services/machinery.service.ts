@@ -89,8 +89,7 @@ getTemplateTreeBySPCentral(status): Observable<TemplateTree[]> {
     return this.httpClient.get<TemplateTree[]>(`${this.linkurl}componentTemplateTreeBySP/${status}`, httpOptions);
   }
 GetPmslist(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}
-      &Status=${formData.status}&ComponentId=${formData.componentId}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterPmsMaster?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&KeyWord=${formData.keyword}&Status=${formData.status}&ComponentId=${formData.componentId}&Type=${formData.type}&Excel=${formData.excel}`, httpOptions);
   }
   //#endregion
 

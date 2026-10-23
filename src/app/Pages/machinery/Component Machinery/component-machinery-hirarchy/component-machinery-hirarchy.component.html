@@ -10,7 +10,39 @@
              <div class="col-lg-8">
                 <form [formGroup]="searchForm" >
                 <div class="form-inline float-end mt-2">
+                    <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadDataComponentMasterToStatus($any($event.target).value)">
+                        <option selected="" value="0">Active Data</option>
+                        <option value="1">Archive Data</option>
+                        <option value="2">All Data</option>
+                    </select>
                     <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                    <input type="text" class="form-control form-small"  formControlName="keyword" (keydown.enter)="applyFilter()"
+                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+                    <button class="btn btn-primary form-small m-r-5"  (click)="applyFilter()"  pTooltip="Search" tooltipPosition="bottom"
+                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="" 
+                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
+                        <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
+                  
+                    <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" [routerLink]="['/machinery/addComponentMachinery/'+getLink(0)]" pTooltip="Add" tooltipPosition="bottom" type="button"><i
+                            class="fas fa-plus text-primary"></i></a>
+
+                            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
+                            data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
+                                class="fas fa-trash text-danger"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+                                <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
+                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
+                                    class="fas fa-trash-restore text-primary"></i></a>
+
+                            <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()" 
+                             aria-label=""><i
+                                class="fas fa-file-excel"></i></a>
+
                 </div>
             </form>
             </div>
@@ -58,7 +90,7 @@
 
                                     <!-- 1. Group / SubGroup Jiske Andar Children Hain -->
                                     <span *ngIf="rowData.type=='Group' && node.node?.children?.length > 0">
-                                      <a style="cursor: pointer;" (click)="loadComponentList(rowData.groupId,'group')"
+                                      <a style="cursor: pointer;" (click)="loadComponentList(rowData.groupId,'group',0)"
                                            pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
                                         <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
                                         {{rowData.groupName}}
@@ -67,7 +99,7 @@
 
                                     <!-- 2. Group / SubGroup Jiske Andar Koi Child Nahi Hai -->
                                     <span *ngIf="rowData.type=='Group' && (!node.node?.children || node.node?.children?.length <= 0)">
-                                      <a style="cursor: pointer;" (click)="loadComponentList(rowData.groupId,'group')"
+                                      <a style="cursor: pointer;" (click)="loadComponentList(rowData.groupId,'group',0)"
                                            pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
                                         <i class="far fa-folder m-r-5" aria-hidden="true"></i>
                                         {{rowData.groupName}}
@@ -76,7 +108,7 @@
 
                                     <!-- 3. Component / SubComponent Jiske Andar Aur SubComponents Hain -->
                                     <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && node.node?.children?.length > 0"
-                                      (click)="loadComponentList(rowData.groupId,'component')" 
+                                      (click)="loadComponentList(rowData.groupId,'component',0)" 
                                       pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
                                       <i class="fa fa-bars m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
                                       {{rowData.groupName}}
@@ -84,7 +116,7 @@
 
                                     <!-- 4. Leaf Component / SubComponent -->
                                     <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && (!node.node?.children || node.node?.children?.length <= 0)"
-                                      (click)="loadComponentList(rowData.groupId,'component')"
+                                      (click)="loadComponentList(rowData.groupId,'component',0)"
                                       pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
                                       <i class="fa fa-cog m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
                                       {{rowData.groupName}}
@@ -110,6 +142,9 @@
                      
                        <ng-template pTemplate="header">
                          <tr>
+                          <th style="width:50px !important;">
+                <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+            </th>
                            <th pSortableColumn="componentName" pResizableColumn style="min-width: 150px;">
                              <div class="p-d-flex p-jc-between p-ai-center">
                                  Name
@@ -172,6 +207,9 @@
 
                        <ng-template pTemplate="body" let-data>
                          <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
+                          <td>
+                <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            </td>
                            <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                                <a [routerLink]="['/machinery/addComponentMachinery/'+getLink(data.macComponentId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
                                    <span> {{data.componentName | titlecase}}</span></a>   

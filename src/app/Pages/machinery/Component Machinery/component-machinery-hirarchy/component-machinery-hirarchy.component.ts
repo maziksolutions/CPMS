@@ -66,7 +66,7 @@ this.searchForm = this.fb.group({
     });
 
     this.loadTemplateTree('Default');
-    this.loadComponentList('All','component')
+    this.loadComponentList('All','component',0)
 this.loadRights();
 
 
@@ -93,7 +93,7 @@ this.loadRights();
     this.activeNode = null;
     $('.treeDataClear').val('');
      this.loadTemplateTree('Default');
-     this.loadComponentList('All','component')
+     this.loadComponentList('All','component',0)
   }
   loadTemplateTree(type) {
 //  this.ngxUiLoaderService.start();
@@ -104,7 +104,7 @@ this.loadRights();
         .subscribe({
           next: (data: TemplateTree[]) => {
             this.activeMaker = data[0]["groupId"];
-            this.searchForm.controls.type.setValue('group');
+            // this.searchForm.controls.type.setValue('group');
             this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
             this.dataSourceTree = this.transformData(data);
             // this.ngxUiLoaderService.stop();
@@ -127,11 +127,10 @@ else{
               this.firstGroupId = data[0]["groupId"];
               this.activeMaker = data[0]["groupId"];
 
-              this.searchForm.controls.type.setValue('group');
+              // this.searchForm.controls.type.setValue('group');
               this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
 
               this.dataSourceTree = this.transformData(data);
-              console.log(this.dataSourceTree)
               // this.ngxUiLoaderService.stop();
             }
             else {
@@ -178,7 +177,7 @@ transformData(data: TemplateTree[]): TreeNode[] {
   });
 }
 
-loadComponentList(id, type) {
+loadComponentList(id, type,status) {
   // this.ngxUiLoaderService.start();
 
   this.pageTotal = 0;
@@ -186,6 +185,7 @@ loadComponentList(id, type) {
   this.Type = type;
   this.sfm.componentId.setValue(id);
   this.sfm.type.setValue(type);
+  this.sfm.status.setValue(status);
   this.sfm.pageNumber.setValue(this.currentPage);
   this.sfm.pageSize.setValue(this.pageSize);
   this.sfm.excel.setValue('False');
@@ -223,7 +223,7 @@ formData.append('data', JSON.stringify(this.componentForm.value));
       .subscribe(data => {
         if (data.message == "updated") {
           this.swal.success('Version added successfully.');
-          this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value);
+           this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value,this.flag);
         }     
         else {
           (error) => {
@@ -239,10 +239,125 @@ onPageChange(event: any) {
     else {
       this.rows = event.rows;
       this.pageNumber = event.page;
-      this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value);
+       this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value,this.flag);
     }
   }
+  loadDataComponentMasterToStatus(value: number) {
+      this.pageNumber = 0;
+      this.first = 0;
+      this.flag=value;
+       this.loadComponentList('All',this.sfm.type.value,value);
+    }
    onChangePage(event: PaginatorState) {
         this.first = event.first ?? 0;
       }
+      applyFilter() {
+    //this.page = 1; 
+    this.pageNumber = 0;
+    this.first = 0;
+     this.loadComponentList(this.sfm.componentId.value,'component',this.flag);
+  }
+  clearSearchInput() {
+    this.sfm.componentId.setValue('All');
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
+   DeleteData() {
+    var message = ""
+    var title = "";
+
+    // if (this.flag == 1) {
+    //   message = "Un-archived successfully.";
+    //   title = "you want to un-archive data."
+    // }
+    // else {
+    message = "Archived successfully.";
+    title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.machineryService.ArchiveComponentMachinery(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value,this.flag);
+          })
+
+
+        }
+      })
+    } else {
+      this.swal.info('Select at least one row');
+    }
+  }
+  UnArchiveData() {
+    var message = ""
+    var title = "";
+    // if (this.flag == 1) {
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    // }
+    // else {
+    //   message = "Archived successfully.";
+    //   title = "you want to archive data."
+
+    // }
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.machineryService.UnArchiveComponentMachinery(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+             this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value,this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+
+
+  }
+
+  generateExcel() {
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('True');
+    this.machineryService.GetPmslist(this.searchForm.value)
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+
+      });
+  }
+  exportAsXLSX(data: any[]): void {
+    data = data.map(item => ({
+      Name: item.componentName, Code: item.componentCode, Maker: item.makerName,LibraryComponent: item.libraryComponentName,
+      PartNo: item.partNo, Critical: item.isCritical == true ? 'Yes' : 'No',Origin: item.isAutoSaved==true?'Auto':'Manual'
+    }));
+    this.exportExcelService.exportAsExcelFile(data, 'Component Machinery', 'Component Machinery');
+  }
+
 }
