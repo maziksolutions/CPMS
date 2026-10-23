@@ -51,6 +51,10 @@ paginatedDataSource: any[] = [];
  rows: number = 200;childComponentsList: any[] = [];selectedChildComponents: any[] = [];subrows: number = 200;
  applyStorePosToAll: boolean = false;
 applyWorkPosToAll: boolean = false;
+showReviewModal: boolean = false;
+reviewData: any = {};
+pendingFormData: FormData | null = null;
+selectedVesselTab: number | null = null;
   constructor(
     private swal: SwalToastService, 
     private fb: FormBuilder,
@@ -542,6 +546,7 @@ onComponentVesselsSubmit() {
                 if (data.message === 'data saved') {
                     this.swal.success('Components & Sub-components assigned successfully.');
                     this.resetForm();
+                     this.showReviewModal = false;
                     this.childComponentsList = [];
                     this.selectedChildComponents = [];
                     this.paginatedDataSource = [];
@@ -744,5 +749,144 @@ toggleAllWorkPosition(event: any) {
       item.workPosition = 0;
     });
   }
+}
+
+  onComponentVesselsReview() {
+    if (this.selectedVessel.length === 0) {
+      this.swal.error('Please select at least one vessel.');
+      return;
+    }
+
+    if (!this.dataSource || this.dataSource.length === 0) {
+      this.swal.error('No component selected.');
+      return;
+    }
+
+    const jobPlanJson: any[] = [];
+    for (const item of this.dataSource) {
+      const quantityInput = document.getElementById('quantity' + (item.isChild ? 'child' : '') + item.macComponentId) as HTMLInputElement;
+      const qty = quantityInput ? quantityInput.value : (item.quantity || 1);
+
+      if (+qty <= 0) {
+        this.swal.error(`Please enter valid quantity for ${item.componentName}.`);
+        return;
+      }
+      if (!item.workPosition || item.workPosition == '0') {
+        this.swal.error(`Please select Work Position for ${item.componentName}.`);
+        return;
+      }
+
+      jobPlanJson.push({
+        macComponentId: item.macComponentId,
+        parentMacComponentId: item.parentMacComponentId || null,
+        isChild: item.isChild || false,
+        quantity: +qty,
+        storePositionId: item.storePosition || 0,
+        workPositionId: item.workPosition || 0
+      });
+    }
+
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(jobPlanJson));
+    this.pendingFormData = formData;
+
+    const vesselIdsString = this.selectedVessel.join(',');
+    this.machineryService.reviewComponentWithVessels(formData, vesselIdsString)
+      .subscribe({
+        next: (backendCounts: any[]) => {
+          this.processReviewData(jobPlanJson, backendCounts);
+          this.showReviewModal = true;
+        },
+        error: () => this.swal.error('Server error while fetching review data.')
+      });
+  }
+
+processReviewData(plannedRequest: any[], backendCounts: any[]) {
+  let additionalQty = 0;
+  let satisfiedCount = 0;
+ 
+  const vesselGroups = this.selectedVessel.map((vId: any, index: number) => {
+    const vesselId = Number(vId);
+ 
+    const items = plannedRequest.map((req: any, i: number) => {
+      const sourceItem = this.dataSource.find((d: any) => d.macComponentId === req.macComponentId);
+ 
+      const backendMatch = backendCounts.find((b: any) =>
+          Number(b.vesselId) === vesselId && Number(b.macComponentId) === Number(req.macComponentId)
+      );
+ 
+      const current = backendMatch ? backendMatch.currentQty : 0;
+      const requested = req.quantity;
+      const diff = requested - current;
+ 
+      if (diff > 0) additionalQty += diff;
+      else satisfiedCount++;
+ 
+      return {
+        componentName: sourceItem?.componentName || 'Unknown Component',
+        icon: this.getComponentIcon(i),
+        current,
+        requested,
+        diff
+      };
+    });
+ 
+    const pendingCount = items.filter((i: any) => i.diff > 0).length;
+
+    return {
+      vesselId,
+      vesselName: this.getVesselName(vesselId),
+      items,
+      pendingCount: pendingCount,
+      isExpanded: index === 0, 
+      colorClass: this.getVesselColorClass(index) 
+    };
+  });
+ 
+  this.reviewData = {
+    vesselsCount: this.selectedVessel.length,
+    componentsCount: plannedRequest.length,
+    additionalQty,
+    satisfiedCount,
+    vesselGroups
+  };
+}
+
+toggleVesselCard(vessel: any) {
+  vessel.isExpanded = !vessel.isExpanded;
+}
+ 
+getVesselName(vesselId: number): string {
+  const v = (this.vessels || []).find((x: any) =>
+    Number(x.vesselId ?? x.id ?? x.value) === vesselId
+  );
+  return v
+    ? (v.vesselName ?? v.name ?? v.text ?? v.label)
+    : `Vessel ${vesselId}`;
+}
+
+getComponentIcon(index: number): string {
+  const icons = ['fa-cog', 'fa-database', 'fa-wrench'];
+  return icons[index % icons.length];
+}
+
+getFilteredVesselGroups(): any[] {
+  if (!this.reviewData?.vesselGroups) return [];
+  if (!this.selectedVesselTab) return this.reviewData.vesselGroups;
+  return this.reviewData.vesselGroups.filter((g: any) => g.vesselId === this.selectedVesselTab);
+}
+
+pendingCount(vessel: { items: { diff: number }[] }): number {
+  return vessel.items.filter(i => i.diff > 0).length;
+}
+
+getVesselColorClass(index: number): string {
+  const classes = ['nx-border-blue', 'nx-border-green', 'nx-border-purple'];
+  return classes[index % classes.length];
+}
+
+getBootstrapColor(index: number): string {
+  const colors = ['primary', 'success', 'danger', 'warning', 'info'];
+  return colors[index % colors.length];
 }
 }
