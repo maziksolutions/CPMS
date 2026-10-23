@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { NgxUiLoaderService } from 'ngx-ui-loader/public-api';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TreeNode } from 'primeng/api/treenode';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator/paginator.interface';
@@ -15,6 +15,8 @@ import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { Workbook } from 'exceljs';
+import * as fs from 'file-saver';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-component-machinery-hirarchy',
@@ -29,7 +31,68 @@ pageNumber: number = 0;  flag; PageTotal: number=0;vessels:any[]; firstGroupId: 
 first: number = 0;singleComponentWithVesselsForm: FormGroup;  targetLoc: string;pageTotal: number = 0;
 ComponentName:string; pageSize = 200;activeMaker: any;public dataSourceTree: any;activeNode: any; Type: any;
 
-  constructor(private fb: FormBuilder,
+isModalOpen: boolean = false;
+currentStep: number = 1;
+isDragging: boolean = false;
+selectedFile: File | null = null;
+reportDownloaded: boolean = false;
+showConfirmPopover: boolean = false;
+commitCompleted: boolean = false;
+isCommitting: boolean = false;
+skipped: any[] = [];
+skippedCount: number = 0;
+autoCreateCount: number = 0;
+steps = [
+    { num: 1, label: 'Upload' },
+    { num: 2, label: 'Validate' },
+    { num: 3, label: 'Review' },
+    { num: 4, label: 'Commit' }
+  ];
+
+ validationChecks = [
+  { name: 'Required columns present (All 3 sheets)', result: 'Passed', details: 'Sheet1_Machinery, Sheet2_Jobs, Sheet3_Spares verified' },
+  { name: 'Data types & FREQUENCY enum validation', result: 'Passed', details: 'Running Hours / Calendar Days enums valid' },
+  { name: 'Cross-sheet FK validation (ML_CODE)', result: 'Passed', details: 'Every ML_CODE in Sheet 2 & 3 exists in Sheet 1' },
+  { name: 'Central Library duplicate detection', result: 'Warnings', details: '22 potential CL duplicates found across entities' },
+  { name: 'Auto-create Central Library queue check', result: 'Warnings', details: '39 new CL entries will be flagged for Admin Review' }
+];
+  isResolveModalOpen: boolean = false;
+  selectedConflictIndex: number = 0;
+  activeFilter: string = 'All';
+  totalMachinery: number = 0;
+  totalJobs: number = 0;
+  totalSpares: number = 0;
+  autoLinkSummary: any[] = [];
+  duplicateCount: number = 0;
+ conflicts: {
+    id: number;
+    entityType: 'Machinery' | 'Jobs' | 'Spares';
+    code: string;  
+    name: string;    
+    mlCode: string;
+    impAttr1: string; 
+    extAttr1: string;  
+    impAttr2: string;  
+    extAttr2: string;  
+    action: string | null;
+    resolved: boolean;
+  }[] = [];
+  duplicates: {
+    id: number;
+    entityType: 'Machinery' | 'Jobs' | 'Spares';
+    code: string;  
+    name: string;    
+    mlCode: string;
+    impAttr1: string; 
+    extAttr1: string;  
+    impAttr2: string;  
+    extAttr2: string;  
+    action: string | null;
+    resolved: boolean;
+  }[] = [];
+validationErrors: any[] = [];
+selectedVessels: any[] = [];
+  constructor(private fb: FormBuilder,private loader: NgxUiLoaderService,
       private exportExcelService: ExportExcelService, private router: Router,
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
       private swal: SwalToastService,private pmsHierarchyService: PMSHierarchyService, private userManagementService: UserManagementService,private vesselManagementService: VesselManagementService) { }
@@ -359,5 +422,512 @@ onPageChange(event: any) {
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Component Machinery', 'Component Machinery');
   }
+  onComponentVesselsSubmit(){}
+
+  closecomponentLinkWithVesselsModal(){
+  $("#componentLinkWithVessels").modal('hide');
+  this.selectedVessels = [];
+}
+ getChecked(vesselId: number): boolean {
+  return this.selectedVessels.includes(vesselId);
+}
+
+
+updateCheckbox(event: any) {
+  const vesselId = Number(event.target.value);
+  const isChecked = event.target.checked;
+
+  if (isChecked) {
+    this.selectedVessels.push(vesselId);
+  } else {
+    const index = this.selectedVessels.findIndex(x => x === vesselId);
+    if (index !== -1) {
+      this.selectedVessels.splice(index, 1);
+    }
+  }
+
+  this.selectedVessels = [...new Set(this.selectedVessels)];
+}
+
+isAllSelected(): boolean {
+  return (this.vessels?.length ?? 0) > 0 &&
+         this.selectedVessels.length === this.vessels.length;
+}
+
+toggleSelectAll(event: any) {
+  const isChecked = event.target.checked;
+
+  if (isChecked) {
+    // Saare vessel IDs select karo
+    this.selectedVessels = this.vessels.map(v => v.vesselId);
+  } else {
+    // Sab remove karo
+    this.selectedVessels = [];
+  }
+}
+
+  openModal() {
+  this.resetWizard(); 
+  this.isModalOpen = true;
+}
+
+closeModal() {
+  this.isModalOpen = false;
+}
+
+get selectedFileInfo(): { name: string, size: string } | null {
+    if (!this.selectedFile) return null;
+    return {
+      name: this.selectedFile.name,
+      size: (this.selectedFile.size / (1024 * 1024)).toFixed(2) + ' MB'
+    };
+  }
+
+  get currentStepMeta() {
+    switch (this.currentStep) {
+      case 1: return { shortUpper: 'UPLOAD', fullTitle: 'File Upload' };
+      case 2: return { shortUpper: 'VALIDATE', fullTitle: 'Validation Results' };
+      case 3: return { shortUpper: 'REVIEW', fullTitle: 'Conflict Review' };
+      case 4: return { shortUpper: 'COMMIT', fullTitle: 'Final Commit' };
+      default: return { shortUpper: '', fullTitle: '' };
+    }
+  }
+
+  goToStep(step: number) {
+    this.currentStep = step;
+    this.showConfirmPopover = false; 
+  }
+
+  onDragOver(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = true;
+  }
+
+  onDragLeave(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = false;
+  }
+
+  onFileDrop(event: DragEvent) {
+    event.preventDefault();
+    this.isDragging = false;
+    if (event.dataTransfer && event.dataTransfer.files.length > 0) {
+      this.selectedFile = event.dataTransfer.files[0];
+    }
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
+    }
+  }
+
+  removeFile() {
+    this.selectedFile = null;
+  }
+
+  openConfirmModal() {
+    this.showConfirmPopover = true;
+  }
+
+  closeConfirmModal() {
+    this.showConfirmPopover = false;
+  }
+
+ resetWizard() {
+    this.currentStep = 1;
+    this.selectedFile = null;
+    this.commitCompleted = false;
+    this.reportDownloaded = false;
+    
+    this.validationErrors = [];
+    this.conflicts = [];
+    this.autoLinkSummary = [];
+    this.totalMachinery = 0;
+    this.totalJobs = 0;
+    this.totalSpares = 0;
+  }
+
+ get resolvedCount() {
+  return (this.conflicts || []).filter(c => c.resolved).length;
+}
+
+get progressPercent() {
+  if (!this.conflicts || this.conflicts.length === 0) return 0;
+  return (this.resolvedCount / this.conflicts.length) * 100;
+}
+
+ openResolveModal() {
+  if (this.conflicts && this.conflicts.length > 0) {
+    this.isResolveModalOpen = true;
+  } else {
+    this.swal.warning('There are no conflicts to resolve. Everything looks good!');
+ 
+  }
+}
+
+  closeResolveModal() {
+    this.isResolveModalOpen = false;
+  }
+
+  selectConflict(index: number) {
+    this.selectedConflictIndex = index;
+  }
+
+  prevConflict() {
+    if (this.selectedConflictIndex > 0) {
+      this.selectedConflictIndex--;
+    }
+  }
+
+  applyResolution() {
+    if (this.conflicts[this.selectedConflictIndex].action) {
+      this.conflicts[this.selectedConflictIndex].resolved = true;
+      this.nextConflict(); 
+    }
+  }
+
+  resolveAndContinue() {
+    this.closeResolveModal();
+    this.goToStep(3); 
+  }
+
+
+downloadConflictReport(): void {
+  if (this.conflicts.length === 0) {
+     this.swal.warning('No data to Export');
+    return;
+  }
+
+  this.reportDownloaded = true;
+  this.loader.start();
+
+  try {
+    const data = JSON.parse(JSON.stringify(this.conflicts));
+    this.exportConflictAsXLSX(data);
+  } catch (error) {
+    console.error('Error exporting conflict report:', error);
+  } finally {
+    this.loader.stop();
+    setTimeout(() => {
+      this.reportDownloaded = false;
+    }, 5000);
+  }
+}
+
+exportConflictAsXLSX(data: any[]): void {
+  const excelData = data.map(item => ({
+    'Entity Type': item.entityType,
+    'Linked MlCode': item.mlCode,
+    'Imported Maker ': item.impAttr1,
+    'Existing Maker ': item.extAttr1,
+    'Imported Model ': item.impAttr2,
+    'Existing Model ': item.extAttr2,
+    'Conflict Type': 'Duplicate ' + item.entityType.toLowerCase(),
+    'Resolution Status': item.resolved ? `Resolved (${item.action})` : 'Unresolved'
+  }));
+
+  this.exportExcelService.exportAsExcelFile(
+    excelData,
+    'CL_Conflict_Report_ML_Bulk_Import',
+    'Conflict Report'
+  );
+}
+
+get conflictWarningMessage(): string {
+  const unresolvedEntities = ['Machinery', 'Jobs', 'Spares']
+    .map(entityType => {
+      const count = (this.conflicts || []).filter(c => c.entityType === entityType && !c.resolved).length;
+      return count > 0 ? `${count} ${entityType.toLowerCase()}` : null;
+    })
+    .filter(item => item !== null);
+
+  if (unresolvedEntities.length === 0) return '';
+  if (unresolvedEntities.length === 1) return `${unresolvedEntities[0]} conflicts must be resolved before commit.`;
+
+  const last = unresolvedEntities.pop();
+  return `${unresolvedEntities.join(', ')} and ${last} conflicts must be resolved before commit. Review each conflict.`;
+}
+
+get dynamicAutoLinkSummary() {
+  if (!this.autoLinkSummary || this.autoLinkSummary.length === 0) return [];
+
+  return this.autoLinkSummary.map(row => {
+    const entityConflicts = (this.conflicts || []).filter(c => c.entityType === row.entity);
+    const total = entityConflicts.length;
+    const resolved = entityConflicts.filter(c => c.resolved).length;
+    
+    return {
+      ...row,
+      totalConflicts: total,
+      isFullyResolved: total > 0 && total === resolved,
+      displayState: total === 0 ? '0 conflicts' : `${total} conflicts`
+    };
+  });
+}
+
+attemptFinalCommit() {
+  const totalLength = this.conflicts ? this.conflicts.length : 0;
+  const unresolvedCount = totalLength - this.resolvedCount;
+  
+  if (unresolvedCount > 0) {
+    this.swal.warning(`You still have ${unresolvedCount} unresolved conflict(s). Please review and resolve all conflicts before proceeding to the final commit.`);
+    return; 
+  }
+
+  const hasConflictsToImport = this.conflicts && this.conflicts.some((c: any) => c.action === 'import');
+  const hasCleanRecords = this.cleanNewRecordsCount > 0;
+
+  if (!hasConflictsToImport && !hasCleanRecords) {
+    this.swal.warning("There is no new data to save. All records are either exact duplicates, skipped, or you chose to 'Keep Existing'.");
+    return; 
+  }
+  
+  this.goToStep(4);
+}
+
+get machineriesCount() { return (this.conflicts || []).filter(c => c.entityType === 'Machinery').length; }
+get jobsCount() { return (this.conflicts || []).filter(c => c.entityType === 'Jobs').length; }
+get sparesCount() { return (this.conflicts || []).filter(c => c.entityType === 'Spares').length; }
+
+get filteredConflicts() {
+  if (!this.conflicts) return [];
+  if (this.activeFilter === 'All') return this.conflicts;
+  return this.conflicts.filter(c => c.entityType === this.activeFilter);
+}
+
+get currentConflict() {
+  return this.filteredConflicts[this.selectedConflictIndex];
+}
+
+setFilter(filter: string) {
+  this.activeFilter = filter;
+  this.selectedConflictIndex = 0;
+}
+
+nextConflict() {
+  if (this.selectedConflictIndex < this.filteredConflicts.length - 1) {
+    this.selectedConflictIndex++;
+  }
+}
+
+setConflictAction(conflictId: number, actionType: string) {
+  const conflict = this.conflicts.find(c => c.id === conflictId);
+  if (conflict) {
+    conflict.action = actionType;
+  }
+}
+
+get currentConflictLabels() {
+  const type = this.currentConflict?.entityType;
+  if (type === 'Machinery') {
+    return { code: 'ML Code', name: 'Machinery Name', attr1: 'Maker', attr2: 'Model / Type' };
+  } else if (type === 'Jobs') {
+    return { code: 'Job Code', name: 'Job Name', attr1: 'Rank', attr2: 'Frequency / Interval' };
+  } else {
+    return { code: 'Part No.', name: 'Description', attr1: 'Spare Maker', attr2: 'Unit / Min Qty' };
+  }
+}
+
+validateImport() {
+  if (!this.selectedFile) return;
+  this.loader.start();
+  this.machineryService.validateFile(this.selectedFile).subscribe({
+    next: (response: any) => {
+      this.loader.stop();
+
+      this.validationErrors = response.isSuccess ? [] : (response.errors || []);
+      
+      this.mapValidationResults(response.data, this.validationErrors);
+      
+      this.goToStep(2); 
+    },
+    error: (error) => {
+      console.error('API error:', error);
+      this.loader.stop();
+    }
+  });
+}
+
+mapValidationResults(data: any, errors: any[] = []) {
+    data = data || {}; 
+
+    this.totalMachinery = data.totalMachinery || 0;
+    this.totalJobs = data.totalJobs || 0;
+    this.totalSpares = data.totalSpares || 0;
+    
+    this.conflicts = data.conflicts || []; 
+    console.log(this.conflicts);
+    
+    this.duplicates = data.duplicates || []; 
+    this.duplicateCount = data.duplicateCount || 0;
+    this.skipped = data.skipped || [];
+    this.skippedCount = data.skippedCount || 0;
+    this.autoCreateCount = data.autoCreateCount || 0;
+    
+    this.autoLinkSummary = data.summary || []; 
+
+    const hasMissingErrors = errors.some(e => e.errorMessage.includes('Missing'));
+    const hasFormatErrors = errors.some(e => e.errorMessage.includes('Invalid format') || e.errorMessage.includes('Invalid FREQUENCY'));
+
+    this.validationChecks = [
+      { 
+        name: 'Required columns present (All 3 sheets)', 
+        result: hasMissingErrors ? 'Failed' : 'Passed', 
+        details: hasMissingErrors ? 'Some required columns or sheets are missing.' : 'Sheet1_Machinery, Sheet2_Jobs, Sheet3_Spares verified' 
+      },
+      { 
+        name: 'Data types & FREQUENCY enum validation', 
+        result: hasFormatErrors ? 'Failed' : 'Passed', 
+        details: hasFormatErrors ? 'Data types or enums validation failed.' : 'Running Hours / Calendar Days enums valid' 
+      },
+      { 
+        name: 'Cross-sheet FK validation (ML_CODE)', 
+        result: this.skippedCount > 0 ? 'Warnings' : 'Passed', 
+        details: this.skippedCount > 0 ? `${this.skippedCount} record(s) in Jobs/Spares have missing ML_CODE in Machinery` : 'Every ML_CODE in Sheet 2 & 3 exists in Sheet 1' 
+      },
+      { 
+        name: 'Central Library duplicate detection', 
+        result: (data.conflictCount > 0 || this.duplicateCount > 0) ? 'Warnings' : 'Passed', 
+        details: `${data.conflictCount || 0} conflicts and ${this.duplicateCount} exact duplicates found` 
+      },
+      { 
+        name: 'Auto-create Central Library queue check', 
+        result: this.autoCreateCount > 0 ? 'Warnings' : 'Passed', 
+        details: this.autoCreateCount > 0 ? `${this.autoCreateCount} new CL entries will be flagged for Admin Review` : 'No new CL entries to create' 
+      }
+    ];
+}
+
+confirmFinalCommit() {
+  if (!this.selectedFile) {
+    this.swal.error('No file selected.');
+    return;
+  }
+
+  this.isCommitting = true; 
+  this.loader.start(); 
+
+  this.machineryService.commitImportData(this.selectedFile, this.conflicts).subscribe({
+    next: (response: any) => {
+      this.loader.stop();
+      this.isCommitting = false;
+      
+      if (response.isSuccess) {
+        this.closeConfirmModal();
+        
+        this.swal.success(
+          `Commit Successful!\nAdded ${this.finalMachineryToImport} Machinery, ${this.finalJobsToImport} Jobs, and ${this.finalSparesToImport} Spares.`
+        );
+        this.resetWizard();
+      } else {
+        this.swal.error(`Failed to commit: ${response.message}`);
+      }
+    },
+    error: (error) => {
+      this.loader.stop();
+      this.isCommitting = false; 
+      console.error('Commit error:', error);
+      this.swal.error('An error occurred during the final commit.');
+    }
+  });
+}
+getIgnoredCount(entityType: string): number {
+    const dups = this.duplicates?.filter((x: any) => x.entityType === entityType).length || 0;
+    const skips = this.skipped?.filter((x: any) => x.entityType === entityType).length || 0;
+    const kept = this.conflicts?.filter((x: any) => x.entityType === entityType && x.action === 'keep').length || 0;
+    return dups + skips + kept;
+  }
+  get finalMachineryToImport(): number {
+    return Math.max(0, (this.totalMachinery || 0) - this.getIgnoredCount('Machinery'));
+  }
+
+  get finalJobsToImport(): number {
+    return Math.max(0, (this.totalJobs || 0) - this.getIgnoredCount('Jobs'));
+  }
+
+  get finalSparesToImport(): number {
+    return Math.max(0, (this.totalSpares || 0) - this.getIgnoredCount('Spares'));
+  }
+
+  get cleanNewRecordsCount(): number {
+    const totalRaw = (this.totalMachinery || 0) + (this.totalJobs || 0) + (this.totalSpares || 0);
+    const totalIssues = (this.duplicates?.length || 0) + (this.skipped?.length || 0) + (this.conflicts?.length || 0);
+    return Math.max(0, totalRaw - totalIssues);
+  }
+exportLoadSheet() {
+    let workbook = new Workbook();
+
+    let machSheet = workbook.addWorksheet('Machinery');
+    machSheet.columns = [
+        { header: 'Ml Code', key: 'Ml Code', width: 10 },
+        { header: 'Mach Name', key: 'Mach Name', width: 15 },
+        { header: 'Maker', key: 'Maker', width: 10 },
+        { header: 'Model', key: 'Model', width: 10 },
+        { header: 'Type', key: 'Type', width: 10 },
+        { header: 'Source Counter', key: 'Source Counter', width: 15 },
+        { header: 'Child Counter', key: 'Child Counter', width: 15 },
+        { header: 'Counter Source ML', key: 'Counter Source ML', width: 20 },
+    ];
+
+    let jobsSheet = workbook.addWorksheet('Jobs');
+    jobsSheet.columns = [
+        { header: 'Ml Code', key: 'Ml Code', width: 10 },
+        { header: 'Job Code', key: 'Job Code', width: 10 },
+        { header: 'Job Name', key: 'Job Name', width: 10 },
+        { header: 'Rank', key: 'Rank', width: 10 },
+        { header: 'FrequencyType', key: 'FrequencyType', width: 15 },
+        { header: 'Frequency', key: 'Frequency', width: 12 },
+        { header: 'Description', key: 'Description', width: 15 },
+    ];
+
+    let sparesSheet = workbook.addWorksheet('Spares');
+    sparesSheet.columns = [
+        { header: 'Ml Code', key: 'Ml Code', width: 10 },
+        { header: 'Part No', key: 'Part No', width: 10 },
+        { header: 'Maker', key: 'Maker', width: 10 },
+        { header: 'Unit', key: 'Unit', width: 10 },
+        { header: 'Min Level', key: 'Min Level', width: 12 },
+        { header: 'Part Position', key: 'Part Position', width: 15 },
+        { header: 'Drawing No', key: 'Drawing No', width: 15 },
+    ];
+
+    workbook.worksheets.forEach((worksheet) => {
+        worksheet.eachRow({ includeEmpty: true }, function (row, rowNumber) {
+            row.eachCell(function (cell, colNumber) {
+                cell.fill = {
+                    type: 'pattern',
+                    pattern: 'solid',
+                    fgColor: { argb: '253b5b' }
+                };
+                cell.font = {
+                    name: 'Calibri Light',
+                    family: 2,
+                    bold: false,
+                    size: 12,
+                    color: { argb: 'FFFFFF' }
+                };
+                cell.border = { 
+                    top: { style: 'thin' }, 
+                    left: { style: 'thin' }, 
+                    bottom: { style: 'thin' }, 
+                    right: { style: 'thin' } 
+                };
+                cell.alignment = {
+                    vertical: 'middle', 
+                    horizontal: 'centerContinuous'
+                };
+            });
+        });
+    });
+
+    workbook.xlsx.writeBuffer().then((data: any) => {
+        let blob = new Blob([data], {
+            type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        });
+        fs.saveAs(blob, 'Machinery_LoadSheet.xlsx');
+    });
+}
 
 }
