@@ -306,8 +306,8 @@
                         <button type="button" class="btn btn-light border px-4 rounded-3"
                             (click)="resetForm()">Cancel</button>
                         <button type="submit" class="btn btn-primary px-4 rounded-3 shadow-sm"
-                            (click)="onComponentVesselsSubmit()">
-                            <i class="fas fa-save me-1"></i> Save
+                            (click)="onComponentVesselsReview()">
+                            <i class="fas fa-save me-1"></i> Review
                         </button>
                     </div>
                 </div>
@@ -315,3 +315,111 @@
         </p-splitter>
     </div>
 </form>
+
+<div *ngIf="showReviewModal" class="modal-backdrop fade show" style="z-index: 1054; background-color: rgba(15, 23, 42, 0.5);"></div>
+<div *ngIf="showReviewModal" class="modal fade show d-block" tabindex="-1" style="z-index: 1055;">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width: 1100px;">
+    <div class="modal-content nx-modal-content">
+
+      <div class="modal-header nx-modal-header">
+        <div class="nx-header-left">
+          <div class="nx-main-icon">
+            <i class="fas fa-clipboard-check"></i>
+          </div>
+          <div>
+            <h4 class="nx-main-title">Assignment Summary</h4>
+            <p class="nx-main-subtitle">Overview of selected vessels, components and quantity changes</p>
+          </div>
+        </div>
+        
+       
+        <div class="nx-header-right">
+        <div class="nx-top-pill nx-vessels-pill">
+            <i class="fas fa-ship"></i>
+            <span>Vessels</span>
+            <strong>{{ reviewData.vesselsCount }}</strong>
+        </div>
+
+        <div class="nx-top-pill nx-components-pill">
+            <i class="fas fa-cog"></i>
+            <span>Components</span>
+            <strong>{{ reviewData.componentsCount }}</strong>
+        </div>
+        </div>
+      </div>
+
+      <div class="modal-body nx-modal-body">
+        <div class="nx-cards-list">
+          <div class="nx-card" *ngFor="let v of reviewData.vesselGroups; let i = index" [ngClass]="getVesselColorClass(i)">  
+           <div class="nx-card-header" (click)="toggleVesselCard(v)">
+            <div class="nx-card-header-left">
+                <i class="fas fa-ship nx-ship-blue"></i>
+                <span class="nx-vessel-name">{{ v.vesselName }}</span>
+                <span class="nx-pending-badge" [ngClass]="v.pendingCount === 0 ? 'badge-zero' : 'badge-active'">
+                {{ v.pendingCount }} pending changes
+                </span>
+            </div>
+           <div class="nx-card-header-right">
+            <div class="nx-chevron-btn" [class.open]="v.isExpanded">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            </div>
+            </div>
+
+            <div class="nx-card-body" *ngIf="v.isExpanded"> 
+
+              <table class="nx-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40%; padding-left: 24px;">Component</th>
+                    <th style="width: 20%; text-align: center;">Current</th>
+                    <th style="width: 20%; text-align: center;">Requested</th>
+                    <th style="width: 20%; padding-left: 20px;">Action/Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of v.items">
+                    <td style="padding-left: 24px;">
+                      <div class="nx-td-comp">
+                        <i class="fas {{ item.icon }} nx-ship-blue"></i>
+                        <span>{{ item.componentName }}</span>
+                      </div>
+                    </td>
+                    <td class="text-center nx-td-val">{{ item.current }}</td>
+                    <td class="text-center nx-td-val">{{ item.requested }}</td>
+                    <td style="padding-left: 20px;">
+                      <span *ngIf="item.diff <= 0" class="nx-status-pill nx-status-exists">
+                        <i class="fas fa-check-circle"></i> Already exists
+                      </span>
+                      <span *ngIf="item.diff > 0" class="nx-status-pill nx-status-add">
+                        <i class="fas fa-plus-circle"></i> Add {{ item.diff }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="nx-card-footer">
+                <i class="fas fa-ship"></i> Vessel: {{ v.vesselName }} &nbsp;&bull;&nbsp; Components: {{ v.items.length }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer nx-modal-footer">
+        <div class="nx-info-banner">
+          <i class="fas fa-info-circle"></i>
+          <h1>Current and requested quantities are compared per vessel and component. Pending changes are highlighted for your review.</h1>
+        </div>
+        
+        <div class="nx-modal-actions">
+          <button type="button" class="nx-btn-cancel" (click)="showReviewModal = false">Cancel</button>
+          <button type="button" class="nx-btn-save" (click)="onComponentVesselsSubmit()">
+            <i class="fas fa-check"></i> Confirm & Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

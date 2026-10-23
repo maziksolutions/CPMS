@@ -251,6 +251,27 @@ loadautoSparedata(query:string) {
   return this.httpClient.get<any[]>(`${this.linkurl}searchSparedata/${query}`, httpOptions);
 }
 
+
+  reviewComponentWithVessels(formData: FormData, vesselIds: string): Observable<any> {
+  return this.httpClient.post<any>(`${this.linkurl}reviewComponentWithVessels?vesselIds=${vesselIds}`, formData)
+    .pipe(catchError(this.handleError));
+}
+
+validateFile(file: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+
+    return this.httpClient.post(`${this.linkurl}validate`, formData);
+  }
+
+ commitImportData(file: File, conflicts: any[]) {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('resolvedConflictsJson', JSON.stringify(conflicts || []));
+
+  return this.httpClient.post(`${this.linkurl}commit-import`, formData);
+}
+
 //#endregion
 
  private handleError(error: HttpErrorResponse) {

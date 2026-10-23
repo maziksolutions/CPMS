@@ -1,164 +1,171 @@
 <div class="card px-3 py-2 mb-1">
-   
-    <!--/.bg-holder-->
 
-    <div class="position-relative">
-        <div class="row">
-            <div class="col-lg-4">
-                <h5 class="mb-0 font-medium-1">Component Machinery</h5>
-                <span class="btn-sm ps-0 text-primary fw-bold">Master<span
-                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">Machinery<span
-                    class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Component Machinery</span>
-            </div>
-            <div class="col-lg-8">
-                <form [formGroup]="searchForm" >
-                <div class="form-inline float-end mt-2">
-                    <select class="form-control form-small form-select" formControlName="status" #docStatus (change)="loadDataComponentMasterToStatus($any($event.target).value)">
-                        <option selected="" value="0">Active Data</option>
-                        <option value="1">Archive Data</option>
-                        <option value="2">All Data</option>
-                    </select>
-                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                    <input type="text" class="form-control form-small"  formControlName="keyword" (keydown.enter)="applyFilter()"
-                        placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
-                    <button class="btn btn-primary form-small m-r-5"  (click)="applyFilter()"  pTooltip="Search" tooltipPosition="bottom"
-                        style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
-                        data-bs-toggle="tooltip" data-bs-placement="top" title="" 
-                        aria-label=""><i class="fa fa-search" aria-hidden="true"></i></button>
-                        <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
-                        data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom" (click)="clearSearchInput()"  aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
-                    <span class="p-l-10 p-r-10 mm-t-3">|</span>
-                  
-                    <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1" [routerLink]="['/machinery/addComponentMachinery/'+getLink(0)]" pTooltip="Add" tooltipPosition="bottom" type="button"><i
-                            class="fas fa-plus text-primary"></i></a>
+  <div class="position-relative">
+    <div class="row">
+      <div class="col-lg-4">
+        <h5 class="mb-0 font-medium-1">Component Machinery</h5>
+        <span class="btn-sm ps-0 text-primary fw-bold">Master<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm ps-0">Machinery<span
+            class="fas fa-chevron-right ms-1 fs--2"></span></span><span class="btn-sm p-0">Component Machinery</span>
+      </div>
+      <div class="col-lg-8">
+        <form [formGroup]="searchForm">
+          <div class="form-inline float-end mt-2">
+            <select class="form-control form-small form-select" formControlName="status" #docStatus
+              (change)="loadDataComponentMasterToStatus($any($event.target).value)">
+              <option selected="" value="0">Active Data</option>
+              <option value="1">Archive Data</option>
+              <option value="2">All Data</option>
+            </select>
+            <span class="p-l-10 p-r-10 mm-t-3">|</span>
+            <input type="text" class="form-control form-small" formControlName="keyword" (keydown.enter)="applyFilter()"
+              placeholder="Search" style="border-top-right-radius: 0; border-bottom-right-radius: 0px">
+            <button class="btn btn-primary form-small m-r-5" (click)="applyFilter()" pTooltip="Search"
+              tooltipPosition="bottom" style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+              data-bs-toggle="tooltip" data-bs-placement="top" title="" aria-label=""><i class="fa fa-search"
+                aria-hidden="true"></i></button>
+            <button class="btn btn-primary form-small m-r-5" type="button" data-bs-toggle="tooltip"
+              data-bs-placement="top" pTooltip="Clear Search Input" tooltipPosition="bottom"
+              (click)="clearSearchInput()" aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+            <span class="p-l-10 p-r-10 mm-t-3">|</span>
 
-                            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="DeleteData()"
-                            data-bs-placement="top" pTooltip="Archive" tooltipPosition="bottom" aria-label=""><i
-                                class="fas fa-trash text-danger"></i></a>
-                                <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
-                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
-                                    class="fas fa-trash-restore text-primary"></i></a>
-                                <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" (click)="UnArchiveData()"
-                                data-bs-placement="top" pTooltip="UnArchive" tooltipPosition="bottom"  aria-label=""><i
-                                    class="fas fa-trash-restore text-primary"></i></a>
+            <a *ngIf="rights?.addRight" class="accordion-btn collapsed px-2 m-r-1"
+              [routerLink]="['/machinery/addComponentMachinery/'+getLink(0)]" pTooltip="Add" tooltipPosition="bottom"
+              type="button"><i class="fas fa-plus text-primary"></i></a>
 
-                            <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button" data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom" (click)="generateExcel()" 
-                             aria-label=""><i
-                                class="fas fa-file-excel"></i></a>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='0' || docStatus.value=='2'" class="px-2 m-r-1"
+              type="button" data-bs-toggle="tooltip" (click)="DeleteData()" data-bs-placement="top" pTooltip="Archive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash text-danger"></i></a>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='1'" class="px-2 m-r-1" type="button"
+              data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
+            <a *ngIf="rights?.deleteRight && docStatus.value=='2'" class="px-2 m-r-1" type="button"
+              data-bs-toggle="tooltip" (click)="UnArchiveData()" data-bs-placement="top" pTooltip="UnArchive"
+              tooltipPosition="bottom" aria-label=""><i class="fas fa-trash-restore text-primary"></i></a>
 
-                </div>
-            </form>
-            </div>
-        </div>
+            <a *ngIf="rights?.importRight" class="px-2 m-r-1" style="color: green;" type="button"
+              data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Excel" tooltipPosition="bottom"
+              (click)="generateExcel()" aria-label=""><i class="fas fa-file-excel"></i></a>
+            <a *ngIf="rights?.importRight" class="px-2 m-r-1" type="button" data-bs-toggle="tooltip" data-bs-placement="top" 
+              pTooltip="Export load data sheet" tooltipPosition="bottom" (click)="exportLoadSheet()" aria-label=""><i
+              class="fas fa-file-export text-primary"></i></a>
+            <a *ngIf="rights?.addRight" class="btn btn-light" (click)="openModal()" type="button"
+              data-bs-toggle="tooltip" data-bs-placement="top" pTooltip="Import data" tooltipPosition="bottom"
+              aria-label="Import"> <i class="fas fa-file-download text-primary"></i></a>
+
+
+          </div>
+        </form>
+      </div>
     </div>
-
+  </div>
 </div>
 
 
 <div class="card mb-3">
-
-    <div class="card-body">
-           <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+  <div class="card-body">
+    <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
       dataKey="macComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
-      
-          <ng-template pTemplate="header">
-            <tr>
-              <th style="width:50px !important;">
-                <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
-            </th>
-  
-              <th pSortableColumn="componentName" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Name
-                  <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
-                  <p-sortIcon field="componentName"></p-sortIcon>
-                </div>      
-              </th>
-              <th pSortableColumn="componentCode" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Code
-                  <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
-                  <p-sortIcon field="componentCode"></p-sortIcon>
-                </div>      
-              </th>
-              <th pSortableColumn="makerName" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Maker
-                  <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
-                  <p-sortIcon field="makerName"></p-sortIcon>
-                </div>      
-              </th>
-              <th pSortableColumn="modelNo" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Model No.
-                  <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
-                  <p-sortIcon field="modelNo"></p-sortIcon>
-                </div>      
-              </th>
-              <th pSortableColumn="libraryComponentName" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Library Component
-                  <p-columnFilter type="text" field="libraryComponentName" display="menu"></p-columnFilter>
-                  <p-sortIcon field="libraryComponentName"></p-sortIcon>
-                </div>      
-              </th>
-              <th pSortableColumn="partNo" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Part No.
-                  <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
-                  <p-sortIcon field="partNo"></p-sortIcon>
-                </div>      
-              </th>
-              <th pSortableColumn="critical" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                  Critical
-                  <p-columnFilter type="text" field="critical" display="menu"></p-columnFilter>
-                  <p-sortIcon field="critical"></p-sortIcon>
-                </div>      
-              </th>
-               <th pSortableColumn="isAutoSaved" pResizableColumn >
-                <div class="p-d-flex p-jc-between p-ai-center">
-                    Origin
-                  <p-columnFilter type="text" field="isAutoSaved" display="menu"></p-columnFilter>
-                  <p-sortIcon field="isAutoSaved"></p-sortIcon>
-                </div>      
-              </th>
-              <th style="width: 80px; text-align: center;">Version</th>
-              <!-- <th style="width: 8%; !important"></th> -->
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="body" let-data>
-            <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
-              <td>
-                <p-tableCheckbox [value]="data"></p-tableCheckbox>
-            </td>
-            <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
-                <a [routerLink]="['/machinery/addComponentMachinery/'+getLink(data.macComponentId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
-                    <span> {{data.componentName | titlecase}}</span></a>   
-            </td>
-            <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.componentCode | titlecase}}</span>
-            </td>
-            <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.makerName | titlecase}}</span> 
-            </td>
-            <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.modelNo | titlecase}}</span> 
-            </td>
-            <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.libraryComponentName | titlecase}}</span> 
-            </td>
-            <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.partNo | titlecase}}</span>
-            </td>
-            <td>
-                <span [ngClass]="{'red':data.isDeleted==true}"> {{data.critical==true?'Yes':'No'}}</span>
-            </td>
-             <td>
-                <span [ngClass]="{'red':data.isDeleted==true}">{{data.isAutoSaved==true?'Auto':'Manual'}}</span>
-            </td>
-            <!-- <td>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width:50px !important;">
+            <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
+          </th>
+
+          <th pSortableColumn="componentName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Name
+              <p-columnFilter type="text" field="componentName" display="menu"></p-columnFilter>
+              <p-sortIcon field="componentName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="componentCode" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Code
+              <p-columnFilter type="text" field="componentCode" display="menu"></p-columnFilter>
+              <p-sortIcon field="componentCode"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="makerName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Maker
+              <p-columnFilter type="text" field="makerName" display="menu"></p-columnFilter>
+              <p-sortIcon field="makerName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="modelNo" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Model No.
+              <p-columnFilter type="text" field="modelNo" display="menu"></p-columnFilter>
+              <p-sortIcon field="modelNo"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="libraryComponentName" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Library Component
+              <p-columnFilter type="text" field="libraryComponentName" display="menu"></p-columnFilter>
+              <p-sortIcon field="libraryComponentName"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="partNo" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Part No.
+              <p-columnFilter type="text" field="partNo" display="menu"></p-columnFilter>
+              <p-sortIcon field="partNo"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="critical" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Critical
+              <p-columnFilter type="text" field="critical" display="menu"></p-columnFilter>
+              <p-sortIcon field="critical"></p-sortIcon>
+            </div>
+          </th>
+          <th pSortableColumn="isAutoSaved" pResizableColumn>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              Origin
+              <p-columnFilter type="text" field="isAutoSaved" display="menu"></p-columnFilter>
+              <p-sortIcon field="isAutoSaved"></p-sortIcon>
+            </div>
+          </th>
+          <th style="width: 80px; text-align: center;">Version</th>
+          <!-- <th style="width: 8%; !important"></th> -->
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-data>
+        <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
+          <td>
+            <p-tableCheckbox [value]="data"></p-tableCheckbox>
+          </td>
+          <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
+            <a [routerLink]="['/machinery/addComponentMachinery/'+getLink(data.macComponentId)]"
+              [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5" aria-expanded="true">
+              <span> {{data.componentName | titlecase}}</span></a>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.componentCode | titlecase}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.makerName | titlecase}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.modelNo | titlecase}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.libraryComponentName | titlecase}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.partNo | titlecase}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}"> {{data.critical==true?'Yes':'No'}}</span>
+          </td>
+          <td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.isAutoSaved==true?'Auto':'Manual'}}</span>
+          </td>
+          <!-- <td>
               <button type="button" class="btn"data-bs-toggle="modal" data-bs-target="#componentLinkWithVessels"(click)="ComponentLinkWithVessels(data.macComponentId)" pTooltip="Link With Vessels" tooltipPosition="bottom"><i class="fas fa-slash fa-ship text-primary"></i></button>
              
               <button type="button"  class="btn"data-bs-toggle="modal" data-bs-target="#componentUnLinkWithVessels">
@@ -169,120 +176,922 @@
 </button>
             </td> -->
 
-<td class="text-center">
-  <!-- Parent condition: makerName aur modelNo dono hone zaroori hain -->
-  <ng-container *ngIf="data.makerName && data.modelNo">
-    
-    <!-- 1. Agar version null, undefined, '' ya 0 hai -> Add Button dikhao -->
-    <button *ngIf="!data.version || data.version == 0" 
-            type="button" 
-            class="btn btn-sm btn-outline-primary" 
-            pTooltip="Add Version" 
-            tooltipPosition="bottom"
-            (click)="addVersion(data.macComponentId)">
-      <i class="fas fa-plus-circle"></i>
-    </button>
+          <td class="text-center">
+            <!-- Parent condition: makerName aur modelNo dono hone zaroori hain -->
+            <ng-container *ngIf="data.makerName && data.modelNo">
 
-    <!-- 2. Agar version me value mojood hai aur vo 0 nahi hai -> Version text dikhao -->
-    <span *ngIf="data.version && data.version != 0" 
-          class="badge bg-info text-dark">
-      {{ data.version }}
-    </span>
+              <!-- 1. Agar version null, undefined, '' ya 0 hai -> Add Button dikhao -->
+              <button *ngIf="!data.version || data.version == 0" type="button" class="btn btn-sm btn-outline-primary"
+                pTooltip="Add Version" tooltipPosition="bottom" (click)="addVersion(data.macComponentId)">
+                <i class="fas fa-plus-circle"></i>
+              </button>
 
-  </ng-container>
-</td>
+              <!-- 2. Agar version me value mojood hai aur vo 0 nahi hai -> Version text dikhao -->
+              <span *ngIf="data.version && data.version != 0" class="badge bg-info text-dark">
+                {{ data.version }}
+              </span>
 
-            </tr>
-          </ng-template>
-          <ng-template pTemplate="emptymessage">
-            <tr>
-              <td colspan="7" style="text-align: center;">No Data found.</td>
-            </tr>
-          </ng-template>
-          <ng-template let-data >
-            <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
-              
-            </tr>
-          </ng-template>
-        </p-table>
-        <div class="flex justify-content-center">
-            <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+            </ng-container>
+          </td>
 
-            <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" style="text-align: center;">No Data found.</td>
+        </tr>
+      </ng-template>
+      <ng-template let-data>
+        <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
+
+        </tr>
+      </ng-template>
+    </p-table>
+    <div class="flex justify-content-center">
+      <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+      <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
         currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
         [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
-        </div>
     </div>
+  </div>
 </div>
 
 
 
-<div class="modal fade" id="componentLinkWithVessels" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
+<div class="modal fade" id="componentLinkWithVessels" tabindex="-1" role="dialog"
+  aria-labelledby="authentication-modal-label" aria-hidden="true">
   <div class="modal-dialog modal-xl mt-6" role="document">
     <div class="modal-content border-0">
       <form [formGroup]="singleComponentWithVesselsForm">
-<div class="modal-header">
-  <div class="col-xl-4 col-lg-12">
-     <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">{{this.ComponentName}}</h5>
+        <div class="modal-header">
+          <div class="col-xl-4 col-lg-12">
+            <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">{{this.ComponentName}}</h5>
           </div>
           <div class="col-xl-8 col-lg-12">
             <div class="form-inline float-end" style="float: right;">
-                <button   class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" pTooltip="Save"
-                  tooltipPosition="bottom" data-bs-placement="top" type="submit" (click)="onComponentVesselsSubmit()"
-                  aria-label=""><i class="fas fa-save"></i></button>
+              <button class="btn btn-primary form-small m-r-5" data-bs-toggle="tooltip" pTooltip="Save"
+                tooltipPosition="bottom" data-bs-placement="top" type="submit" (click)="onComponentVesselsSubmit()"
+                aria-label=""><i class="fas fa-save"></i></button>
 
-                <button type="button" pTooltip="Cancel" tooltipPosition="bottom" class="btn btn-danger form-small m-r-5"
-                  (click)="closecomponentLinkWithVesselsModal()" data-mdb-dismiss="modal">
-                  <i class="fas fa-ban"></i>
-                </button>
+              <button type="button" pTooltip="Cancel" tooltipPosition="bottom" class="btn btn-danger form-small m-r-5"
+                (click)="closecomponentLinkWithVesselsModal()" data-mdb-dismiss="modal">
+                <i class="fas fa-ban"></i>
+              </button>
             </div>
           </div>
-</div>
-<div class="modal-body" style="font-weight: 400;">
-  <div class="row">
-    <div class="col-auto">
-      <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">Vessels</h5>
-    </div>
-    <div class="col-auto ms-auto">
-    <input
-      type="checkbox"
-      id="selectAllVessels"
-      [checked]="isAllSelected()"
-      (change)="toggleSelectAll($event)"
-    >
-    <label for="selectAllVessels" class="mb-0">
-      <strong class="ms-2">Select All Vessels</strong>
-    </label>
-  </div>
-  </div>  
-  <hr>
-  <div class="form">
-    
-        
-              <div class="row">
-      <div class="col-lg-2" *ngFor="let item of  vessels">
-        <div style="white-space: nowrap">
-                <input type="checkbox" class="custom-control-input m-r-5" [id]="item.vesselId"
-                    (change)="updateCheckbox($event)" [value]="item.vesselId"
-                    [checked]="getChecked(item.vesselId)">
-                <label class="custom-control-label"
-                    [for]="item.vesselId">{{item.vesselName}}</label>
+        </div>
+        <div class="modal-body" style="font-weight: 400;">
+          <div class="row">
+            <div class="col-auto">
+              <h5 class="modal-title font-medium-1" id="changePassLabel" style="width: 100%;">Vessels</h5>
+            </div>
+            <div class="col-auto ms-auto">
+              <input type="checkbox" id="selectAllVessels" [checked]="isAllSelected()"
+                (change)="toggleSelectAll($event)">
+              <label for="selectAllVessels" class="mb-0">
+                <strong class="ms-2">Select All Vessels</strong>
+              </label>
+            </div>
+          </div>
+          <hr>
+          <div class="form">
+
+
+            <div class="row">
+              <div class="col-lg-2" *ngFor="let item of  vessels">
+                <div style="white-space: nowrap">
+                  <input type="checkbox" class="custom-control-input m-r-5" [id]="item.vesselId"
+                    (change)="updateCheckbox($event)" [value]="item.vesselId" [checked]="getChecked(item.vesselId)">
+                  <label class="custom-control-label" [for]="item.vesselId">{{item.vesselName}}</label>
                 </div>
-                </div>
-                </div>
-  </div>
-</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </form>
     </div>
   </div>
-  </div>
+</div>
 
 
-  <div class="modal fade" id="componentUnLinkWithVessels" tabindex="-1" role="dialog" aria-labelledby="authentication-modal-label"
-  aria-hidden="true">
+<div class="modal fade" id="componentUnLinkWithVessels" tabindex="-1" role="dialog"
+  aria-labelledby="authentication-modal-label" aria-hidden="true">
   <div class="modal-dialog modal-xl mt-6" role="document">
-    
+
   </div>
 
+</div>
+
+<div *ngIf="isModalOpen" class="modal-backdrop fade show"></div>
+<div class="modal fade" [class.show]="isModalOpen" [class.d-block]="isModalOpen" tabindex="-1" role="dialog"
+  [attr.aria-hidden]="!isModalOpen">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content bg-light rounded-4 border-0 shadow-lg">
+      <div class="modal-header border-bottom-0 pb-0">
+        
+      </div>
+
+      <div class="modal-body pt-0 pb-3 px-2 px-md-3">
+        <div class="wizard-page-wrapper w-100 d-flex flex-column justify-content-center">
+          <div class="w-100">
+            <div class="mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div class="step-ribbon-badge d-inline-flex align-items-center shadow-sm">
+                <span class="fw-bold">{{ currentStep }}. {{ currentStepMeta.shortUpper }}</span>
+                <span class="mx-2 opacity-75">—</span>
+                <span class="fw-normal">Step {{ currentStep }}: {{ currentStepMeta.fullTitle }}</span>
+              </div>
+               <button type="button"class="btn-close shadow-none ms-auto"aria-label="Close"(click)="closeModal()"></button>
+            </div>
+
+            <div class="window-card bg-white rounded-4 overflow-hidden position-relative border shadow-sm">
+              <div class="window-topbar px-4 py-2 d-flex align-items-center justify-content-between border-bottom">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="traffic-dot dot-red"
+                      style="width:12px;height:12px;border-radius:50%;background:#ff5f56;display:inline-block;"></span>
+                    <span class="traffic-dot dot-yellow"
+                      style="width:12px;height:12px;border-radius:50%;background:#ffbd2e;display:inline-block;"></span>
+                    <span class="traffic-dot dot-green"
+                      style="width:12px;height:12px;border-radius:50%;background:#27c93f;display:inline-block;"></span>
+                  </div>
+                  <div class="breadcrumb-text d-flex align-items-center gap-2 ms-1">
+                    <span>Machinery Level</span>
+                    <span class="text-muted opacity-75">›</span>
+                    <span class="fw-semibold text-primary-emphasis">Bulk Import</span>
+                  </div>
+                </div>
+                <div class="window-corner-dot"></div>
+              </div>
+
+              <div class="p-3 p-md-3">
+                <div class="stepper-container mx-auto my-2 mb-3">
+                  <div class="d-flex align-items-center justify-content-between position-relative">
+                    <ng-container *ngFor="let step of steps; let i = index">
+
+                      <div class="d-flex flex-column align-items-center position-relative z-1"
+                        [style.cursor]="step.num <= currentStep ? 'pointer' : 'default'"
+                        (click)="step.num <= currentStep ? goToStep(step.num) : null">
+
+                        <div
+                          style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; transition: all 0.2s ease; position: relative; z-index: 2; background-image: none !important;"
+                          [style.background-color]="step.num < currentStep ? '#10b981' : (step.num === currentStep ? '#0d6efd' : '#f1f5f9')"
+                          [style.color]="step.num <= currentStep ? '#ffffff' : '#64748b'"
+                          [style.box-shadow]="step.num === currentStep ? '0 0 0 4px rgba(13, 110, 253, 0.18)' : 'none'"
+                          [style.border]="step.num > currentStep ? '2px solid transparent' : 'none'">
+
+                          <ng-container *ngIf="step.num < currentStep; else showNumber">
+                            <span style="font-size: 16px; line-height: 1;">&#10004;</span>
+                          </ng-container>
+
+                          <ng-template #showNumber>
+                            <span style="font-size: 14px;">{{ step.num }}</span>
+                          </ng-template>
+                        </div>
+
+                        <span class="mt-2 small" style="font-weight: 600;"
+                          [style.color]="step.num < currentStep ? '#10b981' : (step.num === currentStep ? '#0d6efd' : '#64748b')">
+                          {{ step.label }}
+                        </span>
+                      </div>
+
+                      <div *ngIf="i < steps.length - 1" class="flex-grow-1"
+                        style="height: 2px; margin: 0 12px; margin-bottom: 22px; transition: background-color 0.3s ease;"
+                        [style.background-color]="step.num < currentStep ? '#10b981' : '#e2e8f0'"></div>
+                    </ng-container>
+                  </div>
+                </div>
+
+                <div *ngIf="currentStep === 1" class="step-panel-box p-3 p-md-3 rounded-3 border bg-white">
+                  <div class="row g-2 align-items-stretch">
+                    <div class="col-12 col-lg-6 d-flex">
+                      <div
+                        class="dropzone-box w-100 rounded-3 d-flex flex-column align-items-center justify-content-center text-center p-4"
+                        [class.dropzone-dragging]="isDragging" (dragover)="onDragOver($event)"
+                        (dragleave)="onDragLeave($event)" (drop)="onFileDrop($event)">
+                        <i class="fas fa-cloud-upload-alt text-primary mb-3" style="font-size: 3.5rem;"></i>
+
+                        <p class="fw-semibold text-dark mb-1" style="font-size: 0.95rem;">
+                          Drag and drop your Excel file here
+                        </p>
+                        <span class="text-secondary small mb-3">or</span>
+
+                        <input #fileInput type="file" accept=".xlsx,.xls" class="d-none"
+                          (change)="onFileSelected($event)" />
+
+                        <button type="button"
+                          class="btn btn-primary px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 rounded-2 shadow-xs mb-3"
+                          (click)="fileInput.click()">
+                          <i class="fas fa-folder-open"></i>
+                          Browse File
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 d-flex flex-column justify-content-between">
+                      <div class="selected-file-card rounded-3 border bg-white overflow-hidden mb-3">
+                        <div class="px-3 py-2 border-bottom bg-light-subtle">
+                          <h6 class="mb-0 fw-bold text-dark py-1" style="font-size: 0.95rem;">Selected File</h6>
+                        </div>
+
+                        <div class="p-3">
+                          <ng-container *ngIf="selectedFileInfo; else noFile">
+                            <div class="d-flex align-items-center justify-content-between py-2 px-1 mb-3">
+                              <div class="d-flex align-items-center gap-3">
+                                <div class="excel-icon-box d-flex align-items-center justify-content-center rounded-2">
+                                  <i class="fas fa-file-excel text-success" style="font-size: 2rem;"></i>
+                                </div>
+                                <div>
+                                  <div class="fw-bold text-dark" style="font-size: 0.92rem;">
+                                    {{ selectedFileInfo?.name }}
+                                  </div>
+                                  <div class="text-secondary" style="font-size: 0.8rem;">
+                                    {{ selectedFileInfo?.size }}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <button type="button" class="btn btn-sm btn-link text-secondary text-decoration-none p-1"
+                                title="Remove file" (click)="removeFile()">
+                                <i class="fas fa-times" style="font-size: 1.2rem;"></i>
+                              </button>
+                            </div>
+
+                            <div class="ready-alert-box d-flex align-items-center gap-2 px-3 py-2 rounded-2">
+                              <span
+                                class="ready-check-icon d-inline-flex align-items-center justify-content-center rounded-circle">
+                                <i class="fas fa-check text-white" style="font-size: 0.7rem;"></i>
+                              </span>
+                              <span class="fw-semibold" style="font-size: 0.84rem;">File ready for validation</span>
+                            </div>
+                          </ng-container>
+
+                          <ng-template #noFile>
+                            <div class="text-center py-4 text-secondary small">
+                              No file selected. Click <strong>Browse File.</strong>
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+
+                      <button type="button"
+                        class="btn btn-success-custom w-100 py-2 fw-semibold rounded-2 shadow-xs d-flex align-items-center justify-content-center gap-2"
+                        [disabled]="!selectedFile" (click)="validateImport()">
+                        <span>Continue to Validate</span>
+                        <i class="fas fa-arrow-right"></i>
+                      </button>
+                    </div>
+
+                  </div>
+                </div>
+
+                <div *ngIf="currentStep === 2">
+                  <ng-container *ngIf="validationErrors.length === 0">
+                 <div class="row g-3 mb-3">
+                  <div class="col-6 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                      <div class="metric-value text-green">{{ totalMachinery }}</div>
+                      <div class="metric-label">MACHINERY</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                      <div class="metric-value text-green">{{ totalJobs }}</div>
+                      <div class="metric-label">JOBS</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                      <div class="metric-value text-green">{{ totalSpares }}</div>
+                      <div class="metric-label">SPARES</div>
+                    </div>
+                  </div>
+
+                  <div class="col-6 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                      <div class="metric-value" [ngClass]="(duplicates?.length || 0) > 0 ? 'text-danger' : 'text-green'">
+                        {{ duplicates?.length || 0 }}
+                      </div>
+                      <div class="metric-label">DUPLICATES</div>
+                    </div>
+                  </div>
+
+                  <div class="col-6 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                      <div class="metric-value" [ngClass]="(conflicts?.length || 0) > 0 ? 'text-amber' : 'text-green'">
+                        {{ conflicts?.length || 0 }}
+                      </div>
+                      <div class="metric-label">CONFLICTS</div>
+                    </div>
+                  </div>
+                </div>
+
+                    <h6 class="fw-bold text-dark-emphasis mb-2" style="font-size: 0.95rem;">
+                      Validation Checks
+                    </h6>
+
+                    <div class="table-card rounded-3 border overflow-hidden mb-3">
+                      <div class="table-responsive">
+                        <table class="table mb-0 align-middle custom-table">
+                          <thead>
+                            <tr>
+                              <th style="width: 37%;">CHECK</th>
+                              <th style="width: 15%;">RESULT</th>
+                              <th style="width: 48%;">DETAILS</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let item of validationChecks">
+                              <td>
+                                <div class="d-flex align-items-center gap-2">
+                                  <ng-container *ngIf="item.result === 'Passed'; else warningIcon">
+                                    <span
+                                      class="status-icon-pass d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0">
+                                      <i class="fas fa-check text-white" style="font-size: 0.7rem;"></i>
+                                    </span>
+                                  </ng-container>
+                                  <ng-template #warningIcon>
+                                    <span
+                                      class="status-icon-warn d-inline-flex align-items-center justify-content-center flex-shrink-0">
+                                      <i class="fas fa-exclamation text-white" style="font-size: 0.7rem;"></i>
+                                    </span>
+                                  </ng-template>
+                                  <span class="text-dark fw-medium">{{ item.name }}</span>
+                                </div>
+                              </td>
+                              <td>
+                                <span class="fw-bold" [class.text-green]="item.result === 'Passed'"
+                                  [class.text-amber]="item.result === 'Warnings'">
+                                  {{ item.result }}
+                                </span>
+                              </td>
+                              <td class="text-secondary">{{ item.details }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-container *ngIf="validationErrors.length > 0">
+                    <div
+                      class="rounded-3 px-3 py-3 mb-3 d-flex align-items-center gap-3 bg-danger-subtle text-danger-emphasis border border-danger-subtle">
+                      <i class="fas fa-times-circle fs-3"></i>
+                      <div>
+                        <h6 class="fw-bold mb-1">Validation Failed</h6>
+                        <span class="small">We found {{ validationErrors.length }} critical error(s) in your Excel file.
+                          Please fix them and re-upload.</span>
+                      </div>
+                    </div>
+
+                    <div class="table-card rounded-3 border overflow-hidden mb-3">
+                      <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                        <table class="table mb-0 align-middle custom-table">
+                          <thead class="sticky-top bg-light" style="z-index: 1;">
+                            <tr>
+                              <th style="width: 20%;">SHEET</th>
+                              <th style="width: 15%;">ROW</th>
+                              <th style="width: 65%;">ERROR DETAILS</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let err of validationErrors">
+                              <td class="fw-bold text-dark"><i class="fas fa-file-excel text-success me-2"></i>{{
+                                err.sheetName }}</td>
+                              <td class="text-danger fw-bold">Row {{ err.rowNumber }}</td>
+                             <td class="text-secondary fw-medium" [pTooltip]="err.errorMessage" tooltipPosition="top"> {{ err.errorMessage }}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <div class="d-flex align-items-center justify-content-between pt-1">
+                    <button type="button" class="btn btn-back-outline px-3 py-2 fw-semibold rounded-2"
+                      (click)="goToStep(1)">
+                      <i class="fas fa-arrow-left me-1"></i> Back to Upload
+                    </button>
+
+                    <button *ngIf="validationErrors.length === 0" type="button"
+                      class="btn btn-success-custom px-4 py-2 fw-semibold rounded-2" (click)="goToStep(3)">
+                      Continue to Review <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+               <div *ngIf="currentStep === 3">
+                <div class="row g-3 mb-3">
+                  <div class="col-2 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center">
+                      <div class="metric-value text-green">{{ totalMachinery }}</div>
+                      <div class="metric-label">MACHINERY</div>
+                    </div>
+                  </div>
+                  <div class="col-2 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center">
+                      <div class="metric-value text-green">{{ totalJobs }}</div>
+                      <div class="metric-label">JOBS</div>
+                    </div>
+                  </div>
+                  <div class="col-2 col-md">
+                    <div class="metric-card rounded-3 p-3 text-center">
+                      <div class="metric-value text-green">{{ totalSpares }}</div>
+                      <div class="metric-label">SPARES</div>
+                    </div>
+                  </div>
+                  <div class="col-2 col-md">
+                    <div class="metric-card rounded-3 p-2 text-center">
+                      <div class="metric-value" [ngClass]="(duplicates?.length || 0) > 0 ? 'text-danger' : 'text-green'">
+                        {{ duplicates?.length || 0 }}
+                      </div>
+                      <div class="metric-label">DUPLICATES<br><small class="text-muted" style="font-size: 0.65rem;">(No Action Needed)</small></div>
+                    </div>
+                  </div>
+                  <div class="col-2 col-md">
+                    <div class="metric-card rounded-3 p-2 text-center">
+                      <div class="metric-value" [ngClass]="(conflicts?.length || 0) > 0 ? 'text-orange-strong' : 'text-green'">
+                        {{ conflicts?.length || 0 }}
+                      </div>
+                      <div class="metric-label">CONFLICTS<br><small class="text-muted" style="font-size: 0.65rem;">(Action Required)</small></div>
+                    </div>
+                  </div>
+                   <div class="col-2 col-md">
+                  <div class="metric-card rounded-3 p-2 text-center border-danger" [class.border]="(skipped?.length || 0) > 0">
+                    <div class="metric-value" [ngClass]="(skipped?.length || 0) > 0 ? 'text-danger' : 'text-green'">
+                      {{ skipped?.length || 0 }}
+                    </div>
+                    <div class="metric-label">SKIPPED<br><small class="text-muted" style="font-size: 0.65rem;">(Not Found)</small></div>
+                  </div>
+                </div>
+                </div>
+               
+                <h6 class="fw-bold text-primary mb-2" style="font-size: 0.95rem;">
+                  Central Library Auto-Link Summary
+                </h6>
+
+                <div class="table-card rounded-3 border overflow-hidden mb-3">
+                  <div class="table-responsive">
+                    <table class="table mb-0 align-middle custom-table">
+                      <thead>
+                        <tr>
+                          <th style="width: 20%;">ENTITY</th>
+                          <th style="width: 28%;">MATCHED EXISTING CL</th>
+                          <th style="width: 26%;">WILL AUTO-CREATE</th>
+                          <th style="width: 26%;">CONFLICTS TO RESOLVE</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let row of dynamicAutoLinkSummary">
+                          <td class="text-dark fw-medium">{{ row.entity }}</td>
+                          <td class="fw-bold text-success">{{ row.matched }}</td>
+                          <td class="fw-semibold text-warning">{{ row.autoCreate }}</td>
+
+                          <td class="fw-bold" [class.text-danger]="!row.isFullyResolved" [class.text-primary]="row.isFullyResolved">
+                            {{ row.displayState }}
+                            <span *ngIf="row.isFullyResolved" class="badge bg-success-subtle text-primary border border-success-subtle ms-2">
+                              <i class="fas fa-check"></i> Resolved
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div *ngIf="(skipped?.length || 0) > 0" 
+                    class="rounded-2 px-3 py-2 mb-3 d-flex align-items-center flex-wrap gap-2" 
+                    style="background-color: #fee2e2; border: 1px solid #f87171; color: #991b1b;">
+                  <i class="fas fa-times-circle fs-4"></i>
+                  <span class="fw-medium">
+                    {{ skipped?.length }} record(s) were skipped because their ML_CODE was not found in Machinery. They will not be imported.
+                  </span>
+                </div>
+
+                <div *ngIf="conflictWarningMessage" class="warning-strip rounded-2 px-3 py-2 mb-3 d-flex align-items-center flex-wrap gap-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>{{ conflictWarningMessage }}</span>
+                  </div>
+                </div>
+
+                <div *ngIf="!conflictWarningMessage" class="rounded-2 px-3 py-2 mb-3 d-flex align-items-center gap-2 border"
+                  style="background-color: #3e86d5; border-color: #bfdbfe !important; color: #ffffff;">
+                  <i class="fas fa-check-circle"></i>
+                  <span class="fw-medium">
+                    All conflicts have been resolved successfully. You can now commit the import.
+                  </span>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-1">
+                  <div class="d-flex align-items-center flex-wrap gap-2">
+                    <button *ngIf="conflictWarningMessage" type="button" class="btn btn-soft-commit px-3 py-2 fw-bold rounded-2" (click)="openResolveModal()">
+                      (Resolve {{ (conflicts?.length || 0) - resolvedCount }} conflicts first) <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+
+                    <button *ngIf="!conflictWarningMessage" type="button" class="btn btn-outline-secondary px-3 py-2 fw-bold rounded-2" (click)="openResolveModal()">
+                      Review Resolutions <i class="fas fa-search ms-1"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-back-outline px-3 py-2 fw-semibold rounded-2" (click)="downloadConflictReport()">
+                      <i class="fas fa-download me-1"></i> Download Conflict Report
+                    </button>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-back-outline px-3 py-2 fw-semibold rounded-2" (click)="goToStep(2)">
+                      <i class="fas fa-arrow-left me-1"></i> Back
+                    </button>
+                    <button type="button" class="btn btn-success-custom px-4 py-2 fw-semibold rounded-2" (click)="attemptFinalCommit()">
+                      Final Commit <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="currentStep === 4" class="position-relative">
+                  <div class="row g-3 mb-3 align-items-stretch">
+                    <div class="col-12 col-lg-7 d-flex">
+                      <div class="ready-commit-banner w-100 rounded-3 p-4 d-flex align-items-center gap-3">
+                        <div class="ready-big-check d-flex align-items-center justify-content-center rounded-circle flex-shrink-0">
+                          <i class="fas fa-check text-white" style="font-size: 1.2rem;"></i>
+                        </div>
+                        <div>
+                          <h6 class="fw-bold text-dark mb-1" style="font-size: 1rem;">
+                            Ready to Commit Import
+                          </h6>
+                          <p class="mb-0 text-secondary" style="font-size: 0.85rem;">
+                            All validations passed. You are ready to commit the import to the system.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5 d-flex">
+                      <div class="precommit-summary-card w-100 rounded-3 p-3 border bg-white">
+                        <div class="fw-bold text-dark pb-2 mb-2 border-bottom" style="font-size: 0.9rem;">
+                          Pre-Commit Summary
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-1 small">
+                          <span class="text-secondary">Total Records</span>
+                          <span class="fw-bold text-dark">{{ totalMachinery + totalJobs + totalSpares }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-1 small">
+                          <span class="text-secondary">New Records</span>
+                          <span class="fw-bold text-success">{{ cleanNewRecordsCount }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-1 small">
+                          <span class="text-secondary">Duplicate Records</span>
+                          <span class="fw-bold text-dark">{{ (totalMachinery + totalJobs + totalSpares) - (conflicts?.length || 0) }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center py-1 small">
+                          <span class="text-secondary">Conflicts Resolved</span>
+                          <span class="fw-bold text-success">{{ resolvedCount }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-3">
+                      <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="metric-value text-green">{{ totalMachinery }}</div>
+                        <div class="metric-label">MACHINERY</div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="metric-value text-green">{{ totalJobs }}</div>
+                        <div class="metric-label">JOBS</div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="metric-value text-green">{{ totalSpares }}</div>
+                        <div class="metric-label">SPARES</div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="metric-card rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
+                        <div class="text-secondary mb-1" style="font-size: 0.76rem; font-weight: 500;">
+                          Duplicate Conflicts Resolved
+                        </div>
+                        <div class="metric-value text-green" style="font-size: 1.55rem;">
+                          {{ resolvedCount }} / {{ conflicts?.length || 0 }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="final-impact-banner rounded-3 p-3 mb-3 d-flex align-items-center gap-3">
+                    <span class="status-icon-pass d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width: 22px; height: 22px;">
+                      <i class="fas fa-check text-white" style="font-size: 0.75rem;"></i>
+                    </span>
+                    <div>
+                      <div class="fw-bold" style="color: #14532d; font-size: 0.86rem;">Final Impact</div>
+                      <div style="color: #15803d; font-size: 0.83rem;">
+                        Import will add <strong>{{ finalMachineryToImport }} machinery</strong>, 
+                        <strong>{{ finalJobsToImport }} jobs</strong> and 
+                        <strong>{{ finalSparesToImport }} spares</strong> to the system.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row align-items-end g-3 pt-1">
+                    <div class="col-12 col-md-6">
+                      <div class="d-flex align-items-center flex-wrap gap-2">
+                        <button type="button" class="btn btn-success-custom px-4 py-2 fw-semibold rounded-2" (click)="openConfirmModal()">
+                          Commit Import
+                        </button>
+
+                       <button type="button" class="btn btn-back-outline px-4 py-2 fw-semibold rounded-2" 
+                              (click)="goToStep(3)" 
+                              [disabled]="isCommitting || commitCompleted">
+                        Back to Review
+                      </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" [class.show]="showConfirmPopover" [class.d-block]="showConfirmPopover" tabindex="-1"
+  role="dialog" style="background-color: rgba(0,0,0,0.5); z-index: 1060;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow-lg p-2">
+      <div class="modal-body">
+        <div class="d-flex align-items-start justify-content-between mb-3">
+          <div class="d-flex align-items-center gap-3">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
+              style="width: 40px; height: 40px; background-color: #eff6ff; color: #0d6efd;">
+              <i class="fas fa-question fs-5"></i>
+            </span>
+            <h5 class="fw-bold text-dark mb-0">Confirm import?</h5>
+          </div>
+          <button type="button" class="btn-close shadow-none mt-1" aria-label="Close" (click)="closeConfirmModal()">
+          </button>
+        </div>
+
+        <p class="text-secondary mb-3 ms-5" style="font-size: 0.9rem; line-height: 1.5;">
+          This will permanently commit the import data.<br />
+          Are you sure you want to continue?
+        </p>
+
+        <div class="d-flex align-items-center justify-content-end gap-2">
+          <button type="button" class="btn btn-light px-4 py-2 fw-semibold rounded-2" (click)="closeConfirmModal()" [disabled]="isCommitting">
+            Cancel
+          </button>
+          
+          <button type="button" class="btn btn-success-custom px-4 py-2 fw-semibold rounded-2"
+                  (click)="confirmFinalCommit()" [disabled]="isCommitting">
+            Confirm Commit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="isResolveModalOpen" class="modal-backdrop fade show" style="z-index: 1054;"></div>
+<div class="modal fade" [class.show]="isResolveModalOpen" [class.d-block]="isResolveModalOpen" tabindex="-1"
+  role="dialog" style="z-index: 1055;">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" style="max-width: 1300px;min-height: 700px;">
+    <div class="modal-content rounded-3 border-0 shadow-lg overflow-hidden bg-white" style="min-height: 700px;">
+      <div class="resolve-modal-header px-3 py-2 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2 text-white">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h6 class="mb-0 fw-bold fs-2">Resolve Data Conflicts ({{ conflicts?.length || 0 }})</h6>
+        </div>
+        <button type="button" class="btn text-white p-0 shadow-none" (click)="closeResolveModal()">
+          <i class="fas fa-times fs-3"></i>
+        </button>
+      </div>
+
+      <div class="modal-body p-2 bg-white">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <div class="resolve-tabs d-flex p-1 rounded-pill border bg-light-subtle">
+            <button *ngIf="(conflicts?.length || 0) > 0" class="btn btn-sm rounded-pill px-3"
+              [class.active-tab]="activeFilter === 'All'" [class.text-secondary]="activeFilter !== 'All'"
+              (click)="setFilter('All')">
+              All ({{ conflicts?.length || 0 }})
+            </button>
+          
+            <button *ngIf="sparesCount > 0" class="btn btn-sm rounded-pill px-3" [class.active-tab]="activeFilter === 'Spares'"
+              [class.text-secondary]="activeFilter !== 'Spares'" (click)="setFilter('Spares')">
+              Spares ({{ sparesCount }})
+            </button>
+          
+            <button *ngIf="machineriesCount > 0" class="btn btn-sm rounded-pill px-3"
+              [class.active-tab]="activeFilter === 'Machinery'" [class.text-secondary]="activeFilter !== 'Machinery'"
+              (click)="setFilter('Machinery')">
+              Machinery ({{ machineriesCount }})
+            </button>
+          
+            <button *ngIf="jobsCount > 0" class="btn btn-sm rounded-pill px-3" [class.active-tab]="activeFilter === 'Jobs'"
+              [class.text-secondary]="activeFilter !== 'Jobs'" (click)="setFilter('Jobs')">
+              Jobs ({{ jobsCount }})
+            </button>
+          </div>
+
+          <div class="position-relative" style="width: 380px;">
+            <i class="fas fa-search position-absolute text-muted"
+              style="left: 12px; top: 10px; font-size: 0.85rem;"></i>
+            <input type="text" class="form-control form-control-sm ps-5 py-2 rounded-2 border"
+              placeholder="Search by part number, description or manufacturer...">
+          </div>
+        </div>
+
+        <div class="border rounded-3 mb-2" style="max-height: 354px; overflow-y: auto;">
+          <table class="table mb-0 align-middle custom-resolve-table">
+            <thead class="sticky-top bg-white shadow-sm" style="z-index: 1;">
+              <tr>
+                <th style="width: 40px;" class="text-center"><input type="checkbox" class="form-check-input"></th>
+                <th style="width: 40px;">#</th>
+                <th style="width: 250px;">Imported Record</th>
+                <th style="width: 245px;">Existing Record</th>
+                <th style="width: 175px;">Conflict</th>
+                <th style="width: 240px;">Action</th>
+                <th style="width: 110px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of filteredConflicts; let i = index" [class.active-row]="selectedConflictIndex === i">
+                <td class="text-center">
+                  <input type="checkbox" class="form-check-input" [checked]="c.resolved" disabled>
+                </td>
+                <td class="fw-semibold text-secondary">{{ c.id }}</td>
+                <td class="text-primary-emphasis fw-medium" [pTooltip]="c.code + ' / ' + c.name + ' / ' + c.mlCode"
+                  tooltipPosition="bottom">
+                  {{ c.code }} / {{ c.name }}
+                  <span class="badge bg-light text-secondary border ms-1">
+                    {{ c.mlCode }}
+                  </span>
+                </td>
+
+                <td class="text-secondary fw-medium" [pTooltip]="c.code+'/'+c.name" tooltipPosition="bottom">
+                  {{ c.code }} / {{ c.name }}
+                </td>
+                <td>
+                  <span class="text-orange-strong fw-medium d-inline-flex align-items-center gap-1">
+                    <i class="fas fa-exclamation-circle"></i> Duplicate {{ c.entityType | lowercase }}
+                  </span>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-dark fw-medium">
+                      <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'keep'"
+                        (change)="setConflictAction(c.id, 'keep')">
+                      Keep Existing
+                    </label>
+                    <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-secondary">
+                      <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'import'"
+                        (change)="setConflictAction(c.id, 'import')">
+                      Use Imported
+                    </label>
+                  </div>
+                </td>
+                <td class="">
+                  <button type="button" class="btn btn-compare py-1 px-3 fw-semibold rounded-2"
+                    (click)="selectConflict(i)">
+                    <i class="fas fa-exchange-alt me-1 text-primary"></i> Compare
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="compare-details-wrapper rounded-3 border p-2 bg-light-subtle">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h6 class="mb-0 fw-bold d-flex align-items-center gap-2 fs-2" style="color: #005FB8;">
+              <i class="fas fa-object-ungroup"></i>
+              Conflict Details — {{ currentConflict?.code }} / {{ currentConflict?.name }} ({{ currentConflict?.mlCode
+              }})
+            </h6>
+            <div class="text-secondary small fw-medium d-flex align-items-center gap-3">
+              <span>{{ selectedConflictIndex + 1 }} of {{ filteredConflicts.length }}</span>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm p-0 text-primary" (click)="prevConflict()"
+                  [disabled]="selectedConflictIndex === 0"><i class="fas fa-chevron-left"></i></button>
+                <button class="btn btn-sm p-0 text-primary" (click)="nextConflict()"
+                  [disabled]="selectedConflictIndex === filteredConflicts.length - 1"><i
+                    class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-2 align-items-center">
+            <div class="col-5">
+              <div class="card shadow-none border rounded-3 overflow-hidden bg-white">
+                <div class="card-header border-bottom fw-bold py-2" style="background-color: #DCEEFF; color: #005FB8;">
+                  Imported Data
+                </div>
+                <div class="card-body p-0">
+                  <table class="table mb-0 custom-detail-table">
+                    <tbody>
+                      <tr>
+                        <td class="text-secondary" style="width: 38%;">{{ currentConflictLabels.code }}</td>
+                        <td class="fw-medium">{{ currentConflict?.code }} <span class="text-muted small">(ML: {{
+                            currentConflict?.mlCode }})</span></td>
+                      </tr>
+                      <tr>
+                        <td class="text-secondary">{{ currentConflictLabels.name }}</td>
+                        <td class="fw-medium">{{ currentConflict?.name }}</td>
+                      </tr>
+                      <tr [class.diff-row]="currentConflict?.impAttr1 !== currentConflict?.extAttr1">
+                        <td class="text-secondary">{{ currentConflictLabels.attr1 }}</td>
+                        <td class="fw-medium">{{ currentConflict?.impAttr1 }}</td>
+                      </tr>
+                      <tr [class.diff-row]="currentConflict?.impAttr2 !== currentConflict?.extAttr2">
+                        <td class="text-secondary">{{ currentConflictLabels.attr2 }}</td>
+                        <td class="fw-medium">{{ currentConflict?.impAttr2 }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-2 d-flex flex-column align-items-center text-center">
+              <div
+                class="rounded-circle d-flex align-items-center justify-content-center bg-orange-strong text-white mb-2"
+                style="width: 28px; height: 28px;">
+                <i class="fas fa-exclamation" style="font-size: 12px;"></i>
+              </div>
+              <span class="text-primary-emphasis fw-bold"
+                style="font-size: 0.75rem; line-height: 1.2;">Differences<br>highlighted</span>
+            </div>
+
+            <div class="col-5">
+              <div class="card shadow-none border rounded-3 overflow-hidden bg-white">
+                <div class="card-header border-bottom fw-bold text-primary-emphasis py-2"
+                  style="background-color: #DCEEFF; color: #005FB8;">
+                  Existing Data
+                </div>
+                <div class="card-body p-0">
+                  <table class="table mb-0 custom-detail-table">
+                    <tbody>
+                      <tr>
+                        <td class="text-secondary" style="width: 38%;">{{ currentConflictLabels.code }}</td>
+                        <td class="fw-medium">{{ currentConflict?.code }} <span class="text-muted small">(ML: {{
+                            currentConflict?.mlCode }})</span></td>
+                      </tr>
+                      <tr>
+                        <td class="text-secondary">{{ currentConflictLabels.name }}</td>
+                        <td class="fw-medium">{{ currentConflict?.name }}</td>
+                      </tr>
+                      <tr [class.diff-row]="currentConflict?.impAttr1 !== currentConflict?.extAttr1">
+                        <td class="text-secondary">{{ currentConflictLabels.attr1 }}</td>
+                        <td class="fw-medium">{{ currentConflict?.extAttr1 }}</td>
+                      </tr>
+                      <tr [class.diff-row]="currentConflict?.impAttr2 !== currentConflict?.extAttr2">
+                        <td class="text-secondary">{{ currentConflictLabels.attr2 }}</td>
+                        <td class="fw-medium">{{ currentConflict?.extAttr2 }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer px-4 py-3 bg-white border-top d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-3">
+          <!-- <button type="button" class="btn btn-outline-primary  fw-semibold text-decoration-none px-0"
+            (click)="nextConflict()">
+            <i class="fas fa-step-forward me-1 small"></i> Skip This Row
+          </button> -->
+          <button type="button" class="btn btn-outline-primary fw-semibold rounded-2 px-3 py-2"
+            (click)="applyResolution()">
+            <i class="fas fa-check me-1"></i> Apply Resolution
+          </button>
+        </div>
+
+        <div class="d-flex align-items-center gap-4">
+          <div class="d-flex align-items-center gap-2">
+            <div class="progress" style="width: 120px; height: 6px; border-radius: 10px; background-color: #e2e8f0;">
+              <div class="progress-bar bg-success-custom" role="progressbar" [style.width]="progressPercent + '%'">
+              </div>
+            </div>
+            <span class="text-success-custom fw-bold small">{{ resolvedCount }} of {{ conflicts?.length || 0 }}
+              resolved</span>
+          </div>
+
+          <button type="button" class="btn btn-success-custom fw-semibold rounded-2 px-4 py-2"
+            [disabled]="resolvedCount < conflicts.length" (click)="resolveAndContinue()">
+            Resolve & Continue <i class="fas fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
