@@ -1,4 +1,28 @@
-.red
-  {
-    color:#f54141 !important;
-  }
+
+.red {
+  color: #f54141 !important;
+}
+
+/* PrimeNG table borders */
+:host ::ng-deep .p-datatable.p-datatable-gridlines
+.p-datatable-thead > tr > th {
+  border-right: 1px solid #d6e0eb !important;
+  border-bottom: 1px solid #d6e0eb !important;
+}
+
+:host ::ng-deep .p-datatable.p-datatable-gridlines
+.p-datatable-tbody > tr > td {
+  border-right: 1px solid #d6e0eb !important;
+  border-bottom: 1px solid #d6e0eb !important;
+  box-sizing: border-box;
+}
+
+/* Prevent collapsed borders from interfering with scrolling */
+:host ::ng-deep .p-datatable .p-datatable-table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+.width-fix {
+    width: 67px;
+}

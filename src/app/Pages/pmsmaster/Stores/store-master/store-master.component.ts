@@ -15,6 +15,8 @@ import { ImportDataComponent } from 'src/app/Pages/common/import-data/import-dat
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 declare let Swal, $: any;
 @Component({
   selector: 'app-store-master',
@@ -40,7 +42,9 @@ export class StoreMasterComponent implements OnInit {
   constructor(private fb: FormBuilder, private typeService: TypemasterService,
     private exportExcelService: ExportExcelService, private router: Router, private unitService: UnitmasterService,
     private pmsService: PmsgroupService, private route: ActivatedRoute, public dialog: DialogService,
-    private swal: SwalToastService, private userManagementService: UserManagementService) { }
+    private swal: SwalToastService, private userManagementService: UserManagementService,
+    private centralAuditLogService: CentralAuditLogService
+) { }
 
   ngAfterViewInit() {
     
@@ -546,4 +550,49 @@ export class StoreMasterComponent implements OnInit {
   }
   //#endregion
 
+  openHistoryPopup(row: any) {
+    const tableName = 'tblStoreMaster'; 
+    const pk = row.storeId.toString();
+  
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record."); 
+        return;
+      }
+  
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+  
+      const groupData = {
+        tableName: logs[0].tableName || tableName, 
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk, 
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+        
+        totalRelatedCount: totalRelated, 
+        
+        history: logs 
+      };
+  
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData 
+        }
+      });
+  
+    });
+  }
 }

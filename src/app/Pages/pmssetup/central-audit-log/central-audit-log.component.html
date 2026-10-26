@@ -1,0 +1,174 @@
+<div class="card px-2 py-2 mb-2" style="background-color: #ffffff;">
+    <div class="d-flex flex-wrap justify-content-between align-items-start">
+        <div>
+            <h4 class="mb-0 fw-bold" style="color: #1C4978;">Audit Log</h4>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0" style="font-size: 13px;">
+                    <li class="breadcrumb-item text-muted"><i class="fas fa-home"></i></li>
+                    <li class="breadcrumb-item text-muted">PMS Setup</li>
+                    <li class="breadcrumb-item active fw-medium text-dark">Audit Log</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-lg-10">
+            <form [formGroup]="searchForm">
+                <div class="d-flex align-items-center justify-content-end gap-2 mt-2">
+
+                    <select class="form-control form-small form-select uniform-height" formControlName="actionType"
+                        (change)="applyFilter()" style="width: auto;">
+                        <option selected="" value="">Select Action</option>
+                        <option value="Added">Added</option>
+                        <option value="Modified">Modified</option>
+                        <option value="Archive">Archive</option>
+                        <option value="UnArchive">UnArchive</option>
+                    </select>
+
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="fs--1 text-nowrap">From Date :</span>
+                        <input type="date" class="form-control form-small uniform-height" formControlName="fromDate"
+                            (change)="applyFilter()">
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="fs--1 text-nowrap">To Date :</span>
+                        <input type="date" class="form-control form-small uniform-height" formControlName="toDate"
+                            (change)="applyFilter()">
+                    </div>
+
+                    <div class="fs--1">
+                        <p-dropdown [options]="users" optionLabel="fullName" dataKey="userId" optionValue="userId"
+                            formControlName="userId" [filter]="true" filterBy="fullName" [showClear]="true"
+                            placeholder="Select User" styleClass="uniform-p-dropdown" [style]="{'min-width': '180px'}"
+                            (onChange)="applyFilter()">
+
+                            <ng-template pTemplate="selectedItem" let-selectedOption>
+                                <div *ngIf="selectedOption" class="d-flex align-items-center"
+                                    style="padding-right: 15px;">
+                                    <span class="text-truncate" style="max-width: 140px;"
+                                        [title]="selectedOption.fullName">
+                                        {{ selectedOption.fullName }}
+                                    </span>
+                                </div>
+                            </ng-template>
+
+                            <ng-template pTemplate="item" let-user>
+                                <div *ngIf="user" class="d-flex align-items-center">
+                                    <span>{{ user.fullName }}</span>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>
+                    </div>
+
+                    <div class="input-group flex-nowrap" style="width: auto;">
+                        <input type="text" class="form-control form-small uniform-height" formControlName="keyword"
+                            (keydown.enter)="applyFilter()" placeholder="Search">
+                        <button class="btn btn-primary uniform-height px-3" type="button" pTooltip="Search"
+                            tooltipPosition="bottom" (click)="applyFilter()">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                        </button>
+                        &nbsp;
+                        <button class="btn btn-primary uniform-height px-3" type="button" pTooltip="Clear Search Input"
+                            tooltipPosition="bottom" (click)="clearSearchInput()">
+                            <i class="fa fa-solid fa-eraser"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card px-2 py-2 shadow-sm border-0 ad-log-scroll-container">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 ad-log-main-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;"></th>
+                    <th style="width: 250px;">Page Name</th>
+                    <th style="width: 220px;">Record (Primary Key)</th>
+                    <th style="width: 170px;">Changes Count</th>
+                    <th style="width: 170px;">Last Operation</th>
+                    <th style="width: 200px;">Last Changed By</th>
+                    <th style="width: 200px;">Last Changed Date</th>
+                    <th style="width: 250px;">Related Impact</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let group of groupedLogs; let i = index">
+                    <td class="text-muted fw-bold">{{ pageNumber * rows + (i + 1) }}</td>
+
+                    <td>
+                        <span class="badge ad-log-table-badge" [pTooltip]="group.tableName" tooltipPosition="bottom">
+                            {{ group.tableName }}
+                        </span>
+                    </td>
+
+                    <td class="text-dark fw-medium" [pTooltip]="group.recordName" tooltipPosition="bottom">
+                        {{ group.recordName }}
+                    </td>
+
+                    <td>
+                        <span class="badge rounded-pill bg-light text-dark border px-2 py-1">
+                            {{ group.totalChanges }} changes
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="badge px-2 py-1 ad-log-op-badge"
+                            [ngClass]="getOperationClass(group.latestOperation, true)">
+                            {{ group.latestOperation | uppercase }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="ad-log-avatar-circle">
+                                {{ group.latestUser ? (group.latestUser.charAt(0) | uppercase) : 'S' }}
+                            </div>
+                            <span class="text-dark" style="font-size: 0.9rem;">{{ group.latestUser }}</span>
+                        </div>
+                    </td>
+
+                    <td class="text-dark" style="font-size: 0.85rem;">
+                        {{ group.lastChangeDate | date:'dd-MMM-yyyy hh:mm a' }}
+                    </td>
+
+                    <td>
+                        <div *ngIf="group.totalRelatedCount > 0" class="d-flex align-items-center gap-2">
+                            <i class="bi bi-link-45deg fs-3 text-primary"></i>
+                            <span class="text-primary fw-medium" style="font-size: 0.85rem;">
+                                {{ getRelatedText(group) }}
+                            </span>
+                        </div>
+                        <span *ngIf="group.totalRelatedCount === 0" class="text-muted">—</span>
+                    </td>
+
+                    <td class="pe-4 text-center">
+                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold ad-log-view-btn"
+                            (click)="viewDetails(group)">
+                            <i class="bi bi-eye"></i> Details
+                        </button>
+                    </td>
+                </tr>
+
+                <tr *ngIf="groupedLogs.length === 0">
+                    <td colspan="9" class="text-center py-3 text-muted">No records found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+      <div class="d-flex justify-content-end mt-0  border-top" *ngIf="PageTotal > 0">
+        <p-paginator 
+            (onPageChange)="onPageChange($event); onChangePage($event)" 
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [first]="first"
+            [rows]="rows" 
+            [totalRecords]="this.PageTotal" 
+            [rowsPerPageOptions]="[50, 100, 200]">
+        </p-paginator>
+    </div>
+</div>

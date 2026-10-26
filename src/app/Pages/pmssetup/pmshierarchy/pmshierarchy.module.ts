@@ -16,7 +16,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { TreeTableModule } from 'primeng/treetable';
 import { DirectivesModule } from 'src/app/directives.module';
 import { JSAComponent } from '../jsa/jsa.component';
-import { DynamicDialogModule } from 'primeng/dynamicdialog';
+import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { PmsTemplateComponent } from './pms-template/pms-template.component';
 import { ShipPMSSetUpComponent } from '../ship-pmsset-up/ship-pmsset-up.component';
 import { AddpmsTemplateComponent } from './addpms-template/addpms-template.component';
@@ -25,6 +25,7 @@ import { ComponentSetUpComponent } from './component-set-up/component-set-up.com
 import { PMSTemplateNewComponent } from './PMS-Template-New/pmstemplate-new/pmstemplate-new.component';
 import { AddPmsTemplateNewComponent } from './PMS-Template-New/add-pms-template-new/add-pms-template-new.component';
 import { AssignComponentsComponent } from './assign-components/assign-components.component';
+import { CentralAuditLogComponent } from '../central-audit-log/central-audit-log.component';
 
 @NgModule({
   declarations: [
@@ -36,12 +37,15 @@ import { AssignComponentsComponent } from './assign-components/assign-components
     ComponentSetUpComponent,
     PMSTemplateNewComponent,
     AddPmsTemplateNewComponent,
-    AssignComponentsComponent
+    AssignComponentsComponent,
+    CentralAuditLogComponent,
+    
   ],
   imports: [
     PMSHierarchyRoutingModule,CheckboxModule,
     CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,DynamicDialogModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,
     AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
-  ]
+  ],
+  providers: [DialogService]
 })
 export class PMSHierarchyModule { }

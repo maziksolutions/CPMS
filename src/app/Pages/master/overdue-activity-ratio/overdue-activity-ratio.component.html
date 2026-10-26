@@ -57,6 +57,7 @@
     </div>
 
 </div>
+
 <div class="card mb-2 bg-light">
     <div class="accordion-collapse collapse" id="collapse1" aria-labelledby="heading1"
         data-bs-parent="#accordionExample">
@@ -149,7 +150,7 @@
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
               <ng-template pTemplate="header">
                 <tr>
-                  <th style="width:50px !important;">
+                  <th style="width:72px !important;">
                     <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                 </th>
                 <th pSortableColumn="category" pResizableColumn >
@@ -208,7 +209,11 @@
               <ng-template pTemplate="body" let-data>
                 <tr [ngClass]="{'highlight': (data.overdueActivityRatioId==selectedIndex)}">
                   <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>                   
+                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                    <button type="button" class="btn " pTooltip="View History" tooltipPosition="top"
+                        (click)="openHistoryPopup(data)">
+                        <i class="pi pi-history"></i>
+                    </button>                   
                 </td>
                 <td>                   
                   <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.category}}</a>   

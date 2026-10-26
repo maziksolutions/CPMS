@@ -30,6 +30,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { DialogModule } from 'primeng/dialog';
 import { ChartModule } from 'primeng/chart';
 import { HighchartsChartModule } from 'highcharts-angular';
+import { CommonHistoryPopupComponentComponent } from './Pages/common/common-history-popup-component/common-history-popup-component.component';
 
 // Calendar
 import { CalendarModule, DateAdapter } from 'angular-calendar';
@@ -66,7 +67,8 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     HeaderComponent,
     ImportDataComponent,
     AdministrationLayoutComponent, // Keep it here
-    PageNotFoundComponent
+    PageNotFoundComponent,
+    CommonHistoryPopupComponentComponent
   ],
   imports: [
     BrowserModule,

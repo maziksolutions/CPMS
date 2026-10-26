@@ -13,6 +13,9 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ImportDataComponent } from '../../common/import-data/import-data.component';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-category-master',
@@ -45,7 +48,7 @@ export class CategoryMasterComponent implements OnInit {
     private swal: SwalToastService,
     private exportExcelService: ExportExcelService,
     private userManagementService: UserManagementService, private router: Router, private authStatusService: AuthStatusService, public dialog: DialogService,
-    private loader: NgxUiLoaderService
+    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService
   ) { }
   ngOnDestroy() {
     $('#category').removeClass('active');
@@ -364,4 +367,49 @@ export class CategoryMasterComponent implements OnInit {
     this.loadData(value);
   }
 
+  openHistoryPopup(row: any) {
+    const tableName = 'tblCategory'; 
+    const pk = row.categoryId.toString();
+  
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record."); 
+        return;
+      }
+  
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+  
+      const groupData = {
+        tableName: logs[0].tableName || tableName, 
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk, 
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+        
+        totalRelatedCount: totalRelated, 
+        
+        history: logs 
+      };
+  
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData 
+        }
+      });
+  
+    });
+  }
 }

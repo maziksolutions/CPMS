@@ -1,0 +1,153 @@
+<div class="modal-content" style="background-color: #f8f9fc;">
+
+    <div class="bg-white align-items-center border-bottom p-3 mb-3 rounded shadow-sm">
+        <div class="d-flex align-items-center gap-3 w-100">
+            <div class="ad-log-db-icon-box">
+                <i class="fas fa-database text-primary fs-3"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h4 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                    {{ selectedGroup?.tableName }}
+                    <span class="badge bg-primary text-white rounded-pill ms-2"
+                        style="font-size: 0.8rem!important;">{{ selectedGroup?.totalChanges }} Changes</span>
+                </h4>
+                <div class="text-muted mt-1" style="font-size: 0.9rem;">
+                    Record: <span class="text-dark fw-medium">{{ selectedGroup?.recordName }}</span> (ID: {{
+                    selectedGroup?.primaryKey }})
+                </div>
+            </div>
+            <button type="button" class="btn-close ms-auto" (click)="closePopup()" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <div class="row g-3 h-100" *ngIf="selectedGroup && selectedAudit">
+
+        <!-- TIMELINE (Always 3 columns) -->
+        <div class="col-lg-3">
+            <div class="bg-white rounded-3 p-2 h-100 border border-light shadow-sm ad-log-timeline-container">
+                <h6 class="fw-bold mb-3 text-dark">Change History <span class="text-muted fw-normal">(Latest First)</span></h6>
+                
+                <div class="ad-log-timeline">
+                    <div class="ad-log-timeline-node"
+                        *ngFor="let audit of selectedGroup.history; let i = index"
+                        (click)="selectAudit(audit, i)" [class.active-node]="selectedIndex === i">
+
+                        <div class="ad-log-timeline-marker" [class.bg-primary]="selectedIndex === i"
+                            [class.bg-white]="selectedIndex !== i">
+                            {{ selectedGroup.totalChanges - i }}
+                        </div>
+
+                        <div class="ad-log-timeline-content card p-2 border-0"
+                            [ngClass]="selectedIndex === i ? 'bg-light shadow-sm' : 'bg-transparent'">
+                            <div class="fw-bold text-dark" style="font-size: 0.9rem;">
+                                {{ audit.changedDate | date:'dd-MMM-yyyy hh:mm a' }}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <span class="text-muted" style="font-size: 0.8rem;">
+                                    <i class="bi bi-pencil"></i> {{ audit.totalChangedColumns }} fields
+                                </span>
+                                <span class="badge px-2 py-1 ad-log-op-badge" style="font-size: 0.7rem;"
+                                    [ngClass]="getOperationClass(audit.operation, true)">
+                                    {{ audit.operation | uppercase }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div [ngClass]="selectedAudit.relatedRecordsCount > 0 ? 'col-lg-5' : 'col-lg-9'">
+            <div class="bg-white rounded-3 p-2 h-100 border border-light shadow-sm ad-log-timeline-container">
+                <div class="d-flex justify-content-between align-items-center p-2 border-bottom bg-light">
+                    <h6 class="mb-0 fw-bold">Field Changes</h6>
+                    <div class="text-muted small">Change by: <span class="fw-bold text-dark">{{ selectedAudit.userName }}</span></div>
+                </div>
+
+                <div class="table-responsive p-0 m-0 ad-log-diff-container">
+                    <table class="table align-middle m-0 ad-log-diff-table">
+                        <thead class="text-dark fw-bold sticky-top" style="background-color: #f4f6fa;">
+                            <tr>
+                                <th style="width: 30%;">Field Name</th>
+                                <th style="width: 35%;">Old Value</th>
+                                <th style="width: 35%;">New Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let change of selectedAudit.changes">
+                                <td class="text-dark fw-medium" style="font-size: 0.9rem; width: 30%;">
+                                    {{ change.columnName }}
+                                </td>
+                                <td class="ad-log-cell-old" [pTooltip]="change.oldValue" tooltipPosition="bottom" style="cursor: pointer; width: 35%;">
+                                    <div [ngClass]="selectedAudit.relatedRecordsCount > 0 ? 'text-truncate' : ''">{{ change.oldValue || '—' }}</div>
+                                </td>
+                                <td class="ad-log-cell-new" [pTooltip]="change.newValue" tooltipPosition="bottom" style="cursor: pointer; width: 35%;">
+                                    <div [ngClass]="selectedAudit.relatedRecordsCount > 0 ? 'text-truncate' : ''">{{ change.newValue || '—' }}</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4" *ngIf="selectedAudit.relatedRecordsCount > 0">
+            <div class="bg-white rounded-3 border border-light shadow-sm h-100 p-2 overflow-hidden d-flex flex-column">
+                <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i class="bi bi-link-45deg fs-3 text-primary"></i> Related Changes
+                </h6>
+
+                <div class="d-flex flex-column h-100 overflow-hidden">
+                    <div class="alert alert-primary d-flex align-items-start p-2 mb-3 rounded-3" style="background-color: #f0f7ff; border: 1px solid #cce3ff;">
+                        <i class="bi bi-info-circle-fill text-primary fs-5 me-2 mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold text-primary mb-1">{{ selectedAudit.relatedRecordsCount }} related records updated</h6>
+                            <small class="text-secondary">Changes detected across {{ selectedAudit.relatedRecordsCount }} related tables during this operation.</small>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow-1 pe-2" style="max-height: 450px; overflow-y: auto;">
+                        <div *ngFor="let rel of selectedAudit.relatedLogs" class="card mb-3 border shadow-sm" style="border-radius: 8px;">
+                            <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-2 px-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-database" style="color: #1C4978;"></i>
+                                    <span class="fw-bold text-dark" style="font-size: 0.95rem;">{{ rel.tableName }}</span>
+                                    <span class="badge px-2 py-1 ms-1" [ngClass]="getOperationClass(rel.operation, true)" style="font-size: 0.7rem;">
+                                        {{ rel.operation }}
+                                    </span>
+                                </div>
+                                <div class="text-muted d-flex align-items-center" style="font-size: 0.8rem;">
+                                    <span *ngIf="rel.recordName && rel.recordName !== rel.primaryKey" class="ms-2 fw-semibold text-dark border-start ps-2 border-secondary">
+                                        {{ rel.recordName }}
+                                    </span>
+                                    <span *ngIf="!rel.recordName || rel.recordName === rel.primaryKey" class="ms-1">
+                                        (PK: {{ rel.primaryKey }})
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-borderless align-middle mb-0">
+                                    <thead style="background-color: #f8f9fc; border-bottom: 1px solid #e9ecef;">
+                                        <tr>
+                                            <th class="text-muted fw-semibold" style="font-size: 0.8rem; padding-left: 15px; width: 35%;">Field Name</th>
+                                            <th class="text-muted fw-semibold" style="font-size: 0.8rem; width: 30%;">Old Value</th>
+                                            <th class="text-muted fw-semibold" style="font-size: 0.8rem; width: 35%;">New Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let change of rel.changes" style="border-bottom: 1px solid #f1f1f1;">
+                                            <td class="text-secondary fw-medium" style="font-size: 0.85rem; padding-left: 15px;">{{ change.columnName }}</td>
+                                            <td class="text-danger" style="font-size: 0.85rem;">{{ change.oldValue || '—' }}</td>
+                                            <td class="text-success" style="font-size: 0.85rem;">{{ change.newValue || '—' }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

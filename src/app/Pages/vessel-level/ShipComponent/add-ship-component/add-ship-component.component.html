@@ -136,7 +136,7 @@
                     <div class="dropdownwithset">
                       <p-dropdown [options]="makers" [disabled]="isMultiSelectDisable" optionLabel="makerName"
                         dataKey="makerId" optionValue="makerId" formControlName="makerId" [filter]="true"
-                        filterBy="makerName" [showClear]="true" placeholder="Select Maker">
+                        filterBy="makerName" [showClear]="true" placeholder="Select Maker" [virtualScroll]="true" [itemSize]="50">
                         <ng-template pTemplate="makers" let-selectedOption>
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.makerName }}</div>
@@ -211,7 +211,7 @@
                       <p-dropdown [options]="workingPositions" optionLabel="position" dataKey="positionId"
                         optionValue="positionId" formControlName="workPositionId" [filter]="true"
                         [disabled]="isMultiSelectDisable" filterBy="position" [showClear]="true"
-                        placeholder="Select Working Position">
+                        placeholder="Select Working Position" [virtualScroll]="true" [itemSize]="50">
                         <ng-template pTemplate="workingPositions" let-selectedOption>
                           <div class="flex align-items-center gap-2">
                             <div>{{ selectedOption.position }}</div>

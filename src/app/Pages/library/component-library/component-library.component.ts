@@ -13,82 +13,86 @@ import { LibraryNavEnum, moduleEnum } from '../../Shared/rights-enum';
 import { RightsModel } from '../../Models/page-rights';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
+import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-component-library',
   templateUrl: './component-library.component.html',
   styleUrls: ['./component-library.component.css'],
-   providers: [DialogService]
+  providers: [DialogService]
 })
-export class ComponentLibraryComponent implements OnInit{
-searchForm: FormGroup;pageNumber: number = 0;first: number = 0;
-rows: number = 200; selection:any[];flag;dataSource:any[];
- PageTotal: any;componentLibraryForm: FormGroup;rights:RightsModel;pkey: number = 0;
-componentTypes:any[];categories:any[];priorities:any[];selectedIndex: any;
+export class ComponentLibraryComponent implements OnInit {
+  searchForm: FormGroup; pageNumber: number = 0; first: number = 0;
+  rows: number = 200; selection: any[]; flag; dataSource: any[];
+  PageTotal: any; componentLibraryForm: FormGroup; rights: RightsModel; pkey: number = 0;
+  componentTypes: any[]; categories: any[]; priorities: any[]; selectedIndex: any;
+  _centralAuditLogService: CentralAuditLogService;
 
-constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
+  constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private libraryService: LibraryService, private swal: SwalToastService,
-    private router:Router,public dialog: DialogService,private userManagementService: UserManagementService,
-    private loader: NgxUiLoaderService,private unitService:UnitmasterService,private typemasterService: TypemasterService) { }
-ngOnDestroy() {
+    private router: Router, public dialog: DialogService, private userManagementService: UserManagementService,
+    private loader: NgxUiLoaderService, private unitService: UnitmasterService, private typemasterService: TypemasterService,
+    private centralAuditLogService: CentralAuditLogService) { }
+  ngOnDestroy() {
     $('#componentLibrary').removeClass('active');
   }
-ngOnInit(): void {
-   $('#componentLibrary').addClass('active');
-const userSession = localStorage.getItem(Keys.token);
-if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
-      };
+  ngOnInit(): void {
+    $('#componentLibrary').addClass('active');
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    };
 
- this.componentLibraryForm = this.fb.group({
-        libComponentId: [0],
-        libComponentName: ['', [Validators.required]],
-        libComponentCode: ['', [Validators.required]],
-        componentTypeId:[''],
-        categoryId:[''],
-        priorityId:[''],
-        isAutoSaved:[''],
-      });
+    this.componentLibraryForm = this.fb.group({
+      libComponentId: [0],
+      libComponentName: ['', [Validators.required]],
+      libComponentCode: ['', [Validators.required]],
+      componentTypeId: [''],
+      categoryId: [''],
+      priorityId: [''],
+      isAutoSaved: [''],
+    });
 
- this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: ['']
-      });
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
 
 
-this.loadRights();
-this.loadData(0);
-this.loadcomponentType();
-this.loadCategory();
-this.loadPriority();
-}
-
-get fm() { return this.componentLibraryForm.controls };
- get sfm() { return this.searchForm.controls };
-
-loadRights(){
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,LibraryNavEnum.ComponentLibrary).subscribe((response)=>{
-  if(response.status){
-  this.rights=response.data;
-  }else{
-    this.rights=new RightsModel(); 
-    this.rights.addRight=this.rights.ammendRight=this.rights.deleteRight=this.rights.importRight=this.rights.viewRight=false;
+    this.loadRights();
+    this.loadData(0);
+    this.loadcomponentType();
+    this.loadCategory();
+    this.loadPriority();
   }
-  if(!this.rights.viewRight){
-    alert('you have no view right')
-    this.router.navigate(['welcome']);
-  }
-      },(error)=>{
-  console.log(error);
-      })
-    } 
 
-loadcomponentType() {
+  get fm() { return this.componentLibraryForm.controls };
+  get sfm() { return this.searchForm.controls };
+
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, LibraryNavEnum.ComponentLibrary).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+
+  loadcomponentType() {
     this.unitService.getComponentTypes(0)
       .subscribe((response) => {
         if (response.status) {
@@ -130,35 +134,36 @@ loadcomponentType() {
         })
   }
 
- close() {
+  close() {
     this.componentLibraryForm.reset();
     this.componentLibraryForm.controls.libComponentId.setValue(0);
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
   }
- loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.libraryService.getComponentLibrary(this.searchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-          this.clear();
-           if (response.total == 0) {
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.libraryService.getComponentLibrary(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+        if (response.total == 0) {
           this.first = -1;
         }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
 
 
-loadComponentLibraryToStatus(value: number) {
+  loadComponentLibraryToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(value);
   }
   clear() {
     this.componentLibraryForm.reset();
@@ -171,164 +176,209 @@ loadComponentLibraryToStatus(value: number) {
   }
   applyFilter() {
     //  this.page = 1; 
-      this.pageNumber = 0;
-      this.first = 0;
-      this.loadData(this.flag);
-    }
-    clearSearchInput(){
-      this.sfm.keyword.setValue('');
-      this.applyFilter()
-   }
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(this.flag);
+  }
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
 
-DeleteData() {
-      var message = ""
-      var title = "";
-        message = "Archived successfully.";
-        title = "you want to archive data."
-      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-      if (numSelected.length > 0) {
-  
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.libraryService.archiveComponentLibrary(numSelected).subscribe(result => {
-              this.selection=[];
-              this.swal.success(message);
-              this.loadData(this.flag);
-            })
-  
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
+  DeleteData() {
+    var message = ""
+    var title = "";
+    message = "Archived successfully.";
+    title = "you want to archive data."
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.libraryService.archiveComponentLibrary(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
     }
-    UnArchiveData(){
-      var message = ""
-      var title = "";
-        message = "Un-archived successfully.";
-        title = "you want to un-archive data."
-      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-      if (numSelected.length > 0) {
-  
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.libraryService.UnArchiveComponentLibrary(numSelected).subscribe(result => {
-              this.selection=[];
-              this.swal.success(message);
-              this.loadData(this.flag);
-            })
-  
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
-  
-  
+  }
+  UnArchiveData() {
+    var message = ""
+    var title = "";
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.libraryService.UnArchiveComponentLibrary(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
     }
 
 
-generateExcel() {
+  }
+
+
+  generateExcel() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
     this.libraryService.getComponentLibrary(this.searchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
 
-    exportAsXLSX(data: any[]): void {
+  exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
-      delete item.libComponentId,delete item.componentTypeId,delete item.categoryId,delete item.priorityId,
-      delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      delete item.libComponentId, delete item.componentTypeId, delete item.categoryId, delete item.priorityId,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
     })
     this.exportExcelService.exportAsExcelFile(data, 'Component Library', 'Component Library');
-  } 
+  }
 
-onSubmit(form: any) {
-      this.loader.start();
-this.libraryService.addComponentLibrary(form.value)
-        .subscribe(data => {
-          if (data.message == "data added") {
-            this.swal.success('Added successfully.');
-            this.loader.stop();
-            this.clear();
-            this.loadData(0);
-          }
-          else if (data.message == "updated") {
-            this.swal.success('Data has been updated successfully.');
-            this.loader.stop();
-            this.clear();
-            this.loadData(0);
-          }
-          else if (data.message == "duplicate") {
-            this.swal.info('Data already exist. Please enter new data');
-            this.loader.stop();
-            this.loadData(0);
-          }
-          else if (data.message == "not found") {
-            this.swal.info('Data exist not exist');
-            this.loader.stop();
-            this.loadData(0);
-          }
-          else {
-  
-          }          
+  onSubmit(form: any) {
+    this.loader.start();
+    this.libraryService.addComponentLibrary(form.value)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
+          this.loadData(0);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loader.stop();
+          this.loadData(0);
+        }
+        else {
+
+        }
+      });
+    this.loader.stop();
+  }
+  Updatedata(id) {
+    this.selectedIndex = id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.libraryService.getComponentLibraryById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          $("html, body").animate({ scrollTop: 0 }, "fast");
+          this.componentLibraryForm.patchValue(response.data);
+          this.pkey = response.data.libComponentId;
+
+        }
+      },
+        (error) => {
+
         });
-        this.loader.stop();
-}
-Updatedata(id) {
-      this.selectedIndex=id;
-      (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
-      (document.getElementById('collapse1') as HTMLElement).classList.add("show");
-      this.libraryService.getComponentLibraryById(id)
-        .subscribe((response) => {
-          if (response.status) {
-            $("html, body").animate({ scrollTop: 0  }, "fast");
-            this.componentLibraryForm.patchValue(response.data);
-            this.pkey = response.data.libComponentId;
-  
-          }
-        },
-          (error) => {
-  
-          });
-    }
-onPageChange(event: any) {
+  }
+  onPageChange(event: any) {
     if (event == undefined) {
 
     }
     else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+      this.loadData(this.flag);
     }
-}
- onChangePage(event: PaginatorState) {
+  }
+  onChangePage(event: PaginatorState) {
     this.first = event.first ?? 0;
   }
-  linkComponent(id){
+  linkComponent(id) {
     this.router.navigate(['/library/addcomponentLinkLibrary/' + id])
+  }
+
+  openHistoryPopup(row: any) {
+    const tableName = 'tblComponentLibrary';
+    const pk = row.libComponentId.toString();
+
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record.");
+        return;
+      }
+
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+
+      const groupData = {
+        tableName: logs[0].tableName || tableName,
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk,
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+
+        totalRelatedCount: totalRelated,
+
+        history: logs
+      };
+
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData
+        }
+      });
+
+    });
   }
 }

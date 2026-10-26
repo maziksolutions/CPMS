@@ -11,6 +11,9 @@ import { Keys } from '../../Shared/localKeys';
 import { LibraryNavEnum, moduleEnum } from '../../Shared/rights-enum';
 import { LibraryService } from 'src/app/services/library.service';
 import { PaginatorState } from 'primeng/paginator';
+import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-position-library',
@@ -24,7 +27,10 @@ searchForm: FormGroup;pageNumber: number = 0;first: number = 0;
   rights:RightsModel;pkey: number = 0;PageTotal: any;
 positionLibraryForm:FormGroup;selectedIndex: any;
 
-constructor(private swal: SwalToastService,private userManagementService: UserManagementService, private loader: NgxUiLoaderService,private router:Router,private fb: FormBuilder, private exportExcelService: ExportExcelService,private libraryService: LibraryService){}
+constructor(private swal: SwalToastService,private userManagementService: UserManagementService, private loader: NgxUiLoaderService,private router:Router,private fb: FormBuilder, private exportExcelService: ExportExcelService,private libraryService: LibraryService,
+  private centralAuditLogService: CentralAuditLogService, private dialog: DialogService
+  
+){}
 
 ngOnInit(): void {
 $('#positionLibrary').addClass('active');
@@ -265,4 +271,51 @@ this.libraryService.addPositionLibrary(form.value)
    onChangePage(event: PaginatorState) {
       this.first = event.first ?? 0;
     }
+
+    openHistoryPopup(row: any) {
+    const tableName = 'tblPositionLibrary';
+    const pk = row.libPositionId.toString();
+
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record.");
+        return;
+      }
+
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+
+      const groupData = {
+        tableName: logs[0].tableName || tableName,
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk,
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+
+        totalRelatedCount: totalRelated,
+
+        history: logs
+      };
+
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData
+        }
+      });
+
+    });
+  }
+
 }

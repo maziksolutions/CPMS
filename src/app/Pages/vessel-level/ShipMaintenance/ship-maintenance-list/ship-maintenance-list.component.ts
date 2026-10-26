@@ -3,9 +3,11 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
@@ -26,7 +28,8 @@ first: number = 0;VesselId: any;targetLoc: string;
  constructor(private fb: FormBuilder,
       private exportExcelService: ExportExcelService, private router: Router,
       private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService) { }
+      private swal: SwalToastService, private userManagementService: UserManagementService,
+      private centralAuditLogService: CentralAuditLogService) { }
 
 ngOnInit(): void {
   $('#shipMaintenance').addClass('active');
@@ -259,4 +262,52 @@ onPageChange(event: any) {
         this.first = 0;
         this.loadData(value);
       }
+
+  openHistoryPopup(row: any) {
+    const tableName = 'tblVesselMaintenance';
+    const pk = row.shipMaintenanceId.toString();
+
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      console.log('Audit Logs:', logs);
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record.");
+        return;
+      }
+
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+
+      const groupData = {
+        tableName: logs[0].tableName || tableName,
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk,
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+
+        totalRelatedCount: totalRelated,
+
+        history: logs
+      };
+
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData
+        }
+      });
+
+    });
+  }
+  
 }

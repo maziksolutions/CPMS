@@ -204,7 +204,7 @@
 >
     <ng-template pTemplate="header">
                   <tr>
-                    <th style="width:50px !important;">
+                    <th class="width-fix">
                       <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                   </th>
         
@@ -260,9 +260,20 @@
                 <ng-template pTemplate="body" let-data>
                   <tr [ngClass]="{'highlight': (data.libComponentId==selectedIndex)}">
                     <td>
-                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                  </td>
-        
+                        <div class="">
+                          <p-tableCheckbox [value]="data"></p-tableCheckbox>
+
+                          <button
+                            type="button"
+                            class="btn "
+                            pTooltip="View History"
+                            tooltipPosition="top"
+                            (click)="openHistoryPopup(data)">
+                            <i class="pi pi-history"></i>
+                         </button>
+                      </div>
+                    </td>
+                                  
                   <td>
                     <a (click)="Updatedata(data.libComponentId)" class="show px-2 m-r-5" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" href="javascript:void(0)"
                     data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"> {{data.libComponentName}}</a>     

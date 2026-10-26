@@ -4,6 +4,7 @@ import { LoginComponent } from './Pages/login/login/login.component';
 import { WelcomeComponent } from './Pages/welcome/welcome.component';
 import { AuthGuardService as Guard } from 'src/app/services/guards/auth-guard.service';
 import { PageNotFoundComponent } from './Pages/page-not-found/page-not-found.component';
+import { CommonHistoryPopupComponentComponent } from './Pages/common/common-history-popup-component/common-history-popup-component.component';
 
 const routes: Routes = [
   // Public route
@@ -11,6 +12,7 @@ const routes: Routes = [
 
   // Default redirect (unprotected, AppComponent loads first)
   { path: '', redirectTo: 'login', pathMatch: 'full' },
+  {path: 'common-history', component: CommonHistoryPopupComponentComponent},
 
   // Protected routes
   { path: 'welcome', component: WelcomeComponent, canActivate: [Guard] },
@@ -20,11 +22,13 @@ const routes: Routes = [
   { path: 'pmsHierarchy', loadChildren: () => import('./Pages/pmssetup/pmshierarchy/pmshierarchy.module').then(m => m.PMSHierarchyModule), canActivate: [Guard] },
   { path: 'administration', loadChildren: () => import('./Pages/administration/administration.module').then(m => m.AdministrationModule), canActivate: [Guard] },
   { path: 'pmsOverview', loadChildren: () => import('./Pages/pmsoverview/pmsoverview.module').then(m => m.PMSOverviewModule), canActivate: [Guard] },
-{ path: 'library', loadChildren: () => import('./Pages/library/library.module').then(m => m.LibraryModule), canActivate: [Guard] },
-{ path: 'machinery', loadChildren: () => import('./Pages/machinery/machinery.module').then(m => m.MachineryModule), canActivate: [Guard] },
-{ path: 'ship', loadChildren: () => import('./Pages/vessel-level/vessel-level.module').then(m => m.VesselLevelModule), canActivate: [Guard] },
+  { path: 'library', loadChildren: () => import('./Pages/library/library.module').then(m => m.LibraryModule), canActivate: [Guard] },
+  { path: 'machinery', loadChildren: () => import('./Pages/machinery/machinery.module').then(m => m.MachineryModule), canActivate: [Guard] },
+  { path: 'ship', loadChildren: () => import('./Pages/vessel-level/vessel-level.module').then(m => m.VesselLevelModule), canActivate: [Guard] },
+
   // Wildcard for 404
   { path: '**', component: PageNotFoundComponent }
+
 ];
 
 @NgModule({

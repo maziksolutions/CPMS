@@ -81,7 +81,7 @@
               <p-sortIcon field="hazardous"></p-sortIcon>
             </div>
           </th>
-          <th style="width:50px !important;">
+          <th style="width:72px !important;">
             <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
           </th>
           <th pSortableColumn="inventoryName" pResizableColumn>
@@ -136,6 +136,10 @@
           </td>
           <td>
             <p-tableCheckbox [value]="data"></p-tableCheckbox>
+            <button type="button" class="btn " pTooltip="View History" tooltipPosition="top"
+                (click)="openHistoryPopup(data)">
+                <i class="pi pi-history"></i>
+              </button>
           </td>
           <td pTooltip="{{data.inventoryName}}" tooltipPosition="bottom">
             <a [routerLink]="['/PMSmaster/addstore/'+getLink(data.storeId)]" class="show px-2 m-r-5" type="button"

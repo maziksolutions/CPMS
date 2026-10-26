@@ -3,9 +3,11 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
@@ -16,33 +18,34 @@ declare let Swal: any, $: any;
   selector: 'app-ship-component-list',
   templateUrl: './ship-component-list.component.html',
   styleUrls: ['./ship-component-list.component.css'],
-      providers: [DialogService]
+  providers: [DialogService]
 })
-export class ShipComponentListComponent implements OnInit{
-ShipComponentId:any;Id:any;searchForm: FormGroup;selection: any[];rows: number = 200;
-rights: RightsModel;pageNumber: number = 0; flag; PageTotal: number=0;dataSource:any[];
-first: number = 0;VesselId: any;targetLoc: string;
+export class ShipComponentListComponent implements OnInit {
+  ShipComponentId: any; Id: any; searchForm: FormGroup; selection: any[]; rows: number = 200;
+  rights: RightsModel; pageNumber: number = 0; flag; PageTotal: number = 0; dataSource: any[];
+  first: number = 0; VesselId: any; targetLoc: string;
 
 
 
- constructor(private fb: FormBuilder,
-      private exportExcelService: ExportExcelService, private router: Router,
-      private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService) { }
+  constructor(private fb: FormBuilder,
+    private exportExcelService: ExportExcelService, private router: Router,
+    private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
+    private swal: SwalToastService, private userManagementService: UserManagementService,
+    private centralAuditLogService: CentralAuditLogService) { }
 
-ngOnInit(): void {
-$('#shipComponent').addClass('active');
-const userSession = localStorage.getItem(Keys.token);
+  ngOnInit(): void {
+    $('#shipComponent').addClass('active');
+    const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
       this.swal.infoPopUp("Your session has expired. please log in again to continue")
       this.router.navigateByUrl('/login');
     }
 
-this.ShipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
+    this.ShipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.Id = atob(this.route.snapshot.paramMap.get('id')!);
-this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
+    this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
 
-this.searchForm = this.fb.group({
+    this.searchForm = this.fb.group({
       pageNumber: [''],
       pageSize: [this.rows],
       status: ['0'],
@@ -51,14 +54,14 @@ this.searchForm = this.fb.group({
       excel: ['']
     });
 
- if (this.targetLoc == 'Vessel') {
+    if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
     }
 
-this.loadRights();
+    this.loadRights();
 
-if (this.targetLoc == 'Vessel') {
+    if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
@@ -74,32 +77,32 @@ if (this.targetLoc == 'Vessel') {
         this.VesselId = null;
       }
     }
-}
+  }
 
- get sfm() { return this.searchForm.controls };
-
-
-// ngAfterViewInit() {
-//     if (this.targetLoc == 'Vessel') {
-//       this.VesselId = environment.vesselId;
-//       this.searchForm.controls.vesselId.setValue(environment.vesselId);
-//       this.searchForm.controls.vesselId.disable();
-//       this.loadData(0);
-//     }
-//     else {
-//       if (localStorage.getItem('searchVessel')) {
-//         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
-//         this.VesselId = localStorage.getItem('searchVessel');
-//         this.loadData(0);
-//       }
-//       else {
-//         this.VesselId = null;
-//       }
-//     }
-//   }
+  get sfm() { return this.searchForm.controls };
 
 
-loadRights() {
+  // ngAfterViewInit() {
+  //     if (this.targetLoc == 'Vessel') {
+  //       this.VesselId = environment.vesselId;
+  //       this.searchForm.controls.vesselId.setValue(environment.vesselId);
+  //       this.searchForm.controls.vesselId.disable();
+  //       this.loadData(0);
+  //     }
+  //     else {
+  //       if (localStorage.getItem('searchVessel')) {
+  //         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+  //         this.VesselId = localStorage.getItem('searchVessel');
+  //         this.loadData(0);
+  //       }
+  //       else {
+  //         this.VesselId = null;
+  //       }
+  //     }
+  //   }
+
+
+  loadRights() {
     this.userManagementService.checkAccessRight(moduleEnum.PMS, VesselLevelNavEnum.ShipComponent).subscribe((response) => {
       if (response.status) {
         this.rights = response.data;
@@ -117,9 +120,9 @@ loadRights() {
   }
 
 
-loadData(status: number) {
+  loadData(status: number) {
     this.selection = [];
-     if (this.VesselId == 0 || this.VesselId == null) {
+    if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
       return;
     }
@@ -130,8 +133,8 @@ loadData(status: number) {
     //   this.Id = '0'
     // }
     // else {
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
     // }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
@@ -148,7 +151,7 @@ loadData(status: number) {
       });
   }
 
-routerLinkAdd() {
+  routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
       this.swal.error('Please select the Ship then click on add button')
       return;
@@ -156,11 +159,11 @@ routerLinkAdd() {
     this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa('0') + '/' + btoa(this.sfm.vesselId.value));
   }
 
-routerLinkUpdate(shipComponentId,vesselId){
-  this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa(shipComponentId) + '/' + btoa(vesselId));
-}
+  routerLinkUpdate(shipComponentId, vesselId) {
+    this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa(shipComponentId) + '/' + btoa(vesselId));
+  }
 
-DeleteData() {
+  DeleteData() {
     var message = ""
     var title = "";
 
@@ -237,7 +240,7 @@ DeleteData() {
 
   }
 
-applyFilter() {
+  applyFilter() {
     //this.page = 1; 
     this.pageNumber = 0;
     this.first = 0;
@@ -248,11 +251,11 @@ applyFilter() {
     this.applyFilter()
   }
 
-    generateExcel() {
+  generateExcel() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
-   this.vesselLevelService.GetShipComponent(this.searchForm.value)
+    this.vesselLevelService.GetShipComponent(this.searchForm.value)
       .subscribe((response) => {
         if (response.data.length == 0)
           this.swal.info('No data to Export');
@@ -263,17 +266,17 @@ applyFilter() {
   }
   exportAsXLSX(data: any[]): void {
     data = data.map(item => ({
-     VesselName:item.vesselName, Name: item.shipComponentName, Code: item.shipComponentCode, MachineryComponent: item.componentName,
-       SerialNo: item.serialNo, Critical: item.isCritical == true ? 'Yes' : 'No'
+      VesselName: item.vesselName, Name: item.shipComponentName, Code: item.shipComponentCode, MachineryComponent: item.componentName,
+      SerialNo: item.serialNo, Critical: item.isCritical == true ? 'Yes' : 'No'
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Ship Component', 'Ship Component');
   }
 
 
-Updatedata(id) {
+  Updatedata(id) {
     this.router.navigateByUrl('/ship/addShipComponent?id=' + id);
   }
- onPageChange(event: any) {
+  onPageChange(event: any) {
     if (event == undefined) {
 
     }
@@ -288,14 +291,60 @@ Updatedata(id) {
   }
 
 
-   onChangePage(event: PaginatorState) {
-      this.first = event.first ?? 0;
-    }
-  
-  
-    loadDataComponentMasterToStatus(value: number) {
-      this.pageNumber = 0;
-      this.first = 0;
-      this.loadData(value);
-    }
+  onChangePage(event: PaginatorState) {
+    this.first = event.first ?? 0;
+  }
+
+  loadDataComponentMasterToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value);
+  }
+
+  openHistoryPopup(row: any) {
+    const tableName = 'tblShipComponents';
+    const pk = row.shipComponentId.toString();
+
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record.");
+        return;
+      }
+
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+
+      const groupData = {
+        tableName: logs[0].tableName || tableName,
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk,
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+
+        totalRelatedCount: totalRelated,
+
+        history: logs
+      };
+
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData
+        }
+      });
+
+    });
+  }
+
 }

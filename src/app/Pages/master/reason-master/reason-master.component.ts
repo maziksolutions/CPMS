@@ -12,6 +12,8 @@ import { ImportDataComponent } from '../../common/import-data/import-data.compon
 import { DialogService } from 'primeng/dynamicdialog';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-reason-master',
@@ -29,7 +31,8 @@ export class ReasonMasterComponent implements OnInit {
   
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService,public dialog: DialogService, private swal: SwalToastService,
-    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,) { }
+    private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, 
+    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -311,5 +314,51 @@ export class ReasonMasterComponent implements OnInit {
     this.pageNumber = 0;
     this.first = 0;
     this.loadData(value); 
+  }
+
+  openHistoryPopup(row: any) {
+    const tableName = 'tblReasonMaster'; 
+    const pk = row.reasonId.toString();
+  
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record."); 
+        return;
+      }
+  
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+  
+      const groupData = {
+        tableName: logs[0].tableName || tableName, 
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk, 
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+        
+        totalRelatedCount: totalRelated, 
+        
+        history: logs 
+      };
+  
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData 
+        }
+      });
+  
+    });
   }
 }

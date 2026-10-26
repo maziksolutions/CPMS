@@ -14,6 +14,9 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
+import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-component-machinery',
@@ -90,7 +93,9 @@ validationErrors: any[] = [];
     constructor(private fb: FormBuilder,private loader: NgxUiLoaderService,
       private exportExcelService: ExportExcelService, private router: Router,
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService,private vesselManagementService: VesselManagementService,) { }
+      private swal: SwalToastService, private userManagementService: UserManagementService,
+      private vesselManagementService: VesselManagementService,private centralAuditLogService: CentralAuditLogService,
+      ) { }
 
 
       ngOnDestroy() {
@@ -932,4 +937,50 @@ exportLoadSheet() {
         fs.saveAs(blob, 'Machinery_LoadSheet.xlsx');
     });
 }
+
+openHistoryPopup(row: any) {
+    const tableName = 'tblComponentMachinery';
+    const pk = row.macComponentId.toString();
+
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record.");
+        return;
+      }
+
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+
+      const groupData = {
+        tableName: logs[0].tableName || tableName,
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk,
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+
+        totalRelatedCount: totalRelated,
+
+        history: logs
+      };
+
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData
+        }
+      });
+
+    });
+  }
 }

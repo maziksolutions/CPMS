@@ -215,9 +215,11 @@
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
     <ng-template pTemplate="header">
                   <tr>
-                    <th style="width:50px !important;">
-                      <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
-                  </th>
+                    <th>
+                      <p-tableHeaderCheckbox
+                        *ngIf="docStatus.value != '2'"
+                      ></p-tableHeaderCheckbox>
+                    </th>
                     <th pSortableColumn="inventoryName" pResizableColumn >
                         <div class="p-d-flex p-jc-between p-ai-center">
                             Name
@@ -285,8 +287,11 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
                   <tr [ngClass]="{'highlight': (data.libSpareId==selectedIndex)}">
-                    <td>
+                    <td style="max-width: 65px !important">
                       <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                       <button type="button" class="btn" pTooltip="View History" tooltipPosition="top" (click)="openHistoryPopup(data)"> 
+                         <i class="pi pi-history"></i>
+                       </button>
                   </td>
                   <td>
                     <a (click)="Updatedata(data.libSpareId)" class="show px-2 m-r-5" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" href="javascript:void(0)"

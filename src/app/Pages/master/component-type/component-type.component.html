@@ -99,7 +99,7 @@
 
                   <ng-template pTemplate="header">
                     <tr>
-                      <th style="width:50px !important;">
+                      <th style="width:72px !important;">
                         <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                     </th>
           
@@ -115,7 +115,12 @@
                   <ng-template pTemplate="body" let-data>
                     <tr [ngClass]="{'highlight': (data.componentTypeId==selectedIndex)}">
                       <td>
-                        <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                            <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                            
+                            <button type="button" class="btn " pTooltip="View History" tooltipPosition="top"
+                                (click)="openHistoryPopup(data)">
+                                <i class="pi pi-history"></i>
+                            </button>	
                     </td>
                     <td>
                         <a (click)="Updatedata(data.componentTypeId)" class="show px-2 m-r-5" data-bs-toggle="collapse" href="javascript:void(0)"

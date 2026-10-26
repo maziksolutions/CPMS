@@ -13,6 +13,9 @@ import { ImportDataComponent } from '../../common/import-data/import-data.compon
 import { DialogService } from 'primeng/dynamicdialog';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
+import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
   selector: 'app-inventory-type-master',
@@ -31,8 +34,9 @@ export class InventoryTypeMasterComponent implements OnInit {
   first: number = 0;
 
   constructor(private fb: FormBuilder, public dialog: DialogService, private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService, private swal: SwalToastService
-    , private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) { }
+    private unitmasterService: UnitmasterService, private swal: SwalToastService,private router: Router, private userManagementService: UserManagementService, 
+    private loader: NgxUiLoaderService,
+    private centralAuditLogService: CentralAuditLogService) { }
   ngOnDestroy() {
     $('#jobType').removeClass('active');
   }
@@ -331,5 +335,52 @@ export class InventoryTypeMasterComponent implements OnInit {
     this.first = 0;
     this.loaddata(value);
   }
+
+   openHistoryPopup(row: any) {
+    const tableName = 'tblInventoryType'; 
+    const pk = row.inventoryTypeId.toString();
+  
+    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
+      if (!logs || logs.length === 0) {
+        this.swal.info("No history found for this record."); 
+        return;
+      }
+  
+      let totalRelated = 0;
+      logs.forEach(log => {
+        if (log.relatedRecordsCount > 0) {
+          totalRelated += log.relatedRecordsCount;
+        }
+      });
+  
+      const groupData = {
+        tableName: logs[0].tableName || tableName, 
+        primaryKey: pk,
+        recordName: logs[0].recordName || pk, 
+        latestOperation: logs[0].operation,
+        latestUser: logs[0].userName,
+        lastChangeDate: logs[0].changedDate,
+        totalChanges: logs.length,
+        
+        totalRelatedCount: totalRelated, 
+        
+        history: logs 
+      };
+  
+      this.dialog.open(CommonHistoryPopupComponentComponent, {
+        showHeader: false,
+        width: '90%',
+        styleClass: 'outside-scroll-dialog',
+        contentStyle: { "overflow": "auto", "padding": "0" },
+        baseZIndex: 10000,
+        dismissableMask: true,
+        data: {
+          auditGroupData: groupData 
+        }
+      });
+  
+    });
+  }
+
 
 }

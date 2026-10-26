@@ -11,6 +11,7 @@ import { ComponentSetUpComponent } from './component-set-up/component-set-up.com
 import { PMSTemplateNewComponent } from './PMS-Template-New/pmstemplate-new/pmstemplate-new.component';
 import { AddPmsTemplateNewComponent } from './PMS-Template-New/add-pms-template-new/add-pms-template-new.component';
 import { AssignComponentsComponent } from './assign-components/assign-components.component';
+import { CentralAuditLogComponent } from '../central-audit-log/central-audit-log.component';
 const routes: Routes = [
   {path: '',component:SiteLayoutComponent,
 children:[
@@ -22,9 +23,8 @@ children:[
   { path: 'componentSetUp/:id', component: ComponentSetUpComponent,canActivate:[Guard]},
   { path: 'pmsTemplateNew', component: PMSTemplateNewComponent ,canActivate:[Guard]},
   { path: 'addpmsTemplateNew/:id', component: AddPmsTemplateNewComponent ,canActivate:[Guard]},
-{ path: 'assignComponent', component: AssignComponentsComponent ,canActivate:[Guard]},
-
-  
+  { path: 'assignComponent', component: AssignComponentsComponent ,canActivate:[Guard]},
+  { path: 'centralAuditLog', component: CentralAuditLogComponent ,canActivate:[Guard]},
 ]
 
 

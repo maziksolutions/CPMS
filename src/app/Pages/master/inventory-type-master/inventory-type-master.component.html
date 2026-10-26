@@ -128,7 +128,7 @@
 
         <ng-template pTemplate="header">
           <tr>
-            <th style="width:50px !important;">
+            <th style="width:72px !important;">
               <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
           </th>
 
@@ -166,6 +166,11 @@
           <tr [ngClass]="{'highlight': (data.inventoryTypeId==selectedIndex)}">
             <td>
               <p-tableCheckbox [value]="data"></p-tableCheckbox>
+              
+              <button type="button" class="btn " pTooltip="View History" tooltipPosition="top"
+                (click)="openHistoryPopup(data)">
+                <i class="pi pi-history"></i>
+              </button>	
           </td>
           <td>
             <span  [ngClass]="{'red':data.isDeleted==true}">{{data.inventoryTypeCode}} </span>   

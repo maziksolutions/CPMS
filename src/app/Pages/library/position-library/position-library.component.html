@@ -104,7 +104,7 @@
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
     <ng-template pTemplate="header">
                   <tr>
-                    <th style="width:50px !important;">
+                    <th style="width: 80px !important; text-align: center;">
                       <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
                   </th>
                     <th pSortableColumn="positionName" pResizableColumn >
@@ -132,9 +132,16 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
                   <tr [ngClass]="{'highlight': (data.libPositionId==selectedIndex)}">
-                    <td>
+                    <td style="max-width:70px !important;">
                       <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                  </td>
+                        <button type="button"
+                            class="btn "
+                            pTooltip="View History"
+                            tooltipPosition="top"
+                            (click)="openHistoryPopup(data)">
+                            <i class="pi pi-history"></i>
+                          </button>
+                     </td>
                   <td>
                     <a (click)="Updatedata(data.libPositionId)" class="show px-2 m-r-5" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" href="javascript:void(0)"
                     data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"> {{data.positionName}}</a>     

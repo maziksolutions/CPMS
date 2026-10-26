@@ -707,6 +707,14 @@
                     </div>
                   </a>
                 </li>
+                <li routerLinkActive="active" *ngIf="pmsSetupRights[0]?.viewRight" class="nav-item">
+                  <a class="nav-link" routerLink="/pmsHierarchy/centralAuditLog" aria-expanded="false">
+                     <div class="d-flex align-items-center">
+                        <span class="nav-link-text ps-1">Audit Log</span>
+                     </div>
+                  </a>
+                </li>
+
               </ul>
             </li>
             <!-- PMS Setup Section End Here-->
