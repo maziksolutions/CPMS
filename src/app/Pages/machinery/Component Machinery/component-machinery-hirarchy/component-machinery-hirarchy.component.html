@@ -148,7 +148,7 @@
                      
                        <ng-template pTemplate="header">
                          <tr>
-                          <th style="width:50px !important;">
+                          <th style="min-width:72px;">
                 <p-tableHeaderCheckbox *ngIf="docStatus.value!='2'"></p-tableHeaderCheckbox>
             </th>
                            <th pSortableColumn="componentName" pResizableColumn style="min-width: 150px;">
@@ -215,6 +215,10 @@
                          <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
                           <td>
                 <p-tableCheckbox [value]="data"></p-tableCheckbox>
+
+                <button type="button" class="btn" pTooltip="View History" tooltipPosition="top" (click)="openHistoryPopup(data)"> 
+                         <i class="pi pi-history"></i>
+                </button>
             </td>
                            <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                                <a [routerLink]="['/machinery/addComponentMachinery/'+getLink(data.macComponentId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
