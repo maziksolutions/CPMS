@@ -39,7 +39,7 @@
                             <h6 class="mb-0 fw-bold d-flex align-items-center" style="color: #005FB8;">
                                 <i class="fas fa-cube text-primary fs-3 me-2"></i>
                                 Components
-                                <span class="badge bg-info bg-opacity-10 text-primary ms-2 rounded-pill">
+                                <span class="badge bg-soft-primary bg-opacity-10 text-primary ms-2 rounded-pill">
                                     {{PageTotal || 0}}
                                 </span>
                             </h6>
@@ -64,7 +64,7 @@
                                     <td style="width: 40px; text-align: center;">
                                         <p-tableCheckbox [value]="data"></p-tableCheckbox>
                                     </td>
-                                    <td class="py-2 pe-2">
+                                    <!-- <td class="py-2 pe-2">
                                         <div class="fw-bold text-dark text-truncate" style="font-size: 0.85rem;"
                                             pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                                             {{data.componentName}}
@@ -76,6 +76,25 @@
                                             </span>
                                             
                                             <small class="text-muted" style="font-size: 0.75rem;">{{data.makerName || '-'}}</small>
+                                        </div>
+                                    </td> -->
+                                    <td class="py-2 pe-3">
+                                        <div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="fw-bold text-dark" style="font-size: 0.85rem;">
+                                                    {{data.componentName}}
+                                                </span>
+                                                <span class="badge bg-soft-primary text-primary border px-2 py-1 rounded" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                                                    {{data.componentCode}}
+                                                </span>
+                                            </div>
+                                            
+                                            <div class="text-muted mt-1" style="font-size: 0.8rem;">
+                                                <span [pTooltip]="data.makerName || 'NA'" tooltipPosition="top" style="cursor: default;color: #00498d;">
+                                                    {{ data.makerName?.length > 20 ? (data.makerName | slice:0:20) + '...' : (data.makerName || 'NA') }}
+                                                </span> 
+                                                &bull; {{ data.modelNo || '-' }}
+                                            </div>
                                         </div>
                                     </td>
                                 </tr>
@@ -367,8 +386,158 @@
             </div>
 
             <div class="nx-card-body" *ngIf="v.isExpanded"> 
-
-              <table class="nx-table">
+            <table class="nx-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40%; padding-left: 24px;">Component</th>
+                        <th style="width: 20%; text-align: center;">Current</th>
+                        <th style="width: 20%; text-align: center;">Requested</th>
+                        <th style="width: 20%; padding-left: 20px;">Action/Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of v.items">
+            
+                        <tr [ngClass]="{'nx-row-expanded-active': item.isExpanded}">
+                            <td style="padding-left: 24px; cursor: pointer; position: relative;"
+                                (click)="item.isExpanded = !item.isExpanded">
+                                <div *ngIf="item.isExpanded" class="nx-active-left-border"></div>
+            
+                                <div class="nx-td-comp" style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas {{ item.icon }} text-primary"></i>
+                                    <span style="font-weight: 600; color: #1e293b; font-size: 14px;">{{ item.componentName }}</span>
+                                </div>
+                            </td>
+            
+                            <td class="text-center nx-td-val" style="font-weight: 500; color: #475569;">{{ item.current }}</td>
+                            <td class="text-center nx-td-val" style="font-weight: 500; color: #1e293b;">{{ item.requested }}</td>
+            
+                            <td style="padding-left: 20px;">
+                                <div class="d-flex justify-content-between align-items-center pe-4" style="cursor: pointer;"
+                                    (click)="item.isExpanded = !item.isExpanded">
+                                    <div>
+                                        <span *ngIf="item.diff <= 0" class="nx-action-pill nx-exists-pill">
+                                            <i class="fas fa-check-circle"></i> Exists
+                                        </span>
+                                        <span *ngIf="item.diff > 0" class="nx-action-pill nx-add-pill">
+                                            <i class="fas fa-plus-circle"></i> Add {{ item.diff }}
+                                        </span>
+                                    </div>
+                                    <i class="fas text-primary" [ngClass]="item.isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'"
+                                        style="font-size: 14px;"></i>
+                                </div>
+                            </td>
+                        </tr>
+            
+                        <tr *ngIf="item.isExpanded" class="nx-expanded-content-row">
+                            <td colspan="4" style="padding: 0; border-bottom: none;">
+                                <div class="nx-expanded-panel">
+                                    <div class="nx-tabs-header">
+                                        <div class="nx-tab-item" [class.active]="!item.activeTab || item.activeTab === 'jobs'"
+                                            (click)="item.activeTab = 'jobs'">
+                                            <i class="fas fa-briefcase text-primary"></i> Linked Jobs ({{ item.linkedJobs?.length ||
+                                            0 }})
+                                        </div>
+                                        <div class="nx-tab-item" [class.active]="item.activeTab === 'spares'"
+                                            (click)="item.activeTab = 'spares'">
+                                            <i class="fas fa-database text-primary"></i> Linked Spares ({{ item.linkedSpares?.length
+                                            || 0 }})
+                                        </div>
+                                    </div>
+            
+                                    <div class="nx-tables-container">
+                                        <div class="nx-inner-section" *ngIf="!item.activeTab || item.activeTab === 'jobs'">
+                                            <h6 class="nx-section-title" style="color: #000000 !important; font-weight: 700;">Linked
+                                                Jobs</h6>
+            
+                                            <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                                                <table class="table nx-inner-table mb-0">
+                                                    <thead style="position: sticky; top: 0; background-color: #f8fafc; z-index: 1;">
+                                                        <tr>
+                                                            <th style="width: 40px; text-align: center;">
+                                                                <input type="checkbox" class="form-check-input"
+                                                                    style="cursor: pointer;">
+                                                            </th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Job Code</th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Job Name</th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Responsibility
+                                                            </th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Frequency</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let job of item.linkedJobs">
+                                                            <td style="text-align: center;">
+                                                                <input type="checkbox" class="form-check-input"
+                                                                    style="cursor: pointer;" [(ngModel)]="job.isSelected">
+                                                            </td>
+                                                            <td class="fw-medium" style="color: #000000 !important;">{{ job.jobCode
+                                                                }}</td>
+                                                            <td style="color: #000000 !important;" [pTooltip]="job.jobName"
+                                                                tooltipPosition="top">{{ job.jobName }}</td>
+                                                            <td style="color: #000000 !important;">{{ job.responsibilityName }}</td>
+                                                            <td style="color: #000000 !important;">{{ job.frequencyDisplay }}</td>
+                                                        </tr>
+                                                        <tr *ngIf="!item.linkedJobs || item.linkedJobs.length === 0">
+                                                            <td colspan="5" class="text-center small py-3"
+                                                                style="color: #000000 !important;">No jobs linked</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+            
+                                        <div class="nx-inner-section" *ngIf="item.activeTab === 'spares'">
+                                            <h6 class="nx-section-title" style="color: #000000 !important; font-weight: 700;">Linked
+                                                Spares</h6>
+            
+                                            <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                                                <table class="table nx-inner-table mb-0">
+                                                    <thead style="position: sticky; top: 0; background-color: #f8fafc; z-index: 1;">
+                                                        <tr>
+                                                            <th style="width: 40px; text-align: center;">
+                                                                <input type="checkbox" class="form-check-input"
+                                                                    style="cursor: pointer;">
+                                                            </th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Inventory Code
+                                                            </th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Inventory Name
+                                                            </th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Part Position
+                                                                No</th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Part No</th>
+                                                            <th style="color: #000000 !important; font-weight: 600;">Drawing No</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let spare of item.linkedSpares">
+                                                            <td style="text-align: center;">
+                                                                <input type="checkbox" class="form-check-input"
+                                                                    style="cursor: pointer;" [(ngModel)]="spare.isSelected">
+                                                            </td>
+                                                            <td style="color: #000000 !important;">{{ spare.inventoryCode }}</td>
+                                                            <td style="color: #000000 !important;" [pTooltip]="spare.inventoryName"
+                                                                tooltipPosition="top">{{ spare.inventoryName }}</td>
+                                                            <td style="color: #000000 !important;">{{ spare.partPositionNo }}</td>
+                                                            <td style="color: #000000 !important;">{{ spare.partNo }}</td>
+                                                            <td style="color: #000000 !important;">{{ spare.drawingNo }}</td>
+                                                        </tr>
+                                                        <tr *ngIf="!item.linkedSpares || item.linkedSpares.length === 0">
+                                                            <td colspan="6" class="text-center small py-3"
+                                                                style="color: #000000 !important;">No spares linked</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+              <!-- <table class="nx-table">
                 <thead>
                   <tr>
                     <th style="width: 40%; padding-left: 24px;">Component</th>
@@ -397,7 +566,7 @@
                     </td>
                   </tr>
                 </tbody>
-              </table>
+              </table> -->
 
               <div class="nx-card-footer">
                 <i class="fas fa-ship"></i> Vessel: {{ v.vesselName }} &nbsp;&bull;&nbsp; Components: {{ v.items.length }}

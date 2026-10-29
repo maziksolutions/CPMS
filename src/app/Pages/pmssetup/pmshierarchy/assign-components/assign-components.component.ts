@@ -821,13 +821,20 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
  
       if (diff > 0) additionalQty += diff;
       else satisfiedCount++;
+      const mappedLinkedJobs = (backendMatch?.linkedJobs || []).map((job: any) => ({
+        ...job,
+        isSelected: false 
+      }));
  
       return {
         componentName: sourceItem?.componentName || 'Unknown Component',
         icon: this.getComponentIcon(i),
         current,
         requested,
-        diff
+        diff,
+        linkedJobs: mappedLinkedJobs,
+        linkedSpares: backendMatch?.linkedSpares || [],
+        isExpanded: false
       };
     });
  
