@@ -832,6 +832,8 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
         current,
         requested,
         diff,
+        makerName: backendMatch?.makerName || backendMatch?.maker || '-',
+        modelNo: backendMatch?.modelNo || '-',
         linkedJobs: mappedLinkedJobs,
         linkedSpares: backendMatch?.linkedSpares || [],
         isExpanded: false
@@ -845,7 +847,7 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
       vesselName: this.getVesselName(vesselId),
       items,
       pendingCount: pendingCount,
-      isExpanded: index === 0, 
+      isExpanded: this.selectedVessel.length === 1,
       colorClass: this.getVesselColorClass(index) 
     };
   });
@@ -857,6 +859,9 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
     satisfiedCount,
     vesselGroups
   };
+}
+trackByItem(index: number, item: any): number {
+  return item.macComponentId;
 }
 
 toggleVesselCard(vessel: any) {

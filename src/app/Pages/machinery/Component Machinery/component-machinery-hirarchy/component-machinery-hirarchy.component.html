@@ -806,7 +806,7 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center py-1 small">
                           <span class="text-secondary">Duplicate Records</span>
-                          <span class="fw-bold text-dark">{{ (totalMachinery + totalJobs + totalSpares) - (conflicts?.length || 0) }}</span>
+                         <span class="fw-bold text-dark">{{ duplicates?.length || 0 }}</span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center py-1 small">
                           <span class="text-secondary">Conflicts Resolved</span>
@@ -992,7 +992,7 @@
                   <input type="checkbox" class="form-check-input" [checked]="c.resolved" disabled>
                 </td>
                 <td class="fw-semibold text-secondary">{{ c.id }}</td>
-                <td class="text-primary-emphasis fw-medium" [pTooltip]="c.code + ' / ' + c.name + ' / ' + c.mlCode"
+                <td class="text-primary-emphasis fw-medium" [pTooltip]="c.code + ' / ' + c.name "
                   tooltipPosition="bottom">
                   {{ c.code }} / {{ c.name }}
                   <span class="badge bg-light text-secondary border ms-1">
@@ -1003,22 +1003,40 @@
                 <td class="text-secondary fw-medium" [pTooltip]="c.code+'/'+c.name" tooltipPosition="bottom">
                   {{ c.code }} / {{ c.name }}
                 </td>
-                <td>
+                <!-- <td>
                   <span class="text-orange-strong fw-medium d-inline-flex align-items-center gap-1">
                     <i class="fas fa-exclamation-circle"></i> Duplicate {{ c.entityType | lowercase }}
                   </span>
+                </td> -->
+                <td>
+                  <span *ngIf="!c.isVersionConflict" class="text-orange-strong fw-medium d-inline-flex align-items-center gap-1">
+                    <i class="fas fa-exclamation-circle"></i> Duplicate {{ c.entityType | lowercase }}
+                  </span>
+                  <span *ngIf="c.isVersionConflict" class="text-primary fw-medium d-inline-flex align-items-center gap-1" [pTooltip]="'Same version exists in database'" tooltipPosition="top">
+                    <i class="fas fa-code-branch"></i> Version Conflict
+                  </span>
                 </td>
                 <td>
-                  <div class="d-flex align-items-center gap-3">
-                    <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-dark fw-medium">
-                      <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'keep'"
-                        (change)="setConflictAction(c.id, 'keep')">
-                      Keep Existing
-                    </label>
+                  <div *ngIf="!c.isVersionConflict" class="d-flex align-items-center gap-3">     
                     <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-secondary">
                       <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'import'"
                         (change)="setConflictAction(c.id, 'import')">
                       Use Imported
+                    </label>
+                     <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-dark fw-medium">
+                      <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'keep'"
+                        (change)="setConflictAction(c.id, 'keep')">
+                      Keep Existing
+                    </label>
+                  </div>
+                  <div *ngIf="c.isVersionConflict" class="d-flex align-items-center gap-3">
+                    <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-dark fw-medium">
+                      <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'create_version'" (change)="setConflictAction(c.id, 'create_version')">
+                      Create New Version
+                    </label>
+                    <label class="d-flex align-items-center gap-1 cursor-pointer mb-0 small text-secondary">
+                      <input type="radio" name="action_{{c.id}}" [checked]="c.action === 'skip'" (change)="setConflictAction(c.id, 'skip')">
+                      Skip
                     </label>
                   </div>
                 </td>
@@ -1070,6 +1088,7 @@
                         <td class="text-secondary">{{ currentConflictLabels.name }}</td>
                         <td class="fw-medium">{{ currentConflict?.name }}</td>
                       </tr>
+                      <ng-container *ngIf="!currentConflict?.isVersionConflict">
                       <tr [class.diff-row]="currentConflict?.impAttr1 !== currentConflict?.extAttr1">
                         <td class="text-secondary">{{ currentConflictLabels.attr1 }}</td>
                         <td class="fw-medium">{{ currentConflict?.impAttr1 }}</td>
@@ -1078,6 +1097,13 @@
                         <td class="text-secondary">{{ currentConflictLabels.attr2 }}</td>
                         <td class="fw-medium">{{ currentConflict?.impAttr2 }}</td>
                       </tr>
+                      </ng-container>
+                      <ng-container *ngIf="currentConflict?.isVersionConflict">
+                        <tr class="diff-row bg-light">
+                          <td class="text-secondary fw-bold">Version in Excel</td>
+                          <td class="fw-bold text-primary">{{ currentConflict?.impAttr1 }}</td>
+                        </tr>
+                      </ng-container>
                     </tbody>
                   </table>
                 </div>
@@ -1112,6 +1138,7 @@
                         <td class="text-secondary">{{ currentConflictLabels.name }}</td>
                         <td class="fw-medium">{{ currentConflict?.name }}</td>
                       </tr>
+                      <ng-container *ngIf="!currentConflict?.isVersionConflict">
                       <tr [class.diff-row]="currentConflict?.impAttr1 !== currentConflict?.extAttr1">
                         <td class="text-secondary">{{ currentConflictLabels.attr1 }}</td>
                         <td class="fw-medium">{{ currentConflict?.extAttr1 }}</td>
@@ -1120,6 +1147,13 @@
                         <td class="text-secondary">{{ currentConflictLabels.attr2 }}</td>
                         <td class="fw-medium">{{ currentConflict?.extAttr2 }}</td>
                       </tr>
+                      </ng-container>
+                      <ng-container *ngIf="currentConflict?.isVersionConflict">
+                        <tr class="diff-row bg-light">
+                          <td class="text-secondary fw-bold">Version in System</td>
+                          <td class="fw-bold text-primary">{{ currentConflict?.extAttr1 }}</td>
+                        </tr>
+                      </ng-container>
                     </tbody>
                   </table>
                 </div>
@@ -1135,10 +1169,11 @@
             (click)="nextConflict()">
             <i class="fas fa-step-forward me-1 small"></i> Skip This Row
           </button> -->
-          <button type="button" class="btn btn-outline-primary fw-semibold rounded-2 px-3 py-2"
-            (click)="applyResolution()">
-            <i class="fas fa-check me-1"></i> Apply Resolution
-          </button>
+        <button type="button" class="btn btn-outline-primary fw-semibold rounded-2 px-3 py-2"
+                (click)="applyResolution()"
+                [disabled]="!hasSelectedActions()">
+          <i class="fas fa-check me-1"></i> Apply Resolution
+        </button>
         </div>
 
         <div class="d-flex align-items-center gap-4">

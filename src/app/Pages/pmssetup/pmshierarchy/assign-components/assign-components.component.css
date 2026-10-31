@@ -930,3 +930,6 @@ border: 0px solid var(--pms-input-border-color) !important;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
     border-radius: 8px;
 }
+::ng-deep .table tfoot > tr > th:first-child, .table thead > tr > th:first-child, .table tr th:first-child, .table tr td:first-child {
+    padding-left: 0.50rem;
+}
