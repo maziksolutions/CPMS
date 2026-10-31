@@ -28,7 +28,7 @@ import { MaintenanceReferenceLibraryComponent } from './Maintenance_Reference/ma
 import { MaintenanceProcedureLibraryComponent } from './Maintenance_Procedure/maintenance-procedure-library/maintenance-procedure-library.component';
 import { AddmaintenanceProcedureLibraryComponent } from './Maintenance_Procedure/addmaintenance-procedure-library/addmaintenance-procedure-library.component';
 import { AddMaintenanceReferenceLibraryComponent } from './Maintenance_Reference/add-maintenance-reference-library/add-maintenance-reference-library.component';
-
+import { PaginationModule } from '../common/pagination/pagination.module';
 
 @NgModule({
   declarations: [
@@ -45,12 +45,9 @@ import { AddMaintenanceReferenceLibraryComponent } from './Maintenance_Reference
   ],
   imports: [
  CommonModule,TreeModule,RadioButtonModule,
-    LibraryRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
-    AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
-
-
-
-
+    LibraryRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,
+    TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
+    AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),PaginationModule
     // CommonModule,ReactiveFormsModule,TreeSelectModule,
     // FormsModule,NgMultiSelectDropDownModule.forRoot(),
   ]

@@ -26,6 +26,7 @@ import { PMSTemplateNewComponent } from './PMS-Template-New/pmstemplate-new/pmst
 import { AddPmsTemplateNewComponent } from './PMS-Template-New/add-pms-template-new/add-pms-template-new.component';
 import { AssignComponentsComponent } from './assign-components/assign-components.component';
 import { CentralAuditLogComponent } from '../central-audit-log/central-audit-log.component';
+import { PaginationModule } from '../../common/pagination/pagination.module';
 
 @NgModule({
   declarations: [
@@ -44,7 +45,7 @@ import { CentralAuditLogComponent } from '../central-audit-log/central-audit-log
   imports: [
     PMSHierarchyRoutingModule,CheckboxModule,
     CommonModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,DynamicDialogModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,
-    AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
+    AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),PaginationModule
   ],
   providers: [DialogService]
 })

@@ -26,6 +26,7 @@ import { SpareMachineryComponent } from './Spare Machinery/spare-machinery/spare
 import { AddSpareMachineryComponent } from './Spare Machinery/add-spare-machinery/add-spare-machinery.component';
 import { ComponentMachineryHirarchyComponent } from './Component Machinery/component-machinery-hirarchy/component-machinery-hirarchy.component';
 import { NgxUiLoaderModule } from 'ngx-ui-loader';
+import { PaginationModule } from '../common/pagination/pagination.module';
 
 
 @NgModule({
@@ -42,6 +43,7 @@ import { NgxUiLoaderModule } from 'ngx-ui-loader';
     CommonModule,TreeModule,RadioButtonModule,NgxUiLoaderModule,
     MachineryRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
         AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
+        PaginationModule
   ]
 })
 export class MachineryModule { }

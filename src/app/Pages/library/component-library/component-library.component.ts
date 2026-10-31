@@ -12,9 +12,9 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { LibraryNavEnum, moduleEnum } from '../../Shared/rights-enum';
 import { RightsModel } from '../../Models/page-rights';
 import { TypemasterService } from 'src/app/services/typemaster.service';
-import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base'; //Normalization Pagination Gurmani
 
 declare let Swal, $: any;
 @Component({
@@ -23,18 +23,21 @@ declare let Swal, $: any;
   styleUrls: ['./component-library.component.css'],
   providers: [DialogService]
 })
-export class ComponentLibraryComponent implements OnInit {
-  searchForm: FormGroup; pageNumber: number = 0; first: number = 0;
-  rows: number = 200; selection: any[]; flag; dataSource: any[];
-  PageTotal: any; componentLibraryForm: FormGroup; rights: RightsModel; pkey: number = 0;
+export class ComponentLibraryComponent extends PaginatedListBase implements OnInit {
+  searchForm: FormGroup; 
+  //Normalization Pagination Gurmani
+  //pageNumber: number = 0; first: number = 0; rows: number = 200; PageTotal: any; flag;
+  selection: any[]; dataSource: any[];
+   componentLibraryForm: FormGroup; rights: RightsModel; pkey: number = 0;
   componentTypes: any[]; categories: any[]; priorities: any[]; selectedIndex: any;
-  _centralAuditLogService: CentralAuditLogService;
 
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private libraryService: LibraryService, private swal: SwalToastService,
     private router: Router, public dialog: DialogService, private userManagementService: UserManagementService,
     private loader: NgxUiLoaderService, private unitService: UnitmasterService, private typemasterService: TypemasterService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) {
+       super(); //Normalization Pagination Gurmani
+     }
   ngOnDestroy() {
     $('#componentLibrary').removeClass('active');
   }
@@ -153,7 +156,8 @@ export class ComponentLibraryComponent implements OnInit {
         this.PageTotal = response.total;
         this.clear();
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+          this.first = 0; //This Is For Normalization Pagination Gurmani
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
@@ -319,19 +323,21 @@ export class ComponentLibraryComponent implements OnInit {
 
         });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
+  
   linkComponent(id) {
     this.router.navigate(['/library/addcomponentLinkLibrary/' + id])
   }

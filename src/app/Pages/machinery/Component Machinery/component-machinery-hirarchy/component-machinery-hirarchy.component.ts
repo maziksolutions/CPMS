@@ -4,7 +4,6 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TreeNode } from 'primeng/api/treenode';
 import { DialogService } from 'primeng/dynamicdialog';
-import { PaginatorState } from 'primeng/paginator/paginator.interface';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { TemplateTree } from 'src/app/Pages/Models/response-model';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
@@ -19,6 +18,7 @@ import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-component-machinery-hirarchy',
@@ -26,12 +26,15 @@ declare let Swal: any, $: any;
   styleUrls: ['./component-machinery-hirarchy.component.css'],
       providers: [DialogService]
 })
-export class ComponentMachineryHirarchyComponent implements OnInit{
+export class ComponentMachineryHirarchyComponent extends PaginatedListBase implements OnInit{
+  //Normalization Pagination Gurmani
+  // currentPage = 0; rows: number = 200; pageNumber: number = 0; flag; PageTotal: number = 0;  first: number = 0; pageSize = 200; pageTotal: number = 0;
+
 ComponentId: any; searchForm: FormGroup;selection: any[];componentForm: FormGroup; 
-  Id: any;  rows: number = 200;rights: RightsModel; dataSource: any[];currentPage = 0;
-pageNumber: number = 0;  flag; PageTotal: number=0;vessels:any[]; firstGroupId: number;
-first: number = 0;singleComponentWithVesselsForm: FormGroup;  targetLoc: string;pageTotal: number = 0;
-ComponentName:string; pageSize = 200;activeMaker: any;public dataSourceTree: any;activeNode: any; Type: any;
+Id: any; rights: RightsModel; dataSource: any[];
+vessels:any[]; firstGroupId: number;
+singleComponentWithVesselsForm: FormGroup;  targetLoc: string;
+ComponentName:string; activeMaker: any;public dataSourceTree: any;activeNode: any; Type: any;
 
 isModalOpen: boolean = false;
 currentStep: number = 1;
@@ -104,7 +107,9 @@ finalSparesToImport: number = 0;
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
       private swal: SwalToastService,private pmsHierarchyService: PMSHierarchyService, 
       private userManagementService: UserManagementService,private vesselManagementService: VesselManagementService,
-      private centralAuditLogService: CentralAuditLogService) { }
+      private centralAuditLogService: CentralAuditLogService) {
+        super(); //Normalization Pagination Gurmani
+       }
 ngOnDestroy() {
     $('#componentMachineryHirarchy').removeClass('active');
   }
@@ -126,8 +131,9 @@ this.ComponentId = atob(this.route.snapshot.paramMap.get('id')!);
 
 
 this.searchForm = this.fb.group({
-      pageNumber: [''],
-      pageSize: [this.pageSize],
+       pageNumber: [''],
+      // pageSize: [this.pageSize],
+      pageSize: [this.rows],
       status: ['0'],
       componentId: ['0'],
       type: [''],
@@ -161,7 +167,7 @@ this.loadRights();
     })
   }
  CrearHierarchy() {
-
+  
     this.activeNode = null;
     $('.treeDataClear').val('');
      this.loadTemplateTree('Default');
@@ -249,24 +255,26 @@ transformData(data: TemplateTree[]): TreeNode[] {
   });
 }
 
-loadComponentList(id, type,status) {
-  // this.ngxUiLoaderService.start();
-
-  this.pageTotal = 0;
-  this.activeMaker = id;
-  this.Type = type;
-  this.sfm.componentId.setValue(id);
-  this.sfm.type.setValue(type);
-  this.sfm.status.setValue(status);
-  this.sfm.pageNumber.setValue(this.currentPage);
-  this.sfm.pageSize.setValue(this.pageSize);
-  this.sfm.excel.setValue('False');
- this.machineryService.GetPmslist(this.searchForm.value)
-    .subscribe({
+loadComponentList(id, type, status) {
+    // this.ngxUiLoaderService.start();
+    // this.pageTotal = 0; //Gurmani Normalization Pagination
+    this.flag = status; //Gurmani Normalization Pagination
+    this.activeMaker = id;
+    this.Type = type;
+    this.sfm.componentId.setValue(id);
+    this.sfm.type.setValue(type);
+    this.sfm.status.setValue(status);
+    // this.sfm.pageNumber.setValue(this.currentPage);
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    // this.sfm.pageSize.setValue(this.pageSize);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.machineryService.GetPmslist(this.searchForm.value).subscribe({
       next: (response) => {
         if (response.status) {
           this.dataSource = response.data;
-          this.pageTotal = response.total;
+          // this.pageTotal = response.total;
+          this.PageTotal = response.total;
         } else {
           this.dataSource = [];
         }
@@ -276,11 +284,12 @@ loadComponentList(id, type,status) {
         console.error(err);
         this.dataSource = [];
         // this.ngxUiLoaderService.stop(); // ✅ ensures loader stops on error
-      }
+      },
     });
 
-  // this.FetchComponentData(null);
-}
+    // this.FetchComponentData(null);
+  }
+
 
  getLink(Id) {
     return `${btoa(Id)}`;
@@ -304,25 +313,27 @@ formData.append('data', JSON.stringify(this.componentForm.value));
         }
       });
 }
-onPageChange(event: any) {
-    if (event == undefined) {
+// onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-       this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value,this.flag);
-    }
-  }
+//     }
+//     else {
+//       this.rows = event.rows;
+//       this.pageNumber = event.page;
+//        this.loadComponentList(this.sfm.componentId.value,this.sfm.type.value,this.flag);
+//     }
+//   }
+
+//    onChangePage(event: PaginatorState) {
+//         this.first = event.first ?? 0;
+//       }
   loadDataComponentMasterToStatus(value: number) {
       this.pageNumber = 0;
       this.first = 0;
       this.flag=value;
        this.loadComponentList('All',this.sfm.type.value,value);
     }
-   onChangePage(event: PaginatorState) {
-        this.first = event.first ?? 0;
-      }
+  
       applyFilter() {
     //this.page = 1; 
     this.pageNumber = 0;
@@ -966,6 +977,16 @@ exportLoadSheet() {
         fs.saveAs(blob, 'Machinery_LoadSheet.xlsx');
     });
 }
+
+//Normalization Pagination Gurmani
+  loadData(flag?: any) {
+    this.loadComponentList(
+      this.sfm.componentId.value,
+      this.sfm.type.value,
+      flag,
+    );
+  }
+
 
 openHistoryPopup(row: any) {
     

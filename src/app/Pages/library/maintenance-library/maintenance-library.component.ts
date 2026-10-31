@@ -15,6 +15,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $: any;
 @Component({
@@ -23,16 +24,21 @@ declare let Swal, $: any;
   styleUrls: ['./maintenance-library.component.css'],
   providers: [DialogService]
 })
-export class MaintenanceLibraryComponent implements OnInit {
-  searchForm: FormGroup; pageNumber: number = 0; first: number = 0;
-  rows: number = 200; selection: any[]; flag; dataSource: any[];
-  rights: RightsModel; pkey: number = 0; PageTotal: any; categories: any[];
+export class MaintenanceLibraryComponent extends PaginatedListBase implements OnInit {
+  searchForm: FormGroup; selection: any[]; dataSource: any[];
+  
+  //Normalization Pagination Gurmani
+  // pageNumber: number = 0; first: number = 0; rows: number = 200; flag; PageTotal: any;
+
+  rights: RightsModel; pkey: number = 0;  categories: any[];
   jobLibraryForm: FormGroup; jobTypes: any[]; jobGroups: any[]; responsibilities: any[];
   selectedIndex: any;
 
   constructor(private swal: SwalToastService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService, private unitservice: UnitmasterService, private TypemasterService: TypemasterService,
     private router: Router, private fb: FormBuilder, private exportExcelService: ExportExcelService, private libraryService: LibraryService, private centralAuditLogService: CentralAuditLogService, private dialog: DialogService
-  ) { }
+  ) { 
+    super(); //Normalization Pagination Gurmani
+  }
 
   ngOnInit(): void {
     $('#maintenanceLibrary').addClass('active');
@@ -98,7 +104,8 @@ export class MaintenanceLibraryComponent implements OnInit {
         this.PageTotal = response.total;
         this.clear();
         if (response.total == 0) {
-          this.first = -1;
+         // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
@@ -330,19 +337,21 @@ export class MaintenanceLibraryComponent implements OnInit {
 
         });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
   openHistoryPopup(row: any) {
     const tableName = 'tblMaintenanceLibrary';

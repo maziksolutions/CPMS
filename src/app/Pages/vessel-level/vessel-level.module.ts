@@ -25,6 +25,7 @@ import { ShipMaintenanceListComponent } from './ShipMaintenance/ship-maintenance
 import { AddShipMaintenanceComponent } from './ShipMaintenance/add-ship-maintenance/add-ship-maintenance.component';
 import { ShipSpareComponent } from './Ship Spare/ship-spare/ship-spare.component';
 import { AddShipSpareComponent } from './Ship Spare/add-ship-spare/add-ship-spare.component';
+import { PaginationModule } from '../common/pagination/pagination.module';
 
 
 @NgModule({
@@ -38,9 +39,9 @@ import { AddShipSpareComponent } from './Ship Spare/add-ship-spare/add-ship-spar
     AddShipSpareComponent
   ],
   imports: [
-    CommonModule,TreeModule,RadioButtonModule,
-    VesselLevelRoutingModule,FormsModule,TableModule,PaginatorModule,HttpClientModule,EditorModule,DialogModule,TooltipModule,DirectivesModule,SplitterModule,TreeTableModule,DynamicDialogModule,TreeSelectModule,
-            AutoCompleteModule,ReactiveFormsModule,NgMultiSelectDropDownModule.forRoot(),
+    CommonModule, TreeModule, RadioButtonModule, VesselLevelRoutingModule, FormsModule,TableModule, SplitterModule,TreeTableModule,
+    PaginatorModule, HttpClientModule, EditorModule, DialogModule, TooltipModule, DirectivesModule,  NgMultiSelectDropDownModule.forRoot(),
+    DynamicDialogModule, TreeSelectModule, AutoCompleteModule, ReactiveFormsModule, PaginationModule,
   ]
 })
 export class VesselLevelModule { }

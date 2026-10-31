@@ -143,7 +143,8 @@
                <div class="card-body p-2 d-flex flex-column h-100 overflow-hidden">
                  <div class="table-responsive flex-grow-1 overflow-auto">
                    <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 250px)"
-                     dataKey="macComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="scroll"
+                    [rows]="100" [virtualScroll]="true" [virtualScrollItemSize]="26" [virtualScrollDelay]="0" [lazy]="false"
+                     dataKey="macComponentId" [resizableColumns]="true" responsiveLayout="scroll"
                      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines w-100" [(selection)]="selection">
                      
                        <ng-template pTemplate="header">
@@ -273,9 +274,14 @@
                  </div>
 
                  <div class="flex justify-content-center mt-2">
-                     <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+                     <!-- <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
                          currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
-                         [rows]="rows" [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[200, 400, 600, 1000]"></p-paginator>
+                         [rows]="rows" [totalRecords]="this.pageTotal" [rowsPerPageOptions]="[200, 400, 600, 1000]"></p-paginator> -->
+
+                         <app-table-paginator 
+                                    [totalRecords]="PageTotal"  [rows]="rows" [first]="first" (pageChange)="onPageChange($event)">
+                        </app-table-paginator>
+
                  </div>
                </div>
             </ng-template>
