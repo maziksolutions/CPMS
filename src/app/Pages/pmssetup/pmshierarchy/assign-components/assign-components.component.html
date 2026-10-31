@@ -296,7 +296,7 @@
                                     </td> -->
                                     <td class="py-2 pe-2">
                                         <div class="fw-bold text-truncate" 
-                                            [style.color]="item.isChild ? '#1F5042' : '#F95D0C'"
+                                            [style.color]="item.isChild ? '#005FB8' : '#F95D0C'"
                                             style="font-size: 0.85rem;"
                                             [pTooltip]="item.componentName" tooltipPosition="bottom">
                                             {{item.componentName}}
@@ -416,7 +416,8 @@
             </div>
             </div>
 
-            <div class="nx-card-body" [hidden]="!v.isExpanded">
+            <div class="nx-card-body" *ngIf="v.isExpanded">
+            <div class="table-responsive" style="max-height: 420px; overflow-y: auto;" (scroll)="onVesselTableScroll($event, v)">
             <table class="nx-table">
                 <thead>
                     <tr>
@@ -429,11 +430,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <ng-container *ngFor="let item of v.items;trackBy: trackByItem">
+                  <ng-container *ngFor="let item of v.visibleItems; trackBy: trackByItem">
             
                         <tr [ngClass]="{'nx-row-expanded-active': item.isExpanded}">
                             <td style="padding-left: 24px; cursor: pointer; position: relative;"
-                                (click)="item.isExpanded = !item.isExpanded">
+                               (click)="toggleComponentRow(item)">
                                 <div *ngIf="item.isExpanded" class="nx-active-left-border"></div>
             
                                 <div class="nx-td-comp" style="display: flex; align-items: center; gap: 10px;"title="{{ item.componentName }}">
@@ -449,7 +450,7 @@
             
                             <td style="padding-left: 10px;">
                                 <div class="d-flex justify-content-between align-items-center pe-3" style="cursor: pointer;"
-                                    (click)="item.isExpanded = !item.isExpanded">
+                                    (click)="toggleComponentRow(item)">
                                     <div>
                                         <span *ngIf="item.diff <= 0" class="nx-action-pill nx-exists-pill">
                                             <i class="fas fa-check-circle"></i> Exists
@@ -572,6 +573,7 @@
                     </ng-container>
                 </tbody>
             </table>
+            </div>
 
               <div class="nx-card-footer">
                 <i class="fas fa-ship"></i> Vessel: {{ v.vesselName }} &nbsp;&bull;&nbsp; Components: {{ v.items.length }}
