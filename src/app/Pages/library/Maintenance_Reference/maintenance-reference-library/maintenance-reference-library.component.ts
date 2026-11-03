@@ -13,6 +13,8 @@ import { LibraryService } from 'src/app/services/library.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base'; //Normalization Pagination Gurmani
+
 declare let Swal,$: any;
 @Component({
   selector: 'app-maintenance-reference-library',
@@ -20,12 +22,20 @@ declare let Swal,$: any;
   styleUrls: ['./maintenance-reference-library.component.css'],
     providers: [DialogService]
 })
-export class MaintenanceReferenceLibraryComponent implements OnInit {
-   flag; pkey: number = 0;dataSource: any[]; searchForm: FormGroup; 
-  rights: RightsModel;referenceId: any; Id: any; selection: any[]; PageTotal: any;pageNumber: number = 0;
-  rows: number = 200; page: number = 1;first: number = 0;
 
-constructor(private fb: FormBuilder, public dialog: DialogService, private router: Router, private userManagementService: UserManagementService,private exportExcelService: ExportExcelService,private swal: SwalToastService, private route: ActivatedRoute,private libraryService: LibraryService,private centralAuditLogService: CentralAuditLogService) { }
+export class MaintenanceReferenceLibraryComponent extends PaginatedListBase implements OnInit {
+  pkey: number = 0;dataSource: any[]; searchForm: FormGroup; 
+  rights: RightsModel;referenceId: any; Id: any; selection: any[]; 
+
+  //Normalization Pagination Gurmani
+  //PageTotal: any; pageNumber: number = 0; rows: number = 200; page: number = 1; first: number = 0; flag; 
+
+constructor(private fb: FormBuilder, public dialog: DialogService, private router: Router, private userManagementService: UserManagementService,
+            private exportExcelService: ExportExcelService,private swal: SwalToastService, private route: ActivatedRoute,private libraryService: LibraryService,
+            private centralAuditLogService: CentralAuditLogService) 
+            {
+              super(); //Normalization Pagination Gurmani
+             }
  ngOnDestroy() {
     $('#maintenanceReferenceLibrary').removeClass('active');
   }  
@@ -100,7 +110,8 @@ loadData(status: number) {
         this.dataSource = response.data;
         this.PageTotal = response.total;
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+             this.first = 0; //This Is For Normalization Pagination Gurmani
         }
 
       });
@@ -196,24 +207,26 @@ loadData(status: number) {
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Reference', 'Maintenance Reference');
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
-  getLink(Id) {
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+
+  // //#region Pagination 22.07.2025
+
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
+
+    getLink(Id) {
     return `${btoa(Id)}`;
-  }
-
-  //#region Pagination 22.07.2025
-
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
   }
 
   loadDataMaintenanceRefToStatus(value: number) {

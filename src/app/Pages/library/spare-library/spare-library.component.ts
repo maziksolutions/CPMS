@@ -15,99 +15,105 @@ import { LibraryNavEnum, moduleEnum } from '../../Shared/rights-enum';
 import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $: any;
 @Component({
   selector: 'app-spare-library',
   templateUrl: './spare-library.component.html',
   styleUrls: ['./spare-library.component.css'],
-    providers: [DialogService]
+  providers: [DialogService]
 })
-export class SpareLibraryComponent implements OnInit{
-  searchForm: FormGroup;pageNumber: number = 0;first: number = 0;
-  rows: number = 200; selection:any[];flag;dataSource:any[];
-  rights:RightsModel;pkey: number = 0;PageTotal: any;categories:any[];
-spareLibraryForm:FormGroup;selectedIndex: any;makers:any[];units:any[];
+export class SpareLibraryComponent extends PaginatedListBase implements OnInit {
+  searchForm: FormGroup; selection: any[];  dataSource: any[]; rights: RightsModel; pkey: number = 0;
+  //Normalization Pagination Gurmani
+  // pageNumber: number = 0; first: number = 0; rows: number = 200; flag; PageTotal: any;
+  categories: any[]; spareLibraryForm: FormGroup; selectedIndex: any; makers: any[]; units: any[];
 
 
-constructor(private swal: SwalToastService,private userManagementService: UserManagementService, private loader: NgxUiLoaderService,private unitservice: UnitmasterService, private typemasterService: TypemasterService,private router:Router,private fb: FormBuilder, private exportExcelService: ExportExcelService,private libraryService: LibraryService,
-             private centralAuditLogService: CentralAuditLogService,private dialog: DialogService
-){}
-
-ngOnInit(): void {
-
-$('#spareLibrary').addClass('active');
-const userSession = localStorage.getItem(Keys.token);
-if (userSession == null || userSession == '' || userSession == undefined)
-      {
-       this.swal.infoPopUp("Your session has expired. please log in again to continue")
-        this.router.navigateByUrl('/login');
-      };
-
-      this.spareLibraryForm = this.fb.group({
-        libSpareId: [0],
-        inventoryName: ['', [Validators.required]],
-        inventoryCode: ['', [Validators.required]],
-        makerId: [''],
-        categoryId: [''],
-        unitId: [''],
-        drawingNo:[''],
-        partNo:[''],
-        partPositionNumber:[''],
-        makerReference: ['']
-      });
-      this.searchForm = this.fb.group({
-        pageNumber: [''],
-        pageSize: [this.rows],
-        status: ['0'],
-        keyword: [''],
-        excel: ['']
-      });
-
-      this.loadRights();
-      this.loadData(0);
-      this.loadMakers();
-      this.loadCategory();
-      this.loadUnits();
-}
-
-get fm() { return this.spareLibraryForm.controls };
-get sfm() { return this.searchForm.controls };
-
-loadRights(){
-      this.userManagementService.checkAccessRight(moduleEnum.PMS,LibraryNavEnum.SpareLibrary).subscribe((response)=>{
-  if(response.status){
-  this.rights=response.data;
-  }else{
-    this.rights=new RightsModel(); 
-    this.rights.addRight=this.rights.ammendRight=this.rights.deleteRight=this.rights.importRight=this.rights.viewRight=false;
+  constructor(private swal: SwalToastService, private userManagementService: UserManagementService, private loader: NgxUiLoaderService, 
+    private unitservice: UnitmasterService, private typemasterService: TypemasterService, private router: Router, private fb: FormBuilder, 
+    private exportExcelService: ExportExcelService, private libraryService: LibraryService,
+    private centralAuditLogService: CentralAuditLogService, private dialog: DialogService
+  ) { 
+    super(); //Normalization Pagination Gurmani
   }
-  if(!this.rights.viewRight){
-    alert('you have no view right')
-    this.router.navigate(['welcome']);
-  }
-      },(error)=>{
-  console.log(error);
-      })
-    } 
 
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.libraryService.getSpares(this.searchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-          this.clear();
-           if (response.total == 0) {
-          this.first = -1;
+  ngOnInit(): void {
+
+    $('#spareLibrary').addClass('active');
+    const userSession = localStorage.getItem(Keys.token);
+    if (userSession == null || userSession == '' || userSession == undefined) {
+      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.router.navigateByUrl('/login');
+    };
+
+    this.spareLibraryForm = this.fb.group({
+      libSpareId: [0],
+      inventoryName: ['', [Validators.required]],
+      inventoryCode: ['', [Validators.required]],
+      makerId: [''],
+      categoryId: [''],
+      unitId: [''],
+      drawingNo: [''],
+      partNo: [''],
+      partPositionNumber: [''],
+      makerReference: ['']
+    });
+    this.searchForm = this.fb.group({
+      pageNumber: [''],
+      pageSize: [this.rows],
+      status: ['0'],
+      keyword: [''],
+      excel: ['']
+    });
+
+    this.loadRights();
+    this.loadData(0);
+    this.loadMakers();
+    this.loadCategory();
+    this.loadUnits();
+  }
+
+  get fm() { return this.spareLibraryForm.controls };
+  get sfm() { return this.searchForm.controls };
+
+  loadRights() {
+    this.userManagementService.checkAccessRight(moduleEnum.PMS, LibraryNavEnum.SpareLibrary).subscribe((response) => {
+      if (response.status) {
+        this.rights = response.data;
+      } else {
+        this.rights = new RightsModel();
+        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
+      }
+      if (!this.rights.viewRight) {
+        alert('you have no view right')
+        this.router.navigate(['welcome']);
+      }
+    }, (error) => {
+      console.log(error);
+    })
+  }
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.libraryService.getSpares(this.searchForm.value)
+      .subscribe(response => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        this.clear();
+        if (response.total == 0) {
+          // this.first = -1;
+          this.first = 0; //This Is For Normalization Pagination Gurmani
+
         }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      });
+  }
 
   clear() {
     this.spareLibraryForm.reset();
@@ -119,140 +125,140 @@ loadRights(){
     this.fm.makerReference.setValue('');
     (document.getElementById('abc') as HTMLElement).focus();
   }
-    applyFilter() {
+  applyFilter() {
     //  this.page = 1; 
-      this.pageNumber = 0;
-      this.first = 0;
-      this.loadData(this.flag);
-    }
-      clearSearchInput(){
-      this.sfm.keyword.setValue('');
-      this.applyFilter()
-   }
-   loadSpareLibraryToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value); 
+    this.loadData(this.flag);
+  }
+  clearSearchInput() {
+    this.sfm.keyword.setValue('');
+    this.applyFilter()
+  }
+  loadSpareLibraryToStatus(value: number) {
+    this.pageNumber = 0;
+    this.first = 0;
+    this.loadData(value);
   }
   DeleteData() {
-      var message = ""
-      var title = "";
-        message = "Archived successfully.";
-        title = "you want to archive data."
-      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-      if (numSelected.length > 0) {
-  
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.libraryService.archiveSpareLibrary(numSelected).subscribe(result => {
-              this.selection=[];
-              this.swal.success(message);
-              this.loadData(this.flag);
-            })
-  
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
+    var message = ""
+    var title = "";
+    message = "Archived successfully.";
+    title = "you want to archive data."
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.libraryService.archiveSpareLibrary(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
+    }
+  }
+
+  UnArchiveData() {
+    var message = ""
+    var title = "";
+    message = "Un-archived successfully.";
+    title = "you want to un-archive data."
+    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    if (numSelected.length > 0) {
+
+      Swal.fire({
+        title: 'Are you sure?',
+        text: title,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No'
+      }).then((result) => {
+        if (result.value) {
+          this.libraryService.UnArchiveSpareLibrary(numSelected).subscribe(result => {
+            this.selection = [];
+            this.swal.success(message);
+            this.loadData(this.flag);
+          })
+
+        }
+      })
+
+    } else {
+      this.swal.info('Select at least one row')
     }
 
- UnArchiveData(){
-      var message = ""
-      var title = "";
-        message = "Un-archived successfully.";
-        title = "you want to un-archive data."
-      const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
-      if (numSelected.length > 0) {
-  
-        Swal.fire({
-          title: 'Are you sure?',
-          text: title,
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonText: 'Yes',
-          cancelButtonText: 'No'
-        }).then((result) => {
-          if (result.value) {
-            this.libraryService.UnArchiveSpareLibrary(numSelected).subscribe(result => {
-              this.selection=[];
-              this.swal.success(message);
-              this.loadData(this.flag);
-            })
-  
-          }
-        })
-  
-      } else {
-        this.swal.info('Select at least one row')
-      }
-  
-    }
+  }
 
-    generateExcel() {
+  generateExcel() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
     this.libraryService.getSpares(this.searchForm.value)
-    .subscribe((response) => {
-      if (response.data.length == 0)
-      this.swal.info('No data to Export');
-    else
-    this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
+      .subscribe((response) => {
+        if (response.data.length == 0)
+          this.swal.info('No data to Export');
+        else
+          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
 
-    });
+      });
   }
 
-    exportAsXLSX(data: any[]): void {
+  exportAsXLSX(data: any[]): void {
     data.forEach((item) => {
-      delete item.libSpareId,delete item.unitId,delete item.makerId,delete item.categoryId,
-      delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
+      delete item.libSpareId, delete item.unitId, delete item.makerId, delete item.categoryId,
+        delete item.recDate, delete item.isDeleted, delete item.modifiedBy, delete item.modifiedDate, delete item.createdBy
     })
     this.exportExcelService.exportAsExcelFile(data, 'Maintenance Library', 'Maintenance Library');
   }
 
   onSubmit(form: any) {
-      this.loader.start();
-this.libraryService.addSpareLibrary(form.value)
-        .subscribe(data => {
-          if (data.message == "data added") {
-            this.swal.success('Added successfully.');
-            this.loader.stop();
-            this.clear();
-            this.loadData(0);
-          }
-          else if (data.message == "updated") {
-            this.swal.success('Data has been updated successfully.');
-            this.loader.stop();
-            this.clear();
-            this.loadData(0);
-          }
-          else if (data.message == "duplicate") {
-            this.swal.info('Data already exist. Please enter new data');
-            this.loader.stop();
-            this.loadData(0);
-          }
-          else if (data.message == "not found") {
-            this.swal.info('Data exist not exist');
-            this.loader.stop();
-            this.loadData(0);
-          }
-          else {
-  
-          }          
-        });
-        this.loader.stop();
-}
+    this.loader.start();
+    this.libraryService.addSpareLibrary(form.value)
+      .subscribe(data => {
+        if (data.message == "data added") {
+          this.swal.success('Added successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "updated") {
+          this.swal.success('Data has been updated successfully.');
+          this.loader.stop();
+          this.clear();
+          this.loadData(0);
+        }
+        else if (data.message == "duplicate") {
+          this.swal.info('Data already exist. Please enter new data');
+          this.loader.stop();
+          this.loadData(0);
+        }
+        else if (data.message == "not found") {
+          this.swal.info('Data exist not exist');
+          this.loader.stop();
+          this.loadData(0);
+        }
+        else {
 
-loadMakers() {
+        }
+      });
+    this.loader.stop();
+  }
+
+  loadMakers() {
     this.typemasterService.getMakersss(0)
       .subscribe((response) => {
         if (response.status) {
@@ -266,7 +272,7 @@ loadMakers() {
         })
   }
 
-loadCategory() {
+  loadCategory() {
     this.typemasterService.getCategories(0)
       .subscribe((response) => {
         if (response.status) {
@@ -293,7 +299,7 @@ loadCategory() {
           console.log(error);
         })
   }
- close() {
+  close() {
     this.spareLibraryForm.reset();
     this.spareLibraryForm.controls.libSpareId.setValue(0);
     (document.getElementById('collapse1') as HTMLElement).classList.add("collapse");
@@ -301,35 +307,37 @@ loadCategory() {
   }
 
   Updatedata(id) {
-        this.selectedIndex=id;
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
-        (document.getElementById('collapse1') as HTMLElement).classList.add("show");
-        this.libraryService.getSpareLibraryById(id)
-          .subscribe((response) => {
-            if (response.status) {
-              $("html, body").animate({ scrollTop: 0  }, "fast");
-              this.spareLibraryForm.patchValue(response.data);
-              this.pkey = response.data.libSpareId;
-    
-            }
-          },
-            (error) => {
-    
-            });
-      }
-  onPageChange(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
-      this.loadData(this.flag);
-      }
+    this.selectedIndex = id;
+    (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
+    (document.getElementById('collapse1') as HTMLElement).classList.add("show");
+    this.libraryService.getSpareLibraryById(id)
+      .subscribe((response) => {
+        if (response.status) {
+          $("html, body").animate({ scrollTop: 0 }, "fast");
+          this.spareLibraryForm.patchValue(response.data);
+          this.pkey = response.data.libSpareId;
+
+        }
+      },
+        (error) => {
+
+        });
   }
-   onChangePage(event: PaginatorState) {
-      this.first = event.first ?? 0;
-    }
+
+
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
   openHistoryPopup(row: any) {
 

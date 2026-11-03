@@ -4,6 +4,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { LibraryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -20,17 +21,22 @@ declare let Swal, $: any;
   styleUrls: ['./maintenance-procedure-library.component.css'],
     providers: [DialogService]
 })
-export class MaintenanceProcedureLibraryComponent  implements OnInit {
+export class MaintenanceProcedureLibraryComponent extends PaginatedListBase implements OnInit  {
 
  maintenanceProcedureForm: FormGroup; flag; pkey: number = 0;
   dataSource: any[]; searchForm: FormGroup; rights: RightsModel;
-  page: number = 1; selection: any[];
+  selection: any[];
   procedureId: any; Id: any;
-  PageTotal: any; pageNumber: number = 0;
-  rows: number = 200;
-  first: number = 0;
+  //Normalization Pagination Gurmani
+  // PageTotal: any; pageNumber: number = 0; rows: number = 200; first: number = 0; page: number = 1; 
   
-constructor(private fb: FormBuilder, private router: Router, public dialog: DialogService, private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, private swal: SwalToastService, private route: ActivatedRoute,private libraryService: LibraryService,private CentralAuditLogService: CentralAuditLogService) { }
+constructor(private fb: FormBuilder, private router: Router, public dialog: DialogService, 
+            private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, 
+            private swal: SwalToastService, private route: ActivatedRoute,private libraryService: LibraryService,
+            private CentralAuditLogService: CentralAuditLogService) {
+                    super(); //Normalization Pagination Gurmani
+
+             }
 ngOnDestroy() {
     $('#maintenanceProcedureLibrary').removeClass('active');
   }
@@ -106,7 +112,8 @@ get sfm() { return this.searchForm.controls };
         this.dataSource = response.data;
         this.PageTotal = response.total;
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+             this.first = 0; //This Is For Normalization Pagination Gurmani
         }
       });
   }
@@ -214,25 +221,27 @@ get sfm() { return this.searchForm.controls };
     })
     this.exportExcelService.exportAsExcelFile(data, 'Safety Maintenance Procedure', 'Safety Maintenance Procedure');
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
-
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  
   getLink(Id) {
     return `${btoa(Id)}`;
   }
 
   //#region Pagination 22.07.2025
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataMaintenanceProToStatus(value: number) {

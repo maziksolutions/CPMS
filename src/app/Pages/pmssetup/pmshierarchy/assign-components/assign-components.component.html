@@ -149,19 +149,32 @@
                                         <p-tableCheckbox [value]="child"></p-tableCheckbox>
                                     </td>
                                     <td class="py-2 pe-2">
-                                        <div class="fw-semibold text-dark text-truncate" style="font-size: 0.85rem;"
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="fw-bold text-dark text-truncate" style="font-size: 0.85rem;"
                                             pTooltip="{{child.componentName}}" tooltipPosition="bottom">
                                             {{child.componentName}}
                                         </div>
-                                        <div class="d-flex justify-content-between align-items-center mt-1">
+                                        <!-- <div class="d-flex justify-content-between align-items-center mt-1"> -->
                                         <span class="badge"
-                                            style="background-color: #f8fbfc; border: 1px solid #dce3eb; color: #6a7c92; font-size: 0.75rem; padding: 0.35rem 0.5rem; border-radius: 6px; font-weight: 600;">
+                                            style="background-color: #eef2f6; border: 1px solid #dce3eb; color: #1e3a5f; font-size: 0.70rem; padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 600;">
                                             {{child.componentCode}}
                                         </span>
-                                        
-                                       <span class="badge bg-warning bg-opacity-10 text-dark text-truncate"
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                           <div class="text-truncate d-flex align-items-center" style="font-size: 0.80rem;">
+                                                <span style="color: #00498D; font-weight: 500;" 
+                                                    [pTooltip]="child.makerName" tooltipPosition="bottom">
+                                                    {{ (child.makerName || '-') | slice:0:15 }}{{ child.makerName?.length > 15 ? '...' : '' }}
+                                                </span> 
+                                                <span style="color: #94a3b8; margin: 0 4px;">&bull;</span> 
+                                                <span style="color: #475569;" 
+                                                    [pTooltip]="child.modelNo" tooltipPosition="bottom">
+                                                    {{ (child.modelNo || '-') | slice:0:10 }}{{ child.modelNo?.length > 10 ? '...' : '' }}
+                                                </span>
+                                            </div>
+                                            <span class="badge bg-warning bg-opacity-10 text-dark text-truncate ms-2 flex-shrink-0"
                                                 style="font-size: 0.65rem; max-width: 110px;"
-                                                pTooltip="'Parent: ' + {{child.parentName}}" tooltipPosition="bottom">
+                                                [pTooltip]="'Parent: ' + child.parentName" tooltipPosition="bottom">
                                                 {{child.parentName}}
                                             </span>
                                         </div>
@@ -234,10 +247,11 @@
                         <table class="table table-borderless table-hover align-middle mb-0">
                             <thead class="sticky-top border-bottom custom-table-header">
                                 <tr>
-                                    <th class="py-2 text-dark" style="font-size: 0.8rem;">Type</th>
-                                    <th class="py-2 text-dark" style="font-size: 0.8rem;">Name / Code</th>
-                                    <th class="py-2 text-dark text-center" style="font-size: 0.8rem;">Qty</th>
-                                    <th class="py-2 text-dark" style="font-size: 0.8rem;">
+                                    <!-- <th class="py-2 text-dark" style="font-size: 0.8rem;width: 50px;">Type</th> -->
+                                    <th class="py-2 text-dark" style="font-size: 0.8rem;width: 90px;">Name / Code</th>
+                                    <th class="py-2 text-dark" style="font-size: 0.8rem;width: 100px;">Maker / Model</th>
+                                    <th class="py-2 text-dark text-center" style="font-size: 0.8rem;width: 50px;">Qty</th>
+                                    <th class="py-2 text-dark" style="font-size: 0.8rem;width: 125px;">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <span>Store Position</span>
                                             <div class="form-check form-switch m-0 p-0 d-flex align-items-center"
@@ -250,7 +264,7 @@
                                         </div>
                                     </th>
 
-                                    <th class="py-2 text-dark" style="font-size: 0.8rem;">
+                                    <th class="py-2 text-dark" style="font-size: 0.8rem;width: 125px;">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <span>Work Position</span>
                                             <div class="form-check form-switch m-0 p-0 d-flex align-items-center"
@@ -267,25 +281,43 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let item of paginatedDataSource" class="border-bottom">
-                                    <td>
+                                    <!-- <td>
                                         <span class="badge"
                                             [ngClass]="item.isChild ? 'bg-primary bg-opacity-10 text-white' : 'bg-primary bg-opacity-10 text-white'"
                                             style="font-size: 0.7rem;">
                                             {{item.isChild ? 'Child' : 'Parent'}}
                                         </span>
-                                    </td>
-                                    <td>
+                                    </td> -->
+                                    <!-- <td>
                                         <div class="fw-bold text-dark" style="font-size: 0.85rem;"
                                             pTooltip="{{item.componentName}}" tooltipPosition="bottom">
                                             {{item.componentName}}</div>
                                         <small class="text-muted">{{item.componentCode}}</small>
+                                    </td> -->
+                                    <td class="py-2 pe-2">
+                                        <div class="fw-bold text-truncate" 
+                                            [style.color]="item.isChild ? '#005FB8' : '#F95D0C'"
+                                            style="font-size: 0.85rem;"
+                                            [pTooltip]="item.componentName" tooltipPosition="bottom">
+                                            {{item.componentName}}
+                                        </div>
+                                        <small class="text-muted">{{item.componentCode}}</small>
+                                    </td>
+                                    <td>
+                                    <div class="fw-bold" style="font-size: 0.85rem; color: #00498D;"
+                                        [pTooltip]="item.makerName" tooltipPosition="bottom">
+                                        {{ (item.makerName || '-') | slice:0:15 }}{{ item.makerName?.length > 15 ? '...' : '' }}
+                                    </div>
+                                    <small  class="text-muted" style="color: #475569;">
+                                        {{ (item.modelNo || '-') | slice:0:10 }}{{ item.modelNo?.length > 10 ? '...' : '' }}
+                                    </small>
                                     </td>
                                     <td class="text-center">
                                         <input type="number" min="1"
                                             class="form-control form-control-sm text-center border-light shadow-none rounded-3"
                                             [id]="'quantity' + (item.isChild ? 'child' : '') + item.macComponentId"
                                             [(ngModel)]="item.quantity" [ngModelOptions]="{standalone:true}"
-                                            style="width: 65px; margin: 0 auto; background: #fafafa;">
+                                            style="width: 50px; margin: 0 auto; background: #fafafa;">
                                     </td>
                                     <td>
                                         <select class="form-select form-select-sm border-light shadow-none rounded-3"
@@ -336,7 +368,7 @@
 </form>
 
 <div *ngIf="showReviewModal" class="modal-backdrop fade show" style="z-index: 1054; background-color: rgba(15, 23, 42, 0.5);"></div>
-<div *ngIf="showReviewModal" class="modal fade show d-block" tabindex="-1" style="z-index: 1055;">
+ <div *ngIf="showReviewModal" class="modal fade show d-block" tabindex="-1" style="z-index: 1055;">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" style="max-width: 1100px;">
     <div class="modal-content nx-modal-content">
 
@@ -350,8 +382,7 @@
             <p class="nx-main-subtitle">Overview of selected vessels, components and quantity changes</p>
           </div>
         </div>
-        
-       
+
         <div class="nx-header-right">
         <div class="nx-top-pill nx-vessels-pill">
             <i class="fas fa-ship"></i>
@@ -385,36 +416,41 @@
             </div>
             </div>
 
-            <div class="nx-card-body" *ngIf="v.isExpanded"> 
+            <div class="nx-card-body" *ngIf="v.isExpanded">
+            <div class="table-responsive" style="max-height: 420px; overflow-y: auto;" (scroll)="onVesselTableScroll($event, v)">
             <table class="nx-table">
                 <thead>
                     <tr>
-                        <th style="width: 40%; padding-left: 24px;">Component</th>
-                        <th style="width: 20%; text-align: center;">Current</th>
-                        <th style="width: 20%; text-align: center;">Requested</th>
-                        <th style="width: 20%; padding-left: 20px;">Action/Status</th>
+                        <th style="width: 25%; padding-left: 24px;">Component</th>
+                        <th style="width: 15%; text-align: center;">Current Quantity</th>
+                        <th style="width: 17%; text-align: center;">Requested Quantity</th>
+                        <th style="width: 18%; text-align: center;">Maker</th>
+                        <th style="width: 12%; text-align: center;">Model No</th>
+                        <th style="width: 13%; padding-left: 20px;">Status</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <ng-container *ngFor="let item of v.items">
+                  <ng-container *ngFor="let item of v.visibleItems; trackBy: trackByItem">
             
                         <tr [ngClass]="{'nx-row-expanded-active': item.isExpanded}">
                             <td style="padding-left: 24px; cursor: pointer; position: relative;"
-                                (click)="item.isExpanded = !item.isExpanded">
+                               (click)="toggleComponentRow(item)">
                                 <div *ngIf="item.isExpanded" class="nx-active-left-border"></div>
             
-                                <div class="nx-td-comp" style="display: flex; align-items: center; gap: 10px;">
+                                <div class="nx-td-comp" style="display: flex; align-items: center; gap: 10px;"title="{{ item.componentName }}">
                                     <i class="fas {{ item.icon }} text-primary"></i>
-                                    <span style="font-weight: 600; color: #1e293b; font-size: 14px;">{{ item.componentName }}</span>
+                                    <span style="font-weight: 600; color: #0a1a33; font-size: 14px;">{{ item.componentName }}</span>
                                 </div>
                             </td>
             
                             <td class="text-center nx-td-val" style="font-weight: 500; color: #475569;">{{ item.current }}</td>
                             <td class="text-center nx-td-val" style="font-weight: 500; color: #1e293b;">{{ item.requested }}</td>
+                            <td class="text-center nx-td-val" style="font-weight: 500; color: #1e293b;"title="{{ item.makerName }}">{{ item.makerName }}</td>
+                            <td class="text-center nx-td-val" style="font-weight: 500; color: #1e293b;">{{ item.modelNo }}</td>
             
-                            <td style="padding-left: 20px;">
-                                <div class="d-flex justify-content-between align-items-center pe-4" style="cursor: pointer;"
-                                    (click)="item.isExpanded = !item.isExpanded">
+                            <td style="padding-left: 10px;">
+                                <div class="d-flex justify-content-between align-items-center pe-3" style="cursor: pointer;"
+                                    (click)="toggleComponentRow(item)">
                                     <div>
                                         <span *ngIf="item.diff <= 0" class="nx-action-pill nx-exists-pill">
                                             <i class="fas fa-check-circle"></i> Exists
@@ -430,7 +466,7 @@
                         </tr>
             
                         <tr *ngIf="item.isExpanded" class="nx-expanded-content-row">
-                            <td colspan="4" style="padding: 0; border-bottom: none;">
+                            <td colspan="6" style="padding: 0; border-bottom: none;">
                                 <div class="nx-expanded-panel">
                                     <div class="nx-tabs-header">
                                         <div class="nx-tab-item" [class.active]="!item.activeTab || item.activeTab === 'jobs'"
@@ -537,36 +573,7 @@
                     </ng-container>
                 </tbody>
             </table>
-              <!-- <table class="nx-table">
-                <thead>
-                  <tr>
-                    <th style="width: 40%; padding-left: 24px;">Component</th>
-                    <th style="width: 20%; text-align: center;">Current</th>
-                    <th style="width: 20%; text-align: center;">Requested</th>
-                    <th style="width: 20%; padding-left: 20px;">Action/Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let item of v.items">
-                    <td style="padding-left: 24px;">
-                      <div class="nx-td-comp">
-                        <i class="fas {{ item.icon }} nx-ship-blue"></i>
-                        <span>{{ item.componentName }}</span>
-                      </div>
-                    </td>
-                    <td class="text-center nx-td-val">{{ item.current }}</td>
-                    <td class="text-center nx-td-val">{{ item.requested }}</td>
-                    <td style="padding-left: 20px;">
-                      <span *ngIf="item.diff <= 0" class="nx-status-pill nx-status-exists">
-                        <i class="fas fa-check-circle"></i> Already exists
-                      </span>
-                      <span *ngIf="item.diff > 0" class="nx-status-pill nx-status-add">
-                        <i class="fas fa-plus-circle"></i> Add {{ item.diff }}
-                      </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table> -->
+            </div>
 
               <div class="nx-card-footer">
                 <i class="fas fa-ship"></i> Vessel: {{ v.vesselName }} &nbsp;&bull;&nbsp; Components: {{ v.items.length }}

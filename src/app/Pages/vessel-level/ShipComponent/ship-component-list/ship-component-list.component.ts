@@ -6,6 +6,7 @@ import { TreeNode } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { TemplateTree } from 'src/app/Pages/Models/response-model';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
@@ -41,7 +42,9 @@ firstGroupId: number;
     $('#shipComponent').addClass('active');
     const userSession = localStorage.getItem(Keys.token);
     if (userSession == null || userSession == '' || userSession == undefined) {
-      this.swal.infoPopUp("Your session has expired. please log in again to continue")
+      this.swal.infoPopUp(
+        'Your session has expired. please log in again to continue',
+      );
       this.router.navigateByUrl('/login');
     }
 
@@ -76,7 +79,9 @@ this.loadTemplateTree('Default');
     }
     else {
       if (localStorage.getItem('searchVessel')) {
-        this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
+        this.searchForm.controls.vesselId.patchValue(
+          JSON.parse(localStorage.getItem('searchVessel') as string),
+        );
         this.VesselId = localStorage.getItem('searchVessel');
         
         this.loadData(0,1,'component');
@@ -87,8 +92,9 @@ this.loadTemplateTree('Default');
     }
   }
 
-  get sfm() { return this.searchForm.controls };
-
+  get sfm() {
+    return this.searchForm.controls;
+  }
 
   // ngAfterViewInit() {
   //     if (this.targetLoc == 'Vessel') {
@@ -109,22 +115,31 @@ this.loadTemplateTree('Default');
   //     }
   //   }
 
-
   loadRights() {
-    this.userManagementService.checkAccessRight(moduleEnum.PMS, VesselLevelNavEnum.ShipComponent).subscribe((response) => {
-      if (response.status) {
-        this.rights = response.data;
-      } else {
-        this.rights = new RightsModel();
-        this.rights.addRight = this.rights.ammendRight = this.rights.deleteRight = this.rights.importRight = this.rights.viewRight = false;
-      }
-      if (!this.rights.viewRight) {
-        alert('you have no view right')
-        this.router.navigate(['welcome']);
-      }
-    }, (error) => {
-      console.log(error);
-    })
+    this.userManagementService
+      .checkAccessRight(moduleEnum.PMS, VesselLevelNavEnum.ShipComponent)
+      .subscribe(
+        (response) => {
+          if (response.status) {
+            this.rights = response.data;
+          } else {
+            this.rights = new RightsModel();
+            this.rights.addRight =
+              this.rights.ammendRight =
+              this.rights.deleteRight =
+              this.rights.importRight =
+              this.rights.viewRight =
+                false;
+          }
+          if (!this.rights.viewRight) {
+            alert('you have no view right');
+            this.router.navigate(['welcome']);
+          }
+        },
+        (error) => {
+          console.log(error);
+        },
+      );
   }
 
 
@@ -149,44 +164,60 @@ this.loadTemplateTree('Default');
   this.sfm.type.setValue(type);
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
 
-    this.vesselLevelService.GetShipComponent(this.searchForm.value)
-      .subscribe(response => {
+    this.vesselLevelService
+      .GetShipComponent(this.searchForm.value)
+      .subscribe((response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
 
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+          this.first = 0; //This Is For Normalization Pagination Gurmani
         }
       });
   }
 
   routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
-      this.swal.error('Please select the Ship then click on add button')
+      this.swal.error('Please select the Ship then click on add button');
       return;
     }
-    this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa('0') + '/' + btoa(this.sfm.vesselId.value));
+    this.router.navigateByUrl(
+      '/ship/addshipComponent' +
+        '/' +
+        btoa('0') +
+        '/' +
+        btoa(this.sfm.vesselId.value),
+    );
   }
 
   routerLinkUpdate(shipComponentId, vesselId) {
-    this.router.navigateByUrl('/ship/addshipComponent' + '/' + btoa(shipComponentId) + '/' + btoa(vesselId));
+    this.router.navigateByUrl(
+      '/ship/addshipComponent' +
+        '/' +
+        btoa(shipComponentId) +
+        '/' +
+        btoa(vesselId),
+    );
   }
 
   DeleteData() {
-    var message = ""
-    var title = "";
+    var message = '';
+    var title = '';
 
     // if (this.flag == 1) {
     //   message = "Un-archived successfully.";
     //   title = "you want to un-archive data."
     // }
     // else {
-    message = "Archived successfully.";
-    title = "you want to archive data."
+    message = 'Archived successfully.';
+    title = 'you want to archive data.';
 
     // }
-    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    const numSelected = this.dataSource.filter((val) =>
+      this.selection?.includes(val),
+    );
     if (numSelected.length > 0) {
       Swal.fire({
         title: 'Are you sure?',
@@ -194,7 +225,7 @@ this.loadTemplateTree('Default');
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
+        cancelButtonText: 'No',
       }).then((result) => {
         if (result.value) {
           this.vesselLevelService.ArchiveShipComponent(numSelected).subscribe(result => {
@@ -205,33 +236,34 @@ this.loadTemplateTree('Default');
 
 
         }
-      })
+      });
     } else {
       this.swal.info('Select at least one row');
     }
   }
   UnArchiveData() {
-    var message = ""
-    var title = "";
+    var message = '';
+    var title = '';
     // if (this.flag == 1) {
-    message = "Un-archived successfully.";
-    title = "you want to un-archive data."
+    message = 'Un-archived successfully.';
+    title = 'you want to un-archive data.';
     // }
     // else {
     //   message = "Archived successfully.";
     //   title = "you want to archive data."
 
     // }
-    const numSelected = this.dataSource.filter((val) => this.selection?.includes(val));
+    const numSelected = this.dataSource.filter((val) =>
+      this.selection?.includes(val),
+    );
     if (numSelected.length > 0) {
-
       Swal.fire({
         title: 'Are you sure?',
         text: title,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
+        cancelButtonText: 'No',
       }).then((result) => {
         if (result.value) {
           this.vesselLevelService.UnArchiveShipComponent(numSelected).subscribe(result => {
@@ -241,71 +273,60 @@ this.loadTemplateTree('Default');
           })
 
         }
-      })
-
+      });
     } else {
-      this.swal.info('Select at least one row')
+      this.swal.info('Select at least one row');
     }
-
-
   }
 
   applyFilter() {
-    //this.page = 1; 
+    //this.page = 1;
     this.pageNumber = 0;
     this.first = 0;
     this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
   }
   clearSearchInput() {
     this.sfm.keyword.setValue('');
-    this.applyFilter()
+    this.applyFilter();
   }
 
   generateExcel() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('True');
-    this.vesselLevelService.GetShipComponent(this.searchForm.value)
+    this.vesselLevelService
+      .GetShipComponent(this.searchForm.value)
       .subscribe((response) => {
-        if (response.data.length == 0)
-          this.swal.info('No data to Export');
-        else
-          this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
-
+        if (response.data.length == 0) this.swal.info('No data to Export');
+        else this.exportAsXLSX(JSON.parse(JSON.stringify(response.data)));
       });
   }
   exportAsXLSX(data: any[]): void {
-    data = data.map(item => ({
-      VesselName: item.vesselName, Name: item.shipComponentName, Code: item.shipComponentCode, MachineryComponent: item.componentName,
-      SerialNo: item.serialNo, Critical: item.isCritical == true ? 'Yes' : 'No'
+    data = data.map((item) => ({
+      VesselName: item.vesselName,
+      Name: item.shipComponentName,
+      Code: item.shipComponentCode,
+      MachineryComponent: item.componentName,
+      SerialNo: item.serialNo,
+      Critical: item.isCritical == true ? 'Yes' : 'No',
     }));
-    this.exportExcelService.exportAsExcelFile(data, 'Ship Component', 'Ship Component');
+    this.exportExcelService.exportAsExcelFile(
+      data,
+      'Ship Component',
+      'Ship Component',
+    );
   }
-
 
   Updatedata(id) {
     this.router.navigateByUrl('/ship/addShipComponent?id=' + id);
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
-    }
-  }
+   
   getLink(Id) {
     return `${btoa(Id)}`;
   }
 
-
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
-
-  loadDataComponentMasterToStatus(value: number) {
+   loadDataComponentMasterToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
     this.loadData(value,this.sfm.componentId.value,this.sfm.type.value);
@@ -315,46 +336,47 @@ this.loadTemplateTree('Default');
     const tableName = 'tblShipComponents';
     const pk = row.shipComponentId.toString();
 
-    this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
-      if (!logs || logs.length === 0) {
-        this.swal.info("No history found for this record.");
-        return;
-      }
-
-      let totalRelated = 0;
-      logs.forEach(log => {
-        if (log.relatedRecordsCount > 0) {
-          totalRelated += log.relatedRecordsCount;
+    this.centralAuditLogService
+      .getRecordHistory(tableName, pk)
+      .subscribe((logs: any[]) => {
+        if (!logs || logs.length === 0) {
+          this.swal.info('No history found for this record.');
+          return;
         }
+
+        let totalRelated = 0;
+        logs.forEach((log) => {
+          if (log.relatedRecordsCount > 0) {
+            totalRelated += log.relatedRecordsCount;
+          }
+        });
+
+        const groupData = {
+          tableName: logs[0].tableName || tableName,
+          primaryKey: pk,
+          recordName: logs[0].recordName || pk,
+          latestOperation: logs[0].operation,
+          latestUser: logs[0].userName,
+          lastChangeDate: logs[0].changedDate,
+          totalChanges: logs.length,
+
+          totalRelatedCount: totalRelated,
+
+          history: logs,
+        };
+
+        this.dialog.open(CommonHistoryPopupComponentComponent, {
+          showHeader: false,
+          width: '90%',
+          styleClass: 'outside-scroll-dialog',
+          contentStyle: { overflow: 'auto', padding: '0' },
+          baseZIndex: 10000,
+          dismissableMask: true,
+          data: {
+            auditGroupData: groupData,
+          },
+        });
       });
-
-      const groupData = {
-        tableName: logs[0].tableName || tableName,
-        primaryKey: pk,
-        recordName: logs[0].recordName || pk,
-        latestOperation: logs[0].operation,
-        latestUser: logs[0].userName,
-        lastChangeDate: logs[0].changedDate,
-        totalChanges: logs.length,
-
-        totalRelatedCount: totalRelated,
-
-        history: logs
-      };
-
-      this.dialog.open(CommonHistoryPopupComponentComponent, {
-        showHeader: false,
-        width: '90%',
-        styleClass: 'outside-scroll-dialog',
-        contentStyle: { "overflow": "auto", "padding": "0" },
-        baseZIndex: 10000,
-        dismissableMask: true,
-        data: {
-          auditGroupData: groupData
-        }
-      });
-
-    });
   }
 
   //#region  Hirarchy

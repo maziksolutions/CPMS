@@ -832,6 +832,8 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
         current,
         requested,
         diff,
+        makerName: backendMatch?.makerName || backendMatch?.maker || '-',
+        modelNo: backendMatch?.modelNo || '-',
         linkedJobs: mappedLinkedJobs,
         linkedSpares: backendMatch?.linkedSpares || [],
         isExpanded: false
@@ -839,13 +841,15 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
     });
  
     const pendingCount = items.filter((i: any) => i.diff > 0).length;
-
+    const initialCount = 30;
     return {
       vesselId,
       vesselName: this.getVesselName(vesselId),
       items,
+      visibleCount: initialCount,
+      visibleItems: items.slice(0, initialCount),
       pendingCount: pendingCount,
-      isExpanded: index === 0, 
+      isExpanded: this.selectedVessel.length === 1,
       colorClass: this.getVesselColorClass(index) 
     };
   });
@@ -858,10 +862,30 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
     vesselGroups
   };
 }
-
-toggleVesselCard(vessel: any) {
-  vessel.isExpanded = !vessel.isExpanded;
+trackByItem(index: number, item: any): number {
+  return item.macComponentId;
 }
+toggleComponentRow(item: any) {
+    item.isExpanded = !item.isExpanded;
+  }
+
+toggleVesselCard(v: any) {
+    v.isExpanded = !v.isExpanded;
+    if (v.isExpanded) {
+      v.visibleCount = 30;
+      v.visibleItems = v.items.slice(0, 30); 
+    }
+  }
+
+  onVesselTableScroll(event: any, v: any) {
+    const el = event.target;
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 80) {
+      if (v.visibleCount < v.items.length) {
+        v.visibleCount = Math.min(v.visibleCount + 40, v.items.length);
+        v.visibleItems = v.items.slice(0, v.visibleCount);
+      }
+    }
+  }
  
 getVesselName(vesselId: number): string {
   const v = (this.vessels || []).find((x: any) =>
