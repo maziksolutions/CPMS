@@ -42,7 +42,7 @@ $('#shipSpare').addClass('active');
 this.shipSpareForm = this.fb.group({
       shipSpareId: [0],
       vesselId: [this.VesselId],
-      macSpareId: [0],
+      macSpareId: [0,, [Validators.required]],
       spareId: [''],
       inventoryCode: [''],
       inventoryName: ['', [Validators.required]],
@@ -213,7 +213,7 @@ this.vesselLevelService.GetShipSparebyid(id)
           this.otherfrm.patchValue(response.data);
           this.spareName = this.shipSpareForm.controls.inventoryName.value;
           this.pkey = response.data.shipSpareId;
-          this.fm.spareAssemblyName.setValue(response.data.spareAssemblyLibrary.spareAssembly);
+          this.fm.spareAssemblyName.setValue(response.data.spareAssemblyLibrary?.spareAssembly);
             this.cancelEditComponent();
         }
         this.ngxUiLoaderService.stop();

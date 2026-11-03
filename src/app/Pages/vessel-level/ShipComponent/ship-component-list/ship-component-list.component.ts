@@ -289,7 +289,19 @@ this.loadTemplateTree('Default');
     this.sfm.keyword.setValue('');
     this.applyFilter();
   }
+ onChangePage(event: PaginatorState) {
+        this.first = event.first ?? 0;
+      }
+      onPageChange(event: any) {
+    if (event == undefined) {
 
+    }
+    else {
+      this.rows = event.rows;
+      this.pageNumber = event.page;
+       this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
+    }
+  }
   generateExcel() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
