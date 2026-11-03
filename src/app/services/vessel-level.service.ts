@@ -33,7 +33,7 @@ getSourceCounter(vesselId): Observable<any> {
 
 
 GetShipComponent(formData): Observable<any> {
-    return this.httpClient.get<any[]>(`${this.linkurl}filterShipComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}`, httpOptions);
+    return this.httpClient.get<any[]>(`${this.linkurl}filterShipComponent?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}&VesselId=${formData.vesselId}&Type=${formData.type}&ComponentId=${formData.componentId}`, httpOptions);
   }
  ArchiveShipComponent(pmsgroup: any[]): Observable<string> {
     return this.httpClient.post<string>(`${this.linkurl}archiveShipComponent/`, pmsgroup, httpOptions);

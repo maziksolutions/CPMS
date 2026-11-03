@@ -60,7 +60,91 @@
 <div class="card mb-3">
 
   <div class="card-body">
-    <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
+
+<div class="row g-0">
+  <p-splitter [panelSizes]="[25,70]" styleClass="mb-5">
+    <ng-template pTemplate>
+<div class="col flex align-items-center justify-content-center overflow-auto border">
+        <div id="Div1">
+          <div class="card overflow-hidden">
+            <div class="card-body">
+              <!-- <input *ngIf="this.sfm.types.value=='Hierarchy'" type="text"  [(ngModel)]="searchString"  placeholder="Search hierarchy" class="form-control form-small"> -->
+              <div class="border border-1 scrollbar viewArea2">
+                <p-treeTable #tt id="treeTable" [value]="dataSourceTree" class="w-full md:w-30rem expand-tree"
+  selectionMode="multiple" [globalFilterFields]="['groupName']" [style]="{'overflow-anchor': 'none'}">
+  
+  <ng-template pTemplate="caption" >
+    <div class="flex justify-content-end align-items-center ">
+      <div class="input-group">
+        <input type="text" pInputText placeholder="Search hierarchy" class="form-control treeDataClear"
+          (input)="tt.filterGlobal($any($event.target).value, 'contains')" />
+        <button id="btnClearHierarchy" class="btn btn-primary form-small m-r-5"
+          style="border-top-left-radius: 0; border-bottom-left-radius: 0px" type="button"
+          data-bs-toggle="tooltip" (click)="tt.filterGlobal('', 'contains'); CrearHierarchy()"
+          data-bs-placement="top" pTooltip="Clear Search hierarchy" tooltipPosition="bottom"
+          aria-label=""><i class="fa fa-solid fa-eraser"></i></button>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-node let-rowData="rowData">
+    <tr [ttRow]="node">
+      <td style="margin: 2px; padding: 2px;" (click)="activeNode = node"
+        [ngClass]="{ 'active-node': activeNode === node}">
+        
+        <ng-container>
+          <!-- PrimeNG Toggler: Yeh har level (1, 2, 3, 4...) par apne aap indentation aur arrow dega -->
+          <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
+        </ng-container>
+
+        <!-- 1. Group / SubGroup Jiske Andar Children Hain (Solid Folder Icon) -->
+        <span *ngIf="rowData.type=='Group' && node.node?.children?.length > 0">
+          <a style="cursor: pointer;" (click)="loadData(0,rowData.groupId,'group')"
+             pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+            <i class="fa fa-folder m-r-5" aria-hidden="true"></i>
+            {{rowData.groupName}}
+          </a>
+        </span>
+
+        <!-- 2. Group / SubGroup Jiske Andar Koi Child Nahi Hai (Outline Folder Icon) -->
+        <span *ngIf="rowData.type=='Group' && (!node.node?.children || node.node?.children?.length <= 0)">
+          <a style="cursor: pointer;" (click)="loadData(0,rowData.groupId,'group')"
+             pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+            <i class="far fa-folder m-r-5" aria-hidden="true"></i>
+            {{rowData.groupName}}
+          </a>
+        </span>
+
+        <!-- 3. Component / SubComponent Jiske Andar Aur SubComponents Hain (Bars Icon) -->
+        <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && node.node?.children?.length > 0"
+          (click)="loadData(0,rowData.groupId,'component')" 
+          pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+          <i class="fa fa-bars m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
+          {{rowData.groupName}}
+        </a>
+
+        <!-- 4. Leaf Component / SubComponent (Sabse Aakhiri Level - Cog/Gear Icon) -->
+        <a style="cursor: pointer;" *ngIf="rowData.type=='Component' && (!node.node?.children || node.node?.children?.length <= 0)"
+          (click)="loadData(0,rowData.groupId,'component')"
+          pTooltip="{{rowData.groupName}}" tooltipPosition="bottom">
+          <i class="fa fa-cog m-r-5" style="color: #6279a5;" aria-hidden="true"></i>
+          {{rowData.groupName}}
+        </a>
+
+      </td>
+    </tr>
+  </ng-template>
+</p-treeTable>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate>
+      <div class="col flex align-items-center justify-content-center overflow-auto border">
+<p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 335px)"
       dataKey="shipComponentId" [resizableColumns]="true" [rows]="200" responsiveLayout="stack"
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
 
@@ -161,5 +245,11 @@
         currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
         [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
     </div>
+    </div>
+    </ng-template>
+  </p-splitter>
+</div>
+
+    
   </div>
 </div>

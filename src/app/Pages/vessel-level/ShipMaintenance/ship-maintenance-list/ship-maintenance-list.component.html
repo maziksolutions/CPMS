@@ -111,6 +111,13 @@
               <p-sortIcon field="isCritical"></p-sortIcon>
             </div>
           </th>
+          <th pSortableColumn="linkedVessels" pResizableColumn>
+  <div class="p-d-flex p-jc-between p-ai-center">
+    With Linked Vessels
+    <p-columnFilter type="text" field="linkedVessels" display="menu"></p-columnFilter>
+    <p-sortIcon field="linkedVessels"></p-sortIcon>
+  </div>
+</th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
@@ -142,6 +149,9 @@
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.isCritical==true?'Yes':'No'}}</span>
           </td>
+          <td pTooltip="{{data.linkedVessels}}" tooltipPosition="bottom">
+  <span [ngClass]="{'red':data.isDeleted==true}">{{data.linkedVessels}}</span>
+</td>
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">

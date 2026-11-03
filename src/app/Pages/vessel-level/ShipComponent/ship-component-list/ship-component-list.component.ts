@@ -1,14 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { TreeNode } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
+import { TemplateTree } from 'src/app/Pages/Models/response-model';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
+import { PMSHierarchyService } from 'src/app/services/pmshierarchy.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
@@ -23,15 +27,15 @@ declare let Swal: any, $: any;
 export class ShipComponentListComponent implements OnInit {
   ShipComponentId: any; Id: any; searchForm: FormGroup; selection: any[]; rows: number = 200;
   rights: RightsModel; pageNumber: number = 0; flag; PageTotal: number = 0; dataSource: any[];
-  first: number = 0; VesselId: any; targetLoc: string;
-
+  first: number = 0; VesselId: any; targetLoc: string;public dataSourceTree: any;activeNode: any;activeMaker: any;
+firstGroupId: number;
 
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router: Router,
     private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
     private swal: SwalToastService, private userManagementService: UserManagementService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService,private pmsHierarchyService: PMSHierarchyService,private ngxUiLoaderService: NgxUiLoaderService) { }
 
   ngOnInit(): void {
     $('#shipComponent').addClass('active');
@@ -51,7 +55,9 @@ export class ShipComponentListComponent implements OnInit {
       status: ['0'],
       keyword: [''],
       vesselId: ['0'],
-      excel: ['']
+      excel: [''],
+      componentId:[''],
+      type:['']
     });
 
     if (this.targetLoc == 'Vessel') {
@@ -60,18 +66,20 @@ export class ShipComponentListComponent implements OnInit {
     }
 
     this.loadRights();
-
+this.loadTemplateTree('Default');
     if (this.targetLoc == 'Vessel') {
       this.VesselId = environment.vesselId;
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
-      this.loadData(0);
+      this.loadTemplateTree('Default');
+      this.loadData(0,1,'component');
     }
     else {
       if (localStorage.getItem('searchVessel')) {
         this.searchForm.controls.vesselId.patchValue(JSON.parse(localStorage.getItem('searchVessel') as string));
         this.VesselId = localStorage.getItem('searchVessel');
-        this.loadData(0);
+        
+        this.loadData(0,1,'component');
       }
       else {
         this.VesselId = null;
@@ -120,7 +128,7 @@ export class ShipComponentListComponent implements OnInit {
   }
 
 
-  loadData(status: number) {
+  loadData(status: number,componentId,type) {
     this.selection = [];
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
@@ -137,6 +145,8 @@ export class ShipComponentListComponent implements OnInit {
     this.sfm.pageSize.setValue(this.rows);
     // }
     this.sfm.excel.setValue('False');
+    this.sfm.componentId.setValue(componentId);
+  this.sfm.type.setValue(type);
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
 
     this.vesselLevelService.GetShipComponent(this.searchForm.value)
@@ -190,7 +200,7 @@ export class ShipComponentListComponent implements OnInit {
           this.vesselLevelService.ArchiveShipComponent(numSelected).subscribe(result => {
             this.selection = [];
             this.swal.success(message);
-            this.loadData(this.flag);
+            this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
           })
 
 
@@ -227,7 +237,7 @@ export class ShipComponentListComponent implements OnInit {
           this.vesselLevelService.UnArchiveShipComponent(numSelected).subscribe(result => {
             this.selection = [];
             this.swal.success(message);
-            this.loadData(this.flag);
+            this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
           })
 
         }
@@ -244,7 +254,7 @@ export class ShipComponentListComponent implements OnInit {
     //this.page = 1; 
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(this.flag);
+    this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
   }
   clearSearchInput() {
     this.sfm.keyword.setValue('');
@@ -283,7 +293,7 @@ export class ShipComponentListComponent implements OnInit {
     else {
       this.rows = event.rows;
       this.pageNumber = event.page;
-      this.loadData(this.flag);
+      this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
     }
   }
   getLink(Id) {
@@ -298,7 +308,7 @@ export class ShipComponentListComponent implements OnInit {
   loadDataComponentMasterToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value);
+    this.loadData(value,this.sfm.componentId.value,this.sfm.type.value);
   }
 
   openHistoryPopup(row: any) {
@@ -346,5 +356,116 @@ export class ShipComponentListComponent implements OnInit {
 
     });
   }
+
+  //#region  Hirarchy
+
+ CrearHierarchy() {
+
+    this.activeNode = null;
+    $('.treeDataClear').val('');
+    // this.loadTemplateTree('Default');
+    this.loadData(0,1,'component');
+  }
+ loadTemplateTree(type) {
+ this.ngxUiLoaderService.start();
+    if (type == 'NoCode') {
+      $('#btnHide').hide();
+      $('#btnShow').show();
+      this.pmsHierarchyService.getTemplateTreeNew()
+        .subscribe({
+          next: (data: TemplateTree[]) => {
+            this.activeMaker = data[0]["groupId"];
+            this.searchForm.controls.type.setValue('group');
+            this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
+            this.dataSourceTree = this.transformData(data);
+            this.ngxUiLoaderService.stop();
+          },
+          error: (err) => {
+            console.log(err)
+          }
+        });
+        
+    }
+else {
+     if(this.targetLoc=='Vessel' && (this.VesselId==192 || this.VesselId==159 || this.VesselId==167))
+      {       
+          this.pmsHierarchyService.getTreeData()
+        .subscribe({
+          next: (data: TemplateTree[]) => {
+            this.activeMaker = data[0]["groupId"];
+            this.searchForm.controls.type.setValue('group');
+            this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
+            this.dataSourceTree = this.transformData(data);
+            this.ngxUiLoaderService.stop();
+          },
+          error: (err) => {
+            console.log(err)
+          }
+        });
+}
+else{
+      $('#btnHide').show();
+      $('#btnShow').hide();
+      //this.pmsHierarchyService.getTemplateTreeNew()
+        this.pmsHierarchyService.getTemplateTreeBySPCentral(0)
+        .subscribe({
+          next: (data: TemplateTree[]) => {
+            if (data.length > 0) {
+              this.firstGroupId = data[0]["groupId"];
+              this.activeMaker = data[0]["groupId"];
+
+              this.searchForm.controls.type.setValue('group');
+              this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
+
+              this.dataSourceTree = this.transformData(data);
+
+              this.ngxUiLoaderService.stop();
+            }
+            else {
+              this.ngxUiLoaderService.stop();
+            }
+          },
+          error: err => {
+            console.log(err)
+            this.ngxUiLoaderService.stop();
+          }
+        });
+    }
+   }
+  }
+transformData(data: TemplateTree[]): TreeNode[] {
+  if (!data || !Array.isArray(data)) {
+    return [];
+  }
+
+  return data.map(node => {
+    // Pehle children ko recursively transform karein (Multi-level N-depth tak apne aap jayega)
+    let childNodes: TreeNode[] = [];
+
+    if (node.subGroup) {
+      if (typeof node.subGroup === 'object' && !Array.isArray(node.subGroup)) {
+        childNodes = this.transformData(Object.values(node.subGroup));
+      } else if (Array.isArray(node.subGroup) && node.subGroup.length > 0) {
+        childNodes = this.transformData(node.subGroup);
+      }
+    }
+
+    const treeNode: TreeNode = {
+      label: node.groupName,
+      data: {
+        groupId: node.groupId,
+        type: node.type,
+        groupType: (node as any).groupType, // Optional: 'Group' | 'SubGroup' | 'Component' | 'SubComponent'
+        groupName: node.groupName,
+        subGroup: node.subGroup || [],
+      },
+      children: childNodes // Hamesha array rahega (empty [] ya filled)
+    };
+
+    return treeNode;
+  });
+}
+  //#endregion
+
 
 }

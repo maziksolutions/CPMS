@@ -51,7 +51,7 @@ ngOnInit(): void {
 
 this.spareForm = this.fb.group({
       macSpareId: [0],
-      libSpareId: [''],
+      libSpareId: ['', [Validators.required]],
       inventoryCode: ['', [Validators.required]],
       inventoryName: ['', [Validators.required]],
       libSpareAssemblyId: ['', [Validators.required]],
@@ -198,7 +198,7 @@ UpdateSpareData(id){
           this.spareForm.patchValue(response.data);
           this.inventoryName = this.spareForm.controls.inventoryName.value;
           //  this.fillMaintenanceCode(response.data.libMaintenanceId);
-          this.fm.spareAssemblyName.setValue(response.data.spareAssemblyLibrary.spareAssembly);
+          this.fm.spareAssemblyName.setValue(response.data.spareAssemblyLibrary?.spareAssembly);
           setTimeout(() => {
             this.cancelEditComponent();
           }, 0);

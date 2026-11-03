@@ -58,9 +58,6 @@ $('#shipComponent').addClass('active');
  this.ShipComponentId = atob(this.route.snapshot.paramMap.get('id')!);
     this.VesselId = atob(this.route.snapshot.paramMap.get('vesselId')!);
 
-    console.log('ShipComponentId:', this.ShipComponentId);
-    console.log('VesselId:', this.VesselId);
-
 this.shipComponentForm = this.fb.group({
 shipComponentId: [0],
 macComponentId: [0, [Validators.required]],
