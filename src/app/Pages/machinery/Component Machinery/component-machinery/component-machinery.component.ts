@@ -16,6 +16,7 @@ import { Workbook } from 'exceljs';
 import * as fs from 'file-saver';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { finalize } from 'rxjs/operators';
 
 declare let Swal: any, $: any;
 @Component({
@@ -162,7 +163,8 @@ macComponentId: [0],
       console.log(error);
     })
   }
-loadData(status: number) {
+
+  loadData(status: number) {
     this.selection = [];
     if (this.Id != '0' && localStorage.getItem("searchCompany") != null) {
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchCompany') as string));
@@ -178,13 +180,21 @@ loadData(status: number) {
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
 
     this.machineryService.GetComponentsMachinery(this.searchForm.value)
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
 
-        if (response.total == 0) {
-          this.first = -1;
+          if (response.total == 0) {
+            this.first = -1;
+          }
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
         }
       });
   }

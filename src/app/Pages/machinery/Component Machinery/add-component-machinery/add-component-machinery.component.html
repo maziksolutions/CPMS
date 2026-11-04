@@ -591,11 +591,18 @@
                   (onPageChange)="onPageChangeComp($event)" [rows]="rows" [totalRecords]="this.PageTotal2"
                   [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
-                <p-paginator (onPageChange)="onPageChangeComp($event); onChangePageComponentLink($event)"
+                <!-- <p-paginator (onPageChange)="onPageChangeComp($event); onChangePageComponentLink($event)"
                   [showCurrentPageReport]="true"
                   currentPageReportTemplate="Showing {{this.firstComponentLinked + 1}} to {last} of {totalRecords} entries"
                   [first]="firstComponentLinked" [rows]="rows" [totalRecords]="this.PageTotal2"
-                  [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                  [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
+
+<app-table-paginator
+  [totalRecords]="PageTotal2"
+  [rows]="compRows"
+  [first]="firstComponentLinked"
+  (pageChange)="onPageChangeComp($event)">
+</app-table-paginator>
 
                 <!-- </div> -->
               </div>
@@ -734,11 +741,18 @@
               </p-table>
               <div class="flex justify-content-center">
 
-                <p-paginator (onPageChange)="onPageChangeCompJob($event); onChangePageComponentJobLink($event)"
+                <!-- <p-paginator (onPageChange)="onPageChangeCompJob($event); onChangePageComponentJobLink($event)"
                   [showCurrentPageReport]="true"
                   currentPageReportTemplate="Showing {{this.firstMaintenanceLinked + 1}} to {last} of {totalRecords} entries"
                   [first]="firstMaintenanceLinked" [rows]="maintenanceRows" [totalRecords]="this.PageTotalJob"
-                  [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                  [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
+
+<app-table-paginator
+  [totalRecords]="PageTotalJob"
+  [rows]="maintenanceRows"
+  [first]="firstMaintenanceLinked"
+  (pageChange)="onPageChangeCompJob($event)">
+</app-table-paginator>
 
                 <!-- </div> -->
               </div>

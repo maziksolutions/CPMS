@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { finalize } from 'rxjs';
+import { PageChangeEvent } from 'src/app/Pages/common/pagination/table-paginator/table-paginator.component';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { MachineryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -23,6 +25,9 @@ declare let $, Swal: any;
   providers: [DialogService]
 })
 export class AddComponentMachineryComponent implements OnInit {
+compRows: number = 200;
+compPageNumber: number = 0;
+
   ComponentId: any; componentForm: FormGroup; componentName: any; isMultiSelectDisable: boolean;IsChildComponentDisable: boolean;
   rights: RightsModel; componentLibraries: any[]; makers: any[]; counterComponents: any[];
   componentSearchForm: FormGroup; rows: number = 200; pageNumber: number = 0; firstComponentLinked: number = 0;
@@ -109,7 +114,8 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
     });
     this.componentSearchForm = this.fb.group({
       pageNumber: [''],
-      pageSize: [this.rows],
+      // pageSize: [this.rows],
+      pageSize: [this.compRows], 
       status: ['0'],
       keyword: [''],
       excel: [''],
@@ -471,24 +477,31 @@ if(this.ComponentId==0){
   }
 
   loadComponentLink(status) {
+    debugger;
     this.selection = [];
-    this.csfm.pageNumber.setValue(this.pageNumber);
-    this.csfm.pageSize.setValue(this.rows);
+    // this.csfm.pageNumber.setValue(this.pageNumber);
+    // this.csfm.pageSize.setValue(this.rows);
+    this.csfm.pageNumber.setValue(this.compPageNumber);
+this.csfm.pageSize.setValue(this.compRows);
     this.csfm.excel.setValue('False');
+    this.loader.start('comp');
     this.machineryService.GetComponentMachineryLinksByDTO(this.componentSearchForm.value)
-      .subscribe((response) => {
+      .pipe(finalize(() => this.loader.stop('comp')))
+      .subscribe({
+      next: (response) => {
         this.componentFlag = status;
         this.dataSource = response.data;
         this.PageTotal2 = response.total;
-
         if (response.total == 0) {
-          this.firstComponentLinked = -1;
+          this.firstComponentLinked = 0;                // was -1
         }
       },
-        (error) => {
-          console.log(error);
-        })
-  }
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal2 = 0;
+      }
+    });
+}
 
   applyComponentLinksFilter() {
     this.page = 1; this.pageNumber = 0;
@@ -710,19 +723,28 @@ if(this.ComponentId==0){
     this.CompLinkForm.controls.componentMachineryLinkId.setValue(0);
   }
 
-  onPageChangeComp(event: any) {
-    if (event == undefined) {
+  onPageChangeComp(event: PageChangeEvent) {
+  if (event == undefined) return;
+  this.firstComponentLinked = event.first;   // moved here from onChangePageComponentLink
+   this.compRows = event.rows;              // not this.rows
+  this.compPageNumber = event.page;        // not this.pageNumber
+  this.loadComponentLink(this.componentFlag);
+}
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadComponentLink(this.componentFlag);
-    }
-  }
-  onChangePageComponentLink(event: PaginatorState) {
-    this.firstComponentLinked = event.first ?? 0;
-  }
+  // onPageChangeComp(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadComponentLink(this.componentFlag);
+  //   }
+  // }
+
+  // onChangePageComponentLink(event: PaginatorState) {
+  //   this.firstComponentLinked = event.first ?? 0;
+  // }
 
   //#endregion
 
@@ -741,34 +763,51 @@ if(this.ComponentId==0){
     this.msfm.pageNumber.setValue(this.maintenancePageNumber);
     this.msfm.pageSize.setValue(this.maintenanceRows);
     this.csfm.excel.setValue('False');
+    this.loader.start('job');
     this.machineryService.GetComponentJobMachineryLinks(this.maintenanceSearchForm.value)
-      .subscribe((response) => {
+    .pipe(finalize(() => this.loader.stop('job')))
+      .subscribe({
+      next: (response) => {
         this.jobFlag = status;
         this.jobDataSource = response.data;
         this.PageTotalJob = response.total;
 
         if (response.total == 0) {
-          this.firstMaintenanceLinked = -1;
+          // this.firstMaintenanceLinked = -1;
+          this.firstMaintenanceLinked = 0;  
         }
       },
-        (error) => {
-          console.log(error);
-        })
+        error: (error) => {
+        console.log(error);
+        this.jobDataSource = [];
+        this.PageTotalJob = 0;
+      }
+    });
+}
+
+  onPageChangeCompJob(event: PageChangeEvent) {
+    debugger;
+      console.log('job paginator', event);
+  if (event == undefined) return;
+  this.firstMaintenanceLinked = event.first;     // moved here
+  this.maintenanceRows = event.rows;
+  this.maintenancePageNumber = event.page;
+  this.loadJobLink(this.jobFlag);
   }
 
-  onPageChangeCompJob(event: any) {
-    if (event == undefined) {
+  // onPageChangeCompJob(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.maintenanceRows = event.rows;
-      this.maintenancePageNumber = event.page;
-      this.loadJobLink(this.jobFlag);
-    }
-  }
-  onChangePageComponentJobLink(event: PaginatorState) {
-    this.firstMaintenanceLinked = event.first ?? 0;
-  }
+  //   }
+  //   else {
+  //     this.maintenanceRows = event.rows;
+  //     this.maintenancePageNumber = event.page;
+  //     this.loadJobLink(this.jobFlag);
+  //   }
+  // }
+  // onChangePageComponentJobLink(event: PaginatorState) {
+  //   this.firstMaintenanceLinked = event.first ?? 0;
+  // }
 
 
 

@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
 import { ExportExcelService } from 'src/app/services/export-excel.service';
@@ -15,13 +16,15 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-ship-maintenance',
   templateUrl: './add-ship-maintenance.component.html',
   styleUrls: ['./add-ship-maintenance.component.css']
 })
-export class AddShipMaintenanceComponent implements OnInit{
+export class AddShipMaintenanceComponent extends PaginatedListBase implements OnInit{
 ShipMaintenanceId:any;VesselId:any;shipMaintenanceForm: FormGroup;jobcategorylist:any[];
 isMultiSelectDisable: boolean;jobName:string;VesselName:string;pkey: number = 0; Inactivetoggle: boolean = false; Criticaltoggle: boolean = false;selectSafetyProc: string[] = [];safetyProcedureData: any;
 frequencytype: any;alternatefrequencytype: any; rights: RightsModel;jobTypes:any[];jobGroups:any[];operationalProcData: any;procedureReferenceData:any;documentReferenceData:any;
@@ -32,11 +35,17 @@ dropdownDocumentReferenceSetting: { singleSelection: boolean; idField: string; t
   selectedSafetyProc: string[] = [];selectedOperationalProc: string[] = [];selectedDocumentReference: string[] = []; selectedProcedureReference: string[] = [];selectProcedureReference: string[] = [];selectOperationalProc: string[] = [];  selectDocumentReference: string[] = [];responsibilities:any[];alternatefrequencywps = 0;jobCode:any;page: number = 1;  flagComp: any;componentdataSource: any[];
 alternatefrequency: number = 0;nonrfvalue = 0;nonRoutinelimit = 0;frequencywps = 0;frequency: number = 0;
 nonrvalue = 0;windowperiodstart: any;windowperiodend: any;nonroutinevalue: any; PermitToWork: boolean = false;
-InitialFrequency: boolean = false;UnitBased: boolean = false;ConditionBased: boolean = false;AsRequired: boolean = false;maintenanceMachineries:any[];IsChildMaintenanceDisable: boolean;PageTotal: number=0;
-searchForm: FormGroup;  rows: number = 200;pageNumber: number = 0;CompanyApproval: boolean = false;
+InitialFrequency: boolean = false;UnitBased: boolean = false;ConditionBased: boolean = false;AsRequired: boolean = false;maintenanceMachineries:any[];IsChildMaintenanceDisable: boolean;
+searchForm: FormGroup;  CompanyApproval: boolean = false;
  checksfrm: FormGroup;RiskAssesment: boolean = false;SafetyChecklist: boolean = false;TechForm: boolean = false;
 IsPhotoMandatory: boolean = false; MOC: boolean = false; Task: boolean = false;
-constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) { }
+
+// pageNumber: number = 0; rows: number = 200; PageTotal: number=0;
+
+constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router,private swal: SwalToastService,  private ngxUiLoaderService: NgxUiLoaderService,private vesselLevelService: VesselLevelService,private userManagementService: UserManagementService,private typemasterservice: TypemasterService, private unitmasterService: UnitmasterService,private libraryService:LibraryService,private machineryService: MachineryService,private vesselManagementService: VesselManagementService,) 
+{
+  super();
+ }
 
 ngOnDestroy() {
     $('#shipMaintenance').removeClass('active');
@@ -403,6 +412,7 @@ loadJobTypes() {
           console.log(error);
         })
   }
+
  loadJobGroups() {
     this.unitmasterService.getJobGroups(0)
       .subscribe((response) => {
@@ -841,28 +851,35 @@ this.machineryService.GetMaintenanceMachineryById(id)
   }
 
   loadmaintenanceJobLink(status) {
+    this.flag = status;
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows)
+    this.ngxUiLoaderService.start();
     this.vesselLevelService.getShipcomponentlinkss(this.searchForm.value)
-      .subscribe((response) => {
-        this.flagComp = status;
-        this.componentdataSource = response.data;
-        this.PageTotal = response.total;
-      },
-        (error) => {
+      .pipe(finalize(() => this.ngxUiLoaderService.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flagComp = status;
+          this.componentdataSource = response.data;
+          this.PageTotal = response.total;
+        },
+        error: (error) => {
           console.log(error);
-        })
+          this.componentdataSource = [];
+          this.PageTotal = 0;
+        }
+      });
   }
- onPageChange(event: any) {
-    if (event == undefined) {
+//  onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadmaintenanceJobLink(this.flagComp);
-    }
-  }
+//     }
+//     else {
+//       this.rows = event.rows;
+//       this.pageNumber = event.page;
+//       this.loadmaintenanceJobLink(this.flagComp);
+//     }
+//   }
 
 //#endregion
 
@@ -924,4 +941,8 @@ getVesselDetails() {
           console.log(error);
         })
   }
+
+  loadData(flag?: any) {
+  this.loadmaintenanceJobLink(flag); // the real method name that fills componentdataSource
+}
 }

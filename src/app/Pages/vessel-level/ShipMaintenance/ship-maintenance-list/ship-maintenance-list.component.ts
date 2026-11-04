@@ -14,6 +14,9 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { environment } from 'src/environments/environment';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-ship-maintenance-list',
@@ -41,6 +44,7 @@ export class ShipMaintenanceListComponent
     private swal: SwalToastService,
     private userManagementService: UserManagementService,
     private centralAuditLogService: CentralAuditLogService,
+    private loader: NgxUiLoaderService
   ) {
     super(); //Normalization Pagination Gurmani
   }
@@ -124,6 +128,7 @@ export class ShipMaintenanceListComponent
   }
 
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
@@ -139,18 +144,27 @@ export class ShipMaintenanceListComponent
 
     this.vesselLevelService
       .GetShipMaintenance(this.searchForm.value)
-      .subscribe((response) => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
 
-        if (response.total == 0) {
-          // this.first = -1;
-          this.first = 0; //This Is For Normalization Pagination Gurmani
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
+          }
+        },
+        error: (error) => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+
         }
       });
   }
-
+  
   routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
       this.swal.error('Please select the Ship then click on add button');

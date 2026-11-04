@@ -12,10 +12,10 @@ import { UserManagementService } from 'src/app/services/user-management.service'
 import { Keys } from '../../Shared/localKeys';
 import { RightsModel } from '../../Models/page-rights';
 import { LibraryNavEnum, moduleEnum } from '../../Shared/rights-enum';
-import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+import { finalize } from 'rxjs/operators';
 
 declare let Swal, $: any;
 @Component({
@@ -96,22 +96,31 @@ export class SpareLibraryComponent extends PaginatedListBase implements OnInit {
   }
 
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     this.libraryService.getSpares(this.searchForm.value)
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          // this.first = -1;
-          this.first = 0; //This Is For Normalization Pagination Gurmani
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
 
+          }
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
         }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
 

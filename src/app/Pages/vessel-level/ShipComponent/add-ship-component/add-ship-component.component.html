@@ -691,10 +691,15 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                  <p-paginator [showCurrentPageReport]="true"
+                  <!-- <p-paginator [showCurrentPageReport]="true"
                     currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal2}} entries"
                     (onPageChange)="onPageChangeJob($event)" [rows]="rows" [totalRecords]="this.PageTotal2"
-                    [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                    [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                    <app-table-paginator
+  [totalRecords]="PageTotal2" [rows]="rows" [first]="firstJob"
+  (pageChange)="onPageChangeJob($event)">
+</app-table-paginator>
                 </div>
               </div>
             </div>
@@ -844,10 +849,16 @@
                   </ng-template>
                 </p-table>
                 <div class="flex justify-content-center">
-                  <p-paginator [showCurrentPageReport]="true"
+                  <!-- <p-paginator [showCurrentPageReport]="true"
                     currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotalSpare}} entries"
                     (onPageChange)="onPageChangeSpare($event)" [rows]="spareRows" [totalRecords]="this.PageTotalSpare"
-                    [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
+                    [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+
+                    <!-- Spares -->
+<app-table-paginator
+  [totalRecords]="PageTotalSpare" [rows]="spareRows" [first]="firstSpare"
+  (pageChange)="onPageChangeSpare($event)">
+</app-table-paginator>
                 </div>
               </div>
             </div>
@@ -948,8 +959,13 @@
                     </ng-template>
                   </p-table>
                   <div class="flex justify-content-center">
-                    <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.TotalPageComp}} entries" (onPageChange)="onPageChangeComp($event)" [rows]="rows"  [totalRecords]="this.TotalPageComp" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
-                </div>
+                    <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.TotalPageComp}} entries" (onPageChange)="onPageChangeComp($event)" [rows]="rows"  [totalRecords]="this.TotalPageComp" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+               
+                    <app-table-paginator
+  [totalRecords]="TotalPageComp" [rows]="compRows" [first]="firstComp"
+  (pageChange)="onPageChangeComp($event)">
+</app-table-paginator>
+                  </div>
                       </div>
         
                     </div> 

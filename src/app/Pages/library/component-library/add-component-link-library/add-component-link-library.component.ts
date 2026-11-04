@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { LibraryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -11,6 +12,7 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { LibraryService } from 'src/app/services/library.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { finalize } from 'rxjs/operators';
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-component-link-library',
@@ -18,15 +20,19 @@ declare let Swal, $: any;
   styleUrls: ['./add-component-link-library.component.css'],
      providers: [DialogService]
 })
-export class AddComponentLinkLibraryComponent  implements OnInit{
-searchForm: FormGroup;rows: number = 200;pageNumber: number = 0;first: number = 0;
-selection:any[];flag;dataSource:any[];PageTotal: any;rights:RightsModel;selectedIndex: any;
+export class AddComponentLinkLibraryComponent extends PaginatedListBase implements OnInit{
+  // rows: number = 200;pageNumber: number = 0;first: number = 0; flag; PageTotal: any;
+searchForm: FormGroup;
+selection:any[];dataSource:any[];rights:RightsModel;selectedIndex: any;
 ComponentId:any;ComponentName:any;CompLinkForm: FormGroup;selectionComp: any[];
 pageComp: number = 200;pageNumberComp: number = 0;dataSourceComp:any[];totalcomp: number=0;
 simplesearchForm: FormGroup;firstSearch: number = 0;
 constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private libraryService: LibraryService, private swal: SwalToastService,private router:Router,private route: ActivatedRoute,
-    public dialog: DialogService, private loader: NgxUiLoaderService,private userManagementService: UserManagementService,) { }
+    public dialog: DialogService, private loader: NgxUiLoaderService,private userManagementService: UserManagementService,) 
+    { 
+      super();
+    }
 ngOnDestroy() {
     $('#componentLibrary').removeClass('active');
   }
@@ -95,20 +101,28 @@ loadComponentLibraryToStatus(value: number) {
     this.loadData(value); 
   }
 
-loadData(status: number){
-  this.selection=[];
-      this.ssfm.pageNumber.setValue(this.pageNumber);
-      this.ssfm.pageSize.setValue(this.rows);
-      this.ssfm.excel.setValue('False');
-      this.libraryService.getComponentLinkLibrary(this.simplesearchForm.value)
-        .subscribe(response => {
-          this.flag = status;
-          this.dataSource = response.data;
-          this.PageTotal = response.total;
-           if (response.total == 0) {
-          this.first = -1;
+loadData(status: number) {
+  this.selection = [];
+  this.ssfm.pageNumber.setValue(this.pageNumber);
+  this.ssfm.pageSize.setValue(this.rows);
+  this.ssfm.excel.setValue('False');
+  this.loader.start();
+  this.libraryService.getComponentLinkLibrary(this.simplesearchForm.value)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
+        this.flag = status;
+        this.dataSource = response.data;
+        this.PageTotal = response.total;
+        if (response.total == 0) {
+          this.first = 0;
         }
-        });
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
 }
 applyFilter() {
     //  this.page = 1; 
@@ -205,19 +219,19 @@ DeleteData() {
     })
     this.exportExcelService.exportAsExcelFile(data, 'Component Link Library', 'Component Link Library');
   }
-onPageChange(event: any) {
-    if (event == undefined) {
+// onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
-    }
-}
- onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+//     }
+//     else {
+//     this.rows =  event.rows;
+//     this.pageNumber =  event.page;
+//     this.loadData(this.flag);
+//     }
+// }
+//  onChangePage(event: PaginatorState) {
+//     this.first = event.first ?? 0;
+//   }
 
 getComponentName(id) {
       this.libraryService.getComponentLibraryById(id)
@@ -233,16 +247,26 @@ getComponentName(id) {
 
 // ----------------
 
-onPageChangeSearch(event: any) {
-    if (event == undefined) {
+// onPageChangeSearch(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-    this.pageComp =  event.rows;
-    this.pageNumberComp =  event.page;
-    this.loadComponentList();
-    }
+//     }
+//     else {
+//     this.pageComp =  event.rows;
+//     this.pageNumberComp =  event.page;
+//     this.loadComponentList();
+//     }
+// }
+onPageChangeSearch(event: any) {
+  if (event == undefined) {
+    return;
+  }
+  this.firstSearch = event.first;      // add this line
+  this.pageComp = event.rows;
+  this.pageNumberComp = event.page;
+  this.loadComponentList();
 }
+
  onChangePageSearch(event: PaginatorState) {
     this.firstSearch = event.first ?? 0;
   }
@@ -252,40 +276,77 @@ filteredData() {
     this.loadComponentList();
   }
 
- loadComponentList() {
-// if(this.sfm.keyword.value=='' || this.sfm.keyword.value==null){
-// this.totalcomp = 0;
-// this.dataSourceComp = [];
-// return;
-// }
-    this.sfm.pageNumber.setValue(this.pageNumberComp);
-    this.sfm.pageSize.setValue(this.pageComp);
-    this.libraryService.getComponentLibrary(this.searchForm.getRawValue())
-      .subscribe((response) => {
+//  loadComponentList() {
+// // if(this.sfm.keyword.value=='' || this.sfm.keyword.value==null){
+// // this.totalcomp = 0;
+// // this.dataSourceComp = [];
+// // return;
+// // }
+//     this.sfm.pageNumber.setValue(this.pageNumberComp);
+//     this.sfm.pageSize.setValue(this.pageComp);
+//     this.loader.start();
+//     this.libraryService.getComponentLibrary(this.searchForm.getRawValue())
+//     .pipe(
+//       finalize(() => {
+//         this.loader.stop();
+//       })
+//     )
+//       .subscribe((response) => {
+//         if (response.status) {
+//           this.dataSourceComp = response.data.filter(x => {
+//           // check if already exists in this.dataSource
+//           const exists = this.dataSource.some(
+//             y => y.childLibComponentId === x.libComponentId
+//           );
+
+//           return x.libComponentId != this.ComponentId && !exists;
+//         });
+//         this.totalcomp = this.dataSourceComp.length;
+
+//  if (this.totalcomp == 0) {
+//           this.firstSearch = -1;
+//         }
+//         }
+//         else {
+
+//           this.dataSourceComp = [];
+//         }
+//       },
+//         (error) => {
+
+//         });
+//   }
+
+loadComponentList() {
+  this.sfm.pageNumber.setValue(this.pageNumberComp);
+  this.sfm.pageSize.setValue(this.pageComp);
+  this.loader.start();
+  this.libraryService.getComponentLibrary(this.searchForm.getRawValue())
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
         if (response.status) {
           this.dataSourceComp = response.data.filter(x => {
-          // check if already exists in this.dataSource
-          const exists = this.dataSource.some(
-            y => y.childLibComponentId === x.libComponentId
-          );
-
-          return x.libComponentId != this.ComponentId && !exists;
-        });
-        this.totalcomp = this.dataSourceComp.length;
-
- if (this.totalcomp == 0) {
-          this.firstSearch = -1;
-        }
-        }
-        else {
-
+            const exists = this.dataSource.some(
+              y => y.childLibComponentId === x.libComponentId
+            );
+            return x.libComponentId != this.ComponentId && !exists;
+          });
+          this.totalcomp = response.total;   // server total
+          if (this.totalcomp == 0) {
+            this.firstSearch = 0;
+          }
+        } else {
           this.dataSourceComp = [];
+          this.totalcomp = 0;
         }
       },
-        (error) => {
-
-        });
-  }
+      error: () => {
+        this.dataSourceComp = [];
+        this.totalcomp = 0;
+      }
+    });
+}
 
 
 clearSearchInputComp() {

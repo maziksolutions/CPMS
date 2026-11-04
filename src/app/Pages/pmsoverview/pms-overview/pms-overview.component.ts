@@ -21,6 +21,7 @@ import { saveAs } from 'file-saver';
 import { DialogService } from 'primeng/dynamicdialog';
 import { MaintenanceDetailsComponent } from '../maintenance-details/maintenance-details.component';
 declare let  Swal, $: any;
+
 @Component({
   selector: 'app-pms-overview',
   templateUrl: './pms-overview.component.html',

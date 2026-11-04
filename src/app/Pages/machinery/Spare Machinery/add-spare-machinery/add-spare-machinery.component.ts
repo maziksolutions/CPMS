@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { DialogService } from 'primeng/dynamicdialog';
+import { finalize, pipe } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { MachineryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -306,7 +307,9 @@ this.libraryService.getSpareLibraryById(id)
     this.cfm.pageSize.setValue(this.rows);
     // this.pageSize = this.cfm.pageSize.value;
     this.cfm.macSpareId.setValue(this.MacSpareId);
+    this.loader.start();
     this.machineryService.GetComponentSpareLinkMachinery(this.componentSearchForm.getRawValue())
+    .pipe(finalize(() => this.loader.stop()))
       .subscribe(response => {
         // this.inventoryName = this.fm.inventoryName.value;
         this.dataSource = response.data;

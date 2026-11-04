@@ -150,9 +150,16 @@
                 </ng-template>
     </p-table>
     <div class="flex justify-content-center">
-                 <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
-        currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
-        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                 <!-- <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+        currentPageReportTemplate="d {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
+        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
+
+        <app-table-paginator
+  [totalRecords]="PageTotal"
+  [rows]="rows"
+  [first]="first"
+  (pageChange)="onPageChange($event)">
+</app-table-paginator>
         </div>
     </div>
 </div>
@@ -271,9 +278,16 @@
                 </p-table>
 
  <div class="flex justify-content-center">
-                 <p-paginator (onPageChange)="onPageChangeSearch($event); onChangePageSearch($event)" [showCurrentPageReport]="true"
+                 <!-- <p-paginator (onPageChange)="onPageChangeSearch($event); onChangePageSearch($event)" [showCurrentPageReport]="true"
         currentPageReportTemplate="Showing {{this.firstSearch + 1}} to {last} of {totalRecords} entries" [first]="firstSearch"
-        [rows]="pageComp" [totalRecords]="this.totalcomp" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+        [rows]="pageComp" [totalRecords]="this.totalcomp" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
+
+        <app-table-paginator
+  [totalRecords]="totalcomp"
+  [rows]="pageComp"
+  [first]="firstSearch"
+  (pageChange)="onPageChangeSearch($event)">
+</app-table-paginator>
         </div>
               </div>
             </div>

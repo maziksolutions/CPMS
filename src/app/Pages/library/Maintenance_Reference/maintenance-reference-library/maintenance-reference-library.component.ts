@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
-import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
@@ -14,6 +13,8 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base'; //Normalization Pagination Gurmani
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
 
 declare let Swal,$: any;
 @Component({
@@ -32,6 +33,7 @@ export class MaintenanceReferenceLibraryComponent extends PaginatedListBase impl
 
 constructor(private fb: FormBuilder, public dialog: DialogService, private router: Router, private userManagementService: UserManagementService,
             private exportExcelService: ExportExcelService,private swal: SwalToastService, private route: ActivatedRoute,private libraryService: LibraryService,
+            private loader: NgxUiLoaderService,
             private centralAuditLogService: CentralAuditLogService) 
             {
               super(); //Normalization Pagination Gurmani
@@ -87,11 +89,11 @@ loadRights() {
       console.log(error);
     })
   }
-loadData(status: number) {
+  
+  loadData(status: number) {
+    this.loader.start();
     this.selection = [];
-
     if (this.Id != '0') {
-
       this.searchForm.patchValue(JSON.parse(localStorage.getItem('searchData') as string));
       this.pageNumber = this.sfm.pageNumber.value;
       this.rows = this.sfm.pageSize.value;
@@ -105,17 +107,26 @@ loadData(status: number) {
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
     this.libraryService.getMaintenanceReferencess(this.searchForm.value)
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        if (response.total == 0) {
-          // this.first = -1;
-             this.first = 0; //This Is For Normalization Pagination Gurmani
-        }
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
+          }
 
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+        }
       });
   }
+
   DeleteData() {
     var message = ""
     var title = "";
