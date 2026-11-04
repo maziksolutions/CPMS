@@ -42,6 +42,7 @@ import { TreeModule } from 'primeng/tree';
 import { TreeTableModule } from 'primeng/treetable';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { UseractivelogComponent } from './useractivelog/useractivelog.component';
+import { FleetMasterComponent } from './fleet-master/fleet-master.component';
 
 
 @NgModule({
@@ -69,7 +70,8 @@ import { UseractivelogComponent } from './useractivelog/useractivelog.component'
     RoleBasedAccessRightsComponent,
     UserBasedAccessRightsComponent,
     DataSyncLogComponent,
-    UseractivelogComponent
+    UseractivelogComponent,
+    FleetMasterComponent
   ],
   imports: [
     CommonModule,

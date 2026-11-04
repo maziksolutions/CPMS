@@ -28,6 +28,7 @@ export class UserManagementService {
 
   baseUrl = environment.apiurl;
   private linkurl = this.baseUrl + 'UserManagement/';
+   private vlinkurl = this.baseUrl + 'VesselManagement/';
   constructor(private httpClient: HttpClient, private router: Router, private jwtHelper: JwtHelperService) { }
 
 
@@ -582,5 +583,9 @@ export class UserManagementService {
 
 
   //#endregion
-
+getUserVesselHierarchy(): Observable<any> {
+  return this.httpClient.get<any>(
+    `${this.vlinkurl}GetUserVesselHierarchy/`
+  );
+}
 }

@@ -129,6 +129,12 @@
                     </div>
                   </a>
                 </li>
+                 <li *ngIf="rights[7]?.viewRight" class="nav-item" id="fleetMasterList" routerLinkActive="active"><a
+                    class="nav-link" routerLink="/administration/fleetMasterList" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text ps-1">Fleet Master</span>
+                    </div>
+                  </a>
+                </li>
                 <li class="nav-item" routerLinkActive="active" id="users"><a class="nav-link active"
                     [routerLink]="['/administration/users/' + getLink(0)]" aria-expanded="false">
                     <div class="d-flex align-items-center"><span class="nav-link-text ps-1">User</span>

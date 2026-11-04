@@ -184,7 +184,48 @@ updateVessel(formData): Observable<any> {
 
   //#endregion
 
+ //#region FleetMaster
+  
+  getAllFleet(formData: any): Observable<any> {
+    return this.httpClient.get<any>(
+      `${this.linkurl}GetAllFleet?PageNumber=${formData.pageNumber}&PageSize=${formData.pageSize}&Status=${formData.status}&KeyWord=${formData.keyword}&Excel=${formData.excel}`,
+      httpOptions
+    ).pipe(catchError(this.handleError));
+  }
+  
+  getFleetById(fleetId: number): Observable<any> {
+    return this.httpClient.get<any>(`${this.linkurl}GetFleetById/${fleetId}`,httpOptions);
+  }
+  
+  SaveUpdateFleet(formData: any): Observable<any> {
+    return this.httpClient.post<any>(this.linkurl + 'SaveUpdateFleet', formData, httpOptions).pipe(catchError(this.handleError));
+  }
+  
+  
+  updateFleet(formData: any): Observable<any> {
+    return this.httpClient.put<any>(this.linkurl + 'UpdateFleet', formData, httpOptions).pipe(catchError(this.handleError));
+  }
+  
+  deleteFleet(fleetId: number, modifiedBy: number): Observable<any> {
+    return this.httpClient.delete<any>(
+      `${this.linkurl}DeleteFleet/${fleetId}?modifiedBy=${modifiedBy}`, httpOptions).pipe(catchError(this.handleError));
+  }
 
+   archiveFleetMaster(data: any[]): Observable<string> {
+      return this.httpClient.post<string>(`${this.linkurl}archiveFleetMaster/`, data, httpOptions);
+    }
+
+    UnArchiveFleetMaster(data: any[]): Observable<string> {
+      return this.httpClient.post<string>(`${this.linkurl}UnArchiveFleetMaster/`, data, httpOptions);
+    }
+
+    getActiveFleetMaster(): Observable<any> {
+        return this.httpClient.get<any>(this.linkurl + 'GetActiveFleetMaster', httpOptions).pipe(
+                 catchError(this.handleError));
+}
+  
+  //#endregion
+  
 
   private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {

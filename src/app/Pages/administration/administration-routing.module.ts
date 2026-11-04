@@ -26,6 +26,7 @@ import { RoleBasedAccessRightsComponent } from './role-based-access-rights/role-
 import { UserBasedAccessRightsComponent } from './user-based-access-rights/user-based-access-rights.component';
 import { DataSyncLogComponent } from './data-sync-log/data-sync-log.component';
 import { UseractivelogComponent } from './useractivelog/useractivelog.component';
+import { FleetMasterComponent } from './fleet-master/fleet-master.component';
 const routes: Routes = [
   {path: '', component: AdministrationLayoutComponent,
   children:[
@@ -54,6 +55,8 @@ const routes: Routes = [
   { path: "userAcess", component: UserBasedAccessRightsComponent,canActivate:[Guard]},
   { path: "dataSynLog", component: DataSyncLogComponent,canActivate:[Guard]},
   { path: "UseractiveLog", component: UseractivelogComponent,canActivate:[Guard]},
+  { path: "fleetMasterList", component: FleetMasterComponent,canActivate:[Guard]},
+  
   ]}
 ];
 

@@ -64,7 +64,8 @@ export enum administrationNavEnum {
   countryMaster = 'countryMaster',
   functionClassifier = 'functionClassifier',
   alert = 'alert',
-  log = 'log'
+  log = 'log',
+  fleetMaster = 'fleetMaster'
 }
 
 export enum userNavEnum {
