@@ -75,7 +75,7 @@ this.loadTemplateTree('Default');
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       this.loadTemplateTree('Default');
-      this.loadData(0,1,'component');
+      this.loadData(0,0,'component');
     }
     else {
       if (localStorage.getItem('searchVessel')) {
@@ -84,7 +84,7 @@ this.loadTemplateTree('Default');
         );
         this.VesselId = localStorage.getItem('searchVessel');
         
-        this.loadData(0,1,'component');
+        this.loadData(0,0,'component');
       }
       else {
         this.VesselId = null;
@@ -398,7 +398,7 @@ this.loadTemplateTree('Default');
     this.activeNode = null;
     $('.treeDataClear').val('');
     // this.loadTemplateTree('Default');
-    this.loadData(0,1,'component');
+    this.loadData(0,0,'component');
   }
  loadTemplateTree(type) {
  this.ngxUiLoaderService.start();

@@ -491,9 +491,10 @@
                                                     <thead style="position: sticky; top: 0; background-color: #f8fafc; z-index: 1;">
                                                         <tr>
                                                             <th style="width: 40px; text-align: center;">
-                                                                <input type="checkbox" class="form-check-input"
-                                                                    style="cursor: pointer;">
-                                                            </th>
+    <input type="checkbox" class="form-check-input" style="cursor: pointer;"
+           [(ngModel)]="item.selectAllJobs" 
+           (change)="toggleAllJobs(item, $event)">
+</th>
                                                             <th style="color: #000000 !important; font-weight: 600;">Job Code</th>
                                                             <th style="color: #000000 !important; font-weight: 600;">Job Name</th>
                                                             <th style="color: #000000 !important; font-weight: 600;">Responsibility
@@ -504,9 +505,10 @@
                                                     <tbody>
                                                         <tr *ngFor="let job of item.linkedJobs">
                                                             <td style="text-align: center;">
-                                                                <input type="checkbox" class="form-check-input"
-                                                                    style="cursor: pointer;" [(ngModel)]="job.isSelected">
-                                                            </td>
+    <input type="checkbox" class="form-check-input" style="cursor: pointer;" 
+           [(ngModel)]="job.isSelected" 
+           (change)="checkJobSelection(item)">
+</td>
                                                             <td class="fw-medium" style="color: #000000 !important;">{{ job.jobCode
                                                                 }}</td>
                                                             <td style="color: #000000 !important;" [pTooltip]="job.jobName"
@@ -532,9 +534,10 @@
                                                     <thead style="position: sticky; top: 0; background-color: #f8fafc; z-index: 1;">
                                                         <tr>
                                                             <th style="width: 40px; text-align: center;">
-                                                                <input type="checkbox" class="form-check-input"
-                                                                    style="cursor: pointer;">
-                                                            </th>
+    <input type="checkbox" class="form-check-input" style="cursor: pointer;"
+           [(ngModel)]="item.selectAllSpares" 
+           (change)="toggleAllSpares(item, $event)">
+</th>
                                                             <th style="color: #000000 !important; font-weight: 600;">Inventory Code
                                                             </th>
                                                             <th style="color: #000000 !important; font-weight: 600;">Inventory Name
@@ -548,9 +551,10 @@
                                                     <tbody>
                                                         <tr *ngFor="let spare of item.linkedSpares">
                                                             <td style="text-align: center;">
-                                                                <input type="checkbox" class="form-check-input"
-                                                                    style="cursor: pointer;" [(ngModel)]="spare.isSelected">
-                                                            </td>
+    <input type="checkbox" class="form-check-input" style="cursor: pointer;" 
+           [(ngModel)]="spare.isSelected" 
+           (change)="checkSpareSelection(item)">
+</td>
                                                             <td style="color: #000000 !important;">{{ spare.inventoryCode }}</td>
                                                             <td style="color: #000000 !important;" [pTooltip]="spare.inventoryName"
                                                                 tooltipPosition="top">{{ spare.inventoryName }}</td>

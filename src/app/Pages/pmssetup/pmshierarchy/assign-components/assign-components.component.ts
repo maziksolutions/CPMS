@@ -501,6 +501,68 @@ else {
   };
   }
   }
+// onComponentVesselsSubmit() {
+//     if (this.selectedVessel.length === 0) {
+//         this.swal.error('Please select at least one vessel.');
+//         return;
+//     }
+
+//     if (!this.dataSource || this.dataSource.length === 0) {
+//         this.swal.error('No component selected.');
+//         return;
+//     }
+
+//     const jobPlanJson: any[] = [];
+//     for (const item of this.dataSource) {
+//         const quantityInput = document.getElementById('quantity' + (item.isChild ? 'child' : '') + item.macComponentId) as HTMLInputElement;
+//         const qty = quantityInput ? quantityInput.value : (item.quantity || 1);
+
+//         if (+qty <= 0) {
+//             this.swal.error(`Please enter valid quantity for ${item.componentName}.`);
+//             return;
+//         }
+
+//         if (!item.workPosition || item.workPosition == '0') {
+//             this.swal.error(`Please select Work Position for ${item.componentName}.`);
+//             return;
+//         }
+
+//         jobPlanJson.push({
+//             macComponentId: item.macComponentId,
+//             parentMacComponentId: item.parentMacComponentId || null,
+//             isChild: item.isChild || false,
+//             quantity: +qty,
+//             storePositionId: item.storePosition || 0,
+//             workPositionId: item.workPosition || 0
+//         });
+//     }
+
+//     const formData = new FormData();
+//     formData.append('data', JSON.stringify(jobPlanJson));
+
+//     this.machineryService.AddComponentWithVessels(formData, this.selectedVessel.join(','), this.saveChildData)
+//         .subscribe({
+//             next: (data: any) => {
+//                 if (data.message === 'data saved') {
+//                     this.swal.success('Components & Sub-components assigned successfully.');
+//                     this.resetForm();
+//                      this.showReviewModal = false;
+//                     this.childComponentsList = [];
+//                     this.selectedChildComponents = [];
+//                     this.paginatedDataSource = [];
+//                     this.dataSource.length = 0;
+//                     this.selectedVessel.length = 0;
+//                     this.selectVessel = [];
+//                     this.selection = [];
+//                     this.scvfm.vesselId.setValue('');
+//                 } else {
+//                     this.swal.error('Error saving data.');
+//                 }
+//             },
+//             error: () => this.swal.error('Server error while saving.')
+//         });
+// }
+
 onComponentVesselsSubmit() {
     if (this.selectedVessel.length === 0) {
         this.swal.error('Please select at least one vessel.');
@@ -513,6 +575,7 @@ onComponentVesselsSubmit() {
     }
 
     const jobPlanJson: any[] = [];
+    
     for (const item of this.dataSource) {
         const quantityInput = document.getElementById('quantity' + (item.isChild ? 'child' : '') + item.macComponentId) as HTMLInputElement;
         const qty = quantityInput ? quantityInput.value : (item.quantity || 1);
@@ -527,13 +590,35 @@ onComponentVesselsSubmit() {
             return;
         }
 
+        // 🟢 Naya Logic: Review modal se selected jobs aur spares nikalna
+        let selectedJobIds: number[] = [];
+        let selectedSpareIds: number[] = [];
+
+        if (this.reviewData && this.reviewData.vesselGroups && this.reviewData.vesselGroups.length > 0) {
+            // Hum first vessel ka data as base le rahe hain (assuming same selections apply to all selected vessels)
+            const reviewVessel = this.reviewData.vesselGroups[0];
+            const reviewItem = reviewVessel.items.find((i: any) => i.macComponentId === item.macComponentId || i.componentName === item.componentName);
+            
+            if (reviewItem) {
+                selectedJobIds = (reviewItem.linkedJobs || [])
+                    .filter((j: any) => j.isSelected)
+                    .map((j: any) => j.componentJobLinkMachineryId || j.macMaintenanceId || j.jobId || j.id);
+
+                selectedSpareIds = (reviewItem.linkedSpares || [])
+                    .filter((s: any) => s.isSelected)
+                    .map((s: any) => s.macComponentSpareId || s.macSpareId || s.spareId || s.id);
+            }
+        }
+
         jobPlanJson.push({
             macComponentId: item.macComponentId,
             parentMacComponentId: item.parentMacComponentId || null,
             isChild: item.isChild || false,
             quantity: +qty,
             storePositionId: item.storePosition || 0,
-            workPositionId: item.workPosition || 0
+            workPositionId: item.workPosition || 0,
+            selectedJobIds: selectedJobIds,    // 🟢 Payload me add kiya
+            selectedSpareIds: selectedSpareIds // 🟢 Payload me add kiya
         });
     }
 
@@ -546,7 +631,7 @@ onComponentVesselsSubmit() {
                 if (data.message === 'data saved') {
                     this.swal.success('Components & Sub-components assigned successfully.');
                     this.resetForm();
-                     this.showReviewModal = false;
+                    this.showReviewModal = false;
                     this.childComponentsList = [];
                     this.selectedChildComponents = [];
                     this.paginatedDataSource = [];
@@ -562,8 +647,6 @@ onComponentVesselsSubmit() {
             error: () => this.swal.error('Server error while saving.')
         });
 }
-
-
   resetForm() {
     // Clear all selections
     this.selectedVessel = [];
@@ -801,59 +884,128 @@ toggleAllWorkPosition(event: any) {
       });
   }
 
+// processReviewData(plannedRequest: any[], backendCounts: any[]) {
+//   let additionalQty = 0;
+//   let satisfiedCount = 0;
+ 
+//   const vesselGroups = this.selectedVessel.map((vId: any, index: number) => {
+//     const vesselId = Number(vId);
+ 
+//     const items = plannedRequest.map((req: any, i: number) => {
+//       const sourceItem = this.dataSource.find((d: any) => d.macComponentId === req.macComponentId);
+ 
+//       const backendMatch = backendCounts.find((b: any) =>
+//           Number(b.vesselId) === vesselId && Number(b.macComponentId) === Number(req.macComponentId)
+//       );
+ 
+//       const current = backendMatch ? backendMatch.currentQty : 0;
+//       const requested = req.quantity;
+//       const diff = requested - current;
+ 
+//       if (diff > 0) additionalQty += diff;
+//       else satisfiedCount++;
+//       const mappedLinkedJobs = (backendMatch?.linkedJobs || []).map((job: any) => ({
+//         ...job,
+//         isSelected: false 
+//       }));
+ 
+//       return {
+//         componentName: sourceItem?.componentName || 'Unknown Component',
+//         icon: this.getComponentIcon(i),
+//         current,
+//         requested,
+//         diff,
+//         makerName: backendMatch?.makerName || backendMatch?.maker || '-',
+//         modelNo: backendMatch?.modelNo || '-',
+//         linkedJobs: mappedLinkedJobs,
+//         linkedSpares: backendMatch?.linkedSpares || [],
+//         isExpanded: false
+//       };
+//     });
+ 
+//     const pendingCount = items.filter((i: any) => i.diff > 0).length;
+//     const initialCount = 30;
+//     return {
+//       vesselId,
+//       vesselName: this.getVesselName(vesselId),
+//       items,
+//       visibleCount: initialCount,
+//       visibleItems: items.slice(0, initialCount),
+//       pendingCount: pendingCount,
+//       isExpanded: this.selectedVessel.length === 1,
+//       colorClass: this.getVesselColorClass(index) 
+//     };
+//   });
+ 
+//   this.reviewData = {
+//     vesselsCount: this.selectedVessel.length,
+//     componentsCount: plannedRequest.length,
+//     additionalQty,
+//     satisfiedCount,
+//     vesselGroups
+//   };
+// }
+
 processReviewData(plannedRequest: any[], backendCounts: any[]) {
   let additionalQty = 0;
   let satisfiedCount = 0;
- 
+
   const vesselGroups = this.selectedVessel.map((vId: any, index: number) => {
     const vesselId = Number(vId);
- 
+
     const items = plannedRequest.map((req: any, i: number) => {
       const sourceItem = this.dataSource.find((d: any) => d.macComponentId === req.macComponentId);
- 
+
       const backendMatch = backendCounts.find((b: any) =>
           Number(b.vesselId) === vesselId && Number(b.macComponentId) === Number(req.macComponentId)
       );
- 
+
       const current = backendMatch ? backendMatch.currentQty : 0;
       const requested = req.quantity;
       const diff = requested - current;
- 
+
       if (diff > 0) additionalQty += diff;
       else satisfiedCount++;
+      
+      // MAPPED JOBS - Default isSelected: true
       const mappedLinkedJobs = (backendMatch?.linkedJobs || []).map((job: any) => ({
         ...job,
-        isSelected: false 
+        isSelected: true 
       }));
- 
+
+      // MAPPED SPARES - Default isSelected: true
+      const mappedLinkedSpares = (backendMatch?.linkedSpares || []).map((spare: any) => ({
+        ...spare,
+        isSelected: true 
+      }));
+
       return {
         componentName: sourceItem?.componentName || 'Unknown Component',
         icon: this.getComponentIcon(i),
         current,
         requested,
         diff,
-        makerName: backendMatch?.makerName || backendMatch?.maker || '-',
-        modelNo: backendMatch?.modelNo || '-',
         linkedJobs: mappedLinkedJobs,
-        linkedSpares: backendMatch?.linkedSpares || [],
-        isExpanded: false
+        linkedSpares: mappedLinkedSpares,
+        isExpanded: false,
+        
+        selectAllJobs: mappedLinkedJobs.length > 0,    
+        selectAllSpares: mappedLinkedSpares.length > 0 
       };
     });
- 
+
     const pendingCount = items.filter((i: any) => i.diff > 0).length;
-    const initialCount = 30;
+
     return {
       vesselId,
       vesselName: this.getVesselName(vesselId),
       items,
-      visibleCount: initialCount,
-      visibleItems: items.slice(0, initialCount),
       pendingCount: pendingCount,
-      isExpanded: this.selectedVessel.length === 1,
+      isExpanded: index === 0, 
       colorClass: this.getVesselColorClass(index) 
     };
   });
- 
+
   this.reviewData = {
     vesselsCount: this.selectedVessel.length,
     componentsCount: plannedRequest.length,
@@ -861,6 +1013,27 @@ processReviewData(plannedRequest: any[], backendCounts: any[]) {
     satisfiedCount,
     vesselGroups
   };
+}
+toggleAllJobs(item: any, event: any) {
+  const checked = event.target.checked;
+  item.selectAllJobs = checked;
+  item.linkedJobs.forEach((job: any) => job.isSelected = checked);
+}
+
+checkJobSelection(item: any) {
+  // If any single job is unchecked, uncheck the header 'Select All' checkbox
+  item.selectAllJobs = item.linkedJobs.length > 0 && item.linkedJobs.every((job: any) => job.isSelected);
+}
+
+toggleAllSpares(item: any, event: any) {
+  const checked = event.target.checked;
+  item.selectAllSpares = checked;
+  item.linkedSpares.forEach((spare: any) => spare.isSelected = checked);
+}
+
+checkSpareSelection(item: any) {
+  // If any single spare is unchecked, uncheck the header 'Select All' checkbox
+  item.selectAllSpares = item.linkedSpares.length > 0 && item.linkedSpares.every((spare: any) => spare.isSelected);
 }
 trackByItem(index: number, item: any): number {
   return item.macComponentId;
