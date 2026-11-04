@@ -14,6 +14,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
+import { finalize } from 'rxjs';
 
 declare let Swal, $: any;
 @Component({
@@ -85,7 +86,11 @@ export class FlagStateComponent implements OnInit {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
+    this.loader.start();
     this.shipmasterService.getFlagStatePagination(this.searchForm.value)
+    .pipe(
+      finalize(() => this.loader.stop())
+    )
       .subscribe(response => {
         this.flag = status;
         this.dataSource = response.data;

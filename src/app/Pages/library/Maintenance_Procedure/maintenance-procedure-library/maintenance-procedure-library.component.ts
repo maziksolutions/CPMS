@@ -14,6 +14,9 @@ import { LibraryService } from 'src/app/services/library.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-maintenance-procedure-library',
@@ -33,7 +36,7 @@ export class MaintenanceProcedureLibraryComponent extends PaginatedListBase impl
 constructor(private fb: FormBuilder, private router: Router, public dialog: DialogService, 
             private userManagementService: UserManagementService,private exportExcelService: ExportExcelService, 
             private swal: SwalToastService, private route: ActivatedRoute,private libraryService: LibraryService,
-            private CentralAuditLogService: CentralAuditLogService) {
+            private CentralAuditLogService: CentralAuditLogService, private loader: NgxUiLoaderService) {
                     super(); //Normalization Pagination Gurmani
 
              }
@@ -90,7 +93,9 @@ get sfm() { return this.searchForm.controls };
       console.log(error);
     })
   }
+
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
 
     if (this.Id != '0') {
@@ -107,16 +112,26 @@ get sfm() { return this.searchForm.controls };
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchData', JSON.stringify(this.searchForm.getRawValue()))
     this.libraryService.getMaintenanceProceduress(this.searchForm.value)
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        if (response.total == 0) {
-          // this.first = -1;
-             this.first = 0; //This Is For Normalization Pagination Gurmani
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
+          }
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+
         }
       });
   }
+
   Updatedata(id) {
     (document.getElementById('collapse1') as HTMLElement).classList.remove("collapse");
     (document.getElementById('collapse1') as HTMLElement).classList.add("show");

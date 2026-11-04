@@ -16,6 +16,8 @@ import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+import { finalize } from 'rxjs/operators';
+
 
 declare let Swal, $: any;
 @Component({
@@ -93,12 +95,14 @@ export class MaintenanceLibraryComponent extends PaginatedListBase implements On
     })
   }
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     this.libraryService.getJobLibrary(this.searchForm.value)
-      .subscribe(response => {
+      .pipe(finalize(() => { this.loader.stop()}))
+      .subscribe({ next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
@@ -108,6 +112,12 @@ export class MaintenanceLibraryComponent extends PaginatedListBase implements On
             this.first = 0; //This Is For Normalization Pagination Gurmani
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+        }
       });
   }
   applyFilter() {

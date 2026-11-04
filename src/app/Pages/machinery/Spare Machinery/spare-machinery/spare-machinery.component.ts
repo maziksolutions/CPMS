@@ -3,6 +3,7 @@ import { FormGroup, FormBuilder } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { MachineryNavEnum, moduleEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -10,6 +11,9 @@ import { ExportExcelService } from 'src/app/services/export-excel.service';
 import { MachineryService } from 'src/app/services/machinery.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-spare-machinery',
@@ -17,16 +21,20 @@ declare let Swal: any, $: any;
   styleUrls: ['./spare-machinery.component.css'],
     providers: [DialogService]
 })
-export class SpareMachineryComponent implements OnInit{
+export class SpareMachineryComponent extends PaginatedListBase implements OnInit{
 MacSpareId: any; searchForm: FormGroup;selection: any[];
-  Id: any;  rows: number = 200;rights: RightsModel; dataSource: any[];
-pageNumber: number = 0;  flag; PageTotal: number=0;first: number = 0;
+  Id: any; 
+  //  rows: number = 200;pageNumber: number = 0;  flag; PageTotal: number=0;first: number = 0;
+   rights: RightsModel; dataSource: any[];
 InventoryName:string;selectedSpares: any[] = [];
 
  constructor(private fb: FormBuilder,
       private exportExcelService: ExportExcelService, private router: Router,
       private machineryService: MachineryService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService) { }
+      private swal: SwalToastService, private userManagementService: UserManagementService,
+      private loader: NgxUiLoaderService) {
+        super();
+       }
 
 OnDestroy() {
     $('#spareMachinery').removeClass('active');
@@ -94,18 +102,26 @@ loadData(status: number) {
     }
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
-
+this.loader.start();
     this.machineryService.GetSpareMachinery(this.searchForm.value)
-      .subscribe(response => {
+    .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+      next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
 
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+          this.first = 0;
         }
-      });
-  }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
 
 
  DeleteData() {

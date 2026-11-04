@@ -74,6 +74,7 @@ import { MaintenanceDetailsComponent } from './maintenance-details/maintenance-d
 import { PMSOverviewCentralComponent } from './pms-overview-central/pms-overview-central.component';
 import { SidebarModule } from 'primeng/sidebar';
 import { CompletedMaintenanceCentralComponent } from './completed-maintenance-central/completed-maintenance-central.component';
+import { PaginationModule } from '../common/pagination/pagination.module';
 @NgModule({
   declarations: [
     CounterUpdateComponent,
@@ -153,6 +154,7 @@ import { CompletedMaintenanceCentralComponent } from './completed-maintenance-ce
     NgxDocViewerModule,
     ButtonModule ,
     SidebarModule,
+    PaginationModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,

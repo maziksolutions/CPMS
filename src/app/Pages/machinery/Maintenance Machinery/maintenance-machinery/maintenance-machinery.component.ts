@@ -14,6 +14,9 @@ import { MachineryService } from 'src/app/services/machinery.service';
 import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselManagementService } from 'src/app/services/vessel-management.service';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-maintenance-machinery',
@@ -33,6 +36,7 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
     private machineryService: MachineryService,  private route: ActivatedRoute,  public dialog: DialogService,
     private swal: SwalToastService,  private userManagementService: UserManagementService,
     private vesselManagementService: VesselManagementService, private CentralAuditLogService: CentralAuditLogService,
+    private loader: NgxUiLoaderService
   ) {
     super();
   }
@@ -110,7 +114,9 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
     this.first = 0;
     this.loadData(value);
   }
+
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
     if (this.Id != '0' && localStorage.getItem('searchCompany') != null) {
       this.searchForm.patchValue(
@@ -131,14 +137,23 @@ export class MaintenanceMachineryComponent extends PaginatedListBase implements 
 
     this.machineryService
       .GetMaintenanceMachinery(this.searchForm.value)
-      .subscribe((response) => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
 
-        if (response.total == 0) {
-          // this.first = -1;
-          this.first = 0; //This Is For Normalization Pagination Gurmani
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
+          }
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+
         }
       });
   }

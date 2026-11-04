@@ -14,6 +14,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+import { finalize } from 'rxjs/operators';
 
 declare let Swal, $: any;
 @Component({
@@ -82,24 +83,36 @@ export class SpareAssemblyLibraryComponent extends PaginatedListBase implements 
   }
 
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
-    this.libraryService.getSpareAssemblys(this.searchForm.value)
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          // this.first = -1;
-          this.first = 0; //This Is For Normalization Pagination Gurmani
-
-        }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+    this.libraryService
+      .getSpareAssemblys(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
+          }
+          (
+            document.getElementById('collapse1') as HTMLElement
+          ).classList.remove('show');
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+        },
       });
   }
+  
   clear() {
     this.spareAssemblyLibraryForm.reset();
     this.fm.libSpareAssemblyId.setValue(0);

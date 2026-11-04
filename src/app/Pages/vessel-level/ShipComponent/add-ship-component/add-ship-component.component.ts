@@ -15,6 +15,9 @@ import { VesselManagementService } from 'src/app/services/vessel-management.serv
 import * as moment from 'moment';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { LibraryService } from 'src/app/services/library.service';
+import { PageChangeEvent } from 'src/app/Pages/common/pagination/table-paginator/table-paginator.component';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-add-ship-component',
@@ -22,6 +25,12 @@ declare let Swal, $: any;
   styleUrls: ['./add-ship-component.component.css']
 })
 export class AddShipComponentComponent implements OnInit {
+  firstJob = 0;
+  firstSpare = 0;
+  firstComp = 0;
+  compRows = 200;
+  compPageNumber = 0;
+
 ShipComponentId:any;VesselId:any;shipComponentForm: FormGroup;
 isMultiSelectDisable: boolean;shipComponentName:string;VesselName:string;
 selected: any[];counterComponents:any[];workingPositions:any[];storagePositions:any[];RunningHourstoggle: boolean = false;
@@ -178,7 +187,8 @@ spareName: ['']
 
 this.componentSearchForm = this.fb.group({
       pageNumber: [''],
-      pageSize: [this.rows],
+      // pageSize: [this.rows],
+      pageSize: [this.compRows],
       status: ['0'],
       keyword: [''],
       excel: [''],
@@ -268,17 +278,28 @@ loadRights() {
 
 tabSelect(tab) {
     if (tab == 'tab2') {
+    // this.loadComponentJobLink(0);
+    // this.loadResponsibility();
+     this.pageNumber = 0;
+    this.firstJob = 0;
     this.loadComponentJobLink(0);
     this.loadResponsibility();
-   
     }
     if (tab == 'tab3') {
-      this.loadComponentSpareLink(0);
-      this.loadMaker();
-    
+      // this.sparePageNumber = 0;            // add
+      // this.firstSpare = 0;
+      // this.loadComponentSpareLink(0);
+      // this.loadMaker();
+    this.sparePageNumber = 0;
+    this.firstSpare = 0;
+    this.loadComponentSpareLink(0);
+    this.loadMaker();
     }
      if (tab == 'tab4') {
-      this.loadChildComponents();
+      // this.loadChildComponents();
+      this.compPageNumber = 0;
+    this.firstComp = 0;
+    this.loadChildComponents();
      }
   }
 
@@ -533,26 +554,56 @@ loadStoragePositions() {
 
 //#region  Job Link
 
+// loadComponentJobLink(status) {
+//     this.selectionJob = [];
+//     this.msfm.pageNumber.setValue(this.pageNumber);
+//     this.msfm.pageSize.setValue(this.rows);
+//     this.msfm.shipComponentId.setValue(this.ShipComponentId);
+//     this.vesselLevelService.GetComponentJobLinks(this.MaintenanceSearchForm.value)
+//       .subscribe((response) => {
+//         this.Maintenanceflag = status;
+//         this.dataJobSource = response.data;
+//         this.PageTotal2 = response.total;
+//       },
+//         (error) => {
+//           console.log(error);
+//         })
+//   }
+
 loadComponentJobLink(status) {
-    this.selectionJob = [];
-    this.msfm.pageNumber.setValue(this.pageNumber);
-    this.msfm.pageSize.setValue(this.rows);
-    this.msfm.shipComponentId.setValue(this.ShipComponentId);
-    this.vesselLevelService.GetComponentJobLinks(this.MaintenanceSearchForm.value)
-      .subscribe((response) => {
+  this.selectionJob = [];
+  this.msfm.pageNumber.setValue(this.pageNumber);
+  this.msfm.pageSize.setValue(this.rows);
+  this.msfm.shipComponentId.setValue(this.ShipComponentId);
+  this.ngxUiLoaderService.start('job');
+  this.vesselLevelService.GetComponentJobLinks(this.MaintenanceSearchForm.value)
+    .pipe(finalize(() => this.ngxUiLoaderService.stop('job')))
+    .subscribe({
+      next: (response) => {
         this.Maintenanceflag = status;
         this.dataJobSource = response.data;
         this.PageTotal2 = response.total;
       },
-        (error) => {
-          console.log(error);
-        })
-  }
+      error: (error) => {
+        console.log(error);
+        this.dataJobSource = [];
+        this.PageTotal2 = 0;
+      }
+    });
+}
+
+// applyJobLinksFilter() {
+//     this.page = 1; this.pageNumber = 0;
+//     this.loadComponentJobLink(this.Maintenanceflag);
+//   }
 
 applyJobLinksFilter() {
-    this.page = 1; this.pageNumber = 0;
-    this.loadComponentJobLink(this.Maintenanceflag);
-  }
+  this.page = 1;
+  this.pageNumber = 0;
+  this.firstJob = 0;                       // add
+  this.loadComponentJobLink(this.Maintenanceflag);
+}
+
   clearSearchJobInput() {
     this.msfm.keyword.setValue('');
     this.applyJobLinksFilter();
@@ -571,7 +622,8 @@ applyJobLinksFilter() {
     title = "you want to archive data."
 
     // }
-    const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
+    // const numSelected = this.dataJobSource.filter((val) => this.selectionJob?.includes(val));
+    const numSelected = this.dataSpareSource.filter((val) => this.selectionSpare?.includes(val));
     if (numSelected.length > 0) {
       Swal.fire({
         title: 'Are you sure?',
@@ -649,16 +701,25 @@ applyJobLinksFilter() {
     this.exportExcelService.exportAsExcelFile(data, 'ComponentJobLinking', 'LinkedJobs :' + this.shipComponentName);
   }
 
-  onPageChangeJob(event: any) {
-    if (event == undefined) {
+  //gurmani
+  // onPageChangeJob(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadComponentJobLink(this.Maintenanceflag);
-    }
-  }
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadComponentJobLink(this.Maintenanceflag);
+  //   }
+  // }
+  
+  onPageChangeJob(event: PageChangeEvent) {
+  if (event == undefined) return;
+  this.firstJob = event.first;
+  this.rows = event.rows;
+  this.pageNumber = event.page;
+  this.loadComponentJobLink(this.Maintenanceflag);
+}
 
 UpdateMaintenanceData(id) {
     this.vesselLevelService.GetComponentJobLinkById(id)
@@ -919,35 +980,67 @@ calculateDue() {
 
 //#region  Spare Link
 
+// loadComponentSpareLink(status) {
+//     this.selectionJob = [];
+//     this.ssfm.pageNumber.setValue(this.sparePageNumber);
+//     this.ssfm.pageSize.setValue(this.spareRows)
+//     this.ssfm.shipComponentId.setValue(this.ShipComponentId);
+//     this.vesselLevelService.GetComponentSpareLinks(this.SpareSearchForm.value)
+//       .subscribe((response) => {
+//         this.Spareflag = status;
+//         this.dataSpareSource = response.data;
+//         this.PageTotalSpare = response.total;
+//       },
+//         (error) => {
+//           console.log(error);
+//         })
+//   }
+
 loadComponentSpareLink(status) {
-    this.selectionJob = [];
-    this.ssfm.pageNumber.setValue(this.sparePageNumber);
-    this.ssfm.pageSize.setValue(this.spareRows)
-    this.ssfm.shipComponentId.setValue(this.ShipComponentId);
-    this.vesselLevelService.GetComponentSpareLinks(this.SpareSearchForm.value)
-      .subscribe((response) => {
+  this.selectionSpare = [];                                  // was selectionJob
+  this.ssfm.pageNumber.setValue(this.sparePageNumber);
+  this.ssfm.pageSize.setValue(this.spareRows);
+  this.ssfm.shipComponentId.setValue(this.ShipComponentId);
+  this.ngxUiLoaderService.start('spare');
+  this.vesselLevelService.GetComponentSpareLinks(this.SpareSearchForm.value)
+    .pipe(finalize(() => this.ngxUiLoaderService.stop('spare')))
+    .subscribe({
+      next: (response) => {
         this.Spareflag = status;
         this.dataSpareSource = response.data;
         this.PageTotalSpare = response.total;
       },
-        (error) => {
-          console.log(error);
-        })
-  }
+      error: (error) => {
+        console.log(error);
+        this.dataSpareSource = [];
+        this.PageTotalSpare = 0;
+      }
+    });
+}
 
-onPageChangeSpare(event: any) {
-    if (event == undefined) {
+//gurmani
+// onPageChangeSpare(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-      this.spareRows = event.rows;
-      this.sparePageNumber = event.page;
-      this.loadComponentSpareLink(this.Spareflag);
-    }
-  }
+//     }
+//     else {
+//       this.spareRows = event.rows;
+//       this.sparePageNumber = event.page;
+//       this.loadComponentSpareLink(this.Spareflag);
+//     }
+//   }
+
+onPageChangeSpare(event: PageChangeEvent) {
+  if (event == undefined) return;
+  this.firstSpare = event.first;
+  this.spareRows = event.rows;
+  this.sparePageNumber = event.page;
+  this.loadComponentSpareLink(this.Spareflag);
+}
 
 applySpareLinksFilter() {
     this.pageSpare = 1; this.sparePageNumber = 0;
+    this.firstSpare = 0; //New Add
     this.loadComponentSpareLink(this.Spareflag);
   }
 
@@ -1342,40 +1435,76 @@ applyOverriddenDisabledFields(overriddenColumnsStr: string) {
 
 //#region  Linked Components
 
+// applyComponentLinksFilter() {
+//     this.page = 1; this.pageNumber = 0;
+//     this.loadChildComponents();
+//   }
+
 applyComponentLinksFilter() {
-    this.page = 1; this.pageNumber = 0;
-    this.loadChildComponents();
-  }
+  this.page = 1;
+  this.compPageNumber = 0;                 // changed from pageNumber
+  this.firstComp = 0;                      // add
+  this.loadChildComponents();
+}
 
   clearComponentSearchInput() {
     this.csfm.keyword.setValue('');
     this.applyComponentLinksFilter();
   }
 
- loadChildComponents() {
-    this.csfm.pageNumber.setValue(this.pageNumber);
-    this.csfm.pageSize.setValue(this.rows);
-    this.csfm.shipComponentId.setValue(this.ShipComponentId);
-    this.vesselLevelService.GetShipChildComponentss(this.componentSearchForm.value)
-      .subscribe((response) => {
+//  loadChildComponents() {
+//     this.csfm.pageNumber.setValue(this.pageNumber);
+//     this.csfm.pageSize.setValue(this.rows);
+//     this.csfm.shipComponentId.setValue(this.ShipComponentId);
+//     this.vesselLevelService.GetShipChildComponentss(this.componentSearchForm.value)
+//       .subscribe((response) => {
+//         this.dataSourceChild = response.data;
+//         this.TotalPageComp = response.total;
+//       },
+//         (error) => {
+//           console.log(error);
+//         })
+//   }
+
+loadChildComponents() {
+  this.csfm.pageNumber.setValue(this.compPageNumber);   // was this.pageNumber
+  this.csfm.pageSize.setValue(this.compRows);           // was this.rows
+  this.csfm.shipComponentId.setValue(this.ShipComponentId);
+  this.ngxUiLoaderService.start('comp');
+  this.vesselLevelService.GetShipChildComponentss(this.componentSearchForm.value)
+    .pipe(finalize(() => this.ngxUiLoaderService.stop('comp')))
+    .subscribe({
+      next: (response) => {
         this.dataSourceChild = response.data;
         this.TotalPageComp = response.total;
       },
-        (error) => {
-          console.log(error);
-        })
-  }
+      error: (error) => {
+        console.log(error);
+        this.dataSourceChild = [];
+        this.TotalPageComp = 0;
+      }
+    });
+}
 
-onPageChangeComp(event: any) {
-    if (event == undefined) {
+  //gurmani
+// onPageChangeComp(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadChildComponents();
-    }
-  }
+//     }
+//     else {
+//       this.rows = event.rows;
+//       this.pageNumber = event.page;
+//       this.loadChildComponents();
+//     }
+//   }
+
+onPageChangeComp(event: PageChangeEvent) {
+  if (event == undefined) return;
+  this.firstComp = event.first;
+  this.compRows = event.rows;
+  this.compPageNumber = event.page;
+  this.loadChildComponents();
+}
 
 //#endregion
 

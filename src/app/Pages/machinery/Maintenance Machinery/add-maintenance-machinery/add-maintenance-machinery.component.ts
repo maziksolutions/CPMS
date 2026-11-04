@@ -14,6 +14,8 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { TypemasterService } from 'src/app/services/typemaster.service';
 import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
+import { finalize } from 'rxjs/operators';
+
 declare let $, Swal: any;
 @Component({
   selector: 'app-add-maintenance-machinery',
@@ -22,11 +24,12 @@ declare let $, Swal: any;
     providers: [DialogService]
 })
 export class AddMaintenanceMachineryComponent implements OnInit {
-MaintenanceId:any;Id: any;maintenanceForm: FormGroup;selection: any[];rows: number = 200;
+MaintenanceId:any;Id: any;maintenanceForm: FormGroup;selection: any[];
+rows: number = 200; PageTotal:number=0;
 rights: RightsModel;jobName:string;IsChildMaintenanceDisable: boolean;maintenanceLibraries:any[];
 jobCode:any;jobTypes:any[];jobGroups:any[];responsibilities:any[];categories:any[];linkedComponents:any[];
   componentSearchForm: FormGroup; page: number = 1;pageNumber: number = 0;firstComponentLinked: number = 0;
-PageTotal:number=0;
+
 constructor(private fb: FormBuilder, private route: ActivatedRoute,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitservice: UnitmasterService, private TypemasterService: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
 
@@ -272,14 +275,16 @@ loadJobGroup() {
 
 //#region  Tab 2 
 
-loadLinkedComponents(id){
-
+loadLinkedComponents(id) {
   this.selection = [];
   this.csfm.pageNumber.setValue(this.pageNumber);
   this.csfm.pageSize.setValue(this.rows);
   this.csfm.maintenanceId.setValue(this.MaintenanceId);
+  this.loader.start();
   this.machineryService.getMacComponentsByJobId(this.componentSearchForm.value)
-  .subscribe((response) => {
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (response) => {
         if (response.status) {
           this.linkedComponents = response.data;
           this.PageTotal = response.total;
@@ -288,9 +293,12 @@ loadLinkedComponents(id){
           this.PageTotal = 0;
         }
       },
-        (error) => {
-          console.log(error);
-        })
+      error: () => {
+        this.linkedComponents = [];
+        this.PageTotal = 0;
+        this.swal.info('Something went wrong. Please try again.');
+      }
+    });
 }
 
 applyComponentLinksFilter() {
@@ -300,19 +308,21 @@ applyComponentLinksFilter() {
 
 
   onPageChangeComp(event: any) {
+    
     if (event == undefined) {
 
     }
     else {
+      this.firstComponentLinked = event.first;
       this.rows = event.rows;
       this.pageNumber = event.page;
       this.loadLinkedComponents(this.MaintenanceId);
     }
   }
 
-    onChangePageComponentLink(event: PaginatorState) {
-      this.firstComponentLinked = event.first ?? 0;
-    }
+    // onChangePageComponentLink(event: PaginatorState) {
+    //   this.firstComponentLinked = event.first ?? 0;
+    // }
     
 //#endregion
 

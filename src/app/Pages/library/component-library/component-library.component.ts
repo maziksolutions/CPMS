@@ -15,6 +15,7 @@ import { TypemasterService } from 'src/app/services/typemaster.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { PaginatedListBase } from '../../common/pagination/paginated-list.base'; //Normalization Pagination Gurmani
+import { finalize } from 'rxjs/operators';
 
 declare let Swal, $: any;
 @Component({
@@ -145,12 +146,14 @@ export class ComponentLibraryComponent extends PaginatedListBase implements OnIn
   }
 
   loadData(status: number) {
+    this.loader.start();
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     this.libraryService.getComponentLibrary(this.searchForm.value)
-      .subscribe(response => {
+    .pipe(finalize(() => this.loader.stop()))
+      .subscribe({ next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
@@ -160,9 +163,14 @@ export class ComponentLibraryComponent extends PaginatedListBase implements OnIn
           this.first = 0; //This Is For Normalization Pagination Gurmani
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+      },
+      error: () => {
+      this.dataSource = [];
+      this.PageTotal = 0;
+      this.swal.info('Something went wrong. Please try again.');
+      }
       });
   }
-
 
   loadComponentLibraryToStatus(value: number) {
     this.pageNumber = 0;

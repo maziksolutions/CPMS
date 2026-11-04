@@ -108,7 +108,11 @@ export class MakerMasterComponent implements OnInit{
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
       this.sfm.excel.setValue('False');
+      this.loader.start();
       this.typemasterService.getMakerss(this.searchForm.value)
+      .pipe(
+      finalize(() => this.loader.stop())
+    )
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;

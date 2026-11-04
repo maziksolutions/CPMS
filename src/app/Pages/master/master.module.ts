@@ -51,6 +51,7 @@ import { CertificateDetailComponent } from '../pmsoverview/certificate-detail/ce
 import { IssuedByComponent } from './issued-by/issued-by.component';
 import { OverdueActivityRatioComponent } from './overdue-activity-ratio/overdue-activity-ratio.component';
 import { DefectChartConfigurationComponent } from './defect-chart-configuration/defect-chart-configuration.component';
+import { PaginationModule } from '../common/pagination/pagination.module';
 
 @NgModule({
   declarations: [
@@ -98,6 +99,7 @@ import { DefectChartConfigurationComponent } from './defect-chart-configuration/
       FormsModule,HttpClientModule,DialogModule,
     ReactiveFormsModule,DirectivesModule,TreeTableModule,
     MasterRoutingModule,NgMultiSelectDropDownModule.forRoot(),
+    PaginationModule
   ]
 })
 export class MasterModule { }

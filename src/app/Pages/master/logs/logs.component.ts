@@ -7,6 +7,10 @@ import { UnitmasterService } from 'src/app/services/unitmaster.service';
 import { Keys } from '../../Shared/localKeys';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { PaginatorState } from 'primeng/paginator';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal, $: any;
 @Component({
   selector: 'app-logs',
@@ -14,16 +18,17 @@ declare let Swal, $: any;
   styleUrls: ['./logs.component.css'],
   providers: [DialogService]
 })
-export class LogsComponent implements OnInit{
-  dataSource:any[]; searchForm: FormGroup;
-  PageTotal: any;userData:any[];
-  pageNumber: number = 0;
-   rows: number = 200;   page: number = 1;
+export class LogsComponent extends PaginatedListBase implements OnInit{
+  dataSource:any[]; searchForm: FormGroup; userData:any[];
 
-   first: number = 0;
+  // pageNumber: number = 0; rows: number = 200; page: number = 1; first: number = 0; PageTotal: any;
 
    constructor(private fb: FormBuilder,
-    private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router, private swal: SwalToastService,private userManagementService: UserManagementService,) { }
+    private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router, private swal: SwalToastService,
+     private loader: NgxUiLoaderService,private userManagementService: UserManagementService,) 
+    {
+      super();
+    }
 
 
     ngOnInit(): void {
@@ -43,35 +48,43 @@ export class LogsComponent implements OnInit{
         toDate: [''],
         filterType: [''],
       });
-      this.loaddata();
+      this.loadData();
       this.loadUser();
     }
     get sfm() { return this.searchForm.controls };
 
-    loaddata() {
-      // alert(this.sfm.fromDate.value)
-      if( this.sfm.fromDate.value!='' &&  this.sfm.toDate.value!=''){
-        this.sfm.filterType.setValue('Yes');
-      }
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.unitmasterService.GetLogs(this.searchForm.value)
-        .subscribe(response => {
+    loadData() {
+    // alert(this.sfm.fromDate.value)
+    if (this.sfm.fromDate.value != '' && this.sfm.toDate.value != '') {
+      this.sfm.filterType.setValue('Yes');
+    }
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.loader.start();
+    this.unitmasterService.GetLogs(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
           this.dataSource = response.data;
           this.PageTotal = response.total;
 
-        if (response.total == 0) {
-          this.first = -1;
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0; //This Is For Normalization Pagination Gurmani
+          }
+        }, error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
         }
-         
-        });
+      });
     }
 
     applyFilter() {
     //  this.page = 1; 
       this.pageNumber = 0;
       this.first = 0;
-      this.loaddata();
+      this.loadData();
       // this.pageChanged(this.pageEvent);
     }
     clearSearchInput(){
@@ -81,16 +94,16 @@ export class LogsComponent implements OnInit{
       this.sfm.filterType.setValue('');
       this.applyFilter();
    }
-   onPageChange(event: any) {
-    if (event == undefined) {
+//    onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loaddata();
-    }
-}
+//     }
+//     else {
+//     this.rows =  event.rows;
+//     this.pageNumber =  event.page;
+//     this.loaddata();
+//     }
+// }
 getUserName(userId){
   if(userId!=null && userId!=undefined)
   {
@@ -108,7 +121,7 @@ loadUser(){
   });
 }
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 }

@@ -14,6 +14,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+import { finalize } from 'rxjs';
 declare let Swal, $: any;
 @Component({
   selector: 'app-unitmaster',
@@ -60,7 +61,7 @@ export class UnitmasterComponent implements OnInit{
       });
       this.loadRights();
       this.fillBasicUnit();
-      this.loaddata(0);
+      this.loadData(0);
     }
     get fm() { return this.unitfrm.controls };
     get sfm() { return this.searchForm.controls };
@@ -93,12 +94,16 @@ export class UnitmasterComponent implements OnInit{
             console.log(error);
           })
     }
-    loaddata(status: number) {
+    loadData(status: number) {
       this.selection=[];
       this.sfm.pageNumber.setValue(this.pageNumber);
       this.sfm.pageSize.setValue(this.rows);
       this.sfm.excel.setValue('False');
+      this.loader.start();
       this.unitmasterService.GetunitListss(this.searchForm.value)
+      .pipe(
+      finalize(() => this.loader.stop())
+    )
         .subscribe(response => {
           this.flag = status;
           this.dataSource = response.data;
@@ -124,26 +129,26 @@ export class UnitmasterComponent implements OnInit{
                 this.swal.success('Added successfully.');
                 this.loader.stop();
                 this.clear();
-                this.loaddata(0);
+                this.loadData(0);
                 this.fillBasicUnit();
               }
               else if (data.message == "updated") {
                 this.swal.success('Data has been updated successfully.');
                 this.loader.stop();
                 this.clear();
-                this.loaddata(0);
+                this.loadData(0);
                 this.fillBasicUnit();
               }
               else if (data.message == "duplicate") {
                 this.swal.info('Data already exist. Please enter new data');
                 this.loader.stop();
-                this.loaddata(0);
+                this.loadData(0);
                 this.fillBasicUnit();
               }
               else if (data.message == "not found") {
                 this.swal.info('Data exist not exist');
                 this.loader.stop();
-                this.loaddata(0);
+                this.loadData(0);
                 this.fillBasicUnit();
               }
               else {
@@ -163,7 +168,7 @@ export class UnitmasterComponent implements OnInit{
           });
           dialogRef.onClose.subscribe(result => {
             if (result === 'success') {
-              this.loaddata(this.flag);
+              this.loadData(this.flag);
             }
           });
         }
@@ -171,7 +176,7 @@ export class UnitmasterComponent implements OnInit{
           if (confirm('Are you sure to change status of this record ?') === true) {
             this.unitmasterService.Deleteunit(id).subscribe(x => {
               this.unitmasterService.getunitbyid(0);
-              this.loaddata(this.flag);
+              this.loadData(this.flag);
               this.fillBasicUnit();
             });
           }
@@ -221,14 +226,14 @@ export class UnitmasterComponent implements OnInit{
                   {
                      this.swal.error('Warning: ('+result.message+') Short Code are linked with a Requisition.Archiving is not allowed in this case.');
                    this.selection=[];
-                 this.loaddata(this.flag);
+                 this.loadData(this.flag);
                  return;
                   }
                   else if(result.message=='Delete')
                   {
                     this.swal.success(message);
                    this.selection=[];
-                   this.loaddata(this.flag);
+                   this.loadData      (this.flag);
                   }
                 })
               }
@@ -266,7 +271,7 @@ export class UnitmasterComponent implements OnInit{
                 this.unitmasterService.UnDeleteData(numSelected).subscribe(result => {
                   this.selection=[];
                   this.swal.success(message);
-                  this.loaddata(this.flag);
+                  this.loadData(this.flag);
                 })
       
               }
@@ -280,7 +285,7 @@ export class UnitmasterComponent implements OnInit{
         //  this.page = 1; 
           this.pageNumber = 0;
           this.first = 0;
-          this.loaddata(this.flag);
+          this.loadData(this.flag);
           // this.pageChanged(this.pageEvent);
         }
         clearSearchInput(){
@@ -344,7 +349,7 @@ export class UnitmasterComponent implements OnInit{
         else {
         this.rows =  event.rows;
         this.pageNumber =  event.page;
-        this.loaddata(this.flag);
+        this.loadData(this.flag);
         }
     }
 
@@ -358,7 +363,7 @@ export class UnitmasterComponent implements OnInit{
   loadDataUnitToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loaddata(value); 
+    this.loadData(value); 
   }
 
   openHistoryPopup(row: any) {

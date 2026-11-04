@@ -19,6 +19,8 @@ import * as fs from 'file-saver';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
+import { finalize } from 'rxjs/operators';
+
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-component-machinery-hirarchy',
@@ -35,7 +37,8 @@ Id: any; rights: RightsModel; dataSource: any[];
 vessels:any[]; firstGroupId: number;
 singleComponentWithVesselsForm: FormGroup;  targetLoc: string;
 ComponentName:string; activeMaker: any;public dataSourceTree: any;activeNode: any; Type: any;
-
+selectedId: any = 'All';
+selectedType: any = 'component';
 isModalOpen: boolean = false;
 currentStep: number = 1;
 isDragging: boolean = false;
@@ -143,8 +146,9 @@ this.searchForm = this.fb.group({
       makerId: ['0']
     });
 
-    this.loadTemplateTree('Default');
+    
     this.loadComponentList('All','component',0)
+    this.loadTemplateTree('Default');
 this.loadRights();
 
 
@@ -255,9 +259,11 @@ transformData(data: TemplateTree[]): TreeNode[] {
   });
 }
 
-loadComponentList(id, type, status) {
+  loadComponentList(id, type, status) {
     // this.ngxUiLoaderService.start();
     // this.pageTotal = 0; //Gurmani Normalization Pagination
+    this.selectedId = id;
+  this.selectedType = type;
     this.flag = status; //Gurmani Normalization Pagination
     this.activeMaker = id;
     this.Type = type;
@@ -269,23 +275,27 @@ loadComponentList(id, type, status) {
     // this.sfm.pageSize.setValue(this.pageSize);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
-    this.machineryService.GetPmslist(this.searchForm.value).subscribe({
-      next: (response) => {
-        if (response.status) {
-          this.dataSource = response.data;
-          // this.pageTotal = response.total;
-          this.PageTotal = response.total;
-        } else {
+        this.loader.start();
+    this.machineryService.GetPmslist(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          if (response.status) {
+            this.dataSource = response.data;
+            // this.pageTotal = response.total;
+            this.PageTotal = response.total;
+          } else {
+            this.dataSource = [];
+          }
+          // this.ngxUiLoaderService.stop();
+        },
+        error: (err) => {
           this.dataSource = [];
-        }
-        // this.ngxUiLoaderService.stop();
-      },
-      error: (err) => {
-        console.error(err);
-        this.dataSource = [];
-        // this.ngxUiLoaderService.stop(); // ✅ ensures loader stops on error
-      },
-    });
+          this.PageTotal = 0;
+          this.swal.info('Something went wrong. Please try again.');
+
+        },
+      });
 
     // this.FetchComponentData(null);
   }
@@ -980,12 +990,8 @@ exportLoadSheet() {
 
 //Normalization Pagination Gurmani
   loadData(flag?: any) {
-    this.loadComponentList(
-      this.sfm.componentId.value,
-      this.sfm.type.value,
-      flag,
-    );
-  }
+  this.loadComponentList(this.selectedId, this.selectedType, flag);
+}
 
 
 openHistoryPopup(row: any) {

@@ -5,6 +5,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-central-audit-log',
@@ -29,7 +31,7 @@ export class CentralAuditLogComponent extends PaginatedListBase {
   Total = 0;
 
   constructor(private auditService: CentralAuditLogService, private dialogService: DialogService,
-    private fb: FormBuilder, private userManagementService: UserManagementService) 
+    private fb: FormBuilder, private userManagementService: UserManagementService, private loader: NgxUiLoaderService) 
     {
       super();
       this.rows = 50;
@@ -288,12 +290,32 @@ export class CentralAuditLogComponent extends PaginatedListBase {
   //   this.first = event.first ?? 0;
   // }
 
-  loadData() {
-  this.auditService.getAuditLogs(this.pageNumber, this.rows).subscribe((res) => {
-    this.auditLogs = res.data || [];
-    this.Total = res.total || 0;
-    this.PageTotal = res.total || 0;
-    this.groupAuditLogs();
-  });
+//   loadData() {
+//   this.auditService.getAuditLogs(this.pageNumber, this.rows).subscribe((res) => {
+//     this.auditLogs = res.data || [];
+//     this.Total = res.total || 0;
+//     this.PageTotal = res.total || 0;
+//     this.groupAuditLogs();
+//   });
+// }
+
+loadData() {
+  this.loader.start();
+  this.auditService.getAuditLogs(this.pageNumber, this.rows)
+    .pipe(finalize(() => this.loader.stop()))
+    .subscribe({
+      next: (res) => {
+        this.auditLogs = res.data || [];
+        this.Total = res.total || 0;
+        this.PageTotal = res.total || 0;
+        this.groupAuditLogs();
+      },
+      error: () => {
+        this.auditLogs = [];
+        this.Total = 0;
+        this.PageTotal = 0;
+        this.groupAuditLogs();
+      }
+    });
 }
 }
