@@ -32,7 +32,7 @@ export class AddVesselComponent implements OnInit{
   disponentOwners: any;
   managers: any;
   principals: any;
-  builders: any;
+  builders: any;fleetList: any[] = [];
   rights: RightsModel;private selectedAccessModules: any[] = [];
   VesselImageFile: File; imageName: string = '';uploadImg: string = "Choose Image";
   selectedAccess: string[] = ['PMS', 'Crewlink', 'Purchase', 'Administration', ' QHSE','STEP','Account','RestHours','Technical'];
@@ -52,6 +52,7 @@ export class AddVesselComponent implements OnInit{
         vesselName: ['', [Validators.required]],
         previousName: [''],
         shipId: ['', [Validators.required]],
+        fleetId: ['', [Validators.required]],
         callSign: [''],
         mmsi: [''],
         imo: ['', [Validators.required]],
@@ -266,7 +267,7 @@ export class AddVesselComponent implements OnInit{
       this.loadECDISs();
       this.loadCountry();
       // this.loadSeaport(); 
-
+this.getFleetList();
 
  this.updateVesselForm.get('isParallelRun')?.valueChanges.subscribe(run => {
     const emailControl = this.updateVesselForm.get('isParallelEmail');
@@ -423,6 +424,7 @@ export class AddVesselComponent implements OnInit{
       this.addVesselForm.reset();
       this.addVesselForm.controls.vesselId.setValue(0);
       this.addVesselForm.controls.shipId.setValue(0);
+      this.addVesselForm.controls.fleetId.setValue(0);
       this.addVesselForm.controls.classificationId.setValue(0);
       this.addVesselForm.controls.engineTypeId.setValue(0);
       this.addVesselForm.controls.engineModelId.setValue(0);
@@ -624,5 +626,15 @@ this.addVesselForm.controls.handoverDate.setValue(response.data.handoverDate != 
           })
 
   }
+}
+getFleetList() {
+  this.vesselManagementService.getActiveFleetMaster()
+    .subscribe((response) => {
+
+      if (response?.status) {
+        this.fleetList = response.data;
+      }
+
+    });
 }
 }

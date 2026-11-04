@@ -173,8 +173,14 @@
                                     </select>
                                 </td>
                                 <td>Fleet</td>
-                                <td><input type="text" class="form-control"
-                                        formControlName="operatingArea" placeholder=""></td>
+                        <td>
+                            <select formControlName="fleetId" class="form-control form-select" required
+                                [ngClass]="{ 'is-invalid': submitted && fm.fleetId.errors }">
+                                <option value="" disabled>Select Fleet</option>
+                                <option *ngFor="let fleet of fleetList" [value]="fleet.fleetId">
+                                    {{fleet.fleetName}}</option>
+                            </select>
+                            </td>
                             </tr>
                         </tbody>
                     </table>
