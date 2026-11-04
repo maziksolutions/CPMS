@@ -38,6 +38,7 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 // Multi-select
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { MultiSelectModule } from 'primeng/multiselect';
 
 export function appInitializer(configService: ConfigServiceService) {
   return () => configService.setConfig();
@@ -85,6 +86,7 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
     TableModule,
     DialogModule,
     ChartModule,
+    MultiSelectModule,
     HighchartsChartModule,
     NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
     NgxUiLoaderRouterModule,
