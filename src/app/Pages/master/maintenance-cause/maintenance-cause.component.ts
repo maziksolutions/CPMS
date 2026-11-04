@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
@@ -24,20 +25,19 @@ declare let Swal, $, PerfectScrollbar: any;
   styleUrls: ['./maintenance-cause.component.css'],
   providers: [DialogService]
 })
-export class MaintenanceCauseComponent implements OnInit{
+export class MaintenanceCauseComponent extends PaginatedListBase implements OnInit{
+  // flag: number; pageTotal: number; rows: number = 200; first: number = 0; pageNumber: number = 0;
   dataSource:any[];selection:any[]; deletetooltip:any;  Swal: any;
   keyword: string = '';
   searchForm: FormGroup;
-  Causes: any[];flag: number;
-  pageTotal: number;
+  Causes: any[];
   selectedIndex: any;
   neworderarray: any[];
   causeForm: FormGroup;
   rights:RightsModel;
-  pageNumber: number = 0;
-   rows: number = 200;   page: number = 1;
-    PageTotal: any;
-    first: number = 0;
+  page: number = 1;
+  PageTotal: any;
+  
   constructor(private fb: FormBuilder,
     private pmsGroupService: PmsgroupService,
     // private excelservice: ExcelExportService,
@@ -45,7 +45,7 @@ export class MaintenanceCauseComponent implements OnInit{
     public dialog: DialogService,private exportExcelService: ExportExcelService,
     private userManagementService: UserManagementService,private router:Router,private authStatusService: AuthStatusService,    
     private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService   
-  ) { }
+  ) { super(); }
   ngOnDestroy()
   {
     $('#category').removeClass('active');  
@@ -100,28 +100,37 @@ export class MaintenanceCauseComponent implements OnInit{
   console.log(error);
       })
     } 
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.loader.start();
-      this.pmsGroupService.Filtercauses(this.searchForm.value)
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.loader.start();
+    this.pmsGroupService.Filtercauses(this.searchForm.value)
       .pipe(
-      finalize(() => this.loader.stop())
-    )
-        .subscribe(response => {
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
           this.flag = status;
           this.dataSource = response.data;
           // this.dataSource.paginator = this.paginator;
-          this.PageTotal=response.total;
+          this.PageTotal = response.total;
           this.clear();
           if (response.total == 0) {
-          this.first = -1;
+            this.first = 0;
+            // this.first = -1;
+          }
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
         }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+      });
+  }
+
     filteredData() {
    //   this.page = 1; 
       this.pageNumber = 0;
@@ -333,22 +342,23 @@ export class MaintenanceCauseComponent implements OnInit{
   
           });
     }
-    onPageChange(event: any) {
-      if (event == undefined) {
-  
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
-      this.loadData(this.flag);
-      }
-  }
 
-  //#region Pagination 22.07.2025
+  //   onPageChange(event: any) {
+  //     if (event == undefined) {
   
-    onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }  
+  //     }
+  //     else {
+  //     this.rows =  event.rows;
+  //     this.pageNumber =  event.page;
+  //     this.loadData(this.flag);
+  //     }
+  // }
+
+  // //#region Pagination 22.07.2025
+  
+  //   onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }  
 
   loadDataMaintenanceCauseToStatus(value: number) {
     this.pageNumber = 0;

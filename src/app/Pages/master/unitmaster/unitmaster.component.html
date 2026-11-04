@@ -201,9 +201,12 @@
             <div class="flex justify-content-center">
                 <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
-                  <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
+                  <!-- <p-paginator (onPageChange)="onPageChange($event); onChangePage($event)" [showCurrentPageReport]="true"
         currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
-        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+        [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
+
+        <app-table-paginator [totalRecords]="PageTotal" [rows]="rows" [first]="first" (pageChange)="onPageChange($event)">
+        </app-table-paginator>
         </div>
     </div>
   </div>

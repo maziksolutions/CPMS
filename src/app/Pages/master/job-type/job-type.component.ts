@@ -15,6 +15,8 @@ import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { finalize } from 'rxjs';
+import { PageChangeEvent } from '../../common/pagination/table-paginator/table-paginator.component';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
@@ -24,26 +26,27 @@ declare let Swal, $, PerfectScrollbar: any;
   providers: [DialogService]
 })
 
-export class JobTypeComponent implements OnInit {
+export class JobTypeComponent extends PaginatedListBase implements OnInit {
   @ViewChild('searchInput') searchInput: ElementRef;
-  jobtypeForm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
+  jobtypeForm: FormGroup; pkey: number = 0; searchForm: FormGroup;
   dataSource: any[]; rights: RightsModel;
   deletetooltip: any; page: number = 1;
   JSAToggle: boolean = false;
   postPoneToggle: boolean = true;
   selectedIndex: number;
-  PageTotal: any; pageNumber: number = 0;
-  rows: number = 200;
+ 
   // selection = new SelectionModel<any>(true, []);
   selection: any[];
 
-  first: number = 0;
+  // first: number = 0; PageTotal: any; rows: number = 200; pageNumber: number = 0; flag;
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService,
     private router: Router, private userManagementService: UserManagementService,  private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { 
+      super();
+    }
 
   ngOnDestroy() {
     $('#jobType').removeClass('active');
@@ -95,16 +98,22 @@ export class JobTypeComponent implements OnInit {
       console.log(error);
     })
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  onPageChange(event: PageChangeEvent) {
+  this.first = event.first;
+  this.rows = event.rows;
+  this.pageNumber = event.page;
+  this.loadData(this.flag);
+}
   loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -115,17 +124,25 @@ export class JobTypeComponent implements OnInit {
     .pipe(
       finalize(() => this.loader.stop())
     )
-      .subscribe(response => {
+      .subscribe({
+      next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
          if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+          this.first = 0;
+
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-      });
-  }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
   onSubmit() {
     this.loader.start();
     const formData = new FormData();
@@ -345,9 +362,9 @@ export class JobTypeComponent implements OnInit {
 
   //#region Pagination
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
   
 
   loadDataJobTypeToStatus(value: number) {

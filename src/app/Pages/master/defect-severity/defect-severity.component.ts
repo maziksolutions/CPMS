@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $: any;
   @Component({
@@ -24,24 +25,24 @@ declare let Swal, $: any;
     styleUrls: ['./defect-severity.component.css'],
     providers: [DialogService]
   })
-  export class DefectSeverityComponent implements OnInit{
+  export class DefectSeverityComponent extends PaginatedListBase implements OnInit{
 
   @ViewChild('searchInput') searchInput: ElementRef;
-  defectForm: FormGroup; flag; pkey: number = 0;
+  defectForm: FormGroup;  pkey: number = 0;
 
   otherToggle: boolean = false;DrydockJobToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
-  deletetooltip: any; pageNumber: number = 0;
-  rows: number = 200; page: number = 1;
-  selection: any[]; PageTotal: any;
-  selectedIndex: number;
-  first: number = 0;
+  deletetooltip: any; 
+   page: number = 1;
+  selection: any[]; 
+  selectedIndex: number; 
+  // first: number = 0; pageNumber: number = 0; PageTotal: any; rows: number = 200; flag;
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService,
     private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { super(); }
     ngOnDestroy() {
       $('#defectSeverity').removeClass('active');
     }
@@ -87,27 +88,37 @@ declare let Swal, $: any;
       console.log(error);
     })
   }
+
   loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     this.loader.start();
-    this.unitmasterService.filterDefectSeverities(this.searchForm.value)
-    .pipe(
-      finalize(() => this.loader.stop())
-    )
-      .subscribe(response => {
-        this.flag = status;        
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          this.first = -1;
-        }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+    this.unitmasterService
+      .filterDefectSeverities(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            this.first = 0;
+            // this.first = -1;
+          }
+          (
+            document.getElementById('collapse1') as HTMLElement
+          ).classList.remove('show');
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        },
       });
   }
+
   onSubmit(form: any) {
     this.loader.start();
     this.unitmasterService.addDefectSeverity(form.value)
@@ -300,22 +311,22 @@ declare let Swal, $: any;
       }
     });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
 
-  //#region Pagination 22.07.2025
+  // //#region Pagination 22.07.2025
 
-    onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  //   onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
   
 
   loadDataDefectSeverityToStatus(value: number) {

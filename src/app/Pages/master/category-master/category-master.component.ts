@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
@@ -24,16 +25,15 @@ declare let Swal, $, PerfectScrollbar: any;
   styleUrls: ['./category-master.component.css'],
   providers: [DialogService]
 })
-export class CategoryMasterComponent implements OnInit {
+export class CategoryMasterComponent extends PaginatedListBase implements OnInit {
   dataSource: any[]; errorMsg; otherToggle: boolean = false;
   indLoading = false; page: number = 1;
   status: number = 0; deletetooltip: any;
   math: Math = Math;
   size: number = 200; editAddModal: boolean;
-  categoryId: any; rows: number = 200;
-  total: number; flag: number;
+  categoryId: any; 
+  total: number; 
   selectedIndex: any;
-  PageTotal: any; pageNumber: number = 0;
   exceldata: any; pkey: number = 0;
   selection: any[]; Swal: any;
   LocalStorgaecategoryId: string = '0';
@@ -43,14 +43,14 @@ export class CategoryMasterComponent implements OnInit {
   neworderarray: any[];
   typefrm: FormGroup;
   rights: RightsModel;
-  first: number = 0;
+  // first: number = 0; PageTotal: any; pageNumber: number = 0; rows: number = 200; flag: number;
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService,
     private swal: SwalToastService,
     private exportExcelService: ExportExcelService,
     private userManagementService: UserManagementService, private router: Router, private authStatusService: AuthStatusService, public dialog: DialogService,
     private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService
-  ) { }
+  ) { super(); }
   ngOnDestroy() {
     $('#category').removeClass('active');
   }
@@ -115,6 +115,7 @@ export class CategoryMasterComponent implements OnInit {
     this.sfm.keyword.setValue('');
     this.applyFilter()
   }
+  
   loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -122,25 +123,33 @@ export class CategoryMasterComponent implements OnInit {
     this.sfm.excel.setValue('False');
     this.loader.start();
     this.typemasterService.getCategoriess(this.searchForm.value)
-    .pipe(
-      finalize(() => this.loader.stop())
-    )
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        //  this.PageTotal = response.total;
-        // this.dataSource.paginator = this.paginator;
-        //  this.clear();
+      .pipe(
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          //  this.PageTotal = response.total;
+          // this.dataSource.paginator = this.paginator;
+          //  this.clear();
 
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          this.first = -1;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0;
+          }
+
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
         }
-
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
+
   resetform() {
     this.typefrm.reset();
     this.tfm.categoryId.setValue(0);
@@ -352,19 +361,19 @@ export class CategoryMasterComponent implements OnInit {
         });
   }
 
-  onPageChange(event: any) {
-    if (event == undefined) {
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
   loadDataCategoryToStatus(value: number) {
     this.pageNumber = 0;

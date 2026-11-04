@@ -15,6 +15,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $: any;
 @Component({
@@ -23,17 +24,16 @@ declare let Swal, $: any;
   styleUrls: ['./job-group.component.css'],
   providers: [DialogService]
 })
-export class JobGroupComponent implements OnInit{
-  jobGroupForm: FormGroup; flag; pkey: number = 0;
+export class JobGroupComponent extends PaginatedListBase implements OnInit{
+  jobGroupForm: FormGroup;  pkey: number = 0;
   dataSource:any[];rights:RightsModel; searchForm: FormGroup;
   selection:any[];selectedIndex: any;
-  PageTotal: any;pageNumber: number = 0;
-  rows: number = 200;   page: number = 1;
-  first: number = 0;
+  page: number = 1; 
+  // first: number = 0; rows: number = 200; pageNumber: number = 0; PageTotal: any; flag;
   constructor(private fb: FormBuilder, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,
     private router:Router,public dialog: DialogService,private userManagementService: UserManagementService,
-    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { }
+    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { super();}
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
       if (userSession == null || userSession == '' || userSession == undefined)
@@ -77,27 +77,36 @@ export class JobGroupComponent implements OnInit{
   console.log(error);
       })
     } 
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.loader.start();
-      this.unitmasterService.getJobGroupss(this.searchForm.value)
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.loader.start();
+    this.unitmasterService.getJobGroupss(this.searchForm.value)
       .pipe(
-      finalize(() => this.loader.stop())
-    )
-        .subscribe(response => {
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
-           if (response.total == 0) {
-          this.first = -1;
+          if (response.total == 0) {
+            this.first = 0;
+            // this.first = -1;
+          }
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
         }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+      });
+  }
+
     onSubmit(form: any) {
       this.loader.start();
       this.unitmasterService.addJobGroup(form.value)
@@ -293,22 +302,23 @@ export class JobGroupComponent implements OnInit{
       }
     });
   }  
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
-    }
-}
+//   onPageChange(event: any) {
+//     if (event == undefined) {
 
-//#region Pagination 22.07.2025
+//     }
+//     else {
+//     this.rows =  event.rows;
+//     this.pageNumber =  event.page;
+//     this.loadData(this.flag);
+//     }
+// }
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+// //#region Pagination 22.07.2025
+
+//   onChangePage(event: PaginatorState) {
+//     this.first = event.first ?? 0;
+//   }
   
 
   loadDataJobGroupToStatus(value: number) {

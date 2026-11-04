@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 @Component({
   selector: 'app-component-type',
@@ -23,19 +24,18 @@ import { finalize } from 'rxjs';
   styleUrls: ['./component-type.component.css'],
   providers: [DialogService]
 })
-export class ComponentTypeComponent implements OnInit {
-  componentTypeForm: FormGroup; flag; pkey: number = 0; pageNumber: number = 0;
+export class ComponentTypeComponent extends PaginatedListBase implements OnInit {
+  componentTypeForm: FormGroup;  pkey: number = 0; 
   dataSource: any[]; @ViewChild('searchInput') searchInput: ElementRef;
   selection: any[]; rights: RightsModel; searchForm: FormGroup; deletetooltip: any; page: number = 1;
-  selectedIndex: any; rows: number = 200;
-  PageTotal: any;
-  first: number = 0;
+  selectedIndex: any; 
+  // PageTotal: any; first: number = 0; flag; pageNumber: number = 0; rows: number = 200; 
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService, public dialog: DialogService,
     private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { super(); }
 
   ngOnDestroy() {
     $('#jobType').removeClass('active');
@@ -84,16 +84,17 @@ export class ComponentTypeComponent implements OnInit {
       console.log(error);
     })
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  
   loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -101,20 +102,28 @@ export class ComponentTypeComponent implements OnInit {
     this.sfm.excel.setValue('False');
     this.loader.start();
     this.unitmasterService.getComponentTypess(this.searchForm.value)
-    .pipe(
-      finalize(() => this.loader.stop())
-    )
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          this.first = -1;
+      .pipe(
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0;
+          }
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
         }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
+
   onSubmit(form: any) {
     this.loader.start();
     this.unitmasterService.addComponentType(form.value)
@@ -323,9 +332,9 @@ export class ComponentTypeComponent implements OnInit {
 
   //#region Pagination 22.07.2025
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataComponentTypeToStatus(value: number) {

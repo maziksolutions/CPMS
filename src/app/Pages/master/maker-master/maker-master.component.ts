@@ -17,6 +17,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal,$;
 @Component({
@@ -25,23 +26,22 @@ declare let Swal,$;
   styleUrls: ['./maker-master.component.css'],
   providers: [DialogService]
 })
-export class MakerMasterComponent implements OnInit{
-  makerForm: FormGroup; flag; pkey: number = 0;
+export class MakerMasterComponent extends PaginatedListBase implements OnInit{
+  makerForm: FormGroup;  pkey: number = 0;
   searchEngCtrl: FormControl = new FormControl();
   @ViewChild('searchInput') searchInput: ElementRef;
   dataSource:any[];LocationList: any; searchForm: FormGroup;
   selection:any[];page: number = 1;
   isLoading: boolean;
   rights: RightsModel;selectedIndex: any;
-  PageTotal: any;pageNumber: number = 0;
-  rows: number = 200;selected: any[];
-  first: number = 0;
+  // PageTotal: any;pageNumber: number = 0;   first: number = 0;  rows: number = 200; flag;
+  selected: any[];
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,public dialog: DialogService, private http: HttpClient,
     private swal: SwalToastService, private router: Router, private typemasterService: TypemasterService, 
     private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { super();  }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -103,27 +103,37 @@ export class MakerMasterComponent implements OnInit{
         console.log(error);
       })
     }
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.loader.start();
-      this.typemasterService.getMakerss(this.searchForm.value)
-      .pipe(
-      finalize(() => this.loader.stop())
-    )
-        .subscribe(response => {
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.loader.start();
+    this.typemasterService
+      .getMakerss(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
-           if (response.total == 0) {
-          this.first = -1;
-        }
-          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+          if (response.total == 0) {
+            this.first = 0;
+            // this.first = -1;
+          }
+          (
+            document.getElementById('collapse1') as HTMLElement
+          ).classList.remove('show');
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        },
+      });
+  }
+
     onSubmit(form: any) {
       this.loader.start();
       this.typemasterService.addMakers(form.value)
@@ -381,22 +391,22 @@ export class MakerMasterComponent implements OnInit{
     );
   }
   //#endregion
-  onPageChange(event: any) {
-    if (event == undefined) {
+//   onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
-    }
-}
+//     }
+//     else {
+//     this.rows =  event.rows;
+//     this.pageNumber =  event.page;
+//     this.loadData(this.flag);
+//     }
+// }
 
-//#region Pagination 22.07.2025
+// //#region Pagination 22.07.2025
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+//   onChangePage(event: PaginatorState) {
+//     this.first = event.first ?? 0;
+//   }
   
 
   loadDataMakerToStatus(value: number) {

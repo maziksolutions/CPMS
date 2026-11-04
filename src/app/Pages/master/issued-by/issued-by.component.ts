@@ -15,6 +15,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $: any;
 @Component({
@@ -23,17 +24,16 @@ declare let Swal, $: any;
   styleUrls: ['./issued-by.component.css'],
   providers: [DialogService]
 })
-export class IssuedByComponent implements OnInit {
-  issuedByForm: FormGroup; flag; pkey: number = 0;
+export class IssuedByComponent extends PaginatedListBase implements OnInit {
+  issuedByForm: FormGroup; pkey: number = 0;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
-  rows: number = 200; pageNumber: number = 0;
+  // rows: number = 200; pageNumber: number = 0; first: number = 0; PageTotal: number;  flag;
   selection: any[]; page: number = 1;
   selectedIndex: any;
-  PageTotal: number;
-  first: number = 0;
+    
   constructor(private fb: FormBuilder, private swal: SwalToastService, public dialog: DialogService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService,
-    private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { }
+    private shipmasterService: ShipmasterService, private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { super();}
 
   ngOnDestroy() {
     $('#flagState').removeClass('active');
@@ -88,31 +88,41 @@ export class IssuedByComponent implements OnInit {
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     this.loader.start();
-    this.shipmasterService.getIssuedByPagination(this.searchForm.value)
-    .pipe(
-      finalize(() => this.loader.stop())
-    )
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          this.first = -1;
-        }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+    this.shipmasterService
+      .getIssuedByPagination(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0;
+          }
+          (
+            document.getElementById('collapse1') as HTMLElement
+          ).classList.remove('show');
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        },
       });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
+  
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  
   onSubmit(form: any) {
     this.loader.start();
     this.shipmasterService.addIssuedBy(form.value)
@@ -314,9 +324,9 @@ export class IssuedByComponent implements OnInit {
 
   //#region Pagination 22.07.2025
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataIssuedByToStatus(value: number) {

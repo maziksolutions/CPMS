@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-attachment-type',
@@ -23,22 +24,21 @@ declare let Swal, PerfectScrollbar: any; declare let $: any;
   styleUrls: ['./attachment-type.component.css'],
   providers: [DialogService]
 })
-export class AttachmentTypeComponent implements OnInit {
+export class AttachmentTypeComponent extends PaginatedListBase implements OnInit {
   readonly NoWhitespaceRegExp: RegExp = new RegExp("\\S");
-  attachmentTypeForm: FormGroup; flag; pkey: number = 0;
+  attachmentTypeForm: FormGroup; pkey: number = 0;
   dataSource: any[];
   rights: RightsModel; searchForm: FormGroup;
-  deletetooltip: any; rows: number = 200; pageNumber: number = 0; page: number = 1;
+  deletetooltip: any; page: number = 1;
   @ViewChild('searchInput') searchInput: ElementRef;
   selection: any[];
   selectedIndex: any;
-  PageTotal: number;
-  first: number = 0;
+  // PageTotal: number; first: number = 0; rows: number = 200; pageNumber: number = 0; flag;
 
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService, private swal: SwalToastService, public dialog: DialogService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
-   private centralAuditLogService: CentralAuditLogService) { }
+   private centralAuditLogService: CentralAuditLogService) { super(); }
   ngOnDestroy() {
     $('#jobType').removeClass('active');
   }
@@ -99,28 +99,37 @@ export class AttachmentTypeComponent implements OnInit {
     .pipe(
       finalize(() => this.loader.stop())
     )
-      .subscribe(response => {
+       .subscribe({
+      next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         // this.dataSource.paginator = this.paginator;
         this.PageTotal = response.total;
         this.clear();
         if (response.total == 0) {
-          this.first = -1;
+          this.first = 0;
+          // this.first = -1;
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-      });
-  }
-  onPageChange(event: any) {
-    if (event == undefined) {
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+
   onSubmit(form: any) {
     this.loader.start();
     this.fm.module.setValue('PMS');
@@ -325,9 +334,9 @@ export class AttachmentTypeComponent implements OnInit {
 
   //#region Pagination 
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataAttachmentToStatus(value: number) {

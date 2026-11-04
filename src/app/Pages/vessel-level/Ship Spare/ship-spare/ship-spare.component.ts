@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { NgxUiLoaderService } from 'ngx-ui-loader';
+import { finalize } from 'rxjs';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
 import { Keys } from 'src/app/Pages/Shared/localKeys';
 import { moduleEnum, VesselLevelNavEnum } from 'src/app/Pages/Shared/rights-enum';
@@ -11,6 +13,7 @@ import { SwalToastService } from 'src/app/services/swal-toast.service';
 import { UserManagementService } from 'src/app/services/user-management.service';
 import { VesselLevelService } from 'src/app/services/vessel-level.service';
 import { environment } from 'src/environments/environment';
+import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 declare let Swal: any, $: any;
 @Component({
   selector: 'app-ship-spare',
@@ -18,15 +21,16 @@ declare let Swal: any, $: any;
   styleUrls: ['./ship-spare.component.css'],
   providers: [DialogService]
 })
-export class ShipSpareComponent implements OnInit{
-ShipSpareId:any;Id:any;searchForm: FormGroup;selection: any[];rows: number = 200;
-rights: RightsModel;pageNumber: number = 0; flag; PageTotal: number=0;dataSource:any[];
-first: number = 0;VesselId: any;targetLoc: string;
+export class ShipSpareComponent extends PaginatedListBase implements OnInit{
+// rows: number = 200; flag; PageTotal: number=0; first: number = 0; pageNumber: number = 0; 
+ShipSpareId:any;Id:any;searchForm: FormGroup;selection: any[];
+rights: RightsModel; dataSource:any[];
+VesselId: any;targetLoc: string;
 
  constructor(private fb: FormBuilder,
-      private exportExcelService: ExportExcelService, private router: Router,
+      private exportExcelService: ExportExcelService, private router: Router, private loader: NgxUiLoaderService,
       private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
-      private swal: SwalToastService, private userManagementService: UserManagementService) { }
+      private swal: SwalToastService, private userManagementService: UserManagementService) { super(); }
 
 ngOnInit(): void {
   $('#shipSpare').addClass('active');
@@ -105,18 +109,26 @@ loadData(status: number) {
       this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
-
+    this.loader.start();
     this.vesselLevelService.GetShipSpare(this.searchForm.value)
-      .subscribe(response => {
+     .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+      next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
 
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+          this.first = 0;     
         }
-      });
-  }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
 
 routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
@@ -236,22 +248,22 @@ applyFilter() {
     }));
     this.exportExcelService.exportAsExcelFile(data, 'Ship Spare', 'Ship Spare');
   }
-onPageChange(event: any) {
-    if (event == undefined) {
+// onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+//     }
+//     else {
+//       this.rows = event.rows;
+//       this.pageNumber = event.page;
+//       this.loadData(this.flag);
+//     }
+//   }
   getLink(Id) {
  return `${btoa(Id)}`;
   }
-  onChangePage(event: PaginatorState) {
-        this.first = event.first ?? 0;
-      }
+  // onChangePage(event: PaginatorState) {
+  //       this.first = event.first ?? 0;
+  //     }
     
     
       loadDataSpareMasterToStatus(value: number) {

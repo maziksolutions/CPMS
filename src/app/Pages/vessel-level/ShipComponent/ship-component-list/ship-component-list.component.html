@@ -228,7 +228,7 @@
                             >
                               <a
                                 style="cursor: pointer"
-                                (click)="loadData(0, rowData.groupId, 'group')"
+                                (click)="loadShipComponents(0, rowData.groupId, 'group')"
                                 pTooltip="{{ rowData.groupName }}"
                                 tooltipPosition="bottom"
                               >
@@ -250,7 +250,7 @@
                             >
                               <a
                                 style="cursor: pointer"
-                                (click)="loadData(0, rowData.groupId, 'group')"
+                                (click)="loadShipComponents(0, rowData.groupId, 'group')"
                                 pTooltip="{{ rowData.groupName }}"
                                 tooltipPosition="bottom"
                               >
@@ -270,7 +270,7 @@
                                 node.node?.children?.length > 0
                               "
                               (click)="
-                                loadData(0, rowData.groupId, 'component')
+                                loadShipComponents(0, rowData.groupId, 'component')
                               "
                               pTooltip="{{ rowData.groupName }}"
                               tooltipPosition="bottom"
@@ -292,7 +292,7 @@
                                   node.node?.children?.length <= 0)
                               "
                               (click)="
-                                loadData(0, rowData.groupId, 'component')
+                                loadShipComponents(0, rowData.groupId, 'component')
                               "
                               pTooltip="{{ rowData.groupName }}"
                               tooltipPosition="bottom"
@@ -481,7 +481,7 @@
             <div class="flex justify-content-center">
               <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.PageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
-              <p-paginator
+              <!-- <p-paginator
                 (onPageChange)="onPageChange($event); onChangePage($event)"
                 [showCurrentPageReport]="true"
                 currentPageReportTemplate="Showing {{
@@ -491,10 +491,10 @@
                 [rows]="rows"
                 [totalRecords]="this.PageTotal"
                 [rowsPerPageOptions]="[200, 400, 600, 1000]"
-              ></p-paginator>
+              ></p-paginator> -->
 
-              <!-- <app-table-paginator [totalRecords]="PageTotal" [rows]="rows" [first]="first" (pageChange)="onPageChange($event)">
-      </app-table-paginator> -->
+              <app-table-paginator [totalRecords]="PageTotal" [rows]="rows" [first]="first" (pageChange)="onPageChange($event)">
+              </app-table-paginator>
             </div>
           </div>
         </ng-template>

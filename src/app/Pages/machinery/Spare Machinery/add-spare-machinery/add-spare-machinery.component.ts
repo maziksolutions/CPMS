@@ -27,7 +27,10 @@ categories:any[];page: number = 1;pageNumber: number = 0;selected: any[];priorit
 positions:any[];Criticaltoggle: boolean = false;Hazardoustoggle: boolean = false;Inactivetoggle: boolean = false;
 Instrumenttoggle: boolean = false;AutoReOrder: boolean = false;OwnerEssential: boolean = false;
 componentSearchForm: FormGroup;dataSource:any[];componentPageTotal:number=0;otherfrm: FormGroup;
-Assettoggle: boolean = false;
+Assettoggle: boolean = false; firstComponent: number = 0;
+componentRows: number = 200;
+componentPageNumber: number = 0;
+
 constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private userManagementService: UserManagementService, private machineryService: MachineryService, private unitservice: UnitmasterService, private typeservice: TypemasterService, private swal: SwalToastService, private loader: NgxUiLoaderService, private libraryService: LibraryService,) { }
 
 
@@ -87,7 +90,7 @@ this.spareForm = this.fb.group({
     });
 this.componentSearchForm = this.fb.group({
       pageNumber: [''],
-      pageSize: [this.rows],
+      pageSize: [this.componentRows],
       status: ['0'],
       keyword: [''],
       macSpareId: [this.MacSpareId]
@@ -302,20 +305,31 @@ this.libraryService.getSpareLibraryById(id)
 
 //#region Linked Component
 
- loadSpareComponent() {
-    this.cfm.pageNumber.setValue(this.pageNumber);
-    this.cfm.pageSize.setValue(this.rows);
+  loadSpareComponent() {
+    this.cfm.pageNumber.setValue(this.componentPageNumber);
+    this.cfm.pageSize.setValue(this.componentRows);
     // this.pageSize = this.cfm.pageSize.value;
     this.cfm.macSpareId.setValue(this.MacSpareId);
     this.loader.start();
-    this.machineryService.GetComponentSpareLinkMachinery(this.componentSearchForm.getRawValue())
-    .pipe(finalize(() => this.loader.stop()))
-      .subscribe(response => {
-        // this.inventoryName = this.fm.inventoryName.value;
-        this.dataSource = response.data;
-        this.componentPageTotal = response.total;
+    this.machineryService
+      .GetComponentSpareLinkMachinery(this.componentSearchForm.getRawValue())
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          // this.inventoryName = this.fm.inventoryName.value;
+          this.dataSource = response.data;
+          this.componentPageTotal = response.total;
+          if (response.total == 0) {
+          this.firstComponent = 0;      // was -1, if it exists
+        }
+        },
+        error: () => {
+          this.dataSource = [];
+          this.componentPageTotal = 0;
+        },
       });
   }
+
 ComponentfilteredData() {
     this.page = 1; this.pageNumber = 0;
     this.loadSpareComponent();
@@ -324,16 +338,17 @@ ComponentfilteredData() {
     this.cfm.keyword.setValue('');
     this.ComponentfilteredData()
   }
-    onPageChange(event: any) {
-    if (event == undefined) {
-
+      onPageChange(event: any) {
+      if (event == undefined) {
+        
+      }
+      else {
+        this.firstComponent = event.first;   // add
+        this.componentRows = event.rows;
+        this.componentPageNumber  = event.page;
+        this.loadSpareComponent();
+      }
     }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadSpareComponent();
-    }
-  }
 //#endregion
 
 //#region  Other Tab

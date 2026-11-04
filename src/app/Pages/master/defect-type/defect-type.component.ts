@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 declare let Swal, $: any;
 @Component({
   selector: 'app-defect-type',
@@ -24,23 +25,23 @@ declare let Swal, $: any;
 
   providers: [DialogService]
 })
-export class DefectTypeComponent implements OnInit {
+export class DefectTypeComponent extends PaginatedListBase implements OnInit {
   @ViewChild('searchInput') searchInput: ElementRef;
-  defectForm: FormGroup; flag; pkey: number = 0;
+  defectForm: FormGroup; pkey: number = 0;
 
   otherToggle: boolean = false;
   dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
-  deletetooltip: any; pageNumber: number = 0;
-  rows: number = 200; page: number = 1; categories: any[];
-  selection: any[]; PageTotal: any;
-  selectedIndex: number;
-  first: number = 0;
+  deletetooltip: any; 
+   page: number = 1; categories: any[];
+  selection: any[]; 
+  selectedIndex: number; 
+  // first: number = 0; rows: number = 200; PageTotal: any; pageNumber: number = 0;  flag; 
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private typemasterService: TypemasterService,
     private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService, 
     private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { super(); }
 
   ngOnDestroy() {
     $('#category').removeClass('active');
@@ -113,21 +114,30 @@ export class DefectTypeComponent implements OnInit {
     this.sfm.pageSize.setValue(this.rows);
     this.sfm.excel.setValue('False');
     this.loader.start();
-    this.unitmasterService.filterDefectTypes(this.searchForm.value)
-    .pipe(
-      finalize(() => this.loader.stop())
-    )
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          this.first = -1;
-        }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+    this.unitmasterService
+      .filterDefectTypes(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            // this.first = -1;
+            this.first = 0;
+          }
+          (
+            document.getElementById('collapse1') as HTMLElement
+          ).classList.remove('show');
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        },
       });
   }
+
   onSubmit(form: any) {
     this.loader.start();
     this.unitmasterService.addDefectType(form.value)
@@ -330,22 +340,23 @@ export class DefectTypeComponent implements OnInit {
       }
     });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
 
-  //#region Pagination 22.07.2025
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // //#region Pagination 22.07.2025
+
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataDefectTypeToStatus(value: number) {

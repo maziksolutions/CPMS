@@ -15,6 +15,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 declare let Swal, $: any;
 @Component({
   selector: 'app-component-condition',
@@ -22,21 +23,18 @@ declare let Swal, $: any;
   styleUrls: ['./component-condition.component.css'],
   providers: [DialogService]
 })
-export class ComponentConditionComponent implements OnInit {
+export class ComponentConditionComponent extends PaginatedListBase implements OnInit {
   @ViewChild('searchInput') searchInput: ElementRef;
-  componentConditionForm: FormGroup; flag; pkey: number = 0;
-  dataSource: any[]; rights: RightsModel; searchForm: FormGroup;
-  deletetooltip: any; pageNumber: number = 0;
-  rows: number = 200; page: number = 1;
-  selection: any[]; PageTotal: any;
-  selectedIndex: number;
-  first: number = 0;
+  componentConditionForm: FormGroup; pkey: number = 0; dataSource: any[]; rights: RightsModel;
+  searchForm: FormGroup; deletetooltip: any; page: number = 1; selection: any[]; selectedIndex: number;
+
+  // first: number = 0; PageTotal: any; rows: number = 200; pageNumber: number = 0; flag;
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService,
-    private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService, 
+    private unitmasterService: UnitmasterService, public dialog: DialogService, private swal: SwalToastService,
     private router: Router, private userManagementService: UserManagementService, private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { super(); }
   ngOnInit(): void {
 
     const userSession = localStorage.getItem(Keys.token);
@@ -77,6 +75,7 @@ export class ComponentConditionComponent implements OnInit {
       console.log(error);
     })
   }
+
   loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
@@ -84,20 +83,27 @@ export class ComponentConditionComponent implements OnInit {
     this.sfm.excel.setValue('False');
     this.loader.start();
     this.unitmasterService.getComponentConditionss(this.searchForm.value)
-    .pipe(
-      finalize(() => this.loader.stop())
-    )
-      .subscribe(response => {
-        this.flag = status;
-        this.dataSource = response.data;
-        this.PageTotal = response.total;
-        this.clear();
-        if (response.total == 0) {
-          this.first = -1;
+      .pipe(
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
+          this.flag = status;
+          this.dataSource = response.data;
+          this.PageTotal = response.total;
+          this.clear();
+          if (response.total == 0) {
+            this.first = -1;
+          }
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
         }
-        (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
       });
   }
+  
   onSubmit(form: any) {
     debugger
     this.loader.start();
@@ -107,21 +113,21 @@ export class ComponentConditionComponent implements OnInit {
 
           if (data.message == "data added") {
             this.swal.success('Added successfully.');
-          //  this.loader.stop();
+            //  this.loader.stop();
             this.clear();
             this.loadData(0);
           }
 
           else if (data.message == "updated") {
             this.swal.success('Data has been updated successfully.');
-          //  this.loader.stop();
+            //  this.loader.stop();
             this.clear();
             this.loadData(0);
           }
 
           else if (data.message == "duplicate") {
             this.swal.info('Data already exist. Please enter new data');
-          //  this.loader.stop();
+            //  this.loader.stop();
             this.loadData(0);
           }
 
@@ -135,16 +141,16 @@ export class ComponentConditionComponent implements OnInit {
     }
     catch (ex) {
       debugger
-       console.error('Unexpected Error:', ex);
-       this.swal.error('An unexpected error occurred.');
-    //  this.loader.stop();
+      console.error('Unexpected Error:', ex);
+      this.swal.error('An unexpected error occurred.');
+      //  this.loader.stop();
     }
 
-    finally{
+    finally {
       debugger
       this.loader.stop()
     }
-  //  this.loader.stop();
+    //  this.loader.stop();
   }
 
   Updatedata(id) {
@@ -306,22 +312,23 @@ export class ComponentConditionComponent implements OnInit {
       }
     });
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loadData(this.flag);
-    }
-  }
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
+
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
 
   //#region Pagination 22.07.2025
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataComponentToStatus(value: number) {
@@ -331,36 +338,36 @@ export class ComponentConditionComponent implements OnInit {
   }
 
   openHistoryPopup(row: any) {
-    const tableName = 'tblComponentCondition'; 
+    const tableName = 'tblComponentCondition';
     const pk = row.componentConditionId.toString();
-  
+
     this.centralAuditLogService.getRecordHistory(tableName, pk).subscribe((logs: any[]) => {
       if (!logs || logs.length === 0) {
-        this.swal.info("No history found for this record."); 
+        this.swal.info("No history found for this record.");
         return;
       }
-  
+
       let totalRelated = 0;
       logs.forEach(log => {
         if (log.relatedRecordsCount > 0) {
           totalRelated += log.relatedRecordsCount;
         }
       });
-  
+
       const groupData = {
-        tableName: logs[0].tableName || tableName, 
+        tableName: logs[0].tableName || tableName,
         primaryKey: pk,
-        recordName: logs[0].recordName || pk, 
+        recordName: logs[0].recordName || pk,
         latestOperation: logs[0].operation,
         latestUser: logs[0].userName,
         lastChangeDate: logs[0].changedDate,
         totalChanges: logs.length,
-        
-        totalRelatedCount: totalRelated, 
-        
-        history: logs 
+
+        totalRelatedCount: totalRelated,
+
+        history: logs
       };
-  
+
       this.dialog.open(CommonHistoryPopupComponentComponent, {
         showHeader: false,
         width: '90%',
@@ -369,10 +376,10 @@ export class ComponentConditionComponent implements OnInit {
         baseZIndex: 10000,
         dismissableMask: true,
         data: {
-          auditGroupData: groupData 
+          auditGroupData: groupData
         }
       });
-  
+
     });
   }
 

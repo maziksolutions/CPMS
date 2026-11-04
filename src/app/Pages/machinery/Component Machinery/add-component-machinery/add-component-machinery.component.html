@@ -597,12 +597,9 @@
                   [first]="firstComponentLinked" [rows]="rows" [totalRecords]="this.PageTotal2"
                   [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
 
-<app-table-paginator
-  [totalRecords]="PageTotal2"
-  [rows]="compRows"
-  [first]="firstComponentLinked"
-  (pageChange)="onPageChangeComp($event)">
-</app-table-paginator>
+                <app-table-paginator [totalRecords]="PageTotal2" [rows]="compRows" [first]="firstComponentLinked"
+                  (pageChange)="onPageChangeComp($event)">
+                </app-table-paginator>
 
                 <!-- </div> -->
               </div>
@@ -747,12 +744,9 @@
                   [first]="firstMaintenanceLinked" [rows]="maintenanceRows" [totalRecords]="this.PageTotalJob"
                   [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
 
-<app-table-paginator
-  [totalRecords]="PageTotalJob"
-  [rows]="maintenanceRows"
-  [first]="firstMaintenanceLinked"
-  (pageChange)="onPageChangeCompJob($event)">
-</app-table-paginator>
+                <app-table-paginator [totalRecords]="PageTotalJob" [rows]="maintenanceRows"
+                  [first]="firstMaintenanceLinked" (pageChange)="onPageChangeCompJob($event)">
+                </app-table-paginator>
 
                 <!-- </div> -->
               </div>
@@ -889,11 +883,15 @@
               </p-table>
               <div class="flex justify-content-center">
 
-                <p-paginator (onPageChange)="onPageChangeCompSpare($event); onChangePageComponentSpareLink($event)"
+                <!-- <p-paginator (onPageChange)="onPageChangeCompSpare($event); onChangePageComponentSpareLink($event)"
                   [showCurrentPageReport]="true"
                   currentPageReportTemplate="Showing {{this.firstSpareLinked + 1}} to {last} of {totalRecords} entries"
                   [first]="firstSpareLinked" [rows]="spareRows" [totalRecords]="this.PageTotalSpare"
-                  [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator>
+                  [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
+
+                <app-table-paginator [totalRecords]="PageTotalSpare" [rows]="spareRows" [first]="firstSpareLinked"
+                  (pageChange)="onPageChangeCompSpare($event)">
+                </app-table-paginator>
 
                 <!-- </div> -->
               </div>

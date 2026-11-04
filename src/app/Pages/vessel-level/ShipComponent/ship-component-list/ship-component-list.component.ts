@@ -5,6 +5,7 @@ import { NgxUiLoaderService } from 'ngx-ui-loader';
 import { TreeNode } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { PaginatorState } from 'primeng/paginator';
+import { finalize } from 'rxjs';
 import { CommonHistoryPopupComponentComponent } from 'src/app/Pages/common/common-history-popup-component/common-history-popup-component.component';
 import { PaginatedListBase } from 'src/app/Pages/common/pagination/paginated-list.base';
 import { RightsModel } from 'src/app/Pages/Models/page-rights';
@@ -25,18 +26,24 @@ declare let Swal: any, $: any;
   styleUrls: ['./ship-component-list.component.css'],
   providers: [DialogService]
 })
-export class ShipComponentListComponent implements OnInit {
-  ShipComponentId: any; Id: any; searchForm: FormGroup; selection: any[]; rows: number = 200;
-  rights: RightsModel; pageNumber: number = 0; flag; PageTotal: number = 0; dataSource: any[];
-  first: number = 0; VesselId: any; targetLoc: string;public dataSourceTree: any;activeNode: any;activeMaker: any;
-firstGroupId: number;
+export class ShipComponentListComponent extends PaginatedListBase implements OnInit {
+  selectedId: any = '0';      // use the same default your first call uses
+  selectedType: any = 'component';
+
+  // first: number = 0; flag; PageTotal: number = 0; rows: number = 200;  pageNumber: number = 0;
+
+  ShipComponentId: any; Id: any; searchForm: FormGroup; selection: any[]; 
+  rights: RightsModel; dataSource: any[];
+  VesselId: any; targetLoc: string;public dataSourceTree: any;activeNode: any;activeMaker: any;
+  firstGroupId: number;
 
 
   constructor(private fb: FormBuilder,
     private exportExcelService: ExportExcelService, private router: Router,
     private vesselLevelService: VesselLevelService, private route: ActivatedRoute, public dialog: DialogService,
     private swal: SwalToastService, private userManagementService: UserManagementService,
-    private centralAuditLogService: CentralAuditLogService,private pmsHierarchyService: PMSHierarchyService,private ngxUiLoaderService: NgxUiLoaderService) { }
+    private centralAuditLogService: CentralAuditLogService,private pmsHierarchyService: PMSHierarchyService,private loader: NgxUiLoaderService) 
+    { super() }
 
   ngOnInit(): void {
     $('#shipComponent').addClass('active');
@@ -75,7 +82,7 @@ this.loadTemplateTree('Default');
       this.searchForm.controls.vesselId.setValue(environment.vesselId);
       this.searchForm.controls.vesselId.disable();
       this.loadTemplateTree('Default');
-      this.loadData(0,0,'component');
+      this.loadShipComponents(0,0,'component');
     }
     else {
       if (localStorage.getItem('searchVessel')) {
@@ -84,7 +91,7 @@ this.loadTemplateTree('Default');
         );
         this.VesselId = localStorage.getItem('searchVessel');
         
-        this.loadData(0,0,'component');
+        this.loadShipComponents(0,0,'component');
       }
       else {
         this.VesselId = null;
@@ -142,8 +149,11 @@ this.loadTemplateTree('Default');
       );
   }
 
+  loadData(flag?: any) {
+  this.loadShipComponents(flag, this.selectedId, this.selectedType);
+}
 
-  loadData(status: number,componentId,type) {
+  loadShipComponents(status: number,componentId,type) {
     this.selection = [];
     if (this.VesselId == 0 || this.VesselId == null) {
       this.swal.info('Please select Vessel.');
@@ -163,10 +173,12 @@ this.loadTemplateTree('Default');
     this.sfm.componentId.setValue(componentId);
   this.sfm.type.setValue(type);
     localStorage.setItem('searchCompany', JSON.stringify(this.searchForm.value));
-
+    this.loader.start();
     this.vesselLevelService
       .GetShipComponent(this.searchForm.value)
-      .subscribe((response) => {
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+      next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
@@ -175,9 +187,13 @@ this.loadTemplateTree('Default');
           // this.first = -1;
           this.first = 0; //This Is For Normalization Pagination Gurmani
         }
-      });
-  }
-
+       },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
   routerLinkAdd() {
     if (this.sfm.vesselId.value == 0) {
       this.swal.error('Please select the Ship then click on add button');
@@ -231,7 +247,7 @@ this.loadTemplateTree('Default');
           this.vesselLevelService.ArchiveShipComponent(numSelected).subscribe(result => {
             this.selection = [];
             this.swal.success(message);
-            this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
+            this.loadShipComponents(this.flag,this.sfm.componentId.value,this.sfm.type.value);
           })
 
 
@@ -269,7 +285,7 @@ this.loadTemplateTree('Default');
           this.vesselLevelService.UnArchiveShipComponent(numSelected).subscribe(result => {
             this.selection = [];
             this.swal.success(message);
-            this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
+            this.loadShipComponents(this.flag,this.sfm.componentId.value,this.sfm.type.value);
           })
 
         }
@@ -283,25 +299,25 @@ this.loadTemplateTree('Default');
     //this.page = 1;
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
+    this.loadShipComponents(this.flag,this.sfm.componentId.value,this.sfm.type.value);
   }
   clearSearchInput() {
     this.sfm.keyword.setValue('');
     this.applyFilter();
   }
- onChangePage(event: PaginatorState) {
-        this.first = event.first ?? 0;
-      }
-      onPageChange(event: any) {
-    if (event == undefined) {
+//  onChangePage(event: PaginatorState) {
+//         this.first = event.first ?? 0;
+//       }
+//       onPageChange(event: any) {
+//     if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-       this.loadData(this.flag,this.sfm.componentId.value,this.sfm.type.value);
-    }
-  }
+//     }
+//     else {
+//       this.rows = event.rows;
+//       this.pageNumber = event.page;
+//        this.loadShipComponents(this.flag,this.sfm.componentId.value,this.sfm.type.value);
+//     }
+//   }
   generateExcel() {
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
@@ -341,7 +357,7 @@ this.loadTemplateTree('Default');
    loadDataComponentMasterToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loadData(value,this.sfm.componentId.value,this.sfm.type.value);
+    this.loadShipComponents(value,this.sfm.componentId.value,this.sfm.type.value);
   }
 
   openHistoryPopup(row: any) {
@@ -398,10 +414,10 @@ this.loadTemplateTree('Default');
     this.activeNode = null;
     $('.treeDataClear').val('');
     // this.loadTemplateTree('Default');
-    this.loadData(0,0,'component');
+    this.loadShipComponents(0,0,'component');
   }
  loadTemplateTree(type) {
- this.ngxUiLoaderService.start();
+ this.loader.start();
     if (type == 'NoCode') {
       $('#btnHide').hide();
       $('#btnShow').show();
@@ -412,7 +428,7 @@ this.loadTemplateTree('Default');
             this.searchForm.controls.type.setValue('group');
             this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
             this.dataSourceTree = this.transformData(data);
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           },
           error: (err) => {
             console.log(err)
@@ -430,7 +446,7 @@ else {
             this.searchForm.controls.type.setValue('group');
             this.searchForm.controls.componentId.setValue(data[0]["groupId"]);
             this.dataSourceTree = this.transformData(data);
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           },
           error: (err) => {
             console.log(err)
@@ -453,15 +469,15 @@ else{
 
               this.dataSourceTree = this.transformData(data);
 
-              this.ngxUiLoaderService.stop();
+              this.loader.stop();
             }
             else {
-              this.ngxUiLoaderService.stop();
+              this.loader.stop();
             }
           },
           error: err => {
             console.log(err)
-            this.ngxUiLoaderService.stop();
+            this.loader.stop();
           }
         });
     }

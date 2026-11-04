@@ -15,6 +15,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal,$;
 @Component({
@@ -23,17 +24,16 @@ declare let Swal,$;
   styleUrls: ['./classification-society.component.css'],
   providers: [DialogService]
 })
-export class ClassificationSocietyComponent implements OnInit{
-  societyfrm: FormGroup; flag; pkey: number = 0; searchForm: FormGroup;
+export class ClassificationSocietyComponent extends PaginatedListBase implements OnInit{
+  societyfrm: FormGroup;  pkey: number = 0; searchForm: FormGroup;
   dataSource:any[]; rights:RightsModel;selection:any[]; 
   selectedIndex: any;page: number = 1;
-  PageTotal: any; pageNumber: number = 0;
-  rows: number = 200;
-  first: number = 0;
+
+  // PageTotal: any; pageNumber: number = 0; rows: number = 200; first: number = 0; flag;
 
   constructor(private fb: FormBuilder,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private router:Router,public dialog: DialogService, private swal: SwalToastService,
-    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { }
+    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) {super(); }
 
     ngOnInit(): void {
       const userSession = localStorage.getItem(Keys.token);
@@ -76,27 +76,37 @@ export class ClassificationSocietyComponent implements OnInit{
   console.log(error);
       })
     } 
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.loader.start();
-      this.unitmasterService.getClassificationLists(this.searchForm.value)
-      .pipe(
-      finalize(() => this.loader.stop())
-    )
-        .subscribe(response => {
+    
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.loader.start();
+    this.unitmasterService
+      .getClassificationLists(this.searchForm.value)
+      .pipe(finalize(() => this.loader.stop()))
+      .subscribe({
+        next: (response) => {
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
-           if (response.total == 0) {
-          this.first = -1;
-        }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+          if (response.total == 0) {
+            this.first = 0;
+            // this.first = -1;
+          }
+          (
+            document.getElementById('collapse1') as HTMLElement
+          ).classList.remove('show');
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        },
+      });
+  }
+    
     DeleteData() {
       var message = ""
       var title = "";
@@ -293,22 +303,23 @@ export class ClassificationSocietyComponent implements OnInit{
       data = [{ classificationName: '', ClassificationCode: '' }];
     this.exportExcelService.LoadSheet(data, 'ClassificationLoadSheet', 'Classification Load Sheet',2);
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
 
-    }
-    else {
-    this.rows =  event.rows;
-    this.pageNumber =  event.page;
-    this.loadData(this.flag);
-    }
-}
+//   onPageChange(event: any) {
+//     if (event == undefined) {
 
-//#region Pagination 22.07.2025
+//     }
+//     else {
+//     this.rows =  event.rows;
+//     this.pageNumber =  event.page;
+//     this.loadData(this.flag);
+//     }
+// }
 
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+// //#region Pagination 22.07.2025
+
+//   onChangePage(event: PaginatorState) {
+//     this.first = event.first ?? 0;
+//   }
   
 
   loadDataClassificationSocietyToStatus(value: number) {

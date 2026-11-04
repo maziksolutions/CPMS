@@ -16,6 +16,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 
 declare let Swal, $, PerfectScrollbar: any;
 @Component({
@@ -24,20 +25,20 @@ declare let Swal, $, PerfectScrollbar: any;
   styleUrls: ['./inventory-type-master.component.css'],
   providers: [DialogService]
 })
-export class InventoryTypeMasterComponent implements OnInit {
-  InventoryTypefrm: FormGroup; flag; pkey: number = 0;
+export class InventoryTypeMasterComponent extends PaginatedListBase implements OnInit {
+  InventoryTypefrm: FormGroup;  pkey: number = 0;
   dataSource: any[]; selectedIndex: any;
-  selection: any[]; pageNumber: number = 0;
-  rows: number = 200; PageTotal: any;
+  selection: any[]; 
+  // rows: number = 200; PageTotal: any; first: number = 0; pageNumber: number = 0; flag;
   rights: RightsModel; searchForm: FormGroup; currentPage = 0; page: number = 1;
   deletetooltip: any; hierarchyComp: boolean = false;
   @ViewChild('searchInput') searchInput: ElementRef;
-  first: number = 0;
+  
 
   constructor(private fb: FormBuilder, public dialog: DialogService, private exportExcelService: ExportExcelService,
     private unitmasterService: UnitmasterService, private swal: SwalToastService,private router: Router, private userManagementService: UserManagementService, 
     private loader: NgxUiLoaderService,
-    private centralAuditLogService: CentralAuditLogService) { }
+    private centralAuditLogService: CentralAuditLogService) { super(); }
   ngOnDestroy() {
     $('#jobType').removeClass('active');
   }
@@ -68,7 +69,7 @@ export class InventoryTypeMasterComponent implements OnInit {
       excel: ['']
     });
     this.loadRights();
-    this.loaddata(0);
+    this.loadData(0);
   }
   get fm() { return this.InventoryTypefrm.controls };
   get sfm() { return this.searchForm.controls };
@@ -88,17 +89,17 @@ export class InventoryTypeMasterComponent implements OnInit {
       console.log(error);
     })
   }
-  onPageChange(event: any) {
-    if (event == undefined) {
+  // onPageChange(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.rows = event.rows;
-      this.pageNumber = event.page;
-      this.loaddata(this.flag);
-    }
-  }
-  loaddata(status: number) {
+  //   }
+  //   else {
+  //     this.rows = event.rows;
+  //     this.pageNumber = event.page;
+  //     this.loadData(this.flag);
+  //   }
+  // }
+  loadData(status: number) {
     this.selection = [];
     this.sfm.pageNumber.setValue(this.pageNumber);
     this.sfm.pageSize.setValue(this.rows);
@@ -108,17 +109,24 @@ export class InventoryTypeMasterComponent implements OnInit {
     .pipe(
       finalize(() => this.loader.stop())
     )
-      .subscribe(response => {
+      .subscribe({
+      next: (response) => {
         this.flag = status;
         this.dataSource = response.data;
         this.PageTotal = response.total;
         this.clear();
         if (response.total == 0) {
-          this.first = -1;
+          // this.first = -1;
+          this.first = 0;
         }
         (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-      });
-  }
+      },
+      error: () => {
+        this.dataSource = [];
+        this.PageTotal = 0;
+      }
+    });
+}
   onSubmit(form: any) {
     this.loader.start();
     this.unitmasterService.addinventorytype(form.value)
@@ -127,23 +135,23 @@ export class InventoryTypeMasterComponent implements OnInit {
           this.swal.success('Added successfully.');
           this.loader.stop();
           this.clear();
-          this.loaddata(0);
+          this.loadData(0);
         }
         else if (data.message == "updated") {
           this.swal.success('Data has been updated successfully.');
           this.loader.stop();
           this.clear();
-          this.loaddata(0);
+          this.loadData(0);
         }
         else if (data.message == "duplicate") {
           this.swal.info('Data already exist. Please enter new data');
           this.loader.stop();
-          this.loaddata(0);
+          this.loadData(0);
         }
         else if (data.message == "not found") {
           this.swal.info('Data exist not exist');
           this.loader.stop();
-          this.loaddata(0);
+          this.loadData(0);
         }
         else {
           (error) => {
@@ -164,7 +172,7 @@ export class InventoryTypeMasterComponent implements OnInit {
     });
     dialogRef.onClose.subscribe(result => {
       if (result === 'success') {
-        this.loaddata(this.flag);
+        this.loadData(this.flag);
       }
     });
   }
@@ -211,7 +219,7 @@ export class InventoryTypeMasterComponent implements OnInit {
           this.unitmasterService.Unarchiveinventortype(numSelected).subscribe(result => {
             this.selection = [];
             this.swal.success(message);
-            this.loaddata(this.flag);
+            this.loadData(this.flag);
           })
 
         }
@@ -250,7 +258,7 @@ export class InventoryTypeMasterComponent implements OnInit {
           this.unitmasterService.deleteinventortype(numSelected).subscribe(result => {
             this.selection = [];
             this.swal.success(message);
-            this.loaddata(this.flag);
+            this.loadData(this.flag);
           })
         }
       })
@@ -264,7 +272,7 @@ export class InventoryTypeMasterComponent implements OnInit {
     // this.page = 1; 
     this.pageNumber = 0;
     this.first = 0;
-    this.loaddata(this.flag);
+    this.loadData(this.flag);
     // this.pageChanged(this.pageEvent);
   }
   clearSearchInput() {
@@ -330,15 +338,15 @@ export class InventoryTypeMasterComponent implements OnInit {
 
 
   //#region Pagination
-  onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  // onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
 
 
   loadDataInventoryTypeToStatus(value: number) {
     this.pageNumber = 0;
     this.first = 0;
-    this.loaddata(value);
+    this.loadData(value);
   }
 
    openHistoryPopup(row: any) {

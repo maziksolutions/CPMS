@@ -15,6 +15,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 declare let Swal, $: any;
 @Component({
   selector: 'app-unitmaster',
@@ -22,18 +23,16 @@ declare let Swal, $: any;
   styleUrls: ['./unitmaster.component.css'],
   providers: [DialogService]
 })
-export class UnitmasterComponent implements OnInit{
-  unitfrm: FormGroup; flag; pkey: number = 0; modalTitle: string; tablename: string;
+export class UnitmasterComponent extends PaginatedListBase implements OnInit{
+  unitfrm: FormGroup; pkey: number = 0; modalTitle: string; tablename: string;
   dataSource:any[]; searchForm: FormGroup;rights:RightsModel;IsBasic: boolean = true;
   selection:any[];selectedIndex: any; unitMaster:any;
-  PageTotal: any;
-  pageNumber: number = 0;
-  rows: number = 200;   page: number = 1;
-  first: number = 0;
-
+  // PageTotal: any; pageNumber: number = 0; rows: number = 200; first: number = 0; flag; 
+  page: number = 1;
+  
   constructor(private fb: FormBuilder,
     private unitmasterService: UnitmasterService,public dialog: DialogService, private router:Router,private userManagementService: UserManagementService, private exportExcelService: ExportExcelService, private swal: SwalToastService,
-    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { }
+    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { super(); }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -94,28 +93,37 @@ export class UnitmasterComponent implements OnInit{
             console.log(error);
           })
     }
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.loader.start();
-      this.unitmasterService.GetunitListss(this.searchForm.value)
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.loader.start();
+    this.unitmasterService.GetunitListss(this.searchForm.value)
       .pipe(
-      finalize(() => this.loader.stop())
-    )
-        .subscribe(response => {
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
 
           if (response.total == 0) {
-          this.first = -1;
+            this.first = 0;
+            // this.first = -1;
+          }
+          (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
         }
-            (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+      });
+  }
+  
     onSubmit(form: any) {
        
       if(this.fm.isBasic.value==true){
@@ -342,22 +350,23 @@ export class UnitmasterComponent implements OnInit{
           data = [{ unitName: '', shortCode: '',isBasic:'', basicUnit:'',quantity:'' }];
         this.exportExcelService.LoadSheet(data, 'UnitLoadSheet', 'Unit Load Sheet',2);
       }
-      onPageChange(event: any) {
-        if (event == undefined) {
+
+  //     onPageChange(event: any) {
+  //       if (event == undefined) {
     
-        }
-        else {
-        this.rows =  event.rows;
-        this.pageNumber =  event.page;
-        this.loadData(this.flag);
-        }
-    }
+  //       }
+  //       else {
+  //       this.rows =  event.rows;
+  //       this.pageNumber =  event.page;
+  //       this.loadData(this.flag);
+  //       }
+  //   }
 
-    //#region Pagination 22.07.2025
+  //   //#region Pagination 22.07.2025
 
-      onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  //     onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
   
 
   loadDataUnitToStatus(value: number) {

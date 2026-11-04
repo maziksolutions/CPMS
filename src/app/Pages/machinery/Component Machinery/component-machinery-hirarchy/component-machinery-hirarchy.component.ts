@@ -293,7 +293,6 @@ transformData(data: TemplateTree[]): TreeNode[] {
           this.dataSource = [];
           this.PageTotal = 0;
           this.swal.info('Something went wrong. Please try again.');
-
         },
       });
 

@@ -477,7 +477,6 @@ if(this.ComponentId==0){
   }
 
   loadComponentLink(status) {
-    debugger;
     this.selection = [];
     // this.csfm.pageNumber.setValue(this.pageNumber);
     // this.csfm.pageSize.setValue(this.rows);
@@ -786,8 +785,6 @@ this.csfm.pageSize.setValue(this.compRows);
 }
 
   onPageChangeCompJob(event: PageChangeEvent) {
-    debugger;
-      console.log('job paginator', event);
   if (event == undefined) return;
   this.firstMaintenanceLinked = event.first;     // moved here
   this.maintenanceRows = event.rows;
@@ -1265,42 +1262,52 @@ this.originalJobData = JSON.parse(JSON.stringify(original));
   }
 
 
-  onPageChangeCompSpare(event: any) {
-    if (event == undefined) {
+  // onPageChangeCompSpare(event: any) {
+  //   if (event == undefined) {
 
-    }
-    else {
-      this.spareRows = event.rows;
-      this.sparePageNumber = event.page;
-      this.loadSpareLink(this.spareFlag);
-    }
+  //   }
+  //   else {
+  //     this.spareRows = event.rows;
+  //     this.sparePageNumber = event.page;
+  //     this.loadSpareLink(this.spareFlag);
+  //   }
+  // }
+
+  // onChangePageComponentSpareLink(event: PaginatorState) {
+  //   this.firstSpareLinked = event.first ?? 0;
+  // }
+
+  onPageChangeCompSpare(event: PageChangeEvent) {
+    if (event == undefined) return;
+    this.firstSpareLinked = event.first;
+    this.spareRows = event.rows;
+    this.sparePageNumber = event.page;     // use your real spare page number field
+    this.loadSpareLink(this.spareFlag);    // use your real load method and flag
   }
-
-  onChangePageComponentSpareLink(event: PaginatorState) {
-    this.firstSpareLinked = event.first ?? 0;
-  }
-
-
 
   loadSpareLink(status) {
     this.spareSelection = [];
     this.ssfm.pageNumber.setValue(this.sparePageNumber);
     this.ssfm.pageSize.setValue(this.spareRows);
     this.ssfm.excel.setValue('False');
+    this.loader.start('spare');
     this.machineryService.GetComponentSpareMachineryLinks(this.spareSearchForm.value)
-      .subscribe((response) => {
+    .pipe(finalize(() => this.loader.stop('spare')))
+      .subscribe({
+      next: (response) => {
         this.spareFlag = status;
         this.spareDataSource = response.data;
         this.PageTotalSpare = response.total;
-
         if (response.total == 0) {
           this.firstSpareLinked = -1;
         }
       },
-        (error) => {
-          console.log(error);
-        })
-  }
+      error: () => {
+        this.spareDataSource = [];
+        this.PageTotalSpare = 0;
+      }
+    });
+}
 
   closeSpareModal() {
     // this.clear();

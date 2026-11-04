@@ -15,6 +15,7 @@ import { PaginatorState } from 'primeng/paginator';
 import { CentralAuditLogService } from 'src/app/services/central-audit-log.service';
 import { CommonHistoryPopupComponentComponent } from '../../common/common-history-popup-component/common-history-popup-component.component';
 import { finalize } from 'rxjs';
+import { PaginatedListBase } from '../../common/pagination/paginated-list.base';
 declare let Swal, PerfectScrollbar: any; declare let $: any;
 @Component({
   selector: 'app-reason-master',
@@ -22,18 +23,18 @@ declare let Swal, PerfectScrollbar: any; declare let $: any;
   styleUrls: ['./reason-master.component.css'],
   providers: [DialogService]
 })
-export class ReasonMasterComponent implements OnInit {
-  reasonMasterForm: FormGroup; flag; pkey: number = 0;
+export class ReasonMasterComponent extends PaginatedListBase implements OnInit {
+  reasonMasterForm: FormGroup;  pkey: number = 0;
   dataSource:any[];rights: RightsModel; selection:any[];
-  searchForm: FormGroup;selectedIndex: any;PageTotal: any;
-  pageNumber: number = 0;
-  rows: number = 200;   page: number = 1;
-  first: number = 0;
+  searchForm: FormGroup;selectedIndex: any;
+  // pageNumber: number = 0; first: number = 0; rows: number = 200; flag; PageTotal: any;
+  page: number = 1;
+  
   
   constructor(private fb: FormBuilder,
     private typemasterService: TypemasterService,public dialog: DialogService, private swal: SwalToastService,
     private exportExcelService: ExportExcelService, private router: Router, private userManagementService: UserManagementService, 
-    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { }
+    private loader: NgxUiLoaderService,private centralAuditLogService: CentralAuditLogService) { super(); }
     ngOnInit(): void {
 
       const userSession = localStorage.getItem(Keys.token);
@@ -76,27 +77,36 @@ export class ReasonMasterComponent implements OnInit {
         console.log(error);
       })
     }
-    loadData(status: number) {
-      this.selection=[];
-      this.sfm.pageNumber.setValue(this.pageNumber);
-      this.sfm.pageSize.setValue(this.rows);
-      this.sfm.excel.setValue('False');
-      this.loader.start();
-      this.typemasterService.getReasonMasterss(this.searchForm.value)
+
+  loadData(status: number) {
+    this.selection = [];
+    this.sfm.pageNumber.setValue(this.pageNumber);
+    this.sfm.pageSize.setValue(this.rows);
+    this.sfm.excel.setValue('False');
+    this.loader.start();
+    this.typemasterService.getReasonMasterss(this.searchForm.value)
       .pipe(
-      finalize(() => this.loader.stop())
-    )
-        .subscribe(response => {
+        finalize(() => this.loader.stop())
+      )
+      .subscribe({
+        next: (response) => {
           this.flag = status;
           this.dataSource = response.data;
           this.PageTotal = response.total;
           this.clear();
           if (response.total == 0) {
-          this.first = -1;
-        }
+            // this.first = -1;
+            this.first = 0;
+          }
           (document.getElementById('collapse1') as HTMLElement).classList.remove("show");
-        });
-    }
+        },
+        error: () => {
+          this.dataSource = [];
+          this.PageTotal = 0;
+        }
+      });
+  }
+
     onSubmit(form: any) {
       this.loader.start();
       this.typemasterService.addReasonMaster(form.value)
@@ -297,22 +307,23 @@ export class ReasonMasterComponent implements OnInit {
         data = [{ ReasonName: '', ReasonType: '', reasonDescription: '', }];
       this.exportExcelService.LoadSheet(data, 'ReasonMasterLoadSheet', 'Reason Master Load Sheet', 1);
     }
-    onPageChange(event: any) {
-      if (event == undefined) {
+
+  //   onPageChange(event: any) {
+  //     if (event == undefined) {
   
-      }
-      else {
-      this.rows =  event.rows;
-      this.pageNumber =  event.page;
-      this.loadData(this.flag);
-      }
-  }
+  //     }
+  //     else {
+  //     this.rows =  event.rows;
+  //     this.pageNumber =  event.page;
+  //     this.loadData(this.flag);
+  //     }
+  // }
 
-  //#region Pagination 22.07.2025
+  // //#region Pagination 22.07.2025
 
-    onChangePage(event: PaginatorState) {
-    this.first = event.first ?? 0;
-  }
+  //   onChangePage(event: PaginatorState) {
+  //   this.first = event.first ?? 0;
+  // }
   
 
   loadDataReasonToStatus(value: number) {

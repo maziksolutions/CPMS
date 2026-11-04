@@ -464,8 +464,12 @@
               </ng-template>
             </p-table>
             <div class="flex justify-content-center">
-              <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.componentPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.componentPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator>
-          </div>
+              <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.componentPageTotal}} entries" (onPageChange)="onPageChange($event)" [rows]="rows"  [totalRecords]="this.componentPageTotal" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
+             
+             <app-table-paginator [totalRecords]="componentPageTotal" [rows]="rows" [first]="firstComponent"
+                (pageChange)="onPageChange($event)">
+              </app-table-paginator>
+            </div>
     </div>
     <div class="tab-pane fade" id="tab3" role="tabpanel">
         <form (ngSubmit)="onSubmitOther(otherfrm)" [formGroup]="otherfrm">
