@@ -215,7 +215,7 @@
       styleClass=" p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines" [(selection)]="selection">
     <ng-template pTemplate="header">
                   <tr>
-                    <th>
+                    <th style="width: 72px !important">
                       <p-tableHeaderCheckbox
                         *ngIf="docStatus.value != '2'"
                       ></p-tableHeaderCheckbox>
@@ -287,12 +287,15 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
                   <tr [ngClass]="{'highlight': (data.libSpareId==selectedIndex)}">
-                    <td style="max-width: 65px !important">
-                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                       <button type="button" class="btn" pTooltip="View History" tooltipPosition="top" (click)="openHistoryPopup(data)"> 
-                         <i class="pi pi-history"></i>
-                       </button>
-                  </td>
+           <td>
+              <div class="d-flex justify-content-center align-items-center gap-2"> <p-tableCheckbox
+                  [value]="data"></p-tableCheckbox>
+                <a type="button" class="pt-1" style="color: #8D99A6 !important; opacity: 1 !important;"
+                  (click)="openHistoryPopup(data)">
+                  <i class="pi pi-history"></i>
+                </a>
+             </div>
+           </td>
                   <td>
                     <a (click)="Updatedata(data.libSpareId)" class="show px-2 m-r-5" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" href="javascript:void(0)"
                     data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1"> {{data.inventoryName}}</a>     

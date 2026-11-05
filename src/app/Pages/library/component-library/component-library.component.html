@@ -199,7 +199,7 @@
   [virtualScrollItemSize]="26"
   [virtualScrollDelay]="0"
   [lazy]="false"
-  styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines"
+  styleClass="p-datatable-striped p-datatable-sm fs--1"
   [(selection)]="selection"
 >
     <ng-template pTemplate="header">
@@ -260,17 +260,12 @@
                 <ng-template pTemplate="body" let-data>
                   <tr [ngClass]="{'highlight': (data.libComponentId==selectedIndex)}">
                     <td>
-                        <div class="">
+                        <div class="d-flex justify-content-center align-items-center gap-2"> 
                           <p-tableCheckbox [value]="data"></p-tableCheckbox>
-
-                          <button
-                            type="button"
-                            class="btn "
-                            pTooltip="View History"
-                            tooltipPosition="top"
+                          <a type="button" class="pt-1" style="color: #8D99A6 !important; opacity: 1 !important;"
                             (click)="openHistoryPopup(data)">
                             <i class="pi pi-history"></i>
-                         </button>
+                         </a>
                       </div>
                     </td>
                                   

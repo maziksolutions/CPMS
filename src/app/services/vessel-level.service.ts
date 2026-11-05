@@ -18,7 +18,7 @@ const httpOptions = {
 })
 export class VesselLevelService {
  baseUrl = environment.apiurl;
- private linkurl = this.baseUrl + 'vesselLevel/';  private linkurl1 = this.baseUrl + 'ImportExcel/';
+ private  linkurl = this.baseUrl + 'vesselLevel/';  private linkurl1 = this.baseUrl + 'ImportExcel/';
  constructor(private httpClient: HttpClient) { }
 
 //#region  Ship Component

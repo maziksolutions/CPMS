@@ -333,7 +333,7 @@
             >
               <ng-template pTemplate="header">
                 <tr>
-                  <th style="max-width: 70px !important">
+                  <th style="width: 72px !important">
                     <p-tableHeaderCheckbox
                       *ngIf="docStatus.value != '2'"
                     ></p-tableHeaderCheckbox>
@@ -412,17 +412,14 @@
                     highlight: ShipComponentId == data.shipComponentId,
                   }"
                 >
-                  <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                    <button
-                      type="button"
-                      class="btn"
-                      pTooltip="View History"
-                      tooltipPosition="top"
-                      (click)="openHistoryPopup(data)"
-                    >
-                      <i class="pi pi-history"></i>
-                    </button>
+<td class="text-center align-middle">
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                      <a type="button" class="pt-1" style="color: #8D99A6 !important; opacity: 1 !important;" pTooltip="View History" tooltipPosition="top"
+                        (click)="openHistoryPopup(data)">
+                        <i class="pi pi-history"></i>
+                      </a>
+                    </div>
                   </td>
                   <td>
                     <span [ngClass]="{ red: data.isDeleted == true }">{{

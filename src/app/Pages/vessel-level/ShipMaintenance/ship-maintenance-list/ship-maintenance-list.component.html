@@ -112,22 +112,24 @@
             </div>
           </th>
           <th pSortableColumn="linkedVessels" pResizableColumn>
-  <div class="p-d-flex p-jc-between p-ai-center">
-    With Linked Vessels
-    <p-columnFilter type="text" field="linkedVessels" display="menu"></p-columnFilter>
-    <p-sortIcon field="linkedVessels"></p-sortIcon>
-  </div>
-</th>
+            <div class="p-d-flex p-jc-between p-ai-center">
+              With Linked Vessels
+              <p-columnFilter type="text" field="linkedVessels" display="menu"></p-columnFilter>
+              <p-sortIcon field="linkedVessels"></p-sortIcon>
+            </div>
+          </th>
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-data>
         <tr [ngClass]="{'highlight': ShipMaintenanceId == data.shipMaintenanceId}">
           <td>
-            <p-tableCheckbox [value]="data"></p-tableCheckbox>
-            <button type="button" class="btn " pTooltip="View History" tooltipPosition="top"
-              (click)="openHistoryPopup(data)">
-              <i class="pi pi-history"></i>
-            </button>
+            <div class="d-flex justify-content-center align-items-center gap-2">
+              <p-tableCheckbox [value]="data"></p-tableCheckbox>
+              <a type="button" class="pt-1" style="color: #8d99a6 !important; opacity: 1 !important"
+                (click)="openHistoryPopup(data)">
+                <i class="pi pi-history"></i>
+              </a>
+            </div>
           </td>
           <td>
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.vesselName | titlecase}}</span>
@@ -150,8 +152,8 @@
             <span [ngClass]="{'red':data.isDeleted==true}">{{data.isCritical==true?'Yes':'No'}}</span>
           </td>
           <td pTooltip="{{data.linkedVessels}}" tooltipPosition="bottom">
-  <span [ngClass]="{'red':data.isDeleted==true}">{{data.linkedVessels}}</span>
-</td>
+            <span [ngClass]="{'red':data.isDeleted==true}">{{data.linkedVessels}}</span>
+          </td>
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
@@ -171,9 +173,8 @@
         currentPageReportTemplate="Showing {{this.first + 1}} to {last} of {totalRecords} entries" [first]="first"
         [rows]="rows" [totalRecords]="this.PageTotal" [rowsPerPageOptions]="[200, 400,600,1000]"></p-paginator> -->
 
-        <app-table-paginator 
-                  [totalRecords]="PageTotal"  [rows]="rows" [first]="first" (pageChange)="onPageChange($event)">
-         </app-table-paginator>
+      <app-table-paginator [totalRecords]="PageTotal" [rows]="rows" [first]="first" (pageChange)="onPageChange($event)">
+      </app-table-paginator>
     </div>
   </div>
 </div>

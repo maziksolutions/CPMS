@@ -135,15 +135,20 @@ libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
           url.includes('/PMSmaster/addstore')
 
 
- this.isLibrarySection = url.includes('/library/componentLibrary') ||
-url.includes('/library/maintenanceLibrary') ||
-url.includes('/library/spareLibrary') ||
-url.includes('/library/addcomponentLinkLibrary') ||
-url.includes('/library/positionLibrary') ||
-url.includes('/library/spareAssemblyLibrary')
+
+        this.isLibrarySection =
+          url.includes('/library/componentLibrary') ||
+          url.includes('/library/maintenanceLibrary') ||
+          url.includes('/library/maintenanceProcedureLibrary') ||
+          url.includes('/library/maintenanceReferenceLibrary') ||
+          url.includes('/library/spareLibrary') ||
+          url.includes('/library/addcomponentLinkLibrary') ||
+          url.includes('/library/positionLibrary') ||
+          url.includes('/library/spareAssemblyLibrary');
       }
-    })
+    });
   }
+
 
   isMasterSectionActive(): string {
     if (this.router.url.startsWith('/master')) {

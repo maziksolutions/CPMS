@@ -209,12 +209,14 @@
               <ng-template pTemplate="body" let-data>
                 <tr [ngClass]="{'highlight': (data.overdueActivityRatioId==selectedIndex)}">
                   <td>
-                    <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                    <button type="button" class="btn " pTooltip="View History" tooltipPosition="top"
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                      <a type="button" class="pt-1" style="color: #8d99a6 !important; opacity: 1 !important"
                         (click)="openHistoryPopup(data)">
                         <i class="pi pi-history"></i>
-                    </button>                   
-                </td>
+                      </a>
+                    </div>
+                  </td>
                 <td>                   
                   <a href="javascript:void(0)" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1" data-bs-toggle="collapse" [ngClass]="{'red':data.isDeleted==true}" (click)="Updatedata(data.overdueActivityRatioId)">{{data.category}}</a>   
                 </td>

@@ -696,10 +696,9 @@
                     (onPageChange)="onPageChangeJob($event)" [rows]="rows" [totalRecords]="this.PageTotal2"
                     [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
-                    <app-table-paginator
-  [totalRecords]="PageTotal2" [rows]="rows" [first]="firstJob"
-  (pageChange)="onPageChangeJob($event)">
-</app-table-paginator>
+                  <app-table-paginator [totalRecords]="PageTotal2" [rows]="rows" [first]="firstJob"
+                    (pageChange)="onPageChangeJob($event)">
+                  </app-table-paginator>
                 </div>
               </div>
             </div>
@@ -855,10 +854,9 @@
                     [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
 
                     <!-- Spares -->
-<app-table-paginator
-  [totalRecords]="PageTotalSpare" [rows]="spareRows" [first]="firstSpare"
-  (pageChange)="onPageChangeSpare($event)">
-</app-table-paginator>
+                  <app-table-paginator [totalRecords]="PageTotalSpare" [rows]="spareRows" [first]="firstSpare"
+                    (pageChange)="onPageChangeSpare($event)"> 
+                  </app-table-paginator>
                 </div>
               </div>
             </div>
@@ -961,16 +959,14 @@
                   <div class="flex justify-content-center">
                     <!-- <p-paginator  [showCurrentPageReport]="true" currentPageReportTemplate="Showing {first} to {last} of {{this.TotalPageComp}} entries" (onPageChange)="onPageChangeComp($event)" [rows]="rows"  [totalRecords]="this.TotalPageComp" [rowsPerPageOptions]="[ 200, 400,600,1000]"></p-paginator> -->
                
-                    <app-table-paginator
-  [totalRecords]="TotalPageComp" [rows]="compRows" [first]="firstComp"
-  (pageChange)="onPageChangeComp($event)">
-</app-table-paginator>
+                  <app-table-paginator [totalRecords]="TotalPageComp" [rows]="compRows" [first]="firstComp"
+                    (pageChange)="onPageChangeComp($event)">
+                  </app-table-paginator>
                   </div>
                       </div>
         
                     </div> 
-</div>
-
+                </div>
         </div>
       </div>
     </div>

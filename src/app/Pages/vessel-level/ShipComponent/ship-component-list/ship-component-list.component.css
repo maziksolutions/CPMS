@@ -52,4 +52,15 @@
     cursor: pointer !important;
   }
 
-  
+  .history-btn {
+  padding: 0 !important;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-btn i {
+  font-size: 13px;
+}

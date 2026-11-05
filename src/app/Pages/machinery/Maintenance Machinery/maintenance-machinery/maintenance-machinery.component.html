@@ -113,12 +113,15 @@
           </ng-template>
           <ng-template pTemplate="body" let-data>
             <tr [ngClass]="{'highlight': MaintenanceId == data.macMaintenanceId}">
-              <td>
-                <p-tableCheckbox [value]="data"></p-tableCheckbox>
-                <button type="button" class="btn" pTooltip="View History" tooltipPosition="top" (click)="openHistoryPopup(data)"> 
-                         <i class="pi pi-history"></i>
-                </button>
-            </td>
+          <td>
+            <div class="d-flex justify-content-center align-items-center gap-2">
+              <p-tableCheckbox [value]="data"></p-tableCheckbox>
+              <a type="button" class="pt-1" style="color: #8D99A6 !important; opacity: 1 !important;"
+                (click)="openHistoryPopup(data)">
+                <i class="pi pi-history"></i>
+              </a>
+            </div>
+          </td>
             <td pTooltip="{{data.jobName}}" tooltipPosition="bottom">
                 <a [routerLink]="['/machinery/addMaintenanceMachinery/'+getLink(data.macMaintenanceId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
                     <span> {{data.jobName | titlecase}}</span></a>   

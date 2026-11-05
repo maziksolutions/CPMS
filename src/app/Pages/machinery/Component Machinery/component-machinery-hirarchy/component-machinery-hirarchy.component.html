@@ -143,8 +143,8 @@
                <div class="card-body p-2 d-flex flex-column h-100 overflow-hidden">
                  <div class="table-responsive flex-grow-1 overflow-auto">
                    <p-table #dt1 [value]="dataSource" [rowHover]="true" [scrollable]="true" scrollHeight="calc(100vh - 250px)"
-                    [rows]="100" [virtualScroll]="true" [virtualScrollItemSize]="26" [virtualScrollDelay]="0" [lazy]="false"
-                     dataKey="macComponentId" [resizableColumns]="true" responsiveLayout="scroll"
+                    [rows]="100" [virtualScroll]="true" [virtualScrollItemSize]="30" [virtualScrollDelay]="0" [lazy]="false"
+                    [virtualScroll]="false"  dataKey="macComponentId" [resizableColumns]="true" responsiveLayout="scroll"
                      styleClass="p-datatable-striped p-datatable-sm fs--1 p-datatable-gridlines w-100" [(selection)]="selection">
                      
                        <ng-template pTemplate="header">
@@ -214,13 +214,15 @@
 
                        <ng-template pTemplate="body" let-data>
                          <tr [ngClass]="{'highlight': ComponentId == data.macComponentId}">
-                          <td>
-                <p-tableCheckbox [value]="data"></p-tableCheckbox>
-
-                <button type="button" class="btn" pTooltip="View History" tooltipPosition="top" (click)="openHistoryPopup(data)"> 
-                         <i class="pi pi-history"></i>
-                </button>
-            </td>
+                  <td>
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                      <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                      <a type="button" class="pt-1" style="color: #8D99A6 !important; opacity: 1 !important;"
+                        (click)="openHistoryPopup(data)">
+                        <i class="pi pi-history"></i>
+                      </a>
+                    </div>
+                  </td>
                            <td pTooltip="{{data.componentName}}" tooltipPosition="bottom">
                                <a [routerLink]="['/machinery/addComponentMachinery/'+getLink(data.macComponentId)]" [ngClass]="{'red':data.isDeleted==true}" class="show px-2 m-r-5"  aria-expanded="true">
                                    <span> {{data.componentName | titlecase}}</span></a>   
