@@ -68,7 +68,8 @@ libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
   Tech_View: boolean = false; STEP_View: boolean = false;
   pmsOverview: boolean;
   showAlerts: boolean;
-
+companies: { companyId: number; companyName: string }[] = [];allData: any[] = [];fleets: { fleetId: number; fleetName: string }[] = [];
+vessellist: any[] = [];
   constructor(private authStatusService: AuthStatusService, private userManagementService: UserManagementService,
     private ActivatedRoute: ActivatedRoute, private vendorService: VendorService, private activeRoute: RouteService,
     private vesselManagementService: VesselManagementService, private swal: SwalToastService, private router: Router, private fb: FormBuilder) {
@@ -135,20 +136,15 @@ libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
           url.includes('/PMSmaster/addstore')
 
 
-
-        this.isLibrarySection =
-          url.includes('/library/componentLibrary') ||
-          url.includes('/library/maintenanceLibrary') ||
-          url.includes('/library/maintenanceProcedureLibrary') ||
-          url.includes('/library/maintenanceReferenceLibrary') ||
-          url.includes('/library/spareLibrary') ||
-          url.includes('/library/addcomponentLinkLibrary') ||
-          url.includes('/library/positionLibrary') ||
-          url.includes('/library/spareAssemblyLibrary');
+ this.isLibrarySection = url.includes('/library/componentLibrary') ||
+url.includes('/library/maintenanceLibrary') ||
+url.includes('/library/spareLibrary') ||
+url.includes('/library/addcomponentLinkLibrary') ||
+url.includes('/library/positionLibrary') ||
+url.includes('/library/spareAssemblyLibrary')
       }
-    });
+    })
   }
-
 
   isMasterSectionActive(): string {
     if (this.router.url.startsWith('/master')) {
@@ -255,8 +251,9 @@ libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
     this.xyzForm = this.fb.group({
       vesselId: [''],
       fleetId: [''],
+      companyId: [''],
     });
-
+this.xyzForm.get('vesselId')!.valueChanges.subscribe(() => this.filteredData());
     this.sepPassForm = this.fb.group({
       userId: [this.userId],
       sepPassword: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/), Validators.minLength(8), Validators.maxLength(20)]],
@@ -273,7 +270,8 @@ libraryRights: RightsModel[] = [];machineryRights: RightsModel[] = [];
       allowSearchFilter: true
     };
     // this.getLocation();
-    this.loadVesselss();
+    this.loadDropdowns();
+    // this.loadVesselss();
     this.loadModules();
     this.loadName();
     this.loadDesignation();
@@ -1090,4 +1088,95 @@ loadRightsMachinery() {
     }
   }
   //#endregion
+
+
+loadDropdowns() {
+  if (this.targetLoc != 'Office') return;   // vessel login has a fixed vessel
+
+  this.userManagementService.getUserVesselHierarchy().subscribe(res => {
+    const data = res?.data ?? [];
+    const complete = data.filter((x: any) => x.companyId && x.fleetId);
+
+    this.allData    = data;
+    this.companies  = this.distinct(complete, 'companyId', 'companyName');
+    this.fleets     = [];
+    this.vessellist = [];
+
+    if (this.companies.length === 0) return;
+
+    // searchVessel can now be "5" or "5,7,9"
+    const savedVessels: number[] = (localStorage.getItem('searchVessel') ?? '')
+      .split(',')
+      .map(Number)
+      .filter(n => n > 0);
+    const savedFleet = +(localStorage.getItem('searchFleet') ?? 0);
+    const savedComp  = +(localStorage.getItem('searchCompany') ?? 0);
+
+    const vRow = savedVessels.length
+      ? this.allData.find(x => x.vesselId === savedVessels[0])
+      : null;
+    const fRow = savedFleet ? this.allData.find(x => x.fleetId === savedFleet) : null;
+
+    if (vRow) {
+      // restore company + fleet, then only the saved vessels that belong to that fleet
+      this.selectCompany(vRow.companyId, vRow.fleetId);
+      const valid = this.vessellist
+        .map(v => v.vesselId)
+        .filter(id => savedVessels.includes(id));
+      this.xyzForm.patchValue({ vesselId: valid }, { emitEvent: false });
+    } else if (fRow) {
+      this.selectCompany(fRow.companyId, fRow.fleetId);
+    } else if (savedComp && this.companies.find(c => c.companyId === savedComp)) {
+      this.selectCompany(savedComp);
+    } else {
+      this.selectCompany(this.companies[0].companyId);
+    }
+
+    this.filteredData();   // saves the selection and calls setVessel
+  });
+}
+
+onCompanyChange(companyId: any) {
+  this.selectCompany(+companyId);
+  this.filteredData();
+}
+
+onFleetChange(fleetId: any) {
+  this.selectFleet(+fleetId);
+  this.filteredData();
+}
+
+private selectCompany(companyId: number, fleetId?: number) {
+  const byCompany = this.allData.filter(x => x.companyId == companyId);
+  this.fleets = this.distinct(byCompany, 'fleetId', 'fleetName');
+  this.xyzForm.patchValue({ companyId }, { emitEvent: false });
+
+  if (this.fleets.length > 0) {
+    this.selectFleet(fleetId ?? this.fleets[0].fleetId);
+  } else {
+    this.vessellist = [];
+    this.xyzForm.patchValue({ fleetId: '', vesselId: [] }, { emitEvent: false });
+  }
+}
+
+private selectFleet(fleetId: number) {
+  this.vessellist = this.allData.filter(x => x.fleetId == fleetId);
+  // default: first vessel selected. Use [] instead to default to "all vessels"
+  const first = this.vessellist.length > 0 ? [this.vessellist[0].vesselId] : [];
+  this.xyzForm.patchValue({ fleetId, vesselId: first }, { emitEvent: false });
+}
+
+private distinct<T extends Record<string, any>>(
+  list: T[],
+  idKey: keyof T,
+  nameKey: keyof T
+): any[] {
+  const map = new Map<any, any>();
+  list.forEach(x => {
+    if (x[idKey] != null && !map.has(x[idKey])) {
+      map.set(x[idKey], { [idKey]: x[idKey], [nameKey]: x[nameKey] });
+    }
+  });
+  return Array.from(map.values());
+}
 }

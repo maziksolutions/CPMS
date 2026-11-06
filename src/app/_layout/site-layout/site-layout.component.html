@@ -806,7 +806,7 @@
           </ul>
         </div>
         <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
-          <li routerLinkActive="active" class="nav-item me-3">
+          <!-- <li routerLinkActive="active" class="nav-item me-3">
             <form [formGroup]="xyzForm" id="headerFleet">
               <select
                 class="form-control form-small form-select border-top-0 border-start-0 border-end-0 border-bottom-2 rounded-0 bg-transparent shadow-none ps-1"
@@ -830,7 +830,62 @@
                 </option>
               </select>
             </form>
-          </li>
+          </li> -->
+         <li routerLinkActive="active" class="nav-item me-3" *ngIf="targetLoc=='Office'">
+  <form [formGroup]="xyzForm" id="headerFilters" class="d-flex align-items-center gap-2">
+
+    <p-dropdown
+      styleClass="hdr-control hdr-company"
+      panelStyleClass="hdr-panel"
+      [options]="companies"
+      formControlName="companyId"
+      optionLabel="companyName"
+      optionValue="companyId"
+      placeholder="Select Company"
+      [filter]="companies.length > 8"
+      pTooltip="Company" tooltipPosition="bottom"
+      appendTo="body"
+      (onChange)="onCompanyChange($event.value)">
+      <ng-template let-c pTemplate="item">{{ (c.companyName || '') | titlecase }}</ng-template>
+      <ng-template let-c pTemplate="selectedItem">{{ (c.companyName || '') | titlecase }}</ng-template>
+    </p-dropdown>
+
+    <p-dropdown
+      styleClass="hdr-control hdr-fleet"
+      panelStyleClass="hdr-panel"
+      [options]="fleets"
+      formControlName="fleetId"
+      optionLabel="fleetName"
+      optionValue="fleetId"
+      placeholder="Select Group"
+      pTooltip="Vessel Group" tooltipPosition="bottom"
+      appendTo="body"
+      (onChange)="onFleetChange($event.value)">
+      <ng-template let-f pTemplate="item">{{ (f.fleetName || '') | titlecase }}</ng-template>
+      <ng-template let-f pTemplate="selectedItem">{{ (f.fleetName || '') | titlecase }}</ng-template>
+    </p-dropdown>
+
+    <p-multiSelect
+      styleClass="hdr-control hdr-vessel"
+      panelStyleClass="hdr-panel"
+      [options]="vessellist"
+      formControlName="vesselId"
+      optionLabel="vesselName"
+      optionValue="vesselId"
+      defaultLabel="All Ships"
+      selectedItemsLabel="{0} Ships"
+      [maxSelectedLabels]="1"
+      [filter]="true"
+      filterPlaceHolder="Search ship"
+      [showClear]="false"
+      pTooltip="Ship" tooltipPosition="bottom"
+      appendTo="body">
+      <ng-template let-v pTemplate="item">{{ (v.vesselName || '') | titlecase }}</ng-template>
+    </p-multiSelect>
+
+  </form>
+</li>
+         
           &nbsp;
           <li routerLinkActive="active" class="nav-item" *ngIf="targetLoc=='Office'" id="btnRefresh">
             <a class="nav-link px-0 fs-2 me-3" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true"
